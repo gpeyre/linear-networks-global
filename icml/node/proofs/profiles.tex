@@ -1,0 +1,847 @@
+\section{Convergence of normalized profiles and controls}
+\label{node:sec:gram-state}
+
+The preceding section determines the collapsing endpoint block,
+but a neighborhood argument also needs convergence of the depth
+profiles that determine its metric. We first derive a closed
+endpoint--Gram system and its normalized boundary dynamics. An
+integrable reduction and a relative-energy estimate then give
+finite length of the missing and retained profiles. The final
+step reconstructs the logarithmic leading term of the control.
+
+\subsection{Exact endpoint--Gram closure}
+
+The orthogonal part of the fundamental solution can be eliminated
+from the projected dynamics. The resulting exact closure holds
+for every $L^2$ control.
+
+\begin{proposition}[The endpoint and Gram path form a closed state]
+\label{node:prop:gram-state-closure}
+For $P_s=\Phi(A_s)$ and $G_s(t)=X_{A_s}(t)^\top X_{A_s}(t)$,
+define
+\begin{equation}\label{node:eq:closed-gram-generator}
+ Y_s(t):=-\int_0^tG_s(u)^{-1}P_s^\top(P_s-T)G_s(u)\,\dd u.
+\end{equation}
+Then
+\begin{equation}\label{node:eq:closed-gram-state}
+ \partial_sP_s=P_sY_s(1),\qquad
+ \partial_sG_s(t)=Y_s(t)^\top G_s(t)+G_s(t)Y_s(t).
+\end{equation}
+These equations preserve $G_s(0)=I_d$ and $G_s(1)=P_s^\top P_s$.
+Their vector field is smooth on the space of continuous positive
+Gram paths with these endpoint constraints. In particular, controls
+with the same initial endpoint and Gram path give the same projected
+training trajectory.
+\end{proposition}
+\begin{proof}
+Variation of constants gives
+$X_s(t)^{-1}\partial_sX_s(t)=\int_0^tX_s(u)^{-1}
+\partial_sA_s(u)X_s(u)\,\dd u$.
+Substitution of \eqref{node:eq:training} identifies this integral
+with $Y_s(t)$.
+Differentiating $P_s=X_s(1)$ and $G_s=X_s^\top X_s$ proves the
+equations and the endpoint compatibility.
+Multiplication and inversion are smooth on the open cone of uniformly
+positive continuous matrix paths; integration is bounded in the
+supremum norm. Thus the induced vector field is locally Lipschitz,
+which gives uniqueness. Every finite control produces such a path.
+\end{proof}
+
+The use of Gram paths does not introduce fictitious $H^1$ states.
+Given $P\in\GL^+(d)$ and a positive $H^1$ path $G$ with
+$G(0)=I_d$, $G(1)=P^\top P$, choose an $H^1$ orthogonal path
+$O$ from $I_d$ to $P(P^\top P)^{-1/2}$ in $\SO(d)$.
+Then $X=OG^{1/2}$ and $A=X'X^{-1}\in L^2$ realize $(P,G)$.
+The extension to continuous Gram paths lets us study the boundary
+even when an $L^2$ logarithmic derivative is unavailable.
+
+\subsection{Normalized boundary dynamics and instability}
+
+We now consider a $q$-dimensional subsystem with fixed target
+$\mathsf T\in\GL^+(q)$. This is an exact subsystem when the full
+control and target are block separated. For a general partial
+collapse it describes the limiting dynamics. The error made by
+using this model for the full system is quantified in
+Proposition~\ref{node:prop:full-state-error}.
+
+Set $r:=(\det P)^{1/q}$, $Z:=P/r$, and
+$K(t):=r^{-2t}G(t)$. Define the Banach manifold
+\[
+ \mathscr G_q:=\{(Z,K):Z\in\mathrm{SL}(q),\quad
+ K\in C([0,1];\mathbb S_{++}^q),\quad
+ K(0)=I_q,\ K(1)=Z^\top Z\}.
+\]
+For example, it is globally parametrized by $Z$ and a continuous
+symmetric path $W$ vanishing at both endpoints, through
+$K(t)=(Z^\top Z)^{t/2}e^{W(t)}(Z^\top Z)^{t/2}$.
+All path norms in this subsection are supremum norms.
+
+\begin{proposition}[The normalized Gram system]
+\label{node:prop:normalized-gram-system}
+Write
+\[
+ \theta_r(Z):=\ip{\mathsf T}Z-r\norm Z_{\F}^2,\qquad
+ J_r(t):=\int_0^tK(u)^{-1}Z^\top(\mathsf T-rZ)K(u)\,\dd u.
+\]
+In the clock $\dd\tau=r\,\dd s$, the exact subsystem is
+\begin{equation}\label{node:eq:normalized-gram-system}
+ \begin{split}
+ \partial_\tau r&=r\theta_r(Z)/q,\\
+ \partial_\tau Z&=Z\bigl(J_r(1)-\theta_r(Z)I_q/q\bigr),\\
+ \partial_\tau K(t)&=J_r(t)^\top K(t)+K(t)J_r(t)
+                  -2t\theta_r(Z)K(t)/q.
+ \end{split}
+\end{equation}
+This vector field extends smoothly to $r\in\R$, including $r=0$,
+on $\R\times\mathscr G_q$. It preserves both Gram endpoint
+constraints and $\det Z=1$.
+\end{proposition}
+\begin{proof}
+In \eqref{node:eq:closed-gram-generator}, substituting $P=rZ$ and
+$G(t)=r^{2t}K(t)$ gives $Y(t)=rJ_r(t)$.
+Also $\tr J_r(t)=t\theta_r(Z)$.
+Liouville's formula yields $\partial_s\log r=r\theta_r/q$.
+Differentiating $Z=P/r$ and $K=r^{-2t}G$ proves all three
+equations. The trace identity proves $\partial_\tau\log\det Z=0$.
+At $t=0$ the last equation vanishes; at $t=1$ it is the derivative
+of $Z^\top Z$. Smoothness follows from the same path-space calculus
+as in Proposition~\ref{node:prop:gram-state-closure}; no negative power
+of $r$ remains.
+\end{proof}
+
+For even $q$, put $c:=(\det\mathsf T)^{1/q}$ and
+$Z_-:=-c\mathsf T^{-\top}$. At $r=0$, $Z=Z_-$, one has
+$Z_-^\top\mathsf T=-cI_q$, $J_0(t)=-ctI_q$, and
+$\theta_0=-qc$. Consequently \emph{every} admissible profile $K$
+is an equilibrium. This cancellation also removes its first-order
+feedback, as the next result makes precise.
+
+The spectral gap has a useful special feature: it does not deteriorate
+with the conditioning of the hidden profile. The following elementary
+matrix inequality is the reason.
+
+\begin{lemma}[A universal gap for averaged conjugations]
+\label{node:lem:conjugation-gap}
+On $\mathfrak{sl}(q)$ define $\mathscr TC:=C^\top$ and
+$\mathfrak M_K C:=\int_0^1K(t)^{-1}CK(t)\,\dd t$ for a continuous
+positive definite path $K$. Then $\mathfrak M_K$ is self-adjoint
+positive definite, $\mathfrak M_K\succeq\mathscr T$ and
+$\mathfrak M_K\succeq-\mathscr T$. Every eigenvalue of
+$\mathfrak M_K\mathscr T$ is real and has absolute value at least
+one; its inertia is that of the transpose operator.
+
+\end{lemma}
+\begin{proof}
+At each depth, putting $D=K^{-1/2}CK^{1/2}$ gives
+\[
+ \ip C{K^{-1}CK}=\norm D_{\F}^2
+ \ge|\tr(D^2)|=|\tr(C^2)|=|\ip C{\mathscr TC}|.
+\]
+Integration proves the two operator inequalities. Therefore
+$\mathfrak M_K^{-1/2}\mathscr T\mathfrak M_K^{-1/2}$ is a
+self-adjoint contraction. It is similar to
+$(\mathfrak M_K\mathscr T)^{-1}$.
+The operator $\mathfrak M_K\mathscr T$ is in turn similar to
+$\mathfrak M_K^{1/2}\mathscr T\mathfrak M_K^{1/2}$, so its
+spectrum is real, has the stated inertia, and avoids $(-1,1)$.
+
+\end{proof}
+
+The key point is that conjugation preserves $\tr(C^2)$, while its
+squared Euclidean norm dominates the absolute value of that form.
+Averaging can distort the eigenvectors but cannot shrink this
+indefinite spectral gap. This does not give a uniform entrance time
+into the collapsing asymptotic regime, or a convergence rate for
+successful initializations near an exceptional basin.
+
+\begin{theorem}[The coupled boundary is a finite-index saddle]
+\label{node:thm:coupled-gram-saddle}
+Let $q\ge2$ be even. At every point of the equilibrium fibre
+\[
+ \mathscr E_-:=\{(0,Z_-,K):(Z_-,K)\in\mathscr G_q\},
+\]
+the linearization of \eqref{node:eq:normalized-gram-system} has exactly
+$q(q-1)/2$ positive eigenvalues and $q(q+1)/2$ negative eigenvalues,
+counting multiplicities. Its zero eigenspace is precisely the tangent
+space of $\mathscr E_-$, and zero has no generalized eigenvectors.
+All nonzero eigenvalues are real and have absolute value at least
+$c=(\det\mathsf T)^{1/q}$. These are saddles of the coupled endpoint--Gram flow.
+\end{theorem}
+\begin{proof}
+Use local coordinates $Z=Z_-e^C$, $\tr C=0$, and the Gram-path
+coordinate $W$ above. On $r=0$, the shape equation is ascent of
+$f(C)=-c\tr(e^C)$ for the positive metric induced by
+\[
+ \mathcal Q_{Z,K}(E):=
+       \int_0^1 ZK(t)^{-1}Z^\top E K(t)\,\dd t.
+\]
+Indeed $\mathcal Q_{Z,K}(Z^{-\top})=Z$, so its tangential
+gradient is $\mathcal Q_{Z,K}\mathsf T-\ip{\mathsf T}Z Z/q$,
+which equals the displayed $Z$ equation.
+At $C=0$, the chart Hessian is $H_0C=-cC^\top$.
+More explicitly, $Z^\top\mathsf T=-ce^{C^\top}$ and the
+first variation of $\theta_0$ on trace-free matrices is zero.
+Thus the shape block is $\mathfrak M_KH_0$.
+Lemma~\ref{node:lem:conjugation-gap} gives its positive count,
+$q(q+1)/2-1$ negative eigenvalues, and the gap $c$.
+
+The field vanishes identically along $\mathscr E_-$, so its entire
+derivative in the $W$ directions is zero. The radial derivative is
+$-c$, with no linear contribution from $C$ or $W$ to the radial
+equation. Thus, in the order $(r,C,W)$, the derivative has the form
+\begin{equation}\label{node:eq:coupled-gram-linearization}
+ \begin{pmatrix}
+ -c&0&0\\
+ b&\mathfrak M_KH_0&0\\
+ b_K&D_K&0
+ \end{pmatrix}.
+\end{equation}
+Its upper-left finite-dimensional block is invertible. Subtracting
+a bounded linear function of $(r,C)$ from $W$ removes the bottom
+row. Therefore zero is semisimple and its eigenspace is exactly
+the Gram fibre. The remaining spectrum has the asserted counts.
+\end{proof}
+
+\subsection{Finite length of the missing state}
+\label{node:subsec:complete-missing-state}
+
+The preceding isolated system also describes a general partial
+collapse up to an integrable error in both variables. The important
+point is to differentiate the Schur complement before estimating:
+bounding the inverse full Gram matrix alone loses powers of $r$.
+All norms on matrix paths below are supremum norms in depth.
+
+\begin{theorem}[Finite length of the normalized missing state]
+\label{node:thm:missing-profile-limit}
+Under the assumptions of Theorem~\ref{node:thm:regular-partial}, use its
+parallel frames and the Schur Gram block $K_s(t)$ of
+\eqref{node:eq:gram-shear}. Set
+$r_s:=(\det S_s)^{1/q}$, $Z_s:=S_s/r_s$,
+$\widehat K_s(t):=r_s^{-2t}K_s(t)$, and
+$\dd\tau=r_s\,\dd s$.
+There is a continuous positive definite path $K_\infty$ with
+$K_\infty(0)=I_q$ and $K_\infty(1)=Z_-^\top Z_-$, where
+$Z_-=-c_cT_{cc,\infty}^{-\top}$, such that, for large $s$,
+\begin{equation}\label{node:eq:missing-profile-length}
+ \int_{\tau(s)}^\infty
+ \left(\norm{Z_v-Z_-}_{\F}
+       +\norm{\partial_v Z_v}_{\F}
+       +\norm{\partial_v\widehat K_v}_\infty\right)\,\dd v
+ \le \frac{C}{(\log s)^2}.
+\end{equation}
+In particular $\widehat K_s\to K_\infty$ uniformly in depth, with
+the same bound on its remaining length. No convergence of the
+parallel frames themselves is assumed.
+\end{theorem}
+
+We reduce the dynamics to the boundary system with an integrable
+error. The relative energy estimate \eqref{node:eq:unweighted-active-energy}
+gives the final tail exponent directly. A weighted estimate at
+the saddle then gives finite length without assuming convergence
+of its metric.
+
+\subsubsection{Integrable reduction to the boundary system}
+
+The first estimate is along a single trajectory. Uniform
+derivative estimates on neighborhoods will be proved separately
+in Appendix~\ref{node:sec:basin-cones}.
+
+\begin{proposition}[A pathwise integrable endpoint--Gram reduction]
+\label{node:prop:full-state-error}
+Under the assumptions of Theorem~\ref{node:thm:regular-partial}, put
+$\widehat K_s(t)=r_s^{-2t}K_s(t)$ and $\lambda_s=\log(1/r_s)$.
+With $\mathsf T=T_{cc,\infty}$, let $F_0(Z,K)$ and $G_0(Z,K)$
+be respectively the $Z$ and $K$ right sides of
+\eqref{node:eq:normalized-gram-system} at $r=0$.
+In the clock $\dd\tau=r_s\,\dd s$ the actual missing state satisfies
+\begin{equation}\label{node:eq:full-state-error}
+ \partial_\tau Z=F_0(Z,\widehat K)+\eta_Z,\qquad
+ \partial_\tau\widehat K=G_0(Z,\widehat K)+\eta_K,
+ \qquad
+ \int_{\tau(s)}^\infty
+       (\norm{\eta_Z}_\F+\norm{\eta_K}_\infty)\,\dd v
+ \le C\lambda_s^{-2}.
+\end{equation}
+The constants and error estimates are specific to the trajectory.
+Uniform $C^1$ estimates nearby require a separate argument.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: exact Schur-complement evolution.}
+We give the estimate in the original training clock first.
+Omit $s$ temporarily, write
+$F:=\widetilde P^\top\widetilde E$, and set
+\[
+ W(t):=-\int_0^t\widetilde G(u)^{-1}F\widetilde G(u)\,\dd u
+           +\Omega_R.
+\]
+Then $\dot{\widetilde G}=W^\top\widetilde G+\widetilde G W$.
+Differentiating its triangular factorization
+$\widetilde G=B(\Theta)^\top\diag(H,K)B(\Theta)$ gives
+\begin{equation}\label{node:eq:schur-training-generator}
+ \dot K=L^\top K+KL,\qquad L:=W_{cc}-W_{cr}\Theta.
+\end{equation}
+For clarity, the other two exact equations are
+\[
+ \dot H=(W_{rr}+\Theta W_{cr})^\top H
+              +H(W_{rr}+\Theta W_{cr}),\qquad
+ \dot\Theta=W_{rc}+\Theta W_{cc}
+       -(W_{rr}+\Theta W_{cr})\Theta+H^{-1}W_{cr}^\top K.
+\]
+They follow by setting the off-diagonal block of
+$\partial_s\diag(H,K)$ to zero; in particular no derivative of
+$\Theta$ remains in \eqref{node:eq:schur-training-generator}.
+
+Put $b(t):=\norm{H(t)^{1/2}\Theta(t)K(t)^{-1/2}}_\F$,
+$\varepsilon:=\sup b$, and $I:=\int b^2$.
+The established boundedness of $Z^{\pm1}$ and Gram comparison give
+uniform bounds on $H^{\pm1}$ and $\widehat K^{\pm1}$, and
+$\norm{\Theta(t)}\le C r^t b(t)$.
+Block multiplication, with every matrix inside the integral
+evaluated at $u$, yields the exact formula
+\begin{equation}\label{node:eq:schur-generator-expanded}
+ \begin{split}
+ L(t)={}&-\int_0^t K^{-1}\bigl[(F_{cc}-\Theta^\top F_{rc})K\\
+ &\quad +(F_{cr}-\Theta^\top F_{rr}
+              +F_{cc}\Theta^\top-\Theta^\top F_{rc}\Theta^\top)
+                      H(\Theta-\Theta(t))\bigr]\,\dd u
+       -\Omega_{R,cr}\Theta(t).
+ \end{split}
+\end{equation}
+Here $\Omega_{R,cc}=0$ by the parallel-frame choice.
+The first term involving $F_{cc}$ alone is
+$rJ_r(t)$, with the \emph{current} target $T_{cc,s}$ in $J_r$.
+
+Let $e:=\norm{E_{\mathcal T}}_\F$ and
+$w^2=\ip a{M_{\mathcal T\mathcal T}^{-1}a}$ as before.
+The active metric and the averaged shear estimates imply
+\begin{equation}\label{node:eq:active-errors-for-gram}
+ M_{\mathcal T\mathcal T}\succeq c\lambda^{-1}I_{\mathcal T},
+ \qquad e\le C\sqrt\lambda\,(w+r\sqrt I),\qquad
+ \norm{\Omega_L}+\norm{\Omega_R}\le Cw/\sqrt\lambda.
+\end{equation}
+Indeed the retained--missing logarithmic means are bounded below
+by $c/\lambda$. Moreover
+$M_{\mathcal N\mathcal N}-\mathcal E\preceq Cr^2I\,I_{\mathcal N}$
+by Proposition~\ref{node:prop:averaged-decoupling} and its proof for the
+normal metric block. Thus
+$\norm{M_{\mathcal T\mathcal T}^{-1/2}
+ M_{\mathcal T\mathcal N}E_{\mathcal N}}\le Cr\sqrt I$;
+eliminating $E_{\mathcal T}$ proves the middle bound.
+For the last one, the raw cross velocity is part of $a$, and its
+metric block is at most $C/\lambda$ by
+Proposition~\ref{node:prop:moving-target}. The projector derivative
+estimate there applies only to this component of $v$.
+
+\emph{Step 2: bound the coupling terms.}
+The endpoint blocks give
+$\norm{F_{rr}}+\norm{F_{rc}}\le Ce$,
+$\norm{F_{cr}}\le Cre$, and $\norm{F_{cc}}\le Cr$.
+To bound \eqref{node:eq:schur-generator-expanded}, the two linear-shear
+integrals satisfy
+\[
+ \int_0^1(r^u+r^{1-u})b(u)\,\dd u\le C\sqrt{I/\lambda},
+ \qquad
+ r^{1+t}\int_0^t r^{-2u}\,\dd u\le(2\lambda)^{-1}.
+\]
+The quadratic-shear integrals are bounded by
+$I+\varepsilon^2/\lambda$, using
+$r^{t-u}\le1$ for $u\le t$ and
+$\int_0^t r^{t-u}\,\dd u\le1/\lambda$.
+The cubic terms are smaller when $\varepsilon\le1$.
+Consequently, if $R(t):=L(t)-rJ_r(t)$, then
+\begin{equation}\label{node:eq:gram-generator-error}
+ \norm R_\infty\le C\left[
+ r(I+\varepsilon^2/\lambda)
+ +e\left(\sqrt{I/\lambda}+\varepsilon/\lambda
+                         +I+\varepsilon^2/\lambda\right)
+ +w\varepsilon/\sqrt\lambda\right].
+\end{equation}
+This estimate keeps the depth ordering responsible for cancelling
+the apparently singular inverse-Gram factors.
+
+\emph{Step 3: normalize and integrate the error.}
+The radial identity and Proposition~\ref{node:prop:averaged-decoupling}
+also give
+\[
+ \left|\partial_s\log r-r\theta_r/q\right|
+       \le C(rI+\sqrt I\,w).
+\]
+Insert \eqref{node:eq:active-errors-for-gram} into
+\eqref{node:eq:gram-generator-error}, and differentiate
+$\widehat K(t)=r^{-2t}K(t)$ using
+\eqref{node:eq:schur-training-generator}. For $Z=S/r$, use
+\eqref{node:eq:physical-reduction}: replacing $\mathcal E$ by
+$\mathcal M_c$ and dropping $\xi$ in $\dot S/r$ costs at most
+$C(rI+\sqrt I\,w)$ by \eqref{node:eq:averaged-decoupling}.
+Combining with the radial estimate gives, for target $T_{cc,s}$,
+\begin{equation}\label{node:eq:gram-error-physical-clock}
+ \norm{\partial_s Z-rF_r(Z,\widehat K)}_\F
+ +\norm{\partial_s\widehat K-rG_r(Z,\widehat K)}_\infty
+ \le C(r\lambda^{-3}+w\lambda^{-3/2}).
+\end{equation}
+Here $F_r,G_r$ are the last two right sides of
+\eqref{node:eq:normalized-gram-system}; $\lambda=\log(1/r)$ differs
+by a bounded quantity from the logarithm based on $h=\norm S_{\op}$.
+
+In the missing clock $\lambda\asymp 1+\tau$. The integral of
+the right side of \eqref{node:eq:gram-error-physical-clock} from
+$s$ to infinity is bounded, with $v=\tau(s)$, by
+\[
+ C\int_v^\infty \left((1+t)^{-3}+
+              \upsilon(t)(1+t)^{-3/2}\right)\,\dd t
+ \le C(1+v)^{-2}
+\]
+by Cauchy--Schwarz and \eqref{node:eq:unweighted-active-energy}.
+Finally replace $r$ by zero in the field and $T_{cc,s}$ by
+$T_{cc,\infty}$.
+The added physical-clock error is at most
+$Cr_s(r_s+\norm{T_{cc,s}-T_{cc,\infty}})$, which has a faster
+integrable tail by \eqref{node:eq:moving-target-tail}.
+This proves \eqref{node:eq:full-state-error}.
+\end{proof}
+
+\subsubsection{Finite length without assuming metric convergence}
+
+An integrable forcing does not make a saddle attracting. It does,
+however, control the length of a trajectory \emph{already known}
+to approach that saddle. The following finite-dimensional fact
+allows the metric to keep varying and avoids a circular assumption
+on the Gram profile. It is the quadratic Lyapunov criterion for an
+exponential dichotomy; see \citet[Chapter~7]{Coppel}. We include the
+argument needed here.
+
+\begin{lemma}[Integrable forcing near a uniformly split saddle]
+\label{node:lem:saddle-forced-length}
+Let $H$ be a fixed invertible symmetric matrix and let $A(v)$ be
+a bounded continuous matrix family on a half-line such that
+$HA(v)+A(v)^\top H\succeq aI$ for some $a>0$.
+If a bounded solution of $z'=A(v)z+f(v)$ has $f\in L^1$, then
+there are constants $C,\omega>0$ such that
+\begin{equation}\label{node:eq:dichotomy-green-bound}
+ |z(v)|\le Ce^{-\omega(v-v_0)}|z(v_0)|
+       +C\int_{v_0}^\infty e^{-\omega|v-u|}|f(u)|\,\dd u.
+\end{equation}
+In particular $z,z'\in L^1$. If
+$\int_v^\infty|f(u)|\,\dd u\le C(1+v)^{-p}$, $p>0$,
+then $\int_v^\infty(|z|+|z'|)\le C'(1+v)^{-p}$.
+No convergence or derivative bound for $A(v)$ is required.
+\end{lemma}
+\begin{proof}
+Fix $v\ge v_0$ and use the weight $w(t)=e^{-2\omega|t-v|}$
+with $2\omega\norm H<a/2$. Write
+$L=\norm{\sqrt w z}_{L^2}$, $M=\norm{\sqrt w z}_\infty$ and
+$F=\norm{\sqrt w f}_{L^1}$ on the half-line.
+Multiply $(z^\top Hz)'\ge a|z|^2-2\norm H|z||f|$ by $w$
+and integrate by parts. The term involving $w'$ is absorbed
+by the choice of $\omega$, and boundedness kills the terminal
+term. Thus
+\[
+ L^2\le C\bigl(w(v_0)|z(v_0)|^2+MF\bigr).
+\]
+On each $[t,t+1]$ the weight varies by a bounded factor.
+Integrate the equation backward to $t$ from a point where
+$|z|$ is no larger than its local root mean square. Boundedness
+of $A$ gives $M\le C(L+F)$. Combining the estimates yields
+$|z(v)|\le M\le C(\sqrt{w(v_0)}|z(v_0)|+F)$, which is
+\eqref{node:eq:dichotomy-green-bound}. Integrate the exponential
+kernel and use $|z'|\le C|z|+|f|$ for the length bound.
+Splitting the forcing at $(v+v_0)/2$ gives the stated tail:
+the earlier part is exponentially small, and the later part
+is controlled by its $L^1$ norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{node:thm:missing-profile-limit}]
+By Theorem~\ref{node:thm:regular-partial}, $Z_s\to Z_-$ and
+$\tau(s)\sim c_c^{-1}\log s$. Gram comparison places
+$\widehat K_s$ and its inverse in a fixed bounded set of
+continuous positive paths, without claiming convergence yet.
+In the chart $Z=Z_-e^C$, $\tr C=0$, the boundary shape field is
+\[
+ \partial_\tau C=
+       (\mathfrak M_{\widehat K_\tau}H_0+R_\tau)C+\widetilde\eta_\tau,
+ \qquad H_0C=-c_c C^\top,\qquad
+ \norm{R_\tau}\le C\norm{C_\tau}_\F\longrightarrow0.
+\]
+This expansion is uniform on the stated bounded positive set
+of profiles. The chart derivative is uniformly bounded, so
+$\widetilde\eta$ inherits the tail of $\eta_Z$ in
+Proposition~\ref{node:prop:full-state-error}.
+The conjugation operator is uniformly positive and bounded there.
+Since $H_0^2=c_c^2 I$, for sufficiently large $\tau$,
+\[
+ H_0(\mathfrak M_{\widehat K_\tau}H_0+R_\tau)
+ +(\mathfrak M_{\widehat K_\tau}H_0+R_\tau)^\top H_0
+ \succeq aI
+\]
+for some $a>0$. Lemma~\ref{node:lem:saddle-forced-length} applies
+to this bounded solution $C_\tau\to0$. It proves integrability
+of $C$ and its derivative, with tail $C\tau^{-2}$.
+
+For every admissible $K$, $G_0(Z_-,K)=0$. Uniform smoothness
+on the bounded positive profile set therefore gives
+$\norm{G_0(Z,\widehat K)}_\infty\le C\norm C_\F$.
+The second equation of \eqref{node:eq:full-state-error} now proves
+the same finite-length bound for $\widehat K$.
+It is Cauchy in the Banach space of continuous symmetric paths,
+so it converges uniformly to $K_\infty$. The uniform positive
+lower bound and the endpoint constraints pass to this limit.
+\end{proof}
+
+\subsection{Retained motion and reconstruction of the control}
+
+The improved energy tail controls the motion of the retained
+endpoint and its frames. We use this finite length to transport
+the missing subspace and then integrate the control equation
+after subtracting its leading logarithmic term.
+The summation below is over dyadic intervals
+in the \emph{missing clock}.
+
+\begin{corollary}[Finite retained length and convergent frames]
+\label{node:cor:retained-finite-length}
+Under the hypotheses of Theorem~\ref{node:thm:regular-partial}, set $p=2$. Then
+\begin{equation}\label{node:eq:retained-length-tails}
+ \int_s^\infty w_t\,\dd t\le C(\log s)^{-(p-1)/2},\qquad
+ \int_s^\infty(\norm{\Omega_{L,t}}+\norm{\Omega_{R,t}})\,\dd t
+       \le C(\log s)^{-p/2}.
+\end{equation}
+The full endpoint has finite length, with tail bounded by the first
+right side, and converges to a single $T\Pi$ in its stationary
+component, also when the target singular values are repeated.
+\end{corollary}
+\begin{proof}
+Use $\upsilon=w/r$ as in \eqref{node:eq:unweighted-active-energy}.
+On $[v,2v]$ in the missing clock, Cauchy--Schwarz gives
+\[
+ \int_v^{2v}\upsilon\,\dd\tau\le C v^{(1-p)/2},\qquad
+ \int_v^{2v}\frac{\upsilon}{\sqrt\lambda}\,\dd\tau
+       \le C v^{-p/2}.
+\]
+Summing over doubling intervals proves \eqref{node:eq:retained-length-tails},
+because $w_s\,\dd s=\upsilon\,\dd\tau$ and both frame velocities
+are at most $Cw_s/\sqrt\lambda$.
+Also $\norm a\le Cw$, while the missing velocity satisfies
+$\norm{\dot S}\le Cr^2+Cr\sqrt I\,w$ by
+Proposition~\ref{node:prop:averaged-decoupling}.
+These are the blocks of the raw endpoint velocity, so
+$\norm{\dot P}\le C(w+r^2)$.
+Its finite length proves convergence; rank selection identifies
+the limit as a point of the selected component.
+\end{proof}
+
+\subsubsection{Transport of the missing subspace}
+
+The normalized Gram limit fixes inner products, but not the physical
+orientation of the missing directions. Orthogonalizing the columns
+of the fundamental solution gives a transport equation for that
+orientation. Its depth boundary layers cost a square-root logarithm;
+the improved active-energy tail is strong enough to pay that cost.
+
+\begin{proposition}[Convergence of the normalized missing frame]
+\label{node:prop:physical-missing-frame}
+Under the preceding hypotheses, with $p=2$ as above, define
+\begin{equation}\label{node:eq:normalized-physical-frame}
+ \mathscr X_s(t):=X_s(t)\mathsf V_s B(\Theta_s(t))^{-1}
+             \diag(I_{d-q},r_s^{-t}I_q)
+       =\bigl(\mathscr X_{r,s}(t),\mathscr X_{c,s}(t)\bigr).
+\end{equation}
+Then $\mathscr X_s^\top\mathscr X_s=\diag(H_s,\widehat K_s)$.
+The missing frame $\mathscr X_{c,s}$ converges uniformly in depth
+to a continuous full-rank frame $\mathscr X_{c,\infty}$.
+More precisely,
+\begin{equation}\label{node:eq:physical-frame-length}
+ \int_s^\infty\norm{\partial_v\mathscr X_{c,v}}_{L^2}\,\dd v
+       \le C(\log s)^{-(p+1)/2},\qquad
+ \int_s^\infty\norm{\partial_v\mathscr X_{c,v}}_\infty\,\dd v
+       \le C(\log s)^{-p/2}.
+\end{equation}
+The orthogonal projector
+$\mathsf P_s:=\mathscr X_{c,s}\widehat K_s^{-1}\mathscr X_{c,s}^\top$
+has the same two finite-length bounds and converges to a continuous
+rank-$q$ orthogonal projector $\mathsf P_\infty$.
+\end{proposition}
+\begin{proof}
+All blocks of $\mathscr X$ and $\mathscr X^{-1}$ are uniformly
+bounded by Gram comparison. Use $W,L$ from
+\eqref{node:eq:schur-training-generator} and put
+$\mathscr B(t):=r^t W_{cr}(t)$ and
+$\mathscr D(t):=L(t)-t\partial_s\log r\,I_q$.
+Differentiating \eqref{node:eq:normalized-physical-frame}, including
+the derivative of $B(\Theta)^{-1}$, gives the exact connection
+\begin{equation}\label{node:eq:physical-frame-connection}
+ \partial_s\mathscr X
+ =\mathscr X
+ \begin{pmatrix}
+ W_{rr}+\Theta W_{cr}&-H^{-1}\mathscr B^\top\widehat K\\
+ \mathscr B&\mathscr D
+ \end{pmatrix}.
+\end{equation}
+In particular the retained diagonal connection is not needed
+to control the missing columns.
+
+At the negative shape, $J_0(t)=-c_ctI_q$ and $\theta_0=-qc_c$.
+Their scalar parts cancel in $\mathscr D$.
+The improved full-state error and shape-length estimates therefore
+give
+\begin{equation}\label{node:eq:missing-diagonal-connection}
+ \int_s^\infty\norm{\mathscr D_v}_\infty\,\dd v
+       \le C(\log s)^{-p}.
+\end{equation}
+To estimate the off-diagonal connection, direct block multiplication
+gives, with all integrand matrices evaluated at $u$,
+\[
+ \mathscr B(t)=-r^t\int_0^t K^{-1}
+   \bigl(F_{cr}-\Theta^\top F_{rr}
+        +F_{cc}\Theta^\top-\Theta^\top F_{rc}\Theta^\top\bigr)
+            H\,\dd u+r^t\Omega_{R,cr}.
+\]
+As in the previous proof, set
+$b(t)=\norm{H^{1/2}\Theta K^{-1/2}}_\F$.
+Let $(\mathcal V_\lambda b)(t):=
+\int_0^t e^{-\lambda(t-u)}b(u)\,\dd u$.
+The block bounds for $F$ imply
+\[
+ \norm{\mathscr B(t)}\le C\left[
+   \frac{e r^{1-t}}\lambda
+   +(e+r)(\mathcal V_\lambda b)(t)
+   +e r^t I+\frac{w r^t}{\sqrt\lambda}\right].
+\]
+Young's convolution inequality gives
+$\norm{\mathcal V_\lambda b}_{L^2}\le\sqrt I/\lambda$ and
+$\norm{\mathcal V_\lambda b}_\infty\le\varepsilon/\lambda$.
+Also $\norm{r^t}_{L^2},\norm{r^{1-t}}_{L^2}\le C/\sqrt\lambda$.
+Using $e\le C\sqrt\lambda(w+r\sqrt I)$ therefore yields
+\begin{equation}\label{node:eq:physical-cross-connection}
+ \norm{\mathscr B}_{L^2}\le C\left(\frac w\lambda
+                         +\frac{r\sqrt I}\lambda\right),\qquad
+ \norm{\mathscr B}_\infty\le C\left(
+       \frac w{\sqrt\lambda}+r\lambda^{-(p+2)/2}\right).
+\end{equation}
+The depth $L^2$ estimate is stronger than taking the supremum
+before integrating; this distinction will make the final control
+remainder integrable.
+
+On each doubled interval $[v,2v]$ in the missing clock,
+\[
+ \int_v^{2v}\frac{\upsilon}{\lambda}\,\dd\tau
+ \le\left(\int_v^{2v}\upsilon^2\,\dd\tau\right)^{1/2}
+     \left(\int_v^{2v}\lambda^{-2}\,\dd\tau\right)^{1/2}
+ \le C v^{-(p+1)/2}.
+\]
+Sum these bounds and integrate the remaining explicit powers of
+$\lambda\asymp1+\tau$ in \eqref{node:eq:physical-cross-connection}.
+Together with \eqref{node:eq:missing-diagonal-connection} and
+\eqref{node:eq:physical-frame-connection}, this proves
+\eqref{node:eq:physical-frame-length}. The missing frame is uniformly
+Cauchy, and its Gram limit is $K_\infty\succ0$, so it has full
+column rank. Differentiating the displayed formula for
+$\mathsf P_s$ and using the stronger length bound for
+$\widehat K_s$ proves the projector assertions.
+\end{proof}
+
+\subsubsection{The renormalized control}
+
+We can now integrate the control equation after removing its sole
+nonintegrable leading term. This yields strong convergence of the
+renormalized control itself.
+
+\begin{theorem}[Convergent endpoint and renormalized control]
+\label{node:thm:partial-control-normal-form}
+Under the assumptions of Theorem~\ref{node:thm:regular-partial}, the
+full endpoint $P_s$ has finite length and converges to a single
+matrix $P_\infty$ in its selected stationary component.
+There are $B_\infty\in\Hcal$ and a continuous curve of rank-$q$
+orthogonal projectors $\mathsf P_\infty(t)$ such that
+\begin{equation}\label{node:eq:partial-control-normal-form}
+ \norm{A_s+\log s\,\mathsf P_\infty-B_\infty}_{\Hcal}
+       \le C(\log s)^{-1/2}
+ \quad\text{for sufficiently large }s.
+\end{equation}
+The parallel endpoint frames converge as well, with finite length.
+All limits and constants may depend on the trajectory.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{node:thm:partial-control-normal-form}]
+Endpoint and frame convergence follow from
+Corollary~\ref{node:cor:retained-finite-length}.
+Decompose the control gradient into active and normal endpoint
+errors. Elimination of the active error gives
+\[
+ \norm{D\Phi(A)^*E_{\mathcal T}^{\rm emb}}_{\Hcal}
+       \le w+Cr\sqrt I.
+\]
+Here the embedding uses the current endpoint frames, and the
+estimate follows from
+$\norm{M_{\mathcal T\mathcal T}^{1/2}E_{\mathcal T}}
+\le w+Cr\sqrt I$ in the proof of
+\eqref{node:eq:active-errors-for-gram}.
+For the normal error, the frame factorization gives exactly
+\begin{equation}\label{node:eq:normal-gradient-frame}
+ D\Phi(A)^*E_{\mathcal N}^{\rm emb}
+ =\mathscr X^{-\top}
+   \begin{pmatrix}0&0\\r^{-t}F_{cc}\Theta^\top&F_{cc}\end{pmatrix}
+       \mathscr X^\top,
+ \qquad F_{cc}=S^\top(S-T_{cc}).
+\end{equation}
+In the shape chart, $F_{cc}=c_c rI_q+\mathcal R_{cc}$ with
+$\norm{\mathcal R_{cc}}\le
+Cr(\norm C+r+\norm{T_{cc}-T_{cc,\infty}})$.
+The scalar part in \eqref{node:eq:normal-gradient-frame} is
+$c_c r\mathsf P_s$, up to the displayed shear term of
+$L^2$ norm $O(r\sqrt I)$.
+Consequently
+\begin{equation}\label{node:eq:control-leading-velocity}
+ \norm{\partial_s A_s+c_c r_s\mathsf P_s}_{\Hcal}
+ \le C\left[w_s+r_s\sqrt{I_s}
+     +r_s\bigl(\norm{C_s}+r_s+
+                \norm{T_{cc,s}-T_{cc,\infty}}\bigr)\right].
+\end{equation}
+Its integral from $s$ to infinity is
+$O((\log s)^{-(p-1)/2})$.
+
+The radial bound \eqref{node:eq:sharp-profile-rate} gives
+$\int_s^\infty|c_c r_v-1/v|\,\dd v\le C(\log s)^{-p}$.
+By Proposition~\ref{node:prop:physical-missing-frame},
+\[
+ \int_s^\infty r_v\norm{\mathsf P_v-\mathsf P_\infty}_{L^2}\,\dd v
+ \le C\int_{\tau(s)}^\infty(1+\tau)^{-(p+1)/2}\,\dd\tau
+ \le C(\log s)^{-(p-1)/2}.
+\]
+Thus $\partial_s(A_s+\log s\,\mathsf P_\infty)$ is integrable
+in $\Hcal$, with this tail. It has a strong limit $B_\infty$,
+and the tail bound proves \eqref{node:eq:partial-control-normal-form}.
+
+\end{proof}
+
+\begin{lemma}[Strong depth convergence of the missing frame]
+\label{node:lem:missing-frame-hone}
+The normalized missing frame $F_s:=\mathscr X_{c,s}$ converges
+strongly in $H^1$, as does $\widehat K_s=F_s^\top F_s$.
+\end{lemma}
+\begin{proof}
+Differentiate the frame in depth:
+\[
+ F_s'=(A_s-\log r_s I_d)F_s
+              -\mathscr X_{r,s}r_s^{-t}\Theta_s'.
+\]
+The last term tends to zero in $L^2$ by
+Lemma~\ref{node:lem:block-shear}. Since $\mathsf P_sF_s=F_s$ and
+$B_s:=A_s+\log s\,\mathsf P_\infty\to B_\infty$ in $L^2$,
+\[
+ (A_s-\log r_s I_d)F_s
+ =\log s\,(\mathsf P_s-\mathsf P_\infty)F_s
+                  +(B_s-\log(sr_s)I_d)F_s.
+\]
+The first term tends to zero in $L^2$ by
+\eqref{node:eq:physical-frame-length}. The second converges to
+$(B_\infty+\log c_c I_d)F_\infty$, because $sr_s\to c_c^{-1}$
+and $F_s\to F_\infty$ uniformly. Hence the depth derivatives
+converge in $L^2$, proving both assertions.
+\end{proof}
+
+\subsubsection{Two-sided normalized transport}
+
+The profile-speed estimates require a two-sided integration in
+depth. Along a regular partial collapse, write
+$P=U\diag(D,rZ)V^\top$, $\det Z=1$, $\lambda=-\log r$, and define
+\begin{equation}\label{node:eq:two-scale-propagator}
+ \mathscr Y(t):=X_A(t)V\diag(I_k,r^{-t}I_q).
+\end{equation}
+Gram comparison bounds $\mathscr Y^{\pm1}$ uniformly.
+Set $e:=\|E_{\mathcal T}\|_{\F}$ and
+$\delta:=\|Z^\top T_{cc}+c_cI_q\|_{\F}$.
+
+\begin{lemma}[A two-sided estimate for normalized transport]
+\label{node:lem:two-sided-normalized-transport}
+Along every regular partial collapse, put $\tau=\log(1+s)$ and
+use the parallel endpoint frames in \eqref{node:eq:two-scale-propagator}.
+For all sufficiently large $s$, set
+\[
+ h_s:=e_s/r_s+\delta_s+r_s+1/\lambda_s.
+\]
+The normalized propagator and the finite-dimensional coefficients
+obey
+\begin{equation}\label{node:eq:normalized-transport-ltwo}
+ \norm{\partial_\tau\mathscr Y}_\infty
+ +\norm{\partial_\tau D}+\norm{\partial_\tau Z}
+ +\norm{\partial_\tau T_{cc}}
+ +\frac{|\partial_\tau\lambda|}{\lambda}
+ \le C h_s.
+\end{equation}
+In particular the estimate controls training-time derivatives;
+it is not inferred from convergence of these quantities.
+\end{lemma}
+\begin{proof}
+Use $W,F,H,K,\Theta$ from the proof of
+Proposition~\ref{node:prop:full-state-error}, and put
+$R_t:=\diag(I_k,r^tI_q)$ and $\rho:=\partial_s\log r$.
+Differentiating the definition of $\mathscr Y$ gives
+\begin{equation}\label{node:eq:two-sided-connection}
+ \partial_s\mathscr Y=\mathscr Y\mathscr J,\qquad
+ \mathscr J=R_tW(t)R_t^{-1}-t\rho\diag(0,I_q).
+\end{equation}
+The block $\mathscr J_{rc}=r^{-t}W_{rc}$ must be estimated
+backward from depth one. Indeed the
+endpoint identity $P V=U\diag(D,rZ)$ gives exactly
+\[
+ W_{rc}(1)=D^{-1}\Omega_{L,rc}\,rZ,\qquad
+ W_{rc}(t)=W_{rc}(1)+
+       \int_t^1(\widetilde G^{-1}F\widetilde G)_{rc}(u)\,\dd u.
+\]
+For $b(u)=\norm{H^{1/2}\Theta K^{-1/2}}$, direct multiplication
+of the inverse Schur factorization bounds the integrand by
+\[
+ C\{e r^{2u}(1+b(u)^2)^2
+       +(e+r)r^u b(u)(1+b(u)^2)+er b(u)^2\}.
+\]
+Since $u\ge t$, the factor $r^{u-t}$ is at most one. Writing
+$\varepsilon=\sup b\le1$ and $I=\int b^2$, this proves
+\[
+ \norm{r^{-t}W_{rc}}_\infty
+ \le C\{\norm{\Omega_L}+e/\lambda
+                    +(e+r)\varepsilon/\lambda+eI\}.
+\]
+The forward integral for $r^tW_{cr}$ gives the same bound with
+$\Omega_R$ replacing $\Omega_L$; compare
+\eqref{node:eq:physical-cross-connection}. Thus neither cross block
+costs a negative power of $r$.
+
+The retained diagonal block, estimated forward, satisfies
+$\norm{W_{rr}}_\infty\le C(e+rI)$.
+For the other diagonal block use
+$W_{cc}=L+W_{cr}\Theta$ and
+$\mathscr J_{cc}=L-t\rho I+(r^tW_{cr})(r^{-t}\Theta)$.
+Equations~\eqref{node:eq:gram-generator-error} and the radial identity
+in its proof give
+\[
+ \begin{split}
+ \norm{\mathscr J_{cc}}_\infty
+ &\le C\{e+r(\delta+r+I+\varepsilon/\lambda)
+            +\sqrt I\,w+\norm{\Omega_R}\},\\
+ |\rho+cr|&\le C\{r(\delta+r+I)+\sqrt I\,w\}.
+ \end{split}
+\]
+Here the scalar part cancels because
+$Z^\top T_{cc}=-cI+O(\delta)$.
+The upper active-metric bound and the same Schur elimination as
+in \eqref{node:eq:active-errors-for-gram} also give
+$w\le C(e+r\sqrt I)$.
+Together with
+$\norm{\Omega_L}+\norm{\Omega_R}\le Cw/\sqrt\lambda$,
+$\varepsilon=O(\lambda^{-1})$, and $I=O(\lambda^{-3})$,
+these inequalities imply
+\[
+ \norm{\partial_s\mathscr Y}_\infty
+       \le C\{e+r(\delta+r+1/\lambda)\},\qquad
+ |\partial_s\lambda|\le C(r+e).
+\]
+All constants are uniform on sets with the stated propagator,
+Schur, endpoint, and frame bounds.
+
+The retained endpoint equation bounds
+$\norm{\partial_sD}\le Cw$. The missing endpoint and radial
+equations bound
+$\norm{\partial_sZ}\le C\{r(\delta+r+I)+\sqrt I\,w\}$;
+the target block changes only through the endpoint frames.
+Multiplying these inequalities by $1+s\asymp1/r$ proves
+the assertion.
+\end{proof}

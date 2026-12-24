@@ -1,0 +1,111 @@
+\section{From endpoint conditioning to bounded weights}\label{node:sec:convergence}
+
+Theorem~\ref{thm:resnet-conditional} converts a weight bound into
+an exponential rate. To apply it we need a way to control the weights
+using only the endpoint. At continuous depth the propagation estimate
+\eqref{node:eq:basic-adjoint-bound} and the length bound
+\eqref{eq:resnet-length} show that $\sup_s B(A_s)\le M$ suffices:
+with $\lambda=e^{-2M}$,
+\begin{equation}\label{node:eq:bounded-control-rate}
+ \Delta_s\le\Delta_0e^{-2\lambda s},\qquad
+ \norm{A_s-A_\infty}_{\Hcal}
+ \le\sqrt{2\Delta_0/\lambda}\,e^{-\lambda s}.
+\end{equation}
+The energy identity alone gives only
+$\|A_s\|_{\Hcal}\le\|A_0\|_{\Hcal}+\sqrt{s\Delta_0}$.
+With this growing bound the resulting lower estimate for the decay
+rate can be integrable in time, leaving a positive limiting loss.
+
+\subsection{Capture from endpoint nonsingularity}\label{node:app:capture}
+
+A short depth window gives a polynomial dependence on the control
+norm. Unlike a purely exponential propagation estimate, this bound
+can be integrated to control the whole optimization trajectory.
+
+\begin{lemma}[Two endpoint windows]\label{node:lem:window}\label{node:lem:two-sided}
+For $A\in\Hcal$, $P=\Phi(A)$ and any matrix $E$,
+\begin{equation}\label{node:eq:two-sided}
+ \norm{\Gcal_A(E)}_{\Hcal}^2
+ \ge\frac{\norm{P^\top E}_{\F}^2+\norm{EP^\top}_{\F}^2}
+ {4e^2(1+R(A)^2)}
+ \ge\frac{\sigma_{\min}(P)^2\norm E_{\F}^2}{2e^2(1+R(A)^2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $h=1/[4(1+R(A)^2)]$. On $[0,h]$,
+$\Gcal_A(E)=X_A^{-\top}(P^\top E)X_A^\top$ has norm at least
+$e^{-2R(A)\sqrt t}\norm{P^\top E}_{\F}\ge e^{-1}\norm{P^\top E}_{\F}$
+by \eqref{node:eq:basic-propagation} and Cauchy--Schwarz.
+On $[1-h,1]$ use $Q_A^\top(EP^\top)Q_A^{-\top}$ instead.
+The windows are disjoint, so their squared estimates add.
+\end{proof}
+
+The same length argument will be used for three different gaps:
+the loss itself, its excess above a corank-one level, and the
+normalized loss at total collapse.
+
+\begin{lemma}[Weighted dissipation controls length]\label{node:lem:weighted-gap-capture}
+Let $Y$ be a $C^1$ curve in $\Hcal$ and $u$ a nonnegative $C^1$
+function. Suppose, with $c>0$,
+\begin{equation}\label{node:eq:weighted-gap-capture}
+ D:=-u'\ge\norm{Y'}_{\Hcal}^2,\qquad
+ D\ge\frac{c u}{1+R(Y)^2}.
+\end{equation}
+Then $R(Y)\le R_*:=\sinh(\arsinh R(Y_0)+2\sqrt{u_0/c})$.
+With $b:=c/(1+R_*^2)$, one has
+$u_s\le u_0e^{-bs}$ and
+$\int_s^\infty\norm{Y'_v}_{\Hcal}\,\dd v\le2\sqrt{u_s/b}$.
+\end{lemma}
+\begin{proof}
+Since $R$ is $1$-Lipschitz in the Hilbert norm, while $u>0$,
+\[
+ -(\sqrt u)'=\frac{D}{2\sqrt u}
+ \ge \frac{\sqrt c\,\norm{Y'}_{\Hcal}}{2\sqrt{1+R(Y)^2}}
+ \ge \tfrac12\sqrt c\,(\arsinh R(Y))'.
+\]
+Integrate to bound $R$. Now $D\ge bu$; integrate this inequality
+and $-(\sqrt u)'\ge\sqrt b\,\norm{Y'}_{\Hcal}/2$.
+If $u$ vanishes both $u$ and $Y$ are constant thereafter.
+\end{proof}
+
+\begin{theorem}[Endpoint nonsingularity controls the entire curve]\label{node:thm:floor}
+Suppose $\sigma_{\min}(P_s)\ge\delta>0$ for all $s\ge0$.
+Set
+\begin{equation}\label{node:eq:constants}
+ R_*:=\sinh\left(\arsinh R(A_0)
+          +\frac{2e}{\delta}\sqrt{\Delta_0}\right),
+ \qquad
+ \lambda_*:=\frac{\delta^2}{2e^2(1+R_*^2)}.
+\end{equation}
+Then $B(A_s)\le R(A_s)\le R_*$ and
+\[
+ \Delta_s\le\Delta_0e^{-2\lambda_*s},\qquad
+ \norm{A_s-A_\infty}_{\Hcal}
+ \le\sqrt{\frac{2\Delta_0}{\lambda_*}}\,
+             e^{-\lambda_*s}
+\]
+for a limit $A_\infty\in\Hcal$ satisfying
+$\Phi(A_\infty)=T$.
+In addition,
+$\norm{P_s-\Phi(A_\infty)}_{\F}
+\le e^{R_*}\norm{A_s-A_\infty}_{\Hcal}$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{node:lem:weighted-gap-capture} to $Y=A$, $u=\Delta$
+with $c=\delta^2/e^2$ by \eqref{node:eq:energy} and \eqref{node:eq:two-sided}.
+Then $b=2\lambda_*$. Finite length and continuity give the exact
+fit. On the segment from $A_s$ to $A_\infty$, $B\le R_*$, so
+integrating \eqref{node:eq:gradient} gives the endpoint estimate.
+\end{proof}
+
+\begin{corollary}[Capture implies strong convergence]\label{node:prop:hitting}
+If $\Delta_s\to0$, then the controls converge strongly to a
+finite exact fit, exponentially after a finite time.
+\end{corollary}
+\begin{proof}
+Choose $s_0$ with $\Delta_{s_0}<\beta_1^2/2$.
+Loss monotonicity gives
+$\sigma_{\min}(P_s)\ge\beta_1-\sqrt{2\Delta_{s_0}}>0$
+for all $s\ge s_0$. Apply Theorem~\ref{node:thm:floor} to the
+restarted flow.
+\end{proof}

@@ -1,0 +1,147 @@
+\section{Residual Networks: Generic Global Convergence}
+\label{node:sec:main}
+
+Section~\ref{sec:resnet-explicit} gives explicit rates from a
+predictor margin or a small initial loss. We now drop both
+restrictions. The idea is to
+classify trajectories that escape to infinity and show that their
+initial conditions have probability zero. For instance, adding a
+smooth full-support Gaussian perturbation of any positive scale to
+the zero start in Example~\ref{node:ex:collapse} almost surely
+restores convergence to the rotation.
+
+Fix a target $T\in\GL^+(d)$ of positive determinant before drawing
+the initialization. We use the squared loss
+\[
+ \ell(P):=\tfrac12\|P-T\|_{\F}^2,\qquad L=\kappa=1 .
+\]
+By Theorem~\ref{node:thm:finite-transfer}, it suffices to prove
+$B_*<\infty$ for the ODE. The argument gives a common rate across
+depths, but no a priori value for $B_*$ from the initial data.
+
+\subsection{Which Initializations Succeed?}
+
+A full-support Gaussian law on $\Hcal$ gives positive mass to
+every open ball. For example, take independent matrices $Z_j$
+with independent standard Gaussian entries and set
+\[
+ A_0(t):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi t).
+\]
+The cosine basis is complete and every derivative series converges
+uniformly almost surely. Use the same curve to initialize the ODE
+and, via \eqref{node:eq:averages}, the finite networks.
+
+\begin{theorem}[Generic convergence at both depths]
+\label{node:thm:deviatoric-gaussian}
+Fix $T\in\GL^+(d)$. The set of $A_0\in\Hcal$ with $B_*<\infty$
+is open and dense. Let $A_0$ have a full-support Gaussian law on
+$\Hcal$. In dimensions $d\ge3$, assume also that its symmetric
+trace-free part has bounded variation almost surely. Then
+$B_*<\infty$ almost surely.
+
+Whenever $B_*<\infty$, the ODE and all sufficiently
+deep networks initialized by \eqref{node:eq:averages} converge to
+exact fits. For any $0<\lambda<2e^{-2B_*}$, there exists $N_0$
+such that for $N\ge N_0$, including $N=\infty$,
+\begin{equation}\label{node:eq:common-rate}
+ \Delta_s^{(N)}\le\Delta_0^{(N)}e^{-\lambda s}\qquad(s\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+We classify failures of the ODE, then show that they form a null
+set. A uniformly nonsingular endpoint implies finite path length.
+For a failure, dissipation yields a subsequence of endpoints
+converging to $T\Pi$ with $\Pi$ an orthogonal projector commuting
+with $T^\top T$. Positivity of the determinant forces the limiting
+loss to account for at least two missing directions.
+
+In dimension two this leaves only collapse to zero. After
+rescaling, rotations give unstable directions at the limiting
+state. In higher dimensions we must also follow the surviving
+subspace. The conserved depth quantity \eqref{node:eq:depth-law}
+controls distortion after removal of a scalar trace profile.
+This lets us isolate unstable rotations within the collapsing
+subspace. The exceptional starts in this regularity class lie in
+a countable union of transverse preimages of Lipschitz graphs,
+each null by finite-dimensional Gaussian slicing (Appendix~\ref{node:sec:guide}).
+
+Success is equivalent to entering a strict small-loss region in
+finite time, an open condition. Full support gives density.
+Finally, in Theorem~\ref{node:thm:finite-transfer} take $\eta=0$
+and $B>B_*$ close enough that $2e^{-2B}>\lambda$.
+Since $q_N(B)\to e^{-B}$, \eqref{eq:resnet-rate} gives
+\eqref{node:eq:common-rate}.
+\end{proof}
+
+Repeated target singular values and nonzero Gaussian means are
+allowed. In dimension one every initial curve succeeds. In
+dimension two the theorem applies to every full-support Gaussian
+law on $\Hcal$. More generally, the conditional density assumption
+\eqref{node:eq:slice-law} suffices in place of Gaussianity, with
+the same depth regularity.
+
+\paragraph{How large can the initial loss be?}
+Let $\beta_1\le\beta_2$ be the two smallest singular values of $T$
+for $d\ge2$. The positive margin in \eqref{eq:resnet-floor}
+requires $\Delta_0<\beta_1^2/2$. Orientation gives a stronger
+deterministic conclusion for the ODE: reaching
+$\Delta_s\le(\beta_1^2+\beta_2^2)/2$ suffices for convergence.
+Smooth failures exist arbitrarily close above this threshold for
+each $T$ (Corollary~\ref{node:cor:two-mode-capture}).
+Theorem~\ref{node:thm:deviatoric-gaussian} allows arbitrarily large
+initial losses by excluding these exceptional starts.
+
+\paragraph{Why the rate depends on the draw.}
+For the rotation in Example~\ref{node:ex:collapse}, the zero start
+leads to a norm exceeding any prescribed $M$ in finite time.
+By continuous dependence a whole neighborhood of zero does the
+same. Full support gives this neighborhood positive probability.
+Thus $B_*$ is finite almost surely and has unbounded support.
+In fact no deterministic $\lambda>0$ can give
+\eqref{node:eq:common-rate} almost surely: choose a time when the
+zero start violates that inequality strictly in the ODE and use
+continuous dependence again. Both the certified exponent and the
+sufficient depth may depend on the draw.
+
+\subsection{Uniform Approximation During Training}
+
+Theorem~\ref{node:thm:finite-transfer} gives qualitative agreement
+throughout training. For squared loss we can quantify the error
+even for rough initial curves. The key is to compare how much each
+weight has moved since initialization.
+
+\begin{proposition}[Uniform approximation by cell averages]
+\label{node:prop:approximation}
+Assume $B_*<\infty$ and initialize by \eqref{node:eq:averages}.
+Write $W_s^{(N)}:=(A_s^{(N)}-A_0^{(N)})-(A_s-A_0)$.
+For all sufficiently large $N$,
+\begin{equation}\label{node:eq:strong-transfer}
+ \sup_{s\ge0}\big(\|P_s^{(N)}-P_s\|_{\F}
+   +\|W_s^{(N)}\|_{\Hcal}\big)\le C/N,
+\end{equation}
+where $C$ is independent of $N$. If $A_0\in H^1$, then also
+$\sup_{s\ge0}\|A_s^{(N)}-A_s\|_{\Hcal}=O(N^{-1})$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Averaging matches the first-order term of the ODE on each cell.
+The remaining local errors sum to $O(1/N)$ by Cauchy--Schwarz.
+The endpoint error obeys a damped linear equation forced by the
+difference of the two training metrics times the ODE residual.
+Theorem~\ref{thm:resnet-conditional} bounds the damping below
+and makes the residual integrable. Gronwall's inequality then
+controls the update error uniformly in time
+(Appendix~\ref{node:sec:finite-depth}).
+\end{proof}
+
+\paragraph{Layerwise noise.}
+Independently of the initial curve, draw i.i.d.\ centered matrices
+$Z_k$ of finite second moment. Add $Z_k$ to the $k$th cell
+average at every depth $N\ge k$. This noise converges weakly
+to zero almost surely. Its cost
+in \eqref{node:eq:deep-bound} is exactly
+$\eta^2=\mathbb E\|Z_1\|_{\F}^2$. With fresh draws at each depth
+the probability of exact fitting still tends to one
+(Corollary~\ref{node:cor:finite-random}). With noise alone the weak
+limit is zero. For the rotation in Example~\ref{node:ex:collapse}
+this limit fails, so the transfer theorem gives no guarantee.

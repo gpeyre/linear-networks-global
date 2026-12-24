@@ -1,0 +1,37 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{icml2026}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5> rsfs5 <6.5-8> rsfs7 <8-> rsfs10}{}
+\usepackage{enumitem,longtable,tabularx,needspace,placeins,xfrac,xurl}
+\usepackage{macros}
+\input{notation}
+\usepackage{bookmark}
+\icmltitlerunning{Training Linear Residual Networks and Neural ODEs}
+\begin{document}
+\twocolumn[
+\icmltitle{Training Linear Residual Networks and Neural ODEs}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{Linear neural ODEs, gradient flow, residual networks, random initialization}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\setcounter{section}{3}
+\def\ndstandalone{1}
+\input{sections/resnets}
+\input{section}
+\bibliographystyle{icml2026}
+
+\bibliography{references,nodes}
+\clearpage
+\appendix
+\onecolumn
+\input{appendices}
+\end{document}

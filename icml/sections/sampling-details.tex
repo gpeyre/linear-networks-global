@@ -1,0 +1,59 @@
+\subsection{Sampling: rank, accuracy and numerical comparison}
+\label{sec:sampling}\label{sec:finite-width}
+In Proposition~\ref{cor:finite-width} the subgaussian norm is
+$\|Z\|_{\psi_2}:=\inf\{c>0:\mathbb E\exp(Z^2/c^2)\le2\}$.
+Standard Gaussian sampling has dimension-independent $K$.
+We write $\widetilde\Delta_0:=\ell(\tSvu_0)-\ell_\star$
+for the population loss gap. Unlike $g$, the sharper constant $h$
+also depends on a predictor margin, whose transfer can require
+control of the initial loss (Corollary~\ref{cor:sampled-margin}).
+
+\begin{remark}[Width and initialization geometry]\label{rem:rank-adaptive-width}
+The condition $\gap{\tSigma_0}>0$ forces $r_0\ge\min(d_u,d_v)$,
+and this minimum is attainable. If $d_u\le d_v$, take
+$\tSigma_0=\diag(2\sigma^2\Id_{d_u},0_{d_v})$, $\sigma>0$:
+then $r_0=d_u$ and $\gap{\tSigma_0}=2\sigma^2$.
+With Gaussian sampling, Proposition~\ref{cor:finite-width} gives width proportional to
+$\varepsilon^{-2}(d_u+\log(2/\delta))$ and rate $4(1-\varepsilon)\kappa\sigma^2$, the same as for full-rank
+population covariance $\sigma^2\Id_m$. Here every $v_i$ starts at zero,
+so $\Svu_0=0$ and $\Delta_0=\widetilde\Delta_0$ exactly.
+Exchanging the blocks gives dependence on $\min(d_u,d_v)$ in general.
+This improvement changes the initialization: for the full-rank white law,
+$r_0=m$. Its empirical support gap can vanish at small width even though its
+population support gap is positive (Example~\ref{ex:white-small-width}).
+\end{remark}
+
+For the sampling scheme in Proposition~\ref{cor:finite-width}, the prefactor is
+the empirical initial loss gap $\Delta_0$, which need not equal the population
+loss gap $\widetilde\Delta_0$. Controlling it is a separate
+accuracy requirement: for isotropic Gaussian sampling and the standard quadratic loss,
+the expected excess initial error is $\sigma^4d_ud_v/(2n)$
+(Proposition~\ref{prop:gaussian}). Theorem~\ref{thm:sampling-budgets}
+gives a separate accuracy budget and a deterministic loss envelope.
+For population variance $\sigma^2 \Id_m$ and $\varepsilon=1/2$,
+the certified exponent is $2\kappa\sigma^2$.
+
+\paragraph{Numerical comparison.}
+Figure~\ref{fig:bures-convergence-triptych} distinguishes changing the
+population scale, reducing one pair of variances, and resampling the
+population law. At $g=0$ the imbalance estimate alone is silent;
+even trace and initial loss together do not ensure a uniform rate
+(Example~\ref{ex:slow}). Appendix~\ref{app:smooth-lasso} repeats the
+experiment with a smoothed Lasso penalty.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{bures_convergence_triptych.pdf}
+\caption{Quadratic loss, whitened input, random teacher and
+$(d_u,d_v)=(16,9)$.
+\textbf{(a)} For $\Sigma_0=\alpha\Id_m$, dashed lines show the known
+imbalance exponent $4\alpha\kappa$; dotted lines use the determinant
+comparison in Remark~\ref{rem:coarse-rate} with $M=2\norm{\Svu_\star}_{\F}$.
+\textbf{(b)} Starting from identity, replace one diagonal entry of each
+hidden block by $r\in[0,1]$. Then $g=2r$; the dashed line shows the
+reference rate at $r=1$ only.
+\textbf{(c)} Population flow from $\Id_m$ and independent Gaussian
+samples at widths $32,128,512,2048$, five trials per width.}
+\label{fig:bures-convergence-triptych}\label{fig:bures-scale-sweep}
+\label{fig:perturb-scale-sweep}\label{fig:bures-finite-width-comparison}
+\end{figure}

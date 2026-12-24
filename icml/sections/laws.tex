@@ -1,0 +1,77 @@
+\subsection{The Covariance Form of Imbalance}
+\label{sec:laws}\label{sec:conservation-hyperbolic}
+
+Euclidean gradient flow in $(X,Y)$ is the flow of $n\cL$ in $(U,V)$.
+With $E_t:=\nabla\ell(S_t)$, it reads
+\begin{equation}\label{eq:mean-field-gradient-flow}
+ \dot U_t=-E_t^\top V_t,\qquad \dot V_t=-E_t U_t.
+\end{equation}
+The covariance in Section~\ref{sec:model} is the stacked Gram matrix
+of \citet{TarmounFrancaHaeffeleVidal2021}, up to scaling and block order.
+Set $J:=\diag(\Id_{d_u},-\Id_{d_v})$,
+$G_E:=\left(\begin{smallmatrix}0&E^\top\\E&0\end{smallmatrix}\right)$,
+$G(S):=G_{\nabla\ell(S)}$ and $G_t:=G(S_t)$.
+The identity $G_tJ+JG_t=0$ gives the classical Gram invariant
+\citep{DuHuLee2018,MarcotteGribonvalPeyre2023} and its covariance version.
+
+\begin{proposition}[Standard covariance lift]
+\label{prop:covariance-closure-laws}
+Along \eqref{eq:mean-field-gradient-flow},
+$\imb:=X^\top X-Y^\top Y=W^\top JW/n$ is constant and
+\begin{equation}\label{eq:bures-G}
+ \dot\Sigma_t=-G_t\Sigma_t-\Sigma_tG_t.
+\end{equation}
+The signed spectrum of $J\Sigma_t$ is constant, equivalently so are
+$\mathcal H_k(\Sigma_t):=\tr((J\Sigma_t)^k)$ for $1\le k\le m$.
+\end{proposition}
+
+Indeed, $W_t=\Phi_t W_0$ with $\dot\Phi_t=-G_t\Phi_t$, $\Phi_0=\Id$,
+and
+\begin{equation}\label{eq:orbit}
+ \Phi_t^\top J\Phi_t=J,\qquad \Sigma_t=\Phi_t\Sigma_0\Phi_t^\top.
+\end{equation}
+The nonzero spectra of $\imb$ and $J\Sigma$ coincide by the $AB,BA$
+identity. Equation~\eqref{eq:bures-G} is the Bures gradient flow
+\citep{Takatsu2011,BhatiaJainLim2019} of $F(\Sigma):=\ell(\Svu)$
+since its symmetric gradient is $G(\Svu)/2$. The equation is meaningful
+at every width and for any population second moment.
+Appendices~\ref{app:mean-field} and~\ref{app:law-counting} give the
+Wasserstein formulation and local completeness of the spectral laws at
+regular positive covariances. Special spectra allow further reductions
+(Appendix~\ref{app:intrinsic}).
+
+\begin{definition}[Imbalance in covariance coordinates]
+\label{def:support-gap}
+For $\Sigma\succeq0$ we call the numbers $a_+(\Sigma)$,
+$a_-(\Sigma)$ in \eqref{eq:margins} the support margins and their
+sum $g(\Sigma)$ the effective imbalance.
+\end{definition}
+If $\lambda_1\le\cdots\le\lambda_m$ are the eigenvalues of
+$\Sigma^{1/2}J\Sigma^{1/2}$, zeros included, then
+\begin{equation}\label{eq:gap-spectrum}
+ \aplus{\Sigma}=\lambda_{d_v+1},\qquad
+ \aminus{\Sigma}=-\lambda_{d_v}.
+\end{equation}
+Equivalently, writing $\lambda_j^\downarrow$ in decreasing order,
+$a_+=[\lambda_{d_u}^\downarrow(\imb)]_+$ and
+$a_-=[\lambda_{d_v}^\downarrow(-\imb)]_+$, where
+$[x]_+:=\max(x,0)$ and missing indices give zero.
+Thus $g$ is precisely the effective imbalance of
+\citet{MinTarmounVidalMallada2021}. The interval definition makes its monotonicity under
+positive semidefinite order immediate. Appendix~\ref{app:covariance-laws}
+proves \eqref{eq:gap-spectrum} also at singular covariances.
+
+\begin{proposition}[Imbalance bounds]\label{lem:margins}
+Along \eqref{eq:bures-G}, both margins are constant and
+\[
+  \Suu_t\succeq\aplus{\Sigma_0}\Id_{d_u},\qquad
+  \Svv_t\succeq\aminus{\Sigma_0}\Id_{d_v}.
+\]
+\end{proposition}
+This follows by transporting $\Sigma_0\mp aJ$ by \eqref{eq:orbit}.
+The margins use the full covariance: for
+$\Sigma=\left(\begin{smallmatrix}1&r\\r&1\end{smallmatrix}\right)$,
+$|r|\le1$, both equal $\sqrt{1-r^2}$ although both variances are one.
+
+Figure~\ref{fig:gaussian-w2-cone-geometry} in Appendix~\ref{app:gf}
+illustrates the resulting scalar trajectories.

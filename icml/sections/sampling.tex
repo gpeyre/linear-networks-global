@@ -1,0 +1,28 @@
+\paragraph{Sampling a reference covariance.}
+How many neurons retain a prescribed fraction of the exponent in
+\eqref{eq:shallow-main}? Let the columns of $W_0$ be independent
+copies of $\tSigma_0^{1/2}\xi$, where $\mathbb E[\xi\xi^\top]=I_m$
+and $\sup_{\|z\|=1}\|\langle z,\xi\rangle\|_{\psi_2}\le K$
+(subgaussian sampling). Put $r_0:=\rankop\tSigma_0$.
+
+\begin{proposition}[Transfer of the imbalance rate]
+\label{cor:finite-width}\label{thm:finite-width}
+Under Assumption~\ref{ass:loss}, let $g(\tSigma_0)>0$ and
+$\varepsilon,\delta\in(0,1)$. For a universal $C$, if
+\begin{equation}\label{eq:width}
+ n\ge CK^4\varepsilon^{-2}(r_0+\log(2/\delta)),
+\end{equation}
+then with probability at least $1-\delta$,
+$g(\Sigma_0)\ge(1-\varepsilon)g(\tSigma_0)$.
+Thus \eqref{eq:shallow-main} holds with this lower bound, and
+the factors converge to an optimal pair.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Whiten on the range of $\tSigma_0$. Subgaussian concentration
+\citep{Vershynin2018} gives $\Sigma_0\succeq(1-\varepsilon)\tSigma_0$.
+Both inequalities in \eqref{eq:margins} transfer by scaling.
+The initial loss is empirical; controlling it separately can require
+more samples (Appendix~\ref{app:sampling}).
+\end{proof}
+A small-step version holds for gradient descent on the two
+factors (Theorem~\ref{thm:gd}, Appendix~\ref{app:gd}).

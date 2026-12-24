@@ -1,0 +1,183 @@
+\section{Loss levels and a sharp capture threshold}\label{node:sec:unrestricted}
+\label{node:sec:partial}
+
+How small must the loss be to guarantee convergence from the
+current control? The distance to the singular set only sees the
+smallest target singular value. Orientation forces two directions
+to be lost before a trajectory can fail. The argument in this
+section and the next works for every $L^2$ initialization.
+
+\subsection{Stationary subsequences and the residual}
+
+\begin{theorem}[Quantized limiting loss without balancedness]
+\label{node:thm:loss-quantization}
+For every $A_0\in\Hcal$, there are times $s_j\to\infty$ and an
+orthogonal projector $\Pi$ commuting with $T^\top T$ such that
+$P_{s_j}\to T\Pi$. Consequently,
+\begin{equation}\label{node:eq:quantized-loss}
+ \Delta_\infty:=\lim_{s\to\infty}\Delta_s
+ =\frac12\norm{T(I_d-\Pi)}_{\F}^2
+ \in\left\{\frac12\sum_{i\in I}\sigma_i(T)^2:
+              I\subseteq\{1,\ldots,d\}\right\}.
+\end{equation}
+If this value is zero, the controls converge exponentially as in
+Corollary~\ref{node:prop:hitting}. Otherwise it is a positive member of
+this finite set. The theorem does not assert convergence of the entire
+endpoint trajectory.
+\end{theorem}
+\begin{proof}
+Write $v_s:=\norm{\partial_s A_s}_{\Hcal}$ and
+$N(P)^2:=\norm{P^\top(P-T)}_{\F}^2+
+               \norm{(P-T)P^\top}_{\F}^2$.
+The energy identity gives $\int_0^\infty v_s^2\,\dd s\le\Delta_0$ and
+$R(A_s)\le R(A_0)+\sqrt{s\Delta_0}$. Thus
+\[
+ \int_0^\infty\frac{\dd s}{1+R(A_s)^2}=\infty,\qquad
+ \int_0^\infty\frac{N(P_s)^2}{1+R(A_s)^2}\,\dd s<\infty,
+\]
+where the second assertion follows from Lemma~\ref{node:lem:two-sided}.
+Choose $s_j\to\infty$ with $N(P_{s_j})\to0$.
+Squared-loss sublevels are bounded, so a subsequence converges to
+$\bar P$ with $\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
+
+For a rank-$r$ SVD $\bar P=U_r D_r V_r^\top$, these identities imply
+$TV_r=U_rD_r$ and $T^\top U_r=V_rD_r$.
+Hence $\Pi:=V_rV_r^\top$ commutes with $T^\top T$ and
+$\bar P=T\Pi$. The case $\bar P=0$ uses $\Pi=0$.
+Continuity of the loss and its monotonicity prove
+\eqref{node:eq:quantized-loss}; the zero case is
+Corollary~\ref{node:prop:hitting}.
+\end{proof}
+
+
+The relevant stationary sets need not be discrete, even though
+their loss values are. We use the following notation.
+\[
+ \mathscr Q_T:=
+ \left\{\tfrac12\sum_{i\in I}\beta_i^2:I\subseteq\{1,\ldots,d\}\right\},
+ \qquad
+ \mathscr S_a:=
+ \{T\Pi:\Pi^2=\Pi=\Pi^\top,\ [\Pi,T^\top T]=0,\ \ell(T\Pi)=a\}.
+\]
+Each $\mathscr S_a$ is a finite disjoint union of compact connected
+manifolds: for each distinct target singular value, choose the rank
+of $\Pi$ on its eigenspace, then vary that subspace in its real
+Grassmannian. Distinct choices give disjoint components, even if
+different choices have the same loss.
+
+\begin{lemma}[Stationarity residual controls distance]
+\label{node:lem:stationary-error}
+Fix $a\in\mathscr Q_T$ and an endpoint norm bound. For some
+$\varepsilon,C>0$, every matrix $P$ in this bounded set with
+$|\ell(P)-a|<\varepsilon$ satisfies
+\begin{equation}\label{node:eq:stationary-error}
+ \dist(P,\mathscr S_a)\le C N(P),\qquad
+ |\ell(P)-a|\le C N(P).
+\end{equation}
+Distances are Frobenius distances. The assertion includes singular
+matrices and repeated target singular values.
+\end{lemma}
+\begin{proof}
+Let
+$\mathscr R(P):=(P^\top(P-T),(P-T)P^\top)$, so
+$N(P)=\norm{\mathscr R(P)}$ in the product Frobenius norm.
+At a stationary matrix, choose singular coordinates with
+$\bar P=\diag(D,0)$ and $T=\diag(D,B)$, where
+$D=\diag(\alpha_i)$ and $B=\diag(\beta_j)$ are positive diagonal.
+For a variation $H=\left(\begin{smallmatrix}X&Y\\Z&S\end{smallmatrix}\right)$,
+\[
+ D\mathscr R(\bar P)[H]
+ =
+ \left(
+ \begin{pmatrix}DX&DY-Z^\top B\\0&-S^\top B\end{pmatrix},
+ \begin{pmatrix}XD&0\\ZD-BY^\top&-BS^\top\end{pmatrix}
+ \right).
+\]
+Its kernel has $X=S=0$ and, for each retained--missing pair,
+$\alpha_iY_{ij}=\beta_j Z_{ji}$ and
+$\alpha_i Z_{ji}=\beta_jY_{ij}$. Thus $Y_{ij}=Z_{ji}$ is free
+exactly when $\alpha_i=\beta_j$; all other entries vanish.
+These are precisely the tangent directions to the stationary
+component. For rank zero or full rank the same calculation has
+trivial kernel, omitting the empty blocks.
+
+Consequently the residual derivative is uniformly injective on
+the normal bundle of each compact component. In a tubular
+neighborhood write $P=\bar P+H$ with $H$ normal at its nearest
+point $\bar P$. Taylor expansion gives
+$N(P)\ge c\norm H_{\F}-C\norm H_{\F}^2$.
+This proves the first inequality locally. Choose the loss band to
+exclude all other critical values. On its compact closure away
+from these neighborhoods, $N$ is bounded below by a positive
+constant. This proves the distance bound on the whole band.
+Since $\ell$ is Lipschitz on bounded sets and equals $a$ on
+$\mathscr S_a$, the loss bound follows.
+\end{proof}
+
+
+\subsection{Orientation rules out the loss of just one mode}
+
+At a corank-one stationary matrix the first-order loss variation
+points in the direction detected by the determinant. This gives
+a one-sided quadratic bound without a separate rank-manifold
+Hessian calculation.
+
+\begin{theorem}[Exclusion of corank-one collapse]
+\label{node:thm:corank-one-exclusion}
+For every $A_0\in\Hcal$, a positive limiting loss $a$ is possible
+only if $\mathscr S_a$ contains a matrix of corank at least two.
+Moreover, $P_s$ cannot approach a corank-one stationary component,
+even if it shares its loss with other ranks.
+\end{theorem}
+\begin{proof}
+Suppose instead that all of $\mathscr S_a$ has corank one, or
+that the endpoint approaches a corank-one component. In either
+case a nearest $\bar P\in\mathscr S_a$ has corank one for all
+late times. In oriented singular coordinates write
+$T=\diag(D,\beta)$ and $\bar P=\diag(D,0)$, with $D$ positive
+diagonal and $\beta>0$. For $H=P_s-\bar P$,
+\[
+ 0<\det P_s=(\det D)H_{dd}+O(\norm H_{\F}^2),\qquad
+ u_s:=\Delta_s-a=-\beta H_{dd}+\tfrac12\norm H_{\F}^2 .
+\]
+The remainder bound is uniform on the bounded endpoint sublevel,
+and $\det D$ is bounded away from zero. By
+Lemma~\ref{node:lem:stationary-error} and \eqref{node:eq:two-sided},
+\[
+ 0<u_s\le C\norm H_{\F}^2\le C N(P_s)^2
+ \le C(1+R(A_s)^2)v_s^2 .
+\]
+The gap is strictly positive by Proposition~\ref{node:prop:flow}.
+Lemma~\ref{node:lem:weighted-gap-capture} now gives finite length on
+the tail, hence a finite limit. This is impossible at positive
+loss by Theorem~\ref{thm:resnet-conditional} at $N=\infty$.
+\end{proof}
+
+\begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}
+For $d\ge2$ and arbitrary $A_0\in\Hcal$, if at any finite time
+\begin{equation}\label{node:eq:two-mode-capture}
+ \Delta_s\le a_2:=\tfrac12(\beta_1^2+\beta_2^2),
+\end{equation}
+then training converges strongly to an exact fit, eventually
+exponentially. For each fixed $T$, smooth failing controls exist
+with initial loss arbitrarily close to $a_2$ from above.
+\end{corollary}
+\begin{proof}
+A failure would have $\Delta_s>\Delta_\infty\ge a_2$ by the
+two preceding theorems. Use Corollary~\ref{node:prop:hitting} for the rate.
+
+For sharpness take an oriented SVD $T=U\diag(\beta_i)V^\top$,
+and let $J$ flip the first two signs. Choose a smooth path
+$O(t)\in\SO(d)$ from $V$ to $UJ$. The isometry
+\[
+ A(t)=O'(t)O(t)^\top+O(t)D(t)O(t)^\top
+\]
+takes $\Phi(D)$ to $UJ\Phi(D)V^\top$ and intertwines training
+for the diagonal target $J\diag(\beta_i)$ with training for $T$.
+Start $D$ constant diagonal with endpoint
+$\diag(h_1,h_2,\beta_3,\ldots,\beta_d)$, $h_i>0$.
+This class is invariant: the first two entries of the endpoint
+obey $\dot h_i=-h_i^2(h_i+\beta_i)$ and decrease to zero; all
+other entries are fixed. The limiting loss is $a_2$ and the
+initial excess is $\sum_{i=1}^2(\beta_i h_i+h_i^2/2)$.
+\end{proof}

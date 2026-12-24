@@ -1,0 +1,356 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.98in,bottom=0.96in,headheight=23pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=0.93]{sourcesanspro}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{1C2835}
+\definecolor{accent}{HTML}{006458}
+\definecolor{link}{HTML}{165BA1}
+\definecolor{quiet}{HTML}{46596B}
+\definecolor{rulegray}{HTML}{B8C6C9}
+\hypersetup{colorlinks=true,urlcolor=link,filecolor=link,linkcolor=link,
+ pdftitle={Revision report: training linear networks},
+ pdfsubject={Changes from the ICLR manuscript to the ICML draft},
+ pdfauthor={Manuscript revision notes},pdfdisplaydoctitle=true,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}LINEAR NETWORKS\quad\textcolor{quiet}{/}\quad REVISION REPORT}
+\fancyhead[R]{\sffamily\small\color{quiet}ICLR source \quad$\longrightarrow$\quad ICML draft}
+\fancyfoot[L]{\sffamily\small\color{quiet}Author notes \enspace / \enspace \hyperlink{overview}{Return to the change map}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage\quad\textcolor{quiet}{/}\quad\pageref*{endnote}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus .6pt minus .4pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.19}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ic}[2]{\href{paper.pdf\##1}{#2}}
+\newcommand{\old}[2]{\href{../paper/paper.pdf\##1}{#2}}
+\newcommand{\ithm}[2]{\ic{theorem.#1}{#2~#1}}
+\newcommand{\othm}[2]{\old{theorem.#1}{#2~#1}}
+\newcommand{\pagehead}[4]{\hypertarget{#1}{}\pdfbookmark[1]{#3}{toc-#1}%
+  {\sffamily\bfseries\small\color{accent}#2\par}
+  {\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}#3\par}
+  {\large\color{quiet}#4\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak\vspace{-1pt}}
+\newcommand{\where}[1]{\par\addvspace{3pt}{\small\sffamily\color{quiet}#1\par}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\closer}[1]{\par\vfill{\color{rulegray}\hrule}\smallskip{\sffamily\color{quiet}#1\par}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\mn}{\lambda_{\min}}
+\newcommand{\mx}{\lambda_{\max}}
+\newcommand{\D}{\mathsf D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bref}[2]{\hyperlink{#1}{\textsf{#2}}}
+\begin{document}
+\color{ink}
+\pagehead{overview}{01 \quad EXECUTIVE SUMMARY}{What changed in the ICML draft}
+{The two-factor convergence rate is now the starting point. The main new argument controls the drift of Gram imbalance under heavy-ball flow.}
+
+{\small\key{Original:} \old{Doc-Start}{Global Exponential Convergence of Two-Layer Linear Network Training}\\
+\key{Revised:} \ic{Doc-Start}{Training Linear Networks Beyond Two-Factor Gradient Flow: Sampling, Residual Depth, and Momentum}}
+
+This report separates prior literature, results carried over from the ICLR manuscript, and additions to the ICML draft. In particular, changing from particle coordinates to covariances does not give a new two-factor rate. The new heavy-ball theorem instead uses the classical rate's conditioning quantity in a setting where it is no longer constant.
+
+\sub{Change map}
+{\small
+\begin{tabularx}{\linewidth}{@{}P{.195\linewidth}P{.205\linewidth}Y@{}}
+\toprule
+\key{ICLR manuscript}&\key{ICML draft}&\key{What changed}\\
+\midrule
+\old{section.1}{Introduction} & \ic{section.1}{Introduction} & Prior results are named before the contributions. \bref{reviews}{Report p.~2}\\[3pt]
+\othm{2.1}{Prop.}, \othm{3.1}{Thm.} & \ithm{2.2}{Prop.}, \ithm{2.5}{Thm.} & Known covariance lift and rate; restored the sharper predictor margin. \bref{baseline}{p.~3}\\[3pt]
+\othm{3.4}{Cor.} & \ithm{3.1}{Cor.}, \ithm{C.12}{Cor.} & Retained rank-dependent sampling and extended the comparison to a shared loss sublevel. \bref{sampling}{p.~4}\\[3pt]
+\othm{3.6}{Thm.} & \ithm{3.3}{Thm.} & Replaced transported-signature estimates with direct control of Gram drift and factor length. \bref{gd}{p.~5}\\[3pt]
+\othm{4.1}{Thm.}, \othm{4.2}{Thm.} & \ithm{4.1}{Thm.}, \ithm{4.2}{Thm.}, \ithm{4.3}{Cor.} & Global existence, weaker block assumptions and an sufficient test at initialization. \bref{depth}{p.~6}\\[3pt]
+No counterpart & \ithm{5.2}{Thm.}, \ithm{C.27}{Cor.} & High damping suffices at any fixed positive effective imbalance, also after sampling. \bref{inertia}{p.~7}\\[3pt]
+\othm{5.2}{Thm.}, \othm{5.3}{Cor.} & \ithm{5.3}{Thm.}, \ithm{5.4}{Cor.} & Kept the fixed-damping test. Its upper damping limit does not apply to the new theorem. \bref{proof}{p.~8}\\[3pt]
+\old{page.1}{ICLR layout} & \ic{page.1}{ICML layout} & Anonymous two-column body, linked proofs, all six figures retained. \bref{checks}{p.~9}\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Where to start a technical review}
+Read \ithm{5.2}{Theorem} on page 7 of the revised paper with its \ic{page.26}{proof on page 26}. Then check the propagation argument in \ithm{4.3}{Corollary}. These are the changes most consequential for the scope of the paper. \emph{New} in this report means new to this manuscript, not a claim of priority over all published work.
+
+\closer{Blue references open the corresponding PDF destinations or web sources. Keep this report next to \texttt{icml/paper.pdf} and retain the sibling \texttt{paper/} directory for the original links. Some browser viewers block links between local PDFs.}
+
+\newpage
+\pagehead{reviews}{02 \quad POSITIONING AND PRIOR WORK}{How the reviews changed the argument}
+{The abstract, the opening paragraphs, the contribution list and the theorem statements now draw the same boundary between background and extensions.}
+
+\where{Sources: \href{https://openreview.net/forum?id=1COkhqmHNN}{OpenReview discussion} and the review archive in \texttt{paper/iclr-review/}. The points below are paraphrases.}
+
+\sub{Reviewer 8YXk: rate overlap and the value of the extensions}
+The reviewer identified the support gap with effective imbalance and noted that a sharper regression bound was available. Section 2 now shows the equivalence in the same time units, then adds the missing margin. It also credits the earlier stacked-matrix analysis. For residual depth, the revision gives a test before training instead of requiring a bound along an unknown trajectory in every application. For momentum, the new result covers positive imbalance at ordinary initialization scales by increasing damping. It does not assert acceleration.
+
+\sub{Reviewer BVHf: distinguish the argument from the framework}
+The PL flow rate is stated as prior work. For descent, the local PL and smoothness calculation is credited to Xu et al.; the revised proof explains how to keep control without strong convexity. The conformal phase law is described as a specialization of known mechanics. Neither the two-factor rate nor the heavy-ball proof requires a limit in width. The distributional interpretation and the counting of covariance laws remain in \ic{appendix.B}{Appendix B} and \ic{appendix.F}{Appendix F}.
+
+\sub{Reviewer pzdj: make the comparison visible where it matters}
+The old sequence of variants of the two-factor theorem is replaced by one attributed statement and a rate comparison. The revised text specifies the symmetric gradient $\nabla_\Sigma F=G(\Sigma^{vu})/2$, defines a residual block as two factors plus a skip connection, and explains exactly which two diagonal entries change in the conditioning experiment.
+
+\sub{What was and was not previously cited}
+{\small
+\begin{tabularx}{\linewidth}{@{}P{.267\linewidth}P{.206\linewidth}Y@{}}
+\toprule
+\key{Source}&\key{Original status}&\key{Use in this revision}\\
+\midrule
+\href{https://proceedings.mlr.press/v139/tarmoun21a.html}{Tarmoun et al. (2021)} & Cited & Credits the stacked covariance and distinguishes the special Riccati reduction.\\[2pt]
+\href{https://proceedings.mlr.press/v139/min21c.html}{Min et al. (2021)} and \href{https://arxiv.org/abs/2105.06351v2}{2022 extension}& Both absent & Theorem 1 for regression; Lemma 8, Proposition 1 and Theorem 3 for the margin improvement.\\[2pt]
+\href{https://proceedings.mlr.press/v202/min23d.html}{Min et al. (2023)} & In BibTeX, uncited & Theorem 1(i) is the same PL-only rate. Lemma 3 fixes the spectral normalization.\\[2pt]
+\href{https://proceedings.mlr.press/v206/xu23c.html}{Xu et al. (2023)} and \href{https://arxiv.org/abs/2505.11664}{Xu et al. (2025)} & 2023 cited; 2025 absent & Separates finite-width regression from the later local and global descent results under strong convexity.\\
+\bottomrule
+\end{tabularx}}
+
+\key{Momentum references added.}
+\href{https://arxiv.org/abs/1903.04100}{Fran\c ca et al. (2020)} give the conformal symplectic context;
+\href{https://doi.org/10.1007/s10898-022-01164-w}{Apidopoulos et al. (2022)} analyze heavy-ball flow under PL on the optimized variable. Here only the predictor loss is assumed PL.
+\href{https://openreview.net/forum?id=q8qLAbQBupm}{Kunin et al. (2021)} and
+\href{https://proceedings.mlr.press/v235/marcotte24a.html}{Marcotte et al. (2024)} provide the context for broken and exact conservation laws.
+
+\closer{See the revised \ic{section.1}{introduction}, \ic{subsection.2.3}{rate comparison} and \ic{subsection.C.5}{discrete proof}. The report distinguishes the omission of a citation from the omission of an entry in the bibliography.}
+
+\newpage
+\pagehead{baseline}{03 \quad TWO-FACTOR THEORY}{The baseline rate and the missing margin}
+{The original support-gap exponent is exactly the known imbalance exponent. The revised statement also covers trajectories kept away from rank loss by the predictor loss.}
+\where{\othm{3.1}{Old Theorem} (p.~4) \quad$\longrightarrow$\quad \ithm{2.5}{Theorem} (p.~3), \ithm{C.4}{Lemma} and \ithm{C.5}{Proposition} (pp.~14--16).}
+
+\sub{First put the models in the same time units}
+Write $X=U/\sqrt n$, $Y=V/\sqrt n$, $S=YX^\top$ and $Z=(X^\top,Y^\top)^\top$. With $\Sigma=ZZ^\top$ and $J=\operatorname{diag}(I_{d_u},-I_{d_v})$, the invariant is
+\[
+  \D=Z^\top JZ=X^\top X-Y^\top Y.
+\]
+Gradient flow on $n\ell(VU^\top/n)$ in $(U,V)$ is ordinary gradient flow on $\ell(YX^\top)$ in $(X,Y)$. The nonzero spectra of $\D$ and $J\Sigma$ coincide. Thus the original two support margins are $p_+=[\lambda_{d_u}^{\downarrow}(\D)]_+$ and $p_-=[\lambda_{d_v}^{\downarrow}(-\D)]_+$, with missing indices set to zero. Their sum $g=p_++p_-$ gives loss exponent $2\kappa g$ with $\|\nabla\ell\|_{\F}^2\ge 2\kappa(\ell-\ell_\star)$. Neither a new time scale nor a new exponent results from the lift.
+
+\sub{Then retain the singular-value information}
+Set $b_\pm=[\mx(\pm\D)]_+$. On the initial loss sublevel let $\nu_i$ bound $\sigma_{d_i}(S)$ from below, padding singular values by zeros. The revised mobility bound is
+\[
+ H(x,y,z)=\frac{x-y+\sqrt{(x+y)^2+4z^2}}2,\qquad
+ h=H(p_+,b_-,\nu_u)+H(p_-,b_+,\nu_v).
+\]
+The two hidden minimum eigenvalues sum to at least $h$. Consequently $\Delta_t:=\ell(S_t)-\ell_\star\le\Delta_0 e^{-2\kappa ht}$. Zero margins recover $g$. For scalar $\ell(S)=(S-1)^2/2$ and $X_0=Y_0=1/\sqrt2$, imbalance vanishes, but the sublevel is $[1/2,3/2]$ and $h=1$. The old test was silent on this example.
+
+\sub{What the generality claim means}
+For the flow alone, a bounded-below $C^1$ PL loss suffices along every maximal solution. The proof uses local existence, integrated dissipation and continuation; it does not claim uniqueness at this regularity. Global smoothness remains in the sampling error, discrete, residual and inertial statements. For regression, the design is restricted to its active input space and imbalance is recomputed there. With $C_z=R\Lambda R^\top$, $\Lambda\succ0$, this recovers the 2022 exponent $2\mn(\Lambda)h$, including rank-deficient designs and a nonzero least-squares residual.
+
+\closer{\key{Normalization check.} The \ic{page.15}{note on p.~15} explains the apparent missing factor $1/2$ in \href{https://proceedings.mlr.press/v202/min23d/min23d.pdf\#page=19}{Min et al. (2023), Eqs.~(12) and (F.3)}. Their proof includes it. At $X_0=1$, $Y_0=0$ for the scalar loss above, $-\dot\Delta_0/\Delta_0=2$, ruling out exponent 4 with prefactor one. Their PL-only conclusion is unaffected.}
+
+\newpage
+\pagehead{sampling}{04 \quad FINITE WIDTH}{What random initialization preserves}
+{Sampling can preserve a convergence exponent without matching the initial loss. The revision distinguishes these goals and adds a transfer result for the stronger margin.}
+\where{\othm{3.4}{Old Corollary} (p.~5) \quad$\longrightarrow$\quad \ithm{3.1}{Corollary} (p.~4), \ithm{C.12}{Corollary} (p.~19) and \ithm{C.14}{Theorem} (p.~20).}
+
+\sub{Retained from the original: relative control on the support}
+Let $\widetilde\Sigma_0$ be a reference second moment of rank $r_0$. Sample neurons independently as $w_i=\widetilde\Sigma_0^{1/2}\xi_i$, with $\mathbb E[\xi_i\xi_i^\top]=I$ and uniformly bounded one-dimensional subgaussian norm $K$. Write $\Sigma_0=n^{-1}\sum_iw_iw_i^\top$. With a universal constant $C$, the width condition
+\[
+ n\ge CK^4\varepsilon^{-2}\big(r_0+\log(2/\delta)\big)
+\]
+ensures $(1-\varepsilon)\widetilde\Sigma_0\preceq\Sigma_0\preceq(1+\varepsilon)\widetilde\Sigma_0$ with probability at least $1-\delta$. This uses standard covariance concentration on the range of the reference matrix. The lower inequality alone transfers the two supporting inequalities, giving $g(\Sigma_0)\ge(1-\varepsilon)g(\widetilde\Sigma_0)$.
+
+The dependence on $r_0$ is meaningful only with the initialization specified. For $d_u\le d_v$, taking $\widetilde\Sigma_0=\operatorname{diag}(2\sigma^2I_{d_u},0)$ gives $r_0=d_u$ and $g=2\sigma^2$. Both blocks white at variance $\sigma^2$ give the same $g$ but rank $d_u+d_v$. The former saves width by changing the law: all outgoing weights start at zero.
+
+\sub{Added in this revision: a common margin for both predictors}
+A relative covariance event does not place the two predictors on identical loss sublevels. First bound the empirical gap by $\overline\Delta$. For example, with $d_\wedge=\min(d_u,d_v)$, the two-sided event gives
+\[
+ \sqrt{\Delta_0}\le \sqrt{\widetilde\Delta_0}+
+       \varepsilon\|\widetilde\Sigma_0\|_{\op}\sqrt{Ld_\wedge/2}.
+\]
+Compute both $h$ and $\widetilde h$ using the \emph{same} predictor margins on $\ell-\ell_\star\le\overline\Delta$, choosing the bound to cover both gaps. With $\widetilde g=g(\widetilde\Sigma_0)$, the revised comparison reads
+\[
+ h\ \ge\ (1-\varepsilon)\widetilde g+
+          \frac{\widetilde h-\widetilde g}{1+\varepsilon}
+ \ \ge\ (1-\varepsilon)\widetilde h.
+\]
+The lower covariance inequality controls $p_\pm$; the upper one controls $b_\pm$. In the formula for $H$ on page 3, the margin term deteriorates as the outer radius grows. This explains why one-sided concentration no longer suffices for this proof.
+
+\sub{Consequences for choosing parameters}
+The same event gives deterministic bounds for a step chosen before sampling (\ithm{C.19}{Corollary}) and now also for damping chosen before sampling with zero velocities (\ithm{C.27}{Corollary}). The latter uses the imbalance bound, not a random estimate of the initial predictor margin.
+
+\closer{\key{What width does not buy automatically.} For independent white Gaussian factors and squared loss, the expected excess initial error is $\sigma^4d_ud_v/(2n)$ (\ithm{C.15}{Proposition}). A good exponent alone need not make this prefactor small.}
+
+\newpage
+\pagehead{gd}{05 \quad GRADIENT DESCENT}{A different global step calculation}
+{The algorithm has not changed. The new proof controls the accumulated change of the actual Gram imbalance and works with variable steps under a common ceiling.}
+\where{\othm{3.6}{Old Theorem} (p.~6) \quad$\longrightarrow$\quad \ithm{3.3}{Theorem} (pp.~4--5), \ithm{C.16}{Lemma} and \ithm{C.17}{Lemma} (pp.~20--21).}
+
+\sub{Keep the distinction between factor steps and covariance steps}
+With $E=\nabla\ell(YX^\top)$, the simultaneous updates are $X^+=X-\tau E^\top Y$, $Y^+=Y-\tau EX$. Writing $G=\left(\begin{smallmatrix}0&E^\top\\E&0\end{smallmatrix}\right)$, one obtains
+\[
+ \Sigma^+=\Sigma-\tau(G\Sigma+\Sigma G)+\tau^2G\Sigma G.
+\]
+The last term would disappear in an Euler step taken directly on the covariance. This distinction was already explicit in the original manuscript.
+
+\sub{Replace a transported-signature estimate by a sum of losses}
+Let $N^2=\|EX\|_{\F}^2+\|E^\top Y\|_{\F}^2$. The terms of order $\tau$ cancel in $\D^+-\D$. The remaining term has norm at most $\tau^2 N^2$. On a step satisfying the descent condition, $\Delta-\Delta^+\ge(1-\eta)\tau N^2$. Thus the total imbalance drift through any such prefix is at most $\tau_{\max}\Delta_0/(1-\eta)$. A drift of $\eta h/2$ costs at most $\eta h$ in the sum of hidden minimum eigenvalues.
+
+The second ingredient bounds the sum of factor displacements by telescoping the decrease of $\sqrt{\Delta_k}$. The proof does not need a bounded minimizer set. This is the precise departure from the global strong-convexity analysis of \href{https://arxiv.org/abs/2505.11664}{Xu et al. (2025)}. The local descent argument has a direct precedent in their Theorem 3.1.
+
+\sub{The revised certificate}
+For $0<\eta\le1/2$, define $K_0=\|X_0\|_{\op}^2+\|Y_0\|_{\op}^2$,
+$R_*^2=2\Delta_0/[\kappa h(1-\eta)^3]$ and $K_*=(\sqrt{K_0}+R_*)^2$. When $\Delta_0,h>0$, the theorem allows any steps bounded away from zero with
+\[
+ \tau_k\le\min\left\{\frac{\eta(1-\eta)h}{2\Delta_0},
+ \frac{2\eta}{\sqrt{2L\Delta_0}+(9/4)LK_*}\right\},
+ \qquad
+ \frac{\Delta_{k+1}}{\Delta_k}\le1-2\kappa\tau_k(1-\eta)^2h
+\]
+while $\Delta_k>0$. The old ceiling involved exponential factors in $\sqrt{\Delta_0/\kappa}/g$. The new one is algebraic and also permits $h>0$ when $g=0$.
+
+The original main theorem gave $q=1-\kappa\tau g/\sqrt2$ for a fixed step. Its appendix already allowed a rate budget. In the revised statement, taking $\eta$ small recovers an exponent close to $2\kappa h$ per unit of elapsed optimization time $\sum_{j<k}\tau_j$, at the cost of smaller steps. This does not imply a better rate per iteration for every choice of $\eta$.
+
+\closer{\key{Worked comparison.} For $\ell(S)=(S-1)^2/2$, $\Sigma_0=I_2$, $L=\kappa=1$, $g=h=2$ and $\Delta_0=1/2$, the original theorem gives $\tau_{\rm GD}\simeq0.000542$. The revised theorem with $\eta=1/4$ gives $\tau_*\simeq0.0331$. This compares sufficient bounds on one instance, not optimal steps or a uniform improvement over adaptive methods.}
+
+\newpage
+\pagehead{depth}{06 \quad RESIDUAL DEPTH}{Existence, convergence and a usable test}
+{An unbounded residual path can prevent convergence without causing finite-time blow-up. The new statements separate these questions.}
+\where{\othm{4.1}{Original Thm.} and \othm{4.2}{Thm.} (p.~7) \quad$\longrightarrow$\quad \ithm{4.1}{Thm.}, \ithm{4.2}{Thm.} and \ithm{4.3}{Cor.} (pp.~5--6).}
+
+\sub{Global existence no longer depends on a path hypothesis}
+At depth $S$, the endpoint is an ordered product of $I+\Sigma_s^{vu}/S$; at infinite depth it is the propagator of $x'=\Sigma_s^{vu}x$. Each residual block contains two trainable factors. Finite-depth rates use the gradient flow of $nS\ell(P_S)$, so the scale in training time is explicit.
+
+The previous continuum theorem assumed a global trajectory. Now \ithm{C.20}{Lemma} constructs it for every integrable positive semidefinite covariance profile. The endpoint and backpropagated gradient are locally Lipschitz on bounded $L^1$ sets by variation of constants. If $T(t)$ is the depth average of the covariance trace, dissipation gives
+\[
+ |\dot T|\le2\sqrt T\sqrt{-\dot\Delta},\qquad
+ \sqrt{T(t)}\le\sqrt{T(0)}+\sqrt{t\Delta_0}.
+\]
+This prevents finite-time escape. The right side can still grow with $t$.
+
+\sub{A positive average replaces positive definiteness everywhere}
+Write $\bar g$ for the average initial block imbalance. Individual blocks can now be singular or have zero imbalance. For $\bar g>0$ the two conditional estimates take the common form $\Delta_t\le\Delta_0\exp(-2\kappa\bar g\,p_B^2 t)$, with the original exponents retained:
+
+{\small
+\begin{tabularx}{\linewidth}{@{}P{.235\linewidth}Y P{.215\linewidth}@{}}
+\toprule
+\key{Depth}&\key{Sufficient path condition at every time}&\key{Propagation $p_B$}\\
+\midrule
+$S$ residual blocks & $\max_s\|\Sigma_s^{vu}(t)\|_{\op}\le B<S$ & $(1-B/S)^{S-1}$\\[2pt]
+Continuum & $\int_0^1\|\Sigma_s^{vu}(t)\|_{\op}\,ds\le B<\infty$ & $e^{-B}$\\
+\bottomrule
+\end{tabularx}}
+
+\sub{How to check the condition at initialization}
+Use the same maximum or integral to define $b_0$ from the initial cross blocks and $C_0$ from the full initial covariance norms. Choose $B>b_0$ with $B<S$ at finite depth. \ithm{4.3}{Corollary} excludes a first exit if
+\[
+ b_0+C_0(e^{2H_B}-1)<B,\qquad
+ H_B=\frac{e^B}{\bar g p_B^2}\sqrt{\frac{2\Delta_0}{\kappa}}.
+\]
+For identity covariances in the continuum, $b_0=0$, $C_0=1$, $\bar g=2$. With $B=1/4$, it suffices that $\sqrt{2\Delta_0/\kappa}<e^{-3/4}\log(5/4)\simeq0.1054$. This is a local guarantee, not an unconditional rate.
+
+\closer{\key{Why the qualification stays.} The scalar target $-1$ with identity covariance still yields endpoint collapse to zero (\ithm{C.21}{Remark}). This shows that positive imbalance alone does not suffice, not that this particular norm bound is necessary.}
+
+\newpage
+\pagehead{inertia}{07 \quad HEAVY-BALL FLOW}{A convergence theorem for large damping}
+{The new Theorem 5.2 is not a renumbering of the old Theorem 5.2. It replaces control of the entire position spectrum by a bound on the drift of Gram imbalance.}
+\where{\ithm{5.2}{New Theorem} (p.~7), \ithm{C.26}{Lemma} (p.~25), \ic{page.26}{proof} and \ithm{C.27}{Corollary} (p.~26). The old theorem is now \ithm{5.3}{Theorem}.}
+
+\sub{Which quantity is almost conserved?}
+In the notation of page 3, train the normalized stack $Z$ by
+$\ddot Z+\gamma\dot Z+GZ=0$, with $\gamma>0$. Put $\K_t=\|\dot Z_t\|_{\F}^2/2$ and $\E_t=\Delta_t+\K_t$. Since the force is the gradient in these coordinates,
+$\dot\E_t=-2\gamma\K_t$. The identity $GJ+JG=0$ cancels both force terms when differentiating $\D=Z^\top JZ$ twice:
+\[
+ \ddot\D+\gamma\dot\D=2\dot Z^\top J\dot Z,\qquad
+ \|\D_t-\D_0\|_{\op}\le
+ \frac{\|\dot\D_0\|_{\op}}{\gamma}+\frac{2\E_0}{\gamma^2}.
+\]
+Indeed, the integrated forcing has kernel $(1-e^{-\gamma(t-r)})/\gamma$, and its norm is bounded by $4\K_r$ before multiplication by the kernel. This is a uniform-in-time estimate. From rest, the first term vanishes.
+
+\sub{An explicit lower threshold, without an upper cutoff}
+Let $h=g(\Sigma^{(u,v)}_0)>0$, or use the improved $h$ with margins valid throughout $\ell(S)-\ell_\star\le\E_0$. The larger sublevel is essential: kinetic energy can become loss. Let $K_0=\|X_0\|_{\op}^2+\|Y_0\|_{\op}^2$, $d_0=\|\dot\D_0\|_{\op}$ and set
+\[
+ c=h/2,\qquad R=8\sqrt{\E_0/(\kappa c)},\qquad
+ \rho=2L(\sqrt{K_0}+R)^2+2\sqrt{2L\E_0}.
+\]
+Solving the two inequalities of the theorem for $\gamma$ gives the equivalent test
+\[
+ \boxed{\displaystyle
+ \gamma\ \ge\ \max\left\{\sqrt{\rho},\
+ \frac{2}{h}\left(d_0+\sqrt{d_0^2+2h\E_0}\right)\right\}.}
+\]
+For a test using only phase moments, $2\sqrt{2K_0\K_0}$ may replace $d_0$ as an upper bound. From rest the second threshold is $\sqrt{8\Delta_0/h}$. There is no small-loss assumption for fixed $h>0$, but the required damping depends on the initial loss.
+
+\sub{What is guaranteed}
+For $\E_0>0$ the theorem gives
+\[
+ \E_t\le 3\E_0 e^{-\lambda t},\qquad
+ \lambda=\frac{c\kappa\gamma}{2(\rho+2\gamma^2)}.
+\]
+The positions and their covariance converge at exponent $\lambda/2$, and the predictor is optimal. A singular position covariance is allowed. For fixed initial data, $\lambda\sim c\kappa/(4\gamma)$ as $\gamma\to\infty$ in physical time; the result does not promise faster training.
+
+\closer{\key{Scope.} This concerns continuous heavy-ball dynamics with constant damping. It is not a theorem about discrete momentum, arbitrary damping, or all singular initializations.}
+
+\newpage
+\pagehead{proof}{08 \quad HEAVY-BALL PROOF AND COMPARISON}{Why the new argument closes}
+{The drift estimate protects the lower bound. A weighted energy integral supplies the independent upper bound needed to continue the proof for all time.}
+\where{\ic{page.25}{Conditional energy bound}, \ic{page.26}{high-damping proof}, \ic{page.27}{position-deformation proof} and \ic{appendix.E}{fixed-scale asymptotics}.}
+
+\sub{Step 1. Control the two hidden blocks, not all directions}
+The same eigenvalue perturbation bound used for discrete descent applies to $\D_t$ on the energy sublevel. Drift of at most $h/4$ leaves at least $c=h/2$ for the sum of the hidden minimum eigenvalues. The old proof used a positive lower bound on the full position covariance. The revised conditional energy lemma needs only the sums of the two lower and two upper block bounds.
+
+\sub{Step 2. Derive a provisional decay estimate}
+Write $F(T)=\int_0^T\|\dot Z_t\|_{\F}\,dt$. While $F(T)\le R$, the sum of the two maximum eigenvalues is at most $(\sqrt{K_0}+R)^2$. Combined with Step 1, this lets the corrected energy $\E+\epsilon\dot\Delta$ yield $\E_t\le 3\E_0e^{-\lambda t}$ on $[0,T]$. No uniform bound on the trajectory has been assumed in the theorem.
+
+\sub{Step 3. Exclude the first exit}
+For $\beta=\lambda/2$, the provisional bound and integration by parts give
+\[
+ \gamma\int_0^T e^{\beta t}\|\dot Z_t\|_{\F}^2\,dt
+ =\E_0-e^{\beta T}\E_T+\beta\int_0^T e^{\beta t}\E_t\,dt
+ \le 4\E_0.
+\]
+Weighted Cauchy--Schwarz and $\gamma^2\ge\rho$ now imply
+\[
+ F(T)^2\le\frac{8\E_0}{\gamma\lambda}
+ =\frac{16\E_0}{c\kappa}\left(2+\frac{\rho}{\gamma^2}\right)
+ \le\frac{48\E_0}{c\kappa}<\frac{64\E_0}{c\kappa}=R^2.
+\]
+This strict inequality rules out a first time with $F(T)=R$. The factor $\gamma$ from dissipation is crucial: integrating the pointwise velocity envelope alone gives a bound proportional to $1/\lambda$, which worsens at high damping.
+
+\sub{A case the previous certificate cannot cover}
+Take scalar $\ell(S)=(S-1)^2/2$, identity position covariance and zero velocity. Then $\E_0=1/2$, $h=2$, $c=1$, $K_0=2$ and $\rho=102$. The new theorem certifies every $\gamma\ge\sqrt{102}$. The \othm{5.3}{old white-position test} would require, for some $s>0$,
+\[
+ 2\gamma+(4e^{2s}+2)/\gamma < s e^{-3s}/(2\sqrt3).
+\]
+For all positive $s$ and $\gamma$, the left side is at least $4\sqrt3$; the right side is at most $1/(6\sqrt3\,e)$. Thus the old certificate is empty here, not merely less convenient to evaluate.
+
+\closer{\key{Why retain the old result?} At fixed damping and large white position scale, \ithm{5.3}{Theorem} and \ithm{5.4}{Corollary} still apply where the high-damping threshold can fail. They also control the full position spectrum. The two results are complementary.}
+
+\newpage
+\pagehead{checks}{09 \quad PRESENTATION AND VERIFICATION}{How to inspect the revised paper}
+{The original manuscript and review archive remain separate. This report is an author-facing comparison, not part of the anonymous submission.}
+
+\sub{Structure, figures and reproducibility}
+The title now identifies sampling, residual depth and momentum. The abstract leads with the high-damping theorem. The introduction separates known two-factor theory from the extensions and gives precise theorem references. The conclusion distinguishes an optimization guarantee from an acceleration claim and states the open issue of residual escape.
+
+The ICML draft has a two-column body ending on page 8, references through page 10, and single-column appendices starting on page 11. The PDF has 38 pages in total. The author block is hidden in submission mode. The draft includes an impact statement and an updated AI-use disclosure. The source retains author information for later use.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}P{.22\linewidth}Y@{}}
+\toprule
+\key{Original figure}&\key{Revised figure}&\key{Placement and interpretation}\\
+\midrule
+\old{figure.caption.9}{2. Sampling}&\ic{figure.caption.1}{1, p.~5}& Full-width plot. Panel (b) now says which variances change, why $g=2r$, and what the dashed line represents.\\[2pt]
+\old{figure.caption.19}{4. Momentum}&\ic{figure.caption.2}{2, p.~8}& Full-width empirical comparison. The envelopes concern the retained fixed-damping test, not the new high-damping result.\\[2pt]
+\old{figure.caption.6}{1. Scalar cone}&\ic{figure.caption.6}{3, p.~18}& Beside the scalar dynamics and boundary cases.\\[2pt]
+\old{figure.caption.18}{3. Windows}&\ic{figure.caption.7}{4, p.~30}& Beside the deformation-budget discussion.\\[2pt]
+\old{figure.caption.34}{5. Rate}&\ic{figure.caption.8}{5, p.~33}& Large-scale asymptotics, with the original interpretation.\\[2pt]
+\old{figure.caption.38}{6. Lasso}&\ic{figure.caption.9}{6, p.~38}& Nonquadratic illustration retained in Appendix H.\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Checks performed and limits of the evidence}
+The draft compiled with resolved citations and references and no overfull boxes. The rendered pages, figure placement, embedded fonts and anonymous PDF metadata were checked. During the revision, numerical spot checks tested the two spectral inequalities and one-step descent on 2,500 random matrix pairs. Three heavy-ball trajectories tested the drift and energy envelopes, including singular initialization and nonzero initial velocity. These checks were separate from the six manuscript figures. They cannot establish a theorem.
+
+\sub{Recommended checks before circulation}
+Prioritize an independent review of \ithm{C.26}{Lemma} and the \ic{page.26}{weighted path-length argument}. Then verify that all improved margins are evaluated on a common sublevel in the sampling proof and on the energy sublevel under momentum. For the residual result, retain the small-loss qualification wherever the initialization test is summarized. A dedicated experiment at moderate scale would complement the current plots.
+
+\closer{\key{Build instructions.} From the repository root, run \texttt{make -C icml} for the article. To rebuild this report separately, run \texttt{latexmk -pdf updates.tex} inside \texttt{icml/}. The report is not an input to the manuscript.}
+\label{endnote}
+\end{document}

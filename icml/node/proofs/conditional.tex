@@ -1,0 +1,265 @@
+\section{Conditioning at finite and continuous depth}
+\label{app:resnets}
+
+Here the endpoint loss may be any smooth PL loss, and the trainable
+parameters are the square matrices $A$ themselves. We first prove
+that training cannot blow up in finite time, then bound the distance
+traveled over an infinite horizon.
+
+\begin{proof}[Proof of Theorem~\ref{thm:resnet-conditional}]
+A perturbation $H$ changes the finite product by
+$N^{-1}\sum_{k=1}^N R_{>k}H_kR_{<k}$. The factor $N^{-1}$ is
+absorbed by the step-space inner product when taking the adjoint.
+At continuous depth, variation of constants gives
+$D\Phi(A)[H]=\int_0^1 Q_A(t)H(t)X_A(t)\,\dd t$.
+This proves both update formulas and the energy identity
+\eqref{node:eq:training}. Both vector fields are locally Lipschitz.
+At finite depth this follows from the product rule and $L$-smoothness.
+In the ODE, on a ball of radius $M$ in $\Hcal$, each propagator has
+operator norm at most $e^M$. Variation of constants bounds the
+difference between propagators for $A$ and $\widetilde A$ on any
+depth interval by $e^{2M}\|A-\widetilde A\|_{\Hcal}$. Applying this
+to both factors of the adjoint and using $L$-smoothness gives the claim.
+For $s\ge u$ in the existence interval,
+\[
+ \|A_s-A_u\|_{\Hcal}^2\le(s-u)\int_u^s\|\partial_v A_v\|_{\Hcal}^2\,\dd v
+ \le(s-u)\Delta_0 .
+\]
+Thus at any finite maximal time the solution would have a strong
+limit from which it continues. This proves global existence without
+a bound on the weights.
+
+Assume now $\|A\|_{\Hcal}\le B$ at a given time. For finite $N>B^2$,
+put $x_k=\|A_k\|_{\op}/N$. We have $\sum x_k\le B$ by
+Cauchy--Schwarz, $\sum x_k^2\le B^2/N$ and $0\le x_k<1$.
+Since $\sigma_{\min}(R_k)\ge1-x_k$, every backpropagated matrix obeys
+\[
+ \|R_{>k}^\top E R_{<k}^\top\|_{\F}
+ \ge \|E\|_{\F}\prod_{j\ne k}(1-x_j)
+ \ge \|E\|_{\F}e^{-\sum_j x_j}\prod_j(1-x_j^2)
+ \ge q_N(B)\|E\|_{\F}.
+\]
+We used $1+x\le e^x$ and $\prod_j(1-y_j)\ge1-\sum_j y_j$
+for $y_j\in[0,1]$. If every layer instead has norm at most $b<N$,
+the first product gives $q=(1-b/N)^{N-1}$, with $q=1$
+at depth one. At continuous depth, the two inverse propagator
+norms have product at most $\exp(\int_0^1\|A(t)\|_{\op}\,\dd t)$
+by Gronwall on the two disjoint intervals. This also shows that
+the ODE rate alone needs only a bound on this integral.
+
+Write $q$ for the relevant positive lower bound. On every interval
+where it holds, the speed $v_s=\|\partial_s A_s\|_{\Hcal}$ satisfies
+$v_s^2=-\partial_s\Delta_s\ge2\kappa q^2\Delta_s$. This proves
+\eqref{eq:resnet-rate} under the global path bound. Integrating
+$-\partial_s\sqrt{\Delta_s}\ge q\sqrt{\kappa/2}\,v_s$ up to any
+time $u\ge s$ in the interval gives
+\begin{equation}\label{eq:resnet-length}
+ \|A_u-A_s\|_{\Hcal}\le\int_s^u v_\tau\,\dd\tau
+ \le q^{-1}\sqrt{2\Delta_s/\kappa}.
+\end{equation}
+At zero loss gap the gradient vanishes and the flow stops.
+Under the global bound, the weights therefore have a strong limit,
+optimal by continuity of the endpoint map. Starting the length
+estimate at any time $u$ satisfying \eqref{eq:resnet-local} rules out
+a first subsequent time at which the norm reaches $B$.
+\end{proof}
+
+\paragraph{A sharper small-loss test.}
+To prove \eqref{eq:resnet-budget}, set $a_s:=\|A_s\|_{\Hcal}$.
+On any interval with $a_s\le B$ and $N>B^2$, apply the pointwise
+gradient bound with $a_s$ in place of $B$. Almost everywhere,
+\[
+ -\partial_s\sqrt{2\Delta_s/\kappa}
+ \ge q_N(a_s)\|\partial_s A_s\|_{\Hcal}
+ \ge q_N(a_s)\partial_s a_s .
+\]
+This holds also after the loss reaches its minimum because the
+flow then stops. Integrating gives
+$\int_{a_0}^{a_s}q_N(v)\,\dd v\le\sqrt{2\Delta_0/\kappa}$,
+which excludes a first hit of $B$ under \eqref{eq:resnet-budget}.
+At continuous depth this reads
+$e^{-a_s}\ge e^{-a_0}-\sqrt{2\Delta_0/\kappa}$, giving the stated
+rate whenever the right side is positive.
+At $a_0=0$ and $B=1$, the integral for $N\ge2$ is at least
+$\int_0^1 e^{-v}(1-v^2/2)\,\dd v=3/(2e)$ and
+$q_N(1)\ge1/(2e)$.
+
+For the finite-depth bound in \eqref{eq:resnet-identity}, set
+$\delta:=1-r>0$ and $B:=\log(2/\delta)$. Since
+$\delta B^2=2B^2 e^{-B}\le8/e^2<2$, taking $N>4/\delta$
+gives $N>2B^2$. Consequently
+\[
+ \int_0^B q_N(v)\,\dd v
+ \ge 1-e^{-B}-\frac1N\int_0^\infty v^2e^{-v}\,\dd v
+ =1-\delta/2-2/N>r,\qquad
+ q_N(B)\ge\delta/4 .
+\]
+This proves the finite-depth exponent, while the ODE formula
+follows by taking $a_0=0$ and $\sqrt{2\Delta_0/\kappa}=r$ above.
+More generally any strict ODE test
+$\sqrt{2\Delta_0/\kappa}<e^{-a_0}$ also works at all sufficiently
+large depths for strongly converging initial curves: choose $B$
+with strict slack at $N=\infty$ and use initial endpoint convergence
+from Lemma~\ref{node:lem:mesh-consistency}.
+
+\begin{proposition}[Sharp radius at fixed depth]
+\label{node:prop:sharp-depth}
+Fix $2\le N<\infty$ under Assumption~\ref{ass:loss}. If
+$\sup_s\|A_s\|_{\Hcal}\le B$ with $B^2<2N$, the conclusions of
+Theorem~\ref{thm:resnet-conditional} hold with the positive factor
+\[
+ q=\frac{e^{-B}}{\sqrt N}\left(1-\frac{B^2}{2N}\right)^2 .
+\]
+At $B^2=2N$ there are stationary nonoptimal examples even for squared
+loss to the identity.
+\end{proposition}
+\begin{proof}
+At any training time choose a layer $k$ maximizing
+$x_k=\|A_k\|_{\op}/N$. Set $a=B^2/(2N)<1$. Each $j\ne k$ satisfies
+$2x_j^2\le x_j^2+x_k^2\le 2a$. Thus all other layers are nonsingular.
+If $a>0$, concavity of $\log(1-y)$ on $[0,a]$ gives
+\[
+ \prod_{j\ne k}(1-x_j)
+ \ge e^{-B}\prod_{j\ne k}(1-x_j^2)
+ \ge e^{-B}(1-a)^{\sum_{j\ne k}x_j^2/a}
+ \ge e^{-B}(1-a)^2 .
+\]
+For $a=0$ the product is one. Keeping just the $k$th term in
+the squared depth norm gives $\|\Gcal_{N,A} E\|_{\Hcal}\ge q\|E\|_{\F}$.
+The dissipation and length arguments apply unchanged. This estimate
+is designed for a fixed depth; \eqref{eq:resnet-rate} is stronger
+as $N$ grows.
+
+For sharpness take $\Pi=e_1e_1^\top$, $A_1=A_2=-N\Pi$, and
+all other $A_j=0$. Both of the first two blocks equal $I_d-\Pi$.
+Then $\|A\|_{\Hcal}^2=2N$, $P=I_d-\Pi$ and $E=-\Pi$. Every
+backpropagated gradient includes at least one of the two projections
+and vanishes, while the loss is $1/2$.
+\end{proof}
+
+\subsection{Comparison with the balanced product rate}
+
+For the Euclidean gradient flow of $F(U_1,\ldots,U_N)=\ell(U_N\cdots U_1)$
+in the factors, the endpoint velocity is a sum of $N$ contributions.
+The factor $1/N$ in \eqref{eq:resnet-clock} turns this sum into an
+average. For balanced square factors and nonsingular $P$, one can
+write $U_k=O_k S O_{k-1}^\top$ with orthogonal $O_k$ and a common
+positive diagonal $S$: start with an SVD of $U_1$ and use
+$U_{k+1}^\top U_{k+1}=O_k S^2 O_k^\top$ inductively.
+Thus $P=O_N S^N O_0^\top$, and the endpoint velocity is
+\begin{equation}\label{eq:resnet-balanced-metric}
+ \partial_s P=-\frac1N\sum_{k=1}^N
+ (PP^\top)^{(N-k)/N} E (P^\top P)^{(k-1)/N}.
+\end{equation}
+Each summand before averaging is a positive operator with minimum eigenvalue
+$\sigma_{\min}(P)^{2-2/N}$. The normalized operator converges at fixed
+$P$ to \eqref{node:eq:balanced-endpoint} by Riemann summation
+\citep{Cohen2023}. The next argument allows unequal Gram matrices and
+does not require a simultaneous choice of singular frames.
+
+\begin{proof}[Proof of Proposition~\ref{prop:resnet-imbalance}]
+Fix a training time. By \eqref{eq:resnet-clock} and the product rule,
+$\dot U_{k+1}^{\top}U_{k+1}=U_k\dot U_k^\top$. Adding the transpose
+gives $\dot D_k=0$. In particular $h_N$ is known at initialization.
+
+\emph{Amplification along depth.}
+By monotonicity of the loss and \eqref{eq:resnet-floor},
+$\sigma_{\min}(P)\ge c$, so every square factor is invertible.
+For any $x_0\ne0$, set $x_j:=U_jx_{j-1}$ and
+$w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Cauchy--Schwarz gives
+\[
+ w_{j+1}
+ =\frac{\|U_j^\top x_j\|^2+\langle x_j,D_j x_j\rangle}{\|x_j\|^2}
+ \ge \frac{\langle U_j^\top x_j,x_{j-1}\rangle^2}
+          {\|x_j\|^2\|x_{j-1}\|^2}-\|D_j\|_{\op}
+ =w_j-\|D_j\|_{\op}.
+\]
+Thus $w_i\le w_j+h_N$ whenever $i<j$. Put $b:=c^{2/N}$, so
+$\prod_{j=1}^N w_j\ge b^N$.
+
+\emph{Bounds on partial products.}
+For a suffix of length $m\ge1$, either every amplification there
+is at least $b$, or one is smaller than $b$. In the second case
+all $N-m$ preceding amplifications are at most $b+h_N$. In both cases
+\[
+ \prod_{j=N-m+1}^N w_j
+ \ge \frac{b^N}{(b+h_N)^{N-m}}
+ =b^m(1+h_N/b)^{-(N-m)}.
+\]
+Every starting vector for the suffix is realized since the preceding
+product is invertible. This therefore bounds the squared minimum
+singular value of the suffix. The estimate holds also for $m=0$.
+Apply it to the reversed, transposed factors for $P^\top$ to bound
+prefixes: their adjacent differences are the $-D_j$ in reverse order.
+For layer $k$, the two lengths are $N-k$ and $k-1$, giving
+\[
+ \|R_{>k}^\top E R_{<k}^\top\|_{\F}^2
+ \ge b^{N-1}(1+h_N/b)^{-(N+1)}\|E\|_{\F}^2 .
+\]
+Average over layers, apply PL and use \eqref{eq:resnet-length}
+with $q^2=b^{N-1}(1+h_N/b)^{-(N+1)}$. This proves convergence of
+the weights and \eqref{eq:resnet-imbalance}. If $Nh_N\to H$, then
+$(N+1)\log(1+h_N/b)\to H$.
+
+\emph{Passage to continuous depth.}
+At initialization write $A_k$ for the cell averages of a $C^1$ curve
+$A_0$. With $t_k=k/N$ and $\mathcal C$ as in \eqref{node:eq:depth-law},
+\[
+ N^2D_k
+ = N(A_{k+1}+A_{k+1}^\top-A_k-A_k^\top)
+     + A_{k+1}^\top A_{k+1}-A_k A_k^\top
+ =\mathcal C_{A_0}(t_k)+o(1)
+\]
+uniformly by continuity of $A_0'$.
+Hence $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(t)\|_{\op}\,\dd t$.
+To obtain the ODE estimate, assume \eqref{eq:resnet-floor} only
+for the ODE. At every fixed finite training time, the finite endpoints
+and adjoints converge to their ODE counterparts by the finite-interval
+argument of Appendix~\ref{node:sec:finite-depth}, which uses only the
+energy bound. For large $N$ the finite endpoint at this time is
+invertible. Use its actual smallest singular value in place of $c$
+in the pointwise product estimate above, then pass to the limit:
+\[
+ \|\Gcal_{A_s} E_s\|_{\Hcal}^2
+ \ge e^{-H}\sigma_{\min}(P_s)^2\|E_s\|_{\F}^2
+ \ge e^{-H}c^2\|E_s\|_{\F}^2 .
+\]
+This gives the claimed ODE rate and finite length. In particular
+$A_0=0$ gives $H=0$ and recovers the balanced exponent.
+\end{proof}
+
+\paragraph{Gradient descent versus gradient flow.}
+For squared loss, \citet[Theorem~1]{AroraCohenGolowichHu2019}
+use the same positive margin
+$c=\sigma_{\min}(T)-\|P_0-T\|_{\F}$ and require approximate balance.
+At fixed target and margin, their sufficient upper bounds on the
+individual Gram defects and on the Euclidean step size scale as
+$N^{-3}$. Taking a step of this order in their bound gives
+$O(N^3\log(\Delta_0/\varepsilon))$ steps to reach loss $\varepsilon$.
+Smooth residual profiles typically have defects of order $N^{-2}$.
+Proposition~\ref{prop:resnet-imbalance} allows this scale for flow:
+continuous training preserves the defects exactly. A discrete update
+introduces a quadratic correction in the step size, so the flow
+estimate alone gives no iteration complexity.
+
+\begin{proof}[Verification of Example~\ref{node:ex:collapse}]
+Take the constant field $z\Pi$. Its ODE endpoint is
+$I_d+(e^z-1)\Pi$. On the active plane, forward and backward propagators
+multiply to $e^z$ and the residual equals $(e^z+1)I_2$. The
+control gradient is therefore $e^z(e^z+1)\Pi$ at every depth.
+For $N$ layers the two subproducts contain $N-1$ scalar factors
+and the corresponding equation is
+\[
+ \dot z=-(1+z/N)^{N-1}\big((1+z/N)^N+1\big),\qquad z(0)=0 .
+\]
+These ansatz solutions are the actual trajectories by uniqueness.
+For $N\ge2$, $-N$ is an equilibrium, and the derivative is strictly
+negative on $(-N,0]$, so $z\downarrow-N$. For the ODE the derivative
+is negative at every finite $z$ and $z\downarrow-\infty$. In both
+cases two endpoint singular values vanish and the limiting squared
+loss is $1$. At finite depth the single choice $A_1=N(T-I_d)$, with
+all other layers zero, realizes $T$. In the ODE take a constant
+generator with first block $\left(\begin{smallmatrix}0&-\pi\\\pi&0\end{smallmatrix}\right)$
+and zeros elsewhere. In either case training from zero stays in
+the symmetric subspace and cannot discover this rotation.
+\end{proof}

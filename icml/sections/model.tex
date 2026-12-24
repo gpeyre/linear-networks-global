@@ -1,0 +1,51 @@
+\section{Two-Factor Training}\label{sec:model}
+
+We recall the conditioning estimate needed for momentum.
+For a width-$n$ network write $W=\binom UV$ with
+$U\in\R^{d_u\times n}$, $V\in\R^{d_v\times n}$, and set
+$X:=U/\sqrt n$, $Y:=V/\sqrt n$, $m:=d_u+d_v$. The predictor
+and uncentered covariance are
+\[
+ S:=YX^\top,\qquad
+ \Sigma:=\frac{WW^\top}{n}
+ =\begin{pmatrix}\Suu&S^\top\\ S&\Svv\end{pmatrix}.
+\]
+Thus $\Suu=XX^\top$, $\Svv=YY^\top$, $\Svu=S$. We minimize
+$\cL(U,V):=\ell(S)$, writing $\ell_\star:=\inf\ell$ and
+$\Delta:=\ell(S)-\ell_\star$.
+
+\begin{assumption}[Smooth PL loss]\label{ass:loss}\label{ass:predictor-loss}
+The predictor loss $\ell$ is bounded below, with $L$-Lipschitz
+gradient, and satisfies
+$\|\nabla\ell(S)\|_{\F}^2\ge 2\kappa\Delta$ for every $S$, with
+$\kappa>0$.
+\end{assumption}
+We impose the Polyak--\L{}ojasiewicz (PL) inequality directly
+on the predictor loss $\ell$. For a nonconstant loss,
+$\kappa\le L$ follows from Lemma~\ref{lem:pl}. For a constant
+loss we choose $\kappa=L>0$.
+
+\paragraph{Known rate.}
+The effective imbalance of \citet{MinTarmounVidalMallada2021}
+can be read off from the covariance. For
+$J:=\diag(I_{d_u},-I_{d_v})$ put
+\begin{equation}\label{eq:margins}
+\begin{aligned}
+ a_\pm(\Sigma)&:=\max\{a\ge0:\Sigma\mp aJ\succeq0\},\\
+ g(\Sigma)&:=a_+(\Sigma)+a_-(\Sigma).
+\end{aligned}
+\end{equation}
+For instance $g(\sigma^2 I_m)=2\sigma^2$, but even a singular
+covariance such as $\diag(I_{d_u},0_{d_v})$ has positive $g$.
+For gradient flow in $(X,Y)$, \citet[Theorem~1(i)]{MinVidalMallada2023}
+give, in this normalization,
+\begin{equation}\label{eq:shallow-main}
+ \Delta_t\le\Delta_0\exp(-2\kappa g(\Sigma_0)t).
+\end{equation}
+Indeed, writing $E=\nabla\ell(S)$, the predictor velocity
+$-E\Suu-\Svv E$ gives
+$-\dot\Delta\ge(\lambda_{\min}(\Suu)+\lambda_{\min}(\Svv))\|E\|_{\F}^2$.
+The sum of these two minimum eigenvalues stays above
+$g(\Sigma_0)$ for all $t$. Appendix~\ref{app:two-factor} recalls the proof
+and the sharper rate using predictor margins
+\citep{MinTarmounVidalMallada2022}.

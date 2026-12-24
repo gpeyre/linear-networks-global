@@ -1,0 +1,72 @@
+\subsection{From Flow to Factor Descent}\label{app:gd}
+\label{sec:gd}\label{sec:discrete-factor-descent}
+
+Linear convergence of discrete factor descent is established for
+regression by \citet{XuMinTarmounMalladaVidal2023} and for smooth
+strongly convex predictor losses by
+\citet[Theorems~3.1--3.2]{XuMinTarmounMalladaVidal2025}.
+We give a PL version for the sampling setting above. Summing the factor
+displacements gives a global bound on the factor norms even when
+the optimal predictor is nonunique.
+
+With $E_k:=\nabla\ell(S_k)$, a simultaneous step on $n\cL$ is
+\begin{equation}\label{eq:gd-algorithm}
+ U_{k+1}=U_k-\tau_k E_k^\top V_k,\quad
+ V_{k+1}=V_k-\tau_k E_k U_k.
+\end{equation}
+Writing $G_k:=G_{E_k}$, this induces
+\begin{equation}\label{eq:gd-covariance}
+\begin{aligned}
+ \Sigma_{k+1}={}&\Sigma_k-\tau_k(G_k\Sigma_k+\Sigma_kG_k)\\
+ &+\tau_k^2G_k\Sigma_k G_k.
+\end{aligned}
+\end{equation}
+The last term is absent in an Euler step on the covariance.
+The same second-order effect makes $\imb_k$ drift.
+
+\begin{theorem}[A sufficient step under predictor PL]
+\label{thm:gd}\label{thm:discrete-bootstrap}
+Under Assumption~\ref{ass:loss}, suppose $h>0$ in
+\eqref{eq:margin-h} and $\Delta_0>0$. Fix $0<\eta\le1/2$ and set
+\begin{equation}\label{eq:gd-constants}
+\begin{aligned}
+ K_0&:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op},\quad
+ e_*:=\sqrt{2L\Delta_0},\\
+ R_*&:=\sqrt{\frac{2\Delta_0}{\kappa h(1-\eta)^3}},\qquad
+ K_*:=(\sqrt{K_0}+R_*)^2.
+\end{aligned}
+\end{equation}
+Any steps with $0<\inf_k\tau_k\le\sup_k\tau_k\le\tau_*$, where
+\begin{equation}\label{eq:gd-step}
+ \tau_*:=\min\left\{
+ \frac{\eta(1-\eta)h}{2\Delta_0},
+ \frac{2\eta}{e_*+\tfrac94 LK_*}\right\},
+\end{equation}
+give, for every $k$,
+\[
+ \Delta_{k+1}\le\big[1-2\kappa\tau_k(1-\eta)^2h\big]\Delta_k.
+\]
+The factors converge to an optimal pair. The limiting covariance
+has the same rank as $\Sigma_0$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Write $N_k:=\norm{G_k W_k}_{\F}/\sqrt n$.
+The imbalance changes by at most $\tau_k^2N_k^2$ in operator norm.
+As long as the factor norms stay in the prescribed range, descent
+pays for $(1-\eta)\tau_k N_k^2$. The first step restriction then
+limits the total drift to $\eta h/2$; eigenvalue perturbation keeps
+at least $(1-\eta)h$ of the conditioning. Summing the decrease of
+$\sqrt{\Delta_k}$ bounds the normalized factor path length by $R_*$,
+closing the induction. We give the estimates below.
+\end{proof}
+
+The contraction factor lies in $(0,1)$ since $h\le K_0\le K_*$
+and $\kappa\le L$. As $\eta\downarrow0$, the guaranteed exponent
+per unit training time $\sum_{j<k}\tau_j$ approaches $2\kappa h$
+at the price of smaller steps. For white initialization,
+$h=K_0=2\sigma^2$ with zero predictor margins. At fixed initial
+gap and large $\sigma$, the permitted step is of order
+$1/(L\sigma^2)$, consistent with local stability
+(Remark~\ref{rem:gd-local}). Corollary~\ref{cor:sampled-gd}
+chooses a step before drawing any factors.

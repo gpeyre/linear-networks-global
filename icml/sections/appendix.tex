@@ -1,0 +1,1131 @@
+\section{Technical details and proofs}\label{app:technical-details}\label{app:convergence-proofs}
+\subsection{Loss estimates}\label{app:proofs}
+\begin{lemma}[Smooth PL consequences]\label{lem:pl}
+Under Assumption~\ref{ass:loss}, the minimizer set
+$\cS_\star:=\{S:\ell(S)=\ell_\star\}$ is nonempty, and
+\begin{equation}\label{eq:pl-consequences}
+\norm{\nabla\ell(S)}_{\F}^2\le2L(\ell(S)-\ell_\star),\qquad
+\dist(S,\cS_\star)^2\le2(\ell(S)-\ell_\star)/\kappa.
+\end{equation}
+For every perturbation $H$,
+\begin{equation}\label{eq:perturb}
+\sqrt{\ell(S+H)-\ell_\star}
+\le\sqrt{\ell(S)-\ell_\star}+\sqrt{L/2}\norm H_{\F}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pl}]
+
+Apply the descent lemma at $S-\nabla\ell(S)/L$ for the first inequality.
+Since $\nabla\ell$ is globally Lipschitz, the Euclidean gradient flow
+$\dot S=-\nabla\ell(S)$ exists for all $t\ge0$.
+Writing $h:=\ell(S)-\ell_\star$ gives $\dot h=-\norm{\nabla\ell}^2$ and,
+where $h>0$, $-\frac{\dd}{\dd t}\sqrt h\ge\sqrt{\kappa/2}\norm{\dot S}$.
+Thus its total remaining length is at most $\sqrt{2h/\kappa}$.
+The flow has a limit, with loss gap zero by PL, proving attainment and the distance
+bound. Finally, the descent lemma and the first inequality bound the
+perturbed loss gap by $(\sqrt h+\sqrt{L/2}\norm H_{\F})^2$.
+\end{proof}
+\begin{remark}[Quadratic growth and convexity]
+Lemma~\ref{lem:pl} proves the quadratic-growth bound
+\begin{equation}\label{eq:quadratic-growth}
+ \ell(S)-\ell_\star\ge\frac\lambda2\dist(S,\cS_\star)^2
+ \qquad\text{with }\lambda=\kappa.
+\end{equation}
+If a larger quadratic-growth constant $\lambda$ is known, it improves
+the distance bounds while leaving the loss rates, which use $\kappa$, unchanged.
+The PL-to-quadratic-growth implication does not need convexity
+\citep{KarimiNutiniSchmidt2016}. Conversely, convex quadratic growth
+with constant \(\lambda\) implies PL with constant \(\lambda/4\):
+for a nearest minimizer \(S_\star\),
+\(\Delta\le\ip{\nabla\ell(S)}{S-S_\star}
+\le\norm{\nabla\ell(S)}_{\F}\sqrt{2\Delta/\lambda}\).
+The best PL and quadratic-growth constants need not coincide.
+For a nonzero quadratic Hessian $\quadH\succeq0$,
+$\lambda=\kappa=\lambda_{\min}^{+}(\quadH)$ is valid and
+$\cS_\star=\Svu_\star+\kerop\quadH$.
+\end{remark}
+
+\subsection{Covariance closure and conservation laws}
+\label{app:covariance-laws}
+Direct matrix differentiation proves closure and conservation at
+every width. The measure interpretation is given separately in
+Appendix~\ref{app:mean-field}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:covariance-closure-laws}]
+Since $\dot W_t=-G_tW_t$ and $G_t^\top=G_t$,
+differentiating $W_tW_t^\top/n$ gives \eqref{eq:bures-G}.
+For any covariance solution, define
+$\dot\Phi_t=-G_t\Phi_t$, $\Phi_0=\Id$. Uniqueness for the resulting
+linear covariance equation yields
+$\Sigma_t=\Phi_t\Sigma_0\Phi_t^\top$, so positive semidefiniteness
+is preserved. The identity $G_tJ+JG_t=0$ gives
+$\frac{\dd}{\dd t}(\Phi_t^\top J\Phi_t)=0$.
+Invertibility of $\Phi_t$ then gives both identities in
+\eqref{eq:orbit}. Equivalently,
+$\frac{\dd}{\dd t}(J\Sigma_t)=[G_t,J\Sigma_t]$, so
+$\frac{\dd}{\dd t}\tr((J\Sigma_t)^k)=0$ for every $k\ge1$.
+The first $m$ trace powers determine the characteristic polynomial.
+For later use, the block equations are
+\begin{equation}\label{eq:block-flow-general}
+ \begin{aligned}
+ \dot\Suu_t&=-\Suv_tE_t-E_t^\top\Svu_t,\qquad
+ \dot\Svv_t=-\Svu_tE_t^\top-E_t\Suv_t,\\
+ \dot\Svu_t&=-E_t\Suu_t-\Svv_tE_t.
+ \end{aligned}
+\end{equation}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{lem:margins}]
+For any $c\in\R$, the characteristic congruence gives
+\[
+ \Sigma_t-cJ=\Phi_t(\Sigma_0-cJ)\Phi_t^\top.
+\]
+Invertibility of $\Phi_t$ preserves the entire feasible interval of $c$,
+so both endpoints are conserved even when $\Sigma_0$ is singular.
+Taking principal blocks proves the hidden bounds.
+\end{proof}
+
+\begin{proof}[Spectral formula \eqref{eq:gap-spectrum}]
+The feasible sets in Definition~\ref{def:support-gap} contain zero, are
+closed intervals, and are bounded above by the corresponding hidden-block
+minimum eigenvalues. Thus the maxima exist.
+For $\Sigma\succ0$, put $H:=\Sigma^{1/2}J\Sigma^{1/2}$.
+Sylvester's inertia theorem gives $d_v$ negative and $d_u$ positive
+eigenvalues. Since $H^{-1}=\Sigma^{-1/2}J\Sigma^{-1/2}$,
+$\Sigma-cJ=\Sigma^{1/2}(\Id-cH^{-1})\Sigma^{1/2}$ gives
+$\aplus{\Sigma}=\lambda_{d_v+1}(H)$ and
+$\aminus{\Sigma}=-\lambda_{d_v}(H)$.
+For singular $\Sigma$, apply this to $\Sigma+\epsilon\Id$.
+As $\epsilon\downarrow0$, each margin decreases to a finite limit that
+is feasible for $\Sigma$ by closedness, and hence equals its margin.
+Continuity of the square root and of ordered symmetric eigenvalues
+proves \eqref{eq:gap-spectrum} without deleting any zero eigenvalues.
+Finally $H$ and $J\Sigma$ have the same characteristic polynomial by
+the $AB,BA$ identity, even when they are not similar.
+\end{proof}
+
+\begin{remark}[Sharpness of the supporting constants]
+For every $\Sigma\succeq0$, testing the supporting inequalities on the two
+coordinate subspaces gives the upper bounds in
+\[
+ \lambda_{\min}(\Sigma)\le\aplus{\Sigma}\le\lambda_{\min}(\Suu),\qquad
+ \lambda_{\min}(\Sigma)\le\aminus{\Sigma}\le\lambda_{\min}(\Svv).
+\]
+The lower bounds follow from $\Id\mp J\succeq0$.
+When $\Svu=0$, the two upper bounds are attained.
+Consequently $2\lambda_{\min}(\Sigma)\le\gap{\Sigma}\le2\norm{\Sigma}_{\op}$.
+Both margins are positive exactly when $\Sigma\succ0$: if both are
+positive and $x\in\kerop\Sigma$, the supporting inequalities force
+$x^\top Jx=0$ and then $(\Sigma-\aplus{\Sigma}J)x=0$, so $x=0$.
+A positive sum suffices for the imbalance-only rate. Each positive margin makes the
+corresponding principal block positive definite, giving the rank bounds
+in Remark~\ref{rem:singular-support}.
+\end{remark}
+
+\subsection{Linear Convergence}\label{app:gf}
+We record the algebra of the margin estimate to fix the normalization
+and to apply it later to a changing imbalance matrix.
+
+\begin{lemma}[Spectral estimate of Min et al.]\label{lem:margin-root}
+For any pair $X,Y$, form $S=YX^\top$, $\imb=X^\top X-Y^\top Y$, $p_\pm,b_\pm$
+as in Section~\ref{sec:convergence} at this pair. Then
+\[
+ \lambda_{\min}(XX^\top)\ge H(p_+,b_-,\sigma_{d_u}(S)),\qquad
+ \lambda_{\min}(YY^\top)\ge H(p_-,b_+,\sigma_{d_v}(S)).
+\]
+\end{lemma}
+\begin{proof}
+This is the block estimate underlying \citet[Lemma~8]{MinTarmounVidalMallada2022}
+and \citet[Lemma~3]{MinVidalMallada2023}. Here is a Schur-complement derivation.
+Write $P:=XX^\top$, $p:=p_+$ and $b:=b_-$. We claim
+\[
+ X\imb X^\top\succeq(p-b)P+pb\Id.
+\]
+If $p=0$, use $\imb\succeq-b\Id$. Otherwise $\imb$ has exactly $d_u$ positive
+eigenvalues since $\imb\preceq X^\top X$. In an orthonormal eigenbasis write
+$X=[X_1\ X_2]$ with $X_1$ square on the positive eigenspace. For $c>b$,
+\[
+ X^\top X\succeq \imb\succeq\diag(p\Id,-b\Id)\succeq\diag(p\Id,-c\Id).
+\]
+Taking the Schur complement of $X_2^\top X_2+c\Id$ gives
+$X_1^\top(\Id+X_2X_2^\top/c)^{-1}X_1\succeq p\Id$.
+Since $X_1$ is square this implies
+$cX_1X_1^\top\succeq cp\Id+pX_2X_2^\top$.
+Let $c\downarrow b$ and combine with
+$X\imb X^\top\succeq pX_1X_1^\top-bX_2X_2^\top$ to obtain the claim.
+As $P\succeq p\Id$ by Proposition~\ref{lem:margins} at time zero,
+\[
+ \sigma_{d_u}(S)^2\Id\preceq S^\top S=P^2-X\imb X^\top
+ \preceq (P-p\Id)(P+b\Id).
+\]
+Solving the scalar quadratic at the smallest eigenvalue of $P$ gives
+the stated root. Exchanging $X,Y$ replaces $\imb$ by $-\imb$ and proves the
+second assertion. In particular the factor $1/2$ in $H$ is required:
+at zero predictor margin the root must equal $p$.
+\end{proof}
+
+\paragraph{A normalization check.}
+With the distance-based margins of \citet[Eq.~(10)]{MinVidalMallada2023},
+our $h$ uses the factor $1/2$ in their Lemma~3 and in the first
+inequality of their Appendix~F proof. This factor appears to be missing
+from the printed expressions (12) and (F.3) for the strong-convexity
+case. For example, take scalar $\ell(S)=(S-1)^2/2$, $X_0=1$, $Y_0=0$.
+Here $p_+=1$, $p_-=0$, both predictor margins vanish and $h=1$.
+At time zero $\dot S=1$, so $-\dot\Delta_0/\Delta_0=2$.
+A prefactor-one estimate with exponent $4$ would already
+fail at time zero. This does not affect their PL-only Theorem~1(i)
+or the regression rate of \citet[Theorem~3]{MinTarmounVidalMallada2022}.
+
+\paragraph{Regression reduction.}
+For random data with finite second moments, a least-squares solution
+satisfies $\Svu_\star C_z=\mathbb E[yz^\top]$; the right hand side vanishes
+on $\ker C_z$. Expanding the square around such a solution eliminates
+the cross term, including for inconsistent observations. In the notation
+of Section~\ref{sec:convergence}, $E=(S-\Svu_\star)R\Lambda R^\top$.
+Hence $(\Id-RR^\top)X$ is constant, while $(R^\top X,Y)$ obey exactly
+the normalized factor flow for $\widehat\ell(Z)=
+\ell_\star+\norm{Z\Lambda^{1/2}-T}_{\F}^2/2$.
+The same is true for simultaneous gradient steps. Weyl's inequality
+and $\sigma_j(Z\Lambda^{1/2})\le\sqrt{\lambda_{\max}(\Lambda)}\sigma_j(Z)$
+give the stated regression margins. The full and reduced bounds on the
+loss are both valid, so one may use the larger exponent.
+
+\begin{proposition}[Quantitative trajectory bounds]\label{prop:gf-lift-tail}
+Under Theorem~\ref{thm:gf}, set
+$a_0:=\lambda_{\min}(\Sigma_0)$, $B_0:=\norm{\Sigma_0}_{\op}$,
+$I_0:=h^{-1}\sqrt{2\Delta_0/\kappa}$, and $B_\infty:=B_0e^{2I_0}$.
+Then
+\begin{align}
+ a_0e^{-2I_0}\Id_m&\preceq\Sigma_t\preceq B_\infty\Id_m,\label{eq:gf-tube}\\
+ \norm{\Sigma_t-\Sigma_\infty}_{\op}
+ &\le2B_\infty I_0e^{-\kappa ht},\label{eq:gf-tail}\\
+ \norm{\Svu_t-\Svu_\infty}_{\F}
+ &\le2B_\infty I_0e^{-\kappa ht}.\label{eq:gf-predictor-tail}
+\end{align}
+For the characteristic lift of any initial law in $\cP_2$ with this
+second moment, there is a limit $\mu_\infty$ and
+\begin{equation}\label{eq:gf-w2}
+ W_2(\mu_t,\mu_\infty)
+ \le\min\!\left\{\sqrt{\tr\Sigma_0}\,e^{I_0},\sqrt{2B_\infty}\right\}
+       I_0e^{-\kappa h t}.
+\end{equation}
+The same bound applies to $\norm{W_t-W_\infty}_{\F}/\sqrt n$ for particles.
+The smallest positive covariance eigenvalue also satisfies
+$\lambda_{\min}^{+}(\Sigma_t)\ge
+e^{-2I_0}\lambda_{\min}^{+}(\Sigma_0)$, including at $t=\infty$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gf} and Proposition~\ref{prop:gf-lift-tail}]
+The linear congruence proof of Proposition~\ref{prop:covariance-closure-laws}
+applies along each solution separately; only continuity of $G_t$ is needed.
+The predictor equation \eqref{eq:block-flow-general} gives the exact
+dissipation identity on every positive semidefinite trajectory:
+\begin{equation}\label{eq:flow-dissipation}
+\frac{\mathrm{d}}{\mathrm{d}t}\ell(\Svu_t)
+=-\tr(E_t^\top E_t\Suu_t)-\tr(E_t^\top\Svv_tE_t)\le0.
+\end{equation}
+The hidden-block bounds from Lemma~\ref{lem:margin-root}
+therefore give $-\dot\Delta\ge h\norm E_{\F}^2\ge2\kappa h\Delta$.
+On any finite existence interval, the preceding dissipation and PL give,
+where the loss gap is positive,
+\[
+ -\frac{\dd}{\dd t}\sqrt{\Delta_t}
+ \ge\frac{h\norm{E_t}_{\F}^2}{2\sqrt{\Delta_t}}
+ \ge h\sqrt{\kappa/2}\norm{E_t}_{\F}.
+\]
+At zero loss gap the flow is stationary. Hence, for every finite $T>t$,
+\[
+ \int_t^T\norm{E_r}_{\F}\,\dd r
+ \le\frac1{h}\sqrt{\frac2\kappa}
+       (\sqrt{\Delta_t}-\sqrt{\Delta_T})
+ \le I_0e^{-\kappa ht}.
+\]
+This integral bound requires no smoothness. Since
+$\norm{G_t}_{\op}=\norm{E_t}_{\op}$, we have
+\begin{equation}\label{eq:force-tail}
+ \int_t^T\norm{G_r}_{\op}\,\dd r\le I_0e^{-\kappa ht}.
+\end{equation}
+Under Assumption~\ref{ass:loss}, Lemma~\ref{lem:pl} additionally gives
+$\norm{G_t}_{\op}\le\sqrt{2L\Delta_0}e^{-\kappa ht}$.
+Both $\Phi_t$ and $\Phi_t^{-1}$ have norm at most $e^{I_0}$, even when
+$\Sigma_0$ is singular. Their congruence representation proves
+\eqref{eq:gf-tube} before the maximal existence time. The covariance vector
+field is continuous on all symmetric matrices, so local solutions exist
+by Peano's theorem. The bound prevents finite-time blow-up: the field
+is bounded on the resulting compact ball, so any finite terminal time
+has a limit from which the solution can be extended. If the gradient
+is locally Lipschitz the solution is also unique.
+Integrating $\norm{\dot\Sigma_t}_{\op}\le2B_\infty\norm{G_t}_{\op}$
+proves the Cauchy property and \eqref{eq:gf-tail}. Integrability of the
+force also makes $\Phi_t$ Cauchy; its limit is invertible since
+$\sigma_{\min}(\Phi_t)\ge e^{-I_0}$.
+Thus $\Sigma_\infty=\Phi_\infty\Sigma_0\Phi_\infty^\top$ has the same
+rank as $\Sigma_0$ and is optimal by \eqref{eq:gf-rate}.
+The singular-value bound for congruence gives the claimed positive
+eigenvalue floor, without requiring full rank.
+Directly in predictor Frobenius norm,
+$\norm{\dot\Svu_t}_{\F}\le2B_\infty\norm{E_t}_{\F}$;
+its integral proves \eqref{eq:gf-predictor-tail} without a dimension factor.
+Finally $\norm{\Phi_t-\Phi_\infty}_{\op}\le e^{I_0}I_0e^{-\kappa ht}$.
+Coupling the two characteristic images of the same initial particle gives
+the first bound in \eqref{eq:gf-w2}. For the second, use
+\[
+ \left(\int\norm{G_t w}^2\,\dd\mu_t(w)\right)^{1/2}
+ =\sqrt{\tr(G_t\Sigma_tG_t)}
+ \le\sqrt{2B_\infty}\,\norm{E_t}_{\F},
+\]
+and integrate along the same characteristics. The identical estimate
+holds for empirical factors after division by $\sqrt n$.
+If $\Delta_0=0$, the first-order flow is stationary and
+the same formulas hold with $I_0=0$.
+\end{proof}
+\paragraph{Alternative nondegeneracy criteria}
+The same argument can use any independently established hidden-block
+lower bounds. The common-bound formulation below uses $2c$ in place of $h$. For $\Sigma_0\succ0$, taking
+$c:=\min(\aplus{\Sigma_0},\aminus{\Sigma_0})$ recovers a possibly weaker
+rate than Theorem~\ref{thm:gf}.
+
+\begin{lemma}[Conditional hidden-block criterion]
+\label{thm:uniform-nondegeneracy-convergence}
+Under Assumption~\ref{ass:loss}, start \eqref{eq:bures-G} from
+$\Sigma_0\succ0$. If $\Suu_t\succeq c\Id$ and $\Svv_t\succeq c\Id$
+for some $c>0$ throughout its maximal existence interval, the flow is
+global and
+\begin{equation}
+\label{eq:uniform-nondegeneracy-energy-rate}
+\Delta_t\le\Delta_0e^{-4\kappa ct}.
+\end{equation}
+Moreover $\Sigma_t$ converges to $\Sigma_\infty\succ0$ with
+$\Svu_\infty\in\cS_\star$.
+\end{lemma}
+
+Quadratic growth further gives
+$\dist(\Svu_t,\cS_\star)^2\le2\Delta_0e^{-4\kappa ct}/\lambda$,
+where $\lambda=\kappa$ is always available.
+
+\begin{proof}[Proof of Lemma~\ref{thm:uniform-nondegeneracy-convergence}]
+The assumed hidden bounds give
+$-\dot\Delta\ge2c\norm E_{\F}^2\ge4c\kappa\Delta$.
+On every positive loss gap interval, differentiating $\sqrt{\Delta_t}$ gives
+\[
+ -\frac{\mathrm{d}}{\mathrm{d}t}\sqrt{\Delta_t}
+ \ge c\sqrt{2\kappa}\,\norm{E_t}_{\F},\qquad
+ \int_t^T\norm{G_r}_{\op}\,\mathrm{d}r
+ \le\frac{\sqrt{\Delta_t}-\sqrt{\Delta_T}}{c\sqrt{2\kappa}}.
+\]
+The same bound holds through zero loss gap by stationarity and is valid
+before the maximal existence time.
+Both characteristic matrices $\Phi_t$ and $\Phi_t^{-1}$ are bounded by
+the exponential of this integral. Their covariance congruence gives
+\begin{equation}\label{eq:uniform-nondegeneracy-covariance-bounds}
+ \norm{\Sigma_t}_{\op}\le\norm{\Sigma_0}_{\op}
+  \exp\!\left(\frac1c\sqrt{\frac{2\Delta_0}{\kappa}}\right),\qquad
+ \lambda_{\min}(\Sigma_t)\ge\lambda_{\min}(\Sigma_0)
+  \exp\!\left(-\frac1c\sqrt{\frac{2\Delta_0}{\kappa}}\right).
+\end{equation}
+These bounds rule out finite-time blow-up. The tail of the integral proves convergence to a
+positive-definite covariance with optimal predictor.
+Quadratic growth gives the distance bound.
+\end{proof}
+
+For coercive losses, determinant conservation and the second spectral
+law yield an alternative, generally much coarser, source of such bounds.
+\begin{proposition}[Coercivity prevents covariance collapse]
+\label{prop:coercive-nondegeneracy}
+Under Assumption~\ref{ass:loss}, suppose $\ell$ is coercive and
+$\Sigma_0\succ0$. Let $M:=\sup\{\norm S_{\F}:\ell(S)\le\ell(\Svu_0)\}$.
+On its maximal existence interval the Bures flow satisfies
+$c\Id_m\preceq\Sigma_t\preceq B\Id_m$, where
+$B:=\sqrt{\tr((J\Sigma_0)^2)+2M^2}+M$ and
+$c:=\det\Sigma_0/B^{m-1}>0$.
+In particular both hidden blocks are bounded below by $c\Id$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coercive-nondegeneracy}]
+The characteristic congruence \eqref{eq:orbit} preserves positive
+definiteness on the maximal existence interval. Loss dissipation gives
+$\norm{\Svu_t}_{\F}\le M$. Since $\tr G_t=0$, Jacobi's formula yields
+$\det\Sigma_t=\det\Sigma_0>0$. The second spectral law gives
+\[
+ \norm{\Suu_t}_{\F}^2+\norm{\Svv_t}_{\F}^2
+ =\tr((J\Sigma_0)^2)+2\norm{\Svu_t}_{\F}^2
+ \le\tr((J\Sigma_0)^2)+2M^2.
+\]
+Split $\Sigma_t$ into its block-diagonal and off-diagonal parts. Their
+operator norms are bounded by the square root of the last expression
+and by $\norm{\Svu_t}_{\op}\le M$, respectively. Thus
+$\norm{\Sigma_t}_{\op}\le B$. Finally,
+$\det\Sigma_0\le\lambda_{\min}(\Sigma_t)B^{m-1}$ gives
+$\Sigma_t\succeq c\Id_m$, and the same lower bound holds on both
+principal blocks.
+\end{proof}
+
+\begin{remark}[Coarse ellipticity versus the spectral-margin rate]
+\label{rem:coarse-rate}
+At $\Sigma_0=\alpha\Id_m$, the determinant argument gives
+\[
+c_{\rm coarse}
+:=\alpha\left(\frac{\alpha}
+{\sqrt{m\alpha^2+2M^2}+M}\right)^{m-1}.
+\]
+Its rate $4\kappa c_{\rm coarse}$ can be extremely small in dimension,
+whereas the support gap $\gap{\Sigma_0}=2\alpha$ gives $4\alpha\kappa$ directly.
+For general initial covariances, the margin argument likewise gives a
+rate determined by the signed spectrum, with no additional dimension factor.
+Trace and initial loss alone cannot provide a uniform positive rate as
+the support gap tends to zero
+(Example~\ref{ex:slow}).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.42\linewidth]{gaussian_w2_cone_geometry.pdf}
+\caption{Scalar regression with target $\beta$. The covariance flow
+follows (a) hyperbolas for equal variances and (b) constant-determinant
+curves in planes of fixed variance difference. Each displayed curve
+ends on $r=\beta$.}
+\label{fig:gaussian-w2-cone-geometry}
+\end{figure}
+
+\paragraph{Scalar illustration.}
+In Figure~\ref{fig:gaussian-w2-cone-geometry}, let $r:=S$,
+$a:=(\Suu+\Svv)/2$, $b:=(\Suu-\Svv)/2$ and $\ell(r):=(r-\beta)^2/2$.
+The cone is $a\ge\sqrt{b^2+r^2}$. Both $b$ and
+$\alpha^2:=a^2-b^2-r^2$ are conserved, so
+$\dot r=-2\sqrt{r^2+b^2+\alpha^2}(r-\beta)$.
+The smallest mobility on the leaf is $g=2\sqrt{b^2+\alpha^2}$.
+A trajectory staying away from $r=0$ can have a strictly larger
+mobility. This illustrates why the predictor margin can improve the rate in Theorem~\ref{thm:gf}.
+
+\begin{remark}[Degenerate boundary leaves]\label{rem:degenerate-boundary-leaves}
+In the scalar setting above, write
+$\Sigma=\begin{psmallmatrix}p&r\\r&q\end{psmallmatrix}$,
+$b_0:=(p_0-q_0)/2$, and $\alpha^2:=p_0q_0-r_0^2$,
+with predictor loss $\ell(r):=(r-\beta)^2/2$.
+On the boundary \(b_0=\alpha=0\), the scalar equation is
+\(\dot r=-2|r|(r-\beta)\).
+If \(\beta\ne0\), the ray with \(r_0\beta>0\) converges to \(\beta\),
+whereas \(r_0\beta<0\) converges to the nonoptimal apex \(r=0\);
+the apex itself is stationary. For example, when \(\beta=1\) and
+\(p_0=q_0=1\), \(r_0=-1\), one has
+\(p_t=q_t=-r_t=(2e^{2t}-1)^{-1}\).
+When \(\beta=0\), one has \(r_t=r_0/(1+2|r_0|t)\): convergence to the
+optimal apex is algebraic for \(r_0\ne0\).
+All these boundary cases have $g=0$. Nevertheless, when
+$|r_0-\beta|<|\beta|$, the sublevel avoids zero and the predictor
+margin gives $h>0$.
+\end{remark}
+
+\begin{example}[Fixed trace and predictor, arbitrarily slow escape]\label{ex:slow}
+Let $d_u=d_v=2$, $0<\delta<1$, and
+\[
+ \Sigma_0=\diag(\delta,2-\delta,\delta,2-\delta),\qquad
+ \ell(S):=\tfrac12\norm{S-e_1e_1^\top}_{\F}^2.
+\]
+Here $L=\kappa=1$, $\tr\Sigma_0=4$, $\Svu_0=0$, and $\Delta_0=1/2$,
+independently of $\delta$. The active scalar block evolves by
+\[
+ r'=2\sqrt{r^2+\delta^2}(1-r),\qquad r(0)=0.
+\]
+The instantaneous relative decay of the loss at zero is $4\delta$.
+Until $r=1/2$, $r'\le2(r+\delta)$, so
+$r(t)\le\delta(e^{2t}-1)$. The time to reach $1/2$ is at least
+$\tfrac12\log(1+1/(2\delta))$, which diverges as $\delta\downarrow0$.
+There can therefore be no uniform positive exponential rate with a fixed
+finite prefactor determined only by the displayed trace, initial loss gap, $L$, and
+$\kappa$. At $\delta=0$ the active block is stationary and nonoptimal.
+Theorem~\ref{thm:gf} records exactly the missing scale: $\gap{\Sigma_0}=2\delta$.
+The slow escape occurs even for a strongly convex loss with a unique
+predictor minimizer.
+\end{example}
+
+\subsection{Finite Width Convergence}\label{app:sampling}
+Write $r_0:=\rankop\tSigma_0$ for the population covariance rank.
+\begin{theorem}[Relative initialization stability]\label{thm:relative}
+Under Assumption~\ref{ass:loss}, let $\tSigma_0\succeq0$ with
+$\gap{\tSigma_0}>0$, and put $\widetilde B_0:=\norm{\tSigma_0}_{\op}$ and
+$\widetilde\Delta_0:=\ell(\tSvu_0)-\ell_\star$.
+If an empirical covariance satisfies
+\begin{equation}\label{eq:relative}
+ (1-\varepsilon)\tSigma_0\preceq\Sigma_0
+ \preceq(1+\varepsilon)\tSigma_0,\qquad 0<\varepsilon<1,
+\end{equation}
+then its first-order factor flow is global, converges to an optimal
+predictor, and its loss gap $\Delta_t=\ell(\Svu_t)-\ell_\star$ satisfies
+\begin{equation}\label{eq:sample-rate}
+ \Delta_t\le\Delta_0
+ e^{-2(1-\varepsilon)\kappa \gap{\tSigma_0}t}.
+\end{equation}
+Only the lower inequality in \eqref{eq:relative} is needed for this claim.
+With both inequalities, $d_\wedge:=\min(d_u,d_v)$ gives the deterministic
+prefactor bound
+\begin{equation}\label{eq:sample-prefactor}
+ \Delta_0\le
+ \left(\sqrt{\widetilde\Delta_0}+\varepsilon \widetilde B_0\sqrt{Ld_\wedge/2}\right)^2.
+\end{equation}
+For the sampling law in Proposition~\ref{cor:finite-width}, the width
+condition \eqref{eq:width} guarantees \eqref{eq:relative} with probability
+at least $1-\delta$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative}]
+From $\tSigma_0-\aplus{\tSigma_0}J\succeq0$ and the lower relative inequality,
+$\Sigma_0-(1-\varepsilon)\aplus{\tSigma_0}J\succeq0$, and similarly for
+$\aminus{\tSigma_0}$. Transporting these inequalities along the empirical
+fundamental matrix allows us to apply the proof of Theorem~\ref{thm:gf} with margin
+sum $(1-\varepsilon)\gap{\tSigma_0}$ and initial empirical loss gap. The two-sided relative
+comparison gives
+$\norm{\Sigma_0-\tSigma_0}_{\op}\le\varepsilon \widetilde B_0$ and hence
+$\norm{\Svu_0-\tSvu_0}_{\F}\le\sqrt{d_\wedge}\varepsilon \widetilde B_0$.
+Equation~\eqref{eq:sample-prefactor} follows from \eqref{eq:perturb}.
+For the probability bound, choose an orthonormal basis
+$T\in\R^{m\times r_0}$ of the range of $\tSigma_0$ and write
+$\tSigma_0=T\Lambda T^\top$, where $\Lambda\succ0$.
+The vectors $\eta_i:=T^\top\xi_i\in\R^{r_0}$ have identity second
+moment and subgaussian norm at most $K$, and
+$w_i=T\Lambda^{1/2}\eta_i$.
+The covariance tail bound~\citep[Exercise 4.7.3]{Vershynin2018}
+applied in this range gives
+\[
+ \norm{n^{-1}\textstyle\sum_i\eta_i\eta_i^\top-\Id_{r_0}}_{\op}
+ \le CK^2\left(\sqrt{\frac{r_0+u}{n}}+\frac{r_0+u}{n}\right)
+\]
+with failure probability at most $2e^{-u}$. Set $u:=\log(2/\delta)$ and
+adjust $C$ in \eqref{eq:width}. Multiplication on the left by
+$T\Lambda^{1/2}$ and on the right by its transpose gives
+\eqref{eq:relative}.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{cor:finite-width}]
+Theorem~\ref{thm:relative} gives the relative covariance event and the
+loss rate. Its lower bound gives
+$\gap{\Sigma_0}\ge(1-\varepsilon)\gap{\tSigma_0}>0$,
+so Theorem~\ref{thm:gf} gives global existence and factor convergence.
+The two-sided event preserves the kernel of $\tSigma_0$, so the empirical
+initial covariance is positive definite exactly when $\tSigma_0$ is.
+\end{proof}
+
+\begin{corollary}[Sampling with a predictor margin]\label{cor:sampled-margin}
+Under Assumption~\ref{ass:loss}, suppose \eqref{eq:relative} holds and $\overline\Delta$ is an upper
+bound on the empirical initial loss gap, for instance the right side
+of \eqref{eq:sample-prefactor}. Compute $\widetilde h$ from the
+reference covariance by \eqref{eq:margin-h}, using margins valid on
+$\ell(S)-\ell_\star\le\overline\Delta$. Then the empirical constant
+with these same margins satisfies
+\[
+ h\ge (1-\varepsilon)g(\tSigma_0)+
+ \frac{\widetilde h-g(\tSigma_0)}{1+\varepsilon}\ge(1-\varepsilon)\widetilde h.
+\]
+Thus $\widetilde h>0$ suffices for convergence, even if the reference
+imbalance vanishes. The comparison uses a common sublevel that may be larger
+than the one at the reference predictor.
+\end{corollary}
+\begin{proof}
+The outer radii $b_\pm$ are monotone in covariance order:
+$b_\pm(\Sigma)$ is the least $b\ge0$ such that
+$\pm\Sigma^{1/2}J\Sigma^{1/2}\preceq b\Id$.
+If $\Sigma\preceq\Sigma'$, write
+$\Sigma^{1/2}=(\Sigma')^{1/2}C$ for a contraction $C$ (use the
+pseudoinverse on the range of $\Sigma'$). Congruence by $C$ proves
+monotonicity. Hence $b_\pm\le(1+\varepsilon)\widetilde b_\pm$,
+whereas $p_\pm\ge(1-\varepsilon)\widetilde p_\pm$.
+For $x,y,z\ge0$, $H(x,y,z)=x+f(x+y,z)$ with
+$f(d,z)=2z^2/(\sqrt{d^2+4z^2}+d)$ for $z>0$ and $f(d,0)=0$.
+This function decreases in $d$ and
+$f((1+\varepsilon)d,z)\ge f(d,z)/(1+\varepsilon)$.
+Since $H$ increases in $x$ and decreases in $y$, we may evaluate it at
+$(1-\varepsilon)x,(1+\varepsilon)y$ for the reference arguments $x,y$.
+Now $(1-\varepsilon)x+(1+\varepsilon)y\le(1+\varepsilon)(x+y)$ and
+$1-\varepsilon\le1/(1+\varepsilon)$. Adding the two estimates gives the result.
+\end{proof}
+
+\paragraph{Small width for full-white sampling}
+The rank improvement in Remark~\ref{rem:rank-adaptive-width} concerns
+the chosen population law. A positive population support gap alone does not
+give a small-width support gap guarantee for full-white samples.
+\begin{example}[Full-white sampling can lose the support gap]
+\label{ex:white-small-width}
+Let $d_u=D$, $d_v=1$, and sample from $N(0,\tSigma_0)$ with
+$\tSigma_0=\sigma^2\Id_{D+1}$, $\sigma>0$.
+There is a universal $c>0$ such that, if
+$1\le n\le D/16$, then
+$\mathbb P\{\gap{\Sigma_0}=0\}\ge1-4e^{-cD}$,
+although $\gap{\tSigma_0}=2\sigma^2$.
+Thus a width bound depending only on $\min(d_u,d_v)$ cannot uniformly
+preserve a positive support gap for full-white sampling. Convergence of
+these trajectories is not decided by this example.
+\end{example}
+\begin{proof}
+Write $U_0=\sigma X$ and $V_0=\sigma y^\top$, where
+$X\in\R^{D\times n}$ and $y\in\R^n$ have independent standard
+Gaussian entries. Gaussian singular-value and norm concentration
+\citep[Section~7.3]{Vershynin2018}, with deviation $\sqrt D/8$, gives
+\[
+ \sigma_{\min}(X)\ge\sqrt D-\sqrt n-\sqrt D/8\ge5\sqrt D/8,
+ \qquad \norm y\le\sqrt n+\sqrt D/8\le3\sqrt D/8
+\]
+with probability at least $1-4e^{-cD}$, for a universal $c>0$.
+Hence $X^\top X-yy^\top\succeq(D/4)\Id_n$.
+The nonzero spectrum of $J\Sigma_0$ is the spectrum of
+$\sigma^2(X^\top X-yy^\top)/n$, so it has $n$ positive eigenvalues
+and $D+1-n\ge2$ zero eigenvalues. In \eqref{eq:gap-spectrum},
+$d_v=1$ therefore gives $\gap{\Sigma_0}=\lambda_2-\lambda_1=0$.
+\end{proof}
+
+\paragraph{A separate initial-accuracy budget}
+A relative covariance bound preserves the rate; an absolute bound also
+controls the initial loss. In the sampling setting of
+Proposition~\ref{cor:finite-width}, write
+$\widetilde B_0:=\norm{\tSigma_0}_{\op}$, $\widetilde\Delta_0:=\ell(\tSvu_0)-\ell_\star$, and
+$d_\wedge:=\min(d_u,d_v)$.
+Besides $\varepsilon,\delta\in(0,1)$, choose an absolute tolerance
+$\zeta>0$ and set
+\begin{equation}\label{eq:sampling-budgets}
+ \beta:=\min\{\varepsilon,\zeta/\widetilde B_0\},\qquad
+ \overline\Delta:=
+ \left(\sqrt{\widetilde\Delta_0}+\zeta\sqrt{Ld_\wedge/2}\right)^2.
+\end{equation}
+
+\begin{theorem}[High-probability finite-width convergence]
+\label{thm:sampling-budgets}
+Under Assumption~\ref{ass:loss}, let $\tSigma_0\succeq0$ with
+$\gap{\tSigma_0}>0$ and use the sampling law and tolerances above.
+There is a universal $C>0$ such that, if
+\begin{equation}\label{eq:budget-width}
+ n\ge CK^4\beta^{-2}\bigl(r_0+\log(2/\delta)\bigr),
+\end{equation}
+then with probability at least $1-\delta$ the empirical covariance has
+positive support gap, the factor flow is global, and
+\[
+ \Delta_t\le\Delta_0e^{-2\kappa(1-\varepsilon)\gap{\tSigma_0}t}
+ \le\overline\Delta e^{-2\kappa(1-\varepsilon)\gap{\tSigma_0}t}.
+\]
+The factors converge, their limiting predictor belongs to $\cS_\star$, and
+$\dist(\Svu_t,\cS_\star)^2\le2\Delta_t/\kappa$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sampling-budgets}]
+Apply the relative concentration event with tolerance $\beta$.
+It implies the relative bounds with tolerance $\varepsilon$ and
+$\norm{\Sigma_0-\tSigma_0}_{\op}\le\beta \widetilde B_0\le\zeta$.
+The two initial supporting inequalities give the margin bounds, and
+Lemma~\ref{lem:pl} gives the loss gap bound. More precisely, putting
+$\underline g:=(1-\varepsilon)\gap{\tSigma_0}$ and $\overline B_0:=(1+\varepsilon)\widetilde B_0$,
+the same event gives
+\begin{equation}\label{eq:sampling-event}
+ a_\pm(\Sigma_0)\ge(1-\varepsilon)a_\pm(\tSigma_0),\quad
+ \norm{\Sigma_0}_{\op}\le\overline B_0,\quad
+ \Delta_0\le\overline\Delta.
+\end{equation}
+Theorem~\ref{thm:gf} then applies
+to the empirical covariance. The distance estimate follows from
+Lemma~\ref{lem:pl}. More generally, any valid quadratic-growth constant
+$\lambda$ gives $\dist(\Svu_t,\cS_\star)^2\le2\Delta_t/\lambda$.
+\end{proof}
+\begin{proposition}[The Gaussian initial-error cost]\label{prop:gaussian}
+For independent $u_i\sim N(0,\sigma^2\Id_{d_u})$ and
+$v_i\sim N(0,\sigma^2\Id_{d_v})$, and the quadratic loss
+$\ell(S):=\norm{S-\Svu_\star}_{\F}^2/2$, one has exactly
+\begin{equation}\label{eq:gaussian-error}
+ \mathbb E\Delta_0
+ =\tfrac12\norm{\Svu_\star}_{\F}^2+\frac{\sigma^4d_ud_v}{2n}.
+\end{equation}
+\end{proposition}
+
+For balanced dimensions and fixed $\sigma$, width $n$ proportional to $m$
+therefore gives an expected initial sampling error of order $m$, despite
+the dimension-free exponent $4(1-\varepsilon)\sigma^2\kappa$ at any
+fixed relative tolerance $\varepsilon\in(0,1)$. Keeping that error bounded
+in expectation requires $n$ of order $d_ud_v$, when the teacher norm is
+fixed. Thus width proportional to $m$ can preserve the convergence rate
+while allowing the expected initial error to grow with dimension.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gaussian}]
+Each entry of $n^{-1}\sum_i v_i u_i^\top$ has mean zero and variance
+$\sigma^4/n$. Sum these variances; the cross term with the teacher has
+zero expectation.
+\end{proof}
+
+\input{sections/descent}
+\paragraph{Local estimates.}
+The one-step analysis follows the local PL and descent approach of
+\citet[Theorem~3.1]{XuMinTarmounMalladaVidal2025}. We use normalized
+factors $X,Y$ and product Frobenius norm
+$\norm{(A,B)}_{\F}^2:=\norm A_{\F}^2+\norm B_{\F}^2$.
+Suppress the index $k$ in one step and write $+$ for the next iterate. Put
+\[
+ e:=\norm E_{\F},\qquad K:=\norm X_{\op}^2+\norm Y_{\op}^2,\qquad
+ N^2:=\norm{EX}_{\F}^2+\norm{E^\top Y}_{\F}^2,\qquad
+ \mathcal T[E]:=E XX^\top+YY^\top E.
+\]
+
+\begin{lemma}[One-step estimates]\label{lem:gd-descent}
+For any $\tau>0$, set $C:=e+LK(1+\tau e/2)^2$. Then
+\begin{equation}\label{eq:gd-descent}
+ \Delta^+\le\Delta-\tau(1-\tau C/2)N^2,\qquad
+ \norm{\imb^+-\imb}_{\op}\le\tau^2 N^2.
+\end{equation}
+If $\tau C<2$, the loss contracts with factor at most
+$1-2\kappa \tau(1-\tau C/2)
+(\lambda_{\min}(\Suu)+\lambda_{\min}(\Svv))$.
+\end{lemma}
+\begin{proof}
+Expanding \eqref{eq:gd-algorithm} gives
+\begin{align}
+ S^+&=S-\tau\mathcal T[E]+\tau^2 ES^\top E,\label{eq:gd-predictor-update}\\
+ \imb^+-\imb&=\tau^2\big[(E^\top Y)^\top(E^\top Y)-(EX)^\top(EX)\big].\label{eq:gd-signature}
+\end{align}
+The second line proves the drift bound. In the first,
+$\ip{E}{\mathcal T[E]}=N^2$ and $0\preceq\mathcal T\preceq K\Id$ on
+the Frobenius space, whence $\norm{\mathcal T[E]}_{\F}\le\sqrt K N$
+and $N\le\sqrt K e$. Also
+$\norm{ES^\top E}_{\F}\le\norm{EX}_{\F}\norm{E^\top Y}_{\F}\le N^2/2$.
+Thus $\norm{S^+-S}_{\F}\le\tau\sqrt K N(1+\tau e/2)$.
+The smoothness inequality gives \eqref{eq:gd-descent}. The contraction
+uses $N^2\ge(\lambda_{\min}(\Suu)+\lambda_{\min}(\Svv))e^2$ and PL.
+\end{proof}
+
+\paragraph{Comparison with the local and global bounds of Xu et al.}
+In the notation of \citet[Eq.~(10)]{XuMinTarmounMalladaVidal2025},
+the local coefficient $\mu_t$ is the predictor PL constant times
+$\lambda_{\min}(\Suu_t)+\lambda_{\min}(\Svv_t)$, and
+$\sigma_{\max}^2(T_t)=K_t$ in our notation.
+Lemma~\ref{lem:gd-descent} retains the local quadratic contraction
+$1-2\tau\mu_t+\tau^2\mu_t C_t$.
+For $\tau e\le1$, we have $C\le LK+e+\tfrac54 LK\tau e$;
+using $e\le\sqrt{2L\Delta}$ gives a bound no larger than their
+Eq.~(12) in the common strongly convex setting. Their Theorem~3.2
+also supplies a global adaptive guarantee: under their initialization
+and step conditions (15), the local factors are bounded by
+$1-2\bar\mu\eta_0+\bar\mu\bar K_0\eta_0^2<1$, in their notation.
+Under PL, the result below provides a single sufficient step size
+for the entire trajectory. The two admissible ranges can differ.
+
+\begin{lemma}[Stability of the margin estimate]\label{lem:gd-support}
+At any iterate in the initial loss sublevel,
+\[
+ \lambda_{\min}(\Suu_k)+\lambda_{\min}(\Svv_k)
+ \ge h-2\norm{\imb_k-\imb_0}_{\op}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed $z\ge0$, $H(x,y,z)$ is $1$-Lipschitz in the maximum norm
+on $(x,y)$: the two partial derivatives have absolute values summing
+to one, with $z=0$ immediate. By Weyl's inequality, all four clipped
+eigenvalues defining $p_\pm,b_\pm$ change by at most
+$\norm{\imb_k-\imb_0}_{\op}$. Apply Lemma~\ref{lem:margin-root} at step $k$
+with the same $\nu_u,\nu_v$ since $H$ is nondecreasing in $z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gd}]
+Set $c:=(1-\eta)h$ and $Z_k:=\binom{X_k}{Y_k}$. We maintain
+$\Delta_k\le\Delta_0$, $\norm{\imb_k-\imb_0}_{\op}\le\eta h/2$ and
+$\sum_{j<k}\tau_j N_j\le R_*$. All are true at $k=0$.
+Then $N_k^2\ge c e_k^2\ge2\kappa c\Delta_k$ by
+Lemma~\ref{lem:gd-support}. Since $\norm{Z_{j+1}-Z_j}_{\F}=\tau_jN_j$,
+the triangle inequality on the pair of operator norms gives
+$\sqrt{K_k}\le\sqrt{K_0}+\sum_{j<k}\tau_jN_j\le\sqrt{K_*}$.
+By Lemma~\ref{lem:pl}, $e_k\le e_*$. Thus $\tau_k e_k<1$ and
+$\tau_k C_k\le2\eta$ by \eqref{eq:gd-step}.
+Lemma~\ref{lem:gd-descent} gives the desired contraction and
+$\Delta_k-\Delta_{k+1}\ge(1-\eta)\tau_k N_k^2$.
+Summing up to and including $k$ proves
+\[
+ \norm{\imb_{k+1}-\imb_0}_{\op}
+ \le\tau_*\sum_{j=0}^k\tau_jN_j^2
+ \le\tau_*\Delta_0/(1-\eta)\le\eta h/2.
+\]
+For $\Delta_k>0$, divide the decrease by
+$\sqrt{\Delta_k}+\sqrt{\Delta_{k+1}}\le2\sqrt{\Delta_k}$ to get
+\begin{equation}\label{eq:gd-length}
+ \sqrt{\Delta_k}-\sqrt{\Delta_{k+1}}
+ \ge (1-\eta)\sqrt{\kappa c/2}\,\tau_kN_k.
+\end{equation}
+At zero loss gap this holds by stationarity. Summation gives the
+length bound for $k+1$ and closes the induction. In particular
+\begin{equation}\label{eq:gd-tails}
+ \norm{Z_k-Z_\infty}_{\F}\le R_*\sqrt{\Delta_k/\Delta_0},\qquad
+ \norm{\Sigma_k-\Sigma_\infty}_{\F}
+ \le 2\sqrt{K_*}R_*\sqrt{\Delta_k/\Delta_0}.
+\end{equation}
+The second inequality follows by expanding the difference of the two
+Gram matrices. The uniform lower bound on steps implies geometric decay,
+so the limit is optimal. Finally
+$\sum_k\tau_k\norm{G_k}_{\op}\le\sum_k\tau_k N_k/\sqrt c<\infty$.
+Since $\tau_k\norm{G_k}_{\op}\le\tau_*e_*<1$, the product
+$\prod_k(1-\tau_k\norm{G_k}_{\op})$ is strictly positive.
+It bounds the smallest singular value of every finite update product
+from below, so the rank is retained in the limit.
+\end{proof}
+
+\paragraph{A sharper step for bounded predictor sublevels.}
+If $\norm S_{\op}\le M$ throughout the initial sublevel, one may replace
+$K_*$ in \eqref{eq:gd-step} by the smaller of its stated value and
+\[
+ \sum_{\pm}\frac{b_\pm+\eta h/2+
+         \sqrt{(b_\pm+\eta h/2)^2+4M^2}}2.
+\]
+Indeed, during the induction $P=X_k X_k^\top$ satisfies
+$P^2=S_k^\top S_k+X_k\imb_k X_k^\top\preceq M^2\Id+(b_++\eta h/2)P$.
+Use the positive root at the top eigenvalue and exchange the factors.
+For a unique minimizer, $M=\norm{S_\star}_{\op}+\sqrt{2\Delta_0/\kappa}$
+suffices. This option is unnecessary for unbounded minimizer sets.
+
+\begin{remark}[Local versus global steps]\label{rem:gd-local}
+For a twice differentiable loss minimized at zero, linearization at
+$\Sigma=\sigma^2\Id_m$ gives
+$\delta S\mapsto(\Id-2\tau\sigma^2\nabla^2\ell(0))[\delta S]$.
+Thus $0<\tau<1/(L\sigma^2)$ contracts positive-curvature directions;
+kernel directions are neutral to first order. The global step also
+limits drift of the imbalance along the entire trajectory.
+\end{remark}
+
+\begin{corollary}[Choosing a step before sampling]\label{cor:sampled-gd}
+Under Theorem~\ref{thm:sampling-budgets}, choose the step in
+\eqref{eq:gd-step} using $\underline g$, $\overline\Delta$ and
+$2\overline B_0$ from \eqref{eq:sampling-event} in place of
+$h,\Delta_0,K_0$, respectively. With probability at least $1-\delta$,
+for any such constant step $\tau>0$,
+\[
+ \Delta_k\le\overline\Delta
+ [1-2\kappa\tau(1-\eta)^2\underline g]^k.
+\]
+The iterates converge to a globally optimal factor pair.
+\end{corollary}
+\begin{proof}
+On \eqref{eq:sampling-event} these substitutions decrease the
+conditioning bound and increase the loss and size bounds. The induction
+therefore applies with these deterministic constants, also if the
+sample is already optimal.
+\end{proof}
+
+\subsection{Heavy-ball Momentum}\label{app:momentum-proof}
+We first expand the closed phase equation, then establish global
+existence, position-deformation estimates, and the energy bootstrap.
+For positions $x:=(u,v)$ and velocities $y:=(p,q)$, let
+$\nu_t\in\cP_2(\R^{2m})$ be their joint distribution. Its covariance is
+$\Phase_t:=\int\binom xy\binom xy^{\!\top}\,\dd\nu_t(x,y)$,
+with mixed block $\Xi_t:=\int xy^\top\,\dd\nu_t(x,y)$.
+Finite-width factors correspond to
+$\nu_t:=n^{-1}\sum_i\delta_{(x_i(t),y_i(t))}$.
+The characteristics satisfy
+\begin{equation}
+\label{eq:single-particle-momentum-main}
+\dot x=y,\qquad
+\dot y=-G(\Svu)x-\gamma y.
+\end{equation}
+Taking its second moments gives the block system
+\begin{equation}
+\label{eq:phase-block-ode}
+\begin{aligned}
+\dSpos_t&=\Xi_t+\Xi_t^\top,\qquad
+\dot\Xi_t=\Svel_t-\Spos_tG_t-\gamma\Xi_t,\\
+\dSvel_t&=-G_t\Xi_t-\Xi_t^\top G_t-2\gamma\Svel_t.
+\end{aligned}
+\end{equation}
+In particular, the predictor velocity and acceleration are
+\begin{equation}\label{eq:predictor-speed}
+ \dot\Svu=\Sigma^{qu}+\Sigma^{vp},\qquad
+ \ddot\Svu+\gamma\dot\Svu=2\Sqp-E\Suu-\Svv E.
+\end{equation}
+
+\paragraph{What remains conserved?}
+Damped Hamiltonian dynamics are conformally symplectic
+\citep{FrancaSulamRobinsonVidal2020}. Here the common symmetric
+force matrix gives a direct covariance version.
+\begin{proposition}[Conformal phase conservation laws]\label{prop:phase-laws}
+Let $\Jcan:=\begin{psmallmatrix}0&\Id_m\\-\Id_m&0\end{psmallmatrix}$.
+The phase fundamental matrix \(\dot\Psi_t=\Mob_t\Psi_t\),
+\(\Psi_0=\Id_{2m}\) generated by $\Mob_t$ satisfies
+\[
+ (\Psi_t)^\top \Jcan\Psi_t=e^{-\gamma t}\Jcan,\qquad
+ \Phase_t=\Psi_t\Phase_0(\Psi_t)^\top.
+\]
+Consequently, the spectrum of \(e^{\gamma t}\Jcan\Phase_t\)
+and all its trace powers are constant. At the characteristic level,
+these identities imply that, for any two trajectories of
+the same flow, \(z_a:=(x_a,y_a)\), \(z_b:=(x_b,y_b)\),
+\(e^{\gamma t}z_a^\top \Jcan z_b\) is conserved.
+\end{proposition}
+
+Special spectra yield reduced dynamics (Appendix~\ref{app:intrinsic}).
+The conformal law alone gives no time-uniform position lower bound.
+The convergence arguments in Section~\ref{sec:momentum} use mechanical energy instead.
+
+\begin{proof}[Proof of Proposition~\ref{prop:phase-laws}]
+Since \(G_t\) is symmetric,
+\(\Mob_t^\top \Jcan+\Jcan\Mob_t=-\gamma \Jcan\).
+Differentiate the two-characteristic pairing and the fundamental-matrix
+identity. Invertibility also gives
+\(\Psi_t\Jcan(\Psi_t)^\top=e^{-\gamma t}\Jcan\), whence
+\(\Jcan\Phase_t=e^{-\gamma t}
+(\Psi_t)^{-\top}(\Jcan\Phase_0)(\Psi_t)^\top\).
+\end{proof}
+
+\begin{proposition}[Global full phase flow]\label{prop:global-phase}
+If $\ell$ is $C^1$, has locally Lipschitz gradient, and is bounded below,
+every $\Phase_0\succeq0$ has a global positive semidefinite solution of
+\eqref{eq:phase-block-ode}.  This assertion alone gives neither uniform position ellipticity
+nor convergence to a minimizer.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:global-phase}]
+Local well-posedness follows from local Lipschitz continuity. The linear
+phase characteristic lift preserves positivity. The energy identity gives
+$\tr\Svel_t\le2\cE_0$. Positivity and Cauchy--Schwarz yield
+\[
+ \sqrt{\tr\Spos_t}
+ \le\sqrt{\tr\Spos_0}+t\sqrt{2\cE_0},\qquad
+ \norm{\Xi_t}_{\F}^2\le\tr\Spos_t\tr\Svel_t.
+\]
+The first inequality also follows directly from the $L^2$ triangle
+inequality along characteristics, including times when the trace is zero.
+Every block is bounded on each finite interval; continuation proves
+global existence.
+\end{proof}
+For the matrix calculations in the momentum sections, abbreviate
+$A:=\Spos$ and $B:=\Svel$. Whenever $A\succ0$, define
+\begin{equation}\label{eq:regression}
+ D:=\Xi^\top A^{-1},\qquad Q:=B-DAD^\top\succeq0.
+\end{equation}
+Here $D$ is a possibly nonsymmetric regression matrix and $Q$ is
+its positive semidefinite residual covariance (the Schur complement).
+They encode all phase blocks by $\Xi=AD^\top$ and $B=DAD^\top+Q$.
+\begin{proposition}[General covariance coordinates]\label{prop:regression}
+On the chart $A\succ0$, \eqref{eq:phase-block-ode} is equivalent to
+\begin{equation}\label{eq:regression-ode}
+ \begin{aligned}
+ \dot A&=DA+AD^\top,\\
+ \dot D&=-G-\gamma D-D^2+QA^{-1},\\
+ \dot Q&=-2\gamma Q-DQ-QD^\top.
+ \end{aligned}
+\end{equation}
+Moreover, positive semidefiniteness controls the position deformation:
+\begin{equation}\label{eq:regression-bound-main}
+ \norm D_{\op}^2\le\frac{2\mathcal{K}}{\lambda_{\min}(A)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:regression}]
+Differentiate $D=\Xi^\top A^{-1}$ and $Q=B-DAD^\top$, using
+\eqref{eq:phase-block-ode}. This gives the three displayed identities.
+Since $DAD^\top\preceq B$, its trace is at most $2\mathcal{K}$, whereas
+$\lambda_{\min}(A)\norm D_{\op}^2\le\tr(DAD^\top)$.
+\end{proof}
+\begin{lemma}[Conditional phase-energy decay]\label{lem:conditional}
+Under Assumption~\ref{ass:loss}, suppose a positive semidefinite solution of
+\eqref{eq:phase-block-ode} satisfies, for $0\le t\le T$,
+\[
+ \lambda_{\min}(\Suu_t)+\lambda_{\min}(\Svv_t)\ge 2a,\qquad
+ \norm{\Suu_t}_{\op}+\norm{\Svv_t}_{\op}\le 2b,
+\]
+where $0<a\le b<\infty$. These inequalities follow in particular from
+$a\Id_m\preceq\Spos_t\preceq b\Id_m$. Put
+$\mathfrak K:=4a\kappa$, $\mathfrak L:=4bL$, and
+$\rho:=\mathfrak L+2\sqrt{2L\cE_0}$. Then
+\begin{equation}\label{eq:conditional}
+ \cE_t\le3\cE_0 e^{-\lambda t},\qquad
+ \lambda:=\frac{a\kappa\gamma}{\rho+2\gamma^2},\qquad 0\le t\le T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\cN:=\tr(G\Spos G)$, the mean squared particle force.
+Using the two sums of extremal eigenvalues gives
+\[
+ 2a\norm E_{\F}^2\le\cN\le2b\norm E_{\F}^2.
+\]
+Combining PL with the smooth-gradient upper bound in
+Lemma~\ref{lem:pl}, and applying Cauchy--Schwarz to the phase law, gives
+\begin{equation}\label{eq:conditional-force-bounds}
+ \mathfrak K\Delta\le \cN\le\mathfrak L\Delta,\qquad
+ |\dot\Delta|=|\tr(G\Xi)|\le\sqrt{2\mathcal{K} \cN}.
+\end{equation}
+All second derivatives below are understood almost everywhere. Lipschitz
+continuity of $\nabla\ell$ implies that $E_t$ is locally absolutely
+continuous and $\norm{\dot E_t}_{\F}\le L\norm{\dot\Svu_t}_{\F}$.
+Differentiating \eqref{eq:predictor-speed} gives
+\[
+ \ddot\Delta=H-\cN-\gamma\dot\Delta,\qquad
+ H:=\ip{\dot E}{\dot\Svu}+2\ip E{\Sqp}\le\rho\mathcal{K}.
+\]
+For the last bound, positive phase blocks and Cauchy--Schwarz give
+\[
+ \norm{\dot\Svu}_{\F}\le
+ \sqrt{\norm{\Suu}_{\op}\tr\Sigma^q}+
+ \sqrt{\norm{\Svv}_{\op}\tr\Sigma^p}
+ \le\sqrt{4b\mathcal K}.
+\]
+Also $\norm{\Sqp}_{\F}\le\sqrt{\tr\Sigma^q\tr\Sigma^p}\le\mathcal{K}$ and
+$\norm E_{\F}\le\sqrt{2L\cE_0}$.
+
+Choose $\epsilon:=\gamma/[2(\rho+2\gamma^2)]$ and
+$\mathcal V:=\cE+\epsilon\dot\Delta$. Since
+\[
+ \epsilon\le\frac1{4\sqrt{2\rho}}
+ \le\frac1{\sqrt{2\mathfrak L}},\qquad
+ |\dot\Delta|\le\sqrt{\mathfrak L/2}\,\cE,
+\]
+one has $\cE/2\le\mathcal V\le3\cE/2$.
+The inequality $\gamma\sqrt{2\mathcal{K} \cN}\le \cN/4+2\gamma^2\mathcal{K}$ yields
+\[
+ \dot{\mathcal V}\le-\tfrac34\epsilon \cN
+       -\bigl(2\gamma-\epsilon(\rho+2\gamma^2)\bigr)\mathcal{K}
+ \le-\tfrac34\epsilon\mathfrak K\Delta-\gamma\mathcal{K}.
+\]
+Now $\tfrac34\epsilon\mathfrak K\le\gamma$, since $a\kappa\le bL$
+and $\rho\ge4bL$. It follows that
+$\dot{\mathcal V}\le-\tfrac23(\tfrac34\epsilon\mathfrak K)\mathcal V
+=-\lambda\mathcal V$.
+Integrating the a.e. inequality proves \eqref{eq:conditional}.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hb-high}]
+For a general phase covariance, take any factorization
+$\Phase_0=\binom{Z_0}{\dot Z_0}\binom{Z_0}{\dot Z_0}^{\!\top}$
+and propagate it by $\Psi_t$. This includes $Z=W/\sqrt n=\binom XY$
+at any finite width. In particular $\norm{\dot Z}_{\F}^2=2\mathcal K$.
+For $\imb=Z^\top JZ$, the terms involving the force in
+$\ddot \imb+\gamma\dot \imb$ cancel by $GJ+JG=0$, proving
+\eqref{eq:forced-balance}. Its integral is
+\[
+ \imb_t-\imb_0=\frac{1-e^{-\gamma t}}{\gamma}\dot \imb_0+
+ \frac2\gamma\int_0^t(1-e^{-\gamma(t-r)})\dot Z_r^\top J\dot Z_r\,\dd r .
+\]
+Since $2\gamma\int_0^t\mathcal K_r\,\dd r\le\cE_0$, this gives
+\eqref{eq:hb-drift}. Also $\norm{\dot \imb_0}_{\op}\le
+2\norm{Z_0}_{\op}\norm{\dot Z_0}_{\F}\le2\sqrt{2K_0\mathcal K_0}$.
+As $\Delta_t\le\cE_t\le\cE_0$, the argument of
+Lemma~\ref{lem:gd-support} on this larger sublevel gives a sum of
+minimum eigenvalues at least $h-2(h/4)=c$ at all times.
+
+Let $F(T):=\int_0^T\norm{\dot Z_t}_{\F}\,\dd t$. While $F(T)\le R$,
+the triangle inequality on the two factor norms gives
+\[
+ \sqrt{\norm{X_t}_{\op}^2+\norm{Y_t}_{\op}^2}
+ \le\sqrt{K_0}+F(t)\le\sqrt{K_0}+R,\qquad t\le T .
+\]
+Lemma~\ref{lem:conditional} with $2a=c$ and $2b=(\sqrt{K_0}+R)^2$
+therefore proves \eqref{eq:hb-high-rate} on this interval.
+For $\beta=\lambda/2$, integration by parts now yields
+\[
+ \gamma\int_0^T e^{\beta t}\norm{\dot Z_t}_{\F}^2\,\dd t
+ =\cE_0-e^{\beta T}\cE_T+\beta\int_0^T e^{\beta t}\cE_t\,\dd t
+ \le\cE_0+\frac{3\beta}{\lambda-\beta}\cE_0=4\cE_0 .
+\]
+By weighted Cauchy--Schwarz and $\gamma^2\ge\rho$,
+\[
+ F(T)^2\le\frac{8\cE_0}{\gamma\lambda}
+ =\frac{16\cE_0}{c\kappa}\left(2+\frac{\rho}{\gamma^2}\right)
+ \le\frac{48\cE_0}{c\kappa}<R^2.
+\]
+There is no first exit. Global existence holds by Proposition~\ref{prop:global-phase}.
+Finally $\norm{\dot Z_t}_{\F}\le\sqrt{6\cE_0}\,e^{-\lambda t/2}$,
+so $Z_t$ and $Z_tZ_t^\top$ converge at the stated rate and the
+predictor attains the infimum.
+\end{proof}
+
+\begin{corollary}[Damping chosen before sampling]\label{cor:hb-sampled}
+Use the hypotheses and notation of Theorem~\ref{thm:sampling-budgets}
+for the initial positions, and initialize velocities at zero.
+In Theorem~\ref{thm:hb-high} compute $c,R,\rho,\lambda$ with
+$h=\underline g$, $K_0=2\overline B_0$ and $\cE_0=\overline\Delta$.
+If $\gamma^2\ge\max\{\rho,8\overline\Delta/\underline g\}$, then with
+probability at least $1-\delta$,
+$\cE_t\le 3\overline\Delta e^{-\lambda t}$ for all $t\ge0$, with
+convergence of the factors to a global minimizer.
+\end{corollary}
+\begin{proof}
+On the event \eqref{eq:sampling-event}, these substitutions give a lower
+bound on the imbalance and upper bounds on the block size and energy.
+The initial imbalance derivative vanishes. The proof of
+Theorem~\ref{thm:hb-high} therefore applies with these deterministic
+bounds, including the stationary case.
+\end{proof}
+
+Under Theorem~\ref{thm:momentum}, the position-covariance tail is
+\begin{equation}\label{eq:momentum-tail}
+ \norm{\Spos_t-\Spos_\infty}_{\F}
+ \le\frac{4\sqrt{6b_s\cE_0}}{\lambda_s(\gamma)}
+       e^{-\lambda_s(\gamma)t/2}.
+\end{equation}
+For the position factors $W$ or the position marginal of the characteristic
+phase law, the normalized Frobenius or $W_2$ tail has prefactor
+$2\sqrt{6\cE_0}/\lambda_s(\gamma)$ at the same exponent.
+
+\begin{proof}[Proof of Theorem~\ref{thm:momentum}]
+The full phase flow is global by Proposition~\ref{prop:global-phase}.
+On the connected position-positive chart containing time zero, let
+$h(t):=\int_0^t\norm{D_r}_{\op}\,\dd r$.
+The equation $\dot A=DA+AD^\top$ yields
+$A_t=Z_t A_0Z_t^\top$ with $\dot Z=DZ$, $Z_0=\Id_m$, and thus
+\[
+ a_0e^{-2h(t)}\Id_m\preceq A_t\preceq b_0e^{2h(t)}\Id_m.
+\]
+As long as $h\le s$, Lemma~\ref{lem:conditional} and
+Proposition~\ref{prop:regression} imply
+\[
+ h(t)\le\int_0^t\sqrt{2\mathcal{K}_r/a_s}\,\dd r
+ \le\frac{2}{\lambda_s}\sqrt{\frac{6\cE_0}{a_s}}
+ =\mathfrak S_s(\gamma)<s.
+\]
+There is no first time at which $h=s$. Nor can the chart terminate earlier:
+on each such interval $A\succeq a_s\Id$ and the globally defined full
+phase blocks stay bounded on finite horizons. This proves the global tube
+and energy estimate. Furthermore the positive-block factorization gives
+$\norm\Xi_{\F}^2\le b_s\tr B\le6b_s\cE_0 e^{-\lambda_st}$.
+Integrate $\dot A=\Xi+\Xi^\top$ to get \eqref{eq:momentum-tail}.
+For particles or a characteristic phase law, the remaining $L^2$ position displacement is
+at most $2\sqrt{6\cE_0}\,e^{-\lambda_st/2}/\lambda_s$.
+The limit is therefore attained, with zero loss gap and full phase
+covariance $\diag(A_\infty,0)$.
+\end{proof}
+
+If $\cE_0=0$, the nonnegative kinetic and potential energies both vanish,
+the force vanishes, and the momentum trajectory is stationary. Positive
+definiteness of the \emph{phase} covariance is never required; in particular
+zero-speed initialization is covered.
+
+\subsection{An exact decomposition of hidden kinetic energy}
+Prescribing the position covariance and its derivative does not determine
+the kinetic energy: velocity components that leave the covariance
+unchanged can still contribute to it.
+
+\begin{proposition}[Minimum-energy lift of a covariance velocity]\label{prop:kinetic}
+Fix $A\succ0$ and a symmetric matrix $H$ as the desired value of $\dot A$.
+Let $C=C^\top$ be the unique solution of $CA+AC=H$.
+Every positive semidefinite phase covariance with this position moment and
+derivative has regression coordinates
+\[
+ D=C+\Omega,\qquad \Omega A+A\Omega^\top=0,\qquad Q\succeq0,
+\]
+and its kinetic energy decomposes as
+\begin{equation}\label{eq:kinetic-decomposition}
+ \mathcal{K}=\tfrac12\tr(CAC)
+    +\tfrac12\tr(\Omega A\Omega^\top)+\tfrac12\tr Q.
+\end{equation}
+Thus the graph lift $D=C$, $Q=0$ has minimum kinetic energy.
+An additional positive semidefinite Schur complement contributes exactly
+$\tr Q/2$.
+\end{proposition}
+\begin{proof}
+In an eigenbasis of $A$, the Sylvester equation divides $H_{ij}$ by the
+strictly positive sum of eigenvalues, proving existence and uniqueness.
+Equation $DA+AD^\top=H$ is equivalent to the stated condition on $\Omega$.
+Since $B=DAD^\top+Q$, expand its trace. The two cross terms vanish in sum:
+$\Omega A$ is skew-symmetric and $C$ is symmetric. Each term in
+\eqref{eq:kinetic-decomposition} is nonnegative.
+\end{proof}
+
+\begin{example}[Identical position covariance and covariance derivative, arbitrarily large energy]
+Let $A=\sigma^2\Id_m$, $C=0$, choose any skew-symmetric $\Omega$, and set
+$D=\Omega$, $Q=0$. The initial predictor is zero because
+$A=\sigma^2\Id_m$, and $\dot A=0$ makes its derivative zero as well,
+independently of $\Omega$. Nevertheless
+$\mathcal{K}=\sigma^2\norm\Omega_{\F}^2/2$ can be arbitrarily large. The phase
+covariance is positive semidefinite; nonzero $\Omega$ gives a nonsymmetric regression matrix.
+For fixed $a_0,b_0,L,\kappa$, the best feasibility ratio
+\eqref{eq:budget} tends to zero as $\cE_0\to\infty$. Thus the initial
+position covariance and predictor speed do not determine whether the
+energy-damping certificate holds.
+\end{example}

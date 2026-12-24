@@ -1,0 +1,125 @@
+\section{Introduction}\label{sec:intro}
+
+Momentum and residual connections are two standard ways to make
+deep networks easier to train \citep{SutskeverMartensDahlHinton2013,HeZhangRenSun2016Deep}.
+When does momentum preserve convergence? Can the convergence rate
+remain positive as depth tends to infinity? We study these questions
+separately in linear networks. For two factors, positive effective
+imbalance gives an explicit rate at any initial loss. We show that
+sufficient damping preserves exponential convergence under inertia.
+For residual networks, explicit rates follow from small initial
+loss. With squared loss to a fixed target of positive determinant
+we remove this restriction under smooth full-support Gaussian
+initialization. Almost surely, one draw gives a common exponential
+rate for the neural ODE and all sufficiently deep discretizations.
+
+\paragraph{Two-layer linear networks.}
+Two pairs of factors can represent the same matrix and learn at
+very different speeds. The difference of their hidden Gram matrices,
+called the imbalance, is constant under gradient flow
+\citep{DuHuLee2018}. \citet{TarmounFrancaHaeffeleVidal2021} derive
+explicit dynamics for special initializations. For linear regression,
+\citet{MinTarmounVidalMallada2021} use the spectrum of the initial
+imbalance to guarantee exponential convergence without a small-loss
+condition. A margin on the predictor sharpens the rate
+\citep{MinTarmounVidalMallada2022}, while the imbalance guarantee
+extends to losses satisfying a Polyak--\L{}ojasiewicz (PL) inequality
+\citep{MinVidalMallada2023}. For discrete gradient descent,
+\citet{YeDu2021} study asymmetric low-rank factorization and
+\citet{XuMinTarmounMalladaVidal2023} give finite-width rates for
+linear regression. \citet{XuMinTarmounMalladaVidal2025} treat smooth,
+strongly convex predictor losses. We use the shallow flow rate
+as a benchmark and recall how sampling preserves it at finite
+width \citep[Corollary~3.4]{ZhangPeyre2026}.
+
+\paragraph{Momentum methods.}
+For heavy-ball dynamics \citep{Polyak1964},
+\citet{ApidopoulosGinattaVilla2022} establish exponential rates in
+continuous time under a PL inequality on the training objective.
+For a factorized model, PL on the predictor need not imply PL on
+the factors.
+For deep linear networks, \citet{WangLinAbernethy2021} prove
+acceleration with discrete heavy-ball updates and orthogonal
+initialization, while \citet{LiuTaoPan2022} analyze Nesterov's
+method in the overparameterized regime.
+\citet{PapazovPesmeFlammarion2024} study how momentum changes
+the implicit bias of diagonal linear networks. For two matrix
+factors, the phase-energy test of \citet[Theorem~5.2]{ZhangPeyre2026}
+requires positive definite position covariance and certifies a
+window of damping values. We control the drift of the imbalance
+directly. With positive effective imbalance, the resulting guarantee covers
+all sufficiently large damping values even for singular position
+covariances.
+
+\paragraph{Deep linear networks.}
+For a product of $N$ matrices, every layer gradient depends on the
+products before and after that layer. Balancedness, which matches
+adjacent Gram matrices, reduces the predictor flow to a Riemannian
+gradient flow \citep{BahRauhutTerstiegeWestdickenberg2022}. For square factors with a uniform lower bound $c>0$ on the smallest
+predictor singular value, the balanced loss exponent scales as
+$N c^{2-2/N}$ in Euclidean factor time \citep[Table~1]{MinVidalMallada2023}. For squared loss,
+\citet{AroraCohenGolowichHu2019} ensure this margin by requiring
+an initial error smaller than the distance from the target to
+singular matrices. Their discrete gradient descent guarantee also
+requires approximate balance and a depth-dependent step size.
+Other results exploit structured imbalances
+\citep{MinVidalMallada2023} or Gaussian initialization with
+sufficiently wide hidden layers \citep{DuHu2019}. We keep the layer
+dimensions fixed and quantify how departures from balance affect
+the margin-based rate.
+
+\paragraph{Residual networks.}
+Setting $U_k=I_d+A_k/N$ turns a deep linear product into a ResNet.
+In the training time used here the factor $N$ in the balanced
+exponent cancels, leaving a nonzero limit for fixed $c$.
+Zero residuals give balanced identity initialization.
+From this start \citet{Bartlett2018} prove gradient descent
+guarantees for targets close to identity and, separately, for
+symmetric positive definite targets. They also exhibit failures
+for symmetric targets with negative eigenvalues. Other approaches
+use an asymmetric start \citep{WuWangMa2019} or fixed input and
+output maps \citep{ZouLongGu2020}. For Gaussian residuals of
+order $N^{-1/2}$ and a scalar readout,
+\citet[Theorem~4]{MarionChizat2024} give a high-probability
+guarantee under a depth-independent smallness condition on the
+initial excess risk. For factorized residuals,
+\citet[Section~4]{ZhangPeyre2026} assume a bound along training.
+Here we train $A_k$ directly and show how to obtain such a bound
+from initialization.
+
+\paragraph{Neural ODEs.}
+The $1/N$ scaling also gives an ordinary differential equation in
+the depth limit \citep{ChenRubanovaBettencourtDuvenaud2018}.
+For small, regular initial weights and sufficiently small loss,
+\citet{SanderAblinPeyre2022} prove an $O(1/N)$ approximation of
+linear residual weights uniform in depth and training time.
+\citet{MarionWuSanderBiau2023} establish a nonlinear counterpart
+under a PL condition along training.
+\citet{BarboniPeyreVialard2024COTResNets} prove local convergence
+for a continuum of neuron distributions. In control space,
+\citet{GassiatSuciu2025} exploit rough initial paths to prove
+almost-sure convergence for step-two nilpotent systems.
+For square matrix controls, we show that a single bounded ODE
+trajectory controls all sufficiently deep networks, even for
+weakly converging initializations. Our probabilistic argument
+establishes this boundedness for squared loss by excluding
+attraction to rank-deficient endpoints.
+
+\paragraph{Contributions.}
+Section~\ref{sec:model} recalls the two-factor rate and its
+finite-width sampling guarantee (Proposition~\ref{cor:finite-width}).
+Section~\ref{sec:momentum} proves exponential convergence for all
+sufficiently large damping from positive effective imbalance
+(Theorem~\ref{thm:hb-high}) and compares with the fixed-damping
+test (Theorem~\ref{thm:momentum}).
+Section~\ref{sec:resnets} derives explicit rates from weight
+bounds or a predictor margin, recovering the balanced exponent
+(Theorem~\ref{thm:resnet-conditional} and
+Proposition~\ref{prop:resnet-imbalance}). It transfers a single ODE
+path bound to all large depths (Theorem~\ref{node:thm:finite-transfer}).
+For squared loss, Section~\ref{node:sec:main} proves convergence
+without a small-loss assumption on an open dense set of probability
+one under the stated Gaussian laws (Theorem~\ref{node:thm:deviatoric-gaussian}).
+With cell averages, endpoints and weight updates track the ODE
+to order $1/N$ uniformly over training time
+(Proposition~\ref{node:prop:approximation}).

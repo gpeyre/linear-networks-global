@@ -1,0 +1,1037 @@
+\section{Nonlinear trapping and Gaussian nullity}\label{node:sec:basin-cones}
+
+To control the entire set of failing starts we compare pairs of
+trajectories in a common neighborhood. We first
+prove an abstract trapping criterion with mobility-weighted
+derivative bounds. We then verify it for the slow boundary
+field and for the full centered field. Finally, common-clock
+sections and a countable cover transfer the graph conclusion
+to Gaussian-null sets of initial controls.
+
+\subsection{A trapping theorem with relative derivative bounds}
+\label{node:sec:relative-trapping}
+
+An absolute small-remainder condition is unnecessarily strong for
+the centered fast block: its mobility can be of order $1/r$.
+The following two-point theorem measures a perturbation relative
+to that mobility. Unlike a tangent-cone statement, its conclusion
+is already a nonlinear Lipschitz graph. It allows every profile
+in a convex coordinate patch to vary.
+
+\begin{theorem}[Trapping graphs with mobility-weighted remainders]
+\label{node:thm:relative-mobility-graph}
+Let $J=\diag(I_p,-I_n)$, $p>0$, and let
+$(x,z)\in\R^{p+n}\times\mathscr Z$. On convex coordinate domains,
+suppose a possibly time-dependent $C^1$ field has derivative
+\begin{equation}\label{node:eq:relative-mobility-jacobian}
+ DF=
+ \begin{pmatrix}MJ&0\\BJ&D\end{pmatrix}
+ +\begin{pmatrix}R_x\\R_z\end{pmatrix},
+ \qquad M=M^*\succeq mI,\quad BM^{-1}B^*\preceq C^2I .
+\end{equation}
+No uniform upper bound on $M$ is required. For
+$\norm{(x,z)}_a^2=\norm x^2+a\norm z^2$, assume
+\begin{equation}\label{node:eq:relative-mobility-bounds}
+ \operatorname{sym}D\preceq bI,\quad
+ \norm{M^{-1/2}R_x}_{a\to2}\le\varepsilon,\quad
+ \sqrt a\,\norm{R_z}_{a\to2}\le\delta ,
+ \qquad
+ aC^2,\ b,\ \delta\le m/32,\quad \varepsilon^2\le m/128 .
+\end{equation}
+If the domain diameters are $o(e^{m\theta/4})$ in this norm,
+their future trapping set is contained in a Lipschitz graph
+of codimension $p$. Its slope is at most one when the base
+coordinate has norm $(\norm{x_-}^2+a\norm z^2)^{1/2}$.
+\end{theorem}
+\begin{proof}
+Let $(x,z)$ now denote the difference of two trapped solutions.
+Average their Jacobian on the straight segment between them,
+which lies in the stated domain. With subscripts $t$ for points
+on this segment, put
+$\mathcal E=\int_0^1\ip{Jx}{M_tJx}\,\dd t\ge m\norm x^2$,
+$N_a=\norm x^2+a\norm z^2$, and
+$V=\ip x{Jx}-a\norm z^2$.
+The bounds before averaging imply, by Cauchy--Schwarz,
+\[
+ \tfrac12V'\ge
+ \mathcal E-aC\norm z\sqrt{\mathcal E}
+ -ab\norm z^2-\varepsilon\sqrt{\mathcal E}\sqrt{N_a}
+ -\delta N_a .
+\]
+In particular no square root of an averaged mobility is
+being identified with the average of its square roots.
+Bound the two mixed terms respectively by
+$\mathcal E/8+2a^2C^2\norm z^2$ and
+$\mathcal E/8+2\varepsilon^2N_a$.
+On $V\ge0$, $a\norm z^2\le\norm x^2$ and
+$N_a\le2\norm x^2$, so the stated constants give
+\[
+ \tfrac12V'\ge
+ \bigl(3m/4-2aC^2-b-4\varepsilon^2-2\delta\bigr)\norm x^2
+ \ge m\norm x^2/2 .
+\]
+The cone is invariant. If a nonzero difference starts on its
+boundary, it immediately enters its interior; if $V>0$,
+then $V'\ge mV$. Either possibility contradicts the diameter
+bound for two trapped trajectories. Hence all such pairs obey
+$\norm{x_+}^2\le\norm{x_-}^2+a\norm z^2$, proving the graph
+assertion on its projected domain. Gaussian-nullity and transverse
+pullbacks then follow from Lemma~\ref{node:lem:gaussian-cone}.
+\end{proof}
+
+The mobility weighting is essential: a top-row remainder $\varepsilon M^{1/2}E$, with $\norm E\le1$,
+may have arbitrarily large ordinary operator norm.
+Besides controlling $D\Pi[-\nabla\Fcal]$ along the flow we must
+bound $M^{-1/2}R_x$ in every profile direction.
+
+\subsection{Verification for the slow field}
+\label{node:subsec:slow-field-verification}
+
+On the zero-normal-force graph, the slow field approaches the
+coupled boundary saddle. We establish this comparison first
+with fixed endpoint frames, then include their motion and
+the neutral directions created by repeated target singular values.
+
+\subsubsection{The fixed-frame cancellation}
+\label{node:sec:slow-profile-derivatives}
+
+We first calculate the interior connection with fixed endpoint
+frames. The resulting cancellation identifies the limiting slow
+field. The next step adds the moving-frame boundary terms,
+including motion within repeated target eigenspaces.
+
+In this subsection write $K=\widehat K$ and define the depth kernels
+\[
+ (\mathcal V_\lambda^-f)(t)=\int_0^t e^{-\lambda(t-u)}f(u)\,\dd u,
+ \qquad
+ (\mathcal V_\lambda^+f)(t)=\int_t^1 e^{-\lambda(u-t)}f(u)\,\dd u .
+\]
+Both have $L^2\to L^2$ norm at most $\lambda^{-1}$,
+$L^2\to L^\infty$ norm at most $(2\lambda)^{-1/2}$,
+and depth-derivative norm at most $2$ from $L^2$ to $L^2$.
+These follow directly from Young's inequality and differentiation.
+In particular no differentiation of a rough input path is needed.
+
+\begin{lemma}[Exact cancellation in the shear velocity]
+\label{node:lem:shear-slow-cancellation}
+Suppose that the active endpoint velocity vanishes. Put
+$Y=XVR_t^{-1}$, $h=\dot A/r$, $\mathcal B=Y^{-1}hY$,
+$a=\dot\lambda/r$, and $W=Y^{-1}\dot Y/r$.
+In the instantaneously fixed endpoint frames,
+\begin{equation}\label{node:eq:slow-depth-connection}
+ \begin{aligned}
+ W_{rr}(t)&=\int_0^t\mathcal B_{rr}(u)\,\dd u,&
+ W_{cc}(t)&=\int_0^t\mathcal B_{cc}(u)\,\dd u+atI_q,\\
+ W_{rc}&=-\mathcal V_\lambda^+\mathcal B_{rc},&
+ W_{cr}&=\mathcal V_\lambda^-\mathcal B_{cr},&
+ a&=-\frac1q\tr\int_0^1\mathcal B_{cc}(u)\,\dd u .
+ \end{aligned}
+\end{equation}
+The normalized Schur velocities are exactly
+\begin{equation}\label{node:eq:slow-schur-velocities}
+ \begin{aligned}
+ H_\theta&=(W_{rr}+\Xi W_{cr})^\top H+
+                            H(W_{rr}+\Xi W_{cr}),\\
+ K_\theta&=(W_{cc}-W_{cr}\Xi)^\top K+
+                            K(W_{cc}-W_{cr}\Xi),\\
+ \Xi_\theta&=W_{rc}+\Xi W_{cc}-W_{rr}\Xi-\Xi W_{cr}\Xi
+                                      +H^{-1}W_{cr}^\top K,\\
+ \zeta_\theta&=(\partial_t-\lambda)\Xi_\theta-a\Xi,
+ \qquad Z_\theta=ZW_{cc}(1).
+ \end{aligned}
+\end{equation}
+For the comparison middle factor
+\begin{equation}\label{node:eq:ideal-slow-middle}
+ \mathcal B^0(t)=
+ \begin{pmatrix}0&-\Xi(t)D_c(t)\\0&D_c(t)\end{pmatrix},
+ \quad D_c(t)=K(t)^{-1}C K(t),\quad
+ C=Z^\top(T_{cc}-rZ),
+\end{equation}
+these formulas give
+$H_\theta^0=0$,
+$K_\theta^0=W_c^\top K+KW_c$,
+$Z_\theta^0=ZW_c(1)$, and, crucially,
+\begin{equation}\label{node:eq:ideal-shear-velocity}
+ \zeta_\theta^0=\zeta W_c,\qquad
+ W_c(t)=\int_0^tD_c(u)\,\dd u+a_0tI_q,\qquad
+ a_0=-\tr C/q.
+\end{equation}
+The comparison need not itself satisfy all endpoint compatibility
+conditions; the actual middle factor does.
+\end{lemma}
+\begin{proof}
+Differentiate $Y'=AY+\lambda Y\diag(0,I_q)$ to obtain
+$W'=\mathcal B+\lambda[W,\diag(0,I_q)]+a\diag(0,I_q)$.
+The $cr$ block is integrated from zero and the $rc$ block
+from one. Their endpoint values vanish because the active
+endpoint and its frames have zero velocity. Taking the trace
+of the $cc$ endpoint equation gives $a$, since $\det Z=1$.
+Differentiation of $Y^\top Y=B(\Xi)^\top\diag(H,K)B(\Xi)$
+gives \eqref{node:eq:slow-schur-velocities}.
+
+For \eqref{node:eq:ideal-slow-middle}, $W_{rr}=W_{cr}=0$ and
+$W_{rc}=\mathcal V_\lambda^+(\Xi D_c)$.
+Consequently
+$(\partial_t-\lambda)W_{rc}=-\Xi D_c$ and
+$(\partial_t-\lambda)(\Xi W_c)
+=\zeta W_c+\Xi(D_c+a_0I)$.
+The last term $-a_0\Xi$ in the shear equation cancels the
+remaining radial term. This proves \eqref{node:eq:ideal-shear-velocity}.
+In particular, when $r=0$ and $Z=Z_-$, one has $C=-cI$,
+$a_0=c$, $W_c=0$: the entire comparison profile field vanishes.
+\end{proof}
+
+The cancellation is also useful for derivatives. On bounded
+positive $H^1$ charts and bounded energy-shear balls, the map
+from $\mathcal B$ to the profile velocities in
+\eqref{node:eq:slow-schur-velocities} is bounded from $L^2$ to
+$H^1\times H^1\times L^2$, uniformly in $\lambda$.
+Its first derivatives in the profile variables have the same
+property. For example
+$(\partial_t-\lambda)\mathcal V_\lambda^-f
+=f-2\lambda\mathcal V_\lambda^-f$ is uniformly bounded in $L^2$.
+When a depth derivative hits $H^{-1}$ or $K$, its $L^2$ norm
+is multiplied by the $L^\infty$ bound on a Volterra integral.
+All remaining products use the one-dimensional $H^1$ algebra.
+This is stronger than the polynomial velocity bound in
+Lemma~\ref{node:lem:energy-profile-speed}.
+
+\subsubsection{Stationary components and repeated singular values}
+\label{node:sec:cluster-slow}
+
+Repeated singular values produce neutral directions tangent to
+the stationary component. The endpoint frames can therefore move
+even on the normal zero-force graph. We estimate this
+motion directly. A comparison of order $\lambda^{-1/2}$
+is sufficient for the nonlinear graph argument and never inverts the zero directions tangent to the
+stationary component. Constants may depend on the nonzero
+normal Hessian eigenvalues of the fixed target.
+
+\begin{lemma}[Frames adapted to a stationary component]
+\label{node:lem:component-adapted-frames}
+Near any stationary rank-$k$ component, choose a component
+coordinate $\vartheta$ and normal Morse coordinates $x$.
+The endpoint frames can be chosen smoothly so that, on $x=0$,
+the matrices $D_*$ and $T_{cc,*}$ are constant in $\vartheta$.
+The rank-stratum loss is $\langle x,H_0x\rangle/2$ plus its
+critical value, with $H_0$ constant and invertible on the
+normal space. In these coordinates the limiting comparison
+field has $\vartheta_\theta=0$ and the same missing-shape and
+profile equations as \eqref{node:eq:ideal-shear-velocity}.
+\end{lemma}
+\begin{proof}
+Write a singular decomposition $T=U_T\mathcal D V_T^\top$.
+A stationary component consists of
+$T\Pi$, where $\Pi$ selects fixed ranks inside each eigenspace
+of $T^\top T$. Locally these projectors are
+$V_T R(\vartheta)\Pi_*R(\vartheta)^\top V_T^\top$,
+with $R(\vartheta)$ orthogonal and commuting with $\mathcal D$.
+Use $U_T R(\vartheta)$ and $V_T R(\vartheta)$ as component
+frames, with fixed block sign choices if needed.
+Their target blocks are constant. Extend the frames smoothly
+off the component as functions of the corresponding retained
+singular subspaces, without diagonalizing $D$ or $Z$ inside
+the blocks. Their within-block angular velocities
+are bounded linear functions of their subspace velocities,
+as in Lemma~\ref{node:lem:physical-profile-jets}.
+
+The normal Morse construction in
+Theorem~\ref{node:thm:all-component-preparation} gives $H_0$.
+The zero Hessian directions are exactly those parametrized
+by $\vartheta$; no inverse is taken on them.
+The missing comparison depends only on $T_{cc,*}$, $Z$ and the
+Gram profiles.
+It therefore extends by the zero component equation.
+At $Z_-=-cT_{cc,*}^{-\top}$, its finite shape block is
+hyperbolic and its component and profile blocks are neutral.
+\end{proof}
+
+The next estimate controls derivatives in the component directions
+as well as in all depth profiles. A trajectorywise bound on the
+component speed would not suffice.
+
+\begin{proposition}[Normal projection and the moving-frame comparison]
+\label{node:prop:cluster-slow-comparison}
+Let $T\in\GL^+(d)$, with arbitrary singular-value multiplicities.
+On the normal zero-force graph $x=x_*(r,z)$ in a bounded
+positive energy-profile chart, use the adapted component frames
+of Lemma~\ref{node:lem:component-adapted-frames}.
+Here $z$ includes $\vartheta$.
+Put $Y_0=O\diag(L_1,L_2)$ in the affine section and
+$h^0:=Y_0^{-\top}\diag(0,C)Y_0^\top$, with
+$C=Z^\top(T_{cc}-rZ)$. With $h=\dot A$, one has
+\begin{equation}\label{node:eq:cluster-force-frame-bounds}
+ \begin{aligned}
+ \|h/r-h^0\|_{C^1_z(L^2)}
+       &\le C\bigl(\lambda^{-1/2}+r\lambda^N\bigr),\\
+ \|\Omega_U/r\|_{C^1_z}+\|\Omega_V/r\|_{C^1_z}
+       &\le C\bigl(\lambda^{-1}+r\lambda^N\bigr).
+ \end{aligned}
+\end{equation}
+The full remaining state field, including the component coordinate,
+differs in $C^1_z$ from the ideal slow field with
+$\vartheta_\theta=0$ by at most
+\begin{equation}\label{node:eq:cluster-slow-comparison}
+ C\bigl(\lambda^{-1/2}+r\lambda^N\bigr),
+ \qquad \dd\theta=r\,\dd s .
+\end{equation}
+The clock speed satisfies the same comparison and is positive
+near $Z_-$ for large $\lambda$. The conclusion also holds in
+the common clock $\lambda$, with its divisor differentiated.
+\end{proposition}
+\begin{proof}
+\emph{Project only onto normal active rows.}
+Evaluate control-space operators at the affine section
+\eqref{node:eq:affine-shear-section}.
+We compute $h$ by evaluating the gradient velocity directly
+at that representative, keeping the section fixed.
+The induced state velocity is independent of this gauge choice.
+Let $\mathscr D_{\mathcal T}$ be the active endpoint
+differential and set
+$\mathscr B:=D(x\circ\pi_k)(P)D\Phi(A)
+ =L\mathscr D_{\mathcal T}$.
+The normal mobility $N=\mathscr B\mathscr B^*$ satisfies
+$(c/\lambda)I\preceq N\preceq CI$.
+The truncation identity used in
+\eqref{node:eq:active-tracking-equation} is
+$\nabla_P(V\circ\pi_k)=E_{\mathcal T}+R_{\mathcal T}$,
+where $R_{\mathcal T}=O(re)$ and factors smoothly through $x$.
+Consequently, on the zero-normal-force graph,
+\begin{equation}\label{node:eq:normal-projected-gradient}
+ h=(I-\Pi_x)(h_{\mathcal N}
+                 +\mathscr D_{\mathcal T}^*R_{\mathcal T}),
+ \quad
+ \Pi_x=\mathscr B^\dagger\mathscr B,\qquad
+ \mathscr B^\dagger=\mathscr B^*N^{-1}.
+\end{equation}
+Indeed the unconstrained gradient is
+$-\mathscr B^*H_0x+h_{\mathcal N}
++\mathscr D_{\mathcal T}^*R_{\mathcal T}$, and its normal
+velocity $\mathscr B h$ is zero.
+This is not projection onto all active rows.
+Since $x_*=O_{C^1_z}(r\lambda^N)$, the term involving
+$R_{\mathcal T}/r$ is $O_{C^1_z}(r\lambda^N)$, also after
+projection. This uses only the already proved implicit
+derivative bounds of Proposition~\ref{node:prop:active-zero-force}.
+There is no dependence on the later common-clock Taylor theorem.
+
+\emph{Keep the small pairing before differentiating the inverse.}
+Write $\mathscr D_{rr}$ for the retained--retained rows and
+$\mathscr D_{\mathrm{mix}}$ for the two mixed row blocks of
+$\mathscr D_{\mathcal T}$.
+The energy chart and the endpoint kernels give
+\begin{equation}\label{node:eq:unscaled-normal-pairing}
+ \begin{aligned}
+ \|\mathscr D_{rr}(h_{\mathcal N}/r)\|_{C^1_z}
+       &\le C\lambda^{-2}+Cr\lambda^N,\\
+ \|\mathscr D_{\mathrm{mix}}(h_{\mathcal N}/r)\|_{C^1_z}
+       &\le C\lambda^{-3/2}+Cr\lambda^N .
+ \end{aligned}
+\end{equation}
+For clarity, the retained--retained pairing contains two
+factors $\Xi$, so it is bounded by
+$C\|\Xi\|_{L^2}^2$. A mixed pairing contains one factor
+$\Xi$ and either $e^{-\lambda t}$ or
+$e^{-\lambda(1-t)}$, so it is bounded by
+$C\lambda^{-1/2}\|\Xi\|_{L^2}$.
+First profile or component derivatives retain these factors:
+differentiate the finite matrix multipliers and the inverse
+energy map, whose $L^2\to L^2$ norm is at most $1/\lambda$.
+This proves \eqref{node:eq:unscaled-normal-pairing}; substitution
+of $x_*$ adds only $Cr\lambda^N$.
+
+The row map $\mathscr B$ has bounded $C^1_z$ norm, because its
+control kernels contain only $1,r^t,r^{1-t}$ times bounded
+profile multipliers and $L$ has bounded derivatives.
+Hence $\|\mathscr B^\dagger\|\le C\sqrt\lambda$ and
+$\|D_z\mathscr B^\dagger\|\le C\lambda$.
+The latter follows, for a variation $D\mathscr B$, from
+\[
+ D\mathscr B^\dagger
+ =-\mathscr B^\dagger(D\mathscr B)\mathscr B^\dagger
+   +(I-\Pi_x)(D\mathscr B)^*N^{-1}.
+\]
+Put $g=\mathscr B(h_{\mathcal N}/r)$.
+Equation \eqref{node:eq:unscaled-normal-pairing} gives
+$\|g\|_{C^1_z}\le C\lambda^{-3/2}+Cr\lambda^N$.
+Differentiate the product $\Pi_x(h_{\mathcal N}/r)
+=\mathscr B^\dagger g$ as a whole to retain the small factor $g$.
+Its value is $O(\lambda^{-1}+r\lambda^N)$ and its
+$C^1_z$ norm is $O(\lambda^{-1/2}+r\lambda^N)$.
+Finally $h_{\mathcal N}/r-h^0=O_{C^1_z(L^2)}(\lambda^{-1})$
+by the triangular Gram formula. This proves the first estimate
+in \eqref{node:eq:cluster-force-frame-bounds}.
+
+\emph{The moving boundaries are small in the energy norm.}
+The mixed row map has $C^1_z$ operator norm at most
+$C/\sqrt\lambda$.
+Moreover $\mathscr D_{\mathrm{mix}}h^0
+=O_{C^1_z}(\lambda^{-3/2}+r\lambda^N)$:
+the same one-shear pairing applies.
+Thus the mixed endpoint velocity divided by $r$ is
+$O_{C^1_z}(\lambda^{-1}+r\lambda^N)$.
+The uniformly separated retained/missing Sylvester equations
+in Lemma~\ref{node:lem:physical-profile-jets} give the frame estimate
+in \eqref{node:eq:cluster-force-frame-bounds}, including the
+within-block velocities of the chosen local frame sections.
+
+Use the exact moving-boundary connection
+\eqref{node:eq:full-moving-depth-connection}, divided by $r$.
+Its extra boundary terms have coefficients
+$O_{C^1_z}(\lambda^{-1}+r\lambda^N)$.
+The map from these coefficients to diagonal $H^1$ velocities
+and energy-shear $L^2$ velocity has norm at most $C\sqrt\lambda$.
+For the potentially largest shear term this is the exact bound
+\[
+ \|(\partial_t-\lambda)e^{-\lambda t}B\|_{L^2}
+       \le\sqrt{2\lambda}\,\|B\|,
+ \qquad
+ (\partial_t-\lambda)e^{-\lambda(1-t)}B=0 .
+\]
+Products with the $H^1$ profile coefficients have the same
+bound; the terms containing $\Xi$ are controlled by
+$\|\Xi\|_\infty\le C/\sqrt\lambda$ and the energy identity.
+The uniform Volterra estimate after
+Lemma~\ref{node:lem:shear-slow-cancellation} handles the interior
+force error. Both contributions are therefore
+$O_{C^1_z}(\lambda^{-1/2}+r\lambda^N)$.
+The finite component velocity is bounded by the active endpoint
+velocity, hence has this bound as well.
+
+In the adapted frames $T_{cc}=T_{cc,*}+O_{C^1_z}(r\lambda^N)$
+on the graph. Freezing it at $T_{cc,*}$ therefore gives the
+stated ideal field, independent of $\vartheta$.
+The ideal shear velocity must also be projected onto
+$\mathscr Z_\lambda$. Its perpendicular component is
+$O_{C^1_z}(\lambda^{-1})$: pair $\zeta W_c$ with the normalized
+kernel $h_\lambda$, use $W_c(0)=0$, and
+$\|t h_\lambda\|_{L^2}\le C/\lambda$.
+The isometric trivialization costs $O(\lambda^{-1})$ as well.
+Endpoint-constrained diagonal coordinates add only
+$O_{C^1_z}(r\lambda^N)$ by the implicit derivative bounds
+for $x_*$. Finally $a_0=c$ at $Z_-$, so division by the
+positive clock speed, including its derivative, preserves
+the stated error estimate.
+\end{proof}
+
+The trapping theorem requires only a uniformly small late-time
+derivative error, so the loss of a square root in the comparison
+rate is harmless. The preceding asymptotic analysis already gives
+convergence of the component and profiles along each regular failure.
+In particular this argument treats $T=I_3$ directly.
+The two component directions are neutral; the missing $2\times2$
+shape still supplies one unstable direction.
+
+\begin{corollary}[Trapping graphs for the reduced slow equation]
+\label{node:cor:reduced-slow-graphs}
+On a bounded positive regular partial-collapse profile chart,
+with arbitrary target multiplicities,
+consider the nonautonomous equation obtained by evaluating the
+remaining full-state velocities at $x_*(e^{-\lambda},z)$ and
+using $\lambda$ as time. Near every limiting diagonal profile
+with $Z=Z_-$ and $\zeta=0$, its future trapping set is contained
+in a Lipschitz graph of codimension $q(q-1)/2$.
+This holds in dimension three and in every higher dimension
+with even missing rank.
+\end{corollary}
+\begin{proof}
+At the limiting profile, the missing-shape linearization is
+the one in Theorem~\ref{node:thm:coupled-gram-saddle}, divided by $c$.
+It has $q(q-1)/2$ positive eigenvalues, all at least one,
+and $q(q+1)/2-1$ negative eigenvalues, all at most minus one.
+There is no radial variable in the $\lambda$ clock.
+The diagonal profiles have only a bounded linear response
+to the shape; the energy shear has zero linearization at
+$\zeta=0$, by \eqref{node:eq:ideal-shear-velocity}.
+The component coordinate $\vartheta$ adds a finite neutral
+block, with no feedback into the ideal shape equation, by
+Lemma~\ref{node:lem:component-adapted-frames}.
+The finite shape block is invertible, so a fixed linear change
+of profile coordinates removes that response. In an equivalent
+Hilbert norm the resulting reference splitting has a positive
+unstable gap, a negative finite stable block, and a zero
+profile block.
+
+Shrink the profile and shape balls and increase the initial
+$\lambda$. Proposition~\ref{node:prop:cluster-slow-comparison} makes the derivative
+of the entire reduced field uniformly close to this fixed
+splitting. The shear trivialization causes no loss here:
+the derivative of $\zeta W_c$ vanishes at $\zeta=0$, $Z=Z_-$,
+uniformly in $\lambda$.
+The two-point cone argument of
+Theorem~\ref{node:thm:relative-mobility-graph}, now with bounded
+mobility, applies on convex balls. Their diameters are bounded,
+so it gives the asserted graph.
+\end{proof}
+
+This is a genuine nonlinear result for a profile-varying equation,
+including retained profiles and energy shear. It is not yet a
+result for the original training flow: the latter follows
+$x_*(r,z)$ with a nonzero lag. An unproved replacement of that
+lag by zero would invalidate the basin argument.
+
+\subsection{Verification for the full field}
+\label{node:sec:fast-fibre-straightening}
+
+The slow-field comparison must remain valid away from the
+zero-force graph. We remove the leading fast-to-slow coupling,
+state the required weighted Taylor bounds, and verify them
+using the exact moving-frame equations.
+
+\subsubsection{Removal of the leading fast coupling}
+
+Tracking the active graph alone leaves a potentially large
+derivative from a fast displacement to the profile velocity.
+There is an explicit second change of coordinates that cancels
+this derivative. This finite-dimensional elimination of the fast variables works
+even when their graph moves.
+
+Use the common clock $\lambda$ from the outset. Put
+$u=x-x_*(e^{-\lambda},z)$ and write the exact full equations as
+\[
+ u_\lambda=F(\lambda,u,z),\qquad z_\lambda=G(\lambda,u,z).
+\]
+Denote evaluation at $u=0$ by a subscript $0$, and put
+$A=D_uF|_0$, $B=D_uG|_0$. Whenever $A$ is invertible, define
+\begin{equation}\label{node:eq:fast-fibre-change}
+ C=BA^{-1},\qquad \chi=z-C(\lambda,z)u,\qquad y=u/\sqrt r .
+\end{equation}
+The letter $C$ here is a map from active variables to profile
+variables and is unrelated to the matrix in
+\eqref{node:eq:ideal-slow-middle}.
+
+\begin{lemma}[Exact first-order cancellation of fast leakage]
+\label{node:lem:fast-fibre-cancellation}
+The transformation $(u,z)\mapsto(u,\chi)$ is locally invertible
+near $u=0$. At $u=0$ its slow velocity is $G_0-CF_0$, and
+its derivative in $u$ at fixed $\chi$ is exactly
+\begin{equation}\label{node:eq:fast-fibre-first-jet}
+ -\partial_\lambda C-(D_zC)G_0+
+                     D_z(G_0-CF_0)\,C .
+\end{equation}
+Thus if $C$, its indicated derivatives, $G_0$ and $F_0$ have
+polynomial bounds in $\lambda$, the new slow derivative in
+$y$ is $O(\sqrt r\,\operatorname{poly}(\lambda))$.
+There is no remaining factor $1/r$ in
+\eqref{node:eq:fast-fibre-first-jet}.
+\end{lemma}
+\begin{proof}
+The derivative in $z$ of \eqref{node:eq:fast-fibre-change} is the
+identity at $u=0$, so the implicit-function theorem applies.
+Before changing the independent profile coordinate,
+\[
+ \chi_\lambda=G-CF-
+          \bigl(\partial_\lambda C+(D_zC)G\bigr)u .
+\]
+Its $u$ derivative at zero is
+$B-CA-\partial_\lambda C-(D_zC)G_0$.
+The first two terms cancel. At fixed $\chi$ the inverse
+coordinate change has derivative $D_uz=C$, which adds the
+last term of \eqref{node:eq:fast-fibre-first-jet}. Finally
+$D_yu=\sqrt r I$ at fixed $\lambda$.
+\end{proof}
+
+The proved centering estimates give $F_0=O(r\lambda^N)$.
+The coefficient scales needed for the application are
+$A^{-1}=O(r\lambda^N)$ and $B=O(r^{-1}\lambda^N)$, with
+the indicated profile derivatives. They make $C$
+polynomially bounded and the new slow field differ from the
+reduced field by $CF_0=O(r\lambda^N)$.
+In particular, the bound on $B$ is a transverse derivative
+estimate: it is not implied by the reduced comparison alone.
+The following Taylor criterion specifies the coefficient bounds
+and the width of the fast neighborhood needed for trapping.
+Proposition~\ref{node:prop:full-field-taylor} verifies these bounds
+for the original field.
+
+\begin{proposition}[A weighted Taylor criterion for the full graph]
+\label{node:prop:weighted-taylor-criterion}
+Suppose the common-clock equations satisfy, uniformly on bounded
+profile charts and $\norm u\le r^{7/4}$, the expansions
+\begin{equation}\label{node:eq:weighted-taylor-expansions}
+ F=F_0+Au+\mathcal R_F,\qquad
+ G=G_0+Bu+\mathcal R_G,
+\end{equation}
+where
+\[
+ \norm{\mathcal R_F}_{C^1_z}+\norm{\mathcal R_G}_{C^1_z}
+       \le \lambda^N r^{-2}\norm u^2,\qquad
+ \norm{D_u\mathcal R_F}_{C^1_z}
+       +\norm{D_u\mathcal R_G}_{C^1_z}
+       \le \lambda^N r^{-2}\norm u .
+\]
+Assume $C$ in $C^2_z$, $\partial_\lambda C$ in $C^1_z$,
+and $G_0$ in $C^2_z$ have polynomial bounds,
+$F_0=O_{C^2_z}(r\lambda^N)$, and
+$A=M_fJ_f+O_{C^1_z}(\lambda^N)$ after a fixed Morse change,
+where $J_f$ is a signature matrix and
+\[
+ \frac{c}{r\lambda}I\preceq M_f\preceq\frac Cr I,
+ \qquad \norm{D_zM_f}\le r^{-1}\lambda^N .
+\]
+Assume also the reduced slow comparison of
+Proposition~\ref{node:prop:cluster-slow-comparison}.
+Then, for sufficiently late entry and sufficiently small fixed
+profile balls, the full trapping set in the transformed convex
+domains $\norm y<r^{5/4}$ is contained in a Lipschitz graph.
+Its codimension is the sum of the fast unstable index and
+$q(q-1)/2$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{node:eq:fast-fibre-change} and shrink the coordinate
+neighborhood slightly so its inverse is defined on the stated
+product domains. The first-jet calculation removes $B$ from
+the slow derivative. Its residual constant term is
+$O(r\lambda^N)$ and its derivative in $y$ at zero is
+$O(\sqrt r\lambda^N)$.
+
+Here is the scaling needed to extend the calculation from the
+graph to the full domain. At fixed $\lambda$, $u=\sqrt r\,y$.
+Before the slow coordinate correction, the nonlinear terms in
+the fast and slow equations are respectively
+$r^{-1/2}\mathcal R_F$ and $\mathcal R_G$. Their derivatives
+with respect to $y$ have bounds
+\[
+ \|D_y(r^{-1/2}\mathcal R_F)\|
+       \le\lambda^N r^{-3/2}\|y\|,\qquad
+ \|D_y\mathcal R_G\|
+       \le\lambda^N r^{-1}\|y\|.
+\]
+Multiplication of the fast row by $M_f^{-1/2}$ costs at most
+$C\sqrt{r\lambda}$, reducing its first bound to
+$C\lambda^{N+1/2}\|y\|/r$. Profile derivatives have the same
+or smaller bounds, by the assumed $C^1_z$ estimates.
+The profile derivative of the leading fast term $M_fJ_fy$
+costs at most $r^{-1}\lambda^N\|y\|$ before this weighting,
+and its additive polynomial linear remainder costs only
+$C\sqrt r\,\lambda^{N+1/2}$ after weighting.
+The forcing $F_0/\sqrt r$ and its profile derivatives are
+$O(\sqrt r\lambda^N)$.
+
+The inverse of $\chi=z-C(\lambda,z)u$ has
+$D_\chi z=I+O(\lambda^N\|u\|)$ and
+$D_yz=O(\sqrt r\lambda^N)$. Thus substitution into these
+bounds, and differentiation of the exact first-jet identity
+in Lemma~\ref{node:lem:fast-fibre-cancellation}, introduce only
+polynomial factors and the same powers of $r$.
+Writing $R_{\rm fast}$ and $R_{\rm slow}$ for these additional
+Jacobian remainders, we obtain, on the entire product domain,
+\begin{equation}\label{node:eq:weighted-taylor-error-budget}
+ \|M_f^{-1/2}R_{\rm fast}\|+\|R_{\rm slow}\|
+ \le C\lambda^{N'}\bigl(\sqrt r+\|y\|/r\bigr)
+\end{equation}
+for a fixed finite $N'$. This bound is separate from the
+on-graph slow comparison, whose error is made small by late
+entry and a small fixed profile ball.
+Since $\norm y<r^{5/4}$, both bounds tend to zero, at least
+as fast as $r^{1/4}$ times a fixed polynomial.
+
+Combine the fast signature with the finite slow saddle
+splitting from Corollary~\ref{node:cor:reduced-slow-graphs}.
+The remaining profile response is bounded; its one-sided
+derivative bound is arbitrarily small after choosing a small
+profile ball and late entry.
+Theorem~\ref{node:thm:relative-mobility-graph} applies to this
+combined splitting. The domains have bounded diameter and
+are convex in the new coordinates at each fixed $\lambda$.
+\end{proof}
+
+The exponents $7/4$ and $5/4$ leave some slack.
+Tracking gives $u=O(r^2\lambda^N)$, so every regular failure
+eventually satisfies the stronger restriction
+$\norm u<r^{7/4}$. Any exponent strictly between $3/2$ and
+$2$ for $u$ gives the same mechanism, provided the corresponding
+Taylor bounds are used. The essential point is to choose
+$y=o(r)$, leaving enough room for the tracked failures.
+
+\subsubsection{Off-graph derivatives with moving endpoint frames}
+\label{node:sec:off-graph-jets}
+
+The off-graph calculation must keep the endpoint-frame velocities.
+Deleting them would give the right reduced equation but the wrong
+transverse derivatives. The useful observation is that they enter
+through decaying depth kernels. This yields polynomial bounds for
+the physical-time field before division by the small clock speed.
+
+In this subsection $K=\widehat K$ and a dot denotes physical
+training time. Choose smooth local frames in
+$P=U\diag(D,rZ)V^\top$, with $D$ uniformly invertible and
+$\det Z=1$. Write $\Omega_U=U^\top\dot U$,
+$\Omega_V=V^\top\dot V$, $\Pi_c=\diag(0,I_q)$, and
+$R_t=\diag(I_k,r^tI_q)$. Unlike
+Lemma~\ref{node:lem:shear-slow-cancellation}, do not divide velocities
+by $r$. Define
+\[
+ Y=XVR_t^{-1},\quad \mathcal M=Y^\top Y,\quad
+ b=Y^{-1}\dot A\,Y,\quad
+ w=Y^{-1}\dot Y,\quad a=\dot\lambda .
+\]
+All statements concern bounded positive $H^1$ diagonal-profile
+charts and bounded $L^2$ energy-shear balls.
+
+\begin{lemma}[Exact moving-frame connection and polynomial jets]
+\label{node:lem:physical-profile-jets}
+Put $\widehat E=U^\top(P-T)V$. The following formulas hold at
+every state of the chart:
+\begin{equation}\label{node:eq:physical-middle-jet}
+ \begin{aligned}
+ b&=-\mathcal M^{-1}
+ \begin{pmatrix}
+ D^\top\widehat E_{rr}&r^tD^\top\widehat E_{rc}\\
+ r^{1-t}Z^\top\widehat E_{cr}&rZ^\top\widehat E_{cc}
+ \end{pmatrix}\mathcal M,\\
+ a&=-\frac1q\tr\int_0^1 b_{cc}(t)\,\dd t .
+ \end{aligned}
+\end{equation}
+The endpoint velocity $F_P:=U^\top\dot P V$ is
+\begin{equation}\label{node:eq:endpoint-physical-jets}
+ F_P=
+ \begin{pmatrix}
+ D\int b_{rr}&D\int r^t b_{rc}\\
+ Z\int r^{1-t}b_{cr}&rZ\int b_{cc}
+ \end{pmatrix},
+\end{equation}
+where all integrals are over $[0,1]$. The normalized connection is
+\begin{equation}\label{node:eq:full-moving-depth-connection}
+ \begin{aligned}
+ w_{rr}(t)&=(\Omega_V)_{rr}+\int_0^t b_{rr},\\
+ w_{cc}(t)&=(\Omega_V)_{cc}+\int_0^t b_{cc}+atI_q,\\
+ w_{rc}(t)&=e^{-\lambda(1-t)}D^{-1}(\Omega_U)_{rc}Z
+                      -\mathcal V_\lambda^+b_{rc}(t),\\
+ w_{cr}(t)&=e^{-\lambda t}(\Omega_V)_{cr}
+                      +\mathcal V_\lambda^-b_{cr}(t).
+ \end{aligned}
+\end{equation}
+The profile equations are \eqref{node:eq:slow-schur-velocities} with
+$(W,a,\partial_\theta)$ replaced by $(w,a,\partial_s)$, except that
+\begin{equation}\label{node:eq:moving-shape-velocity}
+ \dot Z=Zw_{cc}(1)-(\Omega_U)_{cc}Z .
+\end{equation}
+In any fixed local endpoint-constrained profile coordinates, the
+entire physical field $(\dot\lambda,\dot x,\dot z)$ has
+polynomially bounded derivatives in $(\lambda,x,z)$ of every
+fixed finite order. The constants and polynomial powers may
+depend on that order and on the profile chart, but not on $\lambda$.
+\end{lemma}
+\begin{proof}
+Substitute $X=YR_tV^\top$ in
+$\dot A=-X^{-\top}P^\top(P-T)X^\top$ to obtain the first
+formula. Integration of
+$\dot P=P\int X^{-1}\dot A X$ gives
+\eqref{node:eq:endpoint-physical-jets}. In particular its $cc$ block
+has a factor $r$ before any coordinate derivative is taken.
+
+The connection solves
+$w'=b+\lambda[w,\Pi_c]+a\Pi_c$.
+At depth zero $Y(0)=V$, so $w(0)=\Omega_V$. At depth one
+$Y(1)=U\diag(D,Z)$, so
+$w_{rc}(1)=D^{-1}(\Omega_U)_{rc}Z$ and
+$w_{cc}(1)=Z^{-1}(\Omega_U)_{cc}Z+Z^{-1}\dot Z$.
+Integration of the $rc$ equation backward and the $cr$ equation
+forward proves \eqref{node:eq:full-moving-depth-connection}.
+The trace of the $cc$ equation gives $a$, since both frame
+velocities are skew-symmetric and $\tr(Z^{-1}\dot Z)=0$.
+Differentiating the Schur factors gives the profile equations
+and \eqref{node:eq:moving-shape-velocity}.
+The boundary term in $w_{rc}(1)$ has no extra factor $r$:
+the normalization has already replaced $rZ$ by $Z$ at depth one.
+
+We detail why this is a derivative estimate on an open chart.
+The retained and missing singular subspaces remain separated by
+a fixed gap. For example the off-diagonal left-frame velocity
+solves, with $S=rZ$,
+\[
+ DD^\top(\Omega_U)_{rc}-(\Omega_U)_{rc}SS^\top
+       =-(F_P)_{rc}S^\top-D(F_P)_{cr}^\top .
+\]
+The right-frame equation has $D^\top D$, $S^\top S$ and right
+side $-D^\top(F_P)_{rc}-(F_P)_{cr}^\top S$.
+These Sylvester inverses have uniformly bounded derivatives.
+The within-block frame velocities of a chosen local section
+are smooth bounded linear functions of the subspace velocities.
+Thus no division by a small missing singular value occurs.
+The apparent $1/r$ in the shape velocity has already canceled
+in \eqref{node:eq:endpoint-physical-jets}.
+
+In \eqref{node:eq:physical-middle-jet}, the only explicit depth
+factors are $r^t$, $r^{1-t}$ and $r$. Their $\lambda$
+derivatives are uniformly bounded at every fixed order.
+Multiplication and inversion of the positive $H^1$ profiles
+are smooth with bounded derivatives on smaller bounded charts.
+The inverse energy-shear map is bounded into $H^1$; its
+$\lambda$ derivatives, including the isometric trivialization,
+are polynomially bounded. Consequently $b$, the endpoint
+velocity, and the frame velocities have polynomial jets in
+$L^2$, finite-dimensional matrix spaces, and matrix spaces,
+respectively.
+
+The two kernels in \eqref{node:eq:full-moving-depth-connection}
+decay, never grow. Their depth derivatives cost at most a
+factor $\lambda$. Volterra operators map $L^2$ to $H^1$
+with polynomial bounds. The Schur equations therefore have
+polynomial jets in $H^1\times H^1\times L^2$; the shear
+equation costs at most one more factor $\lambda$.
+Endpoint constraints can be enforced by smooth finite-dimensional
+lifts into $H^1$, with the same bounds.
+This proves the assertion for every fixed derivative order.
+\end{proof}
+
+This lemma avoids estimating the full endpoint derivative through
+a Gronwall bound involving $\|A\|$. Such a bound would introduce
+artificial exponential losses. The two endpoint conditions,
+and not smallness of the off-diagonal frame velocities, remove
+those losses.
+
+\begin{proposition}[Verification of the full-field Taylor bounds]
+\label{node:prop:full-field-taylor}
+For arbitrary target singular-value multiplicities, on every sufficiently
+small adapted profile chart about a regular partial-collapse limit,
+the original training field satisfies all hypotheses of
+Proposition~\ref{node:prop:weighted-taylor-criterion}, for sufficiently
+large $\lambda$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: derivative scales on the zero-force graph.}
+Write the physical field as $(a,f,v)$ in $(\lambda,x,z)$
+coordinates and put $x=x_*(\lambda,z)+u$.
+Use a tilde for this substitution. On $u=0$,
+\begin{equation}\label{node:eq:physical-centered-jet-scales}
+ \begin{aligned}
+ \widetilde f=0,\qquad
+ &cr\le\widetilde a\le Cr,\\
+ \widetilde a,\widetilde v=O_{C^j_z}(r\lambda^N),\qquad
+ &x_*=O_{C^j_z}(r\lambda^N),
+ \end{aligned}
+\end{equation}
+for every fixed $j$, with the same type of bounds after
+one $\lambda$ derivative.
+The two-sided clock bound follows from
+Proposition~\ref{node:prop:cluster-slow-comparison}.
+For the higher derivative bounds, repeat the implicit
+differentiation in Proposition~\ref{node:prop:active-zero-force};
+its coefficients have polynomial jets of every fixed order
+by Lemma~\ref{node:lem:physical-profile-jets}.
+At $x=0$ all active residuals vanish. After substitution of
+$x_*$ they, and their profile derivatives, retain a factor $r$.
+Formula \eqref{node:eq:physical-middle-jet} then gives the same
+factor for $b$ and, through the moving-frame formulas, for
+the entire physical field restricted to the graph.
+This proves \eqref{node:eq:physical-centered-jet-scales} including
+the derivative bounds.
+
+\emph{Step 2: centering and the change of clock.}
+On $\|u\|\le r^{7/4}$, the mean-value formula and the
+polynomial physical jets imply
+$\widetilde a\ge cr/2$ and
+$D_z^j\widetilde a,D_z^j\widetilde v
+=O(r\lambda^N)$, for the required finite set of orders.
+All derivatives involving $u$ are polynomially bounded.
+The exact common-clock equations are
+\begin{equation}\label{node:eq:exact-common-clock-centering}
+ G=\frac{\widetilde v}{\widetilde a},\qquad
+ F=\frac{\widetilde f}{\widetilde a}
+           -\partial_\lambda x_*-D_zx_*\,G .
+\end{equation}
+In particular $F_0=O_{C^2_z}(r\lambda^N)$ and
+$G_0=O_{C^2_z}(\lambda^N)$.
+
+\emph{Step 3: off-graph Taylor bounds.}
+Division by the clock does not cost a third inverse power
+of $r$ in the second active derivative. For any numerator
+$v$ as above and active directions $h,k$,
+\[
+ \begin{aligned}
+ D_u^2(v/a)[h,k]
+ &=\frac{D_u^2v[h,k]}{a}
+ -\frac{D_uv[h]D_ua[k]+D_uv[k]D_ua[h]}{a^2}\\
+ &\quad-\frac{vD_u^2a[h,k]}{a^2}
+             +\frac{2vD_ua[h]D_ua[k]}{a^3}.
+ \end{aligned}
+\]
+Here $v=O(r\lambda^N)$ throughout the tube, so this is
+$O(r^{-2}\lambda^N)$. The same conclusion holds after
+one profile derivative: profile derivatives of $a$ and $v$
+retain their factor $r$. Applying this to
+\eqref{node:eq:exact-common-clock-centering} gives
+\[
+ \|D_u^2F\|_{C^1_z}+\|D_u^2G\|_{C^1_z}
+                       \le C r^{-2}\lambda^N .
+\]
+Taylor's integral formula proves both remainder estimates
+in \eqref{node:eq:weighted-taylor-expansions}.
+This calculation explicitly includes the derivative of the clock.
+
+\emph{Step 4: inverse fast block and slow comparison.}
+At $u=0$ the physical fast derivative is
+$D_xf=-N_*H_0+O_{C^2_z}(r\lambda^N)$, by
+\eqref{node:eq:zero-force-active-equation}. Therefore
+\[
+ A=-\frac{N_*}{a_*}H_0+O_{C^2_z}(\lambda^N),\qquad
+ B=O_{C^2_z}(r^{-1}\lambda^N),
+ \quad a_*=\widetilde a|_0 .
+\]
+The centering correction $D_zx_* B$ is only polynomial.
+A fixed congruence of the Morse Hessian writes the principal
+part as $M_fJ_f$, with
+$c/(r\lambda)I\preceq M_f\preceq C/rI$ and
+$D_zM_f=O(r^{-1}\lambda^N)$.
+The polynomial perturbation is smaller than its least
+singular value, so $A^{-1}=O_{C^2_z}(r\lambda^N)$.
+The same estimates hold after one $\lambda$ derivative.
+Consequently $C=BA^{-1}$ and its required derivatives are
+polynomially bounded. The on-graph slow comparison was proved
+in Proposition~\ref{node:prop:cluster-slow-comparison}, with the
+component coordinate included among the slow variables.
+All hypotheses of the weighted Taylor criterion are now verified
+for the full field.
+\end{proof}
+
+Tracking places every regular partial failure in the narrow tube
+of the graph theorem eventually. The tube makes
+the quadratic transverse terms small after the singular clock
+change. No uniform estimate on the time of entry is asserted.
+
+At repeated target singular values, zero normal active velocity
+does not make the endpoint frames stationary.
+Proposition~\ref{node:prop:cluster-slow-comparison} retains this motion
+and its boundary terms. Its weaker error $O(\lambda^{-1/2})$
+still tends to zero, which is all that the graph criterion needs.
+
+Finally the state-dependent clock must be differentiated
+throughout. If the physical field is
+$(\dot\lambda,\dot z)=(a(\lambda,z),V(\lambda,z))$ with $a>0$,
+then
+\[
+ D_z(V/a)=a^{-1}D_zV-(V/a)\otimes D_z\log a .
+\]
+The reduced comparison above includes this rank-one term.
+The quotient calculation in
+Proposition~\ref{node:prop:full-field-taylor} includes it off the graph.
+
+\subsection{Countable covering and Gaussian-null basins}
+
+The local graph estimates allow the limiting profiles to vary
+within a neighborhood. To cover all failing trajectories, we
+must also allow different entry times and different asymptotic
+scales. Transverse sections provide a common clock, after which
+separability yields a countable cover without conditioning the
+initialization law.
+
+\begin{lemma}[Common-clock sections preserve the Gaussian pullback argument]
+\label{node:lem:volume-clock-section}
+On a full-state neighborhood where $\dot\lambda>0$, a local
+finite-time hitting map to a level $\{\lambda=\Lambda\}$ is
+a $C^1$ submersion onto that level, on the open set where this
+finite hit exists. Its composition with the
+control-to-state map and any preceding finite training time
+is also a submersion. Consequently a positive-finite-codimension
+Lipschitz trapping graph on that section has Gaussian-null
+preimage in control space. No conditioning of the Gaussian
+law on a level set is required.
+\end{lemma}
+\begin{proof}
+Write $\varphi_t$ for the local state flow, $V$ for its vector
+field, and $t(z)$ for the hitting time. The implicit-function
+theorem applies because $D\lambda[V]>0$ at the hit.
+For $w=\varphi_{t(z)}(z)$ its derivative is
+\[
+ D\mathcal P(z)=
+ \left(I-\frac{V(w)\otimes D\lambda(w)}
+                    {D\lambda(w)[V(w)]}\right)D\varphi_{t(z)}(z).
+\]
+The first factor is a projection onto the tangent space of the
+level, equal to the identity there. The finite-time flow
+derivative is invertible. Surjectivity then follows, and is
+preserved after composition with the state submersion in
+Proposition~\ref{node:prop:gram-submersion}.
+Apply Lemma~\ref{node:lem:gaussian-cone} to local section coordinates.
+For a cover of eventual collapses, take integer physical entry
+times, integer levels $\Lambda$, and countably many local
+profile and hitting-map charts. More explicitly, after a
+trajectory has entered its eventual profile tube, choose an
+integer physical time $m$ and an integer level
+$\Lambda>\lambda(A_m)$ beyond that tube's entry threshold.
+Monotonicity and divergence of $\lambda$ give a finite transverse
+hit. Local existence and the implicit-function theorem make
+the hitting map valid on an open neighborhood of $A_m$.
+For each fixed pair $(m,\Lambda)$ these neighborhoods have a
+countable subcover, since the control space is separable.
+Pulling back by the time-$m$ flow and then taking the countable
+union over $(m,\Lambda)$ proves the assertion.
+No union over arbitrary real entry times, and no preservation
+of Gaussian measures by a nonlinear hitting map, is used.
+\end{proof}
+
+\begin{corollary}[Gaussian-nullity of all regular partial-collapse basins]
+\label{node:cor:simple-partial-nullity}
+\label{node:cor:regular-partial-nullity}
+For every $T\in\GL^+(d)$, the regular partial-collapse
+initializations are contained in a countable union of local
+$C^1$ transverse pullbacks of Lipschitz graphs of positive finite
+codimension. Every full-support Gaussian law on $\Hcal$ assigns
+this union measure zero. At a component retaining singular values
+$\alpha_i^*$ and missing singular values $\beta_j^*$, the graph
+codimension is
+\[
+ \frac{q(q-1)}2+\#\{(i,j):\beta_j^*>\alpha_i^*\}.
+\]
+Equal retained and missing values do not contribute a fast
+unstable direction. In dimension three with distinct target
+values, the largest, middle and smallest retained modes have
+codimensions one, two and three. For $T=I_3$ the codimension
+is one and the stationary-component dimension is two.
+\end{corollary}
+\begin{proof}
+Fix one of the finitely many stationary component types of
+even corank $q<d$, and a local component chart.
+Every regular failure whose endpoint limit lies in it has
+convergent diagonal profiles and vanishing energy shear.
+Its normal active lag satisfies
+$u=O(r^2\lambda^N)$ by
+Theorem~\ref{node:thm:nonlinear-active-tracking}, while its shape
+tends to $Z_-$ and $\lambda\to\infty$.
+Moreover $\dot\lambda/r$ is eventually bounded below by a
+positive constant.
+
+On each sufficiently small limiting-profile chart,
+Proposition~\ref{node:prop:full-field-taylor} verifies
+Proposition~\ref{node:prop:weighted-taylor-criterion}.
+The resulting convex domains have
+$\|y\|<r^{5/4}$, fixed small shape and profile balls, and a
+late integer entry level of $\lambda$.
+The coordinate correction $\chi-z=-Cu$ tends to zero,
+because $C$ grows at most polynomially.
+Consequently the actual failure stays in one such domain
+for all sufficiently large $\lambda$.
+The graph theorem applies to \emph{pairs} of full trajectories
+in that domain.
+Its finite unstable count is the stated fast Morse index
+plus the $q(q-1)/2$ missing-shape rotations.
+
+The component coordinate is finite dimensional and the
+constrained $H^1\times H^1\times L^2$ profile chart is
+separable. Choose countably many smaller component and profile balls with
+closures in valid outer charts, rational radii and integer
+entry levels; strong profile convergence places every regular
+failure in one of them eventually.
+The constants and entry level may vary between charts;
+separability does not require a uniform choice.
+
+At a fixed entry level the coordinate changes are smooth and
+invertible since $r>0$. Lemma~\ref{node:lem:volume-clock-section}
+and Proposition~\ref{node:prop:gram-submersion} give a transverse
+local $C^1$ pullback to control space; finite preceding
+training times preserve this property.
+Use countably many local hitting charts and integer physical
+entry times as in that lemma.
+Lemma~\ref{node:lem:gaussian-cone} makes each pullback Gaussian-null,
+and their countable union remains null.
+The component types are indexed by finitely many retained ranks
+in the distinct target eigenspaces; their component charts also
+have a countable subcover. This completes the proof without
+an uncountable union over stationary endpoints.
+\end{proof}
+
+The graph neighborhoods need not be forward invariant. Only
+trajectories which remain in them are compared, and each
+regular failure eventually has this property.
