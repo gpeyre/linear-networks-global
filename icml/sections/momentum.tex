@@ -93,7 +93,9 @@ $b:=\sqrt{(\gamma^2+\sqrt{2L\cE_0})/L}$ and define
  \lambda&:=\frac{2c\kappa\gamma}{\gamma^2+6H}.
  \end{aligned}
 \end{equation}
-Then $\cE_t\le\tfrac74\cE_0 e^{-\lambda t}$ for all $t\ge0$.
+Then $\cE_t\le C_\gamma\cE_0 e^{-\lambda t}$ for all $t\ge0$, with
+$C_\gamma\le 7/4$ and $C_\gamma=1+O(\gamma^{-2})$ as
+$\gamma\to\infty$ for fixed initial data.
 Positions and their covariance converge at rate $O(e^{-\lambda t/2})$
 to limits with globally optimal predictor. Velocities decay at
 the same rate.
@@ -106,12 +108,6 @@ and identity position covariance, $h=2$, so $\gamma>1/\sqrt2$
 suffices. For arbitrary velocities, one may replace
 $\omega(\dot\imb_0)$ by $4\sqrt{K_0\mathcal K_0}$ using only
 phase blocks (Appendix~\ref{app:momentum-proof}). Corollary~\ref{cor:hb-sampled} gives a test before sampling.
-
-\paragraph{Comparison with gradient flow.}
-At fixed initial data, $z=O(\gamma^{-1})$ and $H=O(1)$ as
-$\gamma\to\infty$. Thus $\gamma\lambda\to2\kappa h$: in time
-$t/\gamma$ we recover the first-order loss exponent. The
-energy prefactor can also be taken to be $1+O(\gamma^{-2})$.
 
 \begin{proof}[Proof sketch]
 Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$ and
@@ -137,6 +133,40 @@ $\mathcal V=\cE+2\tau\dot\Delta$. Comparing the two energies
 at extrema of $e^{\lambda t}\cE_t$ gives the stated prefactor
 (Appendix~\ref{app:momentum-proof}).
 \end{proof}
+
+\begin{remark}[Recovering gradient flow]\label{rem:hb-gf}
+To recover \eqref{eq:shallow-main}, start from rest and
+measure time in units of $\gamma$. Write $u=t/\gamma$,
+$Z_\gamma(u):=W^{(\gamma)}_{\gamma u}/\sqrt n$ and let
+$f(Z):=\ell(YX^\top)$ for $Z=\binom XY$. Then \eqref{eq:finite-momentum} reads
+\[
+ \gamma^{-2}Z_\gamma''+Z_\gamma'=-\nabla f(Z_\gamma),
+ \qquad Z_\gamma'(0)=0 .
+\]
+On each bounded $u$-interval the factors converge uniformly
+to the gradient flow $Z'=-\nabla f(Z)$ from the same weights.
+Indeed, dissipation gives $\int_0^u\|Z_\gamma'(r)\|_{\F}^2\,\dd r\le\Delta_0$,
+so the factors stay in a common ball. There $\nabla f$ is
+bounded and Lipschitz. Integrating the velocity equation gives
+$\|Z_\gamma'\|_{\F}\le\sup\|\nabla f\|_{\F}$ on this ball,
+so the integrated inertial term is $O(\gamma^{-2})$ and
+Gronwall's inequality gives the claim.
+
+For $h>0$, \eqref{eq:hb-test} holds at all sufficiently large
+dampings since $c=h-2\Delta_0/\gamma^2$. In \eqref{eq:hb-high-rate},
+$z=O(\gamma^{-1})$ and $H=O(1)$, hence $\gamma\lambda\to2\kappa h$.
+Since $\cE_0=\Delta_0$, Theorem~\ref{thm:hb-high} yields
+\[
+ \Delta^{\rm GF}_u
+ \le\lim_{\gamma\to\infty} C_\gamma\Delta_0 e^{-\gamma\lambda u}
+ =\Delta_0 e^{-2\kappa h u}.
+\]
+This includes the improvement \eqref{eq:margin-h} from predictor
+margins. The length of the gradient flow on $[u,u+1]$ is at
+most $\sqrt{\Delta^{\rm GF}_u}$ by dissipation and Cauchy--Schwarz.
+Summing over successive intervals gives convergence of the
+factors at rate $O(e^{-\kappa h u})$.
+\end{remark}
 
 \subsection{Controlling the Full Position Spectrum}
 \begin{figure*}[t]

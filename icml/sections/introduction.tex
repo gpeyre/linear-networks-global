@@ -11,16 +11,21 @@ With momentum this difference varies. We show that energy
 dissipation controls its variation and gives an explicit
 condition on the damping. For a residual network, the same
 calculation must account for all pairs of consecutive layers
-without losing the rate as the depth increases.
+without losing the rate as the depth increases. We measure
+the residual weights by their root mean square over the layers.
+In the neural ODE this becomes the $L^2$ norm over depth.
+This choice gives a common time scale on which to compare
+training with and without momentum at any depth.
 
 A second difficulty arises already for gradient flow. A
 linear neural ODE can represent every square matrix of positive
 determinant, yet training from zero weights can fail even
-when the target is a rotation. We give two types of convergence
-result for residual networks and their ODE limit. The first
-gives explicit rates under conditions on the initial loss
-or on the smallest singular value of the predictor. The
-second allows arbitrary initial errors and studies the
+when the target is a rotation. We derive explicit rates for
+both finite networks and the ODE under conditions on the
+initial loss or on the smallest singular value of the predictor.
+In particular, a predictor margin gives a gradient-flow bound
+with no depth dependence. To allow arbitrary initial errors
+we study the
 probability of approaching a singular predictor. For squared
 loss and a target of positive determinant, one draw from a
 full-support Gaussian law with smooth paths almost surely
@@ -100,11 +105,9 @@ initial Gram differences.
 For square layers of width $d$, we train the residual matrix
 $A_k:=N(U_k-I_d)$ at each layer. The update
 $x_k=x_{k-1}+A_k x_{k-1}/N$ adds a correction of order
-$1/N$ for bounded inputs and weights. We measure the size of
-the residual weights by the root mean square of their Frobenius
-norms. In the resulting training time the
-factor $N$ in the balanced exponent cancels, leaving a positive
-limit for fixed margin $c$. Setting every $A_k$ to zero gives
+$1/N$ for bounded inputs and weights. In the depth-averaged
+metric the factor $N$ in the balanced exponent cancels, leaving
+a positive limit for fixed margin $c$. Setting every $A_k$ to zero gives
 balanced identity initialization.
 From this start \citet{Bartlett2018} prove gradient descent
 guarantees for targets close to identity and, separately, for
@@ -155,10 +158,11 @@ Section~\ref{sec:momentum} bounds the damping needed for two
 factors and recovers the gradient-flow exponent at large damping
 (Theorem~\ref{thm:hb-high}). At fixed damping we instead give a
 condition on the initial covariance (Theorem~\ref{thm:momentum}).
-Section~\ref{sec:resnets} derives a convergence rate under a
-weight bound and proves that a predictor margin suffices at every depth
+Section~\ref{sec:resnets} treats finite residual networks and the
+neural ODE together. We give rates under a weight bound or a
+predictor margin
 (Theorems~\ref{thm:resnet-conditional} and~\ref{thm:resnet-margin}).
-Conserved Gram differences sharpen the rate near balance
+At finite depth, conserved Gram differences sharpen the rate near balance
 (Proposition~\ref{prop:resnet-imbalance}). We transfer a single ODE
 path bound to all large depths (Theorem~\ref{node:thm:finite-transfer}).
 Section~\ref{node:sec:main} introduces monotone Gram losses
@@ -171,9 +175,10 @@ predictors and weight updates approximate their ODE counterparts
 to order $1/N$ uniformly in training time
 (Proposition~\ref{node:prop:approximation}).
 Section~\ref{sec:residual-momentum} gives explicit heavy-ball
-rates at every depth and an energy threshold valid at any
-positive damping, sharp for radial losses in the ODE
-(Theorems~\ref{thm:rhb} and~\ref{thm:rhb-capture}).
+rates at every depth (Theorem~\ref{thm:rhb}). An energy threshold
+guarantees convergence at any positive damping for the ODE
+and all sufficiently deep networks; it is sharp for radial
+losses in the ODE (Theorem~\ref{thm:rhb-capture}).
 For the generic starts above, it gives convergence at high
 damping and a uniform error of order $N^{-1}+\gamma^{-2}$ from
 rest in rescaled time, where $\gamma$ is the damping

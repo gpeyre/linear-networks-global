@@ -4,11 +4,12 @@ Polyak--\L{}ojasiewicz (PL) predictor loss, heavy-ball flow
 from rest converges exponentially if the squared damping exceeds
 twice the initial loss gap divided by the effective imbalance.
 In rescaled time our bound recovers the gradient-flow exponent
-as damping increases. For linear residual networks, a margin
-on the predictor gives a gradient-flow rate uniform in depth,
-including the neural ODE limit, without balance. With regular
-initial profiles and bounded predictor sublevels the same
-margin suffices at every positive damping.
+as damping increases. For linear residual networks we use
+a common training time for every finite depth and the neural
+ODE. A predictor margin gives the same gradient-flow bound
+at all depths without requiring balance. With regular initial
+profiles and bounded predictor sublevels the same margin
+gives a rate uniform in depth at any fixed positive damping.
 
 For squared loss and a target of positive determinant,
 we prove a sharp energy threshold for the ODE with regular

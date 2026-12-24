@@ -1,10 +1,14 @@
 \section{Residual Networks: Conditional Convergence}
 \label{sec:resnets}\label{sec:deep-resnets}
 
-We now study gradient flow for a linear residual network and
-its continuous-depth limit. Our aim is to identify conditions
-on the initial weights under which the convergence rate stays
-positive as the number of layers grows.
+We study gradient flow for linear residual networks of
+arbitrary depth. Throughout Sections~\ref{sec:resnets}--\ref{sec:residual-momentum}
+we take $N\in\mathbb N\cup\{\infty\}$, where $N=1,2,\ldots$
+counts the residual layers and $N=\infty$ denotes the neural
+ODE. We set $1/\infty:=0$. Measuring the weights in the same
+depth-averaged norm gives a common training time and lets us
+compare convergence rates directly across depths.
+
 \ifdefined\ndstandalone
 For two factors, a positive effective imbalance suffices to
 bound the rate independently of the initial loss
@@ -15,9 +19,10 @@ exponent $2\kappa g(\Sigma_0)$ in \eqref{eq:shallow-main}.
 \fi
 At greater depth, estimating the gradient at a given layer
 requires controlling the products of all the factors before
-and after it. We derive these estimates in residual coordinates
-so that the same argument applies to the propagators of the
-limiting ODE.
+and after it, or the corresponding propagators in the ODE.
+We first derive rates for each model under a weight bound or
+a predictor margin. We then show that a bound on a single
+ODE trajectory suffices for all sufficiently deep networks.
 
 \ifdefined\ndstandalone
 \begin{assumption}[Smooth PL loss]\label{ass:loss}
@@ -33,7 +38,7 @@ The choice of time scale matters: training the factors in the
 usual Euclidean metric gives a predictor velocity proportional
 to the depth at identity initialization. We normalize time so
 that this velocity agrees with that of the neural ODE.
-Consider a network of $N$ square layers of width $d$. Layer
+For $N<\infty$, consider $N$ square layers of width $d$. Layer
 $k$ maps $x_{k-1}$ to $x_k=U_kx_{k-1}$. We parameterize
 the predictor $\Phi_N$ by the residual matrices
 $A=(A_1,\ldots,A_N)$, the scaled deviations from the identity:
@@ -46,15 +51,15 @@ to $A_k$ on $((k-1)/N,k/N]$. At training time $s$ we write
 $A_s$ for the whole profile and $A_{s,k}$ for its $k$th value,
 suppressing $s$ when time is fixed.
 
-The same representation lets us compare depths in
-$\Hcal:=L^2([0,1];\R^{d\times d})$ with the integrated
-Frobenius inner product. The residual updates are forward
-Euler steps for the neural ODE, where a prime denotes the
-depth derivative:
+We work in $\Hcal:=L^2([0,1];\R^{d\times d})$ with the integrated
+Frobenius inner product. At finite depth the weights belong
+to the subspace of step functions on this mesh. At $N=\infty$
+we allow any $A\in\Hcal$ and replace the Euler steps by the
+neural ODE, where a prime denotes the depth derivative:
 \begin{equation}\label{node:eq:model}
  X_A'=AX_A,\qquad X_A(0)=I_d,\qquad \Phi(A):=X_A(1).
 \end{equation}
-We allow any $A\in\Hcal$ in the ODE and set $\Phi_\infty:=\Phi$.
+Set $\Phi_\infty:=\Phi$.
 For a loss satisfying Assumption~\ref{ass:loss} on square matrices,
 write $P:=\Phi_N(A)$ for the predictor, $E:=\nabla\ell(P)$ for
 its loss gradient and $\Delta(P):=\ell(P)-\ell_\star$ for the gap.
@@ -77,7 +82,7 @@ $Q_A(t):=\Phi(A)X_A(t)^{-1}$ and $X_A(t)$, so
 $(\Gcal_A E)(t)=Q_A(t)^\top E X_A(t)^\top$.
 
 \paragraph{Training time in residual and factor coordinates.}
-At fixed $N$, training the residuals $A_k$ or the factors
+At finite depth, training the residuals $A_k$ or the factors
 $U_k$ gives the same predictor path at different speeds.
 Indeed, $\|A\|_{\Hcal}^2=N^{-1}\sum_k\|A_k\|_{\F}^2$, so
 the chain rule and \eqref{node:eq:stack} give
@@ -110,14 +115,15 @@ derive a corresponding lower bound for general, possibly
 noncommuting layers under a bound on the root mean square
 norm of the residual weights.
 
-\begin{theorem}[Conditional rate]\label{thm:resnet-conditional}
-Under Assumption~\ref{ass:loss}, at every depth
-$1\le N\le\infty$ the flow \eqref{node:eq:training} has a
-unique global solution. Suppose
+\begin{theorem}[Conditional rate at finite and continuous depth]\label{thm:resnet-conditional}
+Under Assumption~\ref{ass:loss}, the flow \eqref{node:eq:training}
+has a unique global solution for every $N\in\mathbb N\cup\{\infty\}$.
+Suppose
 \begin{equation}\label{eq:resnet-bound}
  \sup_{s\ge0}\|A_s\|_{\Hcal}\le B<\infty,\qquad N>B^2.
 \end{equation}
-Set $q_N(B):=e^{-B}(1-B^2/N)$, with $1/\infty:=0$. Then
+Set $q_N(B):=e^{-B}(1-B^2/N)$. For the ODE only the norm
+bound is required and $q_\infty(B)=e^{-B}$. Then
 \begin{equation}\label{eq:resnet-rate}
  \Delta_s\le\Delta_0\exp(-2\kappa q_N(B)^2s).
 \end{equation}
@@ -199,10 +205,10 @@ initial loss sublevel:
 For flow in residual coordinates this alone gives a common
 rate across depths when the initial norms and losses are bounded.
 
-\begin{theorem}[Uniform rate from a predictor margin]
+\begin{theorem}[Predictor margin at every depth]
 \label{thm:resnet-margin}
-Under Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor},
-at any depth $1\le N\le\infty$ put
+Fix any $N\in\mathbb N\cup\{\infty\}$. Under
+Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor}, put
 \[
  M:=(1+\|A_0\|_{\Hcal})\exp\big(\sqrt{2\Delta_0/\kappa}/c\big).
 \]
@@ -259,7 +265,7 @@ and tends to $2\kappa c^2$. The unimodal and homogeneous cases in
 We retain \eqref{eq:resnet-floor} but allow arbitrary signs
 and eigenspaces of the $D_k$.
 
-\begin{proposition}[Rate beyond balance]\label{prop:resnet-imbalance}
+\begin{proposition}[Rate beyond balance at finite depth]\label{prop:resnet-imbalance}
 Under Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor},
 let $2\le N<\infty$, $b:=c^{2/N}$ and
 $h_N:=\sum_{j=1}^{N-1}\|D_j\|_{\op}$. The weights converge
@@ -326,7 +332,7 @@ $r<3/(2e)$ at every $N\ge2$, with exponent at least $1/(2e^2)$.
 For any $r<1$ we obtain
 \begin{equation}\label{eq:resnet-identity}
  \begin{aligned}
- N>4/(1-r):&\quad \lambda=(1-r)^2/8,\\
+ 4/(1-r)<N<\infty:&\quad \lambda=(1-r)^2/8,\\
  N=\infty:&\quad \lambda=2(1-r)^2
  \end{aligned}
 \end{equation}
@@ -358,9 +364,10 @@ In contrast to the small-loss approximation of
 ODE trajectory alone. The conclusion compares weight changes,
 so the initial fluctuations need not vanish in norm.
 
-\begin{theorem}[Transfer of a path bound]\label{node:thm:finite-transfer}
-Under Assumption~\ref{ass:loss}, suppose
-$A_0^{(N)}\rightharpoonup A_0$ in $\Hcal$ and
+\begin{theorem}[From one ODE to all sufficiently large depths]\label{node:thm:finite-transfer}
+Under Assumption~\ref{ass:loss}, suppose the finite-depth
+initializations satisfy $A_0^{(N)}\rightharpoonup A_0$ in
+$\Hcal$ as $N\to\infty$ and the ODE trajectory satisfies
 \begin{equation}\label{node:eq:bounded-draw}
  B_*:=\sup_{s\ge0}\|A_s\|_{\Hcal}<\infty .
 \end{equation}
@@ -370,9 +377,10 @@ With $\eta:=\limsup_N\|A_0^{(N)}-A_0\|_{\Hcal}$,
 \begin{equation}\label{node:eq:deep-bound}
  \limsup_{N\to\infty}\sup_{s\ge0}\|A_s^{(N)}\|_{\Hcal}^2=B_*^2+\eta^2 .
 \end{equation}
-For any $B>\sqrt{B_*^2+\eta^2}$ there exists $N_0>B^2$ such
-that all depths $N\ge N_0$ satisfy \eqref{eq:resnet-rate} with
-a common exponent $2\kappa q_{N_0}(B)^2>0$.
+For any $B>\sqrt{B_*^2+\eta^2}$ there exists a finite $N_0>B^2$
+such that the ODE and every network of depth $N\ge N_0$
+satisfy \eqref{eq:resnet-rate} with a common exponent
+$2\kappa q_{N_0}(B)^2>0$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]

@@ -14,7 +14,7 @@ random initializations of Section~\ref{node:sec:main}.
 \paragraph{Dynamics.}
 Use the depth metric of Section~\ref{sec:resnets} and write
 $V=\dot A$ for the velocity in training time $s$. At any
-depth $1\le N\le\infty$ the heavy-ball equation is
+depth $N\in\mathbb N\cup\{\infty\}$ the heavy-ball equation is
 \begin{equation}\label{eq:rhb}
  \ddot A+\gamma\dot A=-F,\qquad
  F:=\Gcal_{N,A}\nabla\ell(P),\quad P=\Phi_N(A).
@@ -57,11 +57,11 @@ whose symmetric parts have bounded variation.
 
 \begin{theorem}[Heavy-ball rates at every depth]
 \label{thm:rhb}
-Under Assumption~\ref{ass:loss}, fix $\gamma>0$ and use
-either of the following bounds:
+Under Assumption~\ref{ass:loss}, fix $\gamma>0$ and
+$N\in\mathbb N\cup\{\infty\}$. Use either of the following bounds:
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
-\item Under the weight bound \eqref{eq:resnet-bound}, take
-$q=q_N(B)$ and $C=e^B$.
+\item Under \eqref{eq:resnet-bound} (in particular $N>B^2$
+at finite depth), take $q=q_N(B)$ and $C=e^B$.
 \item Suppose $c\le\sigma_{\min}(P)$ and $\|P\|_{\op}\le M$
 on the component of $\{\Delta\le\cE_0\}$ containing
 $P_0$, with $c>0$ and $M\ge1$. Suppose
@@ -133,9 +133,34 @@ initialization. With $a=\|A_0\|_{\Hcal}$, take
 If $\gamma^2>3H_{e^B}$, the weights stay within radius $B$
 and \eqref{eq:rhb-rate} holds at every depth with $C=e^B$
 and $q=c/(1+B)$. The proof integrates the endpoint estimate
-of Theorem~\ref{thm:resnet-margin}; the analogous small-loss
-test tends to \eqref{eq:resnet-budget} as $\gamma\to\infty$
-(Appendix~\ref{app:rhb}).
+of Theorem~\ref{thm:resnet-margin} (Appendix~\ref{app:rhb}).
+
+\begin{remark}[Recovering gradient flow at every depth]\label{rem:rhb-gf}
+Fix $N$, possibly infinite, and start from rest. In time
+$u=s/\gamma$, the acceleration in \eqref{eq:rhb} has coefficient
+$\gamma^{-2}$. Theorem~\ref{thm:rhb}(i) then gives precisely
+the loss bound of Theorem~\ref{thm:resnet-conditional} in the limit.
+Indeed, suppose only the \emph{gradient flow} satisfies
+\eqref{eq:resnet-bound}. On any fixed interval $0\le u\le S$,
+the heavy-ball weights converge uniformly to this flow
+(Appendix~\ref{app:rhb-entry}). Thus any $B'>B$ with
+$(B')^2<N$ bounds the heavy-ball weights up to time $\gamma S$
+for large enough $\gamma$. On this interval the prefactor in
+\eqref{eq:rhb-precise} tends to one and
+\[
+ \gamma\lambda
+ =\frac{2\kappa q_N(B')^2}{1+3H_{e^{B'}}/\gamma^2}
+ \longrightarrow 2\kappa q_N(B')^2 .
+\]
+Since $\Delta_{\gamma u}\le\cE_{\gamma u}$ and $\cE_0=\Delta_0$,
+letting $\gamma\to\infty$ and then $B'\downarrow B$ gives
+\eqref{eq:resnet-rate} for arbitrary $S$, with exponent
+$2\kappa e^{-2B}$ for the ODE. The length bound in the proof
+of Theorem~\ref{thm:resnet-conditional} gives the weight rate.
+The full length estimate \eqref{eq:rhb-budget} also recovers
+the small-loss test \eqref{eq:resnet-budget} and the rate of
+Theorem~\ref{thm:resnet-margin}.
+\end{remark}
 
 \subsection{An Energy Threshold for Gram Losses}
 
@@ -165,10 +190,11 @@ monotone Gram loss about $T$. Assume that $f$ in
 \eqref{node:eq:sphere-loss} satisfies the hypothesis of
 Proposition~\ref{node:prop:gram}, or that $\ell$ is radial.
 Assume the symmetric trace-free parts of $A_0,V_0$ have
-bounded variation. For any fixed $\gamma>0$, if $\cE_s\le a_2$
-at some finite ODE time, the ODE and all sufficiently deep
-networks initialized by cell averages of both fields converge
-exponentially to exact fits.
+bounded variation. Fix $\gamma>0$. If $\cE_s\le a_2$ at some
+finite training time in the ODE, then for some finite $N_0$
+the ODE and every network of depth $N\ge N_0$ converge
+exponentially to exact fits. At finite depth use cell averages
+of both initial fields.
 
 If $\cE_0\le a_2$ in the ODE, the depth threshold and a
 positive exponent in $s/\gamma$ can be chosen uniformly over
@@ -222,16 +248,16 @@ limiting force. For a bounded first-order ODE trajectory, we can
 instead choose a single damping threshold for all sufficiently
 large depths by comparing the two flows in time $s/\gamma$.
 
-\begin{theorem}[High-damping transfer]
+\begin{theorem}[High-damping transfer from the ODE]
 \label{thm:rhb-transfer}
 Under Assumption~\ref{ass:loss}, suppose $B_*<\infty$ in
 \eqref{node:eq:bounded-draw} for first-order ODE training
 from $A_0$. Start \eqref{eq:rhb} from $A_0$ in the ODE and
 its cell averages at finite depth, with initial velocities
 uniformly bounded in $\Hcal$ over $N,\gamma$. For every
-$0<\lambda_0<2\kappa e^{-2B_*}$ there are $N_0,\gamma_0$
-such that simultaneously for $N\ge N_0$ (including $\infty$)
-and $\gamma\ge\gamma_0$,
+$0<\lambda_0<2\kappa e^{-2B_*}$ there are finite $N_0,\gamma_0$
+such that for all $\gamma\ge\gamma_0$ the ODE and every network
+of depth $N\ge N_0$ satisfy
 \begin{equation}\label{eq:rhb-generic}
  \cE_s^{(N,\gamma)}
  \le (1+O(\gamma^{-2}))\cE_0^{(N,\gamma)}
@@ -257,9 +283,13 @@ The prefactor converges to one at order $\gamma^{-2}$
 (Appendix~\ref{app:rhb-entry}).
 \end{proof}
 
-The thresholds may depend on the draw. Almost-sure convergence
-at a prescribed damping without a smallness condition remains
-open.
+For generic convergence the argument runs in the opposite
+direction to Remark~\ref{rem:rhb-gf}. Theorem~\ref{node:thm:deviatoric-gaussian}
+first gives $B_*<\infty$ almost surely for gradient flow.
+Theorem~\ref{thm:rhb-transfer} then transfers this conclusion
+to heavy-ball flow at a damping threshold that may depend on
+the draw. Almost-sure convergence at a prescribed damping
+without a smallness condition remains open.
 
 \paragraph{Uniform approximation by first-order flow.}
 We compare the heavy-ball weights $Y_u:=A_{\gamma u}^{(N,\gamma)}$
@@ -267,7 +297,8 @@ with the first-order ODE weights $A_u$ at the same rescaled
 time $u$. The error accounts for both the depth discretization
 and the initial velocity.
 \begin{corollary}[Joint approximation]\label{cor:rhb-error}
-Under Theorem~\ref{thm:rhb-transfer}, put
+For $N\ge N_0$ (including $N=\infty$) and $\gamma\ge\gamma_0$
+as in Theorem~\ref{thm:rhb-transfer}, put
 $\delta:=N^{-1}+\gamma^{-2}+\|V_0\|_{\Hcal}/\gamma$.
 For some $\theta>0$ we have
 \[

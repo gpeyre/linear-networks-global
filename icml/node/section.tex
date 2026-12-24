@@ -5,9 +5,11 @@ In Example~\ref{node:ex:collapse}, the target is a rotation
 but the predictor, starting from the identity, contracts along
 the two axes of the rotation plane. In this section we study
 whether such failures persist when the initial weights are
-drawn at random. By Theorem~\ref{node:thm:finite-transfer},
-it suffices to prove that the ODE weights remain bounded for
-almost every initial profile. We seek this conclusion without
+drawn at random. We draw one depth profile for the ODE and
+initialize each finite network by its cell averages.
+By Theorem~\ref{node:thm:finite-transfer}, almost-sure boundedness
+of the ODE weights then gives a common rate for the ODE and all
+sufficiently deep networks. We seek this conclusion without
 a smallness assumption on the initial loss.
 
 This requires some information about the loss beyond the PL
@@ -60,7 +62,7 @@ orthogonal to a unit vector $n$:
 \end{equation}
 For least squares $f(n)=n^\top TC_xT^\top n/2$.
 
-\begin{proposition}[Loss of output directions]\label{node:prop:gram}
+\begin{proposition}[Loss of output directions in the ODE]\label{node:prop:gram}
 For a smooth monotone Gram loss, every ODE trajectory with $B_*=\infty$
 has a subsequence of endpoints converging to $\bar P=\Pi T$
 for a proper orthogonal projector $\Pi$. The segment from $\bar P$
@@ -120,7 +122,7 @@ uniformly almost surely. For each fixed $\varepsilon>0$, initialization at
 $\varepsilon A_0$ gives almost-sure convergence to the rotation
 in Example~\ref{node:ex:collapse}.
 
-\begin{theorem}[Generic convergence at both depths]
+\begin{theorem}[Generic convergence for the ODE and deep networks]
 \label{node:thm:deviatoric-gaussian}
 Fix $T\in\GL^+(d)$ and a smooth monotone Gram loss about $T$.
 Assume either
@@ -136,10 +138,10 @@ and dense. It has probability one under any full-support Gaussian
 law on $\Hcal$, provided for $d\ge3$ that the symmetric trace-free
 part of $A_0$ has bounded variation almost surely.
 
-Whenever $B_*<\infty$, the ODE and all sufficiently deep networks
-initialized by \eqref{node:eq:averages} converge to exact fits.
-For any $0<\lambda<2\kappa e^{-2B_*}$, there exists $N_0$ such
-that for $N\ge N_0$, including $N=\infty$,
+Whenever $B_*<\infty$, initialize the finite networks by
+\eqref{node:eq:averages}. For any $0<\lambda<2\kappa e^{-2B_*}$
+there exists a finite $N_0$ such that the ODE and every network
+of depth $N\ge N_0$ converge to exact fits with
 \begin{equation}\label{node:eq:common-rate}
  \Delta_s^{(N)}\le\Delta_0^{(N)}e^{-\lambda s}\qquad(s\ge0).
 \end{equation}
@@ -246,7 +248,7 @@ initialize by \eqref{node:eq:averages}. Assume that $\ell$ is
 convex or $C^{2,\alpha}$ for some $\alpha>0$ near the limiting
 ODE predictor, or radial about its unique minimizer.
 Write $W_s^{(N)}:=(A_s^{(N)}-A_0^{(N)})-(A_s-A_0)$.
-For all sufficiently large $N$,
+For all sufficiently large finite $N$,
 \begin{equation}\label{node:eq:strong-transfer}
  \sup_{s\ge0}\big(\|P_s^{(N)}-P_s\|_{\F}
    +\|W_s^{(N)}\|_{\Hcal}\big)\le C/N,

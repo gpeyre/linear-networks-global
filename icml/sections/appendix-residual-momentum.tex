@@ -289,11 +289,20 @@ Lemma~\ref{node:lem:two-sided}. The weighted convolution bound is
 Here $q(y_u)\le q(y_r)$ for $u\ge r$. The square-root dissipation
 inequality in Lemma~\ref{lem:rhb-energy} bounds this by the
 left side of \eqref{eq:rhb-budget}, excluding contact.
-From rest $\mathcal V_0=\Delta_0$. The first test tends to
-\eqref{eq:resnet-budget}; in the second, the integral is
-$c\log((1+B)/(1+a))$. This gives the explicit choice in
-Section~\ref{sec:residual-momentum} for $\Delta_0>0$.
-For zero gap and zero velocity the assertion follows directly.
+
+\paragraph{First-order limit of the two tests.}
+From rest $\mathcal V_0=\Delta_0$. For fixed $B$, the left side
+of \eqref{eq:rhb-budget} decreases to $\sqrt{2\Delta_0/\kappa}$.
+Thus any strict inequality in \eqref{eq:resnet-budget} suffices
+for all large $\gamma$. For the margin test the integral is
+$c\log((1+B)/(1+a))$. Bounding $1+3H_C/\gamma^2$ by two gives
+the explicit radius in Section~\ref{sec:residual-momentum} when
+$\Delta_0>0$. To recover the first-order constant, take instead
+any $1+B>M$, with $M$ as in Theorem~\ref{thm:resnet-margin}.
+Then \eqref{eq:rhb-budget} holds for all large $\gamma$.
+Pass to the limit at each fixed $u=s/\gamma$ and then let
+$1+B\downarrow M$. This gives both $1+\|A_u\|\le M$ and the
+loss exponent $2\kappa c^2/M^2$ for gradient flow.
 
 \subsection{One transfer argument for fixed and high damping}
 \label{app:rhb-entry}
@@ -367,6 +376,9 @@ at most $\gamma^{-2}$, Gronwall now gives
  \|V_{\gamma S}^{(N,\gamma)}\|\le
  e^{-\gamma^2 S}\|V_0^{(N,\gamma)}\|+C'_S/\gamma .
 \]
+At any fixed finite depth the same comparison with first-order
+training at that depth holds with $Z_N=0$ and $\epsilon_N=0$:
+both forces use the same Lipschitz map $F_N$ on the common ball.
 In either case, at every fixed $S>0$ the energy converges
 to the reference energy, interpreted as the loss gap at
 $\bar\gamma=\infty$.
