@@ -6,8 +6,13 @@ Both use the same section and proof files.
 
 - `../sections/resnets.tex`: model, normalized gradient, conditional
   rate, transfer to large depths, and deterministic failure.
-- `section.tex`: generic convergence for radial PL losses, uniform
-  approximation, and a strongly convex counterexample to general PL.
+- `section.tex`: monotone Gram losses, the deterministic capture
+  test, generic convergence and uniform approximation.
+- `proofs/gram.tex`: gradient representation, regression examples,
+  exclusion of corank-one limiting levels and a strongly convex
+  counterexample showing why the PL inequality alone is insufficient.
+- `proofs/total-collapse.tex`: normalized dynamics and the nullity
+  of total collapse for analytic monotone Gram losses.
 - `proofs/conditional.tex` and `proofs/transfer.tex`: depth-dependent
   estimates, weak convergence of initializations, and the change of
   training time for radial losses.
@@ -17,7 +22,9 @@ Both use the same section and proof files.
 The trainable object is a square matrix per layer (a matrix curve in
 continuous depth). Time is normalized using the depth-averaged Frobenius
 inner product. The conditional rate assumes a smooth PL endpoint loss;
-the generic theorem additionally assumes radial symmetry about a fixed
-target with positive determinant. Radial training follows the squared-loss
-trajectory at a different speed. The depth threshold and common path
-bound may depend on the draw.
+the generic theorem fixes a target of positive determinant. It covers
+real-analytic monotone Gram losses in dimension two and radial PL
+losses in every dimension. For the latter, changing training time
+reduces the analysis to squared loss. The rate and depth threshold
+may depend on the draw. Generic convergence for nonradial monotone
+Gram losses in higher dimensions remains open.

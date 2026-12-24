@@ -1,0 +1,199 @@
+\section{Monotone Gram losses and the singular boundary}
+\label{node:sec:gram}
+
+We first prove the gradient representation and the deterministic
+capture test in Section~\ref{node:sec:main}. The counterexample at the
+end explains why a PL inequality cannot give the same conclusion.
+Throughout this appendix $E(P):=\nabla\ell(P)$ and
+$\Delta(P):=\ell(P)-\ell(T)$.
+
+\subsection{From comparison of errors to PL}
+
+Let $R=P-T$. On positive definite matrices, $h(S)=\ell(T+S^{1/2})$
+is continuously differentiable. Apply \eqref{node:eq:gram-increments}
+to increments $t xx^\top$, divide by $t$ and send $t\downarrow0$.
+This gives $c_- I_d\preceq2\nabla h(S)\preceq c_+ I_d$.
+For invertible $R$ the chain rule therefore gives
+\[
+ E(P)=R C(P),\qquad C(P)=2\nabla h(R^\top R).
+\]
+For singular $R$ take a sequence of invertible residuals tending
+to $R$. The corresponding $C$'s lie in a compact order interval,
+so continuity of $E$ proves \eqref{node:eq:gram-gradient} with any
+subsequential limit. No differentiability of $h$ at the boundary
+of the positive semidefinite cone is needed. In particular,
+\[
+ c_-\|R\|_{\F}^2\le 2\Delta(P)\le c_+\|R\|_{\F}^2,\qquad
+ \|E(P)\|_{\F}^2\ge c_-^2\|R\|_{\F}^2
+       \ge 2(c_-^2/c_+)\Delta(P).
+\]
+The increment bounds do not replace the smoothness requirement on $\ell$.
+
+For the regression example, set $h(S)=\mathbb E[\rho(x^\top S x/2)]$.
+The bounds on $\rho'$ give \eqref{node:eq:gram-increments} with
+$c_-=b\lambda_{\min}(C_x)$ and $c_+=B\lambda_{\max}(C_x)$.
+Differentiation under the expectation is justified by the finite
+second moment and bounded derivative. The additional condition
+$\sup_{u\ge0}u|\rho''(u)|<\infty$ suffices for $L$-smoothness:
+the Hessian of $y\mapsto\rho(\|y\|^2/2)$ has norm at most
+$B+2\sup_u u|\rho''(u)|$, and composition with $R\mapsto Rx$
+costs at most $\|x\|^2$. For $\rho(u)=u+\eta\log(1+u)$ this
+condition holds. A finitely supported input law then gives a
+real-analytic loss. Convexity can fail: for uniform inputs among
+the coordinate vectors, varying a single residual entry $z$ gives
+second derivative $(1+\eta(1-z^2/2)/(1+z^2/2)^2)/d$,
+negative at $z^2=6$ when $\eta>8$.
+
+\subsection{Singular limits and the two-direction threshold}
+
+We use the two-sided stationarity residual
+\[
+ N(P)^2:=\|P^\top E(P)\|_{\F}^2+\|E(P)P^\top\|_{\F}^2 .
+\]
+If $N(P)=0$, then $P^\top(P-T)=0$ by \eqref{node:eq:gram-gradient}.
+Thus $P=\Pi T$, where $\Pi$ projects orthogonally onto the image
+of $P$. The second identity $E(P)P^\top=0$ can further restrict
+$\Pi$; the first already gives a descent path. For a proper projector,
+\[
+ P_\varepsilon=(\Pi+\varepsilon(I_d-\Pi))T,\quad
+ \det P_\varepsilon=\varepsilon^{d-\rankop\Pi}\det T,\quad
+ (P_\varepsilon-T)^\top(P_\varepsilon-T)
+       =(1-\varepsilon)^2 T^\top(I_d-\Pi)T .
+\]
+Hence the loss decreases strictly on $[0,1]$, with strictly
+negative derivative at zero by \eqref{node:eq:gram-increments}.
+Moreover $\Delta(\Pi T)<\Delta(0)$ whenever $\Pi\ne0$, since
+$T^\top\Pi T$ is then nonzero and positive semidefinite.
+
+\begin{proof}[Proof of Proposition~\ref{node:prop:gram}]
+\emph{Stationary subsequences.}
+The endpoints stay in a compact ball by the quadratic lower bound.
+Let $v_s=\|\dot A_s\|_{\Hcal}$, $H_s=(1+\|A_s\|_{\Hcal}^2)^{1/2}$.
+By \eqref{node:eq:energy} and Lemma~\ref{node:lem:two-sided},
+$H_s^2=O(1+s)$, $N(P_s)\le 2eH_sv_s$, and $\int_0^\infty v_s^2\,\dd s<\infty$.
+Thus some sequence $s_j\to\infty$ has $N(P_{s_j})\to0$.
+If $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some time,
+$\|P_t-T\|_{\F}\le\sqrt{2\Delta_s/c_-}$ for $t\ge s$, giving a
+uniform positive singular-value floor. By PL and the same window estimate,
+$v_t^2\ge c\,\Delta_t/H_t^2$ for a constant $c>0$.
+The length argument of Lemma~\ref{node:lem:weighted-gap-capture}
+(with $\|A\|_{\Hcal}$ in place of $R(A)$) implies boundedness.
+Conversely, boundedness forces entrance by Theorem~\ref{thm:resnet-conditional}.
+
+Consequently, on an unbounded trajectory $\Delta_s$ decreases
+strictly to some $a>0$, since the endpoint derivative is surjective.
+The set of subsequential limits $\bar P$ with $N(\bar P)=0$ is
+nonempty and compact: it is the intersection of the endpoint
+cluster set with the closed zero set of $N$. Each such limit
+has gap $a$ and equals $\Pi T$ for a proper projector $\Pi$.
+
+\emph{Corank one.}
+Assume $\ell$ is real analytic. Suppose all such accumulation
+points have rank $d-1$. Fix one, $\bar P$, and let $\mathcal M$
+be the smooth rank-$(d-1)$ manifold locally given by $\det X=0$.
+The residual equations imply $E(\bar P)\perp T_{\bar P}\mathcal M$:
+in singular coordinates only its last diagonal entry can be nonzero.
+Let $n(X)=\nabla\det(X)/\|\nabla\det(X)\|_{\F}$ denote the inward
+unit normal. The segment to $T$ has positive determinant derivative
+and negative loss derivative at $\bar P$, so
+$\langle E(\bar P),n(\bar P)\rangle_{\F}<0$.
+
+Nearby write $P=X+t n(X)$ in normal coordinates, with
+$X\in\mathcal M$ and $t>0$ on $\GL^+(d)$. Uniformly after shrinking
+the neighborhood, for some $c,C>0$,
+\begin{equation}\label{node:eq:gram-normal}
+ \ell(P)\le\ell(X)-ct,\qquad
+ t+\|\nabla_{\mathcal M}\ell(X)\|_{\F}\le C N(P).
+\end{equation}
+The first bound follows by integration along the normal. For the
+second take oriented singular frames of $X$ giving $X=\diag(D,0)$,
+$n(X)=e_de_d^\top$ and $P=\diag(D,t)$, with $D$ uniformly
+invertible. The last entry of $E(P)$ stays bounded away from zero,
+so $N(P)$ controls $t$. All other entries of $E(P)$ are controlled
+by the products with $D$ in $N(P)$. They give the tangential
+projection at $X$, and replacing $E(P)$ by $E(X)$ costs at most $Lt$.
+
+Apply the analytic \L{}ojasiewicz gradient inequality in a local
+chart of $\mathcal M$ \citep[Lemma~2.1]{AbsilMahonyAndrews2005}.
+For some $0<\theta<1$, when $\Delta(P)>a$,
+\[
+ (\Delta(P)-a)^\theta
+ \le |\Delta(X)-a|^\theta
+ \le C\|\nabla_{\mathcal M}\ell(X)\|_{\F}\le C' N(P).
+\]
+Use finitely many neighborhoods of the compact set of stationary
+accumulation points and the largest of the exponents. Outside these
+neighborhoods $N(P_s)$ is bounded away from zero for all sufficiently
+late times, by the definition of that set. Thus, with $u_s=\Delta_s-a$,
+\[
+ -\partial_s u_s^{1-\theta}
+ =(1-\theta)v_s^2/u_s^\theta\ge c\,v_s/H_s .
+\]
+Integrating bounds $\operatorname{arsinh}\|A_s\|_{\Hcal}$ since its
+derivative is at most $v_s/H_s$. This contradicts unboundedness and
+proves that some stationary subsequence loses at least two directions.
+
+\emph{Capture.} Enlarge the image of the corresponding projector
+to dimension $d-2$. This decreases the error Gram matrix in the
+Loewner order, so $a$ is at least the minimum in
+\eqref{node:eq:gram-capture}. Strict decrease at positive loss
+rules out even equality in the test at a finite time on a failing path.
+For quadratic regression the minimum is
+$\tfrac12\min_{\rankop\Pi=d-2}\|(I_d-\Pi)TC_x^{1/2}\|_{\F}^2$
+over orthogonal projectors. Diagonalizing $TC_xT^\top$ gives
+the stated sum of the two smallest eigenvalues divided by two.
+\end{proof}
+
+\subsection{Why PL alone is insufficient}
+
+A strongly convex loss can have a sublevel whose intersection
+with $\GL^+(d)$ has a component separated from the minimizer.
+The ODE cannot leave this component while decreasing the loss.
+
+\begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
+In every $d\ge2$ there is a smooth strongly convex quadratic
+with unique minimizer $I_d$ and a nonempty open set of
+$A_0\in\Hcal$ for which $\inf_{s\ge0}\Delta_s\ge1/2$ in the ODE.
+The set has positive probability under every full-support law.
+\end{proposition}
+\begin{proof}
+Write $P=\left(\begin{smallmatrix}M&u\\v^\top&z\end{smallmatrix}\right)$
+with $z$ scalar. Put $J_1=e_1e_1^\top$ in dimension $d-1$ and
+$D=I_{d-1}-2J_1$. Set
+\[
+ \begin{aligned}
+ \ell(P):={}&\tfrac12\|M-D-2zJ_1\|_{\F}^2+\tfrac12(z-1)^2\\
+             &+2(\|u\|^2+\|v\|^2).
+ \end{aligned}
+\]
+Only $M_{11}$ and $z$ couple. Their Hessian block is
+$\left(\begin{smallmatrix}1&-2\\-2&5\end{smallmatrix}\right)$,
+so $\kappa=3-2\sqrt2$ and $L=3+2\sqrt2$ work. The unique zero
+is $I_d$.
+
+Let $\bar P=\diag(D,0)$. For $\|P-\bar P\|_{\F}\le1/2$,
+$\det M<0$ and $\|M^{-1}\|_{\op}\le2$. Thus $\det P>0$ forces
+$z<v^\top M^{-1}u\le\|u\|^2+\|v\|^2$. Expanding at $\bar P$ gives
+\[
+ \ell(P)\ge\tfrac12+\tfrac\kappa2\|P-\bar P\|_{\F}^2.
+\]
+Indeed the linear term $-z$ consumes at most half the penalty
+on $u,v$. Start inside this ball with $\ell(P_0)<1/2+\kappa/8$.
+Loss monotonicity and positive determinant prevent exit.
+These strict conditions hold at $\diag(D,-\varepsilon)$ for all
+small $\varepsilon>0$. Reachability and continuity of $\Phi$
+give a nonempty open preimage.
+\end{proof}
+
+The obstruction is visible directly at $\bar P$. Its gradient has
+only one nonzero entry, $E(\bar P)_{dd}=-1$, so $N(\bar P)=0$.
+Yet $\bar P^\top(\bar P-I_d)\ne0$ because $D_{11}=-1$.
+Thus \eqref{node:eq:gram-gradient} fails even at this single point:
+the stationary predictor reverses a surviving direction instead of
+projecting the target.
+
+For these starts $B_*=\infty$ by Theorem~\ref{thm:resnet-conditional}.
+Under \eqref{node:eq:averages}, a common exponential bound for
+all large finite depths would pass to the ODE at each fixed time
+by Appendix~\ref{node:sec:finite-depth}, a contradiction. This
+argument leaves open convergence at any one finite depth.

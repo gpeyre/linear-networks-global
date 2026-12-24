@@ -3,7 +3,7 @@
 
 We separate three issues: consistency of the depth discretization,
 stability over an unbounded training interval, and the approximation
-rate for radial losses. Throughout, $A_s$ denotes the ODE curve and
+rate for monotone Gram losses. Throughout, $A_s$ denotes the ODE curve and
 $A_s^{(N)}$ the trained step field. Put
 \[
  D_s:=P_s^{(N)}-P_s,\qquad
@@ -134,7 +134,8 @@ by a trajectory. For approximation at equal training times we also
 need quantitative control of its parametrization.
 
 \begin{lemma}[Change of training time]\label{node:lem:radial}
-Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial},
+Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial}, with
+$T$ the unique minimizer and $a(0):=\kappa$,
 \eqref{node:eq:radial-clock} holds. At each depth, let
 $\widehat A_\tau$ denote the trajectory for squared loss, with
 $\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
@@ -169,42 +170,55 @@ holds, for instance with $\kappa=7/8$ and $L=2$.
 \subsection{A quantitative estimate at equal training times}
 
 \begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
-\emph{Step 1: squared loss.}
-First use $s$ for squared-loss time and omit hats. We prove the
-more general estimate for weakly converging starts:
+\emph{Step 1: losses that are $C^2$ near the target.}
+We prove the more general estimate for weakly converging starts:
 \begin{equation}\label{node:eq:finite-update}
  \sup_{s\ge0}\big(\|D_s\|_{\F}+\|W_s\|_{\Hcal}\big)\le C\epsilon_N .
 \end{equation}
 Fix $B>\sqrt{B_*^2+\eta^2}$ and use \eqref{node:eq:deep-bound}
 to take $N$ large enough that both paths lie in the ball of
-radius $B$ and $N\ge2B^2$.
-Put $M_N:=G_N^*G_N$ and $M:=G^*G$, viewing the step fields as a
-subspace of $\Hcal$. The gradient estimate of
-Theorem~\ref{thm:resnet-conditional} gives $M_N\succeq c I$ with
-$c=e^{-2B}/4$. By \eqref{node:eq:finite-difference} and boundedness
-of the adjoints,
+radius $B$ and $N\ge2B^2$. Put $M_N:=G_N^*G_N$ and $M:=G^*G$,
+viewing the step fields as a subspace of $\Hcal$.
+The gradient estimate of Theorem~\ref{thm:resnet-conditional} and
+the upper propagation bound give $c I\preceq M_N\preceq C I$ with
+$c=e^{-2B}/4$. By \eqref{node:eq:finite-difference},
 $\|G_N-G\|+\|M_N-M\|\le C(\epsilon_N+\|W_s\|_{\Hcal})$.
-For squared loss the two endpoint gradients differ by exactly
-$D_s$. With $E_s=P_s-T$ the difference equations become
+Writing $E_s=\nabla\ell(P_s)$ and $J_s=\nabla\ell(P_s^{(N)})-E_s$,
+the difference equations are
 \[
- \dot D_s=-M_ND_s-(M_N-M)E_s,\qquad
- \dot W_s=-G_ND_s-(G_N-G)E_s .
+ \dot D_s=-M_NJ_s-(M_N-M)E_s,\qquad
+ \dot W_s=-G_NJ_s-(G_N-G)E_s .
 \]
-Taking the norm derivative in the first equation and using
-$\|D_0\|_{\F}\le C\epsilon_N$ yields
+Let $H=\nabla^2\ell(T)$. The quadratic lower bound in
+Section~\ref{node:sec:main} implies $H\succeq c_- I$.
+For any $\delta>0$ there is a fixed $S$ such that
+$\|J_s-HD_s\|_{\F}\le\delta\|D_s\|_{\F}$ for all $s\ge S$ and
+all large $N$. Indeed both endpoints converge exponentially to $T$
+at a common rate by \eqref{eq:resnet-rate} and the quadratic lower
+bound, with bounded initial errors. Integrate the Hessian along
+their joining segment in a ball where $\|\nabla^2\ell-H\|\le\delta$.
+
+Choose $\delta$ such that $C\delta/c_-\le c/2$, using the upper
+bound $C$ on $M_N$. Then
 \[
- \|D_s\|_{\F}+c\int_0^s\|D_u\|_{\F}\,\dd u
- \le C\epsilon_N+C\int_0^s(\epsilon_N+\|W_u\|_{\Hcal})
-                              \|E_u\|_{\F}\,\dd u .
+ \langle HD_s,M_NJ_s\rangle_{\F}\ge
+ c\|HD_s\|_{\F}^2-C\delta\|HD_s\|_{\F}\|D_s\|_{\F}
+ \ge \tfrac c2\|HD_s\|_{\F}^2 .
+\]
+Differentiate $\|H^{1/2}D_s\|_{\F}$ and integrate, using equivalence
+of norms and $\|D_S\|_{\F}+\|W_S\|_{\Hcal}\le C_S\epsilon_N$
+from the fixed-interval estimate. This gives
+\[
+ \|D_s\|_{\F}+\int_S^s\|D_u\|_{\F}\,\dd u
+ \le C\epsilon_N+C\int_S^s(\epsilon_N+\|W_u\|_{\Hcal})\|E_u\|_{\F}\,\dd u .
 \]
 The norm inequality holds almost everywhere, including at zeros
-where the norm is differentiable. Integrating the second equation
-bounds $\|W_s\|_{\Hcal}$ by a constant times the same right side.
-Since $\int_0^\infty\|E_s\|_{\F}\,\dd s<\infty$ by
-\eqref{eq:resnet-rate} at continuous depth, Gronwall gives
-\eqref{node:eq:finite-update}.
+where the norm is differentiable. Integrating the update equation
+with $\|J_s\|_{\F}\le L\|D_s\|_{\F}$ gives the same bound up to
+constants for $\|W_s\|_{\Hcal}$. Since $\|E_s\|_{\F}\le L\|P_s-T\|_{\F}$
+is integrable, Gronwall gives \eqref{node:eq:finite-update}.
 
-\emph{Step 2: compare the clocks.}
+\emph{Step 2: radial losses without $C^2$ regularity at $T$.}
 Return to the notation of Lemma~\ref{node:lem:radial}. At a common
 squared-loss time $v$, write $r_i(v)$ for the distances to $T$,
 $i=N,\infty$, and $s_i(v)$ for the corresponding physical times.

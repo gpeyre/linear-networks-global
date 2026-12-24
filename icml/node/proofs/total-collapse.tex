@@ -1,11 +1,20 @@
-\section{Total collapse for arbitrary square-integrable controls}
+\section{Total collapse for monotone Gram losses}
 \label{node:sec:collapse}
 
-At the largest possible limiting loss, a scalar normalization
-captures the entire escape. We first prove convergence of the
-normalized curve, then use the unstable rotations at its limit
-to exclude this behavior almost surely. Together with
-Corollary~\ref{node:cor:two-mode-capture}, this completes dimension two.
+Here we return to a general $L$-smooth monotone Gram loss in
+arbitrary dimension. We call $\Delta_\infty=\Delta(0)$ the
+\emph{top level}: by Appendix~\ref{node:sec:gram} every nonzero
+stationary endpoint has strictly smaller loss. We prove that
+training at this limiting level loses all directions and that its
+basin is null for real-analytic losses. This settles the remaining
+case in dimension two. We write
+\[
+ a_{\mathrm{top}}:=\ell(0)-\ell(T),\qquad
+ T_0:=-\nabla\ell(0)=T C(0)\in\GL^+(d),\qquad
+ c_0:=(\det T_0)^{1/d}.
+\]
+It is $T_0$, the negative gradient at the zero predictor, that
+determines the asymptotic shape. For quadratic regression $T_0=TC_x$.
 
 \subsection{Separating volume from the rest of the control}
 
@@ -18,7 +27,8 @@ Let
  \qquad
  \mathsf P_0 H:=H-\frac1d\left(\int_0^1\tr H(t)\,\dd t\right)I_d.
 \]
-For a control $A$, define
+In this appendix $r$ denotes the volume scale of $P$, rather than
+the distance in \eqref{node:eq:radial}. For a control $A$, define
 \begin{equation}\label{node:eq:volume-split}
  a:=\frac1d\int_0^1\tr A(t)\,\dd t,\qquad
  r:=e^a,\qquad B:=A-aI_d,\qquad Z:=\Phi(B).
@@ -26,123 +36,163 @@ For a control $A$, define
 Then $B\in\Hcal_0$, $\det Z=1$, $P=rZ$, and
 $r=(\det P)^{1/d}$. We call $B$ the \emph{volume-normalized control}.
 Its endpoint is the normalized matrix $Z$.
-The functions
-$\psi(B):=\ip T{\Phi(B)}$ and
-$q(B):=\norm{\Phi(B)}_{\F}^2/2$ have Hilbert gradients on $\Hcal_0$.
+Put $\psi(B):=\ip{T_0}{\Phi(B)}$ and $E(P):=\nabla\ell(P)$.
 
 \begin{proposition}[Exact rescaled flow and its boundary]
 \label{node:prop:volume-flow}
-With the increasing clock $\tau(s):=\int_0^s r_u\,\dd u$, the
-direct flow becomes
+With the clock $\tau(s):=\int_0^s r_u\,\dd u$ and primes denoting
+$\tau$-derivatives, the flow becomes
 \begin{equation}\label{node:eq:volume-flow}
- \frac{\dd r}{\dd\tau}
-   =\frac r d\bigl(\psi(B)-2r q(B)\bigr),\qquad
- \frac{\dd B}{\dd\tau}
-   =\nabla_{\Hcal_0}\psi(B)-r\nabla_{\Hcal_0}q(B).
+ r'=-\frac r d\ip{Z}{E(rZ)},\qquad
+ B'=-\mathsf P_0\Gcal_B(E(rZ)).
 \end{equation}
-This is a smooth vector field on $\R\times\Hcal_0$, including $r=0$.
-On this boundary, it is gradient \emph{ascent} of $\psi$.
+This vector field extends to $\R\times\Hcal_0$, smoothly for
+real-analytic $\ell$. On $r=0$ it is gradient ascent of $\psi$ on
+$\Hcal_0$.
 \end{proposition}
 \begin{proof}
-Since the scalar matrix commutes with every depth matrix,
-$X_A(t)=e^{at}X_B(t)$ and $Q_A(t)=e^{a(1-t)}Q_B(t)$.
-Thus $\partial_s A=r\Gcal_B(T)-r^2\Gcal_B(Z)$.
-The depth trace identities give
-$\partial_s a=r(\psi-2rq)/d$.
-Projecting onto $\Hcal_0$ and using $\partial_s r=r\partial_s a$
-proves \eqref{node:eq:volume-flow}.
-Smoothness of $\Phi$ proves the extension through $r=0$.
+Scalar matrices commute with all depth matrices. Thus
+$X_A(t)=e^{at}X_B(t)$, $Q_A(t)=e^{a(1-t)}Q_B(t)$ and
+$\dot A=-r\Gcal_B(E(rZ))$, where dots denote $s$-derivatives.
+The depth trace identity gives $\dot a=-\ip{P}{E(P)}/d$.
+Projecting onto $\Hcal_0$ and using $\dot r=r\dot a$ gives
+\eqref{node:eq:volume-flow}. At $r=0$ the second equation reads
+$B'=\mathsf P_0\Gcal_B(T_0)=\nabla_{\Hcal_0}\psi(B)$.
 \end{proof}
 
-For $r>0$ the change of clock preserves the training trajectories.
-We prove below that $\tau\to\infty$ along the collapsing trajectories
-used in the boundary analysis.
+\subsection{Controlling the nonlinear error}
 
-For later use define
-\begin{equation}\label{node:eq:log-volume-scale}
- \Lambda:=\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\},\qquad
- m_s:=1+\log\frac{\Lambda^d}{\det P_s}\ge1,\qquad
- a_{\mathrm{top}}:=\ell(0)=\frac12\norm T_{\F}^2.
+For a nonlinear loss, subtracting its value at zero and dividing
+by $r$ produces a remainder of unknown sign. The next estimate
+makes this remainder integrable before any bound on $Z$ is known.
+
+\begin{lemma}[Integrable error at the top level]\label{node:lem:gram-error}
+Suppose $\Delta_\infty=a_{\mathrm{top}}$. Write
+\[
+ u:=\ell(P)-\ell(0),\qquad \delta:=\ip{P}{E(P)}-u,\qquad
+ H:=(1+\norm A_{\Hcal}^2)^{1/2},\qquad v:=\norm{\dot A}_{\Hcal}.
+\]
+Then $\int_0^\infty(H^2v^2+\norm P_{\F}^2+|\delta|)\,\dd s<\infty$,
+$r_s\to0$, and $\int_0^\infty u_s\,\dd s=\infty$.
+\end{lemma}
+\begin{proof}
+We have $u>0$ at finite times by strict descent. On the compact
+loss band $a_{\mathrm{top}}\le\Delta(P)\le\Delta(P_0)$,
+\begin{equation}\label{node:eq:gram-endpoint}
+ \norm P_{\F}\le C N(P)\le C' H v .
 \end{equation}
-Here $m_s$ measures loss of volume along the trajectory. Write $c_T:=(\det T)^{1/d}$.
+Indeed, for the residual of Appendix~\ref{node:sec:gram} the only
+zero there is $P=0$, and $E(0)$ is invertible. This proves the
+first inequality by compactness, and the second follows from
+Lemma~\ref{node:lem:two-sided}. Taylor's inequality at $P$ gives
+$|\delta|\le L\norm P_{\F}^2/2$. By the trace identity,
+$|\ip{P}{E(P)}|=|\ip{\dot A}{I_d}_{\Hcal}|\le\sqrt d\,v$, so
+\[
+ u\le\sqrt d\,v+C H^2v^2,\qquad
+ \frac{u}{Hv}\le\frac{\sqrt d}{H}+\sqrt{Cu}.
+\]
+For the last inequality, if $y=u/(Hv)$ then
+$y^2\le(\sqrt d/H)y+Cu$. Now $H\to\infty$:
+since $\int v^2<\infty$, a bounded subsequence
+would yield disjoint unit intervals on which $H$ remains bounded
+by Cauchy--Schwarz. On each, \eqref{node:eq:basic-adjoint-bound}
+and PL give a fixed positive lower bound on $v$, a contradiction.
+Hence $u/(Hv)\to0$. Using $|\dot H|\le v$ we obtain eventually
+\[
+ \partial_s(H^2u)\le-H^2v^2+2Hvu
+                              \le-\tfrac12 H^2v^2 .
+\]
+This proves all three integrability claims by \eqref{node:eq:gram-endpoint}.
+Finally $d\,\partial_s\log r=-u-\delta$ and $\delta\in L^1$.
+Some stationary subsequence tends to zero, so $\log r\to-\infty$
+along it. Thus $\int u=\infty$ and $r\to0$ on the whole trajectory.
+\end{proof}
 
-\subsection{A decreasing normalized gap}
+\subsection{Rigidity of the normalized trajectory}
 
 \begin{theorem}[Rigidity at the top loss level]\label{node:thm:total-collapse-rigidity}
 Let $A_0\in\Hcal$ and $\Delta_\infty=a_{\mathrm{top}}$.
-Then $d$ is even and for some $B_\infty\in\Hcal_0$,
+Then $d$ is even, $\tau\to\infty$ and for some $B_\infty\in\Hcal_0$,
 \begin{equation}\label{node:eq:collapse-profile}
  \begin{gathered}
  B_s\longrightarrow B_\infty\text{ strongly in }\Hcal,\qquad
- \Phi(B_\infty)=-c_T T^{-\top},\\
- s r_s\longrightarrow c_T^{-1},\qquad
- sP_s\longrightarrow -T^{-\top},\qquad
+ \Phi(B_\infty)=-c_0 T_0^{-\top},\\
+ s r_s\longrightarrow c_0^{-1},\qquad
+ sP_s\longrightarrow -T_0^{-\top},\qquad
  s(\Delta_s-a_{\mathrm{top}})\longrightarrow d .
  \end{gathered}
 \end{equation}
-The convergence of $B$ is exponential in $\tau$. At every finite
-time $\Delta_s>a_{\mathrm{top}}+dc_T r_s$.
+The convergence of $B$ is exponential in $\tau$.
+For squared loss one also has $\Delta_s>a_{\mathrm{top}}+dc_0 r_s$
+at every finite time.
 \end{theorem}
 \begin{proof}
-\emph{Dissipation.} Use primes for $\tau$-derivatives. Set
+\emph{Dissipation.} In the notation of Lemma~\ref{node:lem:gram-error}
+define
 \[
- F:=\frac{\Delta-a_{\mathrm{top}}}{r}=rq-\psi>0,\qquad
- b:=rq,\qquad h:=F+b .
+ F:=u/r,\qquad Y:=\dot A+(u/d)I_d,\qquad D:=\norm{Y}_{\Hcal}^2/r^2 .
 \]
-Strict positivity follows from strict descent at positive loss.
-The crucial cancellation in \eqref{node:eq:volume-flow} is
+Since $\ip{\dot A}{I_d}_{\Hcal}=-u-\delta$ and $\dot u=-v^2$,
+completing the square gives
 \begin{equation}\label{node:eq:normalized-dissipation}
- r'=-rh/d,\qquad
- D:=-F'=\norm{B'}_{\Hcal}^2+bh/d.
+ \partial_s\log F=-\frac{\norm Y_{\Hcal}^2}{u}-\frac{\delta}{d},\qquad
+ F'=-D-\frac{F\delta}{d r},\qquad \norm{B'}_{\Hcal}^2\le D .
 \end{equation}
-In particular $\int D\le F(0)$ and $b^2\le dD$.
-If $\tau$ had a finite horizon, $h$ would be integrable there,
-so $r$ would stay bounded away from zero, contrary to
-$\dd\tau/\dd s=r$. Thus $\tau\to\infty$.
+The first identity and $\delta\in L^1(\dd s)$ imply that $F$ is bounded
+and has a limit $F_\infty\ge0$. Since $\int u\,\dd s=\infty$ and
+$u=rF$, the clock $\tau$ is unbounded. The second identity gives
+$\int_0^\infty D\,\dd\tau<\infty$. In particular
+$J:=1+\|B\|_{\Hcal}^2=O(1+\tau)$.
 
-\emph{The determinant identifies the limiting gap.}
-For a matrix $M$ put $M^\circ=M-(\tr M/d)I_d$. Write
-$M=Z^\top T$ and $N=Z^\top(T-rZ)$, so $\tr N=-h$.
-The trace projection in \eqref{node:eq:volume-flow} gives
-$B'=X_B^{-\top}N^\circ X_B^\top$.
-The first window in Lemma~\ref{node:lem:window} therefore gives
+\emph{The determinant identifies the limit.}
+At the two ends of the depth interval, $-Y/r$ is the conjugate of
+$Z^\top E(P)-(F/d)I_d$ and of $E(P)Z^\top-(F/d)I_d$, respectively:
+indeed $-Y/r=\Gcal_B(E(P))-(F/d)I_d$ and scalar matrices commute
+with the conjugations. The same windows as in
+Lemma~\ref{node:lem:two-sided}, now for $B$, give
 \begin{equation}\label{node:eq:shape-window}
- \norm{N^\circ}_{\F}^2
- \le 4e^2(1+R(B)^2)\norm{B'}_{\Hcal}^2,\qquad
- \norm{M-N}_{\F}\le2b .
+ \|Z^\top E(P)-(F/d)I_d\|_{\F}^2
+ +\|E(P)Z^\top-(F/d)I_d\|_{\F}^2\le C J D,\qquad
+ \norm Z_{\F}^2\le C(1+J D).
 \end{equation}
-Since $R(B)^2=O(1+\tau)$ by Cauchy--Schwarz, take
-$\tau_j\to\infty$ with $(1+\tau_j)D(\tau_j)\to0$.
-Then $b\to0$, $N^\circ\to0$ and $M\to-(F_\infty/d)I_d$
-on that sequence. But $\det M=\det T>0$, so $d$ is even
-and $F_\infty=dc_T$. As $b>0$, $F$ is strictly decreasing.
+For the second bound divide $\|P\|_{\F}\le C N(P)$ by $r$ and use
+boundedness of $F$. Choose $\tau_j\to\infty$ with $J D\to0$
+using integrability of $D$. Along this sequence $Z$ is bounded,
+$P=rZ\to0$ and $Z^\top E(0)\to(F_\infty/d)I_d$.
+Since $\det Z=1$, this forces $(F_\infty/d)^d=(-1)^d\det T_0$.
+Thus $d$ is even and $F_\infty=dc_0>0$. For squared loss,
+$\delta=\|P\|_{\F}^2/2>0$, so $F>dc_0$ by strict decrease.
+Also $(\log r)'=-(F+\delta/r)/d$, with $\delta/r\in L^1(\dd\tau)$,
+so $r\le C e^{-\nu\tau}$ for some $\nu>0$.
 
 \emph{From a subsequence to finite length.}
-Put $m=-\tr M/d=(F-b)/d$. We claim that
-\[
- F-dc_T\le b+C\norm{M^\circ}_{\F}^2 .
-\]
-This is immediate for $m\le c_T$. Otherwise $c_T<m\le F(0)/d$.
-For $\norm{M^\circ}_{\F}\le1$, expand
-$\det(-mI_d+M^\circ)=c_T^d$ at $-mI_d$. The linear term
-vanishes by tracelessness, so
-$m^d-c_T^d\le C\norm{M^\circ}_{\F}^2$.
-For larger deviations boundedness of $m$ suffices.
-Since $h\ge dc_T$, both $b$ and $b^2$ are bounded by $CD$.
-Thus \eqref{node:eq:shape-window} yields
-\[
- 0<F-dc_T\le C(1+R(B)^2)D .
-\]
-Apply Lemma~\ref{node:lem:weighted-gap-capture} to $Y=B$ and
-$u=F-dc_T$ in time $\tau$. This proves exponential convergence
-in $\Hcal$, and the subsequence limit of $M$ identifies
-$\Phi(B_\infty)$. Finally $r\to0$, $b=rq(B)\to0$ and
-$\partial_s(1/r)=h/d\to c_T$. Use $P=rZ$ and
-$\Delta-a_{\mathrm{top}}=rF$ to obtain \eqref{node:eq:collapse-profile}.
+We claim that on the tail
+\begin{equation}\label{node:eq:gram-shape-height}
+ |F-dc_0|\le C(JD+r),\qquad F'\le-\tfrac12D+C e^{-\nu\tau}.
+\end{equation}
+For $JD\le1$, $Z$ is bounded. Write $M=Z^\top E(0)$,
+$m=\tr(M)/d$. Taylor expansion gives $d\,m=F+O(r)$, while
+$\|M-mI_d\|_{\F}\le C(\sqrt{JD}+r)$ by \eqref{node:eq:shape-window}.
+In the expansion of $\det M$ at $mI_d$ the linear term
+vanishes by tracelessness, giving $|c_0^d-m^d|\le C(JD+r^2)$.
+Here $m$ stays near $c_0>0$ at late times. For $JD>1$ boundedness
+of $F$ suffices. For the second inequality use
+$|\delta|/r\le C r\|Z\|_{\F}^2\le Cr(1+JD)$ and $rJ\to0$
+in \eqref{node:eq:normalized-dissipation}.
+
+Choose $K$ large enough that $U:=F-dc_0+K e^{-\nu\tau}$
+satisfies $-U'\ge D/2+e^{-\nu\tau}$. Since $U\to0$, $U\ge0$.
+By \eqref{node:eq:gram-shape-height}, $U\le C J(-U')$.
+Apply Lemma~\ref{node:lem:weighted-gap-capture} to $2U$ and $B$
+using the Hilbert norm in place of $R$. This proves exponential
+convergence of $B$ in the new clock. The subsequence already found
+identifies $\Phi(B_\infty)$. Finally $\delta/r\to0$ since $Z$ is bounded,
+so $\partial_s(1/r)=(F+\delta/r)/d\to c_0$. Use $P=rZ$ and $u=rF$
+to finish.
 \end{proof}
 
 \begin{corollary}[Endpoint conditioning suffices]\label{node:thm:bounded-shape}
-If $\mathrm{cond}(P_s):=\sigma_{\max}(P_s)/\sigma_{\min}(P_s)$
+For squared loss, if $\mathrm{cond}(P_s):=\sigma_{\max}(P_s)/\sigma_{\min}(P_s)$
 is bounded along the stationary subsequence of
 Theorem~\ref{node:thm:loss-quantization}, either training succeeds
 or \eqref{node:eq:collapse-profile} holds. In both cases $B_s$
@@ -168,10 +218,10 @@ map makes the local stationary geometry explicit.
 For $d\ge2$, the map $\Phi:\Hcal_0\to\mathrm{SL}(d)$ is a smooth
 surjective submersion. The critical endpoints of $\psi$ are
 \[
- Z_+:=c_TT^{-\top},\qquad
- Z_-:=-c_TT^{-\top}\quad\text{only if $d$ is even}.
+ Z_+:=c_0T_0^{-\top},\qquad
+ Z_-:=-c_0T_0^{-\top}\quad\text{only if $d$ is even}.
 \]
-Their values are $\psi_\pm=\pm dc_T$.
+Their values are $\psi_\pm=\pm dc_0$.
 The critical fibres $\Phi^{-1}(Z_\pm)$ are smooth submanifolds
 of codimension $d^2-1$.
 At a point of the negative fibre, the Hessian of $\psi$ has
@@ -186,13 +236,13 @@ $D\Phi(B)[H]=Y$. Its norm is at most $e^{\norm B_{\Hcal}}\norm Y_{\F}$.
 Reachability in $\mathrm{SL}(d)$ follows by joining $I_d$ to $Z$
 inside that connected group and taking the logarithmic derivative.
 
-The critical-point equation for $Z\mapsto\ip T Z$ on
-$\mathrm{SL}(d)$ is $T=cZ^{-\top}$, with $c^d=\det T$.
+The critical-point equation for $Z\mapsto\ip{T_0}{Z}$ on
+$\mathrm{SL}(d)$ is $T_0=cZ^{-\top}$, with $c^d=\det T_0$.
 This gives the stated endpoints and values.
 Near $Z_-$, write $Z=Z_-\exp V$ with $\tr V=0$. Then
 \begin{equation}\label{node:eq:boundary-hessian}
- \ip T Z=-c_T\tr(e^V)
-   =-dc_T-\frac{c_T}{2}\tr(V^2)+O(\norm V_{\F}^3).
+ \ip{T_0}{Z}=-c_0\tr(e^V)
+   =-dc_0-\frac{c_0}{2}\tr(V^2)+O(\norm V_{\F}^3).
 \end{equation}
 For $V=D+K$ with $D^\top=D$, $\tr D=0$ and $K^\top=-K$,
 $\tr(V^2)=\norm D_{\F}^2-\norm K_{\F}^2$.
@@ -209,7 +259,7 @@ within a critical fibre are neutral.
 This distinction is needed for the Gaussian argument below.
 
 \begin{theorem}[Size of the total-collapse basin]\label{node:thm:gaussian-collapse}
-In even dimension the set $\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$
+Assume $\ell$ is real analytic. In even dimension the set $\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$
 is contained in a countable union of $C^1$ submanifolds of
 codimension $d(d-1)/2$. It is empty in odd dimension. In particular
 it is null for every initialization law satisfying \eqref{node:eq:slice-law}.
@@ -220,8 +270,8 @@ orbits converging to $(0,B_\infty)$ on the negative fibre.
 At such an equilibrium the linearization of \eqref{node:eq:volume-flow} is
 \begin{equation}\label{node:eq:boundary-linearization}
  \begin{pmatrix}
- -c_T&0\\
- -\nabla_{\Hcal_0}q(B_\infty)&
+ -c_0&0\\
+ -\mathsf P_0\Gcal_{B_\infty}(\nabla^2\ell(0)[Z_-])&
        \nabla_{\Hcal_0}^2\psi(B_\infty)
  \end{pmatrix}.
 \end{equation}
@@ -274,11 +324,12 @@ the original control space. Apply Lemma~\ref{node:lem:gaussian-cone}.
 \subsection{The complete two-dimensional result}
 
 \begin{corollary}[Dimension two without depth regularity]\label{node:cor:rough-plane}
-Let $d=2$. For every $A_0\in\Hcal$, either training converges to
-a finite exact fit or \eqref{node:eq:collapse-profile} holds.
+Let $d=2$ and let $\ell$ be a real-analytic, $L$-smooth monotone
+Gram loss. For every $A_0\in\Hcal$, either training converges to a
+finite exact fit or \eqref{node:eq:collapse-profile} holds.
 The second alternative is null under \eqref{node:eq:slice-law}, in
 particular under \emph{every} full-support Gaussian law on $\Hcal$.
-A deterministic sufficient condition for success is
+For squared loss a deterministic sufficient condition for success is
 \begin{equation}\label{node:eq:planar-capture}
  \Delta_s\le\tfrac12\norm T_{\F}^2+2\sqrt{\det T\,\det P_s}
  \qquad\text{at some finite }s.
@@ -286,14 +337,24 @@ A deterministic sufficient condition for success is
 For each $T$, the coefficient $2$ cannot be increased.
 \end{corollary}
 \begin{proof}
-The only possible positive limit after corank-one exclusion is
-$a_{\mathrm{top}}$. Apply Theorems~\ref{node:thm:total-collapse-rigidity}
-and~\ref{node:thm:gaussian-collapse}. In the failing family of
-Corollary~\ref{node:cor:two-mode-capture} take $h_i=\varepsilon/\beta_i$.
-Then $\sqrt{\det T\,\det P_0}=\varepsilon$ and
+A bounded trajectory converges by Theorem~\ref{thm:resnet-conditional}.
+For an unbounded one, Proposition~\ref{node:prop:gram} forces
+$\Delta_\infty=a_{\mathrm{top}}$, since only the zero projector
+has rank at most $d-2$. Apply Theorems~\ref{node:thm:total-collapse-rigidity}
+and~\ref{node:thm:gaussian-collapse}. For squared loss $T_0=T$, so
+the strict normalized gap gives \eqref{node:eq:planar-capture}.
+In the failing family of Corollary~\ref{node:cor:two-mode-capture}
+take $h_i=\varepsilon/\beta_i$. Then
+$\sqrt{\det T\,\det P_0}=\varepsilon$ and
 $\Delta_0-a_{\mathrm{top}}=2\varepsilon+O(\varepsilon^2)$.
 \end{proof}
 
 For $d\ge3$ only \emph{partial} collapse remains:
 a positive number of modes survive and at least two are lost.
-This is where the proof begins to use depth regularity.
+From now through Appendix~\ref{node:sec:basin-cones} we study
+\emph{squared loss} and use regularity in depth. In this setting write
+\begin{equation}\label{node:eq:log-volume-scale}
+ \Lambda:=\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\},\qquad
+ m_s:=1+\log\frac{\Lambda^d}{\det P_s}\ge1 .
+\end{equation}
+Here $m_s$ measures loss of volume along the trajectory.

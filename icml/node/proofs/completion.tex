@@ -1,6 +1,6 @@
 \section{Proof of generic convergence at both depths}\label{node:sec:completion}
 
-There is one apparent mismatch: the partial-collapse analysis
+In dimensions $d\ge3$ the partial-collapse analysis
 requires $\operatorname{sym} A_0\in BV$, whereas the theorem
 requires bounded variation only of $\mathsf D A_0$. We smooth
 just the scalar profile that training never uses. Keeping the
@@ -30,10 +30,16 @@ These identities prove the assertion.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:deviatoric-gaussian}]
-We first prove boundedness for squared loss under the more general
-slicing condition
-\eqref{node:eq:slice-law}. Proposition~\ref{node:prop:scalar} and
-Corollary~\ref{node:cor:rough-plane} settle $d\le2$. Consider $d\ge3$.
+We work under the more general slicing condition \eqref{node:eq:slice-law}.
+For $d=1$, every monotone Gram loss is radial, so
+Proposition~\ref{node:prop:scalar} and Lemma~\ref{node:lem:radial}
+suffice. For $d=2$ and real-analytic monotone Gram loss apply
+Corollary~\ref{node:cor:rough-plane} directly. In the radial case
+in any dimension Lemma~\ref{node:lem:radial} preserves the whole
+trajectory up to time change, in particular its bound $B_*$.
+Thus Corollary~\ref{node:cor:rough-plane} for squared loss also
+settles radial losses in dimension two without analyticity.
+It remains to prove boundedness for squared loss in $d\ge3$.
 
 First restrict attention to failures with $\operatorname{sym} A_0\in BV$.
 By Theorem~\ref{node:thm:rank-selection} each approaches a stationary
@@ -64,11 +70,9 @@ gives strong convergence, hence $B_*<\infty$.
 Conversely boundedness implies exact fitting by
 Theorem~\ref{thm:resnet-conditional}, with loss exponent $2e^{-2B_*}$.
 
-To prove openness, boundedness is equivalent to entering
-$\Delta_s<\beta_1^2/2$ at some finite time. Indeed, after such
-an entrance the endpoint stays uniformly nonsingular by monotonicity
-and singular-value perturbation, and Theorem~\ref{node:thm:floor}
-gives boundedness. The converse follows from exact fitting.
+Returning to the given loss in both cases, boundedness is equivalent
+to entering $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some finite time
+by the proof of Proposition~\ref{node:prop:gram}.
 The entrance set is open by continuous dependence at fixed time.
 It is dense because it has probability one for a full-support law
 with smooth paths. For instance, take independent standard normal
@@ -77,10 +81,7 @@ of each entry, $j\ge0$. Every derivative series converges absolutely
 and uniformly almost surely by summability in expectation, and
 all covariance eigenvalues are positive.
 
-Now restore the radial loss of \eqref{node:eq:radial}.
-Lemma~\ref{node:lem:radial} preserves $B_*$ exactly, so the open
-dense set and its probability are unchanged. Fix any successful
-initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
+Fix any successful initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
 The cell averages converge in $\Hcal$ by density of continuous
 curves and contractivity of orthogonal projection. Thus $\eta=0$
 in Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with

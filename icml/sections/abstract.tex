@@ -2,14 +2,16 @@ We study how momentum and depth affect convergence in linear
 networks. For two factors and a smooth predictor loss satisfying
 a Polyak--\L{}ojasiewicz inequality, we give an explicit damping
 threshold for exponential convergence of heavy-ball flow from
-positive effective imbalance. For linear residual networks we
-recover the balanced gradient-flow rate and quantify its
-deterioration with unequal adjacent Gram matrices. For smooth
-PL losses radial about a fixed target of positive determinant,
-including squared loss, no small initial error is needed.
-A smooth full-support Gaussian initialization almost surely gives
-a common exponential rate for the neural ODE and all sufficiently
-deep discretizations of that draw. With cell averages, the endpoint
-error is $O(1/N)$ uniformly over training time at depth $N$.
-PL alone cannot ensure generic convergence: a strongly convex
-quadratic with minimizer $I_d$ has an open set of failing ODE starts.
+positive effective imbalance. For linear residual networks, a bound on the weights
+gives a rate uniform in depth for any smooth PL loss.
+To remove this bound, we introduce monotone Gram losses,
+which compare prediction errors across input directions.
+For analytic losses in this class in dimension two, and
+for radial losses including squared loss in any dimension,
+a smooth full-support Gaussian initialization almost surely
+gives exponential convergence to a fixed target of positive
+determinant, without a small initial error. The neural ODE
+and all sufficiently deep discretizations share a rate, with
+$O(1/N)$ endpoint error uniform in training time at depth $N$.
+A strongly convex quadratic shows why PL alone cannot ensure
+generic convergence.

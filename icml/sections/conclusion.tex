@@ -1,13 +1,14 @@
 \section{Conclusion}
 For two factors, controlling the drift of a single Gram difference
 gives an explicit high-damping guarantee. For residual networks,
-a positive predictor margin gives an explicit rate that remains
-uniform in depth for smooth initial profiles. Without such a
-margin, even balanced identity initialization can miss a rotation.
-For radial PL losses, collapse occurs with probability zero under
-the stated initializations. The resulting rate and depth threshold
-depend on the draw. For more general losses, even strong convexity
-allows an open set of trajectories trapped near the singular
-boundary. Which geometric conditions on the loss rule out such
-traps? Can the rate and depth threshold then be bounded at a
-prescribed confidence level?
+smooth PL losses admit a common rate across large depths once
+the neural ODE weights stay bounded. Whether training supplies
+this bound depends on the geometry of the loss. For monotone
+Gram losses the candidate singular limits are projections of the
+target, each with a descending path back to it. For analytic
+losses in this class, total collapse has probability zero in
+every dimension. This gives generic convergence in dimension
+two. For radial losses we also exclude partial collapse almost
+surely in higher dimensions. Extending this last step to
+anisotropic regression is an open problem, as is quantifying
+the rate and depth threshold at a prescribed confidence level.

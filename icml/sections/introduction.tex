@@ -7,12 +7,15 @@ remain positive as depth tends to infinity? We study these questions
 separately in linear networks. For two factors, positive effective
 imbalance gives an explicit rate at any initial loss. We show that
 sufficient damping preserves exponential convergence under inertia.
-For residual networks, small initial loss gives explicit rates.
-For losses radial about a reachable target, including squared
-loss, we remove the smallness condition. One smooth full-support
-Gaussian draw almost surely yields a common rate for the neural
-ODE and all sufficiently deep discretizations. A strongly convex
-quadratic shows why the loss geometry matters.
+For residual networks, any smooth PL loss admits explicit rates
+under a weight bound. Removing this bound requires more structure:
+even a strongly convex quadratic can trap training near a singular
+predictor. We introduce \emph{monotone Gram losses}, which include
+regression with arbitrary positive definite input covariance.
+For analytic losses in this class in dimension two, and radial
+losses in every dimension, one smooth full-support Gaussian draw
+almost surely yields a common rate for the neural ODE and all
+sufficiently deep discretizations, regardless of initial error.
 
 \paragraph{Two-layer linear networks.}
 Two pairs of factors can represent the same matrix and learn at
@@ -102,9 +105,11 @@ for a continuum of neuron distributions. In control space,
 almost-sure convergence for step-two nilpotent systems.
 For square matrix controls, we show that a single bounded ODE
 trajectory controls all sufficiently deep networks, even for
-weakly converging initializations. Our probabilistic argument
-excludes attraction to rank-deficient endpoints almost surely
-for squared loss. Radial PL losses follow by a change of time.
+weakly converging initializations. The probabilistic question is
+whether a random trajectory can lose rank in the limit. We
+distinguish total collapse, governed by the loss gradient at
+the zero predictor, from partial collapse, where the interaction
+with surviving directions matters.
 
 \paragraph{Contributions.}
 Section~\ref{sec:model} recalls the two-factor rate and its
@@ -118,10 +123,11 @@ bounds or a predictor margin, recovering the balanced exponent
 (Theorem~\ref{thm:resnet-conditional} and
 Proposition~\ref{prop:resnet-imbalance}). It transfers a single ODE
 path bound to all large depths (Theorem~\ref{node:thm:finite-transfer}).
-Section~\ref{node:sec:main} proves generic convergence for radial
-PL losses at arbitrary initial error, with uniform $O(1/N)$ tracking
-of endpoints and updates from cell averages
-(Theorem~\ref{node:thm:deviatoric-gaussian} and
-Proposition~\ref{node:prop:approximation}). A strongly convex
-quadratic with a reachable minimizer has an open set of failing
-starts (Proposition~\ref{node:prop:pl-trap}).
+Section~\ref{node:sec:main} introduces monotone Gram losses
+(Definition~\ref{node:def:gram}) and identifies the output
+directions that can be lost (Proposition~\ref{node:prop:gram}).
+We prove generic convergence for analytic monotone Gram losses
+in dimension two and radial PL losses in all dimensions, with
+uniform $O(1/N)$ tracking of endpoints and updates from cell
+averages (Theorem~\ref{node:thm:deviatoric-gaussian} and
+Proposition~\ref{node:prop:approximation}).

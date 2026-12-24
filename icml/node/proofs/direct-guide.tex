@@ -1,19 +1,22 @@
 \section{Roadmap for generic convergence}\label{node:sec:guide}
 
 Theorem~\ref{node:thm:finite-transfer} reduces the generic result to
-boundedness at continuous depth. Lemma~\ref{node:lem:radial} makes
-the exceptional set identical for every radial PL loss with the
-same target. We therefore work exclusively with squared loss,
-using $s$ for its training time, until we return to physical time
-in Appendix~\ref{node:sec:completion}. The symbol $N$ is available
-for other uses in the intervening continuous-depth analysis.
+boundedness at continuous depth. There are two routes through the proof.
+For analytic monotone Gram losses in dimension two, the only possible
+failure is total collapse. For radial losses in any dimension,
+Lemma~\ref{node:lem:radial} reduces the problem to squared loss,
+where we also analyze partial collapse. We use $s$ for the training
+time of the loss under study. The symbol $N$ is available for other
+uses until the return to finite depth in Appendix~\ref{node:sec:completion}.
 
 \paragraph{Notation.}
 Use $\Hcal=L^2([0,1];\R^{d\times d})$ with Frobenius inner product
 integrated in depth. Set $P_A(b,a)=X_A(b)X_A(a)^{-1}$,
 $Q_A(t)=P_A(1,t)$, $\Phi(A)=X_A(1)$ and
 $\Fcal(A)=\ell(\Phi(A))$ with $\ell(P)=\|P-T\|_{\F}^2/2$.
-We write $P_s=\Phi(A_s)$, $E_s=P_s-T$ and $\Delta_s=\Fcal(A_s)$.
+This squared-loss convention applies unless otherwise specified.
+In general $P_s=\Phi(A_s)$, $E_s=\nabla\ell(P_s)$ and
+$\Delta_s=\ell(P_s)-\ell(T)$.
 Throughout $T\in\GL^+(d)$ has singular values
 $0<\beta_1\le\cdots\le\beta_d$ in \emph{increasing} order.
 The symbol $\mathsf D A=(A+A^\top)/2-d^{-1}\tr(A)I_d$
@@ -32,11 +35,16 @@ slices. Sample regularity enters separately through the conserved
 depth quantity.
 
 \paragraph{Proof structure.}
-Appendices~\ref{node:sec:direct}--\ref{node:sec:unrestricted} give
-endpoint calculus, capture and the loss levels of possible failures.
-Orientation excludes collapse of a single direction. Total collapse is treated in
-Appendix~\ref{node:sec:collapse}, completing dimensions one and two.
-For a partial collapse, the depth law in
+Appendices~\ref{node:sec:direct} and~\ref{node:sec:convergence} give
+endpoint calculus, slicing and capture estimates. The adjoint,
+energy identity, two-window estimate and weighted length lemma
+apply unchanged to smooth monotone Gram losses.
+Appendix~\ref{node:sec:gram} identifies their stationary candidates
+and excludes purely corank-one limiting levels for analytic losses.
+Appendix~\ref{node:sec:unrestricted} refines this for squared loss,
+including repeated singular values. Appendix~\ref{node:sec:collapse}
+treats total collapse for monotone Gram losses, completing dimension
+two. For a partial collapse under squared loss, the depth law in
 Appendix~\ref{node:sec:gram-geometry} bounds the distortion of
 the metric. Appendices~\ref{node:sec:resolution-two}
 and~\ref{node:sec:gram-state} identify the missing modes and prove

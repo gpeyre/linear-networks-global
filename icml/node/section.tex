@@ -1,35 +1,127 @@
 \section{Residual Networks: Generic Global Convergence}
 \label{node:sec:main}
 
-Section~\ref{sec:resnet-explicit} controls training from a predictor
-margin or a small initial loss. We now remove both restrictions.
-Can a random trajectory approach a singular endpoint? The answer depends on the geometry of the loss:
-the exceptional set has probability zero for radial PL losses, but
-can contain an open ball even for a strongly convex quadratic
-(Proposition~\ref{node:prop:pl-trap}).
+Section~\ref{sec:resnets} applies to \emph{every} smooth PL loss
+once the ODE weights stay bounded. Can random initialization
+supply this bound at arbitrary initial loss? Even strong convexity
+does not suffice: a quadratic with minimizer $I_d$ traps an open
+set of starts near a singular matrix
+(Appendix~\ref{node:sec:gram}, Proposition~\ref{node:prop:pl-trap}).
+We introduce a condition on prediction errors that rules out this
+obstruction and identifies the possible modes of failure.
 
-\paragraph{Loss geometry.}
-Retain Assumption~\ref{ass:loss}. Fix a target $T\in\GL^+(d)$
-before drawing the initialization and suppose
+\subsection{Monotone Gram Losses}
+
+Fix a reachable target $T\in\GL^+(d)$ and write $R:=P-T$.
+The squared error on input $x$ is $x^\top R^\top R x$.
+It depends on the error Gram matrix $R^\top R$ alone and
+is unchanged by any rotation or reflection of the output error.
+The Loewner order compares these errors simultaneously for all inputs.
+
+\begin{definition}[Monotone Gram loss]\label{node:def:gram}
+We call $\ell$ a \emph{monotone Gram loss} about $T$ if
+\[
+ \ell(P)=h\big((P-T)^\top(P-T)\big)
+\]
+for some $h:\Sp^d\to\R$ with the following property: there are
+$0<c_-\le c_+<\infty$ such that for all $S,H\succeq0$,
+\begin{equation}\label{node:eq:gram-increments}
+ c_-\tr H\le 2[h(S+H)-h(S)]\le c_+\tr H .
+\end{equation}
+\end{definition}
+
+We retain $L$-smoothness. The definition gives a unique minimizer
+$T$ and implies PL. Indeed, for some symmetric $C(P)$,
+\begin{equation}\label{node:eq:gram-gradient}
+ \nabla\ell(P)=R C(P),\qquad c_-I_d\preceq C(P)\preceq c_+I_d .
+\end{equation}
+When $h$ is differentiable one can take $C(P)=2\nabla h(R^\top R)$.
+In general, approximate $R$ by invertible matrices
+(Appendix~\ref{node:sec:gram}). Since
+$c_-\|R\|_{\F}^2\le 2\Delta\le c_+\|R\|_{\F}^2$, we can take
+$\kappa=c_-^2/c_+$ or use any sharper PL constant.
+
+\paragraph{Regression.}
+For inputs with $C_x:=\mathbb E[xx^\top]\succ0$, consider
+\[
+ \ell(P)=\mathbb E\big[\rho(\tfrac12\|Rx\|^2)\big].
+\]
+If $0<b\le\rho'\le B$, then $b C_x\preceq C(P)\preceq B C_x$:
+each input contributes $\rho'(\|Rx\|^2/2)xx^\top$ to the average.
+For $\rho(u)=u$ this gives $\ell(P)=\|RC_x^{1/2}\|_{\F}^2/2$
+and $\kappa=\lambda_{\min}(C_x)$. With
+$\rho(u)=u+\eta\log(1+u)$, $\eta>0$, the weight of each input
+depends on its current error. This example can be nonconvex
+(Appendix~\ref{node:sec:gram}).
+
+\paragraph{Radial losses.}
+An important special case has $C(P)=a(r)I_d$, where
 \begin{equation}\label{node:eq:radial}
- \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F},
+ \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F}.
 \end{equation}
-where $\varphi(0)=0$ and $\varphi(r)>0$ for $r>0$.
-This includes squared loss $\varphi(r)=r^2/2$.
-PL and smoothness imply
+For such a smooth PL loss with unique minimizer $T$,
 \begin{equation}\label{node:eq:radial-clock}
- \nabla\ell(P)=a(r)(P-T),\qquad
- \kappa\le a(r):=\varphi'(r)/r\le L
+ \kappa\le a(r):=\varphi'(r)/r\le L\quad(r>0).
 \end{equation}
-for $r>0$ (set $a(0):=\kappa$).
-Thus a radial loss changes only the speed along each squared-loss
-trajectory. For example, $\varphi(r)=r^2/2+\log(1+r^2)/2$
-gives $a(r)=1+(1+r^2)^{-1}$.
-Appendix~\ref{node:sec:radial} proves the clock bounds.
+Hence $h(S)=\ell_\star+\varphi(\sqrt{\tr S})$ satisfies
+Definition~\ref{node:def:gram}. This subclass follows squared-loss
+trajectories with a change of time
+(Lemma~\ref{node:lem:radial}). Anisotropic regression can change
+their direction as well.
+
+\paragraph{What can collapse?}
+If the weights escape, some subsequential endpoint limit must
+be stationary along matrices of the same rank. Gram monotonicity
+makes the geometry of these candidates explicit.
+
+\begin{proposition}[Loss of output directions]\label{node:prop:gram}
+For a smooth monotone Gram loss, every ODE trajectory with $B_*=\infty$
+has a subsequence of endpoints converging to $\bar P=\Pi T$
+for a proper orthogonal projector $\Pi$. The segment from $\bar P$
+to $T$ immediately enters $\GL^+(d)$ and strictly decreases the loss.
+
+If $\ell$ is real analytic and $d\ge2$, one can choose
+$\rankop\Pi\le d-2$. In particular $B_*<\infty$ whenever
+at some finite time
+\begin{equation}\label{node:eq:gram-capture}
+ \Delta_s\le\min_{\substack{\Pi^2=\Pi=\Pi^\top\\\rankop\Pi=d-2}}
+                 \big(\ell(\Pi T)-\ell(T)\big).
+\end{equation}
+\end{proposition}
+\begin{proof}[Proof sketch]
+Write $E=\nabla\ell(P)$. Two short intervals near the ends of the
+depth range give (Lemma~\ref{node:lem:two-sided})
+\[
+ \|\partial_s A\|_{\Hcal}^2\ge
+ \frac{\|P^\top E\|_{\F}^2+\|EP^\top\|_{\F}^2}
+ {4e^2(1+\|A\|_{\Hcal}^2)} .
+\]
+The left side is integrable and $\|A\|_{\Hcal}^2=O(1+s)$.
+Thus both products vanish along a subsequence in the limit.
+By \eqref{node:eq:gram-gradient}, $\bar P^\top(\bar P-T)=0$,
+so $\bar P$ projects $T$ onto the image of $\bar P$.
+Along $(\Pi+\varepsilon(I_d-\Pi))T$, the determinant is
+$\varepsilon^{d-\rankop\Pi}\det T$ and the error Gram matrix
+shrinks by $(1-\varepsilon)^2$.
+At corank one this descent points into the only admissible
+normal direction. The analytic gradient inequality on the
+rank-$(d-1)$ manifold then bounds the training length if all
+candidates have corank one (Appendix~\ref{node:sec:gram}).
+\end{proof}
+
+For quadratic regression the threshold in \eqref{node:eq:gram-capture}
+is half the sum of the two smallest squared singular values of
+$TC_x^{1/2}$. The usual margin test sees only the smallest.
+For radial losses the analogous test is sharp even without
+analyticity (Corollary~\ref{node:cor:two-mode-capture} and
+Lemma~\ref{node:lem:radial}).
 
 \subsection{Which Initializations Succeed?}
 
-A full-support Gaussian on $\Hcal$ gives positive mass to every
+A descending segment at the boundary need not be followed by
+training: Example~\ref{node:ex:collapse} loses two directions.
+We now ask how often this happens when the initial error is
+unrestricted. A full-support Gaussian on $\Hcal$ gives positive mass to every
 open ball. For example, let the entries of all matrices $Z_j$ be
 independent standard Gaussians and set
 \[
@@ -42,8 +134,13 @@ Example~\ref{node:ex:collapse} almost surely.
 
 \begin{theorem}[Generic convergence at both depths]
 \label{node:thm:deviatoric-gaussian}
-Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial} with
-$T\in\GL^+(d)$, the set of $A_0\in\Hcal$ with $B_*<\infty$ is open
+Fix $T\in\GL^+(d)$ and a smooth monotone Gram loss about $T$.
+Assume either
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
+ \item $d\le2$ and $\ell$ is real analytic, or
+ \item $d$ is arbitrary and $\ell$ is radial as in \eqref{node:eq:radial}.
+\end{enumerate}
+The set of $A_0\in\Hcal$ with $B_*<\infty$ is open
 and dense. It has probability one under any full-support Gaussian
 law on $\Hcal$, provided for $d\ge3$ that the symmetric trace-free
 part of $A_0$ has bounded variation almost surely.
@@ -58,51 +155,40 @@ that for $N\ge N_0$, including $N=\infty$,
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Use the clock $\dd\tau=a(r)\,\dd s$ to study squared loss.
-Write $P=\Phi(A)$, $E=P-T$ in this clock.
+For radial losses work in squared-loss time by
+Lemma~\ref{node:lem:radial}. For case (i) we use the original flow.
 
-\emph{Identify the possible limits.}
-Integrating the gradient near the two ends of the depth interval
-gives (Lemma~\ref{node:lem:two-sided})
-\[
- \|\partial_\tau A\|_{\Hcal}^2\ge
- \frac{\|P^\top E\|_{\F}^2+\|EP^\top\|_{\F}^2}
- {4e^2(1+\|A\|_{\Hcal}^2)}.
-\]
-The left side is integrable and $\|A\|_{\Hcal}^2=O(1+\tau)$.
-Thus along a subsequence both products vanish in the limit,
-giving $\bar P=T\Pi$ with $\Pi$ an orthogonal projector
-commuting with $T^\top T$.
-If the trajectory approaches a corank-one component,
-$\det P>0$ forces the squared-loss excess $u$ above its limiting
-value to satisfy $u\le C(1+\|A\|_{\Hcal}^2)(-\partial_\tau u)$.
-Integrating the inequality for $\sqrt u$ bounds
-$\operatorname{arsinh}\|A\|_{\Hcal}$, contradicting escape
-(Theorem~\ref{node:thm:corank-one-exclusion}).
+\emph{Total collapse.} In dimension two,
+Proposition~\ref{node:prop:gram} leaves only the limiting loss
+$\ell(0)$ for a failure. Put $r=(\det P)^{1/d}$,
+$B=A-(\log r)I_d$ and $Z=\Phi(B)=P/r$. In time
+$\dd\tau=r\,\dd s$ the normalized excess
+$(\ell(P)-\ell(0))/r$ controls the motion of $B$.
+For nonlinear losses the error in this dissipation estimate is
+integrable because $\int_0^\infty\|P_s\|_{\F}^2\,\dd s<\infty$
+along these failures (Theorem~\ref{node:thm:total-collapse-rigidity}).
+With $T_0=-\nabla\ell(0)$, the limiting shape is
+$Z_-=-c T_0^{-\top}$, $c=(\det T_0)^{1/d}$.
+At $r=0$ the shape flow ascends $\langle T_0,Z\rangle_{\F}$.
+On $Z=Z_-\exp V$ with $\tr V=0$ the second variation is
+$-c\tr(V^2)$, positive on skew directions. The resulting
+center-stable graphs are Gaussian-null.
 
-\emph{Identify the unstable rotations.}
-For partial collapse the conserved quantity \eqref{node:eq:depth-law}
-controls the Gram path via \eqref{node:eq:gram-order}, after removal
-of the centered trace. In moving singular frames, the collapsing
-block $S_\tau$ and corresponding limiting target block $T_c$ satisfy
-$\tau S_\tau\to-T_c^{-\top}$ with even block size $q\ge2$
-(Theorems~\ref{node:thm:total-collapse-rigidity}
-and~\ref{node:thm:regular-partial}). In determinant-one coordinates
-the limiting shape dynamics ascend $-c\tr(e^C)$ near $C=0$,
-where $c=(\det T_c)^{1/q}$. The second variation
-$-c\tr(C^2)$ is positive on the $q(q-1)/2$ skew directions.
-The nonlinear trapping estimates place the exceptional starts in
-this regularity class in countably many transverse preimages of
-Lipschitz graphs. Gaussian slicing makes each null
-(Lemma~\ref{node:lem:gaussian-cone}; Appendix~\ref{node:sec:guide}).
+\emph{Partial collapse.} In case (ii), when $q$ directions
+vanish and others survive, the conserved depth law
+\eqref{node:eq:depth-law} controls the interaction between the two
+blocks. In moving frames the missing block satisfies
+$s S_s\to-T_c^{-\top}$ in squared-loss time, with $T_c$ the
+limiting missing target block and $q$ even
+(Theorem~\ref{node:thm:regular-partial}). The same rotational
+instability yields $q(q-1)/2$ expanding directions. Countably
+many transverse preimages of Lipschitz graphs cover the
+exceptional starts (Appendix~\ref{node:sec:guide}).
 
-\emph{Return to the original clock.}
-Boundedness is equivalent to reaching
-$r<\sigma_{\min}(T)$ in finite time, an open condition.
+\emph{Transfer.} Entering the open region
+$2\Delta<c_-\sigma_{\min}(T)^2$ is equivalent to boundedness.
 Full support gives density. For cell averages $\eta=0$ in
-Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
-$2\kappa e^{-2B}>\lambda$ and then $N$ large enough that
-$2\kappa q_N(B)^2>\lambda$.
+Theorem~\ref{node:thm:finite-transfer}, giving \eqref{node:eq:common-rate}.
 \end{proof}
 
 Repeated singular values and nonzero Gaussian means are allowed.
@@ -111,16 +197,14 @@ no depth regularity is needed. The conditional density assumption
 \eqref{node:eq:slice-law} suffices in place of Gaussianity, with the
 same depth regularity.
 
-\paragraph{How large can the initial error be?}
-Let $\beta_1\le\beta_2$ be the two smallest singular values of $T$
-for $d\ge2$. The positive margin in \eqref{eq:resnet-floor}
-requires $r_0<\beta_1$, where $r_s:=\|P_s-T\|_{\F}$.
-Orientation gives a stronger deterministic guarantee for the ODE:
-$r_s^2\le\beta_1^2+\beta_2^2$ at any finite time suffices.
-Smooth failures exist arbitrarily close above this threshold for
-each $T$ (Corollary~\ref{node:cor:two-mode-capture} and the clock
-change). Theorem~\ref{node:thm:deviatoric-gaussian} allows
-arbitrarily large initial errors.
+\paragraph{Open question.}
+Does the theorem hold for all real-analytic monotone Gram losses
+in $d\ge3$? Total collapse is already null in every dimension
+(Theorem~\ref{node:thm:gaussian-collapse}). The remaining issue is
+partial collapse: the effective matrix $C(P)$ can couple the
+surviving and vanishing directions. Even a fixed nonscalar
+input covariance falls outside the radial argument.
+
 \paragraph{Why the rate depends on the draw.}
 For the rotation in Example~\ref{node:ex:collapse}, the zero start
 leads to a norm exceeding any prescribed $M$ in finite time.
@@ -135,14 +219,13 @@ sufficient depth may depend on the draw.
 
 \subsection{Uniform Approximation During Training}
 
-We quantify Theorem~\ref{node:thm:finite-transfer} for radial
-losses. The finite and continuous networks generally run at
-different speeds, so the estimate must compare their clocks.
+The approximation rate needs only local control of the gradient
+near the target once the ODE trajectory is bounded.
 
 \begin{proposition}[Uniform approximation by cell averages]
 \label{node:prop:approximation}
-Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial}, suppose
-$B_*<\infty$ and initialize by \eqref{node:eq:averages}.
+For a smooth monotone Gram loss that is $C^2$ near $T$ or radial,
+suppose $B_*<\infty$ and initialize by \eqref{node:eq:averages}.
 Write $W_s^{(N)}:=(A_s^{(N)}-A_0^{(N)})-(A_s-A_0)$.
 For all sufficiently large $N$,
 \begin{equation}\label{node:eq:strong-transfer}
@@ -153,22 +236,20 @@ where $C$ is independent of $N$. If $A_0\in H^1$, then also
 $\sup_{s\ge0}\|A_s^{(N)}-A_s\|_{\Hcal}=O(N^{-1})$.
 \end{proposition}
 \begin{proof}[Proof sketch]
-First work in squared-loss time. Put $D=P^{(N)}-P$,
-$G_N=\Gcal_{N,A^{(N)}}$, $G=\Gcal_A$, $M_N=G_N^*G_N$ and
-$M=G^*G$. Then
+For the $C^2$ case put $H=\nabla^2\ell(T)\succeq c_- I$ and
+$D=P^{(N)}-P$. Let $G_N=\Gcal_{N,A^{(N)}}$, $G=\Gcal_A$,
+$M_N=G_N^*G_N$ and $M=G^*G$. Then
 \[
- \partial_\tau D=-M_ND-(M_N-M)(P-T).
+ \dot D=-M_N(\nabla\ell(P^{(N)})-\nabla\ell(P))-(M_N-M)E .
 \]
-Here $M_N\succeq c I$ uniformly for large $N$ and the mesh
-estimate \eqref{node:eq:finite-consistency} bounds
-$\|G_N-G\|$ by $C(N^{-1}+\|W^{(N)}\|_{\Hcal})$.
-Integrating the damped equation and the update difference,
-then applying Gronwall with $\int_0^\infty r_\tau\,\dd\tau<\infty$,
-gives \eqref{node:eq:strong-transfer} in this clock.
-For the return to physical time, smoothness gives
-$r_\tau|a(r_\tau^{(N)})-a(r_\tau)|\le2L\|D_\tau\|_{\F}$.
-Exponential decay of $r_\tau$ bounds the additional displacement
-by $O(1/N)$ (Appendix~\ref{node:sec:finite-depth}).
+On a common late-time interval the gradient difference is
+$HD+o(\|D\|_{\F})$. Since $M_N\succeq cI$, the first term
+contracts $\|H^{1/2}D\|_{\F}$. The second is bounded by
+$C(N^{-1}+\|W^{(N)}\|_{\Hcal})\|E\|_{\F}$ by
+\eqref{node:eq:finite-consistency}. Integrate both error equations
+and use Gronwall with $\int_0^\infty\|E_s\|_{\F}\,\dd s<\infty$.
+For radial losses we compare the two squared-loss clocks
+(Appendix~\ref{node:sec:finite-depth}).
 \end{proof}
 
 \paragraph{Layerwise noise.}
@@ -182,50 +263,3 @@ the probability of exact fitting still tends to one
 (Corollary~\ref{node:cor:finite-random}). With noise alone the weak
 limit is zero. For the rotation in Example~\ref{node:ex:collapse}
 this limit fails, so the transfer theorem gives no guarantee.
-
-\subsection{Why PL Alone Is Insufficient}
-
-A strongly convex loss can have a sublevel whose intersection
-with $\GL^+(d)$ has a component separated from the minimizer.
-The ODE cannot leave this component while decreasing the loss.
-
-\begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
-In every $d\ge2$ there is a smooth strongly convex quadratic
-with unique minimizer $I_d$ and a nonempty open set of
-$A_0\in\Hcal$ for which $\inf_{s\ge0}\Delta_s\ge1/2$ in the ODE.
-The set has positive probability under every full-support law.
-\end{proposition}
-\begin{proof}
-Write $P=\left(\begin{smallmatrix}M&u\\v^\top&z\end{smallmatrix}\right)$
-with $z$ scalar. Put $J_1=e_1e_1^\top$ in dimension $d-1$ and
-$D=I_{d-1}-2J_1$. Set
-\[
- \begin{aligned}
- \ell(P):={}&\tfrac12\|M-D-2zJ_1\|_{\F}^2+\tfrac12(z-1)^2\\
-             &+2(\|u\|^2+\|v\|^2).
- \end{aligned}
-\]
-Only $M_{11}$ and $z$ couple. Their Hessian block is
-$\left(\begin{smallmatrix}1&-2\\-2&5\end{smallmatrix}\right)$,
-so $\kappa=3-2\sqrt2$ and $L=3+2\sqrt2$ work. The unique zero
-is $I_d$.
-
-Let $\bar P=\diag(D,0)$. For $\|P-\bar P\|_{\F}\le1/2$,
-$\det M<0$ and $\|M^{-1}\|_{\op}\le2$. Thus $\det P>0$ forces
-$z<v^\top M^{-1}u\le\|u\|^2+\|v\|^2$. Expanding at $\bar P$ gives
-\[
- \ell(P)\ge\tfrac12+\tfrac\kappa2\|P-\bar P\|_{\F}^2.
-\]
-Indeed the linear term $-z$ consumes at most half the penalty
-on $u,v$. Start inside this ball with $\ell(P_0)<1/2+\kappa/8$.
-Loss monotonicity and positive determinant prevent exit.
-These strict conditions hold at $\diag(D,-\varepsilon)$ for all
-small $\varepsilon>0$. Reachability and continuity of $\Phi$
-give a nonempty open preimage.
-\end{proof}
-
-For these starts $B_*=\infty$ by Theorem~\ref{thm:resnet-conditional}.
-Under \eqref{node:eq:averages}, a common exponential bound for
-all large finite depths would pass to the ODE at each fixed time
-by Appendix~\ref{node:sec:finite-depth}, a contradiction. This
-argument leaves open convergence at any one finite depth.
