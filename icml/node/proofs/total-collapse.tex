@@ -4,7 +4,7 @@
 We return to a general $L$-smooth monotone Gram loss and study
 trajectories whose limiting loss equals the loss at the zero
 predictor. In dimension two this is the only possible failure
-left by Proposition~\ref{node:prop:gram} for analytic losses.
+left by Proposition~\ref{node:prop:gram} under its hypothesis on $f$.
 We treat it in arbitrary dimension, first identifying the
 shape of the predictor as it tends to zero and then using
 the instability of that shape to exclude convergence to it
@@ -16,8 +16,8 @@ loss by Appendix~\ref{node:sec:gram}. We write
  T_0:=-\nabla\ell(0)=T C(0)\in\GL^+(d),\qquad
  c_0:=(\det T_0)^{1/d}.
 \]
-It is $T_0$, the negative gradient at the zero predictor, that
-determines the asymptotic shape. For quadratic regression $T_0=TC_x$.
+The matrix $T_0$ determines the shape of the vanishing predictor.
+For least squares $T_0=TC_x$.
 
 \subsection{Separating volume from the rest of the control}
 
@@ -51,8 +51,8 @@ $\tau$-derivatives, the flow becomes
  r'=-\frac r d\ip{Z}{E(rZ)},\qquad
  B'=-\mathsf P_0\Gcal_B(E(rZ)).
 \end{equation}
-This vector field extends to $\R\times\Hcal_0$, smoothly for
-real-analytic $\ell$. On $r=0$ it is gradient ascent of $\psi$ on
+This field extends to $\R\times\Hcal_0$ and is $C^1$ if $\ell$
+is $C^2$. On $r=0$ it is gradient ascent of $\psi$ on
 $\Hcal_0$.
 \end{proposition}
 \begin{proof}
@@ -218,7 +218,7 @@ Apply Theorem~\ref{node:thm:total-collapse-rigidity} or
 Corollary~\ref{node:prop:hitting}.
 \end{proof}
 
-\subsection{The boundary has a finite-codimension saddle geometry}
+\subsection{Unstable rotations at the boundary}
 
 To estimate the probability of total collapse, we need to
 identify perturbations that move the normalized dynamics away
@@ -269,13 +269,11 @@ Finite rank of the Hilbert Hessian identifies these counts with
 the multiplicities of its positive and negative eigenvalues.
 \end{proof}
 
-In particular, negative total collapse has genuine unstable rotational
-directions in the rescaled clock. The infinite-dimensional directions
-within a critical fibre are neutral.
-This distinction is needed for the Gaussian argument below.
+The unstable directions are the rotations of the normalized
+predictor. Variations of the profile within its fibre are neutral.
 
 \begin{theorem}[Size of the total-collapse basin]\label{node:thm:gaussian-collapse}
-Assume $\ell$ is real analytic. In even dimension the set $\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$
+Assume $\ell$ is $C^2$. In even dimension the set $\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$
 is contained in a countable union of $C^1$ submanifolds of
 codimension $d(d-1)/2$. It is empty in odd dimension. In particular
 it is null for every initialization law satisfying \eqref{node:eq:slice-law}.
@@ -298,32 +296,42 @@ nonpositive; its zero eigenspace is the tangent space of the
 equilibrium fibre. The triangular column can affect stable eigenvectors
 but introduces no additional positive eigenvalues.
 
-The local center-stable graph construction for a smooth Hilbert ODE
-therefore applies; see \citet{BatesJones}. In this bounded-operator
-setting the construction is as follows. Split into unstable and
-center-stable spectral subspaces, cut off the nonlinear remainder
-outside a small ball, and solve the unstable component by
+We recall the local center-stable construction
+\citep{BatesJones} to clarify the regularity needed here.
+Translate the equilibrium to zero and split into unstable and
+center-stable spectral subspaces with generators $L_u,L_z$.
+The center-stable semigroup is bounded: the zero eigenvalue
+is semisimple since the scalar block is invertible and the
+profile Hessian is self-adjoint. The remaining stable part
+is finite dimensional. Cut off the $C^1$
+nonlinear remainder $N$ outside a small ball. Since
+$N(0)=DN(0)=0$, its Lipschitz constant can be made arbitrarily
+small. With $w=(u,z)$, solve
 \[
- u(\tau)=-\int_\tau^\infty e^{L_u(\tau-v)}
-                       N_u(u(v),z(v))\,\dd v.
+ u(\tau)=-\int_\tau^\infty e^{L_u(\tau-v)}N_u(w(v))\,\dd v,
+ \qquad
+ z(\tau)=e^{L_z\tau}z_0+
+          \int_0^\tau e^{L_z(\tau-v)}N_z(w(v))\,\dd v .
 \]
-Together with the forward variation-of-constants formula for $z$,
-this is a contraction in an exponentially weighted trajectory norm:
-take weights $\gamma$ and $2\gamma$ below the smallest positive
-eigenvalue, using the norm $\sup_{\tau\ge0}e^{-\gamma\tau}
-\norm{(u,z)(\tau)}$ and its $2\gamma$ analogue. The center-stable
-semigroup is bounded, so the two integral operators have finite
-norms at both weights. A smooth cutoff makes the Lipschitz constant
-small enough for contraction at both weights, with bounded second
-derivative. The fixed point depends Lipschitz-continuously on $z(0)$
-in the first norm. Taylor remainders are then quadratic in the
-second norm, where the linearized contraction is invertible
-after subtraction from the identity. This gives differentiability;
-the same two-weight estimate applied to the difference of the
-linearizations gives continuity of the derivative.
-Evaluation at zero yields the $C^1$ graph. Every orbit staying
-in the smaller ball solves the integral equations, since the
-unstable terminal term vanishes at infinity.
+Choose $0<2\beta<\min\operatorname{spec}(L_u)$. The right side
+is a contraction in both norms
+$\|w\|_b=\sup_{\tau\ge0}e^{-b\tau}\|w(\tau)\|$,
+$b=\beta,2\beta$, by exponential decay backwards on the
+unstable subspace and boundedness forwards on the complement.
+
+The fixed point is Lipschitz in $z_0$ in the first norm and
+$C^1$ in the second. Indeed an increment $h$ in $z_0$ changes
+$w$ by at most $C e^{\beta\tau}\|h\|$. On $[0,S]$ the Taylor
+remainder for $N$ is uniformly $o(\|h\|)$ by continuity of $DN$
+along the compact trajectory segment. On the tail its
+$2\beta$-weighted norm is at most $Ce^{-\beta S}\|h\|$.
+The linearized integral operator is a contraction in both
+norms, so subtracting the linearized solution gives
+differentiability. The same split applied to differences of
+$DN$ acting on first variations gives continuity of the derivative.
+Evaluation at zero gives the graph $u(0)=u(0;z_0)$.
+Every trajectory staying in the smaller ball lies on this
+graph, since its unstable terminal term vanishes at infinity.
 
 Choose a countable cover of the equilibrium fibre by smaller
 neighborhoods with these trapping graphs. Every convergent trajectory
@@ -345,8 +353,9 @@ failure to the top loss level, so the preceding analysis
 suffices without any further regularity of the initial profile.
 
 \begin{corollary}[Dimension two without depth regularity]\label{node:cor:rough-plane}
-Let $d=2$ and let $\ell$ be a real-analytic, $L$-smooth monotone
-Gram loss. For every $A_0\in\Hcal$, either training converges to a
+Let $d=2$ and let $\ell$ be a $C^2$, $L$-smooth monotone Gram
+loss whose restriction $f$ in \eqref{node:eq:sphere-loss}
+satisfies \eqref{node:eq:sphere-KL} at each critical point. For every $A_0\in\Hcal$, either training converges to a
 finite exact fit or \eqref{node:eq:collapse-profile} holds.
 The second alternative is null under \eqref{node:eq:slice-law}, in
 particular under \emph{every} full-support Gaussian law on $\Hcal$.

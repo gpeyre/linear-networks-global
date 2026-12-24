@@ -9,51 +9,29 @@ on the entire depth profile. We use the conserved quantity
 \eqref{node:eq:depth-law} to compare it with the corresponding
 operator for a balanced network with the same predictor.
 
-\subsection{An initialization condition for the matrix analysis}
+\subsection{Depth regularity and conservation}
 
-We first specify the regularity of the initial profile needed
-for this comparison. It is enough for the depth law
-$\mathcal C_A$ in \eqref{node:eq:depth-law} to be a finite
-measure, so the profile may have jumps.
-For smooth profiles this is the real form of the continuum
+For smooth profiles the quantity $\mathcal C_A$ in
+\eqref{node:eq:depth-law} is the real form of the continuum
 moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
-For $A\in L^2$, the quadratic terms are integrable and the
-derivative is understood distributionally.
-Proposition~\ref{node:prop:depth-conservation} proves that
-$\mathcal C_{A_s}=\mathcal C_{A_0}$ throughout training.
-The case $\mathcal C_{A_0}=0$ corresponds to \emph{depth balance}.
-We allow any finite matrix-valued Radon measure $\mathcal C_{A_0}$
-on $(0,1)$. We call such initial curves \emph{regular}, or members
-of the \emph{finite-variation depth class}. This condition concerns
-only the initial curve and allows arbitrarily large initial losses.
-The associated Gram-path comparison
-(Theorem~\ref{node:prop:measure-gram-comparison}) supplies uniform
-geometric estimates even while the control diverges.
-The comparisons below apply directly to finite depth measures.
+We call an initial profile \emph{regular} if $\mathcal C_{A_0}$
+is a finite matrix-valued Radon measure on $(0,1)$, and
+\emph{balanced} if it vanishes. The comparison below requires
+regularity only at initialization.
 
-\begin{remark}[Only the symmetric part needs depth regularity]
-For $A\in L^2$, the depth law is a finite measure exactly when
-$\operatorname{sym}A:=(A+A^\top)/2\in BV$.
-It has an $L^1$ density exactly when
-$\operatorname{sym}A\in W^{1,1}$. Indeed the quadratic part
-$A^\top A-AA^\top$ is already in $L^1$.
-No depth derivative of the skew-symmetric part is required.
-Thus jumps and singular continuous depth derivatives are allowed.
-Indeed, the singular measure part of
-$\mathrm D_t(\operatorname{sym}A_s)$ is independent of $s$,
-because the conserved depth law differs from twice this
-derivative only by an absolutely continuous measure.
-Appendix~\ref{node:sec:completion} removes the need for regularity
-of the scalar trace.
+\begin{remark}[Regularity of the symmetric part]
+For $A\in L^2$ the quadratic part $A^\top A-AA^\top$ lies in
+$L^1$. Thus regularity is equivalent to bounded variation of
+$\operatorname{sym} A:=(A+A^\top)/2$, and the depth law has an
+$L^1$ density precisely when $\operatorname{sym} A\in W^{1,1}$.
+The skew part needs no depth regularity. We remove the
+requirement on the trace in Appendix~\ref{node:sec:completion}.
 \end{remark}
 
-
-\subsection{Conservation along training}
-
-To use an estimate on $\mathcal C_{A_0}$ throughout training,
-we must show that the depth law remains unchanged. We prove
-the identity in distributions, so that the argument also
-covers initial profiles for which the depth law has no density.
+The following identity holds in distributions for any predictor
+loss along a differentiable gradient flow. In particular, the
+singular part of $\partial_t(\operatorname{sym}A_s)$, including
+any jumps, is independent of training time.
 
 \begin{proposition}[Depth conservation for $L^2$ controls]
 \label{node:prop:depth-conservation}
@@ -143,7 +121,10 @@ to the continuous pair of paths. Differentiating its first
 derivative in distributions is legitimate because $G'$ is
 $BV$: the Hessian terms are absolutely continuous and
 nonnegative, and the acceleration term is a measure paired
-with a gradient of norm at most one. Hence
+with the gradient in the first variable, of norm at most one.
+Here the Hessian is nonnegative because distance between
+geodesics is convex and $u\mapsto\sqrt{u^2+\varepsilon^2}$
+is increasing and convex on $[0,\infty)$. Hence
 $f_\varepsilon''\ge-\mu_0$.
 Each atom of the depth law contributes a jump of $G'$.
 Since $D_0''=-\mu_0$ and the endpoint values of

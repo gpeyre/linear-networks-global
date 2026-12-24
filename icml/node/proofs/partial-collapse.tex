@@ -1,12 +1,12 @@
 \section{Classification of partial collapse}\label{node:sec:resolution-two}
 
-In this section we study a predictor for which some singular
-values tend to zero while others remain bounded away from zero.
-We would like to apply the normalization used for total collapse
-to the vanishing block alone. This requires estimating the
-effect of the surviving directions on both the scale and the
-shape of that block. We obtain these estimates from the evolution
-of the Gram path in depth.
+We now consider the case where some singular values of the
+predictor vanish and others stay bounded away from zero.
+We apply the volume normalization of Appendix~\ref{node:sec:collapse}
+to the vanishing block. The additional terms come from the
+rotation of the singular subspaces and from the interaction of
+the two blocks along depth. We estimate the first using the
+endpoint equation and the second using the conserved depth law.
 
 \subsection{Moving endpoint blocks}
 
@@ -116,7 +116,7 @@ $\det T_{cc,\infty}>0$.
 \end{proof}
 
 
-\subsection{The conserved depth law forces asymptotic decoupling}
+\subsection{Decoupling the retained and vanishing blocks}
 
 The metric bounds of Appendix~\ref{node:sec:gram-geometry}
 allow a coupling between the two blocks that need not decay.
@@ -156,8 +156,8 @@ Then
  \frac{\max\{1,\Lambda^2\}}{\min\{1,\rho^2\}}
  |\mathcal C_{A_0}|((0,1)).
 \end{equation}
-No bound on the ratio between the missing singular values is used.
-The estimate is pointwise in training time: it also holds for
+The estimate allows arbitrary ratios between the missing
+singular values. It holds at each training time, and also for
 any fixed control with a finite depth measure and an endpoint
 split with retained singular values in $[\rho,\Lambda]$
 and missing singular values at most $h<e^{-1}$.

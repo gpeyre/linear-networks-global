@@ -1,15 +1,14 @@
 \section{Heavy-Ball Flow Convergence}
 \label{sec:momentum}
 
-This section studies the choice of damping for heavy-ball
-training of two matrix factors. The proof of
-\eqref{eq:shallow-main} uses the initial Gram imbalance to
-bound the conditioning of the factors at every later time.
-Since momentum changes the imbalance, we need to estimate how
-much of this initial bound can be lost during training. We
-derive such an estimate from energy dissipation, first for a
-given initialization and then for a family of initial weights
-whose scale can be adjusted at fixed damping.
+We study how much damping suffices for convergence when
+the two factors are trained with momentum. The first-order
+rate \eqref{eq:shallow-main} relies on a conserved Gram
+difference. Under heavy-ball flow this difference varies at a
+rate determined by the velocities. We use the energy dissipated
+by friction to estimate its total variation, first for given
+initial weights and then for white initializations at a
+prescribed damping.
 
 \subsection{Dynamics and Phase Covariance}
 Under gradient flow the covariance of the weights determines
@@ -61,17 +60,18 @@ $\imb_t:=X_t^\top X_t-Y_t^\top Y_t$ under inertia
 \begin{equation}\label{eq:forced-balance}
  \ddot \imb+\gamma\dot \imb=2(\dot X^\top\dot X-\dot Y^\top\dot Y).
 \end{equation}
-Both signs matter: a positive perturbation can reduce one support
-margin and a negative perturbation the other. For symmetric $D$ write
+A positive perturbation can reduce one support margin and
+a negative perturbation the other. To bound their combined
+loss, for a symmetric matrix $D$ write
 $\omega(D):=[\lambda_{\max}(D)]_++[-\lambda_{\min}(D)]_+$,
-where $[x]_+:=\max\{x,0\}$. This is the spectral diameter after
-including zero. Integrating \eqref{eq:forced-balance} and charging
-the two signs separately to the kinetic energy gives
+where $[x]_+:=\max\{x,0\}$. In \eqref{eq:forced-balance},
+$\dot X$ controls the positive part and $\dot Y$ the negative
+part. Integrating and using $\dot{\cE}=-2\gamma\mathcal K$ gives
 \begin{equation}\label{eq:hb-drift}
  \omega(\imb_t-\imb_0)\le
  \frac{\omega(\dot\imb_0)}{\gamma}+\frac{2\cE_0}{\gamma^2}.
 \end{equation}
-Thus the drift is quadratic in $1/\gamma$ from rest.
+From rest the drift is therefore $O(\gamma^{-2})$.
 
 \begin{theorem}[Heavy-ball convergence from controlled imbalance]
 \label{thm:hb-high}
@@ -83,17 +83,17 @@ Suppose
  c:=h-\frac{\omega(\dot\imb_0)}{\gamma}
                -\frac{2\cE_0}{\gamma^2}>0 .
 \end{equation}
-Then $\cE_t\le\tfrac74\cE_0 e^{-\lambda t}$ for all $t\ge0$.
-To specify the exponent, put
-$K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$ and
-$b:=\sqrt{(\gamma^2+\sqrt{2L\cE_0})/L}$. Then we may take
+Let $K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$,
+$b:=\sqrt{(\gamma^2+\sqrt{2L\cE_0})/L}$ and define
 \begin{equation}\label{eq:hb-high-rate}
  \begin{aligned}
  z&:=\arsinh(\sqrt{K_0}/b)
               +\frac1\gamma\sqrt{\frac{22L\cE_0}{c\kappa}},\\
- \lambda&:=\frac{c\kappa\gamma}{4L b^2\cosh^2 z}.
+ H&:=L b^2\sinh^2 z+\sqrt{2L\cE_0},\\
+ \lambda&:=\frac{2c\kappa\gamma}{\gamma^2+6H}.
  \end{aligned}
 \end{equation}
+Then $\cE_t\le\tfrac74\cE_0 e^{-\lambda t}$ for all $t\ge0$.
 Positions and their covariance converge at rate $O(e^{-\lambda t/2})$
 to limits with globally optimal predictor. Velocities decay at
 the same rate.
@@ -105,30 +105,36 @@ $\gamma^2>2\Delta_0/h$. For scalar loss $\ell(S)=(S-1)^2/2$
 and identity position covariance, $h=2$, so $\gamma>1/\sqrt2$
 suffices. For arbitrary velocities, one may replace
 $\omega(\dot\imb_0)$ by $4\sqrt{K_0\mathcal K_0}$ using only
-phase blocks (Appendix~\ref{app:momentum-proof}). At fixed initial
-data the certified exponent is asymptotic to $h\kappa/(4\gamma)$
-as $\gamma\to\infty$. Corollary~\ref{cor:hb-sampled} gives a test
-before sampling.
+phase blocks (Appendix~\ref{app:momentum-proof}). Corollary~\ref{cor:hb-sampled} gives a test before sampling.
+
+\paragraph{Comparison with gradient flow.}
+At fixed initial data, $z=O(\gamma^{-1})$ and $H=O(1)$ as
+$\gamma\to\infty$. Thus $\gamma\lambda\to2\kappa h$: in time
+$t/\gamma$ we recover the first-order loss exponent. The
+energy prefactor can also be taken to be $1+O(\gamma^{-2})$.
 
 \begin{proof}[Proof sketch]
 Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$ and
-$y_t=\sqrt{K_0}+\int_0^t v_u\,\dd u$. The sum of the two minimum
-eigenvalues is at least $c$ by \eqref{eq:hb-drift} and
-Lemma~\ref{lem:gd-support}; the sum of the two maxima is at most
-$y_t^2$. Thus the factor loss has PL constant at least $c\kappa$.
-The curvature bound on that objective, however, grows with $y_t$.
+$y_t=\sqrt{K_0}+\int_0^t v_u\,\dd u$. By \eqref{eq:hb-drift} and
+Lemma~\ref{lem:gd-support}, the sum of the two minimum eigenvalues
+of $XX^\top,YY^\top$ stays above $c$. The factor loss therefore
+satisfies PL with constant $c\kappa$ along the trajectory.
+Its curvature, however, can grow like $Ly_t^2$.
 
-Allowing the Lyapunov correction to decrease with this bound
-gives $\cE_t\le\tfrac74\cE_0 e^{-J_t}$ with
-\[
- J_0=0,\qquad \dot J_t=\frac{c\kappa\gamma}{4L(b^2+y_t^2)} .
-\]
-Integrating $-\dot\cE=\gamma v^2$ against $e^{J/2}$ and using
+We first bound $y_t$. With a time-dependent correction to the
+energy, Lemma~\ref{lem:conditional} gives
+$\cE_t\le\tfrac74\cE_0 e^{-J_t}$, where $J_0=0$ and
+$\dot J_t=c\kappa\gamma/[4L(b^2+y_t^2)]$.
+Integrating $-\dot\cE=\gamma v^2$ against $e^{J/2}$ and applying
 Cauchy--Schwarz gives
 $\int_0^t\sqrt{\dot J}\,v\le\sqrt{11\cE_0/(2\gamma)}$.
-Since $\dot y=v$, this is precisely $\arsinh(y_t/b)\le z$.
-Hence $\dot J_t\ge\lambda$. Integrating the resulting exponential
-velocity bound gives the position rate
+Substitution of $\dot y=v$ yields $y_t\le b\sinh z$.
+
+The curvature is now bounded by $H$ for all time. With
+$\tau=\gamma/(\gamma^2+6H)$, completing a square gives
+$\dot{\mathcal V}\le-2\tau c\kappa\mathcal V$ for
+$\mathcal V=\cE+2\tau\dot\Delta$. Comparing the two energies
+at extrema of $e^{\lambda t}\cE_t$ gives the stated prefactor
 (Appendix~\ref{app:momentum-proof}).
 \end{proof}
 
@@ -142,8 +148,9 @@ on mechanical excess energy (dotted) for white initializations with
 position covariance $\Spos_0=\sigma_{vu}^2 I_m$ and varying
 damping \(\gamma\): \textbf{(a)} $\sigma_{vu}=200$,
 \textbf{(b)} $\sigma_{vu}=500$, and \textbf{(c)} $\sigma_{vu}=1000$.
-Each theoretical curve uses the explicit, approximately optimal rate on a tube certified by
-Theorem~\ref{thm:bootstrap-unconditional-rate}.
+Each bound uses the rate in
+Corollary~\ref{cor:explicit-tightened-conditional-momentum-rate}
+on a spectral interval certified by Theorem~\ref{thm:bootstrap-unconditional-rate}.
 }
 
 \label{fig:momentum-empirical-vs-theory}\label{fig:momentum-envelopes}
@@ -223,9 +230,9 @@ large \(\sigma_{vu}\) satisfies this condition.
 \end{corollary}
 
 Indeed, the right side is cubic in $\sigma_{vu}$ whereas the left
-side grows quadratically. The upper end of this window is a limit of the spectral
-certificate. It does not impose a ceiling on convergence:
-here $\omega(\dot\imb_0)=2\sigma_{vu}\sqrt{\|\Svel_0\|_{\op}}$
+side grows quadratically. At fixed $\sigma_{vu}$ this test gives
+a bounded interval of dampings. Theorem~\ref{thm:hb-high}
+covers the large-damping regime separately: here $\omega(\dot\imb_0)=2\sigma_{vu}\sqrt{\|\Svel_0\|_{\op}}$
 by the block formula in Appendix~\ref{app:momentum-proof}.
 Thus \eqref{eq:hb-test} holds at all sufficiently large damping,
 and from rest reduces to $\gamma^2>\Delta/\sigma_{vu}^2$.

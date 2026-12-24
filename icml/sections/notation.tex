@@ -24,7 +24,7 @@ Notation & Meaning & First reference\\
 \(E,G_E\)&Predictor gradient and symmetric split generator&Section~\ref{sec:laws}\\
 \(J,\Phi_t\)&Input/output signature and position fundamental matrix&Eq.~\eqref{eq:margins}; Appendix~\ref{sec:laws}\\
 \(\mathcal H,\mathcal H_{\varphi,r}\)&Mean-field law and Gram-test law&Def.~\ref{def:mean-field-law}; Eq.~\eqref{eq:gram-mean-field-law}\\
-\(\mathcal H_k,\Gamma\)&Spectral laws and labeled Gram imbalance&Propositions~\ref{prop:covariance-closure-laws}, \ref{prop:mean-field-conservation-laws}\\
+\(\mathcal H_k\)&Spectral laws of the signed covariance&Propositions~\ref{prop:covariance-closure-laws}, \ref{prop:mean-field-conservation-laws}\\
 \(a_\pm(\Sigma),\gap{\Sigma}\)&Covariance support margins and gap&Eq.~\eqref{eq:margins}\\
 \(\Delta_t,I_0,B_\infty\)&Loss gap, force-length bound, covariance upper bound&Section~\ref{sec:convergence}; Proposition~\ref{prop:gf-lift-tail}\\
 \(\varepsilon,\zeta,\beta\)&Rate tolerance, absolute accuracy, concentration tolerance&Prop.~\ref{cor:finite-width}; Eq.~\eqref{eq:sampling-budgets}\\
@@ -38,7 +38,7 @@ Notation & Meaning & First reference\\
 \(\Phase,\Spos,\Xi,\Svel\)&Full phase moment and its position, mixed, velocity blocks&Eq.~\eqref{eq:phase}\\
 \(\gamma,\Jcan\)&Damping and canonical symplectic matrix&Eq.~\eqref{eq:finite-momentum}, Proposition~\ref{prop:phase-laws}\\
 \(\Mob_t,\Psi_t\)&Phase generator and characteristic matrix&Eq.~\eqref{eq:phase}; Proposition~\ref{prop:phase-laws}\\
-\(\omega,c,b,z\)&Spectral spread, residual conditioning and length parameters for damping&Theorem~\ref{thm:hb-high}\\
+\(\omega,c,b,z,H\)&Imbalance drift, conditioning, length parameters and curvature bound&Theorem~\ref{thm:hb-high}\\
 \(D,Q\)&Velocity regression and residual covariance (Schur complement)&Eq.~\eqref{eq:regression}\\
 \(\mathcal{K},\cE\)&Kinetic and total mechanical excess energies; $\cE_t=\Delta_t+\mathcal{K}_t$&Section~\ref{sec:momentum}\\
 \(s,a_s,b_s,\rho_s,\lambda_s,\mathfrak S_s\)&Deformation budget, position tube, force bound, rate, certificate&Eq.~\eqref{eq:certificate}\\
@@ -57,6 +57,7 @@ Notation & Meaning & First reference\\
 \(\mathcal C_A\)&Continuous depth law corresponding to the adjacent Gram differences&Eq.~\eqref{node:eq:depth-law}\\
 \(B_*,\eta,N_0\)&ODE path bound, initial norm discrepancy and sufficient depth&Theorem~\ref{node:thm:finite-transfer}\\
 \(R,h,c_-,c_+\)&Prediction error, Gram loss function and its two slope bounds&Def.~\ref{node:def:gram}\\
+\(f(n)\)&Loss gap after projection onto the hyperplane normal to $n$&Eq.~\eqref{node:eq:sphere-loss}\\
 \(C(P),C_x\)&Error-dependent gradient factor and input second moment&Eq.~\eqref{node:eq:gram-gradient}; Section~\ref{node:sec:main}\\
 \(V,F,\cE\)&Residual training velocity, weight gradient and mechanical energy&Section~\ref{sec:residual-momentum}\\
 \(a_2\)&Minimum loss gap after projecting away two output directions&Theorem~\ref{thm:rhb-capture}\\

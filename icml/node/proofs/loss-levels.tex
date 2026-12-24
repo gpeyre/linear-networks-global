@@ -32,20 +32,11 @@ this finite set. The theorem does not assert convergence of the entire
 endpoint trajectory.
 \end{theorem}
 \begin{proof}
-Write $v_s:=\norm{\partial_s A_s}_{\Hcal}$ and
-$N(P)^2:=\norm{P^\top(P-T)}_{\F}^2+
-               \norm{(P-T)P^\top}_{\F}^2$.
-The energy identity gives $\int_0^\infty v_s^2\,\dd s\le\Delta_0$ and
-$R(A_s)\le R(A_0)+\sqrt{s\Delta_0}$. Thus
-\[
- \int_0^\infty\frac{\dd s}{1+R(A_s)^2}=\infty,\qquad
- \int_0^\infty\frac{N(P_s)^2}{1+R(A_s)^2}\,\dd s<\infty,
-\]
-where the second assertion follows from Lemma~\ref{node:lem:two-sided}.
-Choose $s_j\to\infty$ with $N(P_{s_j})\to0$.
-Squared-loss sublevels are bounded, so a subsequence converges to
-$\bar P$ with $\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
-
+The stationary subsequence argument in the proof of
+Proposition~\ref{node:prop:gram} gives a limit $\bar P$ with
+$\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
+Here the residual is
+$N(P)^2=\|P^\top(P-T)\|_{\F}^2+\|(P-T)P^\top\|_{\F}^2$.
 For a rank-$r$ SVD $\bar P=U_r D_r V_r^\top$, these identities imply
 $TV_r=U_rD_r$ and $T^\top U_r=V_rD_r$.
 Hence $\Pi:=V_rV_r^\top$ commutes with $T^\top T$ and
@@ -123,12 +114,9 @@ $\mathscr S_a$, the loss bound follows.
 
 \subsection{Orientation rules out the loss of just one mode}
 
-Among the stationary losses just identified, the smallest
-positive one corresponds to the loss of a single singular
-direction. To exclude this type of failure, we exploit the
-sign of the determinant near a corank-one stationary matrix.
-It fixes the sign of the first-order variation of the loss
-in the normal direction.
+A loss value alone need not identify the rank: one squared
+singular value can equal a sum of several others. We will
+need the exclusion of corank one even at such a shared level.
 
 \begin{theorem}[Exclusion of corank-one collapse]
 \label{node:thm:corank-one-exclusion}
@@ -138,27 +126,14 @@ Moreover, $P_s$ cannot approach a corank-one stationary component,
 even if it shares its loss with other ranks.
 \end{theorem}
 \begin{proof}
-Suppose instead that all of $\mathscr S_a$ has corank one, or
-that the endpoint approaches a corank-one component. In either
-case a nearest $\bar P\in\mathscr S_a$ has corank one for all
-late times. In oriented singular coordinates write
-$T=\diag(D,\beta)$ and $\bar P=\diag(D,0)$, with $D$ positive
-diagonal and $\beta>0$. For $H=P_s-\bar P$,
-\[
- 0<\det P_s=(\det D)H_{dd}+O(\norm H_{\F}^2),\qquad
- u_s:=\Delta_s-a=-\beta H_{dd}+\tfrac12\norm H_{\F}^2 .
-\]
-The remainder bound is uniform on the bounded endpoint sublevel,
-and $\det D$ is bounded away from zero. By
-Lemma~\ref{node:lem:stationary-error} and \eqref{node:eq:two-sided},
-\[
- 0<u_s\le C\norm H_{\F}^2\le C N(P_s)^2
- \le C(1+R(A_s)^2)v_s^2 .
-\]
-The gap is strictly positive by Proposition~\ref{node:prop:flow}.
-Lemma~\ref{node:lem:weighted-gap-capture} now gives finite length on
-the tail, hence a finite limit. This is impossible at positive
-loss by Theorem~\ref{thm:resnet-conditional} at $N=\infty$.
+A positive limiting gap implies unbounded weights by Theorem~\ref{thm:resnet-conditional}.
+For squared loss the function in \eqref{node:eq:sphere-loss}
+is quadratic on the sphere. The proof of
+Proposition~\ref{node:prop:gram} therefore gives a stationary
+subsequential limit of corank at least two at level $a$.
+It belongs to $\mathscr S_a$ by the SVD argument above.
+As the components of $\mathscr S_a$ are compact and disjoint,
+the trajectory cannot approach a corank-one component.
 \end{proof}
 
 \begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}

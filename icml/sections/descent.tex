@@ -40,7 +40,7 @@ Under Assumption~\ref{ass:loss}, suppose $h>0$ in
  K_*:=(\sqrt{K_0}+R_*)^2.
 \end{aligned}
 \end{equation}
-Any steps with $0<\inf_k\tau_k\le\sup_k\tau_k\le\tau_*$, where
+Any steps with $0<\tau_k\le\tau_*$ and $\sum_k\tau_k=\infty$, where
 \begin{equation}\label{eq:gd-step}
  \tau_*:=\frac{2\eta}{e_*+(1+\eta)^2LK_*},
 \end{equation}
@@ -75,8 +75,13 @@ induction. Since $\sum_j\tau_j\|G_j\|_{\op}<\infty$ and
 $\tau_j\|G_j\|_{\op}<1$, the limiting update product is invertible.
 \end{proof}
 
-The contraction factor lies in $(0,1)$ since $h\le K_0\le K_*$
-and $\kappa\le L$. As $\eta\downarrow0$, the guaranteed exponent
+Indeed $h\le K_0\le K_*$ and $\kappa\le L$ give
+\[
+ 0<2\kappa\tau_k(1-\eta)^2h
+ \le 4\eta(1-\eta)^2/(1+\eta)^2<1.
+\]
+Thus the decay is geometric in $k$ when $\inf_k\tau_k>0$.
+As $\eta\downarrow0$, the guaranteed exponent
 per unit training time $\sum_{j<k}\tau_j$ approaches $2\kappa h$
 at the price of smaller steps. For white initialization,
 $h=K_0=2\sigma^2$ with zero predictor margins. At fixed initial

@@ -1,15 +1,14 @@
 \section{Roadmap for generic convergence}\label{node:sec:guide}
 
-By Theorem~\ref{node:thm:finite-transfer}, it remains to show
-that the initial profiles giving rise to unbounded ODE trajectories
-have probability zero. The proof depends on the rank that the
-predictor can retain in the limit. In dimension two, for analytic
-monotone Gram losses, we need only exclude collapse of the entire
-predictor. In higher dimensions some directions may survive.
-For radial losses we study this interaction by reducing the
-dynamics to squared loss via Lemma~\ref{node:lem:radial}. We use $s$ for the training
-time of the loss under study. The symbol $N$ is available for other
-uses until the return to finite depth in Appendix~\ref{node:sec:completion}.
+To prove Theorem~\ref{node:thm:deviatoric-gaussian} it suffices
+to study the neural ODE: the finite networks are then covered
+by Theorem~\ref{node:thm:finite-transfer}. We organize the
+argument by the rank of the limiting predictor. A first
+step, common to all dimensions, is to show that at least two
+directions must be lost on a failing trajectory. In dimension
+two we can then normalize by the determinant of the full
+predictor. In higher dimensions we must first identify the
+subspaces on which to carry out this normalization.
 
 \paragraph{Notation.}
 Use $\Hcal=L^2([0,1];\R^{d\times d})$ with Frobenius inner product
@@ -36,22 +35,29 @@ The proof uses conditional densities on finite-dimensional
 slices. Sample regularity enters separately through the conserved
 depth quantity.
 
-\paragraph{Proof structure.}
-Appendices~\ref{node:sec:direct} and~\ref{node:sec:convergence} give
-endpoint calculus, slicing and capture estimates. The adjoint,
-energy identity, endpoint residual estimate and weighted length lemma
-apply unchanged to smooth monotone Gram losses.
-Appendix~\ref{node:sec:gram} identifies their stationary candidates
-and excludes purely corank-one limiting levels for analytic losses.
-Appendix~\ref{node:sec:unrestricted} refines this for squared loss,
-including repeated singular values. Appendix~\ref{node:sec:collapse}
-treats total collapse for monotone Gram losses, completing dimension
-two. For a partial collapse under squared loss, the depth law in
-Appendix~\ref{node:sec:gram-geometry} bounds the distortion of
-the metric. Appendices~\ref{node:sec:resolution-two}
-and~\ref{node:sec:gram-state} identify the missing modes and prove
-convergence of the profiles used to compare nearby trajectories.
+\paragraph{Stationary limits and total collapse.}
+Appendices~\ref{node:sec:direct} and~\ref{node:sec:convergence}
+give the endpoint estimates and the criterion for a set of
+initializations to have probability zero.
+Appendix~\ref{node:sec:gram} reduces the exclusion of corank one
+to a gradient inequality on the sphere.
+Appendix~\ref{node:sec:unrestricted} identifies the limiting
+losses for squared error, including targets with repeated
+singular values. Appendix~\ref{node:sec:collapse} proves that
+the basin of total collapse has probability zero for $C^2$
+monotone Gram losses. This completes the planar argument.
+
+\paragraph{Partial collapse.}
+For radial losses we use squared-loss time
+(Lemma~\ref{node:lem:radial}). The conserved depth law controls
+the predictor metric and selects the limiting rank
+(Appendix~\ref{node:sec:gram-geometry}).
+Appendices~\ref{node:sec:resolution-two} and~\ref{node:sec:gram-state}
+separate the vanishing directions and prove convergence of
+the normalized profiles. The limiting profile depends on the
+initialization. To handle this dependence,
 Appendices~\ref{node:sec:full-neighborhoods} and~\ref{node:sec:basin-cones}
-construct the local graphs containing the failures and prove their
-nullity. Appendix~\ref{node:sec:completion} removes the scalar trace
-regularity and concludes the proof.
+compare nearby trajectories in common coordinates and cover
+the exceptional starts by countably many preimages of Lipschitz
+graphs. Appendix~\ref{node:sec:completion} removes the regularity
+requirement on the trace and concludes the proof.

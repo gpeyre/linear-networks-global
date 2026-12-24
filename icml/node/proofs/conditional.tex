@@ -1,13 +1,12 @@
 \section{Conditioning at finite and continuous depth}
 \label{app:resnets}
 
-To prove the rates of Section~\ref{sec:resnets} we estimate
-the gradient with respect to the residual matrices in terms of
-the predictor gradient. We first bound the partial products
-individually under a bound on the weights. We then derive a
-second estimate directly from the full product, which lets us
-replace the weight bound by a predictor margin. Both arguments
-apply to any smooth PL predictor loss.
+We give two lower bounds on the gradient in the depth
+metric. The first uses the size of the residual weights to
+control each partial product. The second compares the
+gradient at both ends of the network and requires only a
+margin on the full product. We then quantify the improvement
+available when adjacent factors are nearly balanced.
 
 \begin{proof}[Proof of Theorem~\ref{thm:resnet-conditional}]
 A perturbation $H$ changes the finite product by
@@ -312,8 +311,8 @@ uniformly by continuity of $A'_0$, as in the continuum
 moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
 Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(t)\|_{\op}\,\dd t$.
 
-For the ODE we can avoid a discretization argument and retain
-the signs. Suppose $\mathcal C_{A_0}=C\,\mathrm d\mu$ for a finite
+For the ODE a direct argument retains the signs of the
+eigenvalues of the depth law. Suppose $\mathcal C_{A_0}=C\,\mathrm d\mu$ for a finite
 positive measure $\mu$ and an integrable symmetric density $C$.
 Under \eqref{eq:resnet-floor}, the ODE loss exponent is at least
 \[
@@ -375,7 +374,8 @@ and the corresponding equation is
 \[
  \dot z=-(1+z/N)^{N-1}\big((1+z/N)^N+1\big),\qquad z(0)=0 .
 \]
-These ansatz solutions are the actual trajectories by uniqueness.
+Uniqueness therefore keeps the trajectory in this one-dimensional
+family.
 For $N\ge2$, $-N$ is an equilibrium, and the derivative is strictly
 negative on $(-N,0]$, so $z\downarrow-N$. For the ODE the derivative
 is negative at every finite $z$ and $z\downarrow-\infty$. In both
@@ -383,6 +383,6 @@ cases two endpoint singular values vanish and the limiting squared
 loss is $1$. At finite depth the single choice $A_1=N(T-I_d)$, with
 all other layers zero, realizes $T$. In the ODE take a constant
 generator with first block $\left(\begin{smallmatrix}0&-\pi\\\pi&0\end{smallmatrix}\right)$
-and zeros elsewhere. In either case training from zero stays in
-the symmetric subspace and cannot discover this rotation.
+and zeros elsewhere. Training from zero stays in the family $z\Pi$ and hence
+cannot reach the target.
 \end{proof}

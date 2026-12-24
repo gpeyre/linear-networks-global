@@ -1,23 +1,26 @@
-We study how momentum and depth affect convergence in linear
-networks with smooth Polyak--\L{}ojasiewicz (PL) predictor losses.
-For two factors trained from rest, heavy-ball flow converges
-exponentially when the squared damping exceeds twice the initial
-loss gap divided by the effective imbalance. For linear residual
-networks, a predictor margin gives a first-order rate uniform in
-depth, including the neural ODE limit, without balance. With
-regular initial profiles and bounded predictor sublevels the
-margin also suffices at every positive damping. For squared
-loss and an orientation-preserving target, a sharp ODE test
-allows initial energy up to half the sum of the two smallest
-squared target singular values.
-To go beyond small initial errors we introduce monotone Gram losses.
-For analytic losses in this class in dimension two and radial
-losses in any dimension, a smooth full-support Gaussian start
-almost surely gives exponential convergence to an orientation-preserving
-target, without small initial error. This holds for the neural
-ODE and all sufficiently deep networks, and extends to heavy-ball
-flow at sufficiently high damping. For depth $N$ and damping
-$\gamma$, the endpoint error from rest relative to first-order
-ODE training is uniformly $O(N^{-1}+\gamma^{-2})$ in rescaled
-time. A strongly convex quadratic shows why PL
-alone cannot ensure generic convergence.
+We study how momentum and depth affect the convergence of
+linear network training. For two factors and a smooth
+Polyak--\L{}ojasiewicz (PL) predictor loss, heavy-ball flow
+from rest converges exponentially if the squared damping exceeds
+twice the initial loss gap divided by the effective imbalance.
+In rescaled time our bound recovers the gradient-flow exponent
+as damping increases. For linear residual networks, a margin
+on the predictor gives a gradient-flow rate uniform in depth,
+including the neural ODE limit, without balance. With regular
+initial profiles and bounded predictor sublevels the same
+margin suffices at every positive damping.
+
+For squared loss and a target of positive determinant,
+we prove a sharp energy threshold for the ODE with regular
+initial profiles. At any positive damping the initial energy
+may be as large as half the sum of the two smallest squared
+target singular values. We then study random starts
+with no restriction on the initial loss. For analytic
+monotone Gram losses in dimension two and radial PL losses
+in any dimension, a smooth Gaussian profile with full support
+in $L^2$ gives exponential convergence almost surely.
+One draw suffices for the ODE and all sufficiently deep
+networks. The result extends to heavy-ball flow at sufficiently
+large damping, with a threshold that may depend on the draw.
+A strongly convex quadratic example shows why PL alone
+cannot guarantee generic convergence.

@@ -1,20 +1,15 @@
 \section{Residual Networks with Momentum}
 \label{sec:residual-momentum}
 
-This section studies training with momentum at finite and
-continuous depth. For two factors, the convergence argument
-relies on estimating the variation of a single Gram difference.
-Applying this estimate separately to every pair of adjacent
-layers would introduce a dependence on depth that could make
-the rate vanish in the ODE limit. We therefore keep track of
-which layer velocities contribute to each difference, so that
-we can bound the sum of the drifts by the total energy
-dissipated during training.
-
-We first study convergence at a prescribed damping under
-conditions on the initial energy. To treat arbitrary initial
-losses, we then compare heavy-ball training at large damping
-with the first-order flow of Section~\ref{node:sec:main}.
+We now study heavy-ball training of the residual networks
+of Section~\ref{sec:resnets}. For two factors we bounded
+the change of a single Gram difference by the energy lost
+to friction. At depth $N$ we have $N-1$ such differences.
+Each layer velocity enters at most two of them, so summing
+before applying the energy estimate gives a bound uniform in
+depth. This yields rates at prescribed damping under a predictor
+margin. We then study the two-direction threshold and the
+random initializations of Section~\ref{node:sec:main}.
 
 \paragraph{Dynamics.}
 Use the depth metric of Section~\ref{sec:resnets} and write
@@ -166,7 +161,9 @@ $\Delta_0\le a_2$ but gives no explicit exponent.
 
 \begin{theorem}[Two-direction energy threshold]\label{thm:rhb-capture}
 Let $d\ge2$, $T\in\GL^+(d)$, and let $\ell$ be a smooth
-monotone Gram loss about $T$, either real analytic or radial.
+monotone Gram loss about $T$. Assume that $f$ in
+\eqref{node:eq:sphere-loss} satisfies the hypothesis of
+Proposition~\ref{node:prop:gram}, or that $\ell$ is radial.
 Assume the symmetric trace-free parts of $A_0,V_0$ have
 bounded variation. For any fixed $\gamma>0$, if $\cE_s\le a_2$
 at some finite ODE time, the ODE and all sufficiently deep
@@ -181,17 +178,23 @@ from rest have energies arbitrarily close to $a_2$ from above.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-After discarding the centered trace profile, bounded
-endpoints and the depth law still give the upper derivative
-bounds. Thus $\mathcal V$ dissipates both $\|F\|_{\Hcal}^2$
-and $\|V\|_{\Hcal}^2$. If the limiting gap $a$ is positive,
-the corank-one estimate of Proposition~\ref{node:prop:gram}
-controls $[\Delta-a]_+$ near such stationary limits.
-The extra terms in $\mathcal V-a$ are quadratic in $F,V$,
-so the same length argument excludes exclusively corank-one
-limits even if $\Delta-a$ changes sign. Some stationary limit
-therefore loses two or more directions. This forces
-$\cE_s>a\ge a_2$ at every finite time.
+The depth law bounds the first two endpoint derivatives
+after removing the zero-mean scalar part of the profiles.
+Thus $-\dot{\mathcal V}\ge b(\|F\|_{\Hcal}^2+\|V\|_{\Hcal}^2)$
+for some $b>0$. Suppose the energy tends to $a>0$.
+If every stationary accumulation point had corank one, the
+sphere estimate of Proposition~\ref{node:prop:gram} would give
+\[
+ [\Delta-a]_+^\theta\le C(1+\|A\|_{\Hcal})\|F\|_{\Hcal},
+ \qquad 1/2\le\theta<1.
+\]
+Since $\mathcal V-\Delta$ is quadratic in $F,V$, the same
+bound holds for $(\mathcal V-a)^\theta$ with $\|F\|_{\Hcal}$
+replaced by $\|F\|_{\Hcal}+\|V\|_{\Hcal}$. Integrating
+$-\partial_s(\mathcal V-a)^{1-\theta}$ bounds
+$\log(1+\|A\|_{\Hcal})$, contradicting positive limiting energy.
+Some stationary limit therefore loses at least two directions,
+forcing $\cE_s>a\ge a_2$ at every finite time.
 
 Hence the test gives vanishing energy and a margin on the
 tail. Finite-time comparison and a remaining-length bound
@@ -208,19 +211,16 @@ matrices, yet the theorem applies at every positive damping.
 
 \subsection{Generic Convergence at High Damping}
 
-We finally consider initial profiles for which the energy
-test is inconclusive. Our aim is to use the almost-sure
-convergence of gradient flow in
-Theorem~\ref{node:thm:deviatoric-gaussian} to choose a damping
-that works for all sufficiently large depths. The choice of
-initial profile still matters: starting from rest at the zero
-weights of Example~\ref{node:ex:collapse}, the ODE stays on
+We next consider initial energies above the two-direction
+threshold. Increasing the damping alone cannot ensure convergence
+for every start. From rest at the zero weights of
+Example~\ref{node:ex:collapse}, the ODE stays on
 $A=z\Pi$ with
 $\ddot z+\gamma\dot z=-e^z(e^z+1)$. Thus $z$ decreases to
 $-\infty$: a finite limit would leave a strictly negative
 limiting force. For a bounded first-order ODE trajectory, we can
-choose a single damping threshold that works at all
-sufficiently large depths.
+instead choose a single damping threshold for all sufficiently
+large depths by comparing the two flows in time $s/\gamma$.
 
 \begin{theorem}[High-damping transfer]
 \label{thm:rhb-transfer}
@@ -277,20 +277,26 @@ For some $\theta>0$ we have
    &=O(\delta^\theta).
  \end{aligned}
 \]
-One can take $\theta=1$ if $\ell$ is convex near the
-limiting first-order predictor, or radial with unique
-minimizer $T$ as in \eqref{node:eq:radial}. This includes all losses of
-Proposition~\ref{node:prop:approximation}. From rest the
+Under the local regularity or radial hypothesis of
+Proposition~\ref{node:prop:approximation}, one can take $\theta=1$.
+From rest the
 orders $N^{-1}$ and $\gamma^{-2}$ are both sharp.
 \end{corollary}
 
 \begin{proof}[Proof sketch]
-The integrated error in the first-order equation for $Y$ is
-$O(\delta)$. Balancing the finite-time comparison with the
-exponential tail gives a positive exponent. For the sharp
-rate we lift the endpoint error to a minimum-norm weight
-perturbation. Subtracting it from the update error cancels
-the gradient difference, while convexity controls the endpoint
-error. For radial losses we apply this argument in squared-loss
-time (Appendix~\ref{app:rhb}).
+Set $\varepsilon=\gamma^{-2}$ and let $F_N(Y)$ denote the
+weight gradient. In slow time the residual
+$\mathcal R=Y'+F_N(Y)$ satisfies
+$\mathcal R'+\mathcal R/\varepsilon=(F_N(Y))'$.
+Hence
+\[
+ \|\mathcal R\|_{L^1}\le\varepsilon
+ \big(\|\gamma V_0+F_N(Y_0)\|_{\Hcal}+H_C\|Y'\|_{L^1}\big).
+\]
+The length bound is uniform, giving $O(\delta)$ total forcing.
+Balancing the finite-time Gronwall error against the exponential
+tail gives a positive power of $\delta$. Under the stronger
+hypothesis, the proof of Proposition~\ref{node:prop:approximation}
+allows this forcing directly, giving order one
+(Appendix~\ref{app:rhb}).
 \end{proof}

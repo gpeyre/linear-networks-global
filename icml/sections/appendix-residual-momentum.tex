@@ -153,19 +153,21 @@ as a lower bound.
 
 \subsection{A corrected energy with the first-order limit}
 
-The dissipation of mechanical energy controls only the velocity
-and can vanish at positive loss, for instance at initialization
-from rest. We add a multiple of the loss derivative so that
-the dissipation also controls the weight gradient. We choose
-the coefficient to recover the first-order exponent in rescaled
-time as the damping increases. The calculation uses only
-\eqref{eq:rhb-calculus} and allows the lower bound $q$ to vary
-along the trajectory.
-Use $0<q\le C$ and $\kappa\le L$ (automatic for a nonconstant
-loss by $\|\nabla\ell\|_{\F}^2\le2L\Delta$; for a constant loss
-choose $L\ge\kappa$). Fix an energy upper bound
-$\overline{\mathcal E}\ge\cE$ on the interval. Use that upper
-bound in $H=H_C$ from \eqref{eq:rhb-rate}. Put
+From rest the mechanical energy has zero initial derivative
+even at positive loss. Adding a multiple of the loss derivative
+makes the dissipation control both the velocity and the force.
+We choose the multiplier to recover the first-order exponent
+in rescaled time as $\gamma\to\infty$.
+\ifdefined\ndstandalone\else
+The same calculation gives the final rate in Theorem~\ref{thm:hb-high}.
+\fi
+
+On an interval where \eqref{eq:rhb-calculus} holds, let
+$0<q\le C$ and fix an upper bound $\overline{\mathcal E}$ on
+$\cE$. Use $H=LC^2+C\sqrt{2L\overline{\mathcal E}}$ as in
+\eqref{eq:rhb-rate}. Recall that $\kappa\le L$ by smoothness
+and PL for nonconstant losses; for a constant loss choose
+$\kappa=L>0$. Define
 \begin{equation}\label{eq:rhb-energy}
  \tau:=\frac{\gamma}{\gamma^2+3H},\qquad
  \chi:=2\tau C\sqrt L,\qquad
@@ -206,12 +208,13 @@ endpoint curve. Hence
  -\dot{\mathcal V}\ge
  (\gamma-2\tau H)\|V\|^2+2\tau(\|F\|^2+\gamma\dot\Delta)=\tau J .
 \]
-For the last inequality in \eqref{eq:rhb-energy-estimate}, set
-$\mu=\kappa q^2\le H$. Then $\|F\|^2\ge2\mu\Delta$ by PL.
-If $\dot\Delta\ge0$, use
-$\|F+\gamma V\|^2\ge4\gamma\dot\Delta\ge4\mu\tau\dot\Delta$;
-if $\dot\Delta<0$ the last lower bound is automatic. This
-proves $J\ge2\mu\mathcal V$. With $\lambda=2\mu\tau$,
+Set $\mu=\kappa q^2\le H$. Since $\mu\tau\le\gamma$, we have
+$\|F+\gamma V\|^2\ge 4\gamma[\dot\Delta]_+\ge4\mu\tau\dot\Delta$.
+Together with PL, $\|F\|^2\ge2\mu\Delta$, this gives
+$J\ge2\mu\mathcal V$. In particular the comparison below
+applies to any heavy-ball trajectory with
+$2\mu\Delta\le\|F\|^2\le2H\Delta$, $\|\dot F\|\le H\|V\|$
+and $0<\mu\le H$. With $\lambda=2\mu\tau$,
 $e^{\lambda s}\mathcal V_s$ is nonincreasing. Ordinary
 comparison costs a factor $(1+\chi)/(1-\chi)\le2+\sqrt3<4$.
 
@@ -470,17 +473,11 @@ the proof of Proposition~\ref{node:prop:gram} would give
  [\Delta(P_s)-a_\infty]_+^\theta\le C N(P_s),\qquad
  \tfrac12\le\theta<1
 \end{equation}
-on the tail. Indeed the estimate is pointwise on the positive
-determinant side; for the analytic case use
-\eqref{node:eq:gram-normal} and the gradient inequality on
-the rank stratum. Take a finite cover, increasing the exponent
-to at least $1/2$. Off this cover $N$ is bounded away from zero
-at late times. For a radial loss apply the analytic estimate
-to the squared loss instead. On the compact interval of radii,
-the loss as a function of squared loss has slopes in
-$[\kappa,L]$ and its stationarity residual is multiplied by
-a factor in the same interval, by \eqref{node:eq:radial-clock}.
-This uses only a pointwise comparison of losses and gradients.
+on the tail. Indeed, \eqref{node:eq:gram-normal} and
+\eqref{node:eq:sphere-KL} apply on the positive determinant side
+for all the stated losses, including radial ones. A finite cover
+of the stationary cluster points gives a common exponent. Outside
+this cover $N$ is bounded away from zero at late times.
 
 Now $u=\mathcal V-a_\infty$ is nonnegative, and
 $u\le[\Delta-a_\infty]_++C(\|V\|^2+\|F\|^2)$.
@@ -507,8 +504,7 @@ and Theorem~\ref{thm:rhb}(i) to get the common rate.
 \emph{Uniformity in damping.}
 When $\cE_0\le a_2$ the argument applies at every positive damping.
 Also $\Delta_0\le a_2$, so first-order ODE training is bounded
-by Proposition~\ref{node:prop:gram} (for radial losses use
-Lemma~\ref{node:lem:radial} and Corollary~\ref{node:cor:two-mode-capture}).
+by the same sphere estimate in Proposition~\ref{node:prop:gram}.
 Thus Lemma~\ref{lem:rhb-entry} gives a neighborhood of each
 $\bar\gamma\in[\gamma_{\min},\infty]$ with a common ball and depth
 threshold. Take a finite subcover in the variable $1/\gamma$.
@@ -585,79 +581,14 @@ are bounded as well. Choose
 $S=\log(1/\delta)/(K_1+\lambda_0/2)$ for $0<\delta<1$.
 This proves the claim with $\theta=\lambda_0/(2K_1+\lambda_0)$.
 
-\emph{Local convexity suffices for order one.}
-Suppose $\ell$ is convex near the limiting first-order endpoint.
-This includes the $C^2$ case of Proposition~\ref{node:prop:approximation},
-since $\nabla^2\ell(T)\succeq c_- I$ there. By the uniform
-comparison just proved, both endpoints lie in this convexity
-neighborhood for $u\ge S_0$ with $S_0$ fixed. The errors at $S_0$
-are $O(\delta)$ by the fixed-interval estimate.
-
-The key is to separate the weight error explained by the endpoint
-from the part invisible to its derivative. Use
-$G_N=\Gcal_{N,Y}$, $G=\Gcal_X$, $M_N=G_N^*G_N$, $M=G^*G$,
-$D=\Phi_N(Y)-\Phi(X)$, $E=\nabla\ell(\Phi(X))$ and
-$J=\nabla\ell(\Phi_N(Y))-E$. On the common ball, $M_N$ is
-uniformly positive by Lemma~\ref{lem:rhb-products}. Thus $Q_N=G_N M_N^{-1}$
-is the uniformly bounded minimum-norm right inverse of $G_N^*$. With primes denoting
-$u$-derivatives, set
-\[
- Z=W-Q_ND,\qquad p=\|Q_ND\|=\langle D,M_N^{-1}D\rangle_{\F}^{1/2}.
-\]
-Thus $p+\|Z\|$ is uniformly equivalent to $\|D\|_{\F}+\|W\|$.
-The difference equations are
-\[
- D'=-M_NJ-(M_N-M)E+G_N^*\mathcal R,\qquad
- W'=-G_NJ-(G_N-G)E+\mathcal R .
-\]
-In $Z'$ the terms involving $J$ cancel exactly. In
-$(p^2)'/2$ they give $-\langle D,J\rangle_{\F}\le0$ by convexity.
-The remaining terms are controlled by
-\[
- \|M_N-M\|+\|G_N-G\|\le C(\epsilon_N+\|W\|),\qquad
- \|(M_N^{-1})'\|+\|Q_N'\|\le C\|Y'\|,
-\]
-by \eqref{node:eq:finite-consistency} and the second derivative
-bound in \eqref{eq:rhb-calculus}. Consequently, almost everywhere
-on the tail,
-\[
- (p+\|Z\|)'\le C(\|Y'\|+\|E\|_{\F})(\delta+p+\|Z\|)
-                         +C\|\mathcal R\|.
-\]
-At zeros of either norm use that its derivative vanishes wherever
-it exists. Both coefficients are integrable with uniform bounds,
-by the length estimate and the exponential first-order rate.
-Gronwall gives the uniform $O(\delta)$ estimate even when the
-minimizer is nonunique.
-
-\emph{Radial losses.}
-Change time only after writing the inertial equation as
-$\partial_u Y=-F_N(Y)+\mathcal R$. For each of the perturbed and
-unperturbed paths use its own clock $\dd v=a(r)\,\dd u$ as in
-Lemma~\ref{node:lem:radial}. The transformed equations are squared-loss
-flows with perturbation $\mathcal R/a(r)$ and zero, respectively.
-The change of time preserves the integral norm of the perturbation.
-The preceding argument for the quadratic loss gives error $O(\delta)$
-at every common $v$: squared loss is globally convex, the paths
-have the same lengths as before the clock change and the
-unperturbed squared-loss error decays exponentially. Write $u_N(v),u_\infty(v)$ for the
-inverse clocks and $r_N(v),r_\infty(v)$ for the two endpoint errors
-in this time. The radial Lipschitz estimate of Step~2 of
-Proposition~\ref{node:prop:approximation} yields
-\[
- r_\infty(w)|a(r_N(w))-a(r_\infty(w))|\le C\delta .
-\]
-Only the unperturbed radius is needed:
-$r_\infty(v)\le e^{-c(v-w)}r_\infty(w)$ for $v\ge w$. Integration
-of the inverse clock derivatives as in that proof now gives
-$r_\infty(v)|u_N(v)-u_\infty(v)|\le C'\delta$.
-At a common $u$, let $v$ be the smaller of the two clock values.
-Their difference is at most $L|u_N(v)-u_\infty(v)|$.
-Compare the paths first at the perturbed clock value, then move
-only the unperturbed path between the two clock values. Both
-its weight and endpoint speeds there are at most $C r_\infty(v)$,
-so this costs $O(\delta)$ as well. This comparison uses monotonicity only
-along the first-order path.
+\emph{Order one.}
+For the additional hypotheses in Proposition~\ref{node:prop:approximation},
+apply Lemma~\ref{node:lem:update-stability} in the slow time $u$.
+The common ball and length bounds were proved above. Smoothness
+gives $\|\nabla\ell(\Phi_N(Y_u))\|_{\F}\le
+\sqrt{2L\cE_{\gamma u}^{(N,\gamma)}}$, which decays at a common
+exponential rate by \eqref{eq:rhb-generic}. The mesh error and
+the integral of the forcing are $O(\delta)$, as required.
 \end{proof}
 
 \paragraph{Sharp orders.}

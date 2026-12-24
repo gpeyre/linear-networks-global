@@ -1,10 +1,10 @@
 \section{Residual Networks: Conditional Convergence}
 \label{sec:resnets}\label{sec:deep-resnets}
 
-This section studies gradient flow for linear residual networks.
-We are interested in rates that remain positive as the number
-of layers increases and that can be compared directly with
-the rate for the limiting neural ODE.
+We now study gradient flow for a linear residual network and
+its continuous-depth limit. Our aim is to identify conditions
+on the initial weights under which the convergence rate stays
+positive as the number of layers grows.
 \ifdefined\ndstandalone
 For two factors, a positive effective imbalance suffices to
 bound the rate independently of the initial loss
@@ -28,12 +28,11 @@ for some $\kappa>0$ and all $P$. Write $\ell_\star:=\inf\ell$.
 \fi
 \subsection{Gradient Flow at Finite and Continuous Depth}
 
-To compare training at different depths, we must specify
-both the scale of each residual update and the time scale of
-gradient flow. We choose these normalizations so that the
-finite network and the limiting ODE can be trained in the
-same space of matrix-valued functions. We denote training
-time by $s$ and depth by $t\in[0,1]$.
+We use $s$ for training time and $t\in[0,1]$ for depth.
+The choice of time scale matters: training the factors in the
+usual Euclidean metric gives a predictor velocity proportional
+to the depth at identity initialization. We normalize time so
+that this velocity agrees with that of the neural ODE.
 Consider a network of $N$ square layers of width $d$. Layer
 $k$ maps $x_{k-1}$ to $x_k=U_kx_{k-1}$. We parameterize
 the predictor $\Phi_N$ by the residual matrices
@@ -112,8 +111,9 @@ noncommuting layers under a bound on the root mean square
 norm of the residual weights.
 
 \begin{theorem}[Conditional rate]\label{thm:resnet-conditional}
-Under Assumption~\ref{ass:loss}, \eqref{node:eq:training} has a
-unique global solution at every depth. Suppose
+Under Assumption~\ref{ass:loss}, at every depth
+$1\le N\le\infty$ the flow \eqref{node:eq:training} has a
+unique global solution. Suppose
 \begin{equation}\label{eq:resnet-bound}
  \sup_{s\ge0}\|A_s\|_{\Hcal}\le B<\infty,\qquad N>B^2.
 \end{equation}
@@ -146,8 +146,9 @@ $q_N(B)^{-1}\sqrt{2\Delta_s/\kappa}$
 (Appendix~\ref{app:resnets}).
 \end{proof}
 
-For $N\ge2B^2$ the guaranteed exponent is at least
-$\kappa e^{-2B}/2$ and tends to the ODE value $2\kappa e^{-2B}$.
+For the ODE this gives the exponent $2\kappa e^{-2B}$.
+For finite $N\ge2B^2$ the guaranteed exponent is at least
+$\kappa e^{-2B}/2$ and tends to the ODE exponent.
 At fixed $2\le N<\infty$, a weaker rate holds up to the sharp threshold
 $B^2<2N$: a single singular block can still receive a gradient
 through the others, whereas two can block every update
@@ -156,13 +157,12 @@ through the others, whereas two can block every update
 \subsection{Explicit Guarantees from Initialization}
 \label{sec:resnet-explicit}
 
-To apply Theorem~\ref{thm:resnet-conditional} before training,
-we need to bound the radius $B$ in terms of the initial data.
-We first use the length estimate in its proof to find a range
-of initial losses for which the weights remain in a prescribed
-ball. We then derive a different estimate when the initial loss
-sublevel is separated from the singular matrices. This second
-argument applies at every depth, without the restriction $N>B^2$.
+The bound $B$ in Theorem~\ref{thm:resnet-conditional} depends
+on the entire trajectory. We derive two conditions that can
+instead be checked at initialization. The first uses the initial
+loss to bound how far the weights can travel. The second uses
+the distance of the initial loss sublevel to the singular
+matrices and applies even when $N\le B^2$.
 
 \paragraph{A small-loss test.}
 The kernel bounds of \citet{BarboniPeyreVialard2022ResNets}
@@ -279,18 +279,22 @@ $2\kappa c^2 e^{-H/4}$.
 Follow $x_j=U_jx_{j-1}$, $x_0\ne0$, and put
 $w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Cauchy--Schwarz gives
 $w_{j+1}\ge w_j-\|D_j\|_{\op}$ and $\prod_jw_j\ge b^N$.
-If a suffix after layer $k$ amplifies less than $b^{N-k}$
-in squared norm, some $w_j<b$ there. Thus every preceding
-$w_i\le b+h_N$, giving the suffix bound
-$b^{N-k}(1+h_N/b)^{-k}$. Reverse and transpose for prefixes.
+If $\prod_{j>k} w_j<b^{N-k}$, some $w_j<b$ after the split,
+so every preceding $w_i$ is at most $b+h_N$. Dividing the
+full product by the first $k$ terms gives
+$\prod_{j>k}w_j\ge b^{N-k}(1+h_N/b)^{-k}$.
+Apply the same argument to the transposed factors in reverse
+order to bound prefixes.
 
-For the sharper bound, such a suffix also has every
-$w_j\ge b-h_N$, since some preceding $w_i>b$.
-Compare the mean log amplification before and after the
-split. Each defect $\|D_j\|_{\op}$ costs at most
-$\|D_j\|_{\op}/(b-h_N)$ per crossing pair. Averaging over
-layers gives weight $j(N-j)/N\le N/4$ for this cost.
-Apply Jensen and PL (Appendix~\ref{app:resnets}).
+For $h_N<b$, the same split has some $w_i>b$ before it,
+hence $w_j\ge b-h_N$ after it. For each $i\le k<j$,
+\[
+ \log(w_i/w_j)\le\sum_{\ell=i}^{j-1}\|D_\ell\|_{\op}/(b-h_N).
+\]
+Average over crossing pairs and then over layers. Each defect
+receives weight $\ell(N-\ell)/N\le N/4$ in the resulting
+logarithmic bound. Jensen's inequality and PL give the second
+rate (Appendix~\ref{app:resnets}).
 \end{proof}
 
 The continuous counterpart of the adjacent Gram differences
@@ -332,16 +336,13 @@ from $I_d$, as in the positive definite case of \citet{Bartlett2018}.
 
 \subsection{Transfer from Continuous to Finite Depth}
 
-For the random initializations studied in
-Section~\ref{node:sec:main}, it will be easier to establish
-boundedness for the ODE than for each of its discretizations.
-The usual Euler approximation on a fixed training interval
-does not suffice here, since the depth needed to achieve a
-given accuracy may grow with the length of the interval.
-We show that it suffices to follow the ODE until the local
-criterion \eqref{eq:resnet-local} applies to the finite
-networks. The remaining training time can then be arbitrarily
-long.
+The random initialization in Section~\ref{node:sec:main}
+couples all depths to one ODE profile. We would therefore
+like to deduce convergence of the finite networks from
+boundedness of that single ODE trajectory. An Euler
+approximation over a fixed training interval suffices if
+the interval ends when the remaining length estimate
+\eqref{eq:resnet-local} applies to the finite networks.
 
 Write
 $A_s=A_s^{(\infty)}$ for the ODE weights and $A_s^{(N)}$ for the
@@ -376,7 +377,7 @@ a common exponent $2\kappa q_{N_0}(B)^2>0$.
 
 \begin{proof}[Proof sketch]
 Set $F_N:=A_0^{(N)}-A_0$, $W_s:=A_s^{(N)}-A_s-F_N$ and
-$\epsilon_N:=N^{-1}+\sup_t\|\int_0^t F_N(v)\,\dd v\|_{\F}$.
+$\epsilon_N:=N^{-1}+\max_{0\le j\le N}\|\int_0^{j/N} F_N(t)\,\dd t\|_{\F}$.
 Weak convergence and equicontinuity give $\epsilon_N\to0$.
 On $[0,S]$, Lemma~\ref{node:lem:mesh-consistency} and smoothness
 give $\|\dot W_s\|_{\Hcal}\le C_S(\epsilon_N+\|W_s\|_{\Hcal})$.

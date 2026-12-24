@@ -1,4 +1,4 @@
-\section{Tightened Conditional Momentum Rates}
+\section{Choice of the energy correction for two factors}
 \label{app:tightened-conditional-momentum}\label{app:momentum-details}
 
 The proof of Theorem~\ref{thm:momentum} uses a convenient choice
@@ -144,9 +144,9 @@ is admissible for every $\eta\in(0,1)$.
 Apply Proposition~\ref{prop:tightened} with $\eta=\eta_{\mathrm{approx}}$.
 \end{proof}
 
-The approximate choice concerns only optimization: its bound is exact,
-and $\lambda_{\mathrm{approx}}\le\lambda_\star$. Neither exponent is
-claimed to be the optimal rate of the underlying training dynamics.
+Both choices give rigorous upper bounds on the energy. The
+optimization defining $\lambda_\star$ is restricted to this family of
+Lyapunov estimates.
 
 \begin{corollary}[Global bootstrap with the correct prefactor]
 \label{cor:tightened-bootstrap}
@@ -166,7 +166,7 @@ A sufficient condition using only initial position bounds and total
 energy replaces $\mathfrak C_0$ by $(1+q)/(1-q)$.
 \end{corollary}
 \begin{proof}
-Within the initial connected positive-position chart,
+Until the first exit from the spectral interval,
 $\int_0^t\norm D_{\op}\le\int_0^t\sqrt{2\cE_r/a_s}\,\dd r$.
 Proposition~\ref{prop:tightened} bounds this by the left side of
 \eqref{eq:tightened-bootstrap}. The strict first-exit proof of
@@ -205,26 +205,17 @@ their interiors are certified damping windows.}
 \end{figure}
 
 \FloatBarrier
-\section{Large-Position-Scale Certificate Asymptotics}
+\section{Damping and rates for large initial weights}
 \label{app:large-position-scale-certificate}\label{app:large-position-scale}
 \label{subsec:large-position-scale-certificate}
 
-For white initialization, rescaling the positions changes the
-conditioning of the network while leaving the initial predictor
-equal to zero. This allows us to study the dependence of the
-damping criterion on the initial scale at fixed loss gap.
-We derive the asymptotic range of admissible dampings and
-the best rate certified by this criterion.
-For the two-scale white initialization of
-Corollary~\ref{cor:two-scale-white-window}, the initial mechanical excess
-energy is
-\[
-\cE_0
-=
-\ell(0)-\ell_\star+\frac{m\sigma_{qp}^2}{2}.
-\]
-This quantity is fixed when \(\sigma_{qp}\) is fixed and
-\(\sigma_{vu}\to+\infty\).  It is useful to name the bootstrap gap
+For the white initialization in
+Corollary~\ref{cor:two-scale-white-window}, increasing $\sigma_{vu}$
+leaves the predictor at zero. With $\sigma_{qp}$ fixed, the
+initial energy $\cE_0=\ell(0)-\ell_\star+m\sigma_{qp}^2/2$
+therefore stays constant. We study both the rate at fixed
+damping and the range of dampings allowed by the spectral test.
+DefineIt is useful to name the bootstrap gap
 \[
 \mathfrak G_s(\gamma):=\mathfrak S_s(\gamma)-s,
 \qquad
@@ -238,12 +229,10 @@ Whenever this set is nonempty, define the corresponding boundary rate by
 :=
 \lambda_{s_{\mathrm{cert}}(\gamma)}(\gamma),
 \]
-using continuity in \(s\).  The strict bootstrap condition need not hold at
-the boundary itself: the theorem applies at interior budgets
-\(s>s_{\mathrm{cert}}\) with \(\mathfrak G_s(\gamma)<0\), whose rates approach
-this boundary value.  Thus \(\lambda_{\mathrm{cert}}\) is the supremum of the certified
-rates. The boundary point itself may be inadmissible.
-Define also the largest damping for which the bootstrap window is nonempty:
+by continuity. The rate decreases with the budget $s$, so this
+is the supremum of the certified rates even though the test is
+strict at admissible budgets.
+The upper end of the damping interval is the supremum
 \[
 \gamma^{\mathrm{cert}}_{\max}(\sigma_{vu})
 :=
@@ -273,7 +262,7 @@ The interval certifies convergence; stability outside it remains
 undetermined by this test.
 
 \paragraph{Optimizing feasibility.}
-To make this interval nonempty as easily as possible, maximize
+To decide whether any budget admits a damping, maximize
 \begin{equation}\label{eq:budget}
  \frac{c_s^2}{8\rho_s}
  =\frac{s^2\kappa^2a_0^3e^{-6s}}
@@ -290,8 +279,8 @@ The logarithmic derivative is $2/s-6-2Ae^{2s}/(Ae^{2s}+B)$, and its
 derivative is $-2/s^2-4ABe^{2s}/(Ae^{2s}+B)^2<0$.
 It changes sign between $1/4$ and $1/3$. The resulting scalar equation
 is explicit and uniquely solvable; no trajectory has to be computed.
-This budget optimizes \emph{nonemptiness}. Maximizing the upper
-damping endpoint or the decay exponent requires separate optimizations.
+This choice tests existence of an admissible damping. The upper
+endpoint and the decay exponent have different maximizers in general.
 
 \paragraph{Asymptotic certificate bounds.}
 The large-position limit distinguishes fixed-damping behavior from the
@@ -432,14 +421,12 @@ sufficiently large \(\sigma_{vu}\), proving the matching lower bound and the
 claimed asymptotic formula.
 \end{proof}
 
-Proposition~\ref{prop:large-position-scale-certificate} has two complementary
-messages.  At fixed damping, increasing the initial position scale makes the
-certified ellipticity deformation vanish and the certified rate converges to
-\(\kappa\gamma/(4L)\).  At fixed \(\sigma_{vu}\), however, this
-particular bootstrap theorem cannot certify arbitrarily large damping: the
-admissible region in \((s,\gamma)\) eventually disappears, with the upper
-edge scaling like \(\sigma_{vu}^3\). For all sufficiently large
-damping, Theorem~\ref{thm:hb-high} supplies a separate guarantee.
+Thus the spectral test gives a limiting exponent
+$\kappa\gamma/(4L)$ at fixed damping, whereas the upper
+end of its damping interval grows as $\sigma_{vu}^3$.
+For larger dampings one can use Theorem~\ref{thm:hb-high},
+which controls the sum of the two minimum eigenvalues
+instead of the full spectrum.
 
 \begin{figure}[t]
   \centering

@@ -1,4 +1,4 @@
-\section{Technical details and proofs}\label{app:technical-details}\label{app:convergence-proofs}
+\section{Proofs for two factors}\label{app:technical-details}\label{app:convergence-proofs}
 We give the proofs of the two-factor estimates used in
 Sections~\ref{sec:model} and~\ref{sec:momentum}. We separate
 the spectral inequalities that hold for any pair of factors
@@ -154,8 +154,8 @@ as in Section~\ref{sec:convergence} at this pair. Then
 \]
 \end{lemma}
 \begin{proof}
-This is the block estimate underlying \citet[Lemma~8]{MinTarmounVidalMallada2022}
-and \citet[Lemma~3]{MinVidalMallada2023}. Here is a Schur-complement derivation.
+We derive the block estimate of \citet[Lemma~8]{MinTarmounVidalMallada2022}
+and \citet[Lemma~3]{MinVidalMallada2023} using a Schur complement.
 Write $P:=XX^\top$, $p:=p_+$ and $b:=b_-$. We claim
 \[
  X\imb X^\top\succeq(p-b)P+pb\Id.
@@ -323,28 +323,16 @@ $\dist(\Svu_t,\cS_\star)^2\le2\Delta_0e^{-4\kappa ct}/\lambda$,
 where $\lambda=\kappa$ is always available.
 
 \begin{proof}[Proof of Lemma~\ref{thm:uniform-nondegeneracy-convergence}]
-The assumed hidden bounds give
-$-\dot\Delta\ge2c\norm E_{\F}^2\ge4c\kappa\Delta$.
-On every positive loss gap interval, differentiating $\sqrt{\Delta_t}$ gives
-\[
- -\frac{\mathrm{d}}{\mathrm{d}t}\sqrt{\Delta_t}
- \ge c\sqrt{2\kappa}\,\norm{E_t}_{\F},\qquad
- \int_t^T\norm{G_r}_{\op}\,\mathrm{d}r
- \le\frac{\sqrt{\Delta_t}-\sqrt{\Delta_T}}{c\sqrt{2\kappa}}.
-\]
-The same bound holds through zero loss gap by stationarity and is valid
-before the maximal existence time.
-Both characteristic matrices $\Phi_t$ and $\Phi_t^{-1}$ are bounded by
-the exponential of this integral. Their covariance congruence gives
+The only use of $h$ in the proof of Proposition~\ref{prop:gf-lift-tail}
+after \eqref{eq:flow-dissipation} is the bound
+$-\dot\Delta\ge h\|E\|_{\F}^2$. The hypotheses give this bound
+with $h=2c$. Thus \eqref{eq:gf-tube} becomes
 \begin{equation}\label{eq:uniform-nondegeneracy-covariance-bounds}
- \norm{\Sigma_t}_{\op}\le\norm{\Sigma_0}_{\op}
-  \exp\!\left(\frac1c\sqrt{\frac{2\Delta_0}{\kappa}}\right),\qquad
- \lambda_{\min}(\Sigma_t)\ge\lambda_{\min}(\Sigma_0)
-  \exp\!\left(-\frac1c\sqrt{\frac{2\Delta_0}{\kappa}}\right).
+ \lambda_{\min}(\Sigma_0)e^{-\sqrt{2\Delta_0/\kappa}/c}\Id_m
+ \preceq\Sigma_t\preceq
+ \norm{\Sigma_0}_{\op}e^{\sqrt{2\Delta_0/\kappa}/c}\Id_m .
 \end{equation}
-These bounds rule out finite-time blow-up. The tail of the integral proves convergence to a
-positive-definite covariance with optimal predictor.
-Quadratic growth gives the distance bound.
+The same continuation and tail estimates prove convergence.
 \end{proof}
 
 For coercive losses, determinant conservation and the second spectral
@@ -493,11 +481,12 @@ at least $1-\delta$.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:relative}]
-From $\tSigma_0-\aplus{\tSigma_0}J\succeq0$ and the lower relative inequality,
-$\Sigma_0-(1-\varepsilon)\aplus{\tSigma_0}J\succeq0$, and similarly for
-$\aminus{\tSigma_0}$. Transporting these inequalities along the empirical
-fundamental matrix allows us to apply the proof of Theorem~\ref{thm:gf} with margin
-sum $(1-\varepsilon)\gap{\tSigma_0}$ and initial empirical loss gap. The two-sided relative
+For either sign the lower bound in \eqref{eq:relative} gives
+$\Sigma_0\succeq(1-\varepsilon)\tSigma_0
+\succeq\pm(1-\varepsilon)a_\pm(\tSigma_0)J$.
+Thus $g(\Sigma_0)\ge(1-\varepsilon)g(\tSigma_0)$,
+and Theorem~\ref{thm:gf} gives \eqref{eq:sample-rate}.
+The two-sided relative
 comparison gives
 $\norm{\Sigma_0-\tSigma_0}_{\op}\le\varepsilon \widetilde B_0$ and hence
 $\norm{\Svu_0-\tSvu_0}_{\F}\le\sqrt{d_\wedge}\varepsilon \widetilde B_0$.
@@ -781,8 +770,9 @@ length bound for $k+1$ and closes the induction. In particular
  \le 2\sqrt{K_*}R_*\sqrt{\Delta_k/\Delta_0}.
 \end{equation}
 The second inequality follows by expanding the difference of the two
-Gram matrices. The uniform lower bound on steps implies geometric decay,
-so the limit is optimal. Finally
+Gram matrices. Iterating the contraction gives
+$\Delta_k\le\Delta_0\exp(-2\kappa h(1-\eta)^2\sum_{j<k}\tau_j)$.
+The exponent tends to $-\infty$, so the limit is optimal. Finally
 $\sum_k\tau_k\norm{G_k}_{\op}\le\sum_k\tau_k N_k/\sqrt c<\infty$.
 Since $\tau_k\norm{G_k}_{\op}\le\tau_*e_*<1$, the product
 $\prod_k(1-\tau_k\norm{G_k}_{\op})$ is strictly positive.
@@ -1093,8 +1083,37 @@ since $\int_0^T\dot J_t e^{-J_t/2}\,\dd t\le2$. Consequently
  \le\sqrt{\frac{11\cE_0}{2\gamma}} .
  \end{aligned}
 \]
-Hence $y_T\le b\sinh z$ uniformly, so
-$b^2+y_T^2\le b^2\cosh^2 z$ and $J_T\ge\lambda T$.
+Thus $y_T\le b\sinh z$ for every $T$.
+
+\emph{Recovering the first-order exponent.}
+We can now fix the curvature bound for the whole trajectory.
+Let $F=GZ$ be the gradient in the normalized factors.
+The derivative of $(X,Y)\mapsto YX^\top$ has norm at most
+$y_t$ and its second derivative has norm at most one by
+Cauchy--Schwarz. Thus, with $\mu=c\kappa\le H$,
+\[
+ 2\mu\Delta\le\|F\|_{\F}^2\le 2H\Delta,\qquad
+ \|\dot F\|_{\F}\le (Ly_t^2+\sqrt{2L\cE_0})v_t\le H v_t .
+\]
+Apply the square completion in Lemma~\ref{lem:rhb-energy}
+with curvature upper bound $2H$ and PL constant $\mu$.
+It uses only these force estimates and $\ddot Z+\gamma\dot Z=-F$.
+Hence $e^{\lambda t}(\cE_t+2\tau\dot\Delta_t)$ is nonincreasing
+for $\tau=\gamma/(\gamma^2+6H)$ and $\lambda=2\mu\tau$.
+
+For the prefactor, retain the original upper bound $2H\Delta$
+on the squared force. Wherever $(e^{\lambda t}\cE_t)'\ge0$,
+$\gamma v_t^2\le\lambda\cE_t$, so
+\[
+ |2\tau\dot\Delta_t|
+ \le \frac{4H\gamma}{(\gamma^2+6H)^{3/2}}\cE_t
+ =:\zeta\cE_t .
+\]
+The maximum of $\zeta$ occurs at $\gamma^2/H=3$ and is
+$4/(9\sqrt3)<3/11$. Comparing a maximum with a preceding
+minimum as in Lemma~\ref{lem:rhb-energy} gives prefactor
+$(1+\zeta)/(1-\zeta)\le7/4$, tending to one at order
+$\gamma^{-2}$ for fixed initial data.
 Finally $v_t^2\le2\cE_t$ gives an integrable velocity with
 tail $O(e^{-\lambda t/2})$. The same rate holds for the
 covariance by boundedness of the factors, and the predictor
@@ -1131,7 +1150,7 @@ $2\sqrt{6\cE_0}/\lambda_s(\gamma)$ at the same exponent.
 
 \begin{proof}[Proof of Theorem~\ref{thm:momentum}]
 The full phase flow is global by Proposition~\ref{prop:global-phase}.
-On the connected position-positive chart containing time zero, let
+Until the first loss of positive definiteness of the position block, set
 $h(t):=\int_0^t\norm{D_r}_{\op}\,\dd r$.
 The equation $\dot A=DA+AD^\top$ yields
 $A_t=Z_t A_0Z_t^\top$ with $\dot Z=DZ$, $Z_0=\Id_m$, and thus
@@ -1145,10 +1164,9 @@ Proposition~\ref{prop:regression} imply
  \le\frac{2}{\lambda_s}\sqrt{\frac{6\cE_0}{a_s}}
  =\mathfrak S_s(\gamma)<s.
 \]
-There is no first time at which $h=s$. Nor can the chart terminate earlier:
-on each such interval $A\succeq a_s\Id$ and the globally defined full
-phase blocks stay bounded on finite horizons. This proves the global tube
-and energy estimate. Furthermore the positive-block factorization gives
+This excludes a first hit of $s$ by $h$. Since $A\succeq a_s\Id$
+as long as $h\le s$, the position block remains positive definite
+and the estimate holds globally. Furthermore the positive-block factorization gives
 $\norm\Xi_{\F}^2\le b_s\tr B\le6b_s\cE_0 e^{-\lambda_st}$.
 Integrate $\dot A=\Xi+\Xi^\top$ to get \eqref{eq:momentum-tail}.
 For particles or a characteristic phase law, the remaining $L^2$ position displacement is

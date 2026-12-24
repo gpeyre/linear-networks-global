@@ -37,9 +37,12 @@ $\nabla^2\ell(T)\succeq c_- I$. Away from $T$, the Hessian
 of $\ell$ can have negative eigenvalues.
 
 \paragraph{Extension beyond $C^2$.}
-Throughout Sections~\ref{node:sec:main} and~\ref{sec:residual-momentum}
-we may use the following more general definition, retaining
-the additional hypotheses of each result. Let $\ell(P)=h(R^\top R)$
+For all the Gram loss results in
+Sections~\ref{node:sec:main} and~\ref{sec:residual-momentum}
+we may replace the differentiability of $h$ by the following
+condition. Each result retains its other hypotheses, including
+any explicit regularity assumption on $\ell$ or $f$.
+Let $\ell(P)=h(R^\top R)$
 have an $L$-Lipschitz gradient. We require only that
 $h:\Sp^d\to\R$ satisfy, for all $S,H\succeq0$ and some fixed
 $0<c_-\le c_+<\infty$,
@@ -51,9 +54,8 @@ bounds in Definition~\ref{node:def:gram}: integrate along
 $S+tH$ for one direction and differentiate along $H=xx^\top$
 for the other.
 
-Even in this generality, on positive definite matrices
-$h(S)=\ell(T+S^{1/2})$
-is continuously differentiable. Apply \eqref{node:eq:gram-increments}
+On the interior of the cone, $h(S)=\ell(T+S^{1/2})$ is
+continuously differentiable. Apply \eqref{node:eq:gram-increments}
 to increments $t xx^\top$, divide by $t$ and send $t\downarrow0$.
 This gives $c_- I_d\preceq2\nabla h(S)\preceq c_+ I_d$.
 For invertible $R$ the chain rule therefore gives
@@ -103,6 +105,30 @@ real-analytic loss. Convexity can fail: for uniform inputs among
 the coordinate vectors, varying a single residual entry $z$ gives
 second derivative $(1+\eta(1-z^2/2)/(1+z^2/2)^2)/d$,
 negative at $z^2=6$ when $\eta>8$.
+
+\paragraph{A nonanalytic planar example.}
+The regularity condition in Proposition~\ref{node:prop:gram}
+only concerns hyperplane projections of $T$.
+For $d=2$ choose $C_x\succ0$ with $TC_xT^\top$ having distinct
+eigenvalues, and let $\psi$ be a smooth compactly supported
+function on the symmetric matrices. Set
+\[
+ h_\varepsilon(S)=\tfrac12\tr(C_x S)+\varepsilon\psi(S).
+\]
+For small $|\varepsilon|$ the gradient bounds persist, and
+the Hessian test of Section~\ref{node:sec:main} gives global
+smoothness of the predictor loss. On the unit circle,
+$f_\varepsilon(n)=n^\top TC_xT^\top n/2+
+\varepsilon[\psi(T^\top nn^\top T)-\psi(0)]$.
+The unperturbed function has four nondegenerate critical points.
+On small disjoint arcs around them the second derivative is
+bounded away from zero in absolute value, and off these arcs
+the first derivative is bounded away from zero. Both bounds
+persist for small $|\varepsilon|$. Thus
+Theorem~\ref{node:thm:deviatoric-gaussian} applies even if
+$\psi$ is a bump supported near a single $T^\top nn^\top T$
+and nonzero there, in which case $f_\varepsilon$ itself is
+nonanalytic for $\varepsilon\ne0$.
 
 \paragraph{Radial losses without a continuous Hessian.}
 Every $L$-smooth radial PL loss with unique minimizer $T$ is
@@ -167,39 +193,61 @@ cluster set with the closed zero set of $N$. Each such limit
 has gap $a$ and equals $\Pi T$ for a proper projector $\Pi$.
 
 \emph{Corank one.}
-Assume $\ell$ is real analytic. Suppose all such accumulation
-points have rank $d-1$. Fix one, $\bar P$, and let $\mathcal M$
-be the smooth rank-$(d-1)$ manifold locally given by $\det X=0$.
-The residual equations imply $E(\bar P)\perp T_{\bar P}\mathcal M$:
-in singular coordinates only its last diagonal entry can be nonzero.
-Let $n(X)=\nabla\det(X)/\|\nabla\det(X)\|_{\F}$ denote the inward
-unit normal. The segment to $T$ has positive determinant derivative
-and negative loss derivative at $\bar P$, so
-$\langle E(\bar P),n(\bar P)\rangle_{\F}<0$.
+Suppose every stationary accumulation point has rank $d-1$.
+Fix one, $\bar P=(I_d-\bar n\bar n^\top)T$. Near $\bar P$ in
+$\GL^+(d)$ let $t$ be the smallest singular value and $n,v$
+corresponding left and right singular vectors. Put
+$\Pi=I_d-nn^\top$, $P_n=\Pi T$, $X=\Pi P$, so $P=X+tnv^\top$.
+The orientation selects the sign of the missing mode:
+$nv^\top\to\nabla\det(\bar P)/\|\nabla\det(\bar P)\|_{\F}$.
+Indeed the cofactor matrix of $X$ is a positive multiple of
+$nv^\top$, since $\det(X+tnv^\top)>0$. The segment from $\bar P$
+to $T$ has positive determinant derivative and negative loss
+derivative. As $E(\bar P)$ is normal to the rank-$(d-1)$
+manifold by the two residual equations, it follows that
+$\langle E(\bar P),nv^\top\rangle_{\F}$ is strictly negative
+near $\bar P$. Integrating along the segment from $X$ to $P$
+gives $\ell(P)\le\ell(X)-ct$ for some $c>0$.
 
-Nearby write $P=X+t n(X)$ in normal coordinates, with
-$X\in\mathcal M$ and $t>0$ on $\GL^+(d)$. Uniformly after shrinking
-the neighborhood, for some $c,C>0$,
+We claim that locally, with $f$ from \eqref{node:eq:sphere-loss},
 \begin{equation}\label{node:eq:gram-normal}
- \ell(P)\le\ell(X)-ct,\qquad
- t+\|\nabla_{\mathcal M}\ell(X)\|_{\F}\le C N(P).
+ \|P-P_n\|_{\F}+\|\nabla_{\mathbb S}f(n)\|
+ \le C N(P),\qquad
+ \Delta(P)\le f(n)+C N(P)^2-ct .
 \end{equation}
-The first bound follows by integration along the normal. For the
-second take oriented singular frames of $X$ giving $X=\diag(D,0)$,
-$n(X)=e_de_d^\top$ and $P=\diag(D,t)$, with $D$ uniformly
-invertible. The last entry of $E(P)$ stays bounded away from zero,
-so $N(P)$ controls $t$. All other entries of $E(P)$ are controlled
-by the products with $D$ in $N(P)$. They give the tangential
-projection at $X$, and replacing $E(P)$ by $E(X)$ costs at most $Lt$.
+First, $t\|E(P)\|_{\F}\le N(P)$ and $E(\bar P)\ne0$.
+The other singular values stay bounded below, so
+$\|X-P_n\|_{\F}=\|\Pi(P-T)\|_{\F}\le C\|P^\top(P-T)\|_{\F}
+\le C' N(P)$ by \eqref{node:eq:gram-gradient}.
+Since $\Pi E(P_n)=0$, the linear term in the Taylor estimate
+of $\ell(X)$ at $P_n$ vanishes. This proves the loss bound.
+Finally, differentiating $f$ on the sphere gives
+$\nabla_{\mathbb S}f(n)=-P_n E(P_n)^\top n$.
+Its norm is at most $N(P_n)\le C N(P)$ by local Lipschitz
+continuity, as claimed.
 
-Apply the analytic \L{}ojasiewicz gradient inequality in a local
-chart of $\mathcal M$ \citep[Lemma~2.1]{AbsilMahonyAndrews2005}.
-For some $0<\theta<1$, when $\Delta(P)>a$,
-\[
- (\Delta(P)-a)^\theta
- \le |\Delta(X)-a|^\theta
- \le C\|\nabla_{\mathcal M}\ell(X)\|_{\F}\le C' N(P).
-\]
+We need only the following gradient inequality near each
+critical direction $\bar n$ at level $a$:
+\begin{equation}\label{node:eq:sphere-KL}
+ |f(n)-a|^\theta\le C\|\nabla_{\mathbb S} f(n)\|,
+ \qquad 1/2\le\theta<1.
+\end{equation}
+For analytic $f$ this is the \L{}ojasiewicz inequality in
+local coordinates \citep[Lemma~2.1]{AbsilMahonyAndrews2005},
+increasing the exponent to $1/2$ if necessary. At a nondegenerate
+critical point Taylor expansion gives $\theta=1/2$ directly.
+In particular, for regression one can check this exponent even
+with repeated eigenvalues: in an eigenbasis of $TC_xT^\top$,
+$|f(n)-a|$ is bounded by a constant times the squared
+distance to the $2a$-eigenspace, while
+$\|\nabla_{\mathbb S}f(n)\|=\|(TC_xT^\top-2f(n)I_d)n\|$
+bounds that distance from below up to a constant.
+For a radial PL loss the same estimate follows by composition
+with the function of squared distance whose slopes lie in
+$[\kappa,L]$ by Lemma~\ref{node:lem:radial}.
+
+Combining \eqref{node:eq:gram-normal} and \eqref{node:eq:sphere-KL}
+gives $[\Delta(P)-a]_+^\theta\le C(N(P)+N(P)^{2\theta})\le C'N(P)$.
 Use finitely many neighborhoods of the compact set of stationary
 accumulation points and the largest of the exponents. Outside these
 neighborhoods $N(P_s)$ is bounded away from zero for all sufficiently

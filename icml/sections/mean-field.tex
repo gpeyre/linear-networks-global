@@ -127,15 +127,15 @@ the functional
 \end{equation}
 is conserved whenever this integral is absolutely integrable at
 initialization. In particular, the spectral laws
-$\mathcal H_k(\Sigma(\mu))$ of \eqref{eq:bures-G}
+$\mathcal H_k(\Sigma(\mu))$ of Proposition~\ref{prop:covariance-closure-laws}
 are conserved for every $\mu_0\in\cP_2(\R^m)$.
-For particles, the Gram imbalance
-$\Gamma_t:=V_t^\top V_t-U_t^\top U_t=-W_t^\top JW_t$ is constant and
+For a width-$n$ network the imbalance $\imb_t=W_t^\top JW_t/n$
+is constant and
 \begin{equation}\label{eq:finite-spectrum-gamma}
- \mathcal H_k(\Sigma_t)=\tr\!\left((-\Gamma_t/n)^k\right),
+ \mathcal H_k(\Sigma_t)=\tr(\imb_t^k),
  \qquad k\ge1.
 \end{equation}
-The nonzero spectra of $J\Sigma_t$ and $-\Gamma_t/n$ coincide.
+The nonzero spectra of $J\Sigma_t$ and $\imb_t$ coincide.
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:mean-field-conservation-laws}]
@@ -155,9 +155,9 @@ integration gives
 \prod_{\ell=1}^k\mathrm{d}\mu(w_\ell)
 =\tr\!\left((J\Sigma)^k\right).
 \]
-Thus \eqref{eq:bures-G} is a special case of
-\eqref{eq:gram-mean-field-law}.
+Thus cyclic products in \eqref{eq:gram-mean-field-law} recover
+the spectral laws.
 The first \(m\) trace powers determine the characteristic polynomial by Newton identities.
-For empirical measures, $J\Sigma=(JW)(W^\top/n)$ while $(W^\top/n)(JW)=-\Gamma/n$.
+For empirical measures, $J\Sigma=(JW)(W^\top/n)$ while $(W^\top/n)(JW)=\imb$.
 The nonzero eigenvalues of $AB$ and $BA$ coincide, which gives the spectral statement and \eqref{eq:finite-spectrum-gamma}.
 \end{proof}

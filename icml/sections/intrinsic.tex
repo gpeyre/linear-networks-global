@@ -1,10 +1,10 @@
 \section{Intrinsic dynamics}\label{app:intrinsic}
-Our convergence proofs use the covariance to control the
-training dynamics. In this appendix we study a different use
-of the conservation laws: for certain initial spectra, some
-covariance blocks can be reconstructed from the others at
-every time. We describe the resulting reductions for gradient
-flow and heavy-ball flow.
+At certain values of the conserved quantities, fewer variables
+suffice to describe training. For gradient flow we can recover
+the two diagonal covariance blocks from the predictor. For
+heavy-ball flow we can recover the velocity covariance from
+the position and mixed blocks. We describe both reductions
+and give examples of their limits.
 
 \subsection{A two-point signed spectrum: hyperbolic isotropy}
 The predictor velocity depends on both diagonal blocks of the
@@ -52,8 +52,9 @@ Expanding \eqref{eq:intrinsic-hi} gives
  \Svu\Suu=\Svv\Svu.
 \]
 Positivity selects the positive square roots. Conversely, an SVD proves
-the intertwining identity and gives eigenvalues \(\alpha\) and
-\(\sqrt{\sigma_i^2+\alpha^2}\pm\sigma_i>0\), proving membership in
+the intertwining identity. Each singular pair gives eigenvalues
+\(\sqrt{\sigma_i^2+\alpha^2}\pm\sigma_i>0\), and any unpaired
+directions give \(\alpha\). This proves membership in
 \(\mathcal M_\alpha\). Substituting the diagonal blocks into
 \eqref{eq:block-flow-general} gives the intrinsic equation.
 \end{proof}
@@ -63,9 +64,12 @@ The same eigenvalue calculation gives the exact extremal envelopes
                          +\norm{\Svu}_{\op},\qquad
  \lambda_{\min}(\Sigma)=\frac{\alpha^2}{\lambda_{\max}(\Sigma)}.
 \]
-In the general convergence theorems this special spectral level has
-\(\aplus{\Sigma_0}=\aminus{\Sigma_0}=\alpha\). Thus its loss exponent is \(4\alpha\kappa\),
-and the GD contraction factor is \(1-\sqrt2\alpha\kappa\tau\).
+Here \(\aplus{\Sigma_0}=\aminus{\Sigma_0}=\alpha\). Taking
+$h=2\alpha$ gives the loss exponent $4\alpha\kappa$ in
+Theorem~\ref{thm:gf}. For the steps in Theorem~\ref{thm:gd}
+the corresponding contraction factor is
+$1-4\alpha\kappa(1-\eta)^2\tau_k$, although the discrete iterates
+can leave the initial leaf.
 
 \paragraph{Finite-width form.}
 The covariance constraint has an exact finite-width form that depends

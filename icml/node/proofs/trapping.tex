@@ -61,9 +61,8 @@ The bounds before averaging imply, by Cauchy--Schwarz,
  -ab\norm z^2-\varepsilon\sqrt{\mathcal E}\sqrt{N_a}
  -\delta N_a .
 \]
-In particular no square root of an averaged mobility is
-being identified with the average of its square roots.
-Bound the two mixed terms respectively by
+Here Cauchy--Schwarz is applied along the segment before
+estimating the two mixed terms by
 $\mathcal E/8+2a^2C^2\norm z^2$ and
 $\mathcal E/8+2\varepsilon^2N_a$.
 On $V\ge0$, $a\norm z^2\le\norm x^2$ and
@@ -82,10 +81,10 @@ assertion on its projected domain. Gaussian-nullity and transverse
 pullbacks then follow from Lemma~\ref{node:lem:gaussian-cone}.
 \end{proof}
 
-The mobility weighting is essential: a top-row remainder $\varepsilon M^{1/2}E$, with $\norm E\le1$,
-may have arbitrarily large ordinary operator norm.
-Besides controlling $D\Pi[-\nabla\Fcal]$ along the flow we must
-bound $M^{-1/2}R_x$ in every profile direction.
+A remainder $\varepsilon M^{1/2}E$ with $\|E\|\le1$ in the
+first row can have large operator norm. The quadratic form
+above controls it in the weaker norm $\|M^{-1/2}R_x\|$.
+We next verify this bound in every profile direction.
 
 \subsection{Verification for the slow field}
 \label{node:subsec:slow-field-verification}
@@ -156,7 +155,7 @@ For the comparison middle factor
 these formulas give
 $H_\theta^0=0$,
 $K_\theta^0=W_c^\top K+KW_c$,
-$Z_\theta^0=ZW_c(1)$, and, crucially,
+$Z_\theta^0=ZW_c(1)$ and
 \begin{equation}\label{node:eq:ideal-shear-velocity}
  \zeta_\theta^0=\zeta W_c,\qquad
  W_c(t)=\int_0^tD_c(u)\,\dd u+a_0tI_q,\qquad
@@ -313,12 +312,12 @@ Indeed the unconstrained gradient is
 $-\mathscr B^*H_0x+h_{\mathcal N}
 +\mathscr D_{\mathcal T}^*R_{\mathcal T}$, and its normal
 velocity $\mathscr B h$ is zero.
-This is not projection onto all active rows.
+Only the rows normal to the stationary component enter $\Pi_x$,
+leaving the tangential velocity free.
 Since $x_*=O_{C^1_z}(r\lambda^N)$, the term involving
 $R_{\mathcal T}/r$ is $O_{C^1_z}(r\lambda^N)$, also after
-projection. This uses only the already proved implicit
-derivative bounds of Proposition~\ref{node:prop:active-zero-force}.
-There is no dependence on the later common-clock Taylor theorem.
+projection. Here we use the implicit derivative bounds in
+Proposition~\ref{node:prop:active-zero-force}.
 
 \emph{Keep the small pairing before differentiating the inverse.}
 Write $\mathscr D_{rr}$ for the retained--retained rows and
@@ -469,20 +468,16 @@ mobility, applies on convex balls. Their diameters are bounded,
 so it gives the asserted graph.
 \end{proof}
 
-This is a genuine nonlinear result for a profile-varying equation,
-including retained profiles and energy shear. It is not yet a
-result for the original training flow: the latter follows
-$x_*(r,z)$ with a nonzero lag. An unproved replacement of that
-lag by zero would invalidate the basin argument.
-
 \subsection{Verification for the full field}
 \label{node:sec:fast-fibre-straightening}
 
-Two nearby trajectories need not lie on the zero-force graph,
-even if each approaches it. We therefore extend the derivative
-estimates to a neighborhood of the graph. The main difficulty
-is that a small displacement in a fast variable can produce
-a large change in the velocity of the slow variables.
+The preceding corollary evaluates the slow velocity at the
+instantaneous equilibrium $x_*(r,z)$. During training the
+active variables differ from $x_*$ by a small amount. In the
+rescaled time even this small displacement can change the
+slow velocity appreciably. We now control that change in
+a neighborhood large enough to contain the trajectories of
+Theorem~\ref{node:thm:nonlinear-active-tracking}.
 
 \subsubsection{Removal of the leading fast coupling}
 
@@ -591,8 +586,8 @@ the slow derivative. Its residual constant term is
 $O(r\lambda^N)$ and its derivative in $y$ at zero is
 $O(\sqrt r\lambda^N)$.
 
-Here is the scaling needed to extend the calculation from the
-graph to the full domain. At fixed $\lambda$, $u=\sqrt r\,y$.
+To extend the estimate to the full domain, fix $\lambda$ and
+substitute $u=\sqrt r\,y$.
 Before the slow coordinate correction, the nonlinear terms in
 the fast and slow equations are respectively
 $r^{-1/2}\mathcal R_F$ and $\mathcal R_G$. Their derivatives
@@ -782,11 +777,9 @@ lifts into $H^1$, with the same bounds.
 This proves the assertion for every fixed derivative order.
 \end{proof}
 
-This lemma avoids estimating the full endpoint derivative through
-a Gronwall bound involving $\|A\|$. Such a bound would introduce
-artificial exponential losses. The two endpoint conditions,
-and not smallness of the off-diagonal frame velocities, remove
-those losses.
+Imposing the two endpoint conditions gives polynomial bounds in
+$\lambda$ even when the off-diagonal frame velocities are large.
+A direct Gronwall estimate in $\|A\|$ would grow exponentially.
 
 \begin{proposition}[Verification of the full-field Taylor bounds]
 \label{node:prop:full-field-taylor}
@@ -892,27 +885,14 @@ All hypotheses of the weighted Taylor criterion are now verified
 for the full field.
 \end{proof}
 
-Tracking places every regular partial failure in the narrow tube
-of the graph theorem eventually. The tube makes
-the quadratic transverse terms small after the singular clock
-change. No uniform estimate on the time of entry is asserted.
-
-At repeated target singular values, zero normal active velocity
-does not make the endpoint frames stationary.
-Proposition~\ref{node:prop:cluster-slow-comparison} retains this motion
-and its boundary terms. Its weaker error $O(\lambda^{-1/2})$
-still tends to zero, which is all that the graph criterion needs.
-
-Finally the state-dependent clock must be differentiated
-throughout. If the physical field is
-$(\dot\lambda,\dot z)=(a(\lambda,z),V(\lambda,z))$ with $a>0$,
-then
-\[
- D_z(V/a)=a^{-1}D_zV-(V/a)\otimes D_z\log a .
-\]
-The reduced comparison above includes this rank-one term.
-The quotient calculation in
-Proposition~\ref{node:prop:full-field-taylor} includes it off the graph.
+In particular the estimates include the derivative of the
+change of time. For a physical velocity $V$ and clock speed
+$a>0$, this derivative is
+$D_z(V/a)=a^{-1}D_zV-(V/a)\otimes D_z\log a$.
+For repeated target singular values the on-graph estimate
+also includes the $O(\lambda^{-1/2})$ contribution of the
+moving frames from Proposition~\ref{node:prop:cluster-slow-comparison}.
+The Taylor bounds control the additional errors off the graph.
 
 \subsection{Countable covering and Gaussian-null basins}
 
@@ -964,8 +944,8 @@ For each fixed pair $(m,\Lambda)$ these neighborhoods have a
 countable subcover, since the control space is separable.
 Pulling back by the time-$m$ flow and then taking the countable
 union over $(m,\Lambda)$ proves the assertion.
-No union over arbitrary real entry times, and no preservation
-of Gaussian measures by a nonlinear hitting map, is used.
+The slicing argument thus applies to the original law of the
+controls.
 \end{proof}
 
 \begin{corollary}[Gaussian-nullity of all regular partial-collapse basins]
@@ -1028,14 +1008,11 @@ invertible since $r>0$. Lemma~\ref{node:lem:volume-clock-section}
 and Proposition~\ref{node:prop:gram-submersion} give a transverse
 local $C^1$ pullback to control space; finite preceding
 training times preserve this property.
-Use countably many local hitting charts and integer physical
-entry times as in that lemma.
-Lemma~\ref{node:lem:gaussian-cone} makes each pullback Gaussian-null,
-and their countable union remains null.
-The component types are indexed by finitely many retained ranks
-in the distinct target eigenspaces; their component charts also
-have a countable subcover. This completes the proof without
-an uncountable union over stationary endpoints.
+For each profile ball take the countable family of hitting
+charts in that lemma. The component types are finite, being
+indexed by retained ranks in the distinct target eigenspaces.
+Lemma~\ref{node:lem:gaussian-cone} gives nullity for the resulting
+countable union.
 \end{proof}
 
 The graph neighborhoods need not be forward invariant. Only

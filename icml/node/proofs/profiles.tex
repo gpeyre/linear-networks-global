@@ -49,7 +49,7 @@ supremum norm. Thus the induced vector field is locally Lipschitz,
 which gives uniqueness. Every finite control produces such a path.
 \end{proof}
 
-The use of Gram paths does not introduce fictitious $H^1$ states.
+Conversely, any compatible $H^1$ Gram path comes from a control.
 Given $P\in\GL^+(d)$ and a positive $H^1$ path $G$ with
 $G(0)=I_d$, $G(1)=P^\top P$, choose an $H^1$ orthogonal path
 $O$ from $I_d$ to $P(P^\top P)^{-1/2}$ in $\SO(d)$.
@@ -150,12 +150,9 @@ spectrum is real, has the stated inertia, and avoids $(-1,1)$.
 
 \end{proof}
 
-The key point is that conjugation preserves $\tr(C^2)$, while its
-squared Euclidean norm dominates the absolute value of that form.
-Averaging can distort the eigenvectors but cannot shrink this
-indefinite spectral gap. This does not give a uniform entrance time
-into the collapsing asymptotic regime, or a convergence rate for
-successful initializations near an exceptional basin.
+The bound is uniform over the positive paths $K$. It controls
+the linearization at the limiting shape; the time taken to
+approach this shape still depends on the initial profile.
 
 \begin{theorem}[The coupled boundary is a finite-index saddle]
 \label{node:thm:coupled-gram-saddle}
@@ -240,18 +237,12 @@ the same bound on its remaining length. No convergence of the
 parallel frames themselves is assumed.
 \end{theorem}
 
-We reduce the dynamics to the boundary system with an integrable
-error. The relative energy estimate \eqref{node:eq:unweighted-active-energy}
-gives the final tail exponent directly. A weighted estimate at
-the saddle then gives finite length without assuming convergence
-of its metric.
-
 \subsubsection{Integrable reduction to the boundary system}
 
-For the convergence of a given trajectory we need only estimate
-the error along that trajectory. We defer the derivative bounds
-needed to compare distinct trajectories to
-Appendix~\ref{node:sec:basin-cones}.
+We first estimate the coupling along one trajectory using
+\eqref{node:eq:unweighted-active-energy}. To compare distinct
+trajectories we will also need derivatives of the coupling;
+we derive these in Appendix~\ref{node:sec:basin-cones}.
 
 \begin{proposition}[A pathwise integrable endpoint--Gram reduction]
 \label{node:prop:full-state-error}

@@ -1,13 +1,13 @@
 \section{State coordinates and nonlinear tracking}\label{node:sec:full-neighborhoods}
 
-The analysis so far applies to one collapsing trajectory at
-a time. To show that the set of all such initializations has
-probability zero, we need estimates on neighborhoods in which
-the limiting profile can vary. In this section we construct
-coordinates on these neighborhoods and estimate how closely
-the retained variables follow the motion of the collapsing
-block. The estimates will be used to compare pairs of trajectories
-in Appendix~\ref{node:sec:basin-cones}.
+To estimate the probability of partial collapse, we need to
+compare trajectories whose limiting profiles may differ.
+We first construct coordinates in which the normalized profiles
+converge strongly. We then locate the instantaneous equilibrium
+of the retained variables and estimate the distance of a
+collapsing trajectory to this equilibrium. These estimates
+determine the size of the neighborhoods used in
+Appendix~\ref{node:sec:basin-cones}.
 
 \subsection{The state map is a submersion}
 
@@ -69,8 +69,8 @@ $\mathscr S$ is onto. In particular it can reach any vector
 $(u,0)$ in the strict cone of Lemma~\ref{node:lem:gaussian-cone}.
 That lemma proves nullity; a finite-time flow is a local
 diffeomorphism, so its pullback has the same property.
-Neither a uniform bound on $\mathscr R_A$ up to infinite time nor
-a density for the state distribution is required.
+All derivatives in this argument are evaluated at a finite
+entry time.
 \end{proof}
 
 \subsection{Gauge reduction and profile convergence}
@@ -110,7 +110,7 @@ Proposition~\ref{node:prop:gram-submersion} provides the transversality
 needed to pull the exceptional set back to the initial controls.
 \end{proof}
 
-\begin{proposition}[Strong convergence in a profile-varying state chart]
+\begin{proposition}[Strong convergence of the normalized profiles]
 \label{node:prop:full-profile-chart}
 Near a selected rank-$k$ stationary component, use local smooth
 frames for the retained and missing endpoint subspaces and write
@@ -274,13 +274,11 @@ is $O(r)$. The argument uses only the smooth finite-dimensional endpoint maps.
 \subsection{Shear energy coordinates and an affine control section}
 \label{node:sec:shear-energy-chart}
 
-The convergence of the shear along a trajectory does not
-estimate its sensitivity to perturbations of the control.
-We introduce coordinates in which the norm of a shear
-perturbation is given by the energy of a corresponding control
-variation. For clarity we first describe the construction when
-$d=3$, $k=1$ and $q=2$, so the shear is a row with two entries.
-The identities apply entrywise in arbitrary dimensions.
+The normalization $\Xi=r^{-t}\Theta$ amplifies perturbations
+near the end of the depth interval. We choose a shear coordinate
+whose $L^2$ norm measures the size of the corresponding control
+variation. For $d=3$ with one retained mode it is a row of two
+functions; the same construction applies entrywise for all $k,q$.
 
 \begin{proposition}[An energy chart for the shear]
 \label{node:prop:shear-energy-chart}
@@ -317,7 +315,7 @@ The cross term in $\norm{\Xi'-\lambda\Xi}_{L^2}^2$ vanishes
 because both endpoint values of $\Xi$ are zero. Cauchy--Schwarz
 in the inverse formula gives the supremum bound.
 
-For completeness, normalize $e^{-\lambda t}$ to a unit vector
+Normalize $e^{-\lambda t}$ to a unit vector
 $h_\lambda$ in scalar $L^2$. The orthogonal projection onto
 $\mathscr Z_\lambda$ is
 $P_\lambda=I-h_\lambda\otimes h_\lambda$, applied to every entry.
@@ -384,12 +382,10 @@ factor $\lambda$; derivatives of the shear trivialization have
 polynomial bounds as well. This proves the last assertion.
 \end{proof}
 
-In particular a fixed profile ball does not demand exponentially
-large control representatives as $r\to0$. The large term is the
-explicit $-\lambda$ times a rank-$q$ orthogonal projector.
-The zero endpoint constraint on $\zeta$ is essential: allowing
-arbitrary $L^2$ shears would change the endpoint and invalidate
-the proposed coordinates.
+On a fixed profile ball the only unbounded term in this
+representative is $-\lambda$ times an orthogonal projector of
+rank $q$. The constraint $\zeta\in\mathscr Z_\lambda$ ensures
+that varying the shear leaves the endpoint unchanged.
 
 \subsection{Centering the fast variables at their zero-force graph}
 \label{node:sec:active-zero-force}
@@ -430,9 +426,8 @@ equal target singular values are included in the component
 coordinate; they are not inverted in $H_0$.
 \end{proposition}
 \begin{proof}
-We give the uniform estimates needed for the implicit-function
-argument, since a pointwise implicit-function theorem would not
-control the limit $r\to0$. The active equation of
+We track the constants in the implicit-function argument as
+$r\to0$. The active equation of
 Lemma~\ref{node:lem:normal-active} has the exact form
 \begin{equation}\label{node:eq:zero-force-active-equation}
  f_x=-N(r,x,z)H_0x+g(r,x,z)+J(r,x,z)x,

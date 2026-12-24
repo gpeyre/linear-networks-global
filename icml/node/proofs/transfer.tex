@@ -185,98 +185,125 @@ Hessian eigenvalue is $a(r)$ and the radial one is
 $1+(1-r^2)/(1+r^2)^2\in[7/8,2]$. Thus Assumption~\ref{ass:loss}
 holds, for instance with $\kappa=7/8$ and $L=2$.
 
-\subsection{A quantitative estimate at equal training times}
+\subsection{Uniform comparison at equal training times}
+\label{node:sec:tracking-bound}
 
-The preceding finite-time argument proves convergence but
-loses the order of the mesh error as the comparison time grows.
-We recover this order by exploiting contraction of the predictor
-near the target and integrating its effect on the weight updates.
+The main difficulty in estimating the error over an infinite
+training interval is the possible accumulation of small gradient
+errors. We compare the two predictors in the metric induced by
+the finite network. This also lets us include an integrable
+forcing term, which will account for inertia in
+Corollary~\ref{cor:rhb-error}.
+
+\begin{lemma}[Stability of the updates]\label{node:lem:update-stability}
+Let $X$ be a bounded first-order ODE trajectory under
+Assumption~\ref{ass:loss}, with limiting predictor $P_\infty$.
+Compare it with a family of paths $Y$ satisfying
+\[
+ \dot Y=-\Gcal_{N,Y}\nabla\ell(\Phi_N(Y))+\mathcal R,\qquad
+ \delta:=\epsilon_N+\int_0^\infty\|\mathcal R_s\|_{\Hcal}\,\dd s\to0,
+\]
+where $\epsilon_N=\rho_N(Y_0-X_0)+1/N$. Allow $N=\infty$
+with $Y_0=X_0$ and $\epsilon_\infty=0$. Suppose the paths
+have uniformly bounded norms and lengths, and
+$\|\nabla\ell(\Phi_N(Y_s))\|_{\F}\le C e^{-\nu s}$ for some common
+$C,\nu>0$. If $\ell$ is convex or $C^{2,\alpha}$ ($\alpha>0$)
+near $P_\infty$, or radial about its unique minimizer, then
+\begin{equation}\label{node:eq:finite-update}
+ \sup_{s\ge0}\big(\|D_s\|_{\F}+\|W_s\|_{\Hcal}\big)\le C'\delta,
+ \qquad D:=\Phi_N(Y)-\Phi(X),\quad W:=(Y-Y_0)-(X-X_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $P=\Phi(X)$, $E=\nabla\ell(P)$, $J=\nabla\ell(P+D)-E$.
+We first treat the two local hypotheses. On every fixed interval
+\eqref{node:eq:finite-difference} and Gronwall give an $O(\delta)$
+bound, since the forcing contributes at most $\delta$.
+By Theorem~\ref{thm:resnet-conditional} and smoothness,
+$\|P_s-P_\infty\|_{\F}+\|E_s\|_{\F}\le C e^{-\nu s}$, reducing
+$\nu$ if necessary.
+
+\emph{The cost of negative curvature.}
+We claim that
+\[
+ -\langle D,J\rangle_{\F}\le b(s)\|D\|_{\F}^2,
+ \qquad \int_0^\infty b(s)\,\dd s\le C .
+\]
+On a fixed initial interval take $b=L$. At late times, if
+$\|D\|_{\F}\ge e^{-\nu s/2}$, the bound $\|J\|_{\F}\le C e^{-\nu s}$
+gives $b=C e^{-\nu s/2}$. Otherwise the segment from $P$ to
+$P+D$ lies within $C e^{-\nu s/2}$ of $P_\infty$. Local convexity
+then gives $b=0$. In the $C^{2,\alpha}$ case use
+$\nabla^2\ell(P_\infty)\succeq0$ and integrate the Hessian on
+the segment to obtain $b=C e^{-\alpha\nu s/2}$.
+
+\emph{Subtracting the predictor error.}
+Let $G_N=\Gcal_{N,Y}$, $G=\Gcal_X$, $M_N=G_N^*G_N$ and $M=G^*G$.
+The common weight bound gives $cI\preceq M_N\preceq CI$ for all
+large depths by the product estimates in Appendix~\ref{app:resnets}.
+Thus $Q_N:=G_N M_N^{-1}$ is the minimum-norm right inverse of
+$G_N^*$. Put
+\[
+ Z:=W-Q_N D,\qquad p:=\|Q_N D\|_{\Hcal}
+      =\langle D,M_N^{-1}D\rangle_{\F}^{1/2}.
+\]
+Then $p+\|Z\|_{\Hcal}$ is uniformly equivalent to
+$\|D\|_{\F}+\|W\|_{\Hcal}$. The equations
+\[
+ \dot D=-M_NJ-(M_N-M)E+G_N^*\mathcal R,\qquad
+ \dot W=-G_NJ-(G_N-G)E+\mathcal R
+\]
+show that $J$ cancels in $\dot Z$ and contributes only
+$-\langle D,J\rangle_{\F}$ to $\tfrac12\partial_s p^2$.
+By \eqref{node:eq:finite-difference} and the second derivative
+bound in Lemma~\ref{lem:rhb-products}(i),
+\[
+ \|M_N-M\|+\|G_N-G\|\le C(\epsilon_N+\|W\|_{\Hcal}),\qquad
+ \|\partial_s M_N^{-1}\|+\|\dot Q_N\|\le C\|\dot Y\|_{\Hcal}.
+\]
+Consequently $w:=p+\|Z\|_{\Hcal}$ satisfies, almost everywhere,
+\[
+ \dot w\le C(b+\|\dot Y\|_{\Hcal}+\|E\|_{\F})(\delta+w)
+                  +C\|\mathcal R\|_{\Hcal}.
+\]
+At zeros of either norm its derivative vanishes wherever it exists.
+Since $W_0=0$ and $\|D_0\|_{\F}\le C\epsilon_N$, Gronwall with
+these integrable coefficients proves \eqref{node:eq:finite-update}.
+
+\emph{Radial losses.}
+Use the two clocks $\dd v=a(r)\,\dd s$ of Lemma~\ref{node:lem:radial},
+one for each path. This gives squared-loss flows with forcing
+$\mathcal R/a(r)$ for $Y$ and zero for $X$. Both lengths and
+the integral norm of the forcing are unchanged. The gradients
+for squared loss still decay exponentially since $\kappa\le a\le L$.
+The convex case therefore gives \eqref{node:eq:finite-update}
+at equal $v$. Write $s_N(v),s_\infty(v)$ for the inverse clocks
+and $r_N(v),r_\infty(v)$ for the distances of the predictors to $T$.
+At equal $v$, subtracting the two radial gradients gives
+\[
+ r_\infty(v)|a(r_N(v))-a(r_\infty(v))|\le 2L\|D(v)\|_{\F}\le C\delta .
+\]
+Only the unperturbed radius needs to decrease:
+$r_\infty(v)\le e^{-c(v-u)}r_\infty(u)$ for $v\ge u$, by
+Theorem~\ref{thm:resnet-conditional} for squared loss. Thus
+\[
+ r_\infty(v)|s_N(v)-s_\infty(v)|
+ \le C\delta\kappa^{-2}\int_0^v e^{-c(v-u)}\,\dd u\le C'\delta .
+\]
+At equal $s$ let $v$ be the smaller of the two clock values.
+They differ by at most $L|s_N(v)-s_\infty(v)|$. Compare the
+paths at the clock value of $Y$, then move only $X$ between
+the two clock values. Its weight and predictor speeds there
+are bounded by $C r_\infty(v)$, so this costs $O(\delta)$.
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
-\emph{Step 1: losses that are $C^2$ near the target.}
-We prove the more general estimate for weakly converging starts:
-\begin{equation}\label{node:eq:finite-update}
- \sup_{s\ge0}\big(\|D_s\|_{\F}+\|W_s\|_{\Hcal}\big)\le C\epsilon_N .
-\end{equation}
-Fix $B>\sqrt{B_*^2+\eta^2}$ and use \eqref{node:eq:deep-bound}
-to take $N$ large enough that both paths lie in the ball of
-radius $B$ and $N\ge2B^2$. Put $M_N:=G_N^*G_N$ and $M:=G^*G$,
-viewing the step fields as a subspace of $\Hcal$.
-The gradient estimate of Theorem~\ref{thm:resnet-conditional} and
-the upper propagation bound give $c I\preceq M_N\preceq C I$ with
-$c=e^{-2B}/4$. By \eqref{node:eq:finite-difference},
-$\|G_N-G\|+\|M_N-M\|\le C(\epsilon_N+\|W_s\|_{\Hcal})$.
-Writing $E_s=\nabla\ell(P_s)$ and $J_s=\nabla\ell(P_s^{(N)})-E_s$,
-the difference equations are
-\[
- \dot D_s=-M_NJ_s-(M_N-M)E_s,\qquad
- \dot W_s=-G_NJ_s-(G_N-G)E_s .
-\]
-Let $H=\nabla^2\ell(T)$. The quadratic lower bound in
-Section~\ref{node:sec:main} implies $H\succeq c_- I$.
-For any $\delta>0$ there is a fixed $S$ such that
-$\|J_s-HD_s\|_{\F}\le\delta\|D_s\|_{\F}$ for all $s\ge S$ and
-all large $N$. Indeed both endpoints converge exponentially to $T$
-at a common rate by \eqref{eq:resnet-rate} and the quadratic lower
-bound, with bounded initial errors. Integrate the Hessian along
-their joining segment in a ball where $\|\nabla^2\ell-H\|\le\delta$.
-
-Choose $\delta$ such that $C\delta/c_-\le c/2$, using the upper
-bound $C$ on $M_N$. Then
-\[
- \langle HD_s,M_NJ_s\rangle_{\F}\ge
- c\|HD_s\|_{\F}^2-C\delta\|HD_s\|_{\F}\|D_s\|_{\F}
- \ge \tfrac c2\|HD_s\|_{\F}^2 .
-\]
-Differentiate $\|H^{1/2}D_s\|_{\F}$ and integrate, using equivalence
-of norms and $\|D_S\|_{\F}+\|W_S\|_{\Hcal}\le C_S\epsilon_N$
-from the fixed-interval estimate. This gives
-\[
- \|D_s\|_{\F}+\int_S^s\|D_u\|_{\F}\,\dd u
- \le C\epsilon_N+C\int_S^s(\epsilon_N+\|W_u\|_{\Hcal})\|E_u\|_{\F}\,\dd u .
-\]
-The norm inequality holds almost everywhere, including at zeros
-where the norm is differentiable. Integrating the update equation
-with $\|J_s\|_{\F}\le L\|D_s\|_{\F}$ gives the same bound up to
-constants for $\|W_s\|_{\Hcal}$. Since $\|E_s\|_{\F}\le L\|P_s-T\|_{\F}$
-is integrable, Gronwall gives \eqref{node:eq:finite-update}.
-
-\emph{Step 2: radial losses without $C^2$ regularity at $T$.}
-Return to the notation of Lemma~\ref{node:lem:radial}. At a common
-squared-loss time $v$, write $r_i(v)$ for the distances to $T$,
-$i=N,\infty$, and $s_i(v)$ for the corresponding physical times.
-The squared-loss paths are bounded by Step 1 and
-Theorem~\ref{node:thm:finite-transfer}. Consequently, for a constant
-$c>0$ independent of large $N$, we have
-\[
- r_i(v)\le e^{-c(v-u)}r_i(u)\qquad(0\le u\le v).
-\]
-Indeed, apply the squared-loss rate starting at time $u$.
-For either index $i$, the radial gradient formula gives
-\[
- r_i(u)\,|a(r_N(u))-a(r_\infty(u))|
- \le 2L\|\widehat P_u^{(N)}-\widehat P_u\|_{\F}
- \le C\epsilon_N .
-\]
-This follows by adding and subtracting the gradient with the
-other residual and using $a\le L$. Thus
-\[
- r_i(v)|s_N(v)-s_\infty(v)|
- \le \frac{C\epsilon_N}{\kappa^2}
-       \int_0^v e^{-c(v-u)}\,\dd u
- \le C'\epsilon_N.
-\]
-At a fixed physical time $s$, set $v=\min\{\tau_N(s),\tau_\infty(s)\}$.
-One inverse clock equals $s$ at $v$ and the other is at most $s$.
-Since $\tau_i$ is $L$-Lipschitz,
-$\tau_i(s)-v\le L|s_N(v)-s_\infty(v)|$ for either $i$.
-The squared-loss speeds of both weights and endpoints after $v$
-are bounded by $C r_i(v)$ by the uniform adjoint bounds. Hence
-moving each path from $v$ to $\tau_i(s)$ costs at most $C\epsilon_N$
-in both norms. Applying Step 1 at $v$ proves
-\eqref{node:eq:finite-update} at equal physical times, even when
-one path starts at an exact fit.
-
+Apply Lemma~\ref{node:lem:update-stability} with $\mathcal R=0$.
+Theorem~\ref{node:thm:finite-transfer} gives a common ball and
+exponential loss decay, hence uniform length bounds by
+\eqref{eq:resnet-length} and exponential gradient decay by smoothness.
+This proves \eqref{node:eq:finite-update} even for weak starts.
 Cell averages have $\epsilon_N=1/N$, proving
 \eqref{node:eq:strong-transfer}. The full weight error
 is at most $\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.

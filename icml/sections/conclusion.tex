@@ -1,22 +1,23 @@
 \section{Conclusion}
-Energy dissipation bounds the drift of Gram differences under
-momentum. For two factors, this yields an explicit damping
-threshold in terms of the initial imbalance and energy. For
-residual networks, the drift bound is uniform in depth. On
-bounded predictor sublevels separated from singularity, it gives
-explicit rates for regular initial profiles at any positive
-damping. For squared loss, the first-order threshold based on
-the two smallest target singular values still suffices when
-the initial energy includes the kinetic term.
+The energy dissipated by friction controls the change in Gram
+imbalance, for two factors as well as for a residual network
+of arbitrary depth. For two factors this gives an explicit
+damping threshold and recovers the first-order exponent in
+rescaled time. For residual networks a predictor margin,
+bounded predictor sublevels and regular initial profiles give
+rates at any positive damping. For squared loss the ODE admits
+a sharper test: the threshold depends on the two smallest target
+singular values because the determinant constraint rules out
+failure by the loss of just one direction.
 
-Without a margin or a small initial error, convergence at
-large depth depends on the behavior of the neural ODE near
-singular predictors. For analytic monotone Gram losses,
-total collapse has probability zero in every dimension under
-the Gaussian initializations considered here. In dimension two
-this suffices for almost-sure convergence. For radial losses
-we also exclude partial collapse in higher dimensions. These
-conclusions extend to heavy-ball flow above a damping threshold
-that may depend on the draw. Partial collapse for anisotropic
-regression, generic convergence at prescribed damping, and
-explicit thresholds at a given confidence level remain open.
+The main unresolved case for random initialization is
+anisotropic regression in dimension three and above. For
+$C^2$ monotone Gram losses we have excluded total collapse
+almost surely. For least squares this settles dimension two.
+In higher dimensions the predictor can retain some directions,
+and the input covariance couples them to the vanishing ones.
+For radial losses we can separate these two groups and prove
+almost-sure convergence. Extending that argument to general
+regression, obtaining a damping threshold at prescribed
+confidence, and treating random starts at fixed damping
+remain open.
