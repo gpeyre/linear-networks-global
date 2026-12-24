@@ -1,13 +1,16 @@
 \section{Total collapse for monotone Gram losses}
 \label{node:sec:collapse}
 
-Here we return to a general $L$-smooth monotone Gram loss in
-arbitrary dimension. We call $\Delta_\infty=\Delta(0)$ the
-\emph{top level}: by Appendix~\ref{node:sec:gram} every nonzero
-stationary endpoint has strictly smaller loss. We prove that
-training at this limiting level loses all directions and that its
-basin is null for real-analytic losses. This settles the remaining
-case in dimension two. We write
+We return to a general $L$-smooth monotone Gram loss and study
+trajectories whose limiting loss equals the loss at the zero
+predictor. In dimension two this is the only possible failure
+left by Proposition~\ref{node:prop:gram} for analytic losses.
+We treat it in arbitrary dimension, first identifying the
+shape of the predictor as it tends to zero and then using
+the instability of that shape to exclude convergence to it
+almost surely. We call this loss level the \emph{top level},
+since every nonzero stationary endpoint has strictly smaller
+loss by Appendix~\ref{node:sec:gram}. We write
 \[
  a_{\mathrm{top}}:=\ell(0)-\ell(T),\qquad
  T_0:=-\nabla\ell(0)=T C(0)\in\GL^+(d),\qquad
@@ -18,9 +21,11 @@ determines the asymptotic shape. For quadratic regression $T_0=TC_x$.
 
 \subsection{Separating volume from the rest of the control}
 
-Total collapse occurs at infinite control norm, where the original
-clock hides its instability. A scalar normalization moves this
-boundary to a finite value without restricting the remaining curve.
+The predictor can approach zero only as the norm of the control
+diverges. To study this limit we separate the part of the control
+that determines the determinant from the part that determines
+the shape of the predictor. We then rescale training time to
+describe the evolution of the shape as the determinant vanishes.
 Let
 \[
  \Hcal_0:=\left\{B\in\Hcal:\int_0^1\tr B(t)\,\dd t=0\right\},
@@ -62,9 +67,11 @@ $B'=\mathsf P_0\Gcal_B(T_0)=\nabla_{\Hcal_0}\psi(B)$.
 
 \subsection{Controlling the nonlinear error}
 
-For a nonlinear loss, subtracting its value at zero and dividing
-by $r$ produces a remainder of unknown sign. The next estimate
-makes this remainder integrable before any bound on $Z$ is known.
+The evolution of the normalized loss contains a Taylor
+remainder whose sign we cannot control. To integrate it in
+the rescaled time, we first estimate the decay of the original
+predictor. This avoids assuming a bound on the normalized
+predictor $Z$, which we have yet to prove.
 
 \begin{lemma}[Integrable error at the top level]\label{node:lem:gram-error}
 Suppose $\Delta_\infty=a_{\mathrm{top}}$. Write
@@ -109,6 +116,12 @@ along it. Thus $\int u=\infty$ and $r\to0$ on the whole trajectory.
 \end{proof}
 
 \subsection{Rigidity of the normalized trajectory}
+
+Convergence of the loss to the top level gives no immediate
+information about the relative rates at which the singular
+values vanish. We now show that, after division by the volume
+scale, the predictor has a unique possible limit determined
+by the loss gradient at zero.
 
 \begin{theorem}[Rigidity at the top loss level]\label{node:thm:total-collapse-rigidity}
 Let $A_0\in\Hcal$ and $\Delta_\infty=a_{\mathrm{top}}$.
@@ -207,10 +220,13 @@ Corollary~\ref{node:prop:hitting}.
 
 \subsection{The boundary has a finite-codimension saddle geometry}
 
-Although $B$ is infinite dimensional, its boundary objective factors
-through the finite-dimensional group
-$\mathrm{SL}(d):=\{Z:\det Z=1\}$. Surjectivity of the restricted endpoint
-map makes the local stationary geometry explicit.
+To estimate the probability of total collapse, we need to
+identify perturbations that move the normalized dynamics away
+from the limiting shape. The boundary objective depends on
+the profile $B$ only through its endpoint in
+$\mathrm{SL}(d):=\{Z:\det Z=1\}$. We can therefore compute
+the unstable directions on this finite-dimensional group and
+lift them to the profile space.
 
 
 \begin{lemma}[Boundary critical fibres and their Hessians]
@@ -322,6 +338,11 @@ the original control space. Apply Lemma~\ref{node:lem:gaussian-cone}.
 \end{proof}
 
 \subsection{The complete two-dimensional result}
+
+For a two-dimensional predictor, the only singular ranks are
+one and zero. Proposition~\ref{node:prop:gram} reduces any
+failure to the top loss level, so the preceding analysis
+suffices without any further regularity of the initial profile.
 
 \begin{corollary}[Dimension two without depth regularity]\label{node:cor:rough-plane}
 Let $d=2$ and let $\ell$ be a real-analytic, $L$-smooth monotone

@@ -1,8 +1,16 @@
 \section{Two-Factor Training}\label{sec:model}
 
-We recall the conditioning estimate needed for momentum.
-For a width-$n$ network write $W=\binom UV$ with
-$U\in\R^{d_u\times n}$, $V\in\R^{d_v\times n}$, and set
+We begin by recalling how the initial factorization of a linear
+predictor affects the rate of gradient flow. The usual estimate
+involves a Gram matrix whose size grows with the width of the
+network. We express the same estimate in terms of a covariance
+matrix of fixed size. This form is convenient for comparing
+random initializations across widths and for studying the
+effect of momentum in Section~\ref{sec:momentum}.
+
+For a width-$n$ network let $U\in\R^{d_u\times n}$ and
+$V\in\R^{d_v\times n}$ denote the input and output weights.
+Stack them as $W:=\binom UV$ and set
 $X:=U/\sqrt n$, $Y:=V/\sqrt n$, $m:=d_u+d_v$. The predictor
 and uncentered covariance are
 \[
@@ -37,6 +45,8 @@ $J:=\diag(I_{d_u},-I_{d_v})$ put
 \end{equation}
 For instance $g(\sigma^2 I_m)=2\sigma^2$, but even a singular
 covariance such as $\diag(I_{d_u},0_{d_v})$ has positive $g$.
+Write $t$ for training time and use subscripts for quantities
+along the flow, for instance $\Delta_t:=\ell(S_t)-\ell_\star$.
 For gradient flow in $(X,Y)$, \citet[Theorem~1(i)]{MinVidalMallada2023}
 give, in this normalization,
 \begin{equation}\label{eq:shallow-main}

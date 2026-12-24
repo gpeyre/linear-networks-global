@@ -1,19 +1,20 @@
 \section{The conserved law and endpoint metric}
 \label{node:sec:gram-geometry}
 
-The endpoint metric depends on the entire depth profile. A conserved
-identity nevertheless compares it uniformly with an explicit metric
-depending only on the endpoint. The comparison constant is fixed at
-initialization and requires no assumed training-path bound.
+For the rest of the analysis of partial collapse we work with
+squared loss. When some singular values vanish and others stay
+positive, we need to compare the speeds of training in different
+singular directions. The operator governing these speeds depends
+on the entire depth profile. We use the conserved quantity
+\eqref{node:eq:depth-law} to compare it with the corresponding
+operator for a balanced network with the same predictor.
 
 \subsection{An initialization condition for the matrix analysis}
 
-The relevant additional regularity is measured by the
-matrix-valued distribution
-\begin{equation}\label{node:eq:depth-law}
- \mathcal C_A:=
- \partial_t(A+A^\top)+A^\top A-AA^\top .
-\end{equation}
+We first specify the regularity of the initial profile needed
+for this comparison. It is enough for the depth law
+$\mathcal C_A$ in \eqref{node:eq:depth-law} to be a finite
+measure, so the profile may have jumps.
 For smooth profiles this is the real form of the continuum
 moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
 For $A\in L^2$, the quadratic terms are integrable and the
@@ -49,10 +50,10 @@ of the scalar trace.
 
 \subsection{Conservation along training}
 
-The distribution $\mathcal C_A$ was defined in
-\eqref{node:eq:depth-law}. We first prove its conservation for every
-$L^2$ control, without assuming that this distribution is an
-integrable function.
+To use an estimate on $\mathcal C_{A_0}$ throughout training,
+we must show that the depth law remains unchanged. We prove
+the identity in distributions, so that the argument also
+covers initial profiles for which the depth law has no density.
 
 \begin{proposition}[Depth conservation for $L^2$ controls]
 \label{node:prop:depth-conservation}
@@ -77,9 +78,12 @@ $\tr\Gcal_A(E)(t)=\ip E{\Phi(A)}$ is independent of depth.
 
 \subsection{Gram comparison}
 
-The conserved measure acts as a fixed force on the Gram path.
-Its total variation controls the distance from the geodesic
-joining the same endpoints.
+At a fixed training time, consider the Gram matrices of the
+forward propagators as depth varies from zero to one. For a
+balanced profile they follow the geodesic from $I_d$ to
+$P_s^\top P_s$. We estimate the deviation from this geodesic
+by expressing the covariant acceleration in terms of the
+conserved depth law.
 
 The Gram path $G_s(t):=X_{A_s}(t)^\top X_{A_s}(t)$ lies in the
 positive definite cone equipped with the affine-invariant metric
@@ -152,12 +156,12 @@ which proves the order bound.
 \end{proof}
 
 \subsection{Metric comparison and explicit convergence constants}
-The reference operator below is the infinite-depth metric operator
-of \citet{Cohen2023} for balanced linear networks. The comparison
-allows a general depth profile.
-
-The Gram estimate controls the training metric in every direction. Define the positive self-adjoint endpoint
-operator
+We next translate the comparison of Gram paths into a
+comparison of the operators governing training. We use the
+balanced operator of \citet{Cohen2023} as a reference because
+its eigenvalues can be written explicitly in terms of the
+predictor singular values. For a general profile, define the
+positive self-adjoint endpoint operator
 \begin{equation}\label{node:eq:unbalanced-metric}
  \mathcal M_A(E):=D\Phi(A)D\Phi(A)^*[E]
  =\int_0^1P G(t)^{-1}P^\top E G(t)\,\dd t.
@@ -235,9 +239,11 @@ depends on the entire Gram path. Replacing it by $\Kcal_{P_s}$ would change the 
 
 \subsection{Controlling the volume and the residual}
 
-Volume cannot contract independently of the dissipated loss.
-This fact is lost if the endpoint metric is replaced by an arbitrary
-comparable positive operator.
+The comparison with the balanced metric becomes less
+informative as the determinant tends to zero. To control this
+degeneracy, we use an exact identity for the action of the
+endpoint operator on the gradient of the log determinant.
+It relates changes in volume to the dissipation of the loss.
 
 \begin{lemma}[Volume is controlled by dissipation]
 \label{node:lem:volume-dissipation}
@@ -297,10 +303,13 @@ Lemma~\ref{node:lem:volume-dissipation}.
 
 \subsection{Selection of a single stationary component}
 
-The endpoint residual estimate gave only a stationary subsequence.
-To control the entire tail, separate the linear part of the gap
-from its quadratic remainder. Only the remainder pays the
-logarithmic factor in \eqref{node:eq:log-residual}.
+So far we have identified the limit only along a subsequence.
+For the subsequent analysis we need a fixed number of vanishing
+directions at all sufficiently late times. We prove this by
+estimating the distance to the stationary set throughout the
+tail. Separating the linear part of the loss excess from the
+quadratic remainder allows us to confine the logarithmic factor
+in \eqref{node:eq:log-residual} to the remainder.
 
 \begin{theorem}[Logarithmic growth and asymptotic rank selection]
 \label{node:thm:rank-selection}

@@ -1,78 +1,60 @@
 \section{Residual Networks: Generic Global Convergence}
 \label{node:sec:main}
 
-Section~\ref{sec:resnets} applies to \emph{every} smooth PL loss
-once the ODE weights stay bounded. Can random initialization
-supply this bound at arbitrary initial loss? Even strong convexity
-does not suffice: a quadratic with minimizer $I_d$ traps an open
-set of starts near a singular matrix
-(Appendix~\ref{node:sec:gram}, Proposition~\ref{node:prop:pl-trap}).
-We introduce a condition on prediction errors that rules out this
-obstruction and identifies the possible modes of failure.
+In Example~\ref{node:ex:collapse}, the target is a rotation
+but the predictor, starting from the identity, contracts along
+the two axes of the rotation plane. In this section we study
+whether such failures persist when the initial weights are
+drawn at random. By Theorem~\ref{node:thm:finite-transfer},
+it suffices to prove that the ODE weights remain bounded for
+almost every initial profile. We seek this conclusion without
+a smallness assumption on the initial loss.
+
+This requires some information about the loss beyond the PL
+inequality. Indeed, Proposition~\ref{node:prop:pl-trap} gives a
+strongly convex quadratic for which an open set of initial
+profiles leads to unbounded weights. We use a property of
+regression losses to identify the singular predictors that
+can arise along an unbounded trajectory. We then study the
+stability of the dynamics near these predictors.
 
 \subsection{Monotone Gram Losses}
 
-Fix a reachable target $T\in\GL^+(d)$ and write $R:=P-T$.
-The squared error on input $x$ is $x^\top R^\top R x$.
-It depends on the error Gram matrix $R^\top R$ alone and
-is unchanged by any rotation or reflection of the output error.
-The Loewner order compares these errors simultaneously for all inputs.
+For a target $T\in\GL^+(d)$, the squared prediction error on
+an input $x$ is $x^\top R^\top R x$, where $R:=P-T$. We consider
+losses that decrease when this error decreases on every input.
 
 \begin{definition}[Monotone Gram loss]\label{node:def:gram}
-We call $\ell$ a \emph{monotone Gram loss} about $T$ if
+Let $\ell(P)=h(R^\top R)$, with $h$ of class $C^2$ on a
+neighborhood of $\Sp^d$ in the symmetric matrices. We call
+$\ell$ a \emph{monotone Gram loss} if, for some
+$0<c_-\le c_+<\infty$,
 \[
- \ell(P)=h\big((P-T)^\top(P-T)\big)
+ c_-I_d\preceq 2\nabla h(S)\preceq c_+I_d\qquad(S\succeq0).
 \]
-for some $h:\Sp^d\to\R$ with the following property: there are
-$0<c_-\le c_+<\infty$ such that for all $S,H\succeq0$,
-\begin{equation}\label{node:eq:gram-increments}
- c_-\tr H\le 2[h(S+H)-h(S)]\le c_+\tr H .
-\end{equation}
 \end{definition}
 
-We retain $L$-smoothness. The definition gives a unique minimizer
-$T$ and implies PL. Indeed, for some symmetric $C(P)$,
+For $L$-smoothness, i.e., $\|\nabla^2\ell(P)\|_{\op}\le L$, it
+suffices that $\|S\|_{\op}\|\nabla^2 h(S)\|_{\op}\le (L-c_+)/4$
+for all $S\succeq0$. Appendix~\ref{node:sec:gram} proves this
+bound and treats more general examples, including $L$-smooth
+losses that are not $C^2$.
+
+By the chain rule, with $C(P):=2\nabla h(R^\top R)$,
 \begin{equation}\label{node:eq:gram-gradient}
  \nabla\ell(P)=R C(P),\qquad c_-I_d\preceq C(P)\preceq c_+I_d .
 \end{equation}
-When $h$ is differentiable one can take $C(P)=2\nabla h(R^\top R)$.
-In general, approximate $R$ by invertible matrices
-(Appendix~\ref{node:sec:gram}). Since
-$c_-\|R\|_{\F}^2\le 2\Delta\le c_+\|R\|_{\F}^2$, we can take
-$\kappa=c_-^2/c_+$ or use any sharper PL constant.
+Thus $T$ is the unique minimizer and PL holds with
+$\kappa=c_-^2/c_+$ since $2\Delta(P)\le c_+\|R\|_{\F}^2$.
+For least squares $\ell(P)=\mathbb E\|Rx\|^2/2$ with
+$C_x:=\mathbb E[xx^\top]\succ0$, we have $h(S)=\tr(C_x S)/2$.
+Thus $C(P)=C_x$ and the optimal constants are
+$\kappa=\lambda_{\min}(C_x)$ and $L=\lambda_{\max}(C_x)$.
 
-\paragraph{Regression.}
-For inputs with $C_x:=\mathbb E[xx^\top]\succ0$, consider
-\[
- \ell(P)=\mathbb E\big[\rho(\tfrac12\|Rx\|^2)\big].
-\]
-If $0<b\le\rho'\le B$, then $b C_x\preceq C(P)\preceq B C_x$:
-each input contributes $\rho'(\|Rx\|^2/2)xx^\top$ to the average.
-For $\rho(u)=u$ this gives $\ell(P)=\|RC_x^{1/2}\|_{\F}^2/2$
-and $\kappa=\lambda_{\min}(C_x)$. With
-$\rho(u)=u+\eta\log(1+u)$, $\eta>0$, the weight of each input
-depends on its current error. This example can be nonconvex
-(Appendix~\ref{node:sec:gram}).
-
-\paragraph{Radial losses.}
-An important special case has $C(P)=a(r)I_d$, where
-\begin{equation}\label{node:eq:radial}
- \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F}.
-\end{equation}
-For such a smooth PL loss with unique minimizer $T$,
-\begin{equation}\label{node:eq:radial-clock}
- \kappa\le a(r):=\varphi'(r)/r\le L\quad(r>0).
-\end{equation}
-Hence $h(S)=\ell_\star+\varphi(\sqrt{\tr S})$ satisfies
-Definition~\ref{node:def:gram}. This subclass follows squared-loss
-trajectories with a change of time
-(Lemma~\ref{node:lem:radial}). Anisotropic regression can change
-their direction as well.
-
-\paragraph{What can collapse?}
-If the weights escape, some subsequential endpoint limit must
-be stationary along matrices of the same rank. Gram monotonicity
-makes the geometry of these candidates explicit.
+\paragraph{Rank of singular limits.}
+The factorization in \eqref{node:eq:gram-gradient} lets us
+identify which parts of the target an unbounded trajectory
+can lose.
 
 \begin{proposition}[Loss of output directions]\label{node:prop:gram}
 For a smooth monotone Gram loss, every ODE trajectory with $B_*=\infty$
@@ -89,49 +71,46 @@ at some finite time
 \end{equation}
 \end{proposition}
 \begin{proof}[Proof sketch]
-Write $E=\nabla\ell(P)$. The same endpoint estimate as in
-Theorem~\ref{thm:resnet-margin} gives
-(Lemma~\ref{node:lem:two-sided})
-\[
- \|\partial_s A\|_{\Hcal}^2\ge
- \frac{\|P^\top E\|_{\F}^2+\|EP^\top\|_{\F}^2}
- {4(1+\|A\|_{\Hcal})^2} .
-\]
-The left side is integrable and $\|A\|_{\Hcal}^2=O(1+s)$.
-Thus both products vanish along a subsequence in the limit.
-By \eqref{node:eq:gram-gradient}, $\bar P^\top(\bar P-T)=0$,
-so $\bar P$ projects $T$ onto the image of $\bar P$.
-Along $(\Pi+\varepsilon(I_d-\Pi))T$, the determinant is
-$\varepsilon^{d-\rankop\Pi}\det T$ and the error Gram matrix
-shrinks by $(1-\varepsilon)^2$.
-At corank one this descent points into the only admissible
-normal direction. The analytic gradient inequality on the
-rank-$(d-1)$ manifold then bounds the training length if all
-candidates have corank one (Appendix~\ref{node:sec:gram}).
+For $E=\nabla\ell(P)$, Lemma~\ref{node:lem:two-sided} bounds
+both $\|P^\top E\|_{\F}$ and $\|EP^\top\|_{\F}$ by
+$2(1+\|A\|_{\Hcal})\|\dot A\|_{\Hcal}$.
+Since $\|A_s\|_{\Hcal}^2=O(1+s)$ and
+$\int_0^\infty\|\dot A_s\|_{\Hcal}^2\,\dd s<\infty$, both products
+tend to zero along a subsequence. At a limit point,
+\eqref{node:eq:gram-gradient} gives $\bar P^\top(\bar P-T)=0$,
+hence $\bar P=\Pi T$. Moving toward $T$ shrinks the error Gram
+matrix. At corank one this gives strict inward descent. If all
+such limits had corank one, the analytic gradient inequality on
+the rank-$(d-1)$ manifold would imply $B_*<\infty$
+(Appendix~\ref{node:sec:gram}).
 \end{proof}
 
 For quadratic regression the threshold in \eqref{node:eq:gram-capture}
 is half the sum of the two smallest squared singular values of
 $TC_x^{1/2}$. The usual margin test sees only the smallest.
-For radial losses the analogous test is sharp even without
-analyticity (Corollary~\ref{node:cor:two-mode-capture} and
-Lemma~\ref{node:lem:radial}).
 
-\subsection{Which Initializations Succeed?}
+\subsection{Almost-Sure Convergence under Random Initialization}
 
-A descending segment at the boundary need not be followed by
-training: Example~\ref{node:ex:collapse} loses two directions.
-We now ask how often this happens when the initial error is
-unrestricted. A full-support Gaussian on $\Hcal$ gives positive mass to every
-open ball. For example, let the entries of all matrices $Z_j$ be
-independent standard Gaussians and set
+In Example~\ref{node:ex:collapse} the loss decreases along
+the segment from the limiting predictor to the target, yet
+the trajectory never follows that segment. The difficulty
+is that the predictor moves increasingly slowly in certain
+directions as it approaches a singular matrix. To exclude
+such behavior for almost every initialization, we study the
+instability of the dynamics near the limits identified in
+Proposition~\ref{node:prop:gram}. We take the initial profile
+to have a Gaussian law with full support on $\Hcal$, meaning
+that every open ball has positive probability.
+
+As an example of such a law, let the entries of all matrices
+$Z_j$ be independent standard Gaussians and set
 \[
  A_0(t):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi t).
 \]
 The cosine basis is complete and every derivative series converges
-uniformly almost surely. Even an arbitrarily small positive multiple
-of this draw restores convergence to the rotation in
-Example~\ref{node:ex:collapse} almost surely.
+uniformly almost surely. For each fixed $\varepsilon>0$, initialization at
+$\varepsilon A_0$ gives almost-sure convergence to the rotation
+in Example~\ref{node:ex:collapse}.
 
 \begin{theorem}[Generic convergence at both depths]
 \label{node:thm:deviatoric-gaussian}
@@ -139,7 +118,8 @@ Fix $T\in\GL^+(d)$ and a smooth monotone Gram loss about $T$.
 Assume either
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
  \item $d\le2$ and $\ell$ is real analytic, or
- \item $d$ is arbitrary and $\ell$ is radial as in \eqref{node:eq:radial}.
+ \item $d$ is arbitrary and $\ell$ is radial, i.e.,
+ $\Delta(P)=\varphi(\|P-T\|_{\F})$.
 \end{enumerate}
 The set of $A_0\in\Hcal$ with $B_*<\infty$ is open
 and dense. It has probability one under any full-support Gaussian
@@ -178,9 +158,9 @@ center-stable graphs are Gaussian-null.
 \emph{Partial collapse.} In case (ii), when $q$ directions
 vanish and others survive, the conserved depth law
 \eqref{node:eq:depth-law} controls the interaction between the two
-blocks. In moving frames the missing block satisfies
-$s S_s\to-T_c^{-\top}$ in squared-loss time, with $T_c$ the
-limiting missing target block and $q$ even
+blocks. In moving frames, let $S_s$ be the vanishing predictor
+block and $T_c$ the corresponding limiting target block. Then
+$q$ is even and $s S_s\to-T_c^{-\top}$ in squared-loss time
 (Theorem~\ref{node:thm:regular-partial}). The same rotational
 instability yields $q(q-1)/2$ expanding directions. Countably
 many transverse preimages of Lipschitz graphs cover the
@@ -205,15 +185,16 @@ no depth regularity is needed. The conditional density assumption
 \eqref{node:eq:slice-law} suffices in place of Gaussianity, with the
 same depth regularity.
 
-\paragraph{Open question.}
-Does the theorem hold for all real-analytic monotone Gram losses
-in $d\ge3$? Total collapse is already null in every dimension
-(Theorem~\ref{node:thm:gaussian-collapse}). The remaining issue is
-partial collapse: the effective matrix $C(P)$ can couple the
-surviving and vanishing directions. Even a fixed nonscalar
-input covariance falls outside the radial argument.
+\paragraph{Partial collapse in higher dimensions.}
+For real-analytic monotone Gram losses, total collapse has
+probability zero in every dimension
+(Theorem~\ref{node:thm:gaussian-collapse}). In $d\ge3$, excluding
+partial collapse remains open beyond the radial case. The
+matrix $C(P)$ can couple surviving and vanishing directions
+even in quadratic regression with a fixed nonscalar input
+covariance.
 
-\paragraph{Why the rate depends on the draw.}
+\paragraph{Dependence of the rate on initialization.}
 For the rotation in Example~\ref{node:ex:collapse}, the zero start
 leads to a norm exceeding any prescribed $M$ in finite time.
 By continuous dependence a whole neighborhood of zero does the
@@ -227,12 +208,15 @@ sufficient depth may depend on the draw.
 
 \subsection{Uniform Approximation During Training}
 
-\citet[Theorem~1]{SanderAblinPeyre2022} obtain a uniform
-$O(1/N)$ error in the depth supremum norm for regular, small
-initial weights. Here a bounded ODE trajectory suffices for the
-same order on endpoints and $L^2$ updates, even for $L^2$ starts.
-The extra regularity for the weights themselves controls the
-initial cell-averaging error.
+Theorem~\ref{node:thm:finite-transfer} gives convergence as
+the depth increases but does not estimate the error at a given
+depth. For small, regular initial weights,
+\citet[Theorem~1]{SanderAblinPeyre2022} obtain an $O(1/N)$
+error in the depth supremum norm, uniformly in training time.
+For an $L^2$ initial profile, even the error of cell averaging
+at time zero can decay arbitrarily slowly. To separate this
+initial error from the error incurred during training, we
+compare the changes in the weights since initialization.
 
 \begin{proposition}[Uniform approximation by cell averages]
 \label{node:prop:approximation}

@@ -1,19 +1,21 @@
 \section{Convergence of normalized profiles and controls}
 \label{node:sec:gram-state}
 
-The preceding section determines the collapsing endpoint block,
-but a neighborhood argument also needs convergence of the depth
-profiles that determine its metric. We first derive a closed
-endpoint--Gram system and its normalized boundary dynamics. An
-integrable reduction and a relative-energy estimate then give
-finite length of the missing and retained profiles. The final
-step reconstructs the logarithmic leading term of the control.
+We have determined the asymptotic shape of the collapsing
+block of the predictor. Two profiles with the same predictor,
+however, can induce different training dynamics. To study
+nearby trajectories we must also follow the Gram matrices
+of the forward propagators. In this section we establish
+convergence of the normalized Gram profiles and use it to
+identify the part of the original control that diverges.
 
 \subsection{Exact endpoint--Gram closure}
 
-The orthogonal part of the fundamental solution can be eliminated
-from the projected dynamics. The resulting exact closure holds
-for every $L^2$ control.
+The formula for the endpoint velocity depends on the control
+only through the endpoint and the Gram path. We first verify
+that the time derivative of the Gram path has the same property.
+This lets us study the evolution of these two variables without
+tracking an orthogonal frame at every depth.
 
 \begin{proposition}[The endpoint and Gram path form a closed state]
 \label{node:prop:gram-state-closure}
@@ -57,12 +59,13 @@ even when an $L^2$ logarithmic derivative is unavailable.
 
 \subsection{Normalized boundary dynamics and instability}
 
-We now consider a $q$-dimensional subsystem with fixed target
-$\mathsf T\in\GL^+(q)$. This is an exact subsystem when the full
-control and target are block separated. For a general partial
-collapse it describes the limiting dynamics. The error made by
-using this model for the full system is quantified in
-Proposition~\ref{node:prop:full-state-error}.
+To identify the source of instability in a partial collapse,
+we first isolate the $q$ vanishing directions and give them a
+fixed target $\mathsf T\in\GL^+(q)$. When the control and
+target are block diagonal in the same splitting, this subsystem
+evolves independently of the retained directions. We derive
+its normalized dynamics below and estimate the effect of
+coupling the blocks in Proposition~\ref{node:prop:full-state-error}.
 
 Set $r:=(\det P)^{1/q}$, $Z:=P/r$, and
 $K(t):=r^{-2t}G(t)$. Define the Banach manifold
@@ -205,11 +208,14 @@ the Gram fibre. The remaining spectrum has the asserted counts.
 \subsection{Finite length of the missing state}
 \label{node:subsec:complete-missing-state}
 
-The preceding isolated system also describes a general partial
-collapse up to an integrable error in both variables. The important
-point is to differentiate the Schur complement before estimating:
-bounding the inverse full Gram matrix alone loses powers of $r$.
-All norms on matrix paths below are supremum norms in depth.
+We now return to the coupled system. To deduce convergence
+of the normalized Gram profile from the preceding analysis,
+we need the effect of the retained directions to be integrable
+in the rescaled time. Estimating the inverse Gram matrix
+directly would introduce negative powers of $r$. We avoid this
+loss by differentiating the Schur complement before estimating
+its derivative. All norms on matrix paths below are supremum
+norms in depth.
 
 \begin{theorem}[Finite length of the normalized missing state]
 \label{node:thm:missing-profile-limit}
@@ -242,9 +248,10 @@ of its metric.
 
 \subsubsection{Integrable reduction to the boundary system}
 
-The first estimate is along a single trajectory. Uniform
-derivative estimates on neighborhoods will be proved separately
-in Appendix~\ref{node:sec:basin-cones}.
+For the convergence of a given trajectory we need only estimate
+the error along that trajectory. We defer the derivative bounds
+needed to compare distinct trajectories to
+Appendix~\ref{node:sec:basin-cones}.
 
 \begin{proposition}[A pathwise integrable endpoint--Gram reduction]
 \label{node:prop:full-state-error}
@@ -402,13 +409,12 @@ This proves \eqref{node:eq:full-state-error}.
 
 \subsubsection{Finite length without assuming metric convergence}
 
-An integrable forcing does not make a saddle attracting. It does,
-however, control the length of a trajectory \emph{already known}
-to approach that saddle. The following finite-dimensional fact
-allows the metric to keep varying and avoids a circular assumption
-on the Gram profile. It is the quadratic Lyapunov criterion for an
-exponential dichotomy; see \citet[Chapter~7]{Coppel}. We include the
-argument needed here.
+We already know that the normalized predictor approaches a
+saddle. We need a length estimate along this trajectory before
+we can prove convergence of the Gram profile, and hence before
+we know that the metric converges. We use a quadratic Lyapunov
+estimate for a varying metric, following the criterion for an
+exponential dichotomy in \citet[Chapter~7]{Coppel}.
 
 \begin{lemma}[Integrable forcing near a uniformly split saddle]
 \label{node:lem:saddle-forced-length}
@@ -489,12 +495,13 @@ lower bound and the endpoint constraints pass to this limit.
 
 \subsection{Retained motion and reconstruction of the control}
 
-The improved energy tail controls the motion of the retained
-endpoint and its frames. We use this finite length to transport
-the missing subspace and then integrate the control equation
-after subtracting its leading logarithmic term.
-The summation below is over dyadic intervals
-in the \emph{missing clock}.
+To reconstruct the control, we must also identify the limiting
+orientation of the missing directions in the original coordinates.
+We begin by bounding the length of the retained endpoint and
+its frames. We then transport the missing subspace along depth
+and subtract the resulting logarithmic term from the control.
+The dyadic intervals below refer to the rescaled time of the
+missing block.
 
 \begin{corollary}[Finite retained length and convergent frames]
 \label{node:cor:retained-finite-length}
@@ -530,11 +537,12 @@ the limit as a point of the selected component.
 
 \subsubsection{Transport of the missing subspace}
 
-The normalized Gram limit fixes inner products, but not the physical
-orientation of the missing directions. Orthogonalizing the columns
-of the fundamental solution gives a transport equation for that
-orientation. Its depth boundary layers cost a square-root logarithm;
-the improved active-energy tail is strong enough to pay that cost.
+The normalized Gram limit determines the inner products of
+the missing directions but leaves their orientation undetermined.
+We derive an equation for this orientation by orthogonalizing
+the columns of the fundamental solution. To integrate it, we use
+the preceding energy estimate to compensate for a square root
+of a logarithm arising near the ends of the depth interval.
 
 \begin{proposition}[Convergence of the normalized missing frame]
 \label{node:prop:physical-missing-frame}
@@ -640,9 +648,10 @@ $\widehat K_s$ proves the projector assertions.
 
 \subsubsection{The renormalized control}
 
-We can now integrate the control equation after removing its sole
-nonintegrable leading term. This yields strong convergence of the
-renormalized control itself.
+The limiting frame identifies the direction in which the
+control diverges. We now subtract the corresponding logarithmic
+term and prove that the remainder converges strongly in the
+original control space.
 
 \begin{theorem}[Convergent endpoint and renormalized control]
 \label{node:thm:partial-control-normal-form}

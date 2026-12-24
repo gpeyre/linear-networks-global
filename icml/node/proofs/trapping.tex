@@ -1,22 +1,25 @@
 \section{Nonlinear trapping and Gaussian nullity}\label{node:sec:basin-cones}
 
-To control the entire set of failing starts we compare pairs of
-trajectories in a common neighborhood. We first
-prove an abstract trapping criterion with mobility-weighted
-derivative bounds. We then verify it for the slow boundary
-field and for the full centered field. Finally, common-clock
-sections and a countable cover transfer the graph conclusion
-to Gaussian-null sets of initial controls.
+We now prove that the set of initial profiles leading to
+partial collapse has probability zero. The unstable directions
+identified along one trajectory may vary with the limiting
+profile. To allow for this variation, we compare two trajectories
+that remain in the same neighborhood and bound their separation
+in the unstable directions by their separation in the remaining
+coordinates. This puts all such trajectories on a single local
+Lipschitz graph. We then pull these graphs back to the initial
+control space and reduce the cover to a countable one.
 
 \subsection{A trapping theorem with relative derivative bounds}
 \label{node:sec:relative-trapping}
 
-An absolute small-remainder condition is unnecessarily strong for
-the centered fast block: its mobility can be of order $1/r$.
-The following two-point theorem measures a perturbation relative
-to that mobility. Unlike a tangent-cone statement, its conclusion
-is already a nonlinear Lipschitz graph. It allows every profile
-in a convex coordinate patch to vary.
+We first formulate the comparison for an abstract system
+with slow and fast variables. The mobility of the fast block
+can grow like $1/r$, so an error in its derivative can be
+large in absolute terms while remaining small compared with
+the leading term. We state the hypotheses relative to this
+mobility and apply them to differences of solutions in a
+convex coordinate neighborhood.
 
 \begin{theorem}[Trapping graphs with mobility-weighted remainders]
 \label{node:thm:relative-mobility-graph}
@@ -87,18 +90,21 @@ bound $M^{-1/2}R_x$ in every profile direction.
 \subsection{Verification for the slow field}
 \label{node:subsec:slow-field-verification}
 
-On the zero-normal-force graph, the slow field approaches the
-coupled boundary saddle. We establish this comparison first
-with fixed endpoint frames, then include their motion and
-the neutral directions created by repeated target singular values.
+We begin the verification of the trapping criterion on the
+graph where the normal force vanishes. We need convergence
+of the slow field and its derivatives to the corresponding
+boundary dynamics. To distinguish the terms due to depth
+evolution from those due to rotations of the endpoint frames,
+we first hold the frames fixed.
 
 \subsubsection{The fixed-frame cancellation}
 \label{node:sec:slow-profile-derivatives}
 
-We first calculate the interior connection with fixed endpoint
-frames. The resulting cancellation identifies the limiting slow
-field. The next step adds the moving-frame boundary terms,
-including motion within repeated target eigenspaces.
+With fixed endpoint frames, the contribution of the shear
+can be computed directly from the interior connection. We
+carry out the cancellation before estimating derivatives, to
+retain the dependence on the depth scale in the resulting
+slow equation.
 
 In this subsection write $K=\widehat K$ and define the depth kernels
 \[
@@ -198,13 +204,13 @@ These uniform bounds will be used in the rescaled clock.
 \subsubsection{Stationary components and repeated singular values}
 \label{node:sec:cluster-slow}
 
-Repeated singular values produce neutral directions tangent to
-the stationary component. The endpoint frames can therefore move
-even on the normal zero-force graph. We estimate this
-motion directly. A comparison of order $\lambda^{-1/2}$
-is sufficient for the nonlinear graph argument and never inverts the zero directions tangent to the
-stationary component. Constants may depend on the nonzero
-normal Hessian eigenvalues of the fixed target.
+When the target has repeated singular values, the endpoint
+frames can move along the stationary component even where the
+normal force vanishes. We estimate this motion separately,
+since the Hessian cannot be inverted in the tangent directions.
+For the graph argument it suffices to obtain an error of order
+$\lambda^{-1/2}$, with constants allowed to depend on the
+nonzero normal Hessian eigenvalues of the fixed target.
 
 \begin{lemma}[Frames adapted to a stationary component]
 \label{node:lem:component-adapted-frames}
@@ -472,18 +478,19 @@ lag by zero would invalidate the basin argument.
 \subsection{Verification for the full field}
 \label{node:sec:fast-fibre-straightening}
 
-The slow-field comparison must remain valid away from the
-zero-force graph. We remove the leading fast-to-slow coupling,
-state the required weighted Taylor bounds, and verify them
-using the exact moving-frame equations.
+Two nearby trajectories need not lie on the zero-force graph,
+even if each approaches it. We therefore extend the derivative
+estimates to a neighborhood of the graph. The main difficulty
+is that a small displacement in a fast variable can produce
+a large change in the velocity of the slow variables.
 
 \subsubsection{Removal of the leading fast coupling}
 
-Tracking the active graph alone leaves a potentially large
-derivative from a fast displacement to the profile velocity.
-There is an explicit second change of coordinates that cancels
-this derivative. This finite-dimensional elimination of the fast variables works
-even when their graph moves.
+We modify the slow coordinates by a term linear in the fast
+displacement. Its coefficient is chosen to cancel the leading
+contribution of that displacement to the profile velocity.
+Since the graph itself moves, we also estimate the derivatives
+of the coefficient.
 
 Use the common clock $\lambda$ from the outset. Put
 $u=x-x_*(e^{-\lambda},z)$ and write the exact full equations as
@@ -646,11 +653,11 @@ $y=o(r)$, leaving enough room for the tracked failures.
 \subsubsection{Off-graph derivatives with moving endpoint frames}
 \label{node:sec:off-graph-jets}
 
-The off-graph calculation must keep the endpoint-frame velocities.
-Deleting them would give the right reduced equation but the wrong
-transverse derivatives. The useful observation is that they enter
-through decaying depth kernels. This yields polynomial bounds for
-the physical-time field before division by the small clock speed.
+The endpoint-frame velocities contribute to derivatives
+transverse to the graph, even when their contribution to the
+reduced equation vanishes. We exploit the decay of the depth
+kernels multiplying these velocities to estimate the field
+in physical time before dividing by the speed of the new clock.
 
 In this subsection $K=\widehat K$ and a dot denotes physical
 training time. Choose smooth local frames in
@@ -909,12 +916,12 @@ Proposition~\ref{node:prop:full-field-taylor} includes it off the graph.
 
 \subsection{Countable covering and Gaussian-null basins}
 
-The local graph estimates allow the limiting profiles to vary
-within a neighborhood. To cover all failing trajectories, we
-must also allow different entry times and different asymptotic
-scales. Transverse sections provide a common clock, after which
-separability yields a countable cover without conditioning the
-initialization law.
+The local estimates apply to trajectories compared at a
+common scale, but different initial profiles reach that scale
+at different times. We use transverse sections to compare
+their states at entry. Separability then gives a countable
+collection of graphs whose preimages in the original control
+space cover all the partial collapses under consideration.
 
 \begin{lemma}[Common-clock sections preserve the Gaussian pullback argument]
 \label{node:lem:volume-clock-section}

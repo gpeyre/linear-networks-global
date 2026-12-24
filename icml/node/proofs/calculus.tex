@@ -1,15 +1,18 @@
 \section{Analytical and probabilistic preliminaries}\label{node:sec:direct}
 
-For a target of positive determinant the endpoint map is onto
-the target's connected component and every critical point is
-optimal. The main obstacle to convergence is loss of conditioning
-as the endpoint approaches the singular boundary.
+We first distinguish critical points at finite weights from
+limits approached along unbounded trajectories. The former
+are all optimal, whereas the latter can have positive loss
+if the predictor approaches a singular matrix. We also specify
+the property of the initialization law used to exclude the
+exceptional trajectories in the subsequent proofs.
 
 \subsection{Reachability and critical points}
 
-The endpoint derivative has a right inverse at every finite
-control. This excludes spurious stationary points, even far from
-the target.
+To rule out a suboptimal stationary point in the weight space,
+we show that every first-order perturbation of the predictor
+can be realized by perturbing the control. This amounts to
+constructing a right inverse of the endpoint derivative.
 
 \begin{proposition}[Endpoint derivative and critical points]
 \label{node:prop:flow}
@@ -64,9 +67,10 @@ these obstructions to a finite exact fit.
 
 \subsection{One real dimension}
 
-In dimension one, depth ordering disappears and training only
-changes the average of the control. The entire trajectory and
-its limit can therefore be described by a scalar endpoint.
+In dimension one the endpoint depends only on the integral
+of the control. We can therefore solve for the limiting weights
+by studying the evolution of this single scalar, without
+imposing a distribution on the initialization.
 
 \begin{proposition}[Explicit scalar convergence]\label{node:prop:scalar}
 Let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
@@ -103,8 +107,10 @@ orthogonal complement of the zero-mean curves.
 
 \subsection{Propagation bounds and the singular boundary}
 
-The relevant magnitude is an integrated norm of the depth curve.
-Define
+Surjectivity of the endpoint derivative at each control gives
+no uniform estimate along an unbounded trajectory. We quantify
+the possible deterioration in terms of two integrated norms
+of the depth profile. Define
 \[
  B(A):=\int_0^1\norm{A(t)}_{\op}\,\dd t,\qquad
  R(A):=\left(\int_0^1\norm{A(t)}_{\op}^2\,\dd t\right)^{1/2},
@@ -146,11 +152,14 @@ They span every tangent space inside $\GL^+(d)$, but their
 nondegeneracy deteriorates as $\sigma_{\min}(X)\downarrow0$.
 The endpoint loss can remain bounded during this degeneration.
 
-\subsection{Which initialization laws avoid thin sets?}\label{node:sec:slicing}
+\subsection{Conditional densities on finite-dimensional slices}\label{node:sec:slicing}
 
-The probabilistic argument uses randomness in a dense set of
-directions at initialization. The following condition suffices
-for a law on a separable Hilbert space $\mathscr X$:
+In the proofs below, exceptional trajectories will be confined
+locally to graphs of positive codimension. To show that such
+graphs have probability zero, we condition on all but finitely
+many directions and use absolute continuity in the remaining
+ones. For a law on a separable Hilbert space $\mathscr X$ we
+use the following assumption:
 \begin{equation}\label{node:eq:slice-law}
  \begin{gathered}
  V_1\subset V_2\subset\cdots\text{ are finite dimensional},

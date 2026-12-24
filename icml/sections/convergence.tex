@@ -1,11 +1,12 @@
 \subsection{Known Rates With and Without a Predictor Margin}
 \label{sec:convergence}\label{sec:balanced-convergence}
 
-Write $\Delta_t:=\ell(S_t)-\ell_\star$ and
-$\cS_\star:=\arg\min\ell$. The estimate based only on $g$ can miss
-convergence even for nonzero scalar predictors. We recall the
-sharpening of \citet[Lemma~8, Proposition~1 and Theorem~3]{MinTarmounVidalMallada2022}
-in a form suitable for a general PL loss.
+The estimate based on $g$ alone gives a zero exponent for
+balanced factors, even when the predictor is invertible.
+We recall how a margin on the predictor improves this estimate,
+following \citet[Lemma~8, Proposition~1 and Theorem~3]{MinTarmounVidalMallada2022}.
+To state the result for a general PL loss, write
+$\Delta_t:=\ell(S_t)-\ell_\star$ and $\cS_\star:=\arg\min\ell$.
 
 Let $\nu_u,\nu_v\ge0$ be any lower bounds on
 $\sigma_{d_u}(S),\sigma_{d_v}(S)$ throughout

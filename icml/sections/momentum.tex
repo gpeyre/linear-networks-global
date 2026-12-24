@@ -1,15 +1,24 @@
 \section{Heavy-Ball Flow Convergence}
 \label{sec:momentum}
 
-Does the conditioning behind \eqref{eq:shallow-main} survive inertia?
-We show that damping limits how much it can deteriorate. This gives
-exponential convergence from positive effective imbalance at
-sufficiently high damping. A second result treats large position
-scale at fixed damping.
+This section studies the choice of damping for heavy-ball
+training of two matrix factors. The proof of
+\eqref{eq:shallow-main} uses the initial Gram imbalance to
+bound the conditioning of the factors at every later time.
+Since momentum changes the imbalance, we need to estimate how
+much of this initial bound can be lost during training. We
+derive such an estimate from energy dissipation, first for a
+given initialization and then for a family of initial weights
+whose scale can be adjusted at fixed damping.
 
 \subsection{Dynamics and Phase Covariance}
-We use the normalized factors of Section~\ref{sec:model}.
-Equivalently, on $W$ the potential is $n\cL$. For
+Under gradient flow the covariance of the weights determines
+its own time derivative. With momentum, two networks with the
+same weights can have different velocities and hence different
+predictor trajectories. We show that adjoining the velocities
+to the weights restores a closed covariance equation. We retain
+the normalization of Section~\ref{sec:model}, which amounts to
+taking $n\cL$ as the potential in the variable $W$. For
 $E:=\nabla\ell(\Svu)$ and damping $\gamma>0$ the equations are
 \begin{equation}\label{eq:finite-momentum}
  \ddot W+\gamma\dot W+G(\Svu)W=0,\qquad
@@ -40,12 +49,15 @@ This identity gives global existence of the solution to \eqref{eq:phase} from ev
 
 \subsection{Sufficiently Large Damping}
 \label{sec:large-damping}
-The Gram difference $\imb_t:=X_t^\top X_t-Y_t^\top Y_t$
-need not remain constant under inertia
-\citep{KuninEtAl2021,MarcotteGribonvalPeyre2024}.
-A global PL inequality in the factors, as needed to apply
-\citet{ApidopoulosGinattaVilla2022} directly, can fail at zero
-factors. We instead track conditioning along the trajectory. Direct differentiation gives
+In this subsection we give a sufficient lower bound on the
+damping for a given initialization. A direct application of
+\citet{ApidopoulosGinattaVilla2022} would require a PL inequality
+in the factors. Yet at zero weights both factor gradients vanish,
+even when the zero predictor is suboptimal. We therefore derive
+a PL inequality along the training trajectory by estimating
+the variation of the Gram difference
+$\imb_t:=X_t^\top X_t-Y_t^\top Y_t$ under inertia
+\citep{KuninEtAl2021,MarcotteGribonvalPeyre2024}. Differentiating gives
 \begin{equation}\label{eq:forced-balance}
  \ddot \imb+\gamma\dot \imb=2(\dot X^\top\dot X-\dot Y^\top\dot Y).
 \end{equation}
@@ -72,14 +84,14 @@ Suppose
                -\frac{2\cE_0}{\gamma^2}>0 .
 \end{equation}
 Then $\cE_t\le\tfrac74\cE_0 e^{-\lambda t}$ for all $t\ge0$.
-An explicit exponent, with $b>0$ and
-$K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$, is
+To specify the exponent, put
+$K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$ and
+$b:=\sqrt{(\gamma^2+\sqrt{2L\cE_0})/L}$. Then we may take
 \begin{equation}\label{eq:hb-high-rate}
  \begin{aligned}
- b^2&:=\frac{\gamma^2+\sqrt{2L\cE_0}}{L},\qquad
- \lambda:=\frac{c\kappa\gamma}{4L b^2\cosh^2 z},\\
  z&:=\arsinh(\sqrt{K_0}/b)
-              +\frac1\gamma\sqrt{\frac{22L\cE_0}{c\kappa}} .
+              +\frac1\gamma\sqrt{\frac{22L\cE_0}{c\kappa}},\\
+ \lambda&:=\frac{c\kappa\gamma}{4L b^2\cosh^2 z}.
  \end{aligned}
 \end{equation}
 Positions and their covariance converge at rate $O(e^{-\lambda t/2})$
@@ -87,7 +99,7 @@ to limits with globally optimal predictor. Velocities decay at
 the same rate.
 \end{theorem}
 
-\paragraph{How much damping?}
+\paragraph{Damping threshold.}
 From rest, \eqref{eq:hb-test} reduces to
 $\gamma^2>2\Delta_0/h$. For scalar loss $\ell(S)=(S-1)^2/2$
 and identity position covariance, $h=2$, so $\gamma>1/\sqrt2$
@@ -126,8 +138,9 @@ velocity bound gives the position rate
 \includegraphics[width=\linewidth]{momentum_empirical_vs_tightened_theory_by_sigma.pdf}
 \caption{
 Empirical predictor-loss trajectories (solid) and the corresponding upper bounds
-on mechanical excess energy (dotted) for two-scale white initializations with varying
-\(\sigma_{vu}\) and damping \(\gamma\): \textbf{(a)} $\sigma_{vu}=200$,
+on mechanical excess energy (dotted) for white initializations with
+position covariance $\Spos_0=\sigma_{vu}^2 I_m$ and varying
+damping \(\gamma\): \textbf{(a)} $\sigma_{vu}=200$,
 \textbf{(b)} $\sigma_{vu}=500$, and \textbf{(c)} $\sigma_{vu}=1000$.
 Each theoretical curve uses the explicit, approximately optimal rate on a tube certified by
 Theorem~\ref{thm:bootstrap-unconditional-rate}.
@@ -136,10 +149,13 @@ Theorem~\ref{thm:bootstrap-unconditional-rate}.
 \label{fig:momentum-empirical-vs-theory}\label{fig:momentum-envelopes}
 \end{figure*}
 
-Theorem~\ref{thm:hb-high} allows singular position covariance.
-When the initial covariance is positive definite, we can ask for
-more: can each eigenvalue remain within a prescribed range at
-fixed damping? We give a separate test for this stronger conclusion.
+We now fix the damping and study the effect of rescaling
+the initial weights. Theorem~\ref{thm:hb-high} allows singular
+position covariances, but its rate gives little information
+about the individual eigenvalues. For positive definite initial
+covariance we can instead estimate how far each eigenvalue
+moves from its initial value. We use this estimate below to
+derive a convergence criterion for white initialization.
 Let $a_0:=\lambda_{\min}(\Spos_0)>0$ and $b_0:=\lambda_{\max}(\Spos_0)$.
 A deformation budget $s>0$ specifies a spectral interval $[a_s,b_s]:=[a_0e^{-2s},b_0e^{2s}]$ for $\Spos_t$.
 For $\cE_0>0$, put $\rho_s:=4b_sL+2\sqrt{2L\cE_0}$ and define
@@ -186,8 +202,8 @@ The test allows arbitrary initial position--velocity correlations
 compatible with positive semidefiniteness. Only the position block must
 be positive definite; the phase matrix may be singular. At fixed
 position scale and damping, sufficiently small initial energy suffices.
-The next example shows how the position scale can instead compensate
-for a prescribed initial energy.
+Conversely, for white initial positions one can satisfy the test
+at a prescribed energy by increasing the position scale.
 
 \begin{corollary}[Two-scale white initialization]
 \label{cor:two-scale-white-window}

@@ -1,13 +1,19 @@
 \section{Loss levels and a sharp capture threshold}\label{node:sec:unrestricted}
 \label{node:sec:partial}
 
-How small must the loss be to guarantee convergence from the
-current control? The distance to the singular set only sees the
-smallest target singular value. Orientation forces two directions
-to be lost before a trajectory can fail. The argument in this
-section and the next works for every $L^2$ initialization.
+We specialize Proposition~\ref{node:prop:gram} to squared
+loss. In this case we can identify the possible limiting loss
+values in terms of the target singular values and prove that
+the two-direction threshold is sharp. The argument applies
+to every $L^2$ initial profile and requires no balance assumption.
 
 \subsection{Stationary subsequences and the residual}
+
+For squared loss, stationarity at the two ends of the network
+restricts the limit to a choice of singular subspaces of the
+target. This discreteness of the loss values persists even
+when repeated singular values allow a continuum of limiting
+matrices.
 
 \begin{theorem}[Quantized limiting loss without balancedness]
 \label{node:thm:loss-quantization}
@@ -117,10 +123,12 @@ $\mathscr S_a$, the loss bound follows.
 
 \subsection{Orientation rules out the loss of just one mode}
 
-At a corank-one stationary matrix the first-order loss variation
-points in the direction detected by the determinant. This gives
-a one-sided quadratic bound without a separate rank-manifold
-Hessian calculation.
+Among the stationary losses just identified, the smallest
+positive one corresponds to the loss of a single singular
+direction. To exclude this type of failure, we exploit the
+sign of the determinant near a corank-one stationary matrix.
+It fixes the sign of the first-order variation of the loss
+in the normal direction.
 
 \begin{theorem}[Exclusion of corank-one collapse]
 \label{node:thm:corank-one-exclusion}

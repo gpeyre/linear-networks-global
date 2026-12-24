@@ -1,6 +1,10 @@
 \subsection{From Flow to Factor Descent}\label{app:gd}
 \label{sec:gd}\label{sec:discrete-factor-descent}
 
+A simultaneous gradient step on the two factors changes the
+Gram imbalance by a term quadratic in the step size. To use
+the initial imbalance in a convergence estimate, we need to
+bound the sum of these changes over all iterations.
 Linear convergence of discrete factor descent is established for
 regression by \citet{XuMinTarmounMalladaVidal2023} and for smooth
 strongly convex predictor losses by

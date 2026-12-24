@@ -1,10 +1,16 @@
 \section{Intrinsic dynamics}\label{app:intrinsic}
-Special conserved spectral values express some covariance blocks in terms
-of fewer variables. This appendix derives these exact reductions.
+Our convergence proofs use the covariance to control the
+training dynamics. In this appendix we study a different use
+of the conservation laws: for certain initial spectra, some
+covariance blocks can be reconstructed from the others at
+every time. We describe the resulting reductions for gradient
+flow and heavy-ball flow.
 
 \subsection{A two-point signed spectrum: hyperbolic isotropy}
-A special two-point spectrum determines the hidden covariance blocks
-from the predictor and therefore closes a smaller equation.
+The predictor velocity depends on both diagonal blocks of the
+weight covariance. We look for initial data for which these
+blocks are determined by the current predictor and a single
+constant fixed at initialization.
 \begin{definition}[Hyperbolic isotropy]\label{def:hyperbolic-isotropy}
 For \(\alpha>0\), the hyperbolically isotropic (HI) leaf is
 \begin{equation}\label{eq:intrinsic-hi}
@@ -125,8 +131,11 @@ at these general spectral values.
 \end{remark}
 
 \subsection{A single phase spectral scale: conformal symplectic isotropy}
-A special conformal spectral identity eliminates the velocity covariance
-within a positive-position chart of the phase flow.
+With momentum, knowledge of the predictor alone no longer
+determines its velocity. We instead study when the position
+and mixed covariance blocks suffice to reconstruct the velocity
+covariance. The relevant spectral constraint now evolves with
+the damping.
 \begin{definition}[Conformal symplectic isotropy]\label{def:csi}
 A phase covariance is conformally symplectically isotropic (CSI) at
 scale \(\theta\ge0\) if
@@ -174,7 +183,7 @@ White position and velocity blocks with \(\Xi_0=0\) give
 Neither choice is needed for convergence: the general theorem controls
 \(D\) by energy even when it is nonsymmetric and \(Q\) is independent.
 
-\begin{remark}[What the reduced state still contains]
+\begin{remark}[The cross blocks do not determine the dynamics]
 Even on CSI, the two cross blocks \(\Svu,\Sqp\) do not generally form a
 closed state. With \(\theta=1,C=0\), choose \(A=\Id_2\) or \(2\Id_2\)
 and \(\Svel=A^{-1}\). Both have

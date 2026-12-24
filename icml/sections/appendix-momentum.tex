@@ -1,10 +1,12 @@
 \section{Tightened Conditional Momentum Rates}
 \label{app:tightened-conditional-momentum}\label{app:momentum-details}
 
-For fixed spectral bounds, we optimize the exponent of a constant-coefficient
-Lyapunov function, keeping track of its prefactor. We give the optimizer, the simpler parameter
-choice used in the numerical figures, and the corresponding global
-bootstrap with its energy prefactor.
+The proof of Theorem~\ref{thm:momentum} uses a convenient choice
+of Lyapunov coefficients. For comparison with the numerical
+trajectories, we study how much the resulting exponent can be
+improved for the same bounds on the position spectrum. We keep
+track of the prefactor because it also enters the condition
+ensuring that the spectrum stays within those bounds.
 
 \begin{proposition}[Tightened conditional energy decay]
 \label{prop:tightened-conditional-momentum-pl}\label{prop:tightened}
@@ -207,9 +209,12 @@ their interiors are certified damping windows.}
 \label{app:large-position-scale-certificate}\label{app:large-position-scale}
 \label{subsec:large-position-scale-certificate}
 
-Increasing position variance can open a damping window without reducing
-the initial loss gap. We quantify that tradeoff and the best rates
-certified by the same bootstrap.
+For white initialization, rescaling the positions changes the
+conditioning of the network while leaving the initial predictor
+equal to zero. This allows us to study the dependence of the
+damping criterion on the initial scale at fixed loss gap.
+We derive the asymptotic range of admissible dampings and
+the best rate certified by this criterion.
 For the two-scale white initialization of
 Corollary~\ref{cor:two-scale-white-window}, the initial mechanical excess
 energy is

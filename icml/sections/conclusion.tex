@@ -1,24 +1,22 @@
 \section{Conclusion}
-For two factors, controlling the drift of a single Gram difference
-gives an explicit high-damping guarantee. For residual networks,
-a two-ended backpropagation estimate turns a predictor margin
-into an explicit rate for smooth PL losses at every depth.
-Without a margin, boundedness of the neural ODE weights still
-suffices at all large depths. Whether training supplies this
-bound depends on the geometry of the loss. For monotone
-Gram losses the candidate singular limits are projections of the
-target, each with a descending path back to it. For analytic
-losses in this class, total collapse has probability zero in
-every dimension. This gives generic convergence in dimension
-two. For radial losses we also exclude partial collapse almost
-surely in higher dimensions. These first-order results imply
-convergence of residual training with momentum at all sufficiently
-large depths and sufficiently high damping. At any positive
-damping, controlling the drift of the depth law gives explicit
-rates on bounded predictor sublevels away from singularity.
-For regression, even when the sublevel contains singular matrices,
-the same two-direction threshold as in first-order training
-suffices if one counts the initial kinetic energy.
-Open questions include partial collapse for anisotropic regression,
-generic convergence at prescribed damping and quantitative
-thresholds at a given confidence level.
+Energy dissipation bounds the drift of Gram differences under
+momentum. For two factors, this yields an explicit damping
+threshold in terms of the initial imbalance and energy. For
+residual networks, the drift bound is uniform in depth. On
+bounded predictor sublevels separated from singularity, it gives
+explicit rates for regular initial profiles at any positive
+damping. For squared loss, the first-order threshold based on
+the two smallest target singular values still suffices when
+the initial energy includes the kinetic term.
+
+Without a margin or a small initial error, convergence at
+large depth depends on the behavior of the neural ODE near
+singular predictors. For analytic monotone Gram losses,
+total collapse has probability zero in every dimension under
+the Gaussian initializations considered here. In dimension two
+this suffices for almost-sure convergence. For radial losses
+we also exclude partial collapse in higher dimensions. These
+conclusions extend to heavy-ball flow above a damping threshold
+that may depend on the draw. Partial collapse for anisotropic
+regression, generic convergence at prescribed damping, and
+explicit thresholds at a given confidence level remain open.

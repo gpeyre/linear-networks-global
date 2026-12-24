@@ -1,10 +1,12 @@
 \section{Uniform comparison with finite residual networks}
 \label{node:sec:finite-depth}
 
-We separate three issues: consistency of the depth discretization,
-stability over an unbounded training interval, and the approximation
-rate for monotone Gram losses. Throughout, $A_s$ denotes the ODE curve and
-$A_s^{(N)}$ the trained step field. Put
+Here we compare training of the finite networks with training
+of the ODE, allowing the initial weights to converge only weakly.
+In this setting the weights themselves may differ by an order-one
+quantity at time zero. We therefore estimate the error in the
+predictor and the error in the change of the weights. With $A_s$
+the ODE curve and $A_s^{(N)}$ the trained step field, put
 \[
  D_s:=P_s^{(N)}-P_s,\qquad
  W_s:= (A_s^{(N)}-A_0^{(N)})-(A_s-A_0).
@@ -14,9 +16,10 @@ Comparing updates ensures $W_0=0$ even for weakly converging starts.
 
 \subsection{Consistency at the mesh points}
 
-The finite product depends on the integrals of the weights over
-each cell. We therefore measure the discrepancy of the primitives
-only at mesh points:
+The Euler product depends on the integral of the weight profile
+over each cell. It is therefore insensitive to any oscillation
+of zero mean on every cell. To preserve this cancellation in the
+error bound, we compare the primitives only at mesh points:
 \[
  \rho_N(H):=\max_{0\le j\le N}\left\|\int_0^{j/N}H(t)\,\dd t\right\|_{\F},
  \qquad
@@ -54,14 +57,14 @@ $C a_k$ per unit matrix argument. Its squared depth norm is at
 most $C N^{-1}\sum_k a_k^2=O(N^{-2})$.
 
 Next compare the Euler products of $B$ and $\bar A$.
-For $a\le b$ the difference over layers $a,\ldots,b$ is
+On layers $a,\ldots,b$, let $L_k$ be the product for $B$ from
+$b$ down to $k+1$ and $J_k$ the product for $\bar A$ from $k-1$
+down to $a$. Telescoping gives the difference
 \[
- \sum_{k=a}^b U_k(H_k-H_{k-1})V_k,\qquad
- H_k:=\int_0^{k/N}(B-A)(t)\,\dd t ,
+ \sum_{k=a}^b L_k(H_k-H_{k-1})J_k,\qquad
+ H_k:=\int_0^{k/N}(B-A)(t)\,\dd t .
 \]
-where $U_k$ is the product for $B$ from $b$ down to $k+1$
-and $V_k$ that for $\bar A$ from $k-1$ down to $a$.
-Both sequences have uniformly bounded total variation: adding
+Both product sequences have uniformly bounded total variation: adding
 or removing one factor costs at most $C\|B_j\|_{\F}/N$ or
 $C\|\bar A_j\|_{\F}/N$ for the corresponding index $j$.
 Summation by parts therefore bounds the display by
@@ -71,6 +74,11 @@ proves \eqref{node:eq:finite-consistency}.
 \end{proof}
 
 \subsection{A finite-time comparison suffices for smooth PL losses}
+
+A direct Gronwall estimate of the error grows with the length
+of the training interval. We use it only until the ODE loss is
+small enough that the remaining lengths of both trajectories
+can be bounded by their current loss gaps.
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:finite-transfer}]
 On a fixed training interval $[0,S]$, both families of weights
@@ -129,14 +137,24 @@ in $N$ proves \eqref{node:eq:deep-bound}.
 \subsection{Radial PL losses and the training clock}
 \label{node:sec:radial}
 
-The main probabilistic argument concerns the set of points visited
-by a trajectory. For approximation at equal training times we also
-need quantitative control of its parametrization.
+For a radial loss the gap depends only on the distance to the
+target:
+\begin{equation}\label{node:eq:radial}
+ \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F}.
+\end{equation}
+Its gradient is a scalar multiple of the squared-loss gradient.
+Thus the two flows visit the same weights,
+which suffices to study boundedness. To compare the finite network
+and the ODE at the same training time, we also need bounds on
+the change of time along each path.
 
 \begin{lemma}[Change of training time]\label{node:lem:radial}
 Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial}, with
-$T$ the unique minimizer and $a(0):=\kappa$,
-\eqref{node:eq:radial-clock} holds. At each depth, let
+$T$ the unique minimizer, the relative speed satisfies
+\begin{equation}\label{node:eq:radial-clock}
+ a(r):=\varphi'(r)/r,\qquad \kappa\le a(r)\le L\quad(r>0).
+\end{equation}
+Set $a(0):=\kappa$. At each depth, let
 $\widehat A_\tau$ denote the trajectory for squared loss, with
 $\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
 The trajectory for $\ell$ is $A_s=\widehat A_{\tau(s)}$,
@@ -168,6 +186,11 @@ $1+(1-r^2)/(1+r^2)^2\in[7/8,2]$. Thus Assumption~\ref{ass:loss}
 holds, for instance with $\kappa=7/8$ and $L=2$.
 
 \subsection{A quantitative estimate at equal training times}
+
+The preceding finite-time argument proves convergence but
+loses the order of the mesh error as the comparison time grows.
+We recover this order by exploiting contraction of the predictor
+near the target and integrating its effect on the weight updates.
 
 \begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
 \emph{Step 1: losses that are $C^2$ near the target.}

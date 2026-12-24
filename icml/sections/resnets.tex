@@ -1,20 +1,23 @@
 \section{Residual Networks: Conditional Convergence}
 \label{sec:resnets}\label{sec:deep-resnets}
 
+This section studies gradient flow for linear residual networks.
+We are interested in rates that remain positive as the number
+of layers increases and that can be compared directly with
+the rate for the limiting neural ODE.
 \ifdefined\ndstandalone
-For two factors a positive effective imbalance guarantees an
-exponential rate even at large initial loss \citep{MinVidalMallada2023}.
+For two factors, a positive effective imbalance suffices to
+bound the rate independently of the initial loss
+\citep{MinVidalMallada2023}.
 \else
-For two factors, the conserved imbalance in Section~\ref{sec:model}
-gives the loss exponent $2\kappa g(\Sigma_0)$ regardless of the
-initial loss. Section~\ref{sec:momentum} controls its drift under inertia.
+For two factors, the initial imbalance alone gives the loss
+exponent $2\kappa g(\Sigma_0)$ in \eqref{eq:shallow-main}.
 \fi
-What replaces this guarantee at large depth? We return to
-first-order flow and train each residual matrix directly. Each
-layer receives a gradient through two partial products. We show
-how to control both using either a weight bound or an initial
-loss margin, then reduce the large-depth problem to boundedness
-of a single neural ODE trajectory.
+At greater depth, estimating the gradient at a given layer
+requires controlling the products of all the factors before
+and after it. We derive these estimates in residual coordinates
+so that the same argument applies to the propagators of the
+limiting ODE.
 
 \ifdefined\ndstandalone
 \begin{assumption}[Smooth PL loss]\label{ass:loss}
@@ -25,22 +28,39 @@ for some $\kappa>0$ and all $P$. Write $\ell_\star:=\inf\ell$.
 \fi
 \subsection{Gradient Flow at Finite and Continuous Depth}
 
-We use $s$ for training time and $t\in[0,1]$ for depth.
-The weights belong to $\Hcal:=L^2([0,1];\R^{d\times d})$ with
-the integrated Frobenius inner product. At depth $N$, the weight
-curve $A$ takes the value $A_k$ on the $k$th cell of the uniform
-mesh. The network maps an input $x$ to $\Phi_N(A)x$, where
+To compare training at different depths, we must specify
+both the scale of each residual update and the time scale of
+gradient flow. We choose these normalizations so that the
+finite network and the limiting ODE can be trained in the
+same space of matrix-valued functions. We denote training
+time by $s$ and depth by $t\in[0,1]$.
+Consider a network of $N$ square layers of width $d$. Layer
+$k$ maps $x_{k-1}$ to $x_k=U_kx_{k-1}$. We parameterize
+the predictor $\Phi_N$ by the residual matrices
+$A=(A_1,\ldots,A_N)$, the scaled deviations from the identity:
 \begin{equation}\label{node:eq:stack}
- R_k:=I_d+A_k/N,\qquad \Phi_N(A):=R_N\cdots R_1.
+ A_k:=N(U_k-I_d),\qquad \Phi_N(A):=U_N\cdots U_1.
 \end{equation}
-This product is the forward Euler approximation of the neural ODE
+Thus $x_k=x_{k-1}+A_kx_{k-1}/N$ and $x_N=\Phi_N(A)x_0$.
+Identify $A$ with the step function equal
+to $A_k$ on $((k-1)/N,k/N]$. At training time $s$ we write
+$A_s$ for the whole profile and $A_{s,k}$ for its $k$th value,
+suppressing $s$ when time is fixed.
+
+The same representation lets us compare depths in
+$\Hcal:=L^2([0,1];\R^{d\times d})$ with the integrated
+Frobenius inner product. The residual updates are forward
+Euler steps for the neural ODE, where a prime denotes the
+depth derivative:
 \begin{equation}\label{node:eq:model}
  X_A'=AX_A,\qquad X_A(0)=I_d,\qquad \Phi(A):=X_A(1).
 \end{equation}
 We allow any $A\in\Hcal$ in the ODE and set $\Phi_\infty:=\Phi$.
-At either depth, write $P:=\Phi_N(A)$, $E:=\nabla\ell(P)$ and
-$\Delta:=\ell(P)-\ell_\star$ for a loss satisfying
-Assumption~\ref{ass:loss} on square matrices.
+For a loss satisfying Assumption~\ref{ass:loss} on square matrices,
+write $P:=\Phi_N(A)$ for the predictor, $E:=\nabla\ell(P)$ for
+its loss gradient and $\Delta(P):=\ell(P)-\ell_\star$ for the gap.
+We abbreviate $\Delta_s:=\Delta(P_s)$ and use dots for
+training-time derivatives.
 
 \paragraph{Backpropagation.}
 Let $\Gcal_{N,A}:=D\Phi_N(A)^*$ in the depth inner product and
@@ -50,17 +70,18 @@ identity are
  \partial_s A=-\Gcal_{N,A} E,\qquad
  -\partial_s\Delta=\|\Gcal_{N,A} E\|_{\Hcal}^2.
 \end{equation}
-At layer $k$, $(\Gcal_{N,A}E)_k=R_{>k}^\top E R_{<k}^\top$,
-where $R_{>k}$ and $R_{<k}$ are the products after and before
-layer $k$ in \eqref{node:eq:stack}. In the ODE these products
-become propagators:
-$(\Gcal_A E)(t)=Q_A(t)^\top E X_A(t)^\top$, where
-$Q_A(t):=\Phi(A)X_A(t)^{-1}$.
+For layer $k$, let $U_{>k}:=U_N\cdots U_{k+1}$ and
+$U_{<k}:=U_{k-1}\cdots U_1$, with empty products equal to $I_d$.
+Then $(\Gcal_{N,A}E)_k=U_{>k}^\top E U_{<k}^\top$.
+In the ODE the corresponding propagators are
+$Q_A(t):=\Phi(A)X_A(t)^{-1}$ and $X_A(t)$, so
+$(\Gcal_A E)(t)=Q_A(t)^\top E X_A(t)^\top$.
 
-\paragraph{The same product on different time scales.}
-At fixed $N$, setting $U_k:=R_k$ gives an ordinary deep linear
-network. Since $\|A\|_{\Hcal}^2=N^{-1}\sum_k\|A_k\|_{\F}^2$,
-the chain rule gives
+\paragraph{Training time in residual and factor coordinates.}
+At fixed $N$, training the residuals $A_k$ or the factors
+$U_k$ gives the same predictor path at different speeds.
+Indeed, $\|A\|_{\Hcal}^2=N^{-1}\sum_k\|A_k\|_{\F}^2$, so
+the chain rule and \eqref{node:eq:stack} give
 \begin{equation}\label{eq:resnet-clock}
  \partial_s A_k=-N\nabla_{A_k}\ell(P),\qquad
  \partial_s U_k=-N^{-1}\nabla_{U_k}\ell(P).
@@ -76,11 +97,19 @@ Section~\ref{sec:model} thus halves the exponent in
 \eqref{eq:shallow-main} to $\kappa g(\Sigma_0)$.
 \fi
 
-\subsection{How Weight Size Controls the Rate}
+\subsection{Convergence under a Weight Bound}
 
-A bound on the root mean square weight norm keeps the gradient
-at every layer comparable to the endpoint gradient. The depth
-correction below quantifies the cost of the Euler discretization.
+To use the PL inequality in Assumption~\ref{ass:loss}, we need
+to estimate how much of the predictor gradient reaches each
+layer. Suppose for instance that $U_k=(1-\varepsilon)I_d$
+for every $k$, with $0<\varepsilon<1$ fixed. The gradient
+at each layer in the depth metric is $(1-\varepsilon)^{N-1}E$,
+so the fraction transmitted decays exponentially with depth.
+If instead $A_k=-aI_d$ for a fixed $a>0$, the multiplier is
+$(1-a/N)^{N-1}$ and tends to $e^{-a}$. In this subsection we
+derive a corresponding lower bound for general, possibly
+noncommuting layers under a bound on the root mean square
+norm of the residual weights.
 
 \begin{theorem}[Conditional rate]\label{thm:resnet-conditional}
 Under Assumption~\ref{ass:loss}, \eqref{node:eq:training} has a
@@ -102,7 +131,7 @@ so local solutions extend globally. For finite $N$, put
 $x_k:=\|A_k\|_{\op}/N$. Then $\sum_k x_k\le B$ and
 $\sum_k x_k^2\le B^2/N<1$. Since $(1-x)e^x\ge1-x^2$ on $[0,1]$,
 \[
- \prod_{j\ne k}\sigma_{\min}(R_j)
+ \prod_{j\ne k}\sigma_{\min}(U_j)
  \ge e^{-\sum_j x_j}(1-\textstyle\sum_j x_j^2)\ge q_N(B).
 \]
 In the ODE the inverse propagator norms have product at most
@@ -127,16 +156,19 @@ through the others, whereas two can block every update
 \subsection{Explicit Guarantees from Initialization}
 \label{sec:resnet-explicit}
 
-Can we check the hypotheses before training? Two tests give
-explicit rates. The first uses the distance the weights can travel.
-The second uses only a singular-value margin on the predictor.
-Conserved Gram differences can sharpen the latter rate.
+To apply Theorem~\ref{thm:resnet-conditional} before training,
+we need to bound the radius $B$ in terms of the initial data.
+We first use the length estimate in its proof to find a range
+of initial losses for which the weights remain in a prescribed
+ball. We then derive a different estimate when the initial loss
+sublevel is separated from the singular matrices. This second
+argument applies at every depth, without the restriction $N>B^2$.
 
 \paragraph{A small-loss test.}
-Local convergence for linear continuous-depth networks also follows
-from the kernel bounds of \citet{BarboniPeyreVialard2022ResNets}.
-Here we can integrate the changing conditioning explicitly and
-retain the finite-depth correction.
+The kernel bounds of \citet{BarboniPeyreVialard2022ResNets}
+already imply local convergence in the continuous-depth case.
+For linear networks we can quantify the dependence of the
+admissible initial error on both the initial norm and the depth.
 For $N>B^2$, the length estimate in Theorem~\ref{thm:resnet-conditional}
 prevents exit from the ball of radius $B$ after time $u$ if
 \begin{equation}\label{eq:resnet-local}
@@ -154,9 +186,12 @@ $\sqrt{2\Delta_0/\kappa}<e^{-a}$
 (Appendix~\ref{app:resnets}).
 
 \paragraph{A margin without balance.}
-The deficiency margin of \citet{AroraCohenGolowichHu2019}
-keeps the predictor away from singular matrices. We use its
-sublevel version
+The preceding argument controls the partial products by
+restricting the distance traveled by the weights. We now
+use a lower bound on the smallest singular value of the full
+product instead. We formulate the deficiency margin of
+\citet{AroraCohenGolowichHu2019} as a condition on the
+initial loss sublevel:
 \begin{equation}\label{eq:resnet-floor}
  \sigma_{\min}(P)\ge c>0
  \quad\text{whenever }\ell(P)\le\ell(P_0).
@@ -180,7 +215,7 @@ $\kappa c^2/M^2$.
 \end{theorem}
 \begin{proof}[Proof sketch]
 Write $F=\Gcal_{N,A} E$ and $v=\|F\|_{\Hcal}$. At finite
-depth, $R_{k+1}^\top F_{k+1}=F_k R_k^\top$.
+depth, $U_{k+1}^\top F_{k+1}=F_k U_k^\top$.
 Summing from both ends of the network and averaging over $k$
 gives
 \[
@@ -208,9 +243,11 @@ rate also for smooth PL losses. This is a flow result: the
 discrete step in \citet{AroraCohenGolowichHu2019} must also
 control changes in the adjacent Gram differences.
 
-\paragraph{Recovering the balanced benchmark.}
-What do we gain from the relative conditioning of layers?
-For $P=U_N\cdots U_1$, gradient flow conserves each
+\paragraph{Rate improvement near balance.}
+Theorem~\ref{thm:resnet-margin} makes no use of the relative
+scales of adjacent layers. To quantify the improvement available
+when the factors are nearly balanced, we use the fact that
+gradient flow for $P=U_N\cdots U_1$ conserves each
 $D_k:=U_{k+1}^\top U_{k+1}-U_kU_k^\top$. Balance means
 $D_k=0$ for every $k$. At depth two this makes the
 imbalance-only bound vanish. With a margin, however,
@@ -219,7 +256,7 @@ $2\kappa N c^{2-2/N}$ \citep[Table~1]{MinVidalMallada2023}.
 By \eqref{eq:resnet-clock}, this becomes $2\kappa c^{2-2/N}$
 and tends to $2\kappa c^2$. The unimodal and homogeneous cases in
 \citet{MinVidalMallada2023} can give rates even at zero margin.
-Here we retain \eqref{eq:resnet-floor} but allow arbitrary signs
+We retain \eqref{eq:resnet-floor} but allow arbitrary signs
 and eigenspaces of the $D_k$.
 
 \begin{proposition}[Rate beyond balance]\label{prop:resnet-imbalance}
@@ -256,15 +293,24 @@ layers gives weight $j(N-j)/N\le N/4$ for this cost.
 Apply Jensen and PL (Appendix~\ref{app:resnets}).
 \end{proof}
 
-For cell averages of a $C^1$ initial curve, $N^2D_k$ samples
-the continuum Gram difference of \citet{PfaffUhlenbeck2026},
-given in \eqref{node:eq:depth-law}. Thus $H$ is its integrated
-operator norm. For the ODE only its eigenvalue spread
-enters the sharper penalty (Appendix~\ref{app:resnets}).
+The continuous counterpart of the adjacent Gram differences
+is the depth law of \citet{PfaffUhlenbeck2026}:
+\begin{equation}\label{node:eq:depth-law}
+ \mathcal C_A:=\partial_t(A+A^\top)+A^\top A-AA^\top .
+\end{equation}
+First-order ODE training preserves this quantity in the sense
+of distributions (Proposition~\ref{node:prop:depth-conservation}).
+For cell averages of a $C^1$ initial curve $A_0$, $N^2D_k$
+approximates $\mathcal C_{A_0}(k/N)$ uniformly in $k$. Thus
+$H$ is its integrated operator norm. For the ODE only its
+eigenvalue spread enters the sharper penalty
+(Appendix~\ref{app:resnets}).
 
-\paragraph{How close must the target be to the identity?}
-For $\ell(P)=\|P-T\|_{\F}^2/2$ and $A_0=0$, every factor starts
-at $I_d$, so $h_N=0$ and $2\Delta_0=r^2$ with $r:=\|I_d-T\|_{\F}$.
+\paragraph{Target error at identity initialization.}
+To compare the two initialization criteria, consider squared
+loss $\ell(P)=\|P-T\|_{\F}^2/2$ and zero residual weights
+$A_0=0$. Every factor then starts at $I_d$, so $h_N=0$ and
+$2\Delta_0=r^2$ with $r:=\|I_d-T\|_{\F}$.
 The deficiency margin of \citet{AroraCohenGolowichHu2019} is
 $c=\sigma_{\min}(T)-r$. Thus $r<\sigma_{\min}(T)$ gives the
 balanced rate above; $r<1/2$ suffices since
@@ -284,10 +330,20 @@ as sufficient exponents in $\Delta_s\le\Delta_0 e^{-\lambda s}$
 (Appendix~\ref{app:resnets}). Special targets can lie farther
 from $I_d$, as in the positive definite case of \citet{Bartlett2018}.
 
-\subsection{From One ODE to All Large Depths}
+\subsection{Transfer from Continuous to Finite Depth}
 
-When both tests fail, we can still transfer boundedness of a
-single ODE trajectory to the finite networks. Write
+For the random initializations studied in
+Section~\ref{node:sec:main}, it will be easier to establish
+boundedness for the ODE than for each of its discretizations.
+The usual Euler approximation on a fixed training interval
+does not suffice here, since the depth needed to achieve a
+given accuracy may grow with the length of the interval.
+We show that it suffices to follow the ODE until the local
+criterion \eqref{eq:resnet-local} applies to the finite
+networks. The remaining training time can then be arbitrarily
+long.
+
+Write
 $A_s=A_s^{(\infty)}$ for the ODE weights and $A_s^{(N)}$ for the
 trained step fields. Use the same convention for endpoints
 $P_s$ and gaps $\Delta_s$. A natural initialization takes the cell averages
@@ -339,13 +395,14 @@ to $s\ge0$ since $A_s$ has a strong limit, proving
 \eqref{node:eq:deep-bound} (Appendix~\ref{node:sec:finite-depth}).
 \end{proof}
 
-\paragraph{Why the ODE bound matters.}
+\paragraph{Divergence for a reachable target.}
 Liouville's formula gives $\det\Phi(A)=\exp(\int_0^1\tr A)>0$.
-Every matrix of positive determinant is reachable
+Conversely, every matrix in $\GL^+(d)$, the set of real
+$d\times d$ matrices with positive determinant, is reachable
 (Remark~\ref{node:rem:reach}). Even for these targets the training
 weights can diverge along the ODE while the loss stays positive.
 
-\begin{example}[A rotation that training misses]
+\begin{example}[Rank loss for a rotation target]
 \label{node:ex:collapse}
 For $d\ge2$ let $\Pi$ project onto the first two coordinates.
 Take $T=I_d-2\Pi$, the rotation by $\pi$ in that plane, and
@@ -359,7 +416,7 @@ $\dot z=-e^z(e^z+1)$, so $z\to-\infty$. At finite depth $N\ge2$,
 $z\to-N$, giving a limiting weight norm $\sqrt{2}N$.
 The two axes shrink together, although a skew generator in the
 ODE or a single residual block at finite depth can realize the
-rotation. This continuous-time version of the obstruction in
-\citet{Bartlett2018} raises a question: how often does training
-select such a trajectory? Section~\ref{node:sec:main} shows why
-answering this question requires more than the PL inequality.
+rotation. This is the continuous-time analogue of the obstruction
+in \citet{Bartlett2018}. For this target, random initialization
+rules out collapse almost surely under the hypotheses of
+Theorem~\ref{node:thm:deviatoric-gaussian}.

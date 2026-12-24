@@ -1,6 +1,11 @@
 \subsection{The Covariance Form of Imbalance}
 \label{sec:laws}\label{sec:conservation-hyperbolic}
 
+We first relate the conserved Gram imbalance of the hidden
+units to the covariance of their input and output weights.
+Multiplying the covariance by the signature matrix $J$ from
+\eqref{eq:margins} recovers the nonzero spectrum of the
+imbalance. To check the normalization, recall that
 Euclidean gradient flow in $(X,Y)$ is the flow of $n\cL$ in $(U,V)$.
 With $E_t:=\nabla\ell(S_t)$, it reads
 \begin{equation}\label{eq:mean-field-gradient-flow}

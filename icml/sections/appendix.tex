@@ -1,5 +1,18 @@
 \section{Technical details and proofs}\label{app:technical-details}\label{app:convergence-proofs}
+We give the proofs of the two-factor estimates used in
+Sections~\ref{sec:model} and~\ref{sec:momentum}. We separate
+the spectral inequalities that hold for any pair of factors
+from the estimates on their evolution. This allows us to use
+the same inequalities for gradient flow, discrete descent,
+and heavy-ball flow, even though only the first of these
+preserves the Gram imbalance.
 \subsection{Loss estimates}\label{app:proofs}
+The sampling and descent arguments require control of both
+the gradient and the distance to the set of minimizers in
+terms of the loss gap. We derive these bounds directly from
+Assumption~\ref{ass:loss}, since we allow nonconvex losses
+and nonunique minimizers.
+
 \begin{lemma}[Smooth PL consequences]\label{lem:pl}
 Under Assumption~\ref{ass:loss}, the minimizer set
 $\cS_\star:=\{S:\ell(S)=\ell_\star\}$ is nonempty, and
@@ -48,9 +61,11 @@ $\cS_\star=\Svu_\star+\kerop\quadH$.
 
 \subsection{Covariance closure and conservation laws}
 \label{app:covariance-laws}
-Direct matrix differentiation proves closure and conservation at
-every width. The measure interpretation is given separately in
-Appendix~\ref{app:mean-field}.
+We return to finite-width factors to prove the covariance
+identities of Appendix~\ref{app:two-factor}. All neurons evolve
+under the same linear map, which allows us to compare the
+covariance spectra at different times even when the initial
+covariance is singular.
 
 \begin{proof}[Proof of Proposition~\ref{prop:covariance-closure-laws}]
 Since $\dot W_t=-G_tW_t$ and $G_t^\top=G_t$,
@@ -124,8 +139,11 @@ in Remark~\ref{rem:singular-support}.
 \end{remark}
 
 \subsection{Linear Convergence}\label{app:gf}
-We record the algebra of the margin estimate to fix the normalization
-and to apply it later to a changing imbalance matrix.
+To pass from the PL inequality for the predictor to one for
+the factors, we need lower bounds on the smallest eigenvalues
+of both diagonal covariance blocks. We first derive these bounds
+at a fixed pair of factors. Only when we apply them along the
+flow do we use conservation of the imbalance.
 
 \begin{lemma}[Spectral estimate of Min et al.]\label{lem:margin-root}
 For any pair $X,Y$, form $S=YX^\top$, $\imb=X^\top X-Y^\top Y$, $p_\pm,b_\pm$
@@ -441,7 +459,12 @@ predictor minimizer.
 \end{example}
 
 \subsection{Finite Width Convergence}\label{app:sampling}
-Write $r_0:=\rankop\tSigma_0$ for the population covariance rank.
+We first quantify how a relative perturbation of the initial
+covariance affects the exponent and the prefactor in the loss
+bound. This separates the deterministic comparison from the
+probabilistic estimate of the required width. Throughout, we
+write $r_0:=\rankop\tSigma_0$ for the population covariance rank.
+
 \begin{theorem}[Relative initialization stability]\label{thm:relative}
 Under Assumption~\ref{ass:loss}, let $\tSigma_0\succeq0$ with
 $\gap{\tSigma_0}>0$, and put $\widetilde B_0:=\norm{\tSigma_0}_{\op}$ and
@@ -815,8 +838,13 @@ sample is already optimal.
 \end{proof}
 
 \subsection{Heavy-ball Momentum}\label{app:momentum-proof}
-We first expand the closed phase equation, then establish global
-existence, position-deformation estimates, and the energy bootstrap.
+We now prove the estimates of Section~\ref{sec:momentum}.
+The two damping criteria use different information about the
+velocity: the first controls the change in Gram imbalance,
+whereas the second controls the deformation of the entire
+position covariance. We start by deriving the equations for
+the covariance blocks that enter these bounds.
+
 For positions $x:=(u,v)$ and velocities $y:=(p,q)$, let
 $\nu_t\in\cP_2(\R^{2m})$ be their joint distribution. Its covariance is
 $\Phase_t:=\int\binom xy\binom xy^{\!\top}\,\dd\nu_t(x,y)$,
@@ -844,7 +872,7 @@ In particular, the predictor velocity and acceleration are
  \ddot\Svu+\gamma\dot\Svu=2\Sqp-E\Suu-\Svv E.
 \end{equation}
 
-\paragraph{What remains conserved?}
+\paragraph{Conformal symplectic structure.}
 Damped Hamiltonian dynamics are conformally symplectic
 \citep{FrancaSulamRobinsonVidal2020}. Here the common symmetric
 force matrix gives a direct covariance version.
@@ -1135,9 +1163,11 @@ definiteness of the \emph{phase} covariance is never required; in particular
 zero-speed initialization is covered.
 
 \subsection{An exact decomposition of hidden kinetic energy}
-Prescribing the position covariance and its derivative does not determine
-the kinetic energy: velocity components that leave the covariance
-unchanged can still contribute to it.
+The preceding estimates involve the kinetic energy of the
+particles, which cannot in general be recovered from the
+position covariance and its time derivative. For a given
+covariance velocity we determine the least kinetic energy
+needed to realize it and identify the remaining contributions.
 
 \begin{proposition}[Minimum-energy lift of a covariance velocity]\label{prop:kinetic}
 Fix $A\succ0$ and a symmetric matrix $H$ as the desired value of $\dot A$.

@@ -1,11 +1,13 @@
 \section{Roadmap for generic convergence}\label{node:sec:guide}
 
-Theorem~\ref{node:thm:finite-transfer} reduces the generic result to
-boundedness at continuous depth. There are two routes through the proof.
-For analytic monotone Gram losses in dimension two, the only possible
-failure is total collapse. For radial losses in any dimension,
-Lemma~\ref{node:lem:radial} reduces the problem to squared loss,
-where we also analyze partial collapse. We use $s$ for the training
+By Theorem~\ref{node:thm:finite-transfer}, it remains to show
+that the initial profiles giving rise to unbounded ODE trajectories
+have probability zero. The proof depends on the rank that the
+predictor can retain in the limit. In dimension two, for analytic
+monotone Gram losses, we need only exclude collapse of the entire
+predictor. In higher dimensions some directions may survive.
+For radial losses we study this interaction by reducing the
+dynamics to squared loss via Lemma~\ref{node:lem:radial}. We use $s$ for the training
 time of the loss under study. The symbol $N$ is available for other
 uses until the return to finite depth in Appendix~\ref{node:sec:completion}.
 
@@ -25,7 +27,7 @@ Bounded variation means that the distributional depth derivative
 is a finite matrix-valued measure. Time derivatives refer to
 training unless a new clock is specified.
 
-\paragraph{Which initializations?}
+\paragraph{Gaussian initial profiles.}
 A full-support Gaussian on $\Hcal$ has the form
 $A_0=m+\sum_{j\ge1}\sqrt{\lambda_j}\,g_j e_j$
 for a mean $m\in\Hcal$, an orthonormal basis, independent standard

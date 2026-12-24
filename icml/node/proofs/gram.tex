@@ -1,15 +1,58 @@
 \section{Monotone Gram losses and the singular boundary}
 \label{node:sec:gram}
 
-We first prove the gradient representation and the deterministic
-capture test in Section~\ref{node:sec:main}. The counterexample at the
-end explains why a PL inequality cannot give the same conclusion.
+In this appendix we identify the role of Gram monotonicity in
+Proposition~\ref{node:prop:gram}. The gradient representation
+restricts the possible singular limits to projections of the
+target. We use the orientation of the predictor to exclude
+failure by the loss of a single direction and show by example
+where this argument breaks down for a general PL loss.
 Throughout this appendix $E(P):=\nabla\ell(P)$ and
 $\Delta(P):=\ell(P)-\ell(T)$.
 
-\subsection{From comparison of errors to PL}
+\subsection{Smoothness and monotonicity of Gram losses}
 
-Let $R=P-T$. On positive definite matrices, $h(S)=\ell(T+S^{1/2})$
+The two derivative bounds in Section~\ref{node:sec:main}
+serve different purposes. The gradient of $h$ controls the
+effect of increasing the squared error on each input. Its
+Hessian enters the smoothness estimate for the predictor loss.
+
+\paragraph{A sufficient Hessian bound.}
+Write $R:=P-T$, $S:=R^\top R$ and $Z:=R^\top H+H^\top R$ for
+a predictor perturbation $H$. Under Definition~\ref{node:def:gram},
+\[
+ D^2\ell(P)[H,H]
+ =2\langle\nabla h(S),H^\top H\rangle_{\F}+D^2h(S)[Z,Z].
+\]
+The first term lies between $c_-\|H\|_{\F}^2$ and
+$c_+\|H\|_{\F}^2$. Since $\|Z\|_{\F}\le
+2\|S\|_{\op}^{1/2}\|H\|_{\F}$, we obtain
+\[
+ \|\nabla^2\ell(P)\|_{\op}
+ \le c_++4\|S\|_{\op}\|\nabla^2h(S)\|_{\op},
+\]
+where both Hessian norms are induced by the Frobenius norm.
+At $P=T$ the second term in the chain rule vanishes, giving
+$\nabla^2\ell(T)\succeq c_- I$. Away from $T$, the Hessian
+of $\ell$ can have negative eigenvalues.
+
+\paragraph{Extension beyond $C^2$.}
+Throughout Sections~\ref{node:sec:main} and~\ref{sec:residual-momentum}
+we may use the following more general definition, retaining
+the additional hypotheses of each result. Let $\ell(P)=h(R^\top R)$
+have an $L$-Lipschitz gradient. We require only that
+$h:\Sp^d\to\R$ satisfy, for all $S,H\succeq0$ and some fixed
+$0<c_-\le c_+<\infty$,
+\begin{equation}\label{node:eq:gram-increments}
+ c_-\tr H\le 2[h(S+H)-h(S)]\le c_+\tr H .
+\end{equation}
+For $C^2$ functions $h$ this is equivalent to the derivative
+bounds in Definition~\ref{node:def:gram}: integrate along
+$S+tH$ for one direction and differentiate along $H=xx^\top$
+for the other.
+
+Even in this generality, on positive definite matrices
+$h(S)=\ell(T+S^{1/2})$
 is continuously differentiable. Apply \eqref{node:eq:gram-increments}
 to increments $t xx^\top$, divide by $t$ and send $t\downarrow0$.
 This gives $c_- I_d\preceq2\nabla h(S)\preceq c_+ I_d$.
@@ -27,26 +70,64 @@ of the positive semidefinite cone is needed. In particular,
  \|E(P)\|_{\F}^2\ge c_-^2\|R\|_{\F}^2
        \ge 2(c_-^2/c_+)\Delta(P).
 \]
-The increment bounds do not replace the smoothness requirement on $\ell$.
+This proves PL and uniqueness of the minimizer. If $\ell$ is
+$C^2$ near $T$, the quadratic lower bound also gives
+$\nabla^2\ell(T)\succeq c_-I$, as used in
+Proposition~\ref{node:prop:approximation}.
 
-For the regression example, set $h(S)=\mathbb E[\rho(x^\top S x/2)]$.
+\subsection{Examples beyond least squares}
+
+The increment condition admits both regression losses that
+weight inputs according to their current errors and radial losses
+with limited differentiability.
+
+\paragraph{Nonlinear regression losses.}
+For $C_x:=\mathbb E[xx^\top]\succ0$ finite and
+$0<b\le\rho'(u)\le B$ on $[0,\infty)$, set
+\[
+ \ell(P):=\mathbb E[\rho(\|Rx\|^2/2)],\qquad
+ h(S):=\mathbb E[\rho(x^\top S x/2)].
+\]
 The bounds on $\rho'$ give \eqref{node:eq:gram-increments} with
 $c_-=b\lambda_{\min}(C_x)$ and $c_+=B\lambda_{\max}(C_x)$.
 Differentiation under the expectation is justified by the finite
-second moment and bounded derivative. The additional condition
+second moment and bounded derivative, and gives
+$C(P)=\mathbb E[\rho'(\|Rx\|^2/2)xx^\top]$.
+For $\rho\in C^2$, the additional condition
 $\sup_{u\ge0}u|\rho''(u)|<\infty$ suffices for $L$-smoothness:
 the Hessian of $y\mapsto\rho(\|y\|^2/2)$ has norm at most
 $B+2\sup_u u|\rho''(u)|$, and composition with $R\mapsto Rx$
-costs at most $\|x\|^2$. For $\rho(u)=u+\eta\log(1+u)$ this
+costs at most $\|x\|^2$. For $\rho(u)=u+\eta\log(1+u)$, $\eta>0$, this
 condition holds. A finitely supported input law then gives a
 real-analytic loss. Convexity can fail: for uniform inputs among
 the coordinate vectors, varying a single residual entry $z$ gives
 second derivative $(1+\eta(1-z^2/2)/(1+z^2/2)^2)/d$,
 negative at $z^2=6$ when $\eta>8$.
 
+\paragraph{Radial losses without a continuous Hessian.}
+Every $L$-smooth radial PL loss with unique minimizer $T$ is
+covered by \eqref{node:eq:gram-increments}. Indeed, take
+$h(S)=\ell_\star+\varphi(\sqrt{\tr S})$. By
+Lemma~\ref{node:lem:radial}, the derivative of
+$u\mapsto 2\varphi(\sqrt u)$ lies in $[\kappa,L]$ for $u>0$.
+Integration and continuity at zero give the required bounds.
+For example, with $r=\|R\|_{\F}$ and $\eta>0$, take
+\[
+ \varphi(r)=\tfrac12 r^2+\tfrac\eta2\max\{r-1,0\}^2 .
+\]
+The second term is $\eta/2$ times the squared distance to
+the unit Frobenius ball. Its gradient is $\eta$ times the
+residual of orthogonal projection onto this ball, hence
+$\eta$-Lipschitz. The loss is $1$-strongly convex and
+$(1+\eta)$-smooth but has no second derivative in the radial
+direction at $r=1$.
+
 \subsection{Singular limits and the two-direction threshold}
 
-We use the two-sided stationarity residual
+At a singular predictor, a nonzero loss gradient need not
+produce a large weight gradient. Lemma~\ref{node:lem:two-sided}
+suggests measuring the components that remain visible from
+the two ends of the network through the residual
 \[
  N(P)^2:=\|P^\top E(P)\|_{\F}^2+\|E(P)P^\top\|_{\F}^2 .
 \]
@@ -142,11 +223,18 @@ over orthogonal projectors. Diagonalizing $TC_xT^\top$ gives
 the stated sum of the two smallest eigenvalues divided by two.
 \end{proof}
 
-\subsection{Why PL alone is insufficient}
+For radial losses the corresponding two-direction threshold is
+sharp even without analyticity: apply
+Corollary~\ref{node:cor:two-mode-capture} in squared-loss time
+and then Lemma~\ref{node:lem:radial}.
 
-A strongly convex loss can have a sublevel whose intersection
-with $\GL^+(d)$ has a component separated from the minimizer.
-The ODE cannot leave this component while decreasing the loss.
+\subsection{A strongly convex counterexample}
+
+To see why strong convexity alone cannot replace Gram
+monotonicity, we construct a quadratic loss whose sublevel
+intersects $\GL^+(d)$ in a component separated from the
+minimizer. A trajectory starting in that component cannot
+leave it while decreasing the loss.
 
 \begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
 In every $d\ge2$ there is a smooth strongly convex quadratic

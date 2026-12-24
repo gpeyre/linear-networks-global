@@ -1,14 +1,20 @@
 \section{Residual Networks with Momentum}
 \label{sec:residual-momentum}
 
-Momentum changes the training equation but leaves the forward
-model unchanged. Can a single damping work at every depth?
-With regular initial profiles and a bounded predictor
-sublevel separated from singularity, every positive damping
-gives an explicit rate. For regression, a sharper test on
-the initial energy allows singular predictors in the sublevel.
-Finally, at high damping we transfer the generic convergence
-theorem without any smallness condition on the loss.
+This section studies training with momentum at finite and
+continuous depth. For two factors, the convergence argument
+relies on estimating the variation of a single Gram difference.
+Applying this estimate separately to every pair of adjacent
+layers would introduce a dependence on depth that could make
+the rate vanish in the ODE limit. We therefore keep track of
+which layer velocities contribute to each difference, so that
+we can bound the sum of the drifts by the total energy
+dissipated during training.
+
+We first study convergence at a prescribed damping under
+conditions on the initial energy. To treat arbitrary initial
+losses, we then compare heavy-ball training at large damping
+with the first-order flow of Section~\ref{node:sec:main}.
 
 \paragraph{Dynamics.}
 Use the depth metric of Section~\ref{sec:resnets} and write
@@ -34,8 +40,16 @@ For constant losses choose $\kappa=L>0$.
 
 \subsection{Explicit Rates at Every Depth}
 
-As for two factors, dissipation controls the drift of the
-Gram differences. Write $D$ for the list of adjacent differences
+We first adapt the partial product estimates of
+Section~\ref{sec:resnets} to heavy-ball flow. For the rate
+in Proposition~\ref{prop:resnet-imbalance} to remain positive
+as the depth increases at a fixed margin, it suffices that
+the sum of the norms of the Gram differences be $O(1/N)$.
+We therefore estimate the evolution of this sum multiplied
+by $N$, a normalization that also gives a natural measure
+of the departure from balance in the ODE.
+
+Write $D$ for the list of adjacent differences
 $D_k$ in Section~\ref{sec:resnets}, or the depth law $\mathcal C_A$
 of \eqref{node:eq:depth-law} for the ODE. Put
 \[
@@ -128,21 +142,27 @@ of Theorem~\ref{thm:resnet-margin}; the analogous small-loss
 test tends to \eqref{eq:resnet-budget} as $\gamma\to\infty$
 (Appendix~\ref{app:rhb}).
 
-\subsection{Beyond a Predictor Margin}
+\subsection{An Energy Threshold for Gram Losses}
 
-For the Gram losses below, orientation preservation rules
-out failure by the loss of just one direction. Let $a_2$
-be the minimum loss gap for projections
-of $T$ onto $(d-2)$-dimensional subspaces, as in
+The margin assumption in Theorem~\ref{thm:rhb}(ii) rules out
+every singular predictor in the relevant component of the
+loss sublevel. For the ODE this is more than we needed under
+gradient flow: Proposition~\ref{node:prop:gram} allowed the
+sublevel to contain predictors of rank $d-1$. We now recover
+the same threshold for heavy-ball flow. Since the predictor
+loss can increase along the trajectory, we impose the threshold
+on the sum of the loss gap and the kinetic energy.
+
+Let $a_2$ be the minimum loss gap for projections of $T$
+onto $(d-2)$-dimensional subspaces, as in
 \eqref{node:eq:gram-capture}. For squared loss and target
 singular values $\beta_1\le\cdots\le\beta_d$,
 \[
  a_2=\tfrac12(\beta_1^2+\beta_2^2).
 \]
-The squared-loss margin test from rest requires
-$\Delta_0<\beta_1^2/2$.
-The next result reaches $a_2$, including equality, at the
-cost of a nonexplicit rate.
+For squared loss from rest, the margin test requires
+$\Delta_0<\beta_1^2/2$. The energy test allows
+$\Delta_0\le a_2$ but gives no explicit exponent.
 
 \begin{theorem}[Two-direction energy threshold]\label{thm:rhb-capture}
 Let $d\ge2$, $T\in\GL^+(d)$, and let $\ell$ be a smooth
@@ -188,13 +208,19 @@ matrices, yet the theorem applies at every positive damping.
 
 \subsection{Generic Convergence at High Damping}
 
-Above the threshold, the zero start in
-Example~\ref{node:ex:collapse} fails at every damping.
-From rest the ODE stays on $A=z\Pi$ with
+We finally consider initial profiles for which the energy
+test is inconclusive. Our aim is to use the almost-sure
+convergence of gradient flow in
+Theorem~\ref{node:thm:deviatoric-gaussian} to choose a damping
+that works for all sufficiently large depths. The choice of
+initial profile still matters: starting from rest at the zero
+weights of Example~\ref{node:ex:collapse}, the ODE stays on
+$A=z\Pi$ with
 $\ddot z+\gamma\dot z=-e^z(e^z+1)$. Thus $z$ decreases to
 $-\infty$: a finite limit would leave a strictly negative
-limiting force. At high damping, however, every successful
-\emph{first-order} ODE start transfers to heavy-ball training.
+limiting force. For a bounded first-order ODE trajectory, we can
+choose a single damping threshold that works at all
+sufficiently large depths.
 
 \begin{theorem}[High-damping transfer]
 \label{thm:rhb-transfer}
@@ -235,9 +261,11 @@ The thresholds may depend on the draw. Almost-sure convergence
 at a prescribed damping without a smallness condition remains
 open.
 
-\paragraph{How close is the first-order approximation?}
-Let $Y_u=A_{\gamma u}^{(N,\gamma)}$ and let $A_u$ denote the
-first-order ODE weights.
+\paragraph{Uniform approximation by first-order flow.}
+We compare the heavy-ball weights $Y_u:=A_{\gamma u}^{(N,\gamma)}$
+with the first-order ODE weights $A_u$ at the same rescaled
+time $u$. The error accounts for both the depth discretization
+and the initial velocity.
 \begin{corollary}[Joint approximation]\label{cor:rhb-error}
 Under Theorem~\ref{thm:rhb-transfer}, put
 $\delta:=N^{-1}+\gamma^{-2}+\|V_0\|_{\Hcal}/\gamma$.

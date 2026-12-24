@@ -1,16 +1,20 @@
 \section{Classification of partial collapse}\label{node:sec:resolution-two}
 
-We now analyze an endpoint that retains some target modes and
-loses at least two. The conserved depth measure suppresses the
-coupling between the two groups and determines the collapsing
-block's scale and limiting shape.
+In this section we study a predictor for which some singular
+values tend to zero while others remain bounded away from zero.
+We would like to apply the normalization used for total collapse
+to the vanishing block alone. This requires estimating the
+effect of the surviving directions on both the scale and the
+shape of that block. We obtain these estimates from the evolution
+of the Gram path in depth.
 
 \subsection{Moving endpoint blocks}
 
-Following the subspaces of the vanishing singular values
-keeps the corresponding block invertible at every finite time. The target in these coordinates
-also converges, even when a repeated target singular value allows
-the original endpoint to drift along its stationary component.
+When the target has repeated singular values, convergence to
+a stationary component does not yet identify a limiting pair
+of singular subspaces. We therefore work in orthonormal frames
+that follow the vanishing subspaces of the predictor. We show
+that the corresponding target block converges in these frames.
 
 \begin{proposition}[Moving blocks and a convergent missing target]
 \label{node:prop:moving-target}
@@ -114,12 +118,13 @@ $\det T_{cc,\infty}>0$.
 
 \subsection{The conserved depth law forces asymptotic decoupling}
 
-Uniform metric comparison alone allows a persistent interaction
-between retained and missing modes. The forced-geodesic equation
-contains more information: a bounded depth force cannot sustain
-a fixed shear between directions whose singular scales separate.
-This yields a vanishing relative coupling and, more sharply, an
-integrable error in the radial identity.
+The metric bounds of Appendix~\ref{node:sec:gram-geometry}
+allow a coupling between the two blocks that need not decay.
+To estimate its size we return to the equation for the Gram
+path. As the singular values of the blocks separate, the
+bound on the depth law restricts the shear between their
+subspaces. We quantify this restriction to obtain an integrable
+error in the equation for the collapsing scale.
 
 \begin{lemma}[A quantitative block-shear estimate]
 \label{node:lem:block-shear}
@@ -241,12 +246,12 @@ estimate and the supremum estimate.
 
 \subsection{The normalized gap for partial collapse}
 
-For total collapse we divided the excess loss by the
-geometric mean of the vanishing singular values. We use exactly
-the same quotient here. The only new difficulty is that changing
-the missing volume while fixing the retained modes is no longer
-an orthogonal operation in control space. The preceding shear
-estimate measures the defect.
+As in the analysis of total collapse, we divide the excess loss
+by the geometric mean of the vanishing singular values. Here
+a variation of the volume of the missing block need not be
+orthogonal in control space to variations of the other blocks.
+We use the shear estimate to bound the extra term that appears
+when differentiating the quotient.
 
 \begin{theorem}[Regular endpoint asymptotics of every partial collapse]
 \label{node:thm:regular-partial}
@@ -445,9 +450,12 @@ away from zero, to conclude \eqref{node:eq:sharp-profile-rate}.
 
 \subsection{The remaining active motion}
 
-We now pass from the energy of the centered velocity to the
-actual motion of the retained and cross blocks. From here on we reserve
-$r$ for the missing scale $r_{c,s}$.
+The preceding estimates concern the velocity after removing
+the change in volume. To analyze the evolution of the retained
+and cross blocks, we need bounds on their velocities in the
+original training time. We derive these bounds by eliminating
+the retained and cross components from the endpoint equation.
+From here on we reserve $r$ for the missing scale $r_{c,s}$.
 
 In the moving frames of Proposition~\ref{node:prop:moving-target},
 let $\mathcal T$ consist of matrices with zero missing--missing

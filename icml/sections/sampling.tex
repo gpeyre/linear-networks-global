@@ -1,12 +1,14 @@
 \paragraph{Sampling a reference covariance.}
 \citet[Lemma~11]{MinTarmounVidalMallada2022} give a
 high-probability imbalance bound for independent Gaussian
-factors. Here we ask how many samples retain a prescribed
-fraction of \eqref{eq:shallow-main} for a reference covariance
-that may be correlated or singular. Let the columns of $W_0$ be independent
-copies of $\tSigma_0^{1/2}\xi$, where $\mathbb E[\xi\xi^\top]=I_m$
-and $\sup_{\|z\|=1}\|\langle z,\xi\rangle\|_{\psi_2}\le K$
-(subgaussian sampling). Put $r_0:=\rankop\tSigma_0$.
+factors. We bound the width needed to retain a prescribed fraction
+of the exponent in \eqref{eq:shallow-main} for a reference
+covariance $\tSigma_0\succeq0$ of rank $r_0$, allowing correlations
+and rank deficiency. Draw independent copies
+$\xi_i$ of a subgaussian vector $\xi\in\R^m$ with
+$\mathbb E[\xi\xi^\top]=I_m$ and
+$\sup_{\|z\|=1}\|\langle z,\xi\rangle\|_{\psi_2}\le K$.
+Use $\tSigma_0^{1/2}\xi_i$ as column $i$ of $W_0$.
 
 \begin{proposition}[Transfer of the imbalance rate]
 \label{cor:finite-width}\label{thm:finite-width}

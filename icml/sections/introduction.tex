@@ -1,30 +1,40 @@
 \section{Introduction}\label{sec:intro}
 
-Momentum and residual connections are two standard ways to make
-deep networks easier to train \citep{SutskeverMartensDahlHinton2013,HeZhangRenSun2016Deep}.
-When does momentum preserve convergence? Can the convergence rate
-remain positive as depth tends to infinity? We study both questions in linear networks. For two factors, positive effective
-imbalance gives an explicit rate at any initial loss. We show that
-sufficient damping preserves exponential convergence under inertia.
-For residual networks, a positive singular-value margin on
-the initial loss sublevel gives an explicit rate at every depth,
-including the neural ODE limit, without any balance condition
-for first-order flow.
-Removing the margin requires more structure:
-even a strongly convex quadratic can trap training near a singular
-predictor. We introduce \emph{monotone Gram losses}, which include
-regression with arbitrary positive definite input covariance.
-For analytic losses in this class in dimension two, and radial
-losses in every dimension, one smooth full-support Gaussian draw
-almost surely yields a common rate for the neural ODE and all
-sufficiently deep discretizations, regardless of initial error.
-The same draw works for heavy-ball flow above a damping
-threshold independent of depth.
+We study the convergence of linear network training with
+momentum and residual connections, two common ingredients in
+the training of deep networks
+\citep{SutskeverMartensDahlHinton2013,HeZhangRenSun2016Deep}.
+Our starting point is the analysis of gradient flow for two
+matrix factors. In this setting, the difference of the hidden
+Gram matrices is conserved and can be used to bound the
+convergence rate in terms of the initial weights. Extending
+this argument to heavy-ball flow requires controlling the
+variation of this difference over the course of training.
+For a deep network, one must also account for the contributions
+of all pairs of adjacent layers to the rate.
+
+Our aim for residual networks is to obtain estimates that remain
+valid as the number of layers tends to infinity. We first derive
+such estimates under a lower bound on the smallest singular
+value of the predictor throughout the initial loss sublevel.
+We then study convergence from random initial weights without
+assuming that the initial error is small. Since even a strongly
+convex quadratic can trap training near a singular predictor,
+we restrict attention to \emph{monotone Gram losses}, a class
+that includes regression with arbitrary positive definite input
+covariance. For analytic losses in this class in dimension two
+and radial losses in every dimension, we prove almost-sure
+exponential convergence from a Gaussian initialization with
+full support and smooth sample paths. The same initialization
+works for the neural ODE and all sufficiently deep discretizations,
+including under heavy-ball training above a depth-independent
+damping threshold.
 
 \paragraph{Two-layer linear networks.}
-Two pairs of factors can represent the same matrix and learn at
-very different speeds. The difference of their hidden Gram matrices,
-called the imbalance, is constant under gradient flow
+The convergence rate for a two-layer linear network depends on
+the particular factorization of the initial predictor. A useful
+quantity in this analysis is the difference of the hidden Gram
+matrices, called the imbalance, which is constant under gradient flow
 \citep{DuHuLee2018}. \citet{TarmounFrancaHaeffeleVidal2021} derive
 explicit dynamics for special initializations. For linear regression,
 \citet{MinTarmounVidalMallada2021} use the spectrum of the initial
@@ -54,20 +64,21 @@ method in the overparameterized regime.
 the implicit bias of diagonal linear networks. For nonlinear networks,
 \citet{WuKungurtsevMondelli2023} study a mean-field heavy-ball
 limit and characterize optimality under convergence assumptions.
-Here we prove convergence itself for two matrix factors. We
-bound the drift of the imbalance by the dissipated energy,
-obtaining a guarantee for all sufficiently large damping even
-when the initial position covariance is singular. For residual
-products the same energy argument controls the sum of the
-drifts across all layers.
+For two matrix factors, our bound on the imbalance drift gives
+exponential convergence at sufficiently high damping whenever the
+initial effective imbalance is positive, even for singular
+position covariances. For residual products the same argument
+controls the sum of the drifts across all layers.
 
 \paragraph{Deep linear networks.}
-For a product of $N$ matrices, every layer gradient depends on the
-products before and after that layer. Balancedness, which matches
+In a depth-$N$ linear network, layer $k$ maps its input
+$x_{k-1}$ to $x_k=U_k x_{k-1}$. The gradient with respect to
+$U_k$ depends on the products before and after that layer.
+Balancedness, which matches
 adjacent Gram matrices, reduces the predictor flow to a Riemannian
 gradient flow \citep{BahRauhutTerstiegeWestdickenberg2022}.
 For squared regression at fixed depth with full-rank input
-second moment, they prove that every flow converges to a critical point
+second moment, the same authors prove that every flow converges to a critical point
 and that almost every start attains an optimum on some rank
 stratum. A lower-rank solution can still have positive loss.
 In networks with a one-neuron bottleneck,
@@ -85,10 +96,15 @@ dimensions fixed and obtain a quantitative flow guarantee with
 arbitrary Gram differences under the same margin.
 
 \paragraph{Residual networks.}
-Setting $U_k=I_d+A_k/N$ turns a deep linear product into a ResNet.
-In the training time used here the factor $N$ in the balanced
-exponent cancels, leaving a nonzero limit for fixed $c$.
-Zero residuals give balanced identity initialization.
+For square layers of width $d$, we train the residual matrix
+$A_k:=N(U_k-I_d)$ at each layer. The update
+$x_k=x_{k-1}+A_k x_{k-1}/N$ adds a correction of order
+$1/N$ for bounded inputs and weights. We measure the size of
+the residual weights by the root mean square of their Frobenius
+norms. In the resulting training time the
+factor $N$ in the balanced exponent cancels, leaving a positive
+limit for fixed margin $c$. Setting every $A_k$ to zero gives
+balanced identity initialization.
 From this start \citet{Bartlett2018} prove gradient descent
 guarantees for targets close to identity and, separately, for
 symmetric positive definite targets. They also exhibit failures
@@ -104,8 +120,9 @@ initialization. For a class of losses we then dispense with
 small initial error by randomizing the entire depth profile.
 
 \paragraph{Neural ODEs.}
-The $1/N$ scaling also gives an ordinary differential equation in
-the depth limit \citep{ChenRubanovaBettencourtDuvenaud2018}.
+When the matrices $A_k$ sample a continuous depth profile $A(t)$,
+the residual updates are Euler steps for the neural ODE
+$x'(t)=A(t)x(t)$ on $[0,1]$ \citep{ChenRubanovaBettencourtDuvenaud2018}.
 For balanced products, \citet{Cohen2023} identify the limiting
 operator governing the predictor. \citet{PfaffUhlenbeck2026}
 derive the continuous analogue of the adjacent Gram differences.
@@ -125,21 +142,20 @@ initial paths for step-two nilpotent, bracket-generating systems.
 The matrix fields here generate $\mathfrak{gl}_d$, which is
 not nilpotent for $d\ge2$. We show that a single bounded ODE
 trajectory controls all sufficiently deep networks, even for
-weakly converging initializations. The probabilistic question is
-whether a random trajectory can lose rank in the limit. We
-distinguish total collapse, governed by the loss gradient at
-the zero predictor, from partial collapse, where the interaction
-with surviving directions matters.
+weakly converging initializations. Our analysis of random starts
+separates two modes of rank loss. The gradient at the zero
+predictor governs total collapse. Partial collapse also depends
+on the interaction between vanishing and surviving directions.
 
 \paragraph{Contributions.}
 Section~\ref{sec:model} recalls the two-factor rate and proves a
 finite-width transfer bound (Proposition~\ref{cor:finite-width}).
-Section~\ref{sec:momentum} establishes exponential convergence for all
-sufficiently large damping from positive effective imbalance
-(Theorem~\ref{thm:hb-high}) and compares with the fixed-damping
-test (Theorem~\ref{thm:momentum}).
-Section~\ref{sec:resnets} turns a weight bound into a convergence
-rate and proves that a predictor margin suffices at every depth
+Section~\ref{sec:momentum} gives a sufficient damping threshold
+for exponential convergence from positive effective imbalance
+(Theorem~\ref{thm:hb-high}) and a condition on the initial
+covariance at fixed damping (Theorem~\ref{thm:momentum}).
+Section~\ref{sec:resnets} derives a convergence rate under a
+weight bound and proves that a predictor margin suffices at every depth
 (Theorems~\ref{thm:resnet-conditional} and~\ref{thm:resnet-margin}).
 Conserved Gram differences sharpen the rate near balance
 (Proposition~\ref{prop:resnet-imbalance}). We transfer a single ODE

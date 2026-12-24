@@ -1,10 +1,19 @@
 \section{Measure Formulation and Wasserstein Conservation Laws}
 \label{app:mean-field}
-The covariance equations in Appendix~\ref{app:two-factor} have the same meaning at both finite and infinite widths. In this section, we introduce the measure flow that captures training dynamics, define a law shared by all widths, and lift the spectral invariants to functionals of a neuron distribution.
+The entries of the conserved Gram matrix in
+Appendix~\ref{app:two-factor} refer to individual neurons and
+depend on how they are labeled. To compare conservation laws
+across widths, we study quantities that can be computed from
+the distribution of the weights alone. We first formulate
+training as a flow of distributions and then relate its
+conservation laws to those of the covariance equation.
 
 \subsection{Neuron distributions and Wasserstein flow}
-We describe the configuration of any number of neurons by their law: for $w:=(u,v)\in\R^m$, let
-$\mu\in\cP_2(\R^m)$ and write its uncentered second moment
+A finite network assigns the same mass to each of its neurons.
+Replacing this empirical distribution by a general probability
+measure lets us use the same training equation at finite and
+infinite width. For a neuron $w:=(u,v)\in\R^m$ with law
+$\mu\in\cP_2(\R^m)$, write its uncentered second moment as
 \begin{equation}\label{eq:measure-covariance}
  \Sigma(\mu):=\int ww^\top\,\dd\mu(w).
 \end{equation}
@@ -42,9 +51,11 @@ linear equation with the same initial data. Matching covariances alone
 does not ensure that a measure curve follows this gradient flow.
 
 \subsection{Covariance-dependent objectives}
-Moment closure is not specific to the off-diagonal predictor:
-any sufficiently regular objective depending on second moments
-has a closed Bures equation.
+The two-layer loss depends on the distribution through a
+single block of its second moment. To see which part of this
+structure is needed for closure, we allow the loss to depend
+on the entire second moment and derive its evolution directly
+from the Wasserstein gradient.
 \begin{proposition}[Second-moment closure]
 \label{prop:moment-closure}
 Let $F$ be a differentiable scalar function on an open neighborhood of
@@ -66,8 +77,11 @@ Finally, writing the flow map as $w_0 \mapsto w_t$ and differentiating $\Sigma_t
 \end{proof}
 
 \subsection{Width consistency and covariance-level laws}
-We seek conservation laws defined on neuron distributions that remain
-conserved when evaluated on finite networks of any width.
+A conservation law for a fixed number of neurons need not
+admit an interpretation at another width. We require that
+one functional of the neuron distribution give a conservation
+law at every width, and study when this requirement can be
+checked on the covariance alone.
 
 \begin{definition}[Mean-field conservation law]\label{def:mean-field-law}
 A scalar functional \(\mathcal H(\mu)\) is a mean-field conservation law
@@ -95,8 +109,11 @@ every positive semidefinite covariance has an empirical realization, and
 the common closed moment equation gives the equivalence with Bures laws.
 
 \subsection{Gram-function laws and their spectral restriction}
-Preservation of pairwise indefinite products yields functionals
-that need not depend only on covariance.
+To construct such functionals from the finite-width Gram
+invariants, we sample neurons independently from their common
+law and average a function of their pairwise indefinite
+products. The choice of function determines whether the
+result depends only on second moments.
 \begin{proposition}[Fundamental mean-field laws]
 \label{prop:mean-field-conservation-laws}
 Let $\mu_t=(\Phi_t)_\#\mu_0$ be the characteristic flow of

@@ -1,10 +1,13 @@
 \section{Proof of generic convergence at both depths}\label{node:sec:completion}
 
-In dimensions $d\ge3$ the partial-collapse analysis
-requires $\operatorname{sym} A_0\in BV$, whereas the theorem
-requires bounded variation only of $\mathsf D A_0$. We smooth
-just the scalar profile that training never uses. Keeping the
-smoothing operator's range dense preserves transversality.
+We now combine the exclusions of total and partial collapse
+to prove Theorem~\ref{node:thm:deviatoric-gaussian}. One
+regularity issue remains in dimensions $d\ge3$. The analysis
+of partial collapse used $\operatorname{sym} A_0\in BV$, while
+the theorem assumes bounded variation only of the symmetric
+trace-free part $\mathsf D A_0$. We identify the scalar part
+of the profile that leaves the entire predictor trajectory
+unchanged and regularize only that part.
 \begin{proposition}[The unused scalar depth profile can be removed]
 \label{node:prop:scalar-gauge}
 Define the closed subspace

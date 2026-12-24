@@ -1,8 +1,11 @@
 \section{A nonquadratic example: smoothed Lasso}
 \label{app:smooth-lasso}
 
-To illustrate the smooth PL loss class beyond quadratic objectives, we repeat the three experiments of
-Figure~\ref{fig:bures-convergence-triptych} with a smoothed entrywise $\ell_1$ penalty on the predictor:
+In the quadratic experiments of Figure~\ref{fig:bures-convergence-triptych},
+the curvature of the predictor loss is constant. To examine
+the same bounds when the curvature varies during training,
+we repeat the three experiments with a smoothed entrywise
+$\ell_1$ penalty on the predictor:
 \begin{equation}\label{eq:smooth-lasso-loss}
   \ell(S)=\frac12\norm{S-S_{\rm teach}}_{\F}^2
   +\lambda\sum_{i,j}\Bigl(\sqrt{S_{ij}^2+\delta^2}-\delta\Bigr),

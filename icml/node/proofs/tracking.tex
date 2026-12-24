@@ -1,24 +1,23 @@
 \section{State coordinates and nonlinear tracking}\label{node:sec:full-neighborhoods}
 
-Convergence of each normalized trajectory is not enough to
-exclude its basin probabilistically. We need open neighborhoods
-that accommodate different limiting profiles and can be pulled
-back to the original controls. The state submersion supplies
-these neighborhoods. Adapted active and shear coordinates then
-give the quantitative tracking estimate used in the graph
-argument of Appendix~\ref{node:sec:basin-cones}.
+The analysis so far applies to one collapsing trajectory at
+a time. To show that the set of all such initializations has
+probability zero, we need estimates on neighborhoods in which
+the limiting profile can vary. In this section we construct
+coordinates on these neighborhoods and estimate how closely
+the retained variables follow the motion of the collapsing
+block. The estimates will be used to compare pairs of trajectories
+in Appendix~\ref{node:sec:basin-cones}.
 
 \subsection{The state map is a submersion}
 
-A countable collection of local descriptions is essential. It is
-not enough that each failing trajectory separately admits a gauge
-or a normalization with an unstable direction.
-
-There is, however, no additional probabilistic obstruction caused
-by using the endpoint--Gram state. Its derivative is onto the natural
-$H^1$ state tangent space, with an explicit right inverse. The bound
-may deteriorate near collapse, but the nullity argument only uses
-finite entry times.
+We study instability in the endpoint and Gram variables,
+whereas the random initialization is specified in the control
+space. To transfer a transverse perturbation back to the
+controls, we construct a right inverse of the derivative of
+the state map. Its norm may grow near collapse, since we only
+need the construction at a finite time of entry into a
+neighborhood.
 
 \begin{proposition}[The full state map is a submersion]
 \label{node:prop:gram-submersion}
@@ -76,12 +75,12 @@ a density for the state distribution is required.
 
 \subsection{Gauge reduction and profile convergence}
 
-The physical projector in the control normal form is not the right
-variable for organizing this cover. Part of its variation is an
-exact gauge symmetry, already removed by the endpoint--Gram state.
-The remaining Gram profiles converge in a separable Hilbert topology.
-This resolves the covering problem at the level of neighborhoods;
-the graph property for the full coupled flow is a separate question.
+Part of the variation in the limiting projector comes from
+orthogonal changes of coordinates along depth that leave the
+endpoint and Gram path unchanged. We pass to variables invariant
+under these changes and prove convergence in a separable Hilbert
+space. Separability will allow us to cover the possible limiting
+profiles by countably many neighborhoods.
 
 \begin{proposition}[The Gram state removes the full orthogonal depth gauge]
 \label{node:prop:gram-gauge-quotient}
@@ -186,10 +185,12 @@ There is no need to fix any of their limiting values in advance.
 
 \subsection{The active equation in normal coordinates}
 
-A failure can retain any selection of target singular values. The
-loss restricted to the retained rank may therefore be a saddle.
-We isolate its nondegenerate directions without separating the
-instantaneous stable and unstable eigenspaces.
+The singular values retained at a stationary limit need not
+be the largest ones. Consequently, even the loss restricted to
+matrices of the retained rank can have a saddle at that limit.
+We separate directions normal to the stationary component from
+tangent directions, so that the normal equation can be estimated
+without following individual eigenspaces in time.
 
 \begin{lemma}[Normal equation on the retained stratum]
 \label{node:lem:normal-active}
@@ -273,12 +274,13 @@ is $O(r)$. The argument uses only the smooth finite-dimensional endpoint maps.
 \subsection{Shear energy coordinates and an affine control section}
 \label{node:sec:shear-energy-chart}
 
-The profile coordinates above are adequate for convergence, but they
-hide the cost of differentiating the shear. A more useful chart for
-nonlinear graph estimates measures that cost exactly. We start with
-$d=3$, $k=1$, $q=2$: the shear is a row with two entries, and all
-identities below apply entrywise. Their proofs do not depend on these
-dimensions.
+The convergence of the shear along a trajectory does not
+estimate its sensitivity to perturbations of the control.
+We introduce coordinates in which the norm of a shear
+perturbation is given by the energy of a corresponding control
+variation. For clarity we first describe the construction when
+$d=3$, $k=1$ and $q=2$, so the shear is a row with two entries.
+The identities apply entrywise in arbitrary dimensions.
 
 \begin{proposition}[An energy chart for the shear]
 \label{node:prop:shear-energy-chart}
@@ -392,10 +394,11 @@ the proposed coordinates.
 \subsection{Centering the fast variables at their zero-force graph}
 \label{node:sec:active-zero-force}
 
-The next step centers the fast variables before the trapping argument. Setting the active residual to zero is not the correct
-center of a profile-varying neighborhood: shear forces the retained
-modes. Instead we solve for the active variables at which their
-instantaneous velocity vanishes.
+The shear can induce a velocity in the retained modes even
+when their residual vanishes. To measure the departure of the
+fast variables from equilibrium as the profile changes, we
+therefore solve for the point at which their instantaneous
+velocity vanishes and center the coordinates at that point.
 
 Use the rank-stratum Morse coordinates from
 Lemma~\ref{node:lem:normal-active}. Denote their normal

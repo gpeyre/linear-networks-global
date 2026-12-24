@@ -1,6 +1,14 @@
 \section{Heavy-ball training at finite and continuous depth}
 \label{app:rhb}
 
+The proofs in this appendix separate the effect of depth
+from the effect of inertia. We first estimate the derivatives
+of the predictor map along training. Once these estimates
+are available, the same energy and length arguments apply
+to the finite network and the ODE. We use the length bound
+to extend the comparison between the two models to all
+training times.
+
 We use the same Hilbert norm for step fields and ODE controls.
 All dots in this appendix denote physical training time $s$,
 except where the slow time is specified. We suppress the norm
@@ -13,9 +21,14 @@ be continued. This proves global existence and uniqueness.
 
 \subsection{The cost of inertia in the depth law}
 
-We first prove the bound on $D$ in Theorem~\ref{thm:rhb}(ii).
+The partial product estimates of
+Proposition~\ref{prop:resnet-imbalance} use the Gram differences
+only at the time of the estimate. To apply them under momentum
+we therefore need a uniform bound on their variation. We
+derive this bound by differentiating each difference twice
+and summing the contributions of the layer velocities.
 For finite $N$, the first derivative of the map $A\mapsto D_k$
-annihilates $F$ by $R_{k+1}^\top F_{k+1}=F_kR_k^\top$.
+annihilates $F$ by $U_{k+1}^\top F_{k+1}=F_kU_k^\top$.
 The map $D_k$ has constant second derivative, giving
 \[
  \ddot D_k+\gamma\dot D_k
@@ -100,13 +113,13 @@ $B^2<2N$; its two-block obstruction still applies from rest.
 Write $d_j^\pm=[\lambda_{\max}(\pm D_j)]_+$.
 Start the amplification argument of
 Proposition~\ref{prop:resnet-imbalance} with a unit top right
-singular vector of $R_1$. Then $w_1=\|R_1\|_{\op}^2$ and
+singular vector of $U_1$. Then $w_1=\|U_1\|_{\op}^2$ and
 $w_{j+1}\ge w_j-d_j^-$. If $w_1>h_-(D)$, all amplifications
 are positive and $\prod_jw_j\le M^2$, hence
 $w_1\le M^{2/N}+h_-(D)$. Otherwise this bound is immediate.
-As $\|R_{j+1}\|_{\op}^2\le\|R_j\|_{\op}^2+d_j^+$,
+As $\|U_{j+1}\|_{\op}^2\le\|U_j\|_{\op}^2+d_j^+$,
 \[
- \|R_j\|_{\op}^2\le M^{2/N}+2K/N\le M^{2/N}e^{2K/N}
+ \|U_j\|_{\op}^2\le M^{2/N}+2K/N\le M^{2/N}e^{2K/N}
 \]
 by \eqref{eq:rhb-signed-drift}. This proves the upper bounds
 for any disjoint intervals with at most $N$ layers in total.
@@ -140,8 +153,14 @@ as a lower bound.
 
 \subsection{A corrected energy with the first-order limit}
 
-This calculation uses only \eqref{eq:rhb-calculus}, so it also
-works up to a first exit, with a varying lower bound $q$.
+The dissipation of mechanical energy controls only the velocity
+and can vanish at positive loss, for instance at initialization
+from rest. We add a multiple of the loss derivative so that
+the dissipation also controls the weight gradient. We choose
+the coefficient to recover the first-order exponent in rescaled
+time as the damping increases. The calculation uses only
+\eqref{eq:rhb-calculus} and allows the lower bound $q$ to vary
+along the trajectory.
 Use $0<q\le C$ and $\kappa\le L$ (automatic for a nonconstant
 loss by $\|\nabla\ell\|_{\F}^2\le2L\Delta$; for a constant loss
 choose $L\ge\kappa$). Fix an energy upper bound
@@ -235,8 +254,11 @@ Continuity of the endpoint and vanishing loss gap give optimality.
 
 \subsection{Initialization tests without depth regularity}
 
-The length argument also handles rough data, by allowing the
-lower bound to deteriorate along the path. Write $a=\|A_0\|$ and
+For general $L^2$ initial profiles the depth law need not be
+a finite measure. We can still use the length estimate if we
+allow the lower bound on gradient transmission to depend on
+the distance already traveled. We integrate this varying bound
+up to a possible first exit from a prescribed ball. Write $a=\|A_0\|$ and
 choose $B>a$. Take $C=e^B$ and $\overline{\mathcal E}=\cE_0$.
 Choose either of the following decreasing functions on $[a,B]$:
 \[
@@ -273,10 +295,13 @@ For zero gap and zero velocity the assertion follows directly.
 \subsection{One transfer argument for fixed and high damping}
 \label{app:rhb-entry}
 
-We work in the slow time $u=s/\gamma$ and include first-order
-training as the limiting case $\gamma=\infty$. The key observation
-is that entry into a small-energy region is stable under changes
-in both depth and damping.
+We need to compare a finite network both with the heavy-ball
+ODE at fixed damping and with first-order training at large
+damping. In the time variable $u=s/\gamma$ the coefficient of
+acceleration is $\gamma^{-2}$, so we can treat first-order
+training as the limiting case $\gamma=\infty$. In both cases
+the comparison need only hold until the remaining length
+estimate prevents exit from a common ball.
 
 \begin{lemma}[Stability of a bounded ODE path]\label{lem:rhb-entry}
 Let $X_u$ be the ODE training path at damping
@@ -381,14 +406,19 @@ on a single probability-one event before either parameter is
 chosen. The argument on that event is deterministic.
 \end{proof}
 
-\subsection{Why two directions must be lost}
+\subsection{The two-direction energy threshold}
 \label{app:rhb-capture}
 
+The first-order proof of Proposition~\ref{node:prop:gram}
+uses the fact that the loss approaches its limit from above.
+With momentum the loss may cross that level repeatedly. We
+apply the geometric estimate only to the positive part of the
+loss excess and control the remaining terms by dissipation
+of the corrected energy.
+
 \begin{proof}[Proof of Theorem~\ref{thm:rhb-capture}]
-Lemma~\ref{lem:rhb-entry} at fixed damping reduces the question
-to the ODE. We use the geometry of Proposition~\ref{node:prop:gram}
-but must account for kinetic energy: the predictor loss can
-approach its limiting level from either side.
+By Lemma~\ref{lem:rhb-entry} at fixed damping, it suffices to
+bound the ODE weights.
 
 \emph{Discard the scalar profile.}
 Project both $A$ and $V$ onto the constant-trace subspace
@@ -512,12 +542,17 @@ energy tends to it from above as both $h_i(0)\downarrow0$.
 
 \subsection{Uniform error in the first-order clock}
 
+To quantify Lemma~\ref{lem:rhb-entry} at $\bar\gamma=\infty$,
+we regard the inertial term as a perturbation of first-order
+training. Its pointwise size near initialization need not be
+small. We estimate its integral over the full training interval
+and use that estimate together with the depth discretization
+error.
+
 \begin{proof}[Proof of Corollary~\ref{cor:rhb-error}]
-We quantify Lemma~\ref{lem:rhb-entry} at $\bar\gamma=\infty$.
-Write $Y_u=A_{\gamma u}^{(N,\gamma)}$
-as above, $\varepsilon=\gamma^{-2}$ and
-$\mathcal R_u=\partial_uY_u+F_N(Y_u)$. The entire comparison
-will use only the accumulated norm of this perturbation.
+Write $Y_u=A_{\gamma u}^{(N,\gamma)}$ as above,
+$\varepsilon=\gamma^{-2}$ and
+$\mathcal R_u=\partial_uY_u+F_N(Y_u)$.
 In the slow clock $\varepsilon\partial_u^2Y=-\mathcal R$, so
 \[
  \partial_u\mathcal R=-\mathcal R/\varepsilon+\partial_u F_N(Y),

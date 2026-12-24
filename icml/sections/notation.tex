@@ -46,13 +46,15 @@ Notation & Meaning & First reference\\
 \(\varepsilon,\eta,q,\mathcal V\)&Momentum energy correction, Young parameter, equivalence constant, Lyapunov energy&Proposition~\ref{prop:tightened}\\
 \(\cN,\mathfrak C_0\)&Mean squared particle force and tightened initial energy prefactor&Lemma~\ref{lem:conditional}, Corollary~\ref{cor:tightened-bootstrap}\\
 \(s,t,N,\Hcal\)&Training time, depth coordinate, layer count and integrated weight space&Section~\ref{sec:resnets}\\
-\(A_k,R_k,\Phi_N\)&Trainable layer matrix, residual block, and finite endpoint&Eq.~\eqref{node:eq:stack}\\
+\(U_k,A_k,\Phi_N\)&Layer map, trainable residual matrix $N(U_k-I_d)$, and finite endpoint&Section~\ref{sec:intro}; Eq.~\eqref{node:eq:stack}\\
+\(A_s,A_{s,k}\)&Weight profile at training time $s$ and its value on cell $k$&Section~\ref{sec:resnets}\\
 \(X_A,\Phi,Q_A\)&Forward solution, continuous endpoint and backward propagator&Section~\ref{sec:resnets}\\
 \(\Gcal_{N,A},E\)&Endpoint adjoint in the depth metric and endpoint gradient&Eq.~\eqref{node:eq:training}\\
 \(B,q_N(B)\)&Path bound and lower bound on transmission of gradients&Theorem~\ref{thm:resnet-conditional}\\
-\(U_k,D_k,h_N\)&Deep product factor, adjacent Gram difference and sum of its operator norms&Eq.~\eqref{eq:resnet-clock}; Prop.~\ref{prop:resnet-imbalance}\\
+\(D_k,h_N\)&Adjacent Gram difference and sum of the operator norms of these differences&Prop.~\ref{prop:resnet-imbalance}\\
 \(c,M\)&Predictor margin and uniform weight bound&Theorem~\ref{thm:resnet-margin}\\
 \(p_N,\lambda_N\)&Imbalance penalty and loss exponent&Eq.~\eqref{eq:resnet-imbalance}\\
+\(\mathcal C_A\)&Continuous depth law corresponding to the adjacent Gram differences&Eq.~\eqref{node:eq:depth-law}\\
 \(B_*,\eta,N_0\)&ODE path bound, initial norm discrepancy and sufficient depth&Theorem~\ref{node:thm:finite-transfer}\\
 \(R,h,c_-,c_+\)&Prediction error, Gram loss function and its two slope bounds&Def.~\ref{node:def:gram}\\
 \(C(P),C_x\)&Error-dependent gradient factor and input second moment&Eq.~\eqref{node:eq:gram-gradient}; Section~\ref{node:sec:main}\\

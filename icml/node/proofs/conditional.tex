@@ -1,14 +1,17 @@
 \section{Conditioning at finite and continuous depth}
 \label{app:resnets}
 
-Here the endpoint loss may be any smooth PL loss, and the trainable
-parameters are the square matrices $A$ themselves. We first prove
-that training cannot blow up in finite time, then bound the distance
-traveled over an infinite horizon.
+To prove the rates of Section~\ref{sec:resnets} we estimate
+the gradient with respect to the residual matrices in terms of
+the predictor gradient. We first bound the partial products
+individually under a bound on the weights. We then derive a
+second estimate directly from the full product, which lets us
+replace the weight bound by a predictor margin. Both arguments
+apply to any smooth PL predictor loss.
 
 \begin{proof}[Proof of Theorem~\ref{thm:resnet-conditional}]
 A perturbation $H$ changes the finite product by
-$N^{-1}\sum_{k=1}^N R_{>k}H_kR_{<k}$. The factor $N^{-1}$ is
+$N^{-1}\sum_{k=1}^N U_{>k}H_kU_{<k}$. The factor $N^{-1}$ is
 absorbed by the step-space inner product when taking the adjoint.
 At continuous depth, variation of constants gives
 $D\Phi(A)[H]=\int_0^1 Q_A(t)H(t)X_A(t)\,\dd t$.
@@ -32,9 +35,9 @@ a bound on the weights.
 Assume now $\|A\|_{\Hcal}\le B$ at a given time. For finite $N>B^2$,
 put $x_k=\|A_k\|_{\op}/N$. We have $\sum x_k\le B$ by
 Cauchy--Schwarz, $\sum x_k^2\le B^2/N$ and $0\le x_k<1$.
-Since $\sigma_{\min}(R_k)\ge1-x_k$, every backpropagated matrix obeys
+Since $\sigma_{\min}(U_k)\ge1-x_k$, every backpropagated matrix obeys
 \[
- \|R_{>k}^\top E R_{<k}^\top\|_{\F}
+ \|U_{>k}^\top E U_{<k}^\top\|_{\F}
  \ge \|E\|_{\F}\prod_{j\ne k}(1-x_j)
  \ge \|E\|_{\F}e^{-\sum_j x_j}\prod_j(1-x_j^2)
  \ge q_N(B)\|E\|_{\F}.
@@ -139,9 +142,12 @@ and vanishes, while the loss is $1/2$.
 
 \subsection{A two-ended estimate at every depth}
 
-The key identity uses neither invertibility nor bounded layer
-products. It also detects stationarity along a rank stratum when
-the predictor approaches a singular matrix.
+When only the full product is known to be well conditioned,
+the estimates on individual layers used above are unavailable.
+We instead compare the backpropagated gradient at an arbitrary
+layer with its values at the two ends of the network. The
+resulting inequality remains valid for singular products, a
+case we will use in the analysis of rank loss.
 
 \begin{lemma}[Endpoint residuals from backpropagation]\label{node:lem:two-sided}
 For $P=\Phi_N(A)$ at any depth, $F=\Gcal_{N,A} E$ and
@@ -154,9 +160,9 @@ $a^2=\int_0^1\|A(t)\|_{\op}^2\,\dd t$, one has
 \end{lemma}
 \begin{proof}
 At finite depth define $B_0=P^\top E$,
-$B_j=F_jR_j^\top$ for $1\le j\le N$.
+$B_j=F_jU_j^\top$ for $1\le j\le N$.
 The product formula gives $B_N=EP^\top$ and
-$B_{j-1}=R_j^\top F_j$. Thus
+$B_{j-1}=U_j^\top F_j$. Thus
 \[
  B_j-B_{j-1}=(F_j A_j^\top-A_j^\top F_j)/N .
 \]
@@ -201,8 +207,11 @@ relation between the initial weight size and depth.
 
 \subsection{Comparison with the balanced product rate}
 
-For the Euclidean gradient flow of $F(U_1,\ldots,U_N)=\ell(U_N\cdots U_1)$
-in the factors, the endpoint velocity is a sum of $N$ contributions.
+To compare Proposition~\ref{prop:resnet-imbalance} with the
+balanced rate for deep linear networks, we first express both
+rates in the same training time. Under Euclidean gradient flow
+of $F(U_1,\ldots,U_N)=\ell(U_N\cdots U_1)$ in the factors,
+the endpoint velocity is a sum of $N$ contributions.
 The factor $1/N$ in \eqref{eq:resnet-clock} turns this sum into an
 average. For balanced square factors and nonsingular $P$, one can
 write $U_k=O_k S O_{k-1}^\top$ with orthogonal $O_k$ and a common
@@ -255,7 +264,7 @@ Apply it to the reversed, transposed factors for $P^\top$ to bound
 prefixes: their adjacent differences are the $-D_j$ in reverse order.
 For layer $k$, the two lengths are $N-k$ and $k-1$, giving
 \[
- \|R_{>k}^\top E R_{<k}^\top\|_{\F}^2
+ \|U_{>k}^\top E U_{<k}^\top\|_{\F}^2
  \ge b^{N-1}(1+h_N/b)^{-(N+1)}\|E\|_{\F}^2 .
 \]
 Averaging proves the first bound on the squared gradient relative

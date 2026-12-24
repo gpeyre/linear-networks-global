@@ -1,9 +1,10 @@
 \section{From endpoint conditioning to bounded weights}\label{node:sec:convergence}
 
-Theorem~\ref{thm:resnet-margin} uses a lower bound on the singular
-values of the predictor. Near a singular limit we will instead
-apply its length argument to other gaps, including the excess
-above a corank-one level. Recall that $R(Y)$ denotes the
+Near a singular limit the margin in
+Theorem~\ref{thm:resnet-margin} degenerates. We isolate the part
+of its proof that converts dissipation into a length bound,
+so that it can also be applied to the excess loss above a
+positive limiting level. Recall that $R(Y)$ denotes the
 root mean square operator norm of the control.
 
 \begin{lemma}[Weighted dissipation controls length]\label{node:lem:weighted-gap-capture}
