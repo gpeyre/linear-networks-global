@@ -4,8 +4,10 @@ gives an explicit high-damping guarantee. For residual networks,
 a positive predictor margin gives an explicit rate that remains
 uniform in depth for smooth initial profiles. Without such a
 margin, even balanced identity initialization can miss a rotation.
-For squared loss, excluding collapse almost surely gives convergence
-at continuous depth and hence at all sufficiently large finite
-depths. The price is a rate and a depth threshold that depend on the
-draw. Can we bound both at a prescribed confidence level? And when
-do independent layers succeed if their weak limit leads to failure?
+For radial PL losses, collapse occurs with probability zero under
+the stated initializations. The resulting rate and depth threshold
+depend on the draw. For more general losses, even strong convexity
+allows an open set of trajectories trapped near the singular
+boundary. Which geometric conditions on the loss rule out such
+traps? Can the rate and depth threshold then be bounded at a
+prescribed confidence level?

@@ -1,97 +1,126 @@
 \section{Residual Networks: Generic Global Convergence}
 \label{node:sec:main}
 
-Section~\ref{sec:resnet-explicit} gives explicit rates from a
-predictor margin or a small initial loss. We now drop both
-restrictions. The idea is to
-classify trajectories that escape to infinity and show that their
-initial conditions have probability zero. For instance, adding a
-smooth full-support Gaussian perturbation of any positive scale to
-the zero start in Example~\ref{node:ex:collapse} almost surely
-restores convergence to the rotation.
+Section~\ref{sec:resnet-explicit} controls training from a predictor
+margin or a small initial loss. We now remove both restrictions.
+Can a random trajectory approach a singular endpoint? The answer depends on the geometry of the loss:
+the exceptional set has probability zero for radial PL losses, but
+can contain an open ball even for a strongly convex quadratic
+(Proposition~\ref{node:prop:pl-trap}).
 
-Fix a target $T\in\GL^+(d)$ of positive determinant before drawing
-the initialization. We use the squared loss
-\[
- \ell(P):=\tfrac12\|P-T\|_{\F}^2,\qquad L=\kappa=1 .
-\]
-By Theorem~\ref{node:thm:finite-transfer}, it suffices to prove
-$B_*<\infty$ for the ODE. The argument gives a common rate across
-depths, but no a priori value for $B_*$ from the initial data.
+\paragraph{Loss geometry.}
+Retain Assumption~\ref{ass:loss}. Fix a target $T\in\GL^+(d)$
+before drawing the initialization and suppose
+\begin{equation}\label{node:eq:radial}
+ \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F},
+\end{equation}
+where $\varphi(0)=0$ and $\varphi(r)>0$ for $r>0$.
+This includes squared loss $\varphi(r)=r^2/2$.
+PL and smoothness imply
+\begin{equation}\label{node:eq:radial-clock}
+ \nabla\ell(P)=a(r)(P-T),\qquad
+ \kappa\le a(r):=\varphi'(r)/r\le L
+\end{equation}
+for $r>0$ (set $a(0):=\kappa$).
+Thus a radial loss changes only the speed along each squared-loss
+trajectory. For example, $\varphi(r)=r^2/2+\log(1+r^2)/2$
+gives $a(r)=1+(1+r^2)^{-1}$.
+Appendix~\ref{node:sec:radial} proves the clock bounds.
 
 \subsection{Which Initializations Succeed?}
 
-A full-support Gaussian law on $\Hcal$ gives positive mass to
-every open ball. For example, take independent matrices $Z_j$
-with independent standard Gaussian entries and set
+A full-support Gaussian on $\Hcal$ gives positive mass to every
+open ball. For example, let the entries of all matrices $Z_j$ be
+independent standard Gaussians and set
 \[
  A_0(t):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi t).
 \]
 The cosine basis is complete and every derivative series converges
-uniformly almost surely. Use the same curve to initialize the ODE
-and, via \eqref{node:eq:averages}, the finite networks.
+uniformly almost surely. Even an arbitrarily small positive multiple
+of this draw restores convergence to the rotation in
+Example~\ref{node:ex:collapse} almost surely.
 
 \begin{theorem}[Generic convergence at both depths]
 \label{node:thm:deviatoric-gaussian}
-Fix $T\in\GL^+(d)$. The set of $A_0\in\Hcal$ with $B_*<\infty$
-is open and dense. Let $A_0$ have a full-support Gaussian law on
-$\Hcal$. In dimensions $d\ge3$, assume also that its symmetric
-trace-free part has bounded variation almost surely. Then
-$B_*<\infty$ almost surely.
+Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial} with
+$T\in\GL^+(d)$, the set of $A_0\in\Hcal$ with $B_*<\infty$ is open
+and dense. It has probability one under any full-support Gaussian
+law on $\Hcal$, provided for $d\ge3$ that the symmetric trace-free
+part of $A_0$ has bounded variation almost surely.
 
-Whenever $B_*<\infty$, the ODE and all sufficiently
-deep networks initialized by \eqref{node:eq:averages} converge to
-exact fits. For any $0<\lambda<2e^{-2B_*}$, there exists $N_0$
-such that for $N\ge N_0$, including $N=\infty$,
+Whenever $B_*<\infty$, the ODE and all sufficiently deep networks
+initialized by \eqref{node:eq:averages} converge to exact fits.
+For any $0<\lambda<2\kappa e^{-2B_*}$, there exists $N_0$ such
+that for $N\ge N_0$, including $N=\infty$,
 \begin{equation}\label{node:eq:common-rate}
  \Delta_s^{(N)}\le\Delta_0^{(N)}e^{-\lambda s}\qquad(s\ge0).
 \end{equation}
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-We classify failures of the ODE, then show that they form a null
-set. A uniformly nonsingular endpoint implies finite path length.
-For a failure, dissipation yields a subsequence of endpoints
-converging to $T\Pi$ with $\Pi$ an orthogonal projector commuting
-with $T^\top T$. Positivity of the determinant forces the limiting
-loss to account for at least two missing directions.
+Use the clock $\dd\tau=a(r)\,\dd s$ to study squared loss.
+Write $P=\Phi(A)$, $E=P-T$ in this clock.
 
-In dimension two this leaves only collapse to zero. After
-rescaling, rotations give unstable directions at the limiting
-state. In higher dimensions we must also follow the surviving
-subspace. The conserved depth quantity \eqref{node:eq:depth-law}
-controls distortion after removal of a scalar trace profile.
-This lets us isolate unstable rotations within the collapsing
-subspace. The exceptional starts in this regularity class lie in
-a countable union of transverse preimages of Lipschitz graphs,
-each null by finite-dimensional Gaussian slicing (Appendix~\ref{node:sec:guide}).
+\emph{Identify the possible limits.}
+Integrating the gradient near the two ends of the depth interval
+gives (Lemma~\ref{node:lem:two-sided})
+\[
+ \|\partial_\tau A\|_{\Hcal}^2\ge
+ \frac{\|P^\top E\|_{\F}^2+\|EP^\top\|_{\F}^2}
+ {4e^2(1+\|A\|_{\Hcal}^2)}.
+\]
+The left side is integrable and $\|A\|_{\Hcal}^2=O(1+\tau)$.
+Thus along a subsequence both products vanish in the limit,
+giving $\bar P=T\Pi$ with $\Pi$ an orthogonal projector
+commuting with $T^\top T$.
+If the trajectory approaches a corank-one component,
+$\det P>0$ forces the squared-loss excess $u$ above its limiting
+value to satisfy $u\le C(1+\|A\|_{\Hcal}^2)(-\partial_\tau u)$.
+Integrating the inequality for $\sqrt u$ bounds
+$\operatorname{arsinh}\|A\|_{\Hcal}$, contradicting escape
+(Theorem~\ref{node:thm:corank-one-exclusion}).
 
-Success is equivalent to entering a strict small-loss region in
-finite time, an open condition. Full support gives density.
-Finally, in Theorem~\ref{node:thm:finite-transfer} take $\eta=0$
-and $B>B_*$ close enough that $2e^{-2B}>\lambda$.
-Since $q_N(B)\to e^{-B}$, \eqref{eq:resnet-rate} gives
-\eqref{node:eq:common-rate}.
+\emph{Identify the unstable rotations.}
+For partial collapse the conserved quantity \eqref{node:eq:depth-law}
+controls the Gram path via \eqref{node:eq:gram-order}, after removal
+of the centered trace. In moving singular frames, the collapsing
+block $S_\tau$ and corresponding limiting target block $T_c$ satisfy
+$\tau S_\tau\to-T_c^{-\top}$ with even block size $q\ge2$
+(Theorems~\ref{node:thm:total-collapse-rigidity}
+and~\ref{node:thm:regular-partial}). In determinant-one coordinates
+the limiting shape dynamics ascend $-c\tr(e^C)$ near $C=0$,
+where $c=(\det T_c)^{1/q}$. The second variation
+$-c\tr(C^2)$ is positive on the $q(q-1)/2$ skew directions.
+The nonlinear trapping estimates place the exceptional starts in
+this regularity class in countably many transverse preimages of
+Lipschitz graphs. Gaussian slicing makes each null
+(Lemma~\ref{node:lem:gaussian-cone}; Appendix~\ref{node:sec:guide}).
+
+\emph{Return to the original clock.}
+Boundedness is equivalent to reaching
+$r<\sigma_{\min}(T)$ in finite time, an open condition.
+Full support gives density. For cell averages $\eta=0$ in
+Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
+$2\kappa e^{-2B}>\lambda$ and then $N$ large enough that
+$2\kappa q_N(B)^2>\lambda$.
 \end{proof}
 
-Repeated target singular values and nonzero Gaussian means are
-allowed. In dimension one every initial curve succeeds. In
-dimension two the theorem applies to every full-support Gaussian
-law on $\Hcal$. More generally, the conditional density assumption
-\eqref{node:eq:slice-law} suffices in place of Gaussianity, with
-the same depth regularity.
+Repeated singular values and nonzero Gaussian means are allowed.
+In dimension one every initial curve succeeds. In dimension two
+no depth regularity is needed. The conditional density assumption
+\eqref{node:eq:slice-law} suffices in place of Gaussianity, with the
+same depth regularity.
 
-\paragraph{How large can the initial loss be?}
+\paragraph{How large can the initial error be?}
 Let $\beta_1\le\beta_2$ be the two smallest singular values of $T$
 for $d\ge2$. The positive margin in \eqref{eq:resnet-floor}
-requires $\Delta_0<\beta_1^2/2$. Orientation gives a stronger
-deterministic conclusion for the ODE: reaching
-$\Delta_s\le(\beta_1^2+\beta_2^2)/2$ suffices for convergence.
+requires $r_0<\beta_1$, where $r_s:=\|P_s-T\|_{\F}$.
+Orientation gives a stronger deterministic guarantee for the ODE:
+$r_s^2\le\beta_1^2+\beta_2^2$ at any finite time suffices.
 Smooth failures exist arbitrarily close above this threshold for
-each $T$ (Corollary~\ref{node:cor:two-mode-capture}).
-Theorem~\ref{node:thm:deviatoric-gaussian} allows arbitrarily large
-initial losses by excluding these exceptional starts.
-
+each $T$ (Corollary~\ref{node:cor:two-mode-capture} and the clock
+change). Theorem~\ref{node:thm:deviatoric-gaussian} allows
+arbitrarily large initial errors.
 \paragraph{Why the rate depends on the draw.}
 For the rotation in Example~\ref{node:ex:collapse}, the zero start
 leads to a norm exceeding any prescribed $M$ in finite time.
@@ -106,14 +135,14 @@ sufficient depth may depend on the draw.
 
 \subsection{Uniform Approximation During Training}
 
-Theorem~\ref{node:thm:finite-transfer} gives qualitative agreement
-throughout training. For squared loss we can quantify the error
-even for rough initial curves. The key is to compare how much each
-weight has moved since initialization.
+We quantify Theorem~\ref{node:thm:finite-transfer} for radial
+losses. The finite and continuous networks generally run at
+different speeds, so the estimate must compare their clocks.
 
 \begin{proposition}[Uniform approximation by cell averages]
 \label{node:prop:approximation}
-Assume $B_*<\infty$ and initialize by \eqref{node:eq:averages}.
+Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial}, suppose
+$B_*<\infty$ and initialize by \eqref{node:eq:averages}.
 Write $W_s^{(N)}:=(A_s^{(N)}-A_0^{(N)})-(A_s-A_0)$.
 For all sufficiently large $N$,
 \begin{equation}\label{node:eq:strong-transfer}
@@ -124,14 +153,22 @@ where $C$ is independent of $N$. If $A_0\in H^1$, then also
 $\sup_{s\ge0}\|A_s^{(N)}-A_s\|_{\Hcal}=O(N^{-1})$.
 \end{proposition}
 \begin{proof}[Proof sketch]
-Averaging matches the first-order term of the ODE on each cell.
-The remaining local errors sum to $O(1/N)$ by Cauchy--Schwarz.
-The endpoint error obeys a damped linear equation forced by the
-difference of the two training metrics times the ODE residual.
-Theorem~\ref{thm:resnet-conditional} bounds the damping below
-and makes the residual integrable. Gronwall's inequality then
-controls the update error uniformly in time
-(Appendix~\ref{node:sec:finite-depth}).
+First work in squared-loss time. Put $D=P^{(N)}-P$,
+$G_N=\Gcal_{N,A^{(N)}}$, $G=\Gcal_A$, $M_N=G_N^*G_N$ and
+$M=G^*G$. Then
+\[
+ \partial_\tau D=-M_ND-(M_N-M)(P-T).
+\]
+Here $M_N\succeq c I$ uniformly for large $N$ and the mesh
+estimate \eqref{node:eq:finite-consistency} bounds
+$\|G_N-G\|$ by $C(N^{-1}+\|W^{(N)}\|_{\Hcal})$.
+Integrating the damped equation and the update difference,
+then applying Gronwall with $\int_0^\infty r_\tau\,\dd\tau<\infty$,
+gives \eqref{node:eq:strong-transfer} in this clock.
+For the return to physical time, smoothness gives
+$r_\tau|a(r_\tau^{(N)})-a(r_\tau)|\le2L\|D_\tau\|_{\F}$.
+Exponential decay of $r_\tau$ bounds the additional displacement
+by $O(1/N)$ (Appendix~\ref{node:sec:finite-depth}).
 \end{proof}
 
 \paragraph{Layerwise noise.}
@@ -145,3 +182,50 @@ the probability of exact fitting still tends to one
 (Corollary~\ref{node:cor:finite-random}). With noise alone the weak
 limit is zero. For the rotation in Example~\ref{node:ex:collapse}
 this limit fails, so the transfer theorem gives no guarantee.
+
+\subsection{Why PL Alone Is Insufficient}
+
+A strongly convex loss can have a sublevel whose intersection
+with $\GL^+(d)$ has a component separated from the minimizer.
+The ODE cannot leave this component while decreasing the loss.
+
+\begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
+In every $d\ge2$ there is a smooth strongly convex quadratic
+with unique minimizer $I_d$ and a nonempty open set of
+$A_0\in\Hcal$ for which $\inf_{s\ge0}\Delta_s\ge1/2$ in the ODE.
+The set has positive probability under every full-support law.
+\end{proposition}
+\begin{proof}
+Write $P=\left(\begin{smallmatrix}M&u\\v^\top&z\end{smallmatrix}\right)$
+with $z$ scalar. Put $J_1=e_1e_1^\top$ in dimension $d-1$ and
+$D=I_{d-1}-2J_1$. Set
+\[
+ \begin{aligned}
+ \ell(P):={}&\tfrac12\|M-D-2zJ_1\|_{\F}^2+\tfrac12(z-1)^2\\
+             &+2(\|u\|^2+\|v\|^2).
+ \end{aligned}
+\]
+Only $M_{11}$ and $z$ couple. Their Hessian block is
+$\left(\begin{smallmatrix}1&-2\\-2&5\end{smallmatrix}\right)$,
+so $\kappa=3-2\sqrt2$ and $L=3+2\sqrt2$ work. The unique zero
+is $I_d$.
+
+Let $\bar P=\diag(D,0)$. For $\|P-\bar P\|_{\F}\le1/2$,
+$\det M<0$ and $\|M^{-1}\|_{\op}\le2$. Thus $\det P>0$ forces
+$z<v^\top M^{-1}u\le\|u\|^2+\|v\|^2$. Expanding at $\bar P$ gives
+\[
+ \ell(P)\ge\tfrac12+\tfrac\kappa2\|P-\bar P\|_{\F}^2.
+\]
+Indeed the linear term $-z$ consumes at most half the penalty
+on $u,v$. Start inside this ball with $\ell(P_0)<1/2+\kappa/8$.
+Loss monotonicity and positive determinant prevent exit.
+These strict conditions hold at $\diag(D,-\varepsilon)$ for all
+small $\varepsilon>0$. Reachability and continuity of $\Phi$
+give a nonempty open preimage.
+\end{proof}
+
+For these starts $B_*=\infty$ by Theorem~\ref{thm:resnet-conditional}.
+Under \eqref{node:eq:averages}, a common exponential bound for
+all large finite depths would pass to the ODE at each fixed time
+by Appendix~\ref{node:sec:finite-depth}, a contradiction. This
+argument leaves open convergence at any one finite depth.

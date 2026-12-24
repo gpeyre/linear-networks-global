@@ -18,11 +18,18 @@ Thus \eqref{eq:shallow-main} holds with this lower bound, and
 the factors converge to an optimal pair.
 \end{proposition}
 \begin{proof}[Proof sketch]
-Whiten on the range of $\tSigma_0$. Subgaussian concentration
-\citep{Vershynin2018} gives $\Sigma_0\succeq(1-\varepsilon)\tSigma_0$.
-Both inequalities in \eqref{eq:margins} transfer by scaling.
-The initial loss is empirical; controlling it separately can require
-more samples (Appendix~\ref{app:sampling}).
+Write $\tSigma_0=Q\Lambda Q^\top$ on its range and put
+$z_i:=Q^\top\xi_i$. These $r_0$-dimensional vectors are isotropic
+and $K$-subgaussian. Under \eqref{eq:width}, concentration
+\citep{Vershynin2018} gives
+$n^{-1}\sum_i z_i z_i^\top\succeq(1-\varepsilon)I_{r_0}$
+with probability at least $1-\delta$. Conjugate by
+$Q\Lambda^{1/2}$ to obtain $\Sigma_0\succeq(1-\varepsilon)\tSigma_0$.
+For either sign, $\tSigma_0\succeq\pm aJ$ thus implies
+$\Sigma_0\succeq\pm(1-\varepsilon)aJ$. Sum the two margins and
+apply \eqref{eq:shallow-main}. Controlling the empirical prefactor
+$\Delta_0$ separately can require more samples
+(Appendix~\ref{app:sampling}).
 \end{proof}
 A small-step version holds for gradient descent on the two
 factors (Theorem~\ref{thm:gd}, Appendix~\ref{app:gd}).

@@ -30,7 +30,8 @@ These identities prove the assertion.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:deviatoric-gaussian}]
-We prove the result under the more general slicing condition
+We first prove boundedness for squared loss under the more general
+slicing condition
 \eqref{node:eq:slice-law}. Proposition~\ref{node:prop:scalar} and
 Corollary~\ref{node:cor:rough-plane} settle $d\le2$. Consider $d\ge3$.
 
@@ -76,13 +77,16 @@ of each entry, $j\ge0$. Every derivative series converges absolutely
 and uniformly almost surely by summability in expectation, and
 all covariance eigenvalues are positive.
 
-Finally fix any successful initial curve and $0<\lambda<2e^{-2B_*}$.
+Now restore the radial loss of \eqref{node:eq:radial}.
+Lemma~\ref{node:lem:radial} preserves $B_*$ exactly, so the open
+dense set and its probability are unchanged. Fix any successful
+initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
 The cell averages converge in $\Hcal$ by density of continuous
 curves and contractivity of orthogonal projection. Thus $\eta=0$
 in Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
-$2e^{-2B}>\lambda$. By \eqref{node:eq:deep-bound} choose $N_0>B^2$
+$2\kappa e^{-2B}>\lambda$. By \eqref{node:eq:deep-bound} choose $N_0>B^2$
 so that $\sup_s\|A_s^{(N)}\|_{\Hcal}\le B$ for all $N\ge N_0$
-and $2q_{N_0}(B)^2>\lambda$.
+and $2\kappa q_{N_0}(B)^2>\lambda$.
 Theorem~\ref{thm:resnet-conditional} gives \eqref{node:eq:common-rate}
 and convergence of the weights at every such depth.
 \end{proof}

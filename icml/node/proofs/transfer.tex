@@ -3,7 +3,7 @@
 
 We separate three issues: consistency of the depth discretization,
 stability over an unbounded training interval, and the approximation
-rate for squared loss. Throughout, $A_s$ denotes the ODE curve and
+rate for radial losses. Throughout, $A_s$ denotes the ODE curve and
 $A_s^{(N)}$ the trained step field. Put
 \[
  D_s:=P_s^{(N)}-P_s,\qquad
@@ -126,10 +126,52 @@ Taking the supremum of the squared norms and then the limit superior
 in $N$ proves \eqref{node:eq:deep-bound}.
 \end{proof}
 
-\subsection{A quantitative estimate for squared loss}
+\subsection{Radial PL losses and the training clock}
+\label{node:sec:radial}
+
+The main probabilistic argument concerns the set of points visited
+by a trajectory. For approximation at equal training times we also
+need quantitative control of its parametrization.
+
+\begin{lemma}[Change of training time]\label{node:lem:radial}
+Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial},
+\eqref{node:eq:radial-clock} holds. At each depth, let
+$\widehat A_\tau$ denote the trajectory for squared loss, with
+$\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
+The trajectory for $\ell$ is $A_s=\widehat A_{\tau(s)}$,
+where $\tau(s)$ is the inverse of
+\[
+ s(\tau):=\int_0^\tau \frac{\dd v}{a(\widehat r_v)},\qquad
+ \kappa s\le\tau(s)\le Ls.
+\]
+In particular the two trajectories have the same weight bound
+and the same limit whenever either converges.
+\end{lemma}
+\begin{proof}
+For $r>0$, PL gives $|\varphi'(r)|\ge\sqrt{2\kappa\varphi(r)}>0$.
+The derivative is continuous and must be positive since
+$\varphi(0)=0<\varphi(r)$. Integrating
+$(\sqrt{\varphi})'\ge\sqrt{\kappa/2}$ from zero gives
+$\varphi(r)\ge\kappa r^2/2$, hence $\varphi'(r)\ge\kappa r$.
+The $L$-Lipschitz gradient vanishes at $T$, giving
+$\varphi'(r)\le Lr$. The radial gradient formula now proves
+\eqref{node:eq:radial-clock}. The chain rule in
+\eqref{node:eq:training} and uniqueness give the claimed time
+change. At an exact fit both trajectories are stationary and
+the convention $a(0)=\kappa$ suffices.
+\end{proof}
+
+For the example $\varphi(r)=r^2/2+\log(1+r^2)/2$, the tangential
+Hessian eigenvalue is $a(r)$ and the radial one is
+$1+(1-r^2)/(1+r^2)^2\in[7/8,2]$. Thus Assumption~\ref{ass:loss}
+holds, for instance with $\kappa=7/8$ and $L=2$.
+
+\subsection{A quantitative estimate at equal training times}
 
 \begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
-We prove the more general estimate for weakly converging starts:
+\emph{Step 1: squared loss.}
+First use $s$ for squared-loss time and omit hats. We prove the
+more general estimate for weakly converging starts:
 \begin{equation}\label{node:eq:finite-update}
  \sup_{s\ge0}\big(\|D_s\|_{\F}+\|W_s\|_{\Hcal}\big)\le C\epsilon_N .
 \end{equation}
@@ -160,8 +202,46 @@ where the norm is differentiable. Integrating the second equation
 bounds $\|W_s\|_{\Hcal}$ by a constant times the same right side.
 Since $\int_0^\infty\|E_s\|_{\F}\,\dd s<\infty$ by
 \eqref{eq:resnet-rate} at continuous depth, Gronwall gives
-\eqref{node:eq:finite-update}. Cell averages have $\epsilon_N=1/N$,
-which proves \eqref{node:eq:strong-transfer}. The full weight error
+\eqref{node:eq:finite-update}.
+
+\emph{Step 2: compare the clocks.}
+Return to the notation of Lemma~\ref{node:lem:radial}. At a common
+squared-loss time $v$, write $r_i(v)$ for the distances to $T$,
+$i=N,\infty$, and $s_i(v)$ for the corresponding physical times.
+The squared-loss paths are bounded by Step 1 and
+Theorem~\ref{node:thm:finite-transfer}. Consequently, for a constant
+$c>0$ independent of large $N$, we have
+\[
+ r_i(v)\le e^{-c(v-u)}r_i(u)\qquad(0\le u\le v).
+\]
+Indeed, apply the squared-loss rate starting at time $u$.
+For either index $i$, the radial gradient formula gives
+\[
+ r_i(u)\,|a(r_N(u))-a(r_\infty(u))|
+ \le 2L\|\widehat P_u^{(N)}-\widehat P_u\|_{\F}
+ \le C\epsilon_N .
+\]
+This follows by adding and subtracting the gradient with the
+other residual and using $a\le L$. Thus
+\[
+ r_i(v)|s_N(v)-s_\infty(v)|
+ \le \frac{C\epsilon_N}{\kappa^2}
+       \int_0^v e^{-c(v-u)}\,\dd u
+ \le C'\epsilon_N.
+\]
+At a fixed physical time $s$, set $v=\min\{\tau_N(s),\tau_\infty(s)\}$.
+One inverse clock equals $s$ at $v$ and the other is at most $s$.
+Since $\tau_i$ is $L$-Lipschitz,
+$\tau_i(s)-v\le L|s_N(v)-s_\infty(v)|$ for either $i$.
+The squared-loss speeds of both weights and endpoints after $v$
+are bounded by $C r_i(v)$ by the uniform adjoint bounds. Hence
+moving each path from $v$ to $\tau_i(s)$ costs at most $C\epsilon_N$
+in both norms. Applying Step 1 at $v$ proves
+\eqref{node:eq:finite-update} at equal physical times, even when
+one path starts at an exact fit.
+
+Cell averages have $\epsilon_N=1/N$, proving
+\eqref{node:eq:strong-transfer}. The full weight error
 is at most $\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.
 For $A_0\in H^1$, Cauchy--Schwarz on each cell bounds the first
 term by $N^{-1}\|A_0'\|_{\Hcal}$. Left endpoint samples of $H^1$
@@ -180,7 +260,7 @@ random matrices, independent of $A_0$, with finite second moment. Put
 \]
 Almost surely, \eqref{node:eq:deep-bound} holds with
 $\eta^2=\mathbb E\|Z_1\|_{\F}^2$, and the networks converge to exact
-fits at any common loss exponent $0<\lambda<2\exp(-2\sqrt{B_*^2+\eta^2})$
+fits at any common loss exponent $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\eta^2})$
 for all sufficiently large $N$.
 In particular the probability of exact fitting tends to one,
 also when new samples are drawn at each depth.
