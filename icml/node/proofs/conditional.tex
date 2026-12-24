@@ -137,6 +137,68 @@ backpropagated gradient includes at least one of the two projections
 and vanishes, while the loss is $1/2$.
 \end{proof}
 
+\subsection{A two-ended estimate at every depth}
+
+The key identity uses neither invertibility nor bounded layer
+products. It also detects stationarity along a rank stratum when
+the predictor approaches a singular matrix.
+
+\begin{lemma}[Endpoint residuals from backpropagation]\label{node:lem:two-sided}
+For $P=\Phi_N(A)$ at any depth, $F=\Gcal_{N,A} E$ and
+$a^2=\int_0^1\|A(t)\|_{\op}^2\,\dd t$, one has
+\begin{equation}\label{node:eq:two-sided}
+ 2\sigma_{\min}(P)\|E\|_{\F}
+ \le\|P^\top E\|_{\F}+\|EP^\top\|_{\F}
+ \le 2(1+a)\|F\|_{\Hcal}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At finite depth define $B_0=P^\top E$,
+$B_j=F_jR_j^\top$ for $1\le j\le N$.
+The product formula gives $B_N=EP^\top$ and
+$B_{j-1}=R_j^\top F_j$. Thus
+\[
+ B_j-B_{j-1}=(F_j A_j^\top-A_j^\top F_j)/N .
+\]
+Compare $B_0$ with $B_{k-1}$ and $B_N$ with $B_k$.
+The two sums of differences omit just layer $k$, where
+$\|B_{k-1}\|_{\F}+\|B_k\|_{\F}\le
+2(1+\|A_k\|_{\op}/N)\|F_k\|_{\F}$. Adding gives
+\[
+ \|B_0\|_{\F}+\|B_N\|_{\F}
+ \le 2\|F_k\|_{\F}+\frac2N\sum_{j=1}^N\|A_j\|_{\op}\|F_j\|_{\F}.
+\]
+Average over $k$ and use Cauchy--Schwarz. In the ODE,
+$F(0)=P^\top E$, $F(1)=EP^\top$ and
+$F'=FA^\top-A^\top F$ almost everywhere. For every $t$,
+\[
+ \|F(0)\|_{\F}+\|F(1)\|_{\F}\le
+ 2\|F(t)\|_{\F}+2\int_0^1\|A(u)\|_{\op}\|F(u)\|_{\F}\,\dd u .
+\]
+Integrate in $t$. This argument works for any $H^1$ solution of
+the commutator equation, including $F$ shifted by a constant
+scalar matrix. The first inequality is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resnet-margin}]
+In fact it suffices that the margin hold on the trajectory.
+Take $a_s$ to be either the norm in Lemma~\ref{node:lem:two-sided}
+or the larger $\|A_s\|_{\Hcal}$. Both are $1$-Lipschitz in $A$.
+While $\Delta_s>0$, put $v_s=\|\dot A_s\|_{\Hcal}$.
+Then $(1+a_s)v_s\ge c\sqrt{2\kappa\Delta_s}$, hence
+\[
+ \log\frac{1+a_s}{1+a_0}
+ \le\int_0^s\frac{v_u}{1+a_u}\,\dd u
+ \le\int_0^s\frac{-\dot\Delta_u}{c\sqrt{2\kappa\Delta_u}}\,\dd u
+ =\frac{\sqrt{2/\kappa}}{c}(\sqrt{\Delta_0}-\sqrt{\Delta_s}).
+\]
+At zero gap training stops. With $M$ computed using the chosen
+$a_0$, the gradient bound now holds with $q=c/M$.
+The dissipation and length estimate \eqref{eq:resnet-length}
+give both assertions. This proof includes $N=1$ and needs no
+relation between the initial weight size and depth.
+\end{proof}
+
 \subsection{Comparison with the balanced product rate}
 
 For the Euclidean gradient flow of $F(U_1,\ldots,U_N)=\ell(U_N\cdots U_1)$
@@ -196,36 +258,87 @@ For layer $k$, the two lengths are $N-k$ and $k-1$, giving
  \|R_{>k}^\top E R_{<k}^\top\|_{\F}^2
  \ge b^{N-1}(1+h_N/b)^{-(N+1)}\|E\|_{\F}^2 .
 \]
-Average over layers, apply PL and use \eqref{eq:resnet-length}
-with $q^2=b^{N-1}(1+h_N/b)^{-(N+1)}$. This proves convergence of
-the weights and \eqref{eq:resnet-imbalance}. If $Nh_N\to H$, then
-$(N+1)\log(1+h_N/b)\to H$.
+Averaging proves the first bound on the squared gradient relative
+to $\|E\|_{\F}^2$.
 
-\emph{Passage to continuous depth.}
-At initialization write $A_k$ for the cell averages of a $C^1$ curve
-$A_0$. With $t_k=k/N$ and $\mathcal C$ as in \eqref{node:eq:depth-law},
+\emph{Counting the effect of each defect.}
+Suppose $h_N<b$. For a split after layer $k$, define
+$K_{kj}:=\min(k,j)-kj/N$ and
+$L_k:=\sum_{j=1}^{N-1}K_{kj}\|D_j\|_{\op}/(b-h_N)$.
+We claim that $\prod_{r>k}w_r\ge b^{N-k}e^{-L_k}$.
+It suffices to treat the case $\prod_{r>k}w_r<b^{N-k}$.
+Some $w_i>b$ for $i\le k$, so every $w_r$ with $r>k$ is at
+least $b-h_N$. Therefore
 \[
- N^2D_k
- = N(A_{k+1}+A_{k+1}^\top-A_k-A_k^\top)
-     + A_{k+1}^\top A_{k+1}-A_k A_k^\top
- =\mathcal C_{A_0}(t_k)+o(1)
+ (N-k)\log b-\sum_{r>k}\log w_r
+ \le\frac1N\sum_{i\le k<r}(\log w_i-\log w_r)
+ \le\frac1N\sum_{i\le k<r}\sum_{j=i}^{r-1}
+            \frac{\|D_j\|_{\op}}{b-h_N}=L_k .
 \]
-uniformly by continuity of $A_0'$.
-Hence $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(t)\|_{\op}\,\dd t$.
-To obtain the ODE estimate, assume \eqref{eq:resnet-floor} only
-for the ODE. At every fixed finite training time, the finite endpoints
-and adjoints converge to their ODE counterparts by the finite-interval
-argument of Appendix~\ref{node:sec:finite-depth}, which uses only the
-energy bound. For large $N$ the finite endpoint at this time is
-invertible. Use its actual smallest singular value in place of $c$
-in the pointwise product estimate above, then pass to the limit:
+Indeed $\log w_i-\log w_r\le(w_i-w_r)/w_r$, and the number
+of pairs crossing $j$ is $\min(k,j)(N-\max(k,j))$.
+Since $K_{N-k,N-j}=K_{kj}$, the prefix before layer $k$
+costs $L_{k-1}$. Jensen's inequality now gives
 \[
- \|\Gcal_{A_s} E_s\|_{\Hcal}^2
- \ge e^{-H}\sigma_{\min}(P_s)^2\|E_s\|_{\F}^2
- \ge e^{-H}c^2\|E_s\|_{\F}^2 .
+ \|\Gcal_{N,A} E\|_{\Hcal}^2
+ \ge b^{N-1}\|E\|_{\F}^2\frac1N\sum_{k=1}^N e^{-L_{k-1}-L_k}
+ \ge b^{N-1}\|E\|_{\F}^2
+ \exp\left(-\sum_{j=1}^{N-1}\frac{j(N-j)}{N}
+              \frac{\|D_j\|_{\op}}{b-h_N}\right),
 \]
-This gives the claimed ODE rate and finite length. In particular
-$A_0=0$ gives $H=0$ and recovers the balanced exponent.
+using $\sum_{k=1}^{N-1}K_{kj}=j(N-j)/2$.
+Bounding $j(N-j)\le N^2/4$ gives the second penalty.
+For either estimate apply PL and \eqref{eq:resnet-length}
+with $q^2=b^{N-1}e^{-p_N}$. If $Nh_N\to H$ then
+$Nh_N/[4(b-h_N)]\to H/4$.
+
+\emph{Depth limit and a direct ODE estimate.}
+For cell averages of a $C^1$ curve $A_0$, writing $t_k=k/N$,
+\[
+ N^2D_k=N(A_{k+1}+A_{k+1}^\top-A_k-A_k^\top)
+         +A_{k+1}^\top A_{k+1}-A_k A_k^\top
+       =\mathcal C_{A_0}(t_k)+o(1)
+\]
+uniformly by continuity of $A'_0$, as in the continuum
+moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
+Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(t)\|_{\op}\,\dd t$.
+
+For the ODE we can avoid a discretization argument and retain
+the signs. Suppose $\mathcal C_{A_0}=C\,\mathrm d\mu$ for a finite
+positive measure $\mu$ and an integrable symmetric density $C$.
+Under \eqref{eq:resnet-floor}, the ODE loss exponent is at least
+\[
+ 2\kappa c^2e^{-p_\infty},\qquad
+ p_\infty:=\tfrac12\int_{(0,1)}u(1-u)
+     \big(\lambda_{\max}(C(u))-\lambda_{\min}(C(u))\big)\,\mathrm d\mu(u).
+\]
+In particular $p_\infty\le H/4$ in the smooth case, and scalar
+depth defects cost nothing. At fixed training time write
+$X=X_{A_s}$, $G=X^\top X$. By conservation and the product rule
+in the proof of Theorem~\ref{node:thm:gram-comparison},
+$\mathrm dG'=G'G^{-1}G'\,\dd t+X^\top C X\,\mathrm d\mu$.
+For any $v\ne0$ the function $f(t)=\log(v^\top G(t)v)$
+satisfies $f''\ge\lambda_{\min}(C)\,\mathrm d\mu$ in distributions,
+since $(v^\top G'v)^2\le(v^\top Gv)(v^\top G'G^{-1}G'v)$.
+With $K(t,u)=\min(t,u)-tu$, comparison with the chord yields
+\[
+ f(1)-f(t)\ge(1-t)\log c^2+
+             \int K(t,u)\lambda_{\min}(C(u))\,\mathrm d\mu(u).
+\]
+As $X(t)v$ ranges over all nonzero vectors, this bounds
+$\log\sigma_{\min}(Q_{A_s}(t))^2$. For the prefix apply the same
+argument to $A_s(1-\cdot)^\top$: the depth law changes sign
+and reflects, so the bound for $\log\sigma_{\min}(X(t))^2$ is
+$t\log c^2-\int K(t,u)\lambda_{\max}(C(u))\,\mathrm d\mu(u)$.
+Adding, exponentiating and averaging gives
+$\|\Gcal_{A_s} E\|_{\Hcal}^2\ge c^2 e^{-p_\infty}\|E\|_{\F}^2$
+by Jensen and $\int_0^1K(t,u)\,\dd t=u(1-u)/2$.
+PL and the length bound give the rate. In fact only the symmetric
+trace-free part of $A_0$ need have bounded variation: subtract the
+zero-mean scalar profile as in Proposition~\ref{node:prop:scalar-gauge}.
+This leaves the endpoint and backpropagation unchanged and makes
+the depth law a finite measure. Its eigenvalue spread is independent
+of the scalar profile.
 \end{proof}
 
 \paragraph{Gradient descent versus gradient flow.}
@@ -237,8 +350,9 @@ individual Gram defects and on the Euclidean step size scale as
 $N^{-3}$. Taking a step of this order in their bound gives
 $O(N^3\log(\Delta_0/\varepsilon))$ steps to reach loss $\varepsilon$.
 Smooth residual profiles typically have defects of order $N^{-2}$.
-Proposition~\ref{prop:resnet-imbalance} allows this scale for flow:
-continuous training preserves the defects exactly. A discrete update
+For flow, Theorem~\ref{thm:resnet-margin}
+needs no defect bound, and Proposition~\ref{prop:resnet-imbalance}
+exploits this scale to improve the exponent near balance. A discrete update
 introduces a quadratic correction in the step size, so the flow
 estimate alone gives no iteration complexity.
 

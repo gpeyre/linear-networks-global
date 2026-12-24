@@ -38,7 +38,7 @@ Notation & Meaning & First reference\\
 \(\Phase,\Spos,\Xi,\Svel\)&Full phase moment and its position, mixed, velocity blocks&Eq.~\eqref{eq:phase}\\
 \(\gamma,\Jcan\)&Damping and canonical symplectic matrix&Eq.~\eqref{eq:finite-momentum}, Proposition~\ref{prop:phase-laws}\\
 \(\Mob_t,\Psi_t\)&Phase generator and characteristic matrix&Eq.~\eqref{eq:phase}; Proposition~\ref{prop:phase-laws}\\
-\(c,R,\rho\)&Conditioning, length budget and curvature bound at high damping&Theorem~\ref{thm:hb-high}\\
+\(\omega,c,b,z\)&Spectral spread, residual conditioning and length parameters for damping&Theorem~\ref{thm:hb-high}\\
 \(D,Q\)&Velocity regression and residual covariance (Schur complement)&Eq.~\eqref{eq:regression}\\
 \(\mathcal{K},\cE\)&Kinetic and total mechanical excess energies; $\cE_t=\Delta_t+\mathcal{K}_t$&Section~\ref{sec:momentum}\\
 \(s,a_s,b_s,\rho_s,\lambda_s,\mathfrak S_s\)&Deformation budget, position tube, force bound, rate, certificate&Eq.~\eqref{eq:certificate}\\
@@ -51,10 +51,14 @@ Notation & Meaning & First reference\\
 \(\Gcal_{N,A},E\)&Endpoint adjoint in the depth metric and endpoint gradient&Eq.~\eqref{node:eq:training}\\
 \(B,q_N(B)\)&Path bound and lower bound on transmission of gradients&Theorem~\ref{thm:resnet-conditional}\\
 \(U_k,D_k,h_N\)&Deep product factor, adjacent Gram difference and sum of its operator norms&Eq.~\eqref{eq:resnet-clock}; Prop.~\ref{prop:resnet-imbalance}\\
-\(c,\lambda_N\)&Predictor singular-value margin and associated loss exponent&Eqs.~\eqref{eq:resnet-floor}, \eqref{eq:resnet-imbalance}\\
+\(c,M\)&Predictor margin and uniform weight bound&Theorem~\ref{thm:resnet-margin}\\
+\(p_N,\lambda_N\)&Imbalance penalty and loss exponent&Eq.~\eqref{eq:resnet-imbalance}\\
 \(B_*,\eta,N_0\)&ODE path bound, initial norm discrepancy and sufficient depth&Theorem~\ref{node:thm:finite-transfer}\\
 \(R,h,c_-,c_+\)&Prediction error, Gram loss function and its two slope bounds&Def.~\ref{node:def:gram}\\
 \(C(P),C_x\)&Error-dependent gradient factor and input second moment&Eq.~\eqref{node:eq:gram-gradient}; Section~\ref{node:sec:main}\\
+\(V,F,\cE\)&Residual training velocity, weight gradient and mechanical energy&Section~\ref{sec:residual-momentum}\\
+\(a_2\)&Minimum loss gap after projecting away two output directions&Theorem~\ref{thm:rhb-capture}\\
+\(K,q,C,H_C\)&Depth-law budget, gradient lower bound, propagation and curvature bounds&Theorem~\ref{thm:rhb}\\
 \(r,\varphi,a(r)\)&Distance to the target, radial loss gap and relative training speed&Eqs.~\eqref{node:eq:radial}, \eqref{node:eq:radial-clock}\\
 \(T,\lambda,W_s^{(N)}\)&Reachable target, common loss exponent and weight update error&Section~\ref{node:sec:main}\\
 \(\mathfrak o(J),\xi_A\)&Matrix Lie algebra and infinitesimal congruence field&Appendix~\ref{app:law-counting}\\

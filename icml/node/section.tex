@@ -89,12 +89,13 @@ at some finite time
 \end{equation}
 \end{proposition}
 \begin{proof}[Proof sketch]
-Write $E=\nabla\ell(P)$. Two short intervals near the ends of the
-depth range give (Lemma~\ref{node:lem:two-sided})
+Write $E=\nabla\ell(P)$. The same endpoint estimate as in
+Theorem~\ref{thm:resnet-margin} gives
+(Lemma~\ref{node:lem:two-sided})
 \[
  \|\partial_s A\|_{\Hcal}^2\ge
  \frac{\|P^\top E\|_{\F}^2+\|EP^\top\|_{\F}^2}
- {4e^2(1+\|A\|_{\Hcal}^2)} .
+ {4(1+\|A\|_{\Hcal})^2} .
 \]
 The left side is integrable and $\|A\|_{\Hcal}^2=O(1+s)$.
 Thus both products vanish along a subsequence in the limit.
@@ -191,6 +192,13 @@ Full support gives density. For cell averages $\eta=0$ in
 Theorem~\ref{node:thm:finite-transfer}, giving \eqref{node:eq:common-rate}.
 \end{proof}
 
+For fixed-depth squared regression,
+\citet[Theorem~39]{BahRauhutTerstiegeWestdickenberg2022}
+obtain almost-sure optimality at some rank. Here the limit
+has full rank and one draw works across depths. The depth
+threshold may depend on the draw: this does not assert
+almost-sure convergence at each prescribed finite depth.
+
 Repeated singular values and nonzero Gaussian means are allowed.
 In dimension one every initial curve succeeds. In dimension two
 no depth regularity is needed. The conditional density assumption
@@ -219,8 +227,12 @@ sufficient depth may depend on the draw.
 
 \subsection{Uniform Approximation During Training}
 
-The approximation rate needs only local control of the gradient
-near the target once the ODE trajectory is bounded.
+\citet[Theorem~1]{SanderAblinPeyre2022} obtain a uniform
+$O(1/N)$ error in the depth supremum norm for regular, small
+initial weights. Here a bounded ODE trajectory suffices for the
+same order on endpoints and $L^2$ updates, even for $L^2$ starts.
+The extra regularity for the weights themselves controls the
+initial cell-averaging error.
 
 \begin{proposition}[Uniform approximation by cell averages]
 \label{node:prop:approximation}

@@ -184,34 +184,29 @@ profile $H$ is a positive scalar path, the missing profile is a
 positive $2\times2$ path, and $\Xi$ is a $1\times2$ path.
 There is no need to fix any of their limiting values in advance.
 
-\subsection{Pointwise active preparation on all stationary components}
+\subsection{The active equation in normal coordinates}
 
-The active residual must be smaller than the collapsing scale
-before a uniform neighborhood argument is possible. Two-sided
-tracking gives this preparation even when the retained selection
-is itself a saddle.
+A failure can retain any selection of target singular values. The
+loss restricted to the retained rank may therefore be a saddle.
+We isolate its nondegenerate directions without separating the
+instantaneous stable and unstable eigenspaces.
 
-\begin{theorem}[Two-sided preparation for arbitrary retained selections]
-\label{node:thm:all-component-preparation}
-Along every regular partial collapse in dimension three or higher,
-for all sufficiently large $s$,
-\begin{equation}\label{node:eq:all-component-preparation}
- e_s/r_s\le C(\log s)^{-1/2}.
-\end{equation}
-In particular $e_s=o(r_s)$ without a restriction on the selected
-target modes, including at repeated singular values.
-\end{theorem}
+\begin{lemma}[Normal equation on the retained stratum]
+\label{node:lem:normal-active}
+Near a limiting rank-$k$ stationary component there are smooth
+coordinates $(x,y)$ for the rank-$k$ truncation $\pi_k(P)$,
+with $x=0$ on the component. Put $e=\|E_{\mathcal T}\|_{\F}$.
+Then $e\asymp\|x\|$ and, for a fixed invertible symmetric
+signature matrix $H_0$, the normal velocity satisfies
+\[
+ \dot x=-N_sH_0 x+g_s+J_s x,\qquad
+ c\lambda^{-1}I\preceq N_s\preceq CI,\quad
+ \|N_s^{-1/2}g_s\|\le Cr\sqrt{I_s},\quad
+ \|N_s^{-1/2}J_s\|\le Cr .
+\]
+Here $r$ is the missing volume scale and $\lambda=-\log r$.
+\end{lemma}
 \begin{proof}
-\emph{A preliminary rate controls the variation of the metric.}
-Uniform forward-propagator bounds give uniform bounds on
-$D\Phi,D^2\Phi$ and $\nabla^2\Fcal$ along the trajectory.
-Thus $|\partial_sv_s|\le Cv_s$, where $v_s=\norm{\partial_sA_s}$.
-Since $\int_s^\infty v_t^2\,\dd t=\Delta_s-\Delta_\infty=O(1/s)$,
-integration on $[s,s+1]$ gives $v_s=O(s^{-1/2})$.
-Consequently \eqref{node:eq:active-errors-for-gram} implies
-$e_s\le C\sqrt{\lambda_s/s}$.
-
-\emph{The active rank stratum is a finite-dimensional Morse saddle.}
 Put $Q=\pi_k(P)$ and consider
 $V(Q)=\norm{Q-T}^2/2-\Delta_\infty$ on the rank-$k$ manifold.
 In target singular frames, a rank-$k$ chart at
@@ -233,8 +228,10 @@ matrix $H_0$. One direct construction is to Taylor expand in
 normal coordinates, write $V=\ip x{H(x,y)x}/2$, and smoothly
 congruence-reduce $H(x,y)$ to its value at the chart center.
 The inverse function theorem makes the resulting change of $x$
-a coordinate change. Also $e\asymp\norm x$ locally.
-The converging endpoint eventually stays in one such chart.
+a coordinate change. The norm of the
+rank-stratum gradient is comparable to $\|H_0x\|$. In the
+endpoint frames it is precisely $e$, since projection onto the
+tangent space deletes just the missing--missing block.
 
 Let $L_s:=D(x\circ\pi_k)(P_s)|_{\mathcal T}$ and
 $N_s:=L_sM_{\mathcal T\mathcal T,s}L_s^*$.
@@ -246,14 +243,8 @@ $c/\lambda\le\mathsf L(\alpha_i^2,r^2\beta_j^2)\le C/\lambda$
 on mixed blocks; retained--retained coefficients stay of order one.
 Metric comparison and the uniformly onto differential $L_s$ give
 \begin{equation}\label{node:eq:active-tracking-mobility}
- c\lambda_s^{-1}I\preceq N_s\preceq CI,\qquad
- \norm{\partial_sN_s}\le Cv_s.
+  c\lambda^{-1}I\preceq N_s\preceq CI .
 \end{equation}
-For the derivative bound use
-$\mathcal M_A=D\Phi(A)D\Phi(A)^*$ and the uniform bounds
-on $D\Phi,D^2\Phi$; the coordinate differentials and their
-derivatives are bounded on the chosen endpoint chart.
-
 The differential of singular truncation is the identity plus
 $O(r)$ on active blocks and zero on the missing block. Hence
 $\nabla_P(V\circ\pi_k)=E_{\mathcal T}+R_{\mathcal T}$ with
@@ -266,11 +257,9 @@ both frame derivatives per unit endpoint variation. The normal
 block is annihilated exactly. The exact normal-coordinate equation
 therefore has the form
 \begin{equation}\label{node:eq:active-tracking-equation}
- \partial_sx=-N_sH_0x+g_s+J_sx,\qquad
- \norm{N_s^{-1/2}g_s}\le Cr_s\sqrt{I_s},\qquad
- \norm{N_s^{-1/2}J_s}\le Cr_s.
+ \partial_s x=-N_sH_0x+g_s+J_sx .
 \end{equation}
-Indeed $g_s=-L_sM_{\mathcal T\mathcal N}E_{\mathcal N}$.
+Here $g_s=-L_sM_{\mathcal T\mathcal N}E_{\mathcal N}$.
 The map
 $N_s^{-1/2}L_sM_{\mathcal T\mathcal T}^{1/2}$ is a coisometry,
 so the averaged shear bound proves its displayed estimate.
@@ -279,51 +268,6 @@ R_{\mathcal T}$; it factors linearly through $x$ with the stated
 bound, since it vanishes on $x=0$ and its normal differential
 is $O(r)$. The argument uses only the smooth finite-dimensional endpoint maps.
 
-\emph{Whitening makes the fast saddle symmetric.}
-Set $b=N_s^{-1/2}x$ and $B_s=-N_s^{1/2}H_0N_s^{1/2}$.
-The nonzero eigenvalues of $B_s$ have absolute value at least
-$c/\lambda_s$, by the inverse bound in
-\eqref{node:eq:active-tracking-mobility}.
-Differentiating the square root gives
-$\norm{\partial_sN_s^{1/2}}\le C\sqrt{\lambda_s}\,v_s$.
-The positive and negative spectral projectors of $B_s$ thus
-have derivative bounded by $C\lambda_s^{3/2}v_s$.
-Use their orthogonal transport, and change to the fast clock
-$\eta(s):=\int^s\lambda_t^{-1}\,\dd t$.
-In this frame the stable block is at most $-cI$ and the
-unstable block at least $cI$. All extra linear terms have norm
-\[
- O(\lambda_s^{5/2}v_s+\lambda_sr_s)=o(1).
-\]
-The forcing has norm at most
-$C\lambda_s r_s\sqrt{I_s}
-\le Cs^{-1}(\log s)^{-1/2}$.
-The matrices may have large eigenvalues of either sign;
-only the respective forward stable and backward unstable
-semigroup bounds are used.
-
-\emph{Two-sided tracking selects the bounded solution.}
-The actual transformed solution tends to zero because
-$\norm b\le C\sqrt\lambda e\le C\lambda/\sqrt s$.
-Write its stable component by forward variation of constants
-from a late entry time and its unstable component by backward
-variation of constants from infinity. In the fast clock the
-two kernels are bounded by $e^{-c|\eta-\eta'|}$.
-The small linear remainder makes these two integral equations
-a contraction on bounded functions after a sufficiently late
-entry time.
-
-They are also a contraction in the norm with weight
-$\omega(s):=s^{-1}(\log s)^{-1/2}$, namely
-$\sup_s\norm{b(s)}/\omega(s)$.
-Indeed $|\partial_\eta\log\omega|=O(\log s/s)\to0$,
-so division by this weight changes each kernel's exponential
-decay rate by an arbitrarily small amount. The forcing divided
-by $\omega$ is bounded, as is the stable initial term.
-The weighted solution is bounded and hence equals the actual
-solution by uniqueness in the unweighted bounded space.
-Thus $\norm b\le C\omega$, and $\norm x\le C\norm b$
-proves \eqref{node:eq:all-component-preparation}.
 \end{proof}
 
 \subsection{Shear energy coordinates and an affine control section}
@@ -432,9 +376,8 @@ and $X(1)=P$, and $X^\top X$ is
 Taking $X'X^{-1}$ proves the formula. Locally the two prescribed
 orthogonal endpoints can be joined by a fixed smooth path followed
 by small exponential corrections, so no global choice of matrix
-logarithm is required. Positive $H^1$ matrix paths form a smooth
-algebra under multiplication, inversion and square root on these
-bounded charts. The displayed formula has only a linear explicit
+logarithm is required. The $H^1$ matrix paths form a Banach algebra; inversion and
+positive square root are smooth on the uniformly positive charts. The displayed formula has only a linear explicit
 factor $\lambda$; derivatives of the shear trivialization have
 polynomial bounds as well. This proves the last assertion.
 \end{proof}
@@ -455,7 +398,7 @@ modes. Instead we solve for the active variables at which their
 instantaneous velocity vanishes.
 
 Use the rank-stratum Morse coordinates from
-Theorem~\ref{node:thm:all-component-preparation}. Denote their normal
+Lemma~\ref{node:lem:normal-active}. Denote their normal
 coordinate by $x$ and collect the other coordinates, apart from
 $r$, in $z$. Thus $z$ includes the target-component coordinate,
 the missing shape and both diagonal profiles, as well as the
@@ -486,8 +429,8 @@ coordinate; they are not inverted in $H_0$.
 \begin{proof}
 We give the uniform estimates needed for the implicit-function
 argument, since a pointwise implicit-function theorem would not
-control the limit $r\to0$. The active equation used in the
-preparation proof has the exact form
+control the limit $r\to0$. The active equation of
+Lemma~\ref{node:lem:normal-active} has the exact form
 \begin{equation}\label{node:eq:zero-force-active-equation}
  f_x=-N(r,x,z)H_0x+g(r,x,z)+J(r,x,z)x,
  \quad c\lambda^{-1}I\preceq N\preceq CI .
@@ -539,139 +482,84 @@ $M_{\mathcal T\mathcal N}=0$, so $x=0$ solves the equation.
 The local uniqueness just established completes the proof.
 \end{proof}
 
-On the graph $x_*$ the active velocity vanishes. The graph itself
-can move with the profile, so trajectories may leave it. Indeed,
-along a moving profile its derivative is generally nonzero:
-$\partial_\lambda x_*\,\dot\lambda+D_zx_*\,\dot z$.
-Set $y=(x-x_*)/\sqrt r$ and use
-$\dd\theta=r\,\dd s$. The exact centering identity is
-\begin{equation}\label{node:eq:centered-fast-identity}
- \partial_\theta y
- =\frac{f_x(r,x_*+\sqrt r\,y,z)}{r^{3/2}}
-  +\frac{\partial_\theta\lambda}{2}y
-  -\frac{\partial_\lambda x_*\,\partial_\theta\lambda
-                  +D_zx_*\,\partial_\theta z}{\sqrt r}.
-\end{equation}
-The first term vanishes at $y=0$ and its leading linear part is
-$-r^{-1}NH_0y$. Thus the large affine shear forcing has been
-removed exactly; it has not been estimated by a small absolute
-Jacobian norm. If the remaining profile velocity and its
-derivatives on this graph have polynomial bounds in $\lambda$,
-the last term and its profile derivatives are
-$O(\sqrt r\,\lambda^N)$ and tend to zero.
-This gives a check on the reduced field. Its derivatives off the
-graph require separate bounds.
+Only the normal velocity vanishes on this graph. The component
+coordinate and the profiles can still move, so the graph need not
+be invariant. We now bound the lag behind this moving graph.
 
-\begin{lemma}[Polynomial profile speed on prepared energy charts]
+\begin{lemma}[Physical speed in profile coordinates]
 \label{node:lem:energy-profile-speed}
-On a bounded positive profile chart, assume $e\le r$,
-$\delta\le1$, $\norm\zeta_{L^2}\le1$, and $\lambda$ sufficiently
-large. In the coordinates above the actual state velocity satisfies
+On a bounded, uniformly positive profile chart with bounded energy
+shear, for some fixed $p$ and all sufficiently large $\lambda$,
 \begin{equation}\label{node:eq:energy-profile-speed}
- |\dot\lambda|\le Cr,\qquad \norm{\dot z}\le Cr(1+\lambda)^2 .
+ |\dot\lambda|+\|\dot z\|\le C(1+\lambda)^p(r+\|x\|).
 \end{equation}
-The norm uses $H^1$ for the diagonal profiles and $L^2$ for
-the isometrically trivialized energy shear. The bound concerns the velocity alone.
+The diagonal profiles use $H^1$ and the energy shear uses $L^2$.
 \end{lemma}
 \begin{proof}
-Evaluate the state vector field at the section
-\eqref{node:eq:affine-shear-section}; gauge equivariance makes this
-legitimate for every control representing the state.
-Put $Y=XVR_t^{-1}$ and $h=\dot A=-\nabla\Fcal(A)$.
-The section gives uniform bounds on $Y,Y^{-1}$ in $H^1$
-and $\norm A_{L^2}\le C(1+\lambda)$.
-In endpoint frames the formula for $h$ has middle factor
-\[
- -R_t^{-1}\diag(D^\top,rZ^\top)
-       E R_t .
-\]
-Its four blocks have factors $1,r^t,r^{1-t},r$, respectively.
-Their active residuals are $O(e)$ and the missing residual
-is bounded. Hence $\norm h_\infty\le C(e+r)\le Cr$.
-The depth identity $h'=-A^\top h+hA^\top$ also gives
-$\norm{h'}_{L^2}\le Cr(1+\lambda)$.
-
-The two-sided normalized transport estimate, with
-$I\le C\lambda^{-2}$ and $\varepsilon\le C\lambda^{-1/2}$
-from Proposition~\ref{node:prop:shear-energy-chart}, gives
-$\norm{\dot Y}_\infty\le Cr$.
-Endpoint velocities and $|\dot\lambda|$ obey the same bound.
-Since $Y'=AY+\lambda Y\diag(0,I_q)$, differentiation gives
-$\norm{\dot Y'}_{L^2}\le Cr(1+\lambda)$.
-Differentiating the Schur factors of $Y^\top Y$ therefore
-bounds $\dot H,\dot{\widehat K},\dot\Xi$ in $H^1$ by
-$Cr(1+\lambda)$. Finally
-$\dot\zeta=(\dot\Xi)'-\lambda\dot\Xi-\dot\lambda\Xi$
-costs at most one additional factor $1+\lambda$.
-The unitary trivialization of $\mathscr Z_\lambda$ costs only
-$C|\dot\lambda|/\lambda$. Smooth endpoint-constrained profile
-coordinates preserve these bounds.
+Use the physical-time identities of
+Lemma~\ref{node:lem:physical-profile-jets} below, which are
+kinematic identities on the whole chart, independent of tracking.
+In \eqref{node:eq:physical-middle-jet} the three active blocks
+are $O(e)$ and the fourth is $O(r)$, with uniformly bounded
+conjugating matrices. Thus the middle factor has $L^2$ norm
+$O(r+e)$. Equation~\eqref{node:eq:endpoint-physical-jets} and the
+separation of the two singular groups give the same estimate
+for the endpoint, frame and log-volume velocities. Both cross
+kernels in \eqref{node:eq:full-moving-depth-connection} decay, so
+taking one depth derivative costs at most $C(1+\lambda)$.
+The Schur equations and the derivative of
+$\zeta=\Xi'-\lambda\Xi$ cost at most one more such factor.
+Now use $e\asymp\|x\|$.
 \end{proof}
 
 \begin{theorem}[Tracking the nonlinear active equilibrium]
 \label{node:thm:nonlinear-active-tracking}
 Along every regular partial collapse, in a sufficiently late
-profile chart there is a finite exponent $N$ such that
+profile chart there is a finite exponent $p$ such that
 \begin{equation}\label{node:eq:nonlinear-active-tracking}
- \norm{x_s-x_*(r_s,z_s)}\le Cr_s^2\lambda_s^N,\qquad
+ \norm{x_s-x_*(r_s,z_s)}\le Cr_s^2\lambda_s^p,\qquad
  \frac{e_s}{r_s}\le C\lambda_s^{-1}.
 \end{equation}
-The second estimate sharpens
-Theorem~\ref{node:thm:all-component-preparation}. Neither estimate
-asserts that the zero-force graph is invariant.
 \end{theorem}
 \begin{proof}
-The earlier preparation theorem and
-\eqref{node:eq:shear-energy-preparation} eventually place the
-trajectory inside the chart of
-Lemma~\ref{node:lem:energy-profile-speed}.
-The implicit derivative estimates and that lemma imply
-$\norm{\partial_s x_*(r_s,z_s)}\le Cr_s^2\lambda_s^N$.
-Write $u=x-x_*$. The mean-value formula gives
+Put $u=x-x_*$ and keep the mobility at the \emph{actual} state.
+Subtract \eqref{node:eq:zero-force-active-equation} at $x_*$ from
+the same equation at $x$. The difference of the mobilities
+multiplies $H_0x_*$, which is $O(r\lambda^p)$, while the
+derivatives of $g$ and $J$ have a factor $r$.
+By \eqref{node:eq:energy-profile-speed} and the derivative bounds on
+$x_*$, its velocity is at most $Cr\lambda^p(r+\|u\|)$, increasing
+$p$ if needed. Consequently
 \[
- \dot u=-N_*H_0u+\mathcal R_su-\partial_s x_*,
- \quad
- c\lambda^{-1}I\preceq N_*\preceq CI,\quad
- \norm{\mathcal R_s}\le Cr\lambda^N .
+ \dot u=-N_sH_0u+f_s,\qquad
+ \|f_s\|\le Cr_s\lambda_s^p(\|u\|+r_s).
 \]
-Indeed $x,x_*=O(r\,\operatorname{poly}(\lambda))$,
-so the polynomial coefficient-derivative bounds in the
-zero-force proof control the entire connecting segment.
-Also $\norm{\dot N_*}\le Cr\lambda^N$, by the profile-speed
-bound and the same coefficient estimates.
+The signed form $Q=u^\top H_0 u$ controls both signs of the
+Hessian. Since $H_0^2=I$, $\lambda_{\min}(N_s)\ge c/\lambda_s$
+and $r_s=e^{-\lambda_s}$, Young's inequality yields, for late $s$,
+\[
+ \dot Q\le-\frac{c}{\lambda_s}\|u\|^2
+             +C r_s^4\lambda_s^{2p+1}.
+\]
+No derivative of $N_s$ or its eigenspaces is needed.
 
-Whiten by $N_*^{1/2}$ and use the fast clock
-$\dd\eta=\dd s/\lambda$, exactly as in the two-sided
-preparation proof. The symmetric principal part has a
-positive/negative spectral gap bounded away from zero;
-whitening and spectral-transport errors are
-$O(r\lambda^N)=o(1)$.
-The transformed forcing is bounded by $Cr^2\lambda^N$,
-after increasing $N$ to absorb the finite powers from
-whitening and the clock change. The actual transformed
-solution tends to zero, by the earlier preparation.
-Its unstable component consequently uses the backward
-Green integral and its stable component the forward integral.
-
-For a large fixed exponent $M$, the weight
-$\omega(s)=r_s^2\lambda_s^M$ is slowly varying in fast time:
-$|\partial_\eta\log\omega|\le Cr_s\lambda_s\to0$.
-The same weighted contraction argument as in
-Theorem~\ref{node:thm:all-component-preparation} applies to the
-two Green integrals, with $M$ large enough to dominate
-the forcing. The forward homogeneous stable term also
-decays faster than $\omega$. This proves
-$u=O(r^2\lambda^M)$.
-Finally $e\asymp\norm x$,
-\eqref{node:eq:active-zero-force-size} and
-\eqref{node:eq:shear-energy-preparation} give the second bound,
-since $r\lambda^M=o(\lambda^{-1})$.
+Fix large $s$ and integrate on $[s/2,2s]$. There
+$r_t\asymp r_s\asymp s^{-1}$ and $\lambda_t\asymp\lambda_s\asymp\log s$
+by Theorem~\ref{node:thm:regular-partial}. Use
+$w(t)=\exp(-b|t-s|/\lambda_s)$ with $b>0$ small and fixed.
+As $|Q|\le\|u\|^2$, the term involving $w'$ is absorbed by
+the negative quadratic term. Boundedness of $u$ on the chart
+controls both boundary terms. Since $\int w\le 2\lambda_s/b$,
+\[
+ \int_{s/2}^{2s}w(t)\|u_t\|^2\,\dd t
+ \le C\lambda_s e^{-bs/(2\lambda_s)}
+        +C r_s^4\lambda_s^{2p+3}.
+\]
+On $[s,s+1]$ the weight is bounded below. Choose a point
+where $\|u\|$ is at most its root mean square on that interval
+and integrate back to $s$ using $\|\dot u\|\le
+C\|u\|+Cr_s^2\lambda_s^p$. This proves the first estimate
+after enlarging $p$. Finally \eqref{node:eq:active-zero-force-size}
+and \eqref{node:eq:shear-energy-preparation} give
+$\|x_*\|\le Cr/\lambda$. Use $e\asymp\|x\|$ for the second.
 \end{proof}
-
-This supplies a narrower cover adapted to the fast dynamics:
-one may require $\norm{x-x_*}<r^{3/2}$ on every sufficiently
-late regular failure, while still allowing the limiting
-diagonal profiles to vary. The first estimate in
-\eqref{node:eq:nonlinear-active-tracking} is stronger than that
-requirement. It does not imply that chords in the original
-control space remain inside this new neighborhood.

@@ -70,14 +70,12 @@ $T^\top\Pi T$ is then nonzero and positive semidefinite.
 The endpoints stay in a compact ball by the quadratic lower bound.
 Let $v_s=\|\dot A_s\|_{\Hcal}$, $H_s=(1+\|A_s\|_{\Hcal}^2)^{1/2}$.
 By \eqref{node:eq:energy} and Lemma~\ref{node:lem:two-sided},
-$H_s^2=O(1+s)$, $N(P_s)\le 2eH_sv_s$, and $\int_0^\infty v_s^2\,\dd s<\infty$.
+$H_s^2=O(1+s)$, $N(P_s)\le 2\sqrt2 H_sv_s$, and $\int_0^\infty v_s^2\,\dd s<\infty$.
 Thus some sequence $s_j\to\infty$ has $N(P_{s_j})\to0$.
 If $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some time,
 $\|P_t-T\|_{\F}\le\sqrt{2\Delta_s/c_-}$ for $t\ge s$, giving a
-uniform positive singular-value floor. By PL and the same window estimate,
-$v_t^2\ge c\,\Delta_t/H_t^2$ for a constant $c>0$.
-The length argument of Lemma~\ref{node:lem:weighted-gap-capture}
-(with $\|A\|_{\Hcal}$ in place of $R(A)$) implies boundedness.
+uniform positive singular-value floor. Theorem~\ref{thm:resnet-margin}
+applied at time $s$ gives boundedness.
 Conversely, boundedness forces entrance by Theorem~\ref{thm:resnet-conditional}.
 
 Consequently, on an unbounded trajectory $\Delta_s$ decreases

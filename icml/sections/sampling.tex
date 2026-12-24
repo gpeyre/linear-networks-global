@@ -1,6 +1,9 @@
 \paragraph{Sampling a reference covariance.}
-How many neurons retain a prescribed fraction of the exponent in
-\eqref{eq:shallow-main}? Let the columns of $W_0$ be independent
+\citet[Lemma~11]{MinTarmounVidalMallada2022} give a
+high-probability imbalance bound for independent Gaussian
+factors. Here we ask how many samples retain a prescribed
+fraction of \eqref{eq:shallow-main} for a reference covariance
+that may be correlated or singular. Let the columns of $W_0$ be independent
 copies of $\tSigma_0^{1/2}\xi$, where $\mathbb E[\xi\xi^\top]=I_m$
 and $\sup_{\|z\|=1}\|\langle z,\xi\rangle\|_{\psi_2}\le K$
 (subgaussian sampling). Put $r_0:=\rankop\tSigma_0$.

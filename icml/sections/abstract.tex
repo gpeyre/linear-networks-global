@@ -1,17 +1,23 @@
 We study how momentum and depth affect convergence in linear
-networks. For two factors and a smooth predictor loss satisfying
-a Polyak--\L{}ojasiewicz inequality, we give an explicit damping
-threshold for exponential convergence of heavy-ball flow from
-positive effective imbalance. For linear residual networks, a bound on the weights
-gives a rate uniform in depth for any smooth PL loss.
-To remove this bound, we introduce monotone Gram losses,
-which compare prediction errors across input directions.
-For analytic losses in this class in dimension two, and
-for radial losses including squared loss in any dimension,
-a smooth full-support Gaussian initialization almost surely
-gives exponential convergence to a fixed target of positive
-determinant, without a small initial error. The neural ODE
-and all sufficiently deep discretizations share a rate, with
-$O(1/N)$ endpoint error uniform in training time at depth $N$.
-A strongly convex quadratic shows why PL alone cannot ensure
-generic convergence.
+networks with smooth Polyak--\L{}ojasiewicz (PL) predictor losses.
+For two factors trained from rest, heavy-ball flow converges
+exponentially when the squared damping exceeds twice the initial
+loss gap divided by the effective imbalance. For linear residual
+networks, a predictor margin gives a first-order rate uniform in
+depth, including the neural ODE limit, without balance. With
+regular initial profiles and bounded predictor sublevels the
+margin also suffices at every positive damping. For squared
+loss and an orientation-preserving target, a sharp ODE test
+allows initial energy up to half the sum of the two smallest
+squared target singular values.
+To go beyond small initial errors we introduce monotone Gram losses.
+For analytic losses in this class in dimension two and radial
+losses in any dimension, a smooth full-support Gaussian start
+almost surely gives exponential convergence to an orientation-preserving
+target, without small initial error. This holds for the neural
+ODE and all sufficiently deep networks, and extends to heavy-ball
+flow at sufficiently high damping. From rest, the endpoint
+error relative to first-order ODE training is uniformly
+$O(N^{-1}+\gamma^{-2})$ in rescaled time, for depth $N$ and
+damping $\gamma$. A strongly convex quadratic shows why PL
+alone cannot ensure generic convergence.

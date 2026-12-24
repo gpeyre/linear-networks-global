@@ -3,7 +3,7 @@
 
 Does the conditioning behind \eqref{eq:shallow-main} survive inertia?
 We show that damping limits how much it can deteriorate. This gives
-exponential convergence from any positive initial imbalance at
+exponential convergence from positive effective imbalance at
 sufficiently high damping. A second result treats large position
 scale at fixed damping.
 
@@ -43,81 +43,84 @@ This identity gives global existence of the solution to \eqref{eq:phase} from ev
 The Gram difference $\imb_t:=X_t^\top X_t-Y_t^\top Y_t$
 need not remain constant under inertia
 \citep{KuninEtAl2021,MarcotteGribonvalPeyre2024}.
-What matters is how far it moves. Direct differentiation gives
+A global PL inequality in the factors, as needed to apply
+\citet{ApidopoulosGinattaVilla2022} directly, can fail at zero
+factors. We instead track conditioning along the trajectory. Direct differentiation gives
 \begin{equation}\label{eq:forced-balance}
  \ddot \imb+\gamma\dot \imb=2(\dot X^\top\dot X-\dot Y^\top\dot Y).
 \end{equation}
-The right side has operator norm at most $4\mathcal K_t$.
-Integrating the damped equation and using energy dissipation gives
+Both signs matter: a positive perturbation can reduce one support
+margin and a negative perturbation the other. For symmetric $D$ write
+$\omega(D):=[\lambda_{\max}(D)]_++[-\lambda_{\min}(D)]_+$,
+where $[x]_+:=\max\{x,0\}$. This is the spectral diameter after
+including zero. Integrating \eqref{eq:forced-balance} and charging
+the two signs separately to the kinetic energy gives
 \begin{equation}\label{eq:hb-drift}
- \norm{\imb_t-\imb_0}_{\op}\le
- \frac{\norm{\dot \imb_0}_{\op}}{\gamma}+\frac{2\cE_0}{\gamma^2}.
+ \omega(\imb_t-\imb_0)\le
+ \frac{\omega(\dot\imb_0)}{\gamma}+\frac{2\cE_0}{\gamma^2}.
 \end{equation}
-In particular the drift is quadratic in $1/\gamma$ from rest.
+Thus the drift is quadratic in $1/\gamma$ from rest.
 
-\begin{theorem}[Heavy-ball convergence at high damping]
+\begin{theorem}[Heavy-ball convergence from controlled imbalance]
 \label{thm:hb-high}
 Under Assumption~\ref{ass:loss}, let $\Phase_0\succeq0$ and
-$\cE_0>0$. Set $h=g(\Spos_0)>0$.
-Optionally, use the larger bound \eqref{eq:margin-h} with margins
-valid on $\ell(S)-\ell_\star\le\cE_0$.
-Define $c:=h/2$, $K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$ and
-\[
- R:=8\sqrt{\frac{\cE_0}{\kappa c}},\qquad
- \rho:=2L(\sqrt{K_0}+R)^2+2\sqrt{2L\cE_0}.
-\]
-Suppose $\gamma^2\ge\rho$ and
+$\cE_0>0$. Take $h=g(\Spos_0)$, or the larger bound
+\eqref{eq:margin-h} with margins valid on $\Delta\le\cE_0$.
+Suppose
 \begin{equation}\label{eq:hb-test}
- \frac{\norm{\dot \imb_0}_{\op}}{\gamma}
-       +\frac{2\cE_0}{\gamma^2}\le\frac h4.
+ c:=h-\frac{\omega(\dot\imb_0)}{\gamma}
+               -\frac{2\cE_0}{\gamma^2}>0 .
 \end{equation}
-Then for all $t\ge0$,
+Then $\cE_t\le\tfrac74\cE_0 e^{-\lambda t}$ for all $t\ge0$.
+An explicit exponent, with $b>0$ and
+$K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$, is
 \begin{equation}\label{eq:hb-high-rate}
- \cE_t\le3\cE_0 e^{-\lambda t},\qquad
- \lambda:=\frac{c\kappa\gamma}{2(\rho+2\gamma^2)}.
+ \begin{aligned}
+ b^2&:=\frac{\gamma^2+\sqrt{2L\cE_0}}{L},\qquad
+ \lambda:=\frac{c\kappa\gamma}{4L b^2\cosh^2 z},\\
+ z&:=\arsinh(\sqrt{K_0}/b)
+              +\frac1\gamma\sqrt{\frac{22L\cE_0}{c\kappa}} .
+ \end{aligned}
 \end{equation}
 Positions and their covariance converge at rate $O(e^{-\lambda t/2})$
-to limits with globally optimal predictor. Velocities tend to zero.
+to limits with globally optimal predictor. Velocities decay at
+the same rate.
 \end{theorem}
 
+\paragraph{How much damping?}
+From rest, \eqref{eq:hb-test} reduces to
+$\gamma^2>2\Delta_0/h$. For scalar loss $\ell(S)=(S-1)^2/2$
+and identity position covariance, $h=2$, so $\gamma>1/\sqrt2$
+suffices. For arbitrary velocities, one may replace
+$\omega(\dot\imb_0)$ by $4\sqrt{K_0\mathcal K_0}$ using only
+phase blocks (Appendix~\ref{app:momentum-proof}). At fixed initial
+data the certified exponent is asymptotic to $h\kappa/(4\gamma)$
+as $\gamma\to\infty$. Corollary~\ref{cor:hb-sampled} gives a test
+before sampling.
+
 \begin{proof}[Proof sketch]
-Take a factor realization $Z=W/\sqrt n$ of the positions
-and put $F(t):=\int_0^t\|\dot Z_u\|_{\F}\,\dd u$.
-By \eqref{eq:hb-drift}, \eqref{eq:hb-test} and
-Lemma~\ref{lem:gd-support}, the sum of the two minimum eigenvalues
-is at least $h-2\|\imb_t-\imb_0\|_{\op}\ge c$.
-While $F(t)\le R$, the sum of the maximum eigenvalues is at most
-$K:=(\sqrt{K_0}+R)^2$. Thus
+Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$ and
+$y_t=\sqrt{K_0}+\int_0^t v_u\,\dd u$. The sum of the two minimum
+eigenvalues is at least $c$ by \eqref{eq:hb-drift} and
+Lemma~\ref{lem:gd-support}; the sum of the two maxima is at most
+$y_t^2$. Thus the factor loss has PL constant at least $c\kappa$.
+The curvature bound on that objective, however, grows with $y_t$.
+
+Allowing the Lyapunov correction to decrease with this bound
+gives $\cE_t\le\tfrac74\cE_0 e^{-J_t}$ with
 \[
- 2c\kappa\Delta_t\le\|G_t Z_t\|_{\F}^2\le2KL\Delta_t .
+ J_0=0,\qquad \dot J_t=\frac{c\kappa\gamma}{4L(b^2+y_t^2)} .
 \]
-Lemma~\ref{lem:conditional} gives $\dot{\mathcal V}\le-\lambda\mathcal V$
-for $\mathcal V:=\cE+\gamma\dot\Delta/[2(\rho+2\gamma^2)]$,
-with $\cE/2\le\mathcal V\le3\cE/2$.
-Integrating $-\dot\cE=\gamma\|\dot Z\|_{\F}^2$ against
-$e^{\lambda t/2}$ and applying Cauchy--Schwarz yields
-\[
- F(t)^2\le\frac{8\cE_0}{\gamma\lambda}
- \le\frac{48\cE_0}{c\kappa}<R^2.
-\]
-Hence $F$ never reaches $R$. Integrating
-$\|\dot Z_t\|_{\F}\le\sqrt{6\cE_0}\,e^{-\lambda t/2}$
-gives the position rate (Appendix~\ref{app:momentum-proof}).
+Integrating $-\dot\cE=\gamma v^2$ against $e^{J/2}$ and using
+Cauchy--Schwarz gives
+$\int_0^t\sqrt{\dot J}\,v\le\sqrt{11\cE_0/(2\gamma)}$.
+Since $\dot y=v$, this is precisely $\arsinh(y_t/b)\le z$.
+Hence $\dot J_t\ge\lambda$. Integrating the resulting exponential
+velocity bound gives the position rate
+(Appendix~\ref{app:momentum-proof}).
 \end{proof}
 
-All sufficiently large $\gamma$ pass the test for fixed initial data,
-with no small-loss requirement. For a test solely on the phase
-covariance one can replace $\norm{\dot \imb_0}_{\op}$ by
-$2\sqrt{2K_0\mathcal K_0}$. From rest the drift condition reduces to
-$\gamma^2\ge8\Delta_0/h$. For example, take scalar loss
-$\ell(S)=(S-1)^2/2$, identity position covariance and zero velocity.
-Then $h=2$, $K_0=2$, $\rho=102$ and every $\gamma\ge\sqrt{102}$
-is certified. Larger damping comes at a cost: the guaranteed rate
-decreases like $1/\gamma$ at high damping.
-Corollary~\ref{cor:hb-sampled} gives a threshold selectable before
-sampling the initial positions.
-
-\subsection{A Complementary Fixed-Damping Test}
+\subsection{Controlling the Full Position Spectrum}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{momentum_empirical_vs_tightened_theory_by_sigma.pdf}
@@ -133,9 +136,10 @@ Theorem~\ref{thm:bootstrap-unconditional-rate}.
 \label{fig:momentum-empirical-vs-theory}\label{fig:momentum-envelopes}
 \end{figure*}
 
-The threshold in Theorem~\ref{thm:hb-high} grows with the initial
-position scale. For fixed $\gamma$, the complementary test of
-\citet[Theorem~5.2]{ZhangPeyre2026} controls the entire position spectrum.
+Theorem~\ref{thm:hb-high} allows singular position covariance.
+When the initial covariance is positive definite, we can ask for
+more: can each eigenvalue remain within a prescribed range at
+fixed damping? We give a separate test for this stronger conclusion.
 Let $a_0:=\lambda_{\min}(\Spos_0)>0$ and $b_0:=\lambda_{\max}(\Spos_0)$.
 A deformation budget $s>0$ specifies a spectral interval $[a_s,b_s]:=[a_0e^{-2s},b_0e^{2s}]$ for $\Spos_t$.
 For $\cE_0>0$, put $\rho_s:=4b_sL+2\sqrt{2L\cE_0}$ and define
@@ -144,7 +148,9 @@ For $\cE_0>0$, put $\rho_s:=4b_sL+2\sqrt{2L\cE_0}$ and define
  \mathfrak S_s(\gamma):=\tfrac4{\lambda_s(\gamma)}
              \sqrt{\tfrac{3\cE_0}{2a_s}}.
 \end{equation}
-Here, $\lambda_s$ is the exponential decay rate of $\cE_t$, and $\mathfrak S_s$ bounds the resulting total deformation in $\Spos_t$, conditional on the spectral interval $[a_s, b_s]$.
+As long as the position spectrum stays in $[a_s,b_s]$,
+$\lambda_s$ is a guaranteed exponent for $\cE_t$ and
+$\mathfrak S_s$ bounds the accumulated deformation.
 
 \begin{theorem}[Position deformation certificate]\label{thm:momentum}\label{thm:bootstrap-unconditional-rate}
 Under Assumption~\ref{ass:loss}, let $\Phase_0\succeq0$ with
@@ -201,8 +207,12 @@ large \(\sigma_{vu}\) satisfies this condition.
 \end{corollary}
 
 Indeed, the right side is cubic in $\sigma_{vu}$ whereas the left
-side grows quadratically. The window certifies convergence;
-stability outside it and acceleration are separate questions.
+side grows quadratically. The upper end of this window is a limit of the spectral
+certificate. It does not impose a ceiling on convergence:
+here $\omega(\dot\imb_0)=2\sigma_{vu}\sqrt{\|\Svel_0\|_{\op}}$
+by the block formula in Appendix~\ref{app:momentum-proof}.
+Thus \eqref{eq:hb-test} holds at all sufficiently large damping,
+and from rest reduces to $\gamma^2>\Delta/\sigma_{vu}^2$.
 At fixed damping,
 the best certified exponent in \eqref{eq:certificate} tends to
 $\kappa\gamma/(4L)$ as $\sigma_{vu}\to\infty$
@@ -215,9 +225,6 @@ loss with the energy envelopes from
 Corollary~\ref{cor:explicit-tightened-conditional-momentum-rate}.
 These use the fixed-damping test, with no fitting to trajectories.
 The loss can oscillate even as mechanical energy decreases.
-The large scales illustrate the fixed-damping test of
-Theorem~\ref{thm:momentum}. Theorem~\ref{thm:hb-high} allows any
-scale with positive effective imbalance at sufficient damping.
 Figures~\ref{fig:momentum-bootstrap-heatmap}
 and~\ref{fig:momentum-bootstrap-lambda-multi-sigma} show the
 associated windows and rates.

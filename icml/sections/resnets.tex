@@ -129,10 +129,14 @@ through the others, whereas two can block every update
 
 Can we check the hypotheses before training? Two tests give
 explicit rates. The first uses the distance the weights can travel.
-The second recovers the classical balanced rate and quantifies the
-effect of unequal adjacent Gram matrices.
+The second uses only a singular-value margin on the predictor.
+Conserved Gram differences can sharpen the latter rate.
 
 \paragraph{A small-loss test.}
+Local convergence for linear continuous-depth networks also follows
+from the kernel bounds of \citet{BarboniPeyreVialard2022ResNets}.
+Here we can integrate the changing conditioning explicitly and
+retain the finite-depth correction.
 For $N>B^2$, the length estimate in Theorem~\ref{thm:resnet-conditional}
 prevents exit from the ball of radius $B$ after time $u$ if
 \begin{equation}\label{eq:resnet-local}
@@ -149,59 +153,114 @@ $2\kappa(e^{-a}-\sqrt{2\Delta_0/\kappa})^2$ whenever
 $\sqrt{2\Delta_0/\kappa}<e^{-a}$
 (Appendix~\ref{app:resnets}).
 
-\paragraph{The balanced benchmark.}
-For the product $P=U_N\cdots U_1$, gradient flow conserves
-each adjacent difference
-$D_k:=U_{k+1}^\top U_{k+1}-U_kU_k^\top$.
-Balance means $D_k=0$ for every $k$. At depth two this makes the
-imbalance-only bound vanish. A different source of conditioning
-is a positive margin on the initial loss sublevel:
+\paragraph{A margin without balance.}
+The deficiency margin of \citet{AroraCohenGolowichHu2019}
+keeps the predictor away from singular matrices. We use its
+sublevel version
 \begin{equation}\label{eq:resnet-floor}
  \sigma_{\min}(P)\ge c>0
  \quad\text{whenever }\ell(P)\le\ell(P_0).
 \end{equation}
-In Euclidean factor time, the balanced loss exponent is
+For flow in residual coordinates this alone gives a common
+rate across depths when the initial norms and losses are bounded.
+
+\begin{theorem}[Uniform rate from a predictor margin]
+\label{thm:resnet-margin}
+Under Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor},
+at any depth $1\le N\le\infty$ put
+\[
+ M:=(1+\|A_0\|_{\Hcal})\exp\big(\sqrt{2\Delta_0/\kappa}/c\big).
+\]
+Then $1+\|A_s\|_{\Hcal}\le M$ for all $s\ge0$ and
+\[
+ \Delta_s\le\Delta_0\exp(-2\kappa c^2 s/M^2).
+\]
+The weights converge to a global minimizer at exponent
+$\kappa c^2/M^2$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Write $F=\Gcal_{N,A} E$ and $v=\|F\|_{\Hcal}$. At finite
+depth, $R_{k+1}^\top F_{k+1}=F_k R_k^\top$.
+Summing from both ends of the network and averaging over $k$
+gives
+\[
+ \|P^\top E\|_{\F}+\|EP^\top\|_{\F}
+ \le 2(1+\|A\|_{\Hcal})v .
+\]
+In the ODE the same estimate follows by integrating
+$F'=FA^\top-A^\top F$ from both ends.
+The left side is at least $2c\sqrt{2\kappa\Delta}$.
+Consequently, while $\Delta>0$,
+\[
+ \partial_s\log(1+\|A\|_{\Hcal})
+ \le\frac{v}{1+\|A\|_{\Hcal}}
+ \le-\frac{\sqrt{2/\kappa}}{c}\,\partial_s\sqrt\Delta .
+\]
+Integrate, then use $v^2=-\dot\Delta$ and the length
+estimate (Appendix~\ref{app:resnets}).
+\end{proof}
+
+For squared regression with full-rank input second moment,
+boundedness at each
+fixed depth is already known \citep[Theorem~5]{BahRauhutTerstiegeWestdickenberg2022}.
+With a margin, Theorem~\ref{thm:resnet-margin} gives an explicit
+rate also for smooth PL losses. This is a flow result: the
+discrete step in \citet{AroraCohenGolowichHu2019} must also
+control changes in the adjacent Gram differences.
+
+\paragraph{Recovering the balanced benchmark.}
+What do we gain from the relative conditioning of layers?
+For $P=U_N\cdots U_1$, gradient flow conserves each
+$D_k:=U_{k+1}^\top U_{k+1}-U_kU_k^\top$. Balance means
+$D_k=0$ for every $k$. At depth two this makes the
+imbalance-only bound vanish. With a margin, however,
+the balanced loss exponent in Euclidean factor time is
 $2\kappa N c^{2-2/N}$ \citep[Table~1]{MinVidalMallada2023}.
 By \eqref{eq:resnet-clock}, this becomes $2\kappa c^{2-2/N}$
-and tends to $2\kappa c^2$. The following extension allows
-arbitrary signs and eigenspaces of the $D_k$.
+and tends to $2\kappa c^2$. The unimodal and homogeneous cases in
+\citet{MinVidalMallada2023} can give rates even at zero margin.
+Here we retain \eqref{eq:resnet-floor} but allow arbitrary signs
+and eigenspaces of the $D_k$.
 
 \begin{proposition}[Rate beyond balance]\label{prop:resnet-imbalance}
 Under Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor},
-let $2\le N<\infty$ and $h_N:=\sum_{k=1}^{N-1}\|D_k\|_{\op}$.
-The weights converge to a global minimizer and
-$\Delta_s\le\Delta_0e^{-\lambda_N s}$, where
+let $2\le N<\infty$, $b:=c^{2/N}$ and
+$h_N:=\sum_{j=1}^{N-1}\|D_j\|_{\op}$. The weights converge
+to a global minimizer and $\Delta_s\le\Delta_0e^{-\lambda_N s}$ with
 \begin{equation}\label{eq:resnet-imbalance}
- \lambda_N:=2\kappa c^{2-2/N}
- \left(1+\frac{h_N}{c^{2/N}}\right)^{-(N+1)} .
+ \begin{aligned}
+ \lambda_N&:=2\kappa c^{2-2/N}e^{-p_N},\\
+ p_N&:=(N+1)\log(1+h_N/b).
+ \end{aligned}
 \end{equation}
-For a common $c$ and $Nh_N\to H<\infty$, the exponent tends
-to $2\kappa c^2 e^{-H}$.
+If $h_N<b$, one can also take
+$p_N=Nh_N/[4(b-h_N)]$. Thus for a common $c$ and
+$Nh_N\to H<\infty$, the latter exponent tends to
+$2\kappa c^2 e^{-H/4}$.
 \end{proposition}
 \begin{proof}[Proof sketch]
-For $x_j=U_jx_{j-1}$, $x_0\ne0$, set
-$w_j:=\|x_j\|^2/\|x_{j-1}\|^2$ and $b:=c^{2/N}$.
-Cauchy--Schwarz gives
-$w_{j+1}\ge w_j-\|D_j\|_{\op}$ and
-$\prod_j w_j\ge b^N$. In a suffix of length $m$, either all
-$w_j\ge b$ or every preceding $w_i\le b+h_N$.
-In both cases the suffix has squared minimum singular value at least
-$b^m(1+h_N/b)^{-(N-m)}$, since all factors are invertible.
-Apply the same argument to $P^\top$ for prefixes. The two
-lengths at layer $k$ sum to $N-1$, giving
-\[
- \|(\Gcal_{N,A} E)_k\|_{\F}^2
- \ge b^{N-1}(1+h_N/b)^{-(N+1)}\|E\|_{\F}^2 .
-\]
-The $D_j$ are conserved, so averaging and applying PL proves
-\eqref{eq:resnet-imbalance} (Appendix~\ref{app:resnets}).
+Follow $x_j=U_jx_{j-1}$, $x_0\ne0$, and put
+$w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Cauchy--Schwarz gives
+$w_{j+1}\ge w_j-\|D_j\|_{\op}$ and $\prod_jw_j\ge b^N$.
+If a suffix after layer $k$ amplifies less than $b^{N-k}$
+in squared norm, some $w_j<b$ there. Thus every preceding
+$w_i\le b+h_N$, giving the suffix bound
+$b^{N-k}(1+h_N/b)^{-k}$. Reverse and transpose for prefixes.
+
+For the sharper bound, such a suffix also has every
+$w_j\ge b-h_N$, since some preceding $w_i>b$.
+Compare the mean log amplification before and after the
+split. Each defect $\|D_j\|_{\op}$ costs at most
+$\|D_j\|_{\op}/(b-h_N)$ per crossing pair. Averaging over
+layers gives weight $j(N-j)/N\le N/4$ for this cost.
+Apply Jensen and PL (Appendix~\ref{app:resnets}).
 \end{proof}
 
-For cell averages of a $C^1$ initial curve, each $D_k$ is
-$O(N^{-2})$. The limit $H$ is the integrated operator norm
-of the conserved depth quantity \eqref{node:eq:depth-law} at
-initialization. The same limiting exponent holds for the ODE
-under \eqref{eq:resnet-floor} (Appendix~\ref{app:resnets}).
+For cell averages of a $C^1$ initial curve, $N^2D_k$ samples
+the continuum Gram difference of \citet{PfaffUhlenbeck2026},
+given in \eqref{node:eq:depth-law}. Thus $H$ is its integrated
+operator norm. For the ODE only its eigenvalue spread
+enters the sharper penalty (Appendix~\ref{app:resnets}).
 
 \paragraph{How close must the target be to the identity?}
 For $\ell(P)=\|P-T\|_{\F}^2/2$ and $A_0=0$, every factor starts
@@ -237,6 +296,10 @@ $P_s$ and gaps $\Delta_s$. A natural initialization takes the cell averages
 \end{equation}
 These converge strongly to $A_0$. Even weak convergence suffices:
 it allows fluctuations that average out along depth.
+In contrast to the small-loss approximation of
+\citet{SanderAblinPeyre2022}, the hypothesis below concerns the
+ODE trajectory alone. The conclusion compares weight changes,
+so the initial fluctuations need not vanish in norm.
 
 \begin{theorem}[Transfer of a path bound]\label{node:thm:finite-transfer}
 Under Assumption~\ref{ass:loss}, suppose

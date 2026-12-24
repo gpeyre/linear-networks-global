@@ -3,12 +3,14 @@
 Momentum and residual connections are two standard ways to make
 deep networks easier to train \citep{SutskeverMartensDahlHinton2013,HeZhangRenSun2016Deep}.
 When does momentum preserve convergence? Can the convergence rate
-remain positive as depth tends to infinity? We study these questions
-separately in linear networks. For two factors, positive effective
+remain positive as depth tends to infinity? We study both questions in linear networks. For two factors, positive effective
 imbalance gives an explicit rate at any initial loss. We show that
 sufficient damping preserves exponential convergence under inertia.
-For residual networks, any smooth PL loss admits explicit rates
-under a weight bound. Removing this bound requires more structure:
+For residual networks, a positive singular-value margin on
+the initial loss sublevel gives an explicit rate at every depth,
+including the neural ODE limit, without any balance condition
+for first-order flow.
+Removing the margin requires more structure:
 even a strongly convex quadratic can trap training near a singular
 predictor. We introduce \emph{monotone Gram losses}, which include
 regression with arbitrary positive definite input covariance.
@@ -16,6 +18,8 @@ For analytic losses in this class in dimension two, and radial
 losses in every dimension, one smooth full-support Gaussian draw
 almost surely yields a common rate for the neural ODE and all
 sufficiently deep discretizations, regardless of initial error.
+The same draw works for heavy-ball flow above a damping
+threshold independent of depth.
 
 \paragraph{Two-layer linear networks.}
 Two pairs of factors can represent the same matrix and learn at
@@ -32,9 +36,9 @@ extends to losses satisfying a Polyak--\L{}ojasiewicz (PL) inequality
 \citet{YeDu2021} study asymmetric low-rank factorization and
 \citet{XuMinTarmounMalladaVidal2023} give finite-width rates for
 linear regression. \citet{XuMinTarmounMalladaVidal2025} treat smooth,
-strongly convex predictor losses. We use the shallow flow rate
-as a benchmark and recall how sampling preserves it at finite
-width \citep[Corollary~3.4]{ZhangPeyre2026}.
+strongly convex predictor losses. We use the known shallow
+exponent as a benchmark and quantify the width needed to retain
+a prescribed fraction of it under correlated sampling.
 
 \paragraph{Momentum methods.}
 For heavy-ball dynamics \citep{Polyak1964},
@@ -42,35 +46,43 @@ For heavy-ball dynamics \citep{Polyak1964},
 continuous time under a PL inequality on the training objective.
 For a factorized model, PL on the predictor need not imply PL on
 the factors.
-For deep linear networks, \citet{WangLinAbernethy2021} prove
+For wide deep linear networks, \citet{WangLinAbernethy2021} prove
 acceleration with discrete heavy-ball updates and orthogonal
 initialization, while \citet{LiuTaoPan2022} analyze Nesterov's
 method in the overparameterized regime.
 \citet{PapazovPesmeFlammarion2024} study how momentum changes
-the implicit bias of diagonal linear networks. For two matrix
-factors, the phase-energy test of \citet[Theorem~5.2]{ZhangPeyre2026}
-requires positive definite position covariance and certifies a
-window of damping values. We control the drift of the imbalance
-directly. With positive effective imbalance, the resulting guarantee covers
-all sufficiently large damping values even for singular position
-covariances.
+the implicit bias of diagonal linear networks. For nonlinear networks,
+\citet{WuKungurtsevMondelli2023} study a mean-field heavy-ball
+limit and characterize optimality under convergence assumptions.
+Here we prove convergence itself for two matrix factors. We
+bound the drift of the imbalance by the dissipated energy,
+obtaining a guarantee for all sufficiently large damping even
+when the initial position covariance is singular. For residual
+products the same energy argument controls the sum of the
+drifts across all layers.
 
 \paragraph{Deep linear networks.}
 For a product of $N$ matrices, every layer gradient depends on the
 products before and after that layer. Balancedness, which matches
 adjacent Gram matrices, reduces the predictor flow to a Riemannian
-gradient flow \citep{BahRauhutTerstiegeWestdickenberg2022}. For square factors with a uniform lower bound $c>0$ on the smallest
+gradient flow \citep{BahRauhutTerstiegeWestdickenberg2022}.
+For squared regression at fixed depth with full-rank input
+second moment, they prove that every flow converges to a critical point
+and that almost every start attains an optimum on some rank
+stratum. A lower-rank solution can still have positive loss.
+In networks with a one-neuron bottleneck,
+\citet{ChenLinZhang2022} identify which balanced starts converge to saddles. For square factors with a uniform lower bound $c>0$ on the smallest
 predictor singular value, the balanced loss exponent scales as
 $N c^{2-2/N}$ in Euclidean factor time \citep[Table~1]{MinVidalMallada2023}. For squared loss,
 \citet{AroraCohenGolowichHu2019} ensure this margin by requiring
 an initial error smaller than the distance from the target to
 singular matrices. Their discrete gradient descent guarantee also
 requires approximate balance and a depth-dependent step size.
-Other results exploit structured imbalances
-\citep{MinVidalMallada2023} or Gaussian initialization with
+Other results exploit unimodal weights or homogeneous
+imbalance \citep{MinVidalMallada2023} or Gaussian initialization with
 sufficiently wide hidden layers \citep{DuHu2019}. We keep the layer
-dimensions fixed and quantify how departures from balance affect
-the margin-based rate.
+dimensions fixed and obtain a quantitative flow guarantee with
+arbitrary Gram differences under the same margin.
 
 \paragraph{Residual networks.}
 Setting $U_k=I_d+A_k/N$ turns a deep linear product into a ResNet.
@@ -86,24 +98,32 @@ output maps \citep{ZouLongGu2020}. For Gaussian residuals of
 order $N^{-1/2}$ and a scalar readout,
 \citet[Theorem~4]{MarionChizat2024} give a high-probability
 guarantee under a depth-independent smallness condition on the
-initial excess risk. For factorized residuals,
-\citet[Section~4]{ZhangPeyre2026} assume a bound along training.
-Here we train $A_k$ directly and show how to obtain such a bound
-from initialization.
+initial excess risk. We study square residual
+matrices at fixed width and give two ways to certify a rate from
+initialization. For a class of losses we then dispense with
+small initial error by randomizing the entire depth profile.
 
 \paragraph{Neural ODEs.}
 The $1/N$ scaling also gives an ordinary differential equation in
 the depth limit \citep{ChenRubanovaBettencourtDuvenaud2018}.
+For balanced products, \citet{Cohen2023} identify the limiting
+operator governing the predictor. \citet{PfaffUhlenbeck2026}
+derive the continuous analogue of the adjacent Gram differences.
+We use its conservation to control the training metric away
+from balance. On the optimization side,
+\citet{BarboniPeyreVialard2022ResNets} give a local convergence
+criterion for continuous-depth networks, including linear ones.
 For small, regular initial weights and sufficiently small loss,
 \citet{SanderAblinPeyre2022} prove an $O(1/N)$ approximation of
 linear residual weights uniform in depth and training time.
 \citet{MarionWuSanderBiau2023} establish a nonlinear counterpart
-under a PL condition along training.
+under local PL and small-target assumptions.
 \citet{BarboniPeyreVialard2024COTResNets} prove local convergence
 for a continuum of neuron distributions. In control space,
-\citet{GassiatSuciu2025} exploit rough initial paths to prove
-almost-sure convergence for step-two nilpotent systems.
-For square matrix controls, we show that a single bounded ODE
+\citet{GassiatSuciu2026} prove almost-sure convergence from Brownian
+initial paths for step-two nilpotent, bracket-generating systems.
+The matrix fields here generate $\mathfrak{gl}_d$, which is
+not nilpotent for $d\ge2$. We show that a single bounded ODE
 trajectory controls all sufficiently deep networks, even for
 weakly converging initializations. The probabilistic question is
 whether a random trajectory can lose rank in the limit. We
@@ -112,16 +132,17 @@ the zero predictor, from partial collapse, where the interaction
 with surviving directions matters.
 
 \paragraph{Contributions.}
-Section~\ref{sec:model} recalls the two-factor rate and its
-finite-width sampling guarantee (Proposition~\ref{cor:finite-width}).
-Section~\ref{sec:momentum} proves exponential convergence for all
+Section~\ref{sec:model} recalls the two-factor rate and proves a
+finite-width transfer bound (Proposition~\ref{cor:finite-width}).
+Section~\ref{sec:momentum} establishes exponential convergence for all
 sufficiently large damping from positive effective imbalance
 (Theorem~\ref{thm:hb-high}) and compares with the fixed-damping
 test (Theorem~\ref{thm:momentum}).
-Section~\ref{sec:resnets} derives explicit rates from weight
-bounds or a predictor margin, recovering the balanced exponent
-(Theorem~\ref{thm:resnet-conditional} and
-Proposition~\ref{prop:resnet-imbalance}). It transfers a single ODE
+Section~\ref{sec:resnets} turns a weight bound into a convergence
+rate and proves that a predictor margin suffices at every depth
+(Theorems~\ref{thm:resnet-conditional} and~\ref{thm:resnet-margin}).
+Conserved Gram differences sharpen the rate near balance
+(Proposition~\ref{prop:resnet-imbalance}). We transfer a single ODE
 path bound to all large depths (Theorem~\ref{node:thm:finite-transfer}).
 Section~\ref{node:sec:main} introduces monotone Gram losses
 (Definition~\ref{node:def:gram}) and identifies the output
@@ -131,3 +152,10 @@ in dimension two and radial PL losses in all dimensions, with
 uniform $O(1/N)$ tracking of endpoints and updates from cell
 averages (Theorem~\ref{node:thm:deviatoric-gaussian} and
 Proposition~\ref{node:prop:approximation}).
+Section~\ref{sec:residual-momentum} gives explicit heavy-ball
+rates at every depth and an energy threshold valid at any
+positive damping, sharp for radial losses in the ODE
+(Theorems~\ref{thm:rhb} and~\ref{thm:rhb-capture}).
+It transfers generic convergence to high damping and quantifies
+the joint depth and damping error (Theorem~\ref{thm:rhb-transfer}
+and Corollary~\ref{cor:rhb-error}).

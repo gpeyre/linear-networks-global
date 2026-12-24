@@ -38,9 +38,7 @@ Under Assumption~\ref{ass:loss}, suppose $h>0$ in
 \end{equation}
 Any steps with $0<\inf_k\tau_k\le\sup_k\tau_k\le\tau_*$, where
 \begin{equation}\label{eq:gd-step}
- \tau_*:=\min\left\{
- \frac{\eta(1-\eta)h}{2\Delta_0},
- \frac{2\eta}{e_*+\tfrac94 LK_*}\right\},
+ \tau_*:=\frac{2\eta}{e_*+(1+\eta)^2LK_*},
 \end{equation}
 give, for every $k$,
 \[
@@ -53,17 +51,18 @@ has the same rank as $\Sigma_0$.
 \begin{proof}[Proof sketch]
 Set $N_k:=\|G_kW_k\|_{\F}/\sqrt n$ and $c=(1-\eta)h$.
 Inductively assume $\Delta_k\le\Delta_0$,
-$\|\imb_k-\imb_0\|_{\op}\le\eta h/2$ and
+$\omega(\imb_k-\imb_0)\le\eta h$ and
 $\sum_{j<k}\tau_jN_j\le R_*$. Then Lemma~\ref{lem:gd-support}
 and PL give $N_k^2\ge 2\kappa c\Delta_k$.
-The length bound controls the factor norms by $K_*$, so the second
-step restriction yields
+The length bound controls the factor norms by $K_*$, so the step
+restriction yields
 $\Delta_k-\Delta_{k+1}\ge(1-\eta)\tau_kN_k^2$.
-The first restriction then controls the quadratic drift:
+Since $K_*\ge R_*^2$ and $\kappa\le L$, the same step
+controls the quadratic drift:
 \[
- \|\imb_{k+1}-\imb_0\|_{\op}
+ \omega(\imb_{k+1}-\imb_0)
  \le\sum_{j\le k}\tau_j^2N_j^2
- \le \frac{\tau_*\Delta_0}{1-\eta}\le\frac{\eta h}{2}.
+ \le \frac{\tau_*\Delta_0}{1-\eta}\le\eta h.
 \]
 Dividing the descent inequality by
 $\sqrt{\Delta_k}+\sqrt{\Delta_{k+1}}$ at positive gap and

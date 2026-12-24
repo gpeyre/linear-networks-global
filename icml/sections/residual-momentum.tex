@@ -1,0 +1,268 @@
+\section{Residual Networks with Momentum}
+\label{sec:residual-momentum}
+
+Momentum changes the training equation but leaves the forward
+model unchanged. Can a single damping work at every depth?
+With regular initial profiles and a bounded predictor
+sublevel separated from singularity, every positive damping
+gives an explicit rate. For regression, a sharper test on
+the initial energy allows singular predictors in the sublevel.
+Finally, at high damping we transfer the generic convergence
+theorem without any smallness condition on the loss.
+
+\paragraph{Dynamics.}
+Use the depth metric of Section~\ref{sec:resnets} and write
+$V=\dot A$ for the velocity in training time $s$. At any
+depth $1\le N\le\infty$ the heavy-ball equation is
+\begin{equation}\label{eq:rhb}
+ \ddot A+\gamma\dot A=-F,\qquad
+ F:=\Gcal_{N,A}\nabla\ell(P),\quad P=\Phi_N(A).
+\end{equation}
+At finite depth the force at layer $k$ is $-N\nabla_{A_k}\ell(P)$.
+We study continuous training at fixed width, whereas
+\citet{WangLinAbernethy2021} analyze acceleration for discrete
+updates of wide linear networks. Under Assumption~\ref{ass:loss},
+solutions exist uniquely for all $s\ge0$ and every $\gamma>0$.
+The loss can oscillate, but the mechanical energy decreases:
+\[
+ \cE:=\Delta+\tfrac12\|V\|_{\Hcal}^2,\qquad
+ \dot\cE=-\gamma\|V\|_{\Hcal}^2 .
+\]
+\ifdefined\ndstandalone
+For constant losses choose $\kappa=L>0$.
+\fi
+
+\subsection{Explicit Rates at Every Depth}
+
+As for two factors, dissipation controls the drift of the
+Gram differences. Write $D$ for the list of adjacent differences
+$D_k$ in Section~\ref{sec:resnets}, or the depth law $\mathcal C_A$
+of \eqref{node:eq:depth-law} for the ODE. Put
+\[
+ |D|_N:=N\sum_{k=1}^{N-1}\|D_k\|_{\F},\qquad
+ |D|_\infty:=|\mathcal C_A|((0,1))
+\]
+with Frobenius total variation. The initial sizes of $D$ and
+$\dot D$ are uniformly bounded for cell averages of $A_0,V_0$
+whose symmetric parts have bounded variation.
+
+\begin{theorem}[Heavy-ball rates at every depth]
+\label{thm:rhb}
+Under Assumption~\ref{ass:loss}, fix $\gamma>0$ and use
+either of the following bounds:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
+\item Under the weight bound \eqref{eq:resnet-bound}, take
+$q=q_N(B)$ and $C=e^B$.
+\item Suppose $c\le\sigma_{\min}(P)$ and $\|P\|_{\op}\le M$
+on the component of $\{\Delta\le\cE_0\}$ containing
+$P_0$, with $c>0$ and $M\ge1$. Suppose
+\begin{equation}\label{eq:rhb-drift}
+ K:=|D(0)|_N+\frac{|\dot D(0)|_N}{\gamma}
+                  +\frac{2\cE_0}{\gamma^2}<\infty .
+\end{equation}
+Take $C=Me^K$ and
+\[
+ q=c^{1-1/N}\left(1+\frac{K}{Nc^{2/N}}\right)^{-(N+1)/2},
+\]
+with $q=ce^{-K/2}$ at $N=\infty$.
+\end{enumerate}
+Then $\cE_s\le \min\{4,1+8H_C/\gamma^2\}\cE_0e^{-\lambda s}$ with
+\begin{equation}\label{eq:rhb-rate}
+ \lambda:=\frac{2\kappa q^2\gamma}{\gamma^2+3H_C},\qquad
+ H_C:=LC^2+C\sqrt{2L\cE_0}.
+\end{equation}
+For some global minimizer $A_\infty$,
+$\|A_s-A_\infty\|_{\Hcal}+\|V_s\|_{\Hcal}=O(e^{-\lambda s/2})$.
+\end{theorem}
+
+Case (ii) uses only initial data: the continuous predictor
+path stays in the indicated component by dissipation. For squared
+loss from rest, let $r=\|P_0-T\|_{\F}$. If
+$r<\sigma_{\min}(T)$, case (ii) applies with
+$c=\sigma_{\min}(T)-r$ and $M=\max(1,\|T\|_{\op}+r)$.
+In particular, from $A_0=V_0=0$ the same test and a
+common rate work at every depth: $K=2\Delta_0/\gamma^2$
+and $q\ge\min(1,c^2)e^{-K}$.
+
+\begin{proof}[Proof sketch]
+In case (ii) the gradient terms cancel:
+\[
+ \ddot D_k+\gamma\dot D_k
+ =\tfrac2{N^2}(V_{k+1}^\top V_{k+1}-V_kV_k^\top).
+\]
+The ODE counterpart has right side $2(V^\top V-VV^\top)$.
+Integrating against the damped kernel and using dissipation
+gives $|D(s)|_N\le2K$. At finite depth each of the two sums
+$\sum_k[\lambda_{\max}(\pm D_k)]_+$ is at most $K/N$.
+The endpoint bound then controls partial products, while
+the argument of Proposition~\ref{prop:resnet-imbalance}
+propagates the margin through the layers. In either case
+$\|D\Phi_N(A)\|,\|D^2\Phi_N(A)\|\le C$ and
+$\|F\|_{\Hcal}\ge q\|\nabla\ell(P)\|_{\F}$.
+
+Put $\tau=\gamma/(\gamma^2+3H_C)$. The corrected energy
+$\mathcal V=\cE+2\tau\dot\Delta$ is comparable to $\cE$.
+Completing a square gives
+\[
+ -\dot{\mathcal V}\ge\tau\big(
+ \|F\|_{\Hcal}^2+\|F+\gamma V\|_{\Hcal}^2+H_C\|V\|_{\Hcal}^2\big).
+\]
+PL bounds the right side below by $\lambda\mathcal V$.
+Comparing the energies at extrema of $e^{\lambda s}\cE_s$
+sharpens the prefactor. Integrating the velocity gives
+convergence of the weights
+(Appendix~\ref{app:rhb}).
+\end{proof}
+
+\paragraph{A margin alone at high damping.}
+From rest, a predictor margin $c$ as in \eqref{eq:resnet-floor}
+suffices even for unbounded sublevels and arbitrary $L^2$
+initialization. With $a=\|A_0\|_{\Hcal}$, take
+\[
+ 1+B=(1+a)\exp\big(2\sqrt{2\Delta_0/\kappa}/c\big).
+\]
+If $\gamma^2>3H_{e^B}$, the weights stay within radius $B$
+and \eqref{eq:rhb-rate} holds at every depth with $C=e^B$
+and $q=c/(1+B)$. The proof integrates the endpoint estimate
+of Theorem~\ref{thm:resnet-margin}; the analogous small-loss
+test tends to \eqref{eq:resnet-budget} as $\gamma\to\infty$
+(Appendix~\ref{app:rhb}).
+
+\subsection{Beyond a Predictor Margin}
+
+For the Gram losses below, orientation preservation rules
+out failure by the loss of just one direction. Let $a_2$
+be the minimum loss gap for projections
+of $T$ onto $(d-2)$-dimensional subspaces, as in
+\eqref{node:eq:gram-capture}. For squared loss and target
+singular values $\beta_1\le\cdots\le\beta_d$,
+\[
+ a_2=\tfrac12(\beta_1^2+\beta_2^2).
+\]
+The squared-loss margin test from rest requires
+$\Delta_0<\beta_1^2/2$.
+The next result reaches $a_2$, including equality, at the
+cost of a nonexplicit rate.
+
+\begin{theorem}[Two-direction energy threshold]\label{thm:rhb-capture}
+Let $d\ge2$, $T\in\GL^+(d)$, and let $\ell$ be a smooth
+monotone Gram loss about $T$, either real analytic or radial.
+Assume the symmetric trace-free parts of $A_0,V_0$ have
+bounded variation. For any fixed $\gamma>0$, if $\cE_s\le a_2$
+at some finite ODE time, the ODE and all sufficiently deep
+networks initialized by cell averages of both fields converge
+exponentially to exact fits.
+
+If $\cE_0\le a_2$ in the ODE, the depth threshold and a
+positive exponent in $s/\gamma$ can be chosen uniformly over
+$\gamma\ge\gamma_{\min}$ for any $\gamma_{\min}>0$.
+For each radial loss and target, smooth failing ODE starts
+from rest have energies arbitrarily close to $a_2$ from above.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+After discarding the centered trace profile, bounded
+endpoints and the depth law still give the upper derivative
+bounds. Thus $\mathcal V$ dissipates both $\|F\|_{\Hcal}^2$
+and $\|V\|_{\Hcal}^2$. If the limiting gap $a$ is positive,
+the corank-one estimate of Proposition~\ref{node:prop:gram}
+controls $[\Delta-a]_+$ near such stationary limits.
+The extra terms in $\mathcal V-a$ are quadratic in $F,V$,
+so the same length argument excludes exclusively corank-one
+limits even if $\Delta-a$ changes sign. Some stationary limit
+therefore loses two or more directions. This forces
+$\cE_s>a\ge a_2$ at every finite time.
+
+Hence the test gives vanishing energy and a margin on the
+tail. Finite-time comparison and a remaining-length bound
+transfer convergence to nearby dampings and large depths.
+When the test holds initially, first-order training succeeds
+as well, covering the high-damping limit
+(Appendix~\ref{app:rhb-capture}).
+\end{proof}
+
+For example, take $T=I_d$ and start from rest with a constant
+skew generator rotating one plane by $\pi/3$. The squared-loss
+gap is $2(1-\cos(\pi/3))=1=a_2$. The sublevel contains singular
+matrices, yet the theorem applies at every positive damping.
+
+\subsection{Generic Convergence at High Damping}
+
+Above the threshold, the zero start in
+Example~\ref{node:ex:collapse} fails at every damping.
+From rest the ODE stays on $A=z\Pi$ with
+$\ddot z+\gamma\dot z=-e^z(e^z+1)$. Thus $z$ decreases to
+$-\infty$: a finite limit would leave a strictly negative
+limiting force. At high damping, however, every successful
+\emph{first-order} ODE start transfers to heavy-ball training.
+
+\begin{theorem}[High-damping transfer]
+\label{thm:rhb-transfer}
+Under Assumption~\ref{ass:loss}, suppose $B_*<\infty$ in
+\eqref{node:eq:bounded-draw} for first-order ODE training
+from $A_0$. Start \eqref{eq:rhb} from $A_0$ in the ODE and
+its cell averages at finite depth, with initial velocities
+uniformly bounded in $\Hcal$ over $N,\gamma$. For every
+$0<\lambda_0<2\kappa e^{-2B_*}$ there are $N_0,\gamma_0$
+such that simultaneously for $N\ge N_0$ (including $\infty$)
+and $\gamma\ge\gamma_0$,
+\begin{equation}\label{eq:rhb-generic}
+ \cE_s^{(N,\gamma)}
+ \le (1+O(\gamma^{-2}))\cE_0^{(N,\gamma)}
+          e^{-\lambda_0 s/\gamma}\qquad(s\ge0).
+\end{equation}
+The weights converge to a global minimizer. Under the loss and
+initialization hypotheses of Theorem~\ref{node:thm:deviatoric-gaussian}
+this holds almost surely, without a small-loss condition.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+In slow time $u=s/\gamma$ the inertial coefficient is
+$\gamma^{-2}$. On fixed $u$-intervals the integrated equation
+differs from its first-order counterpart by $O(\gamma^{-1})$,
+or $O(\gamma^{-2})$ from rest, uniformly in depth. Together with the mesh estimate of
+Theorem~\ref{node:thm:finite-transfer}, this brings the
+weights inside any ball of radius $B>B_*$ with arbitrarily
+small energy at a fixed late $u$. A uniform
+bound on the remaining length prevents exit. Apply
+Theorem~\ref{thm:rhb}(i) from time zero and use
+$\gamma\lambda\to2\kappa e^{-2B}$ as both parameters grow.
+The prefactor converges to one at order $\gamma^{-2}$
+(Appendix~\ref{app:rhb-entry}).
+\end{proof}
+
+The thresholds may depend on the draw. Almost-sure convergence
+at a prescribed damping without a smallness condition remains
+open.
+
+\paragraph{How close is the first-order approximation?}
+Let $Y_u=A_{\gamma u}^{(N,\gamma)}$ and let $A_u$ denote the
+first-order ODE weights.
+\begin{corollary}[Joint approximation]\label{cor:rhb-error}
+Under Theorem~\ref{thm:rhb-transfer}, put
+$\delta:=N^{-1}+\gamma^{-2}+\|V_0\|_{\Hcal}/\gamma$.
+For some $\theta>0$ we have
+\[
+ \begin{aligned}
+ \sup_{u\ge0}\big(&\|\Phi_N(Y_u)-\Phi(A_u)\|_{\F}\\
+   &+\|(Y_u-Y_0)-(A_u-A_0)\|_{\Hcal}\big)\\
+   &=O(\delta^\theta).
+ \end{aligned}
+\]
+One can take $\theta=1$ if $\ell$ is convex near the
+limiting first-order predictor, or radial with unique
+minimizer $T$ as in \eqref{node:eq:radial}. This includes all losses of
+Proposition~\ref{node:prop:approximation}. From rest the
+orders $N^{-1}$ and $\gamma^{-2}$ are both sharp.
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+The integrated error in the first-order equation for $Y$ is
+$O(\delta)$. Balancing the finite-time comparison with the
+exponential tail gives a positive exponent. For the sharp
+rate we lift the endpoint error to a minimum-norm weight
+perturbation. Subtracting it from the update error cancels
+the gradient difference, while convexity controls the endpoint
+error. For radial losses we apply this argument in squared-loss
+time (Appendix~\ref{app:rhb}).
+\end{proof}

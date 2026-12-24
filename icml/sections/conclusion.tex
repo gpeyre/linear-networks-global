@@ -1,14 +1,24 @@
 \section{Conclusion}
 For two factors, controlling the drift of a single Gram difference
 gives an explicit high-damping guarantee. For residual networks,
-smooth PL losses admit a common rate across large depths once
-the neural ODE weights stay bounded. Whether training supplies
-this bound depends on the geometry of the loss. For monotone
+a two-ended backpropagation estimate turns a predictor margin
+into an explicit rate for smooth PL losses at every depth.
+Without a margin, boundedness of the neural ODE weights still
+suffices at all large depths. Whether training supplies this
+bound depends on the geometry of the loss. For monotone
 Gram losses the candidate singular limits are projections of the
 target, each with a descending path back to it. For analytic
 losses in this class, total collapse has probability zero in
 every dimension. This gives generic convergence in dimension
 two. For radial losses we also exclude partial collapse almost
-surely in higher dimensions. Extending this last step to
-anisotropic regression is an open problem, as is quantifying
-the rate and depth threshold at a prescribed confidence level.
+surely in higher dimensions. These first-order results imply
+convergence of residual training with momentum at all sufficiently
+large depths and sufficiently high damping. At any positive
+damping, controlling the drift of the depth law gives explicit
+rates on bounded predictor sublevels away from singularity.
+For regression, even when the sublevel contains singular matrices,
+the same two-direction threshold as in first-order training
+suffices if one counts the initial kinetic energy.
+Open questions include partial collapse for anisotropic regression,
+generic convergence at prescribed damping and quantitative
+thresholds at a given confidence level.

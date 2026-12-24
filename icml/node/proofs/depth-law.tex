@@ -14,6 +14,8 @@ matrix-valued distribution
  \mathcal C_A:=
  \partial_t(A+A^\top)+A^\top A-AA^\top .
 \end{equation}
+For smooth profiles this is the real form of the continuum
+moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
 For $A\in L^2$, the quadratic terms are integrable and the
 derivative is understood distributionally.
 Proposition~\ref{node:prop:depth-conservation} proves that
@@ -180,7 +182,7 @@ Consequently, as operators on Frobenius matrix space,
  \preceq\sigma_{\max}(P)^2 I .
 \end{equation}
 If $\mathcal C_{A_0}=0$, then
-$\dot P_s=-\Kcal_{P_s}(P_s-T)$ exactly.
+$\dot P_s=-\Kcal_{P_s}(\nabla\ell(P_s))$ exactly.
 \end{proposition}
 \begin{proof}
 Integration of $\sigma_i^{2(1-t)}\sigma_j^{2t}$ gives the
@@ -288,14 +290,14 @@ $\norm{ME}^2\le\norm M\ip E{ME}$; apply this to
 $\dot P_s=-\mathcal M_{A_s}(P_s-T)$ to obtain the second assertion.
 \end{proof}
 
-Unlike the earlier window bound, the denominator now grows only
+Unlike the bound in \eqref{node:eq:two-sided}, the denominator now grows only
 logarithmically with the reciprocal determinant. Its evolution is
 itself controlled by the gradient norm through
 Lemma~\ref{node:lem:volume-dissipation}.
 
 \subsection{Selection of a single stationary component}
 
-The endpoint windows gave only a stationary subsequence.
+The endpoint residual estimate gave only a stationary subsequence.
 To control the entire tail, separate the linear part of the gap
 from its quadratic remainder. Only the remainder pays the
 logarithmic factor in \eqref{node:eq:log-residual}.
