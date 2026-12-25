@@ -85,14 +85,155 @@ Lemma~\ref{node:lem:mesh-consistency} gives
 This estimate compares the predictors and the two adjoints
 without any assumption on their training equations.
 
-\paragraph{Transfer at zero and positive inertia.}
-We prove Theorem~\ref{node:thm:finite-transfer} in Appendix~\ref{app:rhb-entry}.
-The proof uses \eqref{node:eq:finite-difference} up to the
-time when the remaining length estimate takes over. At zero
-inertia its only other inputs are the partial product bounds
-and gradient-flow dissipation. In particular the transfer
-argument is deterministic and independent of the analysis
-of random starts.
+\subsection{Stability in depth and inertia}
+\label{app:rhb-entry}
+
+We compare a finite network to a bounded ODE trajectory at a
+reference parameter $\bar\eta$. The same argument applies to
+heavy-ball flow ($\bar\eta>0$) and gradient flow ($\bar\eta=0$).
+We only need a finite-time comparison until the remaining
+length estimate prevents exit from a common ball.
+
+\begin{lemma}[Stability of a bounded ODE path]\label{lem:rhb-entry}
+Let $X_t$ be the ODE training path at $\bar\eta\ge0$ from $A_0$,
+with initial velocity $V_0$ if $\bar\eta>0$.
+Suppose $\sup_t\|X_t\|=B_0<\infty$.
+Assume the weak convergence of initial weights in
+Theorem~\ref{node:thm:finite-transfer}, and write
+$Y_t=A_t^{(N,\eta)}$ for the approximating weights.
+Assume the initial momenta satisfy
+$\mathsf p_0^{(N,\eta)}\to\overline{\mathsf p}_0$ strongly as
+$N\to\infty$ and $\eta\to\bar\eta$, where
+$\overline{\mathsf p}_0=\bar\eta^2 V_0$ if $\bar\eta>0$ and $\overline{\mathsf p}_0=0$ otherwise.
+This includes cell averages of a fixed velocity profile.
+For each $B>\sqrt{B_0^2+\xi^2}$,
+\[
+ \sup_{t\ge0}\|Y_t\|\le B
+ \quad\text{for all sufficiently large $N$ and $\eta$ near $\bar\eta$}.
+\]
+Here $N=\infty$ is allowed. The updates and endpoints converge
+uniformly on the half-line to those of $X$ as $N\to\infty$ and
+$\eta\to\bar\eta$. The same holds for the weights if $\xi=0$.
+\end{lemma}
+
+\begin{proof}
+Put $Z_N=A_0^{(N)}-A_0$, $Z_\infty=0$ and $W=Y-X-Z_N$.
+Write $F_N(Y)=\Gcal_{N,Y}\nabla\ell(\Phi_N(Y))$.
+
+\emph{Finite-time comparison.}
+Fix $\sqrt{B_0^2+\xi^2}<b<B$. On $[0,S]$ work up to
+the first contact with the sphere of radius $B$.
+For $Z_N$ as above, \eqref{node:eq:finite-difference} and
+smoothness give
+\begin{equation}\label{eq:rhb-consistency}
+ \|F_N(Y)-F_\infty(X)\|+\|\Phi_N(Y)-\Phi(X)\|_{\F}
+ \le C_B(\epsilon_N+\|W\|),\qquad
+ \epsilon_N=\rho_N(Z_N)+1/N\longrightarrow0 .
+\end{equation}
+Use $\epsilon_\infty=0$; for cell averages $\epsilon_N=1/N$.
+Integrating the equation of motion with the kernel in
+\eqref{eq:rhb-kernel} gives
+\[
+ Y_t=Y_0+k_\eta(t)\mathsf p_0^{(N,\eta)}
+      -\int_0^t k_\eta(t-u)F_N(Y_u)\,\dd u .
+\]
+This includes gradient flow. Subtract the same identity for $X$.
+Since the kernels are ordered,
+$\int_0^\infty|k_\eta-k_{\bar\eta}|=|\eta^2-\bar\eta^2|$.
+Also $k_\eta \mathsf p_0^{(N,\eta)}\to k_{\bar\eta}\overline{\mathsf p}_0$ uniformly:
+at $\bar\eta=0$ use $\overline{\mathsf p}_0=0$, otherwise use uniform
+convergence of the kernels. Gronwall gives $\sup\|W_t\|\to0$
+up to contact. In particular at $\bar\eta=0$ the error is
+$O_S(\epsilon_N+\eta^2+\|\mathsf p_0^{(N,\eta)}\|)$.
+Weak convergence gives $\langle Z_N,X_t\rangle\to0$ uniformly
+on the compact reference segment. Hence $\|Y_t\|\le b$
+eventually, excluding contact and proving the estimates on
+$[0,S]$. At a fixed finite depth the same argument compares
+inertias at that depth with $Z_N=0$, $\epsilon_N=0$.
+
+At any fixed $S>0$ the energy converges to the reference
+energy. Indeed, the gaps converge by \eqref{eq:rhb-consistency}.
+For $\bar\eta>0$ the velocities converge by differentiating
+the integral formula. For $\bar\eta=0$ and $\eta>0$,
+\[
+ \|\dot Y_S\|\le\eta^{-2} e^{-S/\eta^2}\|\mathsf p_0^{(N,\eta)}\|
+                 +\sup_{t\le S}\|F_N(Y_t)\| .
+\]
+Thus $\eta\|\dot Y_S\|\to0$ even if the initial kinetic
+energies are unbounded.
+
+\emph{Uniform control after entry.}
+On the ball, $\|\Phi_N(Y)\|_{\F}\le\sqrt d\,e^B$. Therefore
+\eqref{eq:common-curvature} holds there with
+\begin{equation}\label{eq:rhb-ball-curvature}
+ H=Le^{2B}+e^B(\|\nabla\ell(0)\|_{\F}+L\sqrt d\, e^B)
+\end{equation}
+by the product rule in the proof of Theorem~\ref{thm:resnet-conditional}.
+This bound is independent of the initial velocities. From $S$
+until a possible first exit, use $q=e^{-B}/2$ for $N\ge2B^2$.
+For a local upper bound $\eta_{\max}$ on $\eta$,
+\eqref{eq:rhb-length} yields
+\[
+ \int_S^t\|\dot Y_u\|\,\dd u\le D\sqrt{\cE_S},\qquad
+ D:=\frac1q\sqrt{\frac{8(1+3\eta_{\max}^2H)}{3\kappa}} .
+\]
+The reference energy
+tends to zero by Theorem~\ref{thm:resnet-conditional}. Choose $S$ large, then
+$N$ large and $\eta$ close enough to $\bar\eta$, so that
+$D\sqrt{\cE_S}<B-b$. This precludes exit. Making the
+two remaining lengths arbitrarily small proves uniform convergence
+of the updates, hence of the endpoints by \eqref{eq:rhb-consistency}
+on the common ball. For $\bar\eta>0$ the velocities also
+converge uniformly by the tail energy bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{node:thm:finite-transfer}]
+Suppose first that the updates converge uniformly.
+The initial norms are bounded, so the weights, and hence the
+forces, are bounded uniformly on $[0,1]$. For $\eta>0$ the
+integral equation at $t=\eta^2$ gives
+$Y_{\eta^2}-Y_0=(1-e^{-1})\mathsf p_0^{(N,\eta)}+O(\eta^2)$.
+The left side tends to zero by uniform convergence and continuity
+of the reference path at zero. This proves \eqref{eq:rhb-impulse}.
+
+Conversely, apply Lemma~\ref{lem:rhb-entry} at $\bar\eta=0$ and the stated
+radius $B$. The reference path has a strong limit by
+Theorem~\ref{thm:resnet-conditional}, so its image has compact closure.
+Consequently $\langle X_t,Z_N\rangle\to0$ uniformly in $t$
+by weak convergence and boundedness of $Z_N$. Uniform convergence
+of the updates now gives
+\[
+ \sup_{t\ge0}\|Y_t\|^2=B_*^2+\|Z_N\|^2+o(1).
+\]
+This proves \eqref{eq:rhb-joint-bound}, including when $\eta$
+is identically zero.
+
+\emph{Transmission along the reference path.}
+The discrepancy $\xi$ enters the norm identity. For the
+adjoints we can use the stronger estimate
+\eqref{node:eq:finite-difference}:
+\[
+ \sup_{t\ge0}\|\Gcal_{N,Y_t}-\Gcal_{X_t}\|_{\F\to\Hcal}
+ \le C_B\big(\epsilon_N+\sup_{t\ge0}\|W_t\|\big)\longrightarrow0 .
+\]
+Choose $0<q<q_*$ with $2\kappa q^2>\lambda_0$. By the
+triangle inequality, $\|\Gcal_{N,Y_t}E\|\ge q\|E\|_{\F}$ for
+every $E$ and $t$ once $N$ is large and $\eta$ is small.
+This comparison uses the whole reference trajectory, including
+the limit at large time. With $H$ from \eqref{eq:rhb-ball-curvature},
+decrease $\eta_0$ further so that
+$2\kappa q^2/(1+3\eta_0^2H)\ge\lambda_0$.
+Lemma~\ref{lem:rhb-energy} with $r=\eta^2H$ gives
+\eqref{eq:rhb-generic} with $C=8H$. At zero inertia the
+prefactor is one. On the reference path itself one may use
+$q_*$ directly, including the endpoint exponent $2\kappa q_*^2$.
+
+On the common ball, the forces and initial gaps are bounded
+independently of depth and inertia. After reducing $\eta_0$ and
+increasing $N_0$ if needed, $\|\mathsf p_0^{(N,\eta)}\|\le1$ throughout.
+Apply Corollary~\ref{cor:initial-impulse} to the rate, valid
+from any starting time, to obtain the stated loss prefactor.
+\end{proof}
 
 \subsection{Radial PL losses and the training clock}
 \label{node:sec:radial}
@@ -259,15 +400,110 @@ the two clock values. Its weight and predictor speeds there
 are bounded by $C r_\infty(v)$, so this costs $O(\delta)$.
 \end{proof}
 
+\subsection{Uniform error relative to gradient flow}\label{app:rhb-error}
+
+To quantify Lemma~\ref{lem:rhb-entry} at $\bar\eta=0$,
+we regard the inertial term as a perturbation of first-order
+training. Its pointwise size near initialization need not be
+small. We estimate its integral over the full training interval
+and use that estimate together with the depth discretization
+error.
+
+\begin{proof}[Proof of Corollary~\ref{cor:rhb-error}]
+Write $Y_t=A_t^{(N,\eta)}$ and $\mathcal R_t=\dot Y_t+F_N(Y_t)$.
+By \eqref{eq:rhb-ball-curvature}, $\|\partial_t F_N(Y)\|\le H\|\dot Y\|$
+almost everywhere. The equations for the velocity and the
+residual give
+\[
+ \eta^2\partial_t\|\dot Y\|+\|\dot Y\|\le\|F_N(Y)\|,\qquad
+ \eta^2\partial_t\|\mathcal R\|+\|\mathcal R\|
+ \le\eta^2 H\|\dot Y\|.
+\]
+At $\eta=0$ the first bound is equality and $\mathcal R=0$.
+The gradient satisfies
+$\|F_N(Y_t)\|\le e^B\sqrt{2L\Delta_t^{(N,\eta)}}=O(e^{-\lambda_0t/2})$
+uniformly by Theorem~\ref{node:thm:finite-transfer}.
+Integration first bounds the length by
+$\|\mathsf p_0^{(N,\eta)}\|+\int_0^\infty\|F_N(Y_t)\|\,\dd t=O(1)$,
+then gives
+\[
+ \int_0^\infty\|\mathcal R_t\|\,\dd t
+ \le\eta^2\left(\|\mathcal R_0\|
+             +H\int_0^\infty\|\dot Y_t\|\,\dd t\right).
+\]
+Since $\mathcal R_0=V_0^{(N,\eta)}+F_N(Y_0)$,
+$\epsilon_N+\|\mathcal R\|_{L^1(\dd t;\Hcal)}
+=O(\delta)$ with the $\delta$ of the corollary, also at $\eta=0$.
+For $\delta=0$ the two paths coincide by uniqueness.
+
+\emph{General PL losses.}
+Take $X$ to be the first-order ODE path in
+Lemma~\ref{lem:rhb-entry}. In \eqref{eq:rhb-consistency} the
+constant can now be chosen independently of $S$, since both
+paths stay in a common ball. Integrate
+$\partial_t W=-F_N(Y)+F_\infty(X)+\mathcal R$ and apply Gronwall.
+For some $K_1>0$, both errors are $O(\delta e^{K_1 S})$ on
+$[0,S]$. The energies at time one are uniformly bounded
+by the velocity estimate in Lemma~\ref{lem:rhb-entry}, even if
+the initial kinetic energies diverge. For $S\ge1$ both remaining
+lengths are therefore $O(e^{-\lambda_0 S/2})$ by
+\eqref{eq:rhb-precise} restarted at time one and \eqref{eq:rhb-length}. The endpoint derivatives
+are bounded as well. Choose
+$S=\log(1/\delta)/(K_1+\lambda_0/2)$ for $0<\delta<1$.
+This proves the claim with $\theta=\lambda_0/(2K_1+\lambda_0)$.
+
+\emph{Order one.}
+Under local convexity, a locally H\"older Hessian, or radiality,
+apply Lemma~\ref{node:lem:update-stability}.
+The common ball and length bounds were proved above. By the
+uniform loss estimate,
+$\|\nabla\ell(\Phi_N(Y_t))\|_{\F}\le
+\sqrt{2L\Delta_t^{(N,\eta)}}=O(e^{-\lambda_0t/2})$.
+The mesh error and
+the integral of the forcing are $O(\delta)$, as required.
+\end{proof}
+
+\paragraph{Velocity comparison at the initial time.}
+For bounded initial speeds the same error estimate holds
+for velocities after subtracting the initial transient. Indeed,
+$\sup_t\|\dot Y_t\|=O(1)$ by \eqref{eq:common-speed}. For $\eta>0$,
+\[
+ \mathcal R_t=e^{-t/\eta^2}\mathcal R_0+
+   \int_0^t e^{-(t-u)/\eta^2}\partial_u F_N(Y_u)\,\dd u .
+\]
+The integral is $O(\eta^2)$ uniformly in time. Using
+\eqref{eq:rhb-consistency} and taking $0<\theta\le1$ as in
+Corollary~\ref{cor:rhb-error} gives
+\[
+ \sup_{t\ge0}\|\dot Y_t-\dot X_t-e^{-t/\eta^2}
+                   (V_0^{(N,\eta)}+F_N(Y_0))\|=O(\delta^\theta).
+\]
+At $\eta=0$ omit the exponential term and apply
+\eqref{eq:rhb-consistency} directly. Thus starting from rest
+preserves the position estimate but generally prevents uniform
+velocity convergence all the way to $t=0$.
+
+\paragraph{Sharp orders.}
+Even scalar squared loss exhibits both errors in
+Corollary~\ref{cor:rhb-error}. For the depth term, use $A_0=1$
+and target $e$: at time zero the endpoints already differ by
+$e-(1+1/N)^N\sim e/(2N)$. For inertia take $N=\infty$,
+$A_0=0$, target $2$ and zero initial speed. The first-order
+path is bounded and $F_\infty(A_0)=-1$ as a constant field.
+At $t=\varepsilon:=\eta^2$, the integral equation in the
+proof of Lemma~\ref{lem:rhb-entry} gives
+$Y_\varepsilon=\varepsilon/e+O(\varepsilon^2)$, whereas the
+first-order solution is $\varepsilon+O(\varepsilon^2)$.
+Indeed both paths move by $O(\varepsilon)$ on this interval,
+so replacing the force by its initial value costs
+$O(\varepsilon^2)$. The endpoint exponential has derivative
+one at zero. Thus both the weight and endpoint errors are of
+order $\eta^2$ over the initial transient.
+
 \paragraph{Cell averages.}
-Appendix~\ref{app:rhb-error} proves Corollary~\ref{cor:rhb-error}
-by applying Lemma~\ref{node:lem:update-stability} to the inertial
-trajectory, with zero forcing at $\eta=0$.
-In this last case, the error is $O(\epsilon_N)$ under the local
-regularity or radial hypothesis.
-Cell averages have $\epsilon_N=1/N$, proving
-\eqref{node:eq:strong-transfer}. The full weight error
-is at most $\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.
+For $\eta=0$ under the order-one hypotheses, cell averages give
+$\epsilon_N=1/N$ and the full weight error is bounded by
+$\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.
 For $A_0\in H^1$, Cauchy--Schwarz on each cell bounds the first
 term by $N^{-1}\|A_0'\|_{\Hcal}$. Left endpoint samples of $H^1$
 curves satisfy the same initial bound, hence $\epsilon_N=O(N^{-1})$
@@ -284,7 +520,8 @@ random matrices, independent of $A_0$, with finite second moment. Put
 \]
 Use zero initial velocities when $\eta>0$. Almost surely
 \eqref{eq:rhb-joint-bound} holds with $\xi^2=\mathbb E\|Z_1\|_{\F}^2$.
-For any $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\xi^2})$
+For any $0<\lambda<2\kappa q_*^2$, with $q_*$ computed on the
+reference path without noise,
 the networks converge to exact fits with \eqref{node:eq:common-rate}
 for all sufficiently large $N$ and sufficiently small $\eta\ge0$.
 In particular the probability of exact fitting tends to one,

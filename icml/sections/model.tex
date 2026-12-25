@@ -36,22 +36,34 @@ $\kappa\le L$ follows from Lemma~\ref{lem:pl}. For a constant
 loss we choose $\kappa=L>0$.
 
 
-\paragraph{Training time.}
-We take the gradient in the normalized weights
-$Z:=W/\sqrt n=\binom XY$, or equivalently use the potential
-$n\cL$ in $W$. Write $E:=\nabla\ell(S)$ and let a dot denote
-differentiation in training time $t$. At inverse damping
-$\eta\ge0$ the equation is
+\paragraph{Gradient descent with momentum.}
+We update both factors together. Taking a gradient step in
+$Z:=W/\sqrt n=\binom XY$ amounts to taking the same step on
+$n\cL$ in $W$. With $E:=\nabla\ell(S)$, the chain rule gives
+\[
+ \nabla_W(n\cL)=\binom{E^\top V}{EU}=G(S)W,\qquad
+ G(S):=\begin{psmallmatrix}0&E^\top\\E&0\end{psmallmatrix}.
+\]
+The heavy-ball iteration \citep{Polyak1964} is
+\[
+ W_{k+1}=W_k-aG(S_k)W_k+\beta(W_k-W_{k-1}).
+\]
+On the time grid $t_k=k\tau$, choose
+$\beta=\eta^2/(\eta^2+\tau)$ and $a=\tau(1-\beta)$.
+Dividing by $a$ gives
+\[
+ \eta^2\frac{W_{k+1}-2W_k+W_{k-1}}{\tau^2}
+ +\frac{W_{k+1}-W_k}{\tau}=-G(S_k)W_k .
+\]
+Thus as $\tau\to0$ at fixed $\eta\ge0$ we obtain
 \begin{equation}\label{eq:finite-momentum}
- \eta^2\ddot W+\dot W+G(\Svu)W=0,\quad
- G(\Svu):=\begin{psmallmatrix}0&E^\top\\E&0\end{psmallmatrix}.
+ \eta^2\ddot W+\dot W+G(S)W=0 ,
 \end{equation}
-At $\eta=0$ we prescribe only $W_0$: the equation fixes
-$\dot W=-G(\Svu)W$. Throughout, terms multiplied by $\eta^2$
-are omitted at zero. For $\eta>0$ we prescribe $\dot W_0$ as
-well. In physical time $t_{\rm phys}=t/\eta$ this is the
-unit-mass equation with damping $\gamma=1/\eta$.
-
+where dots denote training-time derivatives. For $\eta>0$,
+$W_{-1}=W_0$ gives $\dot W_0=0$; in physical time
+$t_{\rm phys}=t/\eta$ the damping is $\gamma=1/\eta$.
+At $\eta=0$ the iteration is gradient descent and the limit
+is gradient flow, with only $W_0$ prescribed.
 
 \paragraph{Covariance dynamics.}
 The predictor is a block of the position covariance
@@ -205,21 +217,33 @@ with the weights. Write $y_t=\sqrt{K_0}+\int_0^t\|\dot Z_u\|_{\F}\,\dd u$.
 The product rule bounds the curvature by
 $H(y_t)=Ly_t^2+\sqrt{2L\Delta_0}$.
 
-We use the length estimate of Lemma~\ref{lem:rhb-energy}
-with $\tau_t=(1+3\eta^2 H(y_t))^{-1}$. Differentiating
-$\sqrt{\cE+\eta^2\tau_t\dot\Delta}$ and integrating gives
+The common energy estimate (Lemma~\ref{lem:rhb-energy})
+uses two consequences of completing the same square. For
+a fixed curvature bound $H$ and $\tau=(1+3\eta^2H)^{-1}$, set
+\[
+ \mathcal V=\cE+2\eta^2\tau\dot\Delta,\qquad
+ \mathcal W=(\mathcal V+\cE)/2.
+\]
+Then $-\dot{\mathcal V}\ge 2\tau\kappa c_\eta
+\max(\mathcal V,\mathcal W)$. Averaging with
+$-\dot\cE=\|\dot Z\|_{\F}^2$ gives
+$-\partial_t\sqrt{\mathcal W}\ge
+\sqrt{\tau\kappa c_\eta/2}\,\|\dot Z\|_{\F}$.
+
+To bound the curvature in the first place, take
+$\tau_t=(1+3\eta^2H(y_t))^{-1}$. The extra derivative costs
+a finite amount since
+$\int_0^\infty\sqrt{\eta^2 H(y_t)}\,|\dot\tau_t|\,\dd t
+\le\pi/(2\sqrt3)$. Integration gives
 \[
  \int_{\sqrt{K_0}}^{y_t}\frac{\dd y}{\sqrt{1+3\eta^2 H(y)}}
  \le\sqrt{\frac{6\Delta_0}{\kappa c_\eta}} .
 \]
-The left side diverges as $y_t\to\infty$, even at positive
-inertia. Inverting it yields $\eta^2 H(y_t)\le R_\eta$.
-
-With $\tau$ now fixed at $(1+6R_\eta)^{-1}$ or
-$(1+3R_\eta)^{-1}$, the same lemma gives
-$\dot{\mathcal V}\le-2\tau\kappa c_\eta\mathcal V$ for
-$\mathcal V=\cE+2\eta^2\tau\dot\Delta$. At zero inertia
-$\tau=1$ and $\mathcal V=\Delta$ throughout.
+The integrand decays at worst as $1/y$. Hence the path has
+finite length, and inversion gives $\eta^2 H(y_t)\le R_\eta$.
+We can now fix $\tau=(1+6R_\eta)^{-1}$ for the stated
+rate, or $(1+3R_\eta)^{-1}$ for the faster one. At zero
+inertia both energies equal the gap and $\tau=1$.
 Appendix~\ref{app:momentum-proof} gives the constants.
 \end{proof}
 

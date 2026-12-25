@@ -1,186 +1,57 @@
-\section{Choice of the energy correction for two factors}
-\label{app:tightened-conditional-momentum}\label{app:momentum-details}
+\subsection{Energy envelopes in the figures}
 
-For the numerical comparison at $\eta>0$ we revisit the
-kinetic-energy estimate in Theorem~\ref{thm:momentum}.
-We optimize its exponent for a fixed spectral interval within
-a two-parameter family of energy inequalities. We keep
-track of the prefactor because it also enters the condition
-ensuring that the spectrum stays within those bounds.
-
-\begin{proposition}[Tightened conditional energy decay]
-\label{prop:tightened-conditional-momentum-pl}\label{prop:tightened}
-Under the loss and constant position bounds of Lemma~\ref{lem:conditional}
-on $[0,T]$, fix $\theta\in(0,1)$ and $\varepsilon>0$. With its constants
-$\mathfrak K,\mathfrak L,\rho$, set
-\begin{align}
- q&:=\eta\varepsilon\sqrt{\mathfrak L/2},\label{eq:tightened-momentum-q-definition}\\
- r_{\varepsilon,\theta}
- &:=\min\{\varepsilon(1-\theta)\mathfrak K,\,
-          (2-\varepsilon(\eta^2\rho+1/(2\theta)))/\eta^2\},\label{eq:tightened-momentum-dissipation-definition}\\
- \lambda_{\varepsilon,\theta}
- &:=r_{\varepsilon,\theta}/(1+q).\label{eq:tightened-momentum-rate-definition}
-\end{align}
-If $q<1$ and $r_{\varepsilon,\theta}>0$, the corrected energy
-$\mathcal V_t:=\cE_t+\varepsilon\eta^2\dot\Delta_t$ satisfies, for $0\le t\le T$,
-\begin{align}
- (1-q)\cE_t&\le\mathcal V_t\le(1+q)\cE_t,\label{eq:tightened-momentum-lyapunov-equivalence}\\
- \mathcal V_t&\le\mathcal V_0e^{-\lambda_{\varepsilon,\theta}t},\label{eq:tightened-conditional-momentum-rate}\\
- \ell(\Svu_t)-\ell_\star
- &\le\cE_t\le\frac{\mathcal V_0}{1-q}e^{-\lambda_{\varepsilon,\theta}t}
- \le\frac{1+q}{1-q}\cE_0e^{-\lambda_{\varepsilon,\theta}t}.\label{eq:tightened-conditional-momentum-loss-rate}
-\end{align}
-If $\dot\Delta_0=0$, the first energy prefactor is $\cE_0/(1-q)$.
-\end{proposition}
-
-\begin{proof}
-The force bounds \eqref{eq:conditional-force-bounds} give
-$\eta|\dot\Delta|\le\sqrt{2\mathfrak L\Delta\mathcal{K}}
-\le\sqrt{\mathfrak L/2}\,\cE$, proving the equivalence.
-For the derivative, use $\dot{\cE}=-2\mathcal{K}/\eta^2$,
-$\eta^2\ddot\Delta\le\rho\mathcal{K}-\mathcal N-\dot\Delta$, and Young's inequality:
-\begin{equation}\label{eq:tightened-momentum-parameterized-young}
- |\dot\Delta|\le\sqrt{2\mathcal{K}\mathcal N}/\eta
- \le\theta\mathcal N+\frac{\mathcal{K}}{2\theta\eta^2}.
-\end{equation}
-Since $\mathcal N\ge\mathfrak K\Delta$, this yields
+Figure~\ref{fig:momentum-empirical-vs-theory} uses the spectral
+interval from Corollary~\ref{thm:momentum} but a sharper rate
+on that interval. We give the constants and derivation here.
+Write $a=a_\delta$, $b=b_\delta$, $\rho=\rho_\delta$,
+$\mathfrak K=4a\kappa$, $\mathfrak L=4bL$ and
+$\mathcal N=\|GZ\|_{\F}^2$. For $\eta>0$, set
 \[
- \dot{\mathcal V}
- \le-\varepsilon(1-\theta)\mathcal N
-     -[2-\varepsilon(\eta^2\rho+1/(2\theta))]\mathcal{K}/\eta^2
- \le-r_{\varepsilon,\theta}\cE
- \le-\lambda_{\varepsilon,\theta}\mathcal V.
+ \theta=\frac{1}{1+\sqrt{1+2\eta^2\rho}},\qquad
+ A=(1-\theta)\mathfrak K,\quad B=\eta^2\rho+1/(2\theta),
+ \qquad \varepsilon=\frac{2}{\eta^2 A+B},\quad
+ q=\eta\varepsilon\sqrt{\mathfrak L/2}.
 \]
-Integrate on $[0,T]$ and use the equivalence once more.
-\end{proof}
-
-\begin{proposition}[Optimal rate within the Lyapunov bounds]
-\label{prop:optimal-tightened-conditional-momentum-rate}
-Under Proposition~\ref{prop:tightened}, fix $\theta\in(0,1)$ and write
-\begin{equation}\label{eq:tightened-momentum-A-B-definition}
- A_\theta:=(1-\theta)\mathfrak K,\qquad
- B_\theta:=\eta^2\rho+1/(2\theta).
+The envelope plotted for the loss gap is
+\begin{equation}\label{eq:figure-rate}
+ \Delta_t\le\cE_t\le
+ \frac{\cE_0+\varepsilon\eta^2\dot\Delta_0}{1-q}
+       \exp\left(-\frac{\varepsilon A}{1+q}\,t\right).
 \end{equation}
-The unique maximizing correction at fixed $\theta$ is admissible and gives
-\begin{align}
- \varepsilon_\theta^\star&=\frac{2}{\eta^2 A_\theta+B_\theta},\label{eq:tightened-momentum-optimal-epsilon}\\
- q_\theta^\star&:=\eta\varepsilon_\theta^\star\sqrt{\mathfrak L/2}<1,\label{eq:tightened-momentum-optimal-q}\\
- \lambda_\theta&:=\frac{2 A_\theta}
- {\eta^2 A_\theta+B_\theta+\eta\sqrt{2\mathfrak L}}.\label{eq:tightened-momentum-fixed-eta-rate}
-\end{align}
-The unique maximizer over $\theta$ and its rate are
-\begin{align}
- \theta_\star&=\frac{1}
- {1+\sqrt{1+2\eta^2\rho+2\eta\sqrt{2\mathfrak L}}}
- \in(0,1/2),\label{eq:tightened-momentum-optimal-eta}\\
- \lambda_{\mathrm{opt}}&:=\max_{0<\theta<1}\lambda_\theta
- =\frac{2\mathfrak K}
- {\eta^2\mathfrak K+\frac12
- (1+\sqrt{1+2\eta^2\rho+2\eta\sqrt{2\mathfrak L}})^2}.\label{eq:tightened-momentum-optimal-rate}
-\end{align}
-\end{proposition}
+In the figure $\Xi_0=0$, so $\dot\Delta_0=0$. The horizontal
+axis is $t_{\rm phys}=t/\eta$.
 
-\begin{proof}
-At fixed $\theta$, the rate is the minimum of
-$\varepsilon A_\theta/(1+\varepsilon\eta\sqrt{\mathfrak L/2})$ and
-$(2-\varepsilon B_\theta)/[\eta^2(1+\varepsilon\eta\sqrt{\mathfrak L/2})]$.
-The first is strictly increasing and the second strictly decreasing,
-so their intersection gives the unique optimum.
-It is admissible because
-$B_\theta>\eta^2\rho+1/2\ge\eta\sqrt{2\rho}
-\ge\eta\sqrt{2\mathfrak L}$, hence $q_\theta^\star<1$.
-
-For the remaining optimization, set
-$\widetilde\rho:=\eta^2\rho+\eta\sqrt{2\mathfrak L}$ and divide numerator
-and denominator of \eqref{eq:tightened-momentum-fixed-eta-rate} by $1-\theta$.
-Maximizing the rate is equivalent to minimizing
-$(\widetilde\rho+1/(2\theta))/(1-\theta)$.
-Its derivative has the sign of
-$\widetilde\rho\theta^2+\theta-1/2$, which increases strictly
-and vanishes only at \eqref{eq:tightened-momentum-optimal-eta}.
-The quotient there is
-$\tfrac12(1+\sqrt{1+2\widetilde\rho})^2$, proving the formula.
-\end{proof}
-
-The numerical figures use the simpler admissible choice
-\begin{equation}\label{eq:tightened-momentum-eta-approx}
- \theta_{\mathrm{approx}}:=\frac{1}{1+\sqrt{1+2\eta^2\rho}}\in(0,1/2).
-\end{equation}
-It minimizes $B_\theta/A_\theta$ and thus optimizes dissipation
-before accounting for the equivalence factor $1+q_\theta^\star$.
-We retain this factor in the following bound.
-
-\begin{corollary}[Explicit rate used in the figures]
-\label{cor:explicit-tightened-conditional-momentum-rate}\label{cor:tightened-choices}
-Under Proposition~\ref{prop:tightened}, use
-$\theta_{\mathrm{approx}}$ from \eqref{eq:tightened-momentum-eta-approx} and set
-\begin{align}
- A_{\mathrm{approx}}&:=(1-\theta_{\mathrm{approx}})\mathfrak K,&
- B_{\mathrm{approx}}&:=\eta^2\rho+\frac{1}{2\theta_{\mathrm{approx}}},\label{eq:tightened-momentum-explicit-A-B}\\
- \varepsilon_{\mathrm{approx}}&:=\frac{2}{\eta^2 A_{\mathrm{approx}}+B_{\mathrm{approx}}},&
- q_{\mathrm{approx}}&:=\eta\varepsilon_{\mathrm{approx}}\sqrt{\mathfrak L/2}.\label{eq:tightened-momentum-explicit-epsilon-q}
-\end{align}
-These parameters are admissible. With
-$\mathcal V_0=\cE_0+\varepsilon_{\mathrm{approx}}\eta^2\dot\Delta_0$,
-\begin{align}
- \lambda_{\mathrm{approx}}
- &:=\frac{\varepsilon_{\mathrm{approx}}A_{\mathrm{approx}}}
-         {1+q_{\mathrm{approx}}},\label{eq:tightened-momentum-explicit-rate}\\
- \ell(\Svu_t)-\ell_\star
- &\le\cE_t\le\frac{\mathcal V_0}{1-q_{\mathrm{approx}}}
-       e^{-\lambda_{\mathrm{approx}}t},\qquad 0\le t\le T.\label{eq:tightened-momentum-explicit-loss-rate}
-\end{align}
-If $\dot\Delta_0=0$, the prefactor is $\cE_0/(1-q_{\mathrm{approx}})$.
-\end{corollary}
-
-\begin{proof}
-The fixed-$\theta$ optimum in
-Proposition~\ref{prop:optimal-tightened-conditional-momentum-rate}
-is admissible for every $\theta\in(0,1)$.
-Apply Proposition~\ref{prop:tightened} with $\theta=\theta_{\mathrm{approx}}$.
-\end{proof}
-
-Both choices give rigorous upper bounds on the energy. The
-optimization defining $\lambda_{\mathrm{opt}}$ is restricted to this family of
-Lyapunov estimates.
-
-\begin{corollary}[Global bootstrap with the correct prefactor]
-\label{cor:tightened-bootstrap}
-Under the loss and initialization hypotheses of Theorem~\ref{thm:momentum},
-choose a tube $a_\delta:=a_0e^{-2\delta}$, $b_\delta:=b_0e^{2\delta}$ and an admissible
-$(\varepsilon,\theta)$ for its constants. Put
+\begin{proof}[Derivation of \eqref{eq:figure-rate}]
+The block bounds and smooth PL inequalities give
+$\mathfrak K\Delta\le\mathcal N\le\mathfrak L\Delta$.
+Thus $\eta|\dot\Delta|\le\sqrt{2\mathcal K\mathcal N}
+\le\sqrt{\mathfrak L/2}\,\cE$, so
+$\mathcal V=\cE+\varepsilon\eta^2\dot\Delta$ lies between
+$(1-q)\cE$ and $(1+q)\cE$. Here $q<1$ since
+$B>\eta^2\rho+1/2\ge\eta\sqrt{2\mathfrak L}$.
+By \eqref{eq:common-curvature} with $H=\rho/2$,
+$\eta^2\ddot\Delta\le\rho\mathcal K-\mathcal N-\dot\Delta$.
+Using $|\dot\Delta|\le\theta\mathcal N+\mathcal K/(2\theta\eta^2)$
+gives
 \[
- \mathfrak C_0:=\frac{\cE_0+\varepsilon\eta^2\dot\Delta_0}{(1-q)\cE_0}.
+ -\dot{\mathcal V}\ge\varepsilon A\Delta+
+ \frac{2-\varepsilon B}{\eta^2}\mathcal K
+ =\varepsilon A\cE\ge\frac{\varepsilon A}{1+q}\mathcal V .
 \]
-If $\cE_0>0$ and
-\begin{equation}\label{eq:tightened-bootstrap}
- \frac2{\eta\lambda_{\varepsilon,\theta}}
- \sqrt{\frac{2\mathfrak C_0\cE_0}{a_\delta}}<\delta,
-\end{equation}
-then the tube and \eqref{eq:tightened-conditional-momentum-loss-rate} hold globally.
-A sufficient condition using only initial position bounds and total
-energy replaces $\mathfrak C_0$ by $(1+q)/(1-q)$.
-\end{corollary}
-\begin{proof}
-Until the first exit from the spectral interval,
-$\int_0^t\norm D_{\op}\le\eta^{-1}\int_0^t\sqrt{2\cE_r/a_\delta}\,\dd r$.
-Proposition~\ref{prop:tightened} bounds this by the left side of
-\eqref{eq:tightened-bootstrap}. The strict first-exit proof of
-Theorem~\ref{thm:momentum} then applies unchanged. Initial positivity and
-the Lyapunov equivalence imply $1\le \mathfrak C_0\le(1+q)/(1-q)$.
+This proves the bound. The choice of $\varepsilon$ equalizes the
+two dissipation coefficients for any $0<\theta<1$.
 \end{proof}
 
-\paragraph{The role of the prefactor.}
-A faster conditional exponent must be accompanied by its own prefactor
-when testing the global deformation budget.
-The sharper state-dependent prefactor uses the initial loss derivative
-$\dot\Delta_0=\langle E_0,\Sigma^{qu}_0+\Sigma^{vp}_0\rangle$
-as well as total energy. In particular, zero predictor speed gives
-$\mathfrak C_0=1/(1-q)$. The parameter-only prefactor uses no extra initial derivative.
-Maximizing the conditional exponent alone need not minimize the global
-budget: the same choice of parameters also changes $q$ and hence the
-prefactor. Recompute the prefactor when testing the closed-form optimizer
-in \eqref{eq:tightened-bootstrap}.
+\paragraph{Choice of the correction.}
+The plotted $\theta$ minimizes $B/A$, hence maximizes the
+common coefficient before division by $1+q$. To optimize the
+exponent itself, minimize $(B+\eta\sqrt{2\mathfrak L})/A$ instead.
+In either case one minimizes $(u+1/(2\theta))/(1-\theta)$,
+whose derivative has the sign of $u\theta^2+\theta-1/2$.
+The unique optimum is $1/(1+\sqrt{1+2u})$ with $u=\eta^2\rho$
+or $u=\eta^2\rho+\eta\sqrt{2\mathfrak L}$, respectively.
+The change also affects the prefactor. Neither choice is used
+to certify the spectral interval itself.
 
 \paragraph{Numerical damping windows.}
 Writing $\mathfrak G_\delta(\eta):=\mathfrak S_\delta(\eta)-\delta$,
@@ -188,7 +59,7 @@ Figure~\ref{fig:momentum-bootstrap-heatmap} shows the boundaries
 $\mathfrak G_\delta(\eta)=0$ for $1\le\sigma_{vu}\le10^3$, with $(d_u,d_v)=(3,2)$,
 $\kappa=L=1$, $\sigma_{qp}=1$, and $\ell(0)-\ell_\star=1$.
 Each interior point gives a pair $(\delta,\eta)$ for which
-Theorem~\ref{thm:momentum} guarantees spectral bounds and exponential energy decay.
+Corollary~\ref{thm:momentum} guarantees spectral bounds and exponential energy decay.
 For fixed $\eta$ and initial data, a smaller admissible $\delta$ gives a
 tighter tube and faster rate.
 \begin{figure}[t]
@@ -203,7 +74,7 @@ $\mathfrak G_s(1/\gamma)<0$ for the indicated $\sigma_{vu}$.}
 \end{figure}
 
 \FloatBarrier
-\section{Inverse damping and rates for large initial weights}
+\subsection{Inverse damping and rates for large initial weights}
 \label{app:large-position-scale-certificate}\label{app:large-position-scale}
 \label{subsec:large-position-scale-certificate}
 

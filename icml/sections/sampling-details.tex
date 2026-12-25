@@ -1,17 +1,6 @@
-\subsection{Sampling: rank, accuracy and numerical comparison}
-\label{sec:sampling}\label{sec:finite-width}
-Proposition~\ref{cor:finite-width} estimates the width needed
-to preserve the imbalance contribution to the rate. At zero inertia this quantity alone suffices.
-We now examine the additional accuracy needed to preserve a predictor
-margin and to control the initial loss gap.
-
-In Proposition~\ref{cor:finite-width} the subgaussian norm is
-$\|Z\|_{\psi_2}:=\inf\{c>0:\mathbb E\exp(Z^2/c^2)\le2\}$.
-Standard Gaussian sampling has dimension-independent $K$.
-We write $\widetilde\Delta_0:=\ell(\tSvu_0)-\ell_\star$
-for the population loss gap. Unlike $g$, the sharper constant $h$
-also depends on a predictor margin, whose transfer can require
-control of the initial loss (Corollary~\ref{cor:sampled-margin}).
+\paragraph{Choosing the reference rank.}
+The reference law determines both the rank in the width bound
+and the accuracy required of the empirical predictor.
 
 \begin{remark}[Width and initialization geometry]\label{rem:rank-adaptive-width}
 The condition $\gap{\tSigma_0}>0$ forces $r_0\ge\min(d_u,d_v)$,
@@ -31,23 +20,13 @@ $r_0=m$. Its empirical support gap can vanish at small width even though its
 population support gap is positive (Example~\ref{ex:white-small-width}).
 \end{remark}
 
-For gradient flow under the sampling scheme in Proposition~\ref{cor:finite-width}, the prefactor is
-the empirical initial loss gap $\Delta_0$, which need not equal the population
-loss gap $\widetilde\Delta_0$. Controlling it is a separate
-accuracy requirement: for isotropic Gaussian sampling and the standard quadratic loss,
-the expected excess initial error is $\sigma^4d_ud_v/(2n)$
-(Proposition~\ref{prop:gaussian}). Theorem~\ref{thm:sampling-budgets}
-gives a separate accuracy budget and a deterministic loss envelope.
-At zero inertia, for population variance $\sigma^2 \Id_m$ and $\varepsilon=1/2$,
-the certified exponent is $2\kappa\sigma^2$.
-
 \paragraph{Numerical comparison.}
 Figure~\ref{fig:bures-convergence-triptych} distinguishes changing the
 population scale, reducing one pair of variances, and resampling the
 population law. At $g=0$ the imbalance estimate alone is silent;
 even trace and initial loss together do not ensure a uniform rate
-(Example~\ref{ex:slow}). Appendix~\ref{app:smooth-lasso} repeats the
-experiment with a smoothed Lasso penalty.
+(Example~\ref{ex:slow}). Figure~\ref{fig:smooth-lasso-triptych}
+repeats the experiment with a smoothed Lasso penalty.
 
 \begin{figure}[t]
 \centering

@@ -20,8 +20,10 @@ inertia. This gives a sharp energy threshold for every inertia
 in dimension at least two.
 The main unresolved case for random initialization is
 anisotropic regression in dimension three and above. For
-$C^2$ monotone Gram losses we have excluded total collapse
-almost surely under gradient flow. For least squares this settles dimension two.
+$L$-smooth monotone Gram losses we have excluded total collapse
+almost surely under gradient flow, even without a Hessian at
+the zero predictor. Together with the energy threshold this
+settles planar regression.
 In higher dimensions the predictor can retain some directions,
 and the input covariance couples them to the vanishing ones.
 For radial losses we can separate these two groups and prove

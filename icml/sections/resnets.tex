@@ -311,7 +311,8 @@ $\mathcal C_A$. At $\eta=0$ these quantities are conserved
 At positive inertia we estimate their variation as in the
 two-factor case. The normalization matters: we use
 $|D|_N:=N\sum_{k<N}\|D_k\|_{\op}$, and for a measure
-$|D|_\infty$ denotes its Frobenius total variation on $(0,1)$.
+$|D|_\infty$ denotes its total variation on $(0,1)$ in the
+same operator norm.
 Define
 \begin{equation}\label{eq:rhb-drift}
  K:=|D(0)|_N+\eta^2\big(|\dot D(0)|_N+2\cE_0\big).
@@ -337,23 +338,27 @@ bound, with $q=c^{1-1/N}e^{-p_N/2}$ and
  K/4,&N=\infty .
  \end{cases}
 \end{equation}
-At $2\le N<\infty$, set $b=c^{2/N}$ and
-$\widehat h_N=(K+2\eta^2\cE_0)/N$.
-If $\widehat h_N<b$, one may also take
-$p_N=N\widehat h_N/[4(b-\widehat h_N)]$.
+For $2\le N<\infty$ and $K/N<c^{2/N}$ we may also take
+\[
+ p_N=\frac{K}{4(c^{2/N}-K/N)} .
+\]
 \end{proposition}
 
 \paragraph{Gradient flow.}
 At zero inertia we need no upper bound on the predictor.
-For finite $N$, $h_N:=\sum_{k<N}\|D_k(0)\|_{\op}=K/N=\widehat h_N$,
+For finite $N$, $h_N:=\sum_{k<N}\|D_k(0)\|_{\op}=K/N$,
 and the exponent becomes $2\kappa c^{2-2/N}e^{-p_N}$.
 Balance ($D_k=0$ for all $k$) gives the familiar rate
 of \citet[Table~1]{MinVidalMallada2023} after the time
 normalization \eqref{eq:resnet-clock}.
-If $Nh_N\to H<\infty$, the second exponent tends to
+If $Nh_N\to H<\infty$, the refined exponent tends to
 $2\kappa c^2 e^{-H/4}$. For cell averages of a $C^1$ curve,
 $N^2D_k(0)$ approximates $\mathcal C_{A_0}(k/N)$ uniformly,
-so $H$ is its integrated operator norm.
+so $H=|\mathcal C_{A_0}|_\infty$. The same depth limit for
+the refined penalty, $p_N\to K_\infty/4$, holds at fixed positive
+inertia and fixed margin for cell averages of $C^1$ initial
+positions and velocities, where
+$K_\infty$ is \eqref{eq:rhb-drift} for the ODE.
 
 \paragraph{Uniformity with momentum.}
 Prescribe the same initial velocity at all positive inertias.
@@ -373,21 +378,28 @@ The gradient terms cancel at each interface:
  =\tfrac{2\eta^2}{N^2}(V_{k+1}^\top V_{k+1}-V_kV_k^\top).
 \]
 The ODE counterpart has right side $2\eta^2(V^\top V-VV^\top)$.
-Integration and dissipation bound $\sum_k\|D_k(t)\|_{\op}$ by $\widehat h_N$,
-and each one-sided sum $\sum_k[\lambda_{\max}(\pm D_k(t))]_+$
-by $K/N$ at finite depth.
-For $2\le N<\infty$ and $x_j=U_jx_{j-1}$ with $x_0\ne0$,
-the squared amplifications
-$w_j=\|x_j\|^2/\|x_{j-1}\|^2$ satisfy
-$w_{j+1}\ge w_j-[\lambda_{\max}(-D_j)]_+$
-and $\prod_jw_j\ge b^N$. These inequalities bound every
-suffix product from below. Reversing and transposing the
-factors bounds prefixes. The two estimates give
-$\|F\|_{\Hcal}\ge q\|E\|_{\F}$. In the ODE, the corresponding
-estimate follows by comparing $\log\|X_A(s)x_0\|^2$ to its
-chord. For $\eta>0$ the upper bound on the full product similarly
-controls the first two endpoint derivatives. The energy estimate
-then applies as in Theorem~\ref{thm:resnet-conditional}.
+The positive forcing at each interface is bounded by the
+kinetic term on its right, the negative forcing by that on its
+left. Summing each sign separately and using dissipation gives
+$\sum_k[\lambda_{\max}(\pm D_k(t))]_+\le K/N$.
+
+To see why the signs matter, follow $x_j=U_jx_{j-1}$ from
+$x_0\ne0$. For $w_j=\|x_j\|^2/\|x_{j-1}\|^2$ we have
+\[
+ w_{j+1}\ge w_j-[\lambda_{\max}(-D_j)]_+,\qquad
+ \prod_jw_j\ge c^2 .
+\]
+Thus only negative defects can make a suffix too small.
+Reversing and transposing the factors gives the corresponding
+prefix bound with positive defects. Comparing the logarithms
+of the $w_j$ on either side of each layer and averaging gives
+the refined penalty: defect $j$ has weight $j(N-j)/(2N)$
+for each sign. In the ODE the analogous weight is $s(1-s)/2$,
+obtained by comparing $X_A(s)^\top X_A(s)$ with $(P^\top P)^s$.
+These estimates give $\|F\|_{\Hcal}\ge q\|E\|_{\F}$.
+An upper bound on $\|P\|_{\op}$ similarly controls the first
+two endpoint derivatives for positive inertia. We conclude by
+Lemma~\ref{lem:rhb-energy}.
 Appendix~\ref{app:rhb} gives the details.
 \end{proof}
 
@@ -436,12 +448,18 @@ zero at $\eta=0$. In the absence of a force the displacement
 for $\eta>0$ would be $(1-e^{-t/\eta^2})\mathsf p_0$.
 This same scale determines whether the updates track gradient flow.
 
+For the rate, we can retain the conditioning of the reference
+ODE itself. Define its least gradient transmission by
+\begin{equation}\label{eq:rhb-reference-transmission}
+ q_*:=\inf_{t\ge0}\ \min_{\|E\|_{\F}=1}
+                 \|\Gcal_{A_t}E\|_{\Hcal}.
+\end{equation}
+If $B_*:=\sup_{t\ge0}\|A_t\|_{\Hcal}<\infty$, the propagator
+bound gives $q_*\ge e^{-B_*}$.
+
 \begin{theorem}[Joint transfer in depth and inertia]
 \label{node:thm:finite-transfer}\label{thm:rhb-transfer}
-Under Assumption~\ref{ass:loss}, suppose
-\begin{equation}\label{node:eq:bounded-draw}
- B_*:=\sup_{t\ge0}\|A_t^{(\infty,0)}\|_{\Hcal}<\infty .
-\end{equation}
+Under Assumption~\ref{ass:loss}, suppose $B_*<\infty$.
 Let $A_0^{(N)}\rightharpoonup A_0$ in $\Hcal$ and put
 $\xi:=\limsup_N\|A_0^{(N)}-A_0\|_{\Hcal}$.
 Include $N=\infty$ with $A_0^{(\infty)}=A_0$.
@@ -458,7 +476,7 @@ Under this condition, the endpoints also converge uniformly and
  \limsup_{\substack{N\to\infty\\\eta\to0}}
  \sup_{t\ge0}\|A_t^{(N,\eta)}\|_{\Hcal}^2=B_*^2+\xi^2 .
 \end{equation}
-For $B>\sqrt{B_*^2+\xi^2}$ and $0<\lambda_0<2\kappa e^{-2B}$
+For $B>\sqrt{B_*^2+\xi^2}$ and $0<\lambda_0<2\kappa q_*^2$
 there are $N_0>B^2$ and $\eta_0>0$ such that for every
 $N\ge N_0$ (including $\infty$) and $0\le\eta\le\eta_0$,
 the weights stay in the $B$-ball, converge to a global
@@ -474,13 +492,13 @@ $\Delta_0^{(N)}+D\|\mathsf p_0^{(N,\eta)}\|_{\Hcal}$, with $D$ uniform,
 even for unbounded initial kinetic energies.
 \end{theorem}
 
-At $\eta=0$, \eqref{eq:rhb-impulse} holds automatically,
-\eqref{eq:rhb-generic} has unit prefactor and one can use
-the exponent $2\kappa q_{N_0}(B)^2$. In particular,
-\begin{equation}\label{node:eq:deep-bound}
- \limsup_{N\to\infty}\sup_{t\ge0}\|A_t^{(N)}\|_{\Hcal}^2
- =B_*^2+\xi^2 .
-\end{equation}
+\paragraph{What transfers under weak convergence.}
+At $\eta=0$, \eqref{eq:rhb-impulse} is automatic and
+\eqref{eq:rhb-generic} has unit prefactor. The initial discrepancy
+$\xi$ contributes to the limiting weight norm but does not reduce
+the range of exponents. In particular, every $0<\lambda_0<2\kappa e^{-2B_*}$
+works even when $\xi>0$. The
+required depth and inertia thresholds may change.
 Bounded initial kinetic energy implies \eqref{eq:rhb-impulse},
 but even $\|V_0\|_{\Hcal}=\eta^{-3/2}$ is allowed.
 Necessity concerns convergence of the updates to the prescribed
@@ -505,11 +523,23 @@ exit. At any fixed $S>0$ the initial velocity contributes
 $e^{-S/\eta^2}\mathsf p_0/\eta^2$ to the velocity for $\eta>0$,
 so the kinetic energy at $S$ vanishes in the joint limit.
 
-Choose $S$ late enough for the remaining length estimate
-to keep the weights in the ball. This extends convergence and
-the norm identity to the half-line. The ball itself bounds the
-curvature, so the rate follows from time zero even when the
-initial speed is large (Appendix~\ref{app:rhb-entry}).
+At time $S$, the remaining length before a possible exit
+is at most $D\sqrt{\cE_S}$ by Lemma~\ref{lem:rhb-energy},
+with $D$ uniform on the ball. Choose $S$ late enough that
+this is smaller than the distance to the boundary. This
+extends convergence of the updates to the half-line.
+
+The rate follows from a stronger consequence of mesh
+consistency. Put $W_t=(Y_t-Y_0)-(A_t-A_0)$. Uniformly in $t$,
+\[
+ \|\Gcal_{N,Y_t}-\Gcal_{A_t}\|
+ \le C_B(\epsilon_N+\|W_t\|_{\Hcal})=o(1),
+\]
+where $\epsilon_N$ measures the initial error in the depth
+integrals (Lemma~\ref{node:lem:mesh-consistency}). Thus the
+least transmission is at least $q_*-o(1)$, even if the weights
+themselves stay apart. Lemma~\ref{lem:rhb-energy} on the common
+ball now gives the rate from time zero (Appendix~\ref{app:rhb-entry}).
 \end{proof}
 
 \paragraph{Detecting a bounded ODE path.}

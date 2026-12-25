@@ -1,52 +1,27 @@
-\section{Analytical and probabilistic preliminaries}\label{node:sec:direct}
-
-We first distinguish critical points at finite weights from
-limits approached along unbounded trajectories. The former
-are all optimal, whereas the latter can have positive loss
-if the predictor approaches a singular matrix. We also specify
-the property of the initialization law used to exclude the
-exceptional trajectories in the subsequent proofs.
-
-\subsection{Reachability and critical points}
-
-To rule out a suboptimal stationary point in the weight space,
-we show that every first-order perturbation of the predictor
-can be realized by perturbing the control. This amounts to
-constructing a right inverse of the endpoint derivative.
-
-\begin{proposition}[Endpoint derivative and critical points]
-\label{node:prop:flow}
-The map $\Phi:\Hcal\to\GL^+(d)$ is smooth, and
+\subsection{Reachability and critical points}\label{node:sec:direct}
+The map $\Phi$ is smooth on $\Hcal$: the term of degree $j$
+in the iterated integral for $X_A(1)$ has operator norm at
+most $\|A\|_{L^1}^j/j!$. The derivative from
+Appendix~\ref{app:resnets} satisfies
 \begin{equation}\label{node:eq:gradient}
- D\Phi(A)[H]=\int_0^1Q_A(s)H(s)X_A(s)\,\dd s,\qquad
- \Gcal_A(E)(s):=D\Phi(A)^*[E](s)=Q_A(s)^\top E X_A(s)^\top.
+ D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s,\qquad
+ \Gcal_A(E)(s)=Q_A(s)^\top E X_A(s)^\top .
 \end{equation}
-For every $A_0\in\Hcal$, \eqref{node:eq:training} has a unique global
-solution. If $v_t:=\norm{\partial_t A_t}_{\Hcal}$, then
-\begin{equation}\label{node:eq:energy}
- \dot\Delta_t=-v_t^2,\qquad
- \int_0^\infty v_t^2\,\dd t\le\Delta_0,\qquad
- \norm{A_t-A_r}_{\Hcal}\le\sqrt{(t-r)\Delta_0}
- \quad(0\le r\le t).
+For a prescribed matrix $Y$, the bounded field
+$H(s)=Q_A(s)^{-1}Y X_A(s)^{-1}$ realizes $D\Phi(A)[H]=Y$.
+Hence every finite critical point is optimal under PL.
+However, the derivative can degenerate along an unbounded
+path. For later use put
+\[
+ B(A)=\int_0^1\|A(s)\|_{\op}\,\dd s,\qquad
+ R(A)=\left(\int_0^1\|A(s)\|_{\op}^2\,\dd s\right)^{1/2},
+ \qquad B(A)\le R(A)\le\|A\|_{\Hcal}.
+\]
+Applying Gronwall to the two propagators and their inverses
+on complementary intervals as in Appendix~\ref{app:resnets} gives
+\begin{equation}\label{node:eq:basic-adjoint-bound}
+ e^{-B(A)}\|E\|_{\F}\le\|\Gcal_A(E)\|_{\Hcal}\le e^{B(A)}\|E\|_{\F}.
 \end{equation}
-The derivative $D\Phi(A)$ is surjective at every finite control.
-Thus $\nabla_{\Hcal}\Fcal(A)=0$ if and only if $\Phi(A)=T$.
-\end{proposition}
-\begin{proof}
-Iterating the ODE integral equation gives a power series whose
-degree-$j$ term is bounded by $\|A\|_{L^1}^j/j!$ in operator norm.
-Thus $\Phi$ is smooth on $\Hcal$. Variation of constants gives
-\eqref{node:eq:gradient}, and Theorem~\ref{thm:resnet-conditional}
-and its proof give global existence and \eqref{node:eq:energy}.
-For a prescribed matrix $Y$, the bounded curve
-$H(s):=Q_A(s)^{-1}YX_A(s)^{-1}$ satisfies $D\Phi(A)[H]=Y$.
-This proves surjectivity and the critical-point assertion.
-\end{proof}
-
-In particular, the nonnegative loss decreases to a limit
-$\Delta_\infty:=\lim_{t\to\infty}\Delta_t$.
-Finite squared speed does not imply finite trajectory length;
-the latter will follow only under additional convergence estimates.
 
 \begin{remark}[Reachable endpoints]\label{node:rem:reach}
 Liouville's formula gives
@@ -67,43 +42,9 @@ these obstructions to a finite exact fit.
 
 \subsection{One real dimension}
 
-In dimension one the endpoint depends only on the integral
-of the control. We can therefore solve for the limiting weights
-by studying the evolution of this single scalar, without
-imposing a distribution on the initialization.
-
-\begin{proposition}[Explicit scalar convergence]\label{node:prop:scalar}
-For squared loss and $\eta=0$, let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
-$p_0:=\exp(\int_0^1 A_0(s)\,\dd s)$. Then
-\begin{equation}\label{node:eq:scalar-special-flow}
- \dot p_t=-p_t^2(p_t-T),\qquad
- A_t(s)=A_0(s)+\log(p_t/p_0).
-\end{equation}
-The endpoint stays between $p_0$ and $T$ and converges to $T$.
-Writing $m:=\min\{p_0,T\}>0$, one has
-\[
- \Delta_t\le\Delta_0e^{-2m^2t},\qquad
- \|A_t-A_\infty\|_{L^2}
- \le\frac{|p_0-T|}{m}e^{-m^2t}.
-\]
-Here $A_\infty(s)=A_0(s)+\log(T/p_0)$ is the orthogonal
-$L^2$ projection of $A_0$ onto the exact-fit set
-$\{A:\int_0^1 A(s)\,\dd s=\log T\}$.
-No depth regularity beyond $L^2$ is needed.
-\end{proposition}
-\begin{proof}
-Since $Q_A(s)X_A(s)=p$, the control gradient equals $p(p-T)$
-at every depth. Thus $\partial_t A_t$ is depth-independent,
-and differentiating $p_t=\exp(\int A_t)$ gives
-\eqref{node:eq:scalar-special-flow}. The scalar equation is directed
-toward $T$, so the interval with endpoints $p_0,T$ is invariant.
-Moreover
-$\partial_t(p_t-T)^2=-2p_t^2(p_t-T)^2\le-2m^2(p_t-T)^2$.
-The loss bound follows, and the control estimate follows from
-$|\log p_t-\log T|\le |p_t-T|/m$.
-The projection assertion follows because constants are the
-orthogonal complement of the zero-mean curves.
-\end{proof}
+In one dimension only the depth average is trained.
+The remaining part of the initial velocity leaves an explicit
+shift in the limiting weights.
 
 \begin{proposition}[Scalar convergence at every inertia]\label{node:prop:scalar-hb}
 In the scalar ODE take a smooth radial PL loss with unique
@@ -142,52 +83,11 @@ large depths. Increase the depth threshold beyond twice the
 squared radius to obtain a common rate.
 \end{proof}
 
-\subsection{Propagation bounds and the singular boundary}
-
-Surjectivity of the endpoint derivative at each control gives
-no uniform estimate along an unbounded trajectory. We quantify
-the possible deterioration in terms of two integrated norms
-of the depth profile. Define
-\[
- B(A):=\int_0^1\norm{A(s)}_{\op}\,\dd s,\qquad
- R(A):=\left(\int_0^1\norm{A(s)}_{\op}^2\,\dd s\right)^{1/2},
- \qquad B(A)\le R(A)\le\norm A_{\Hcal}.
-\]
-For $0\le a\le b\le1$, Gronwall's inequality gives
-\begin{equation}\label{node:eq:basic-propagation}
- \max\{\norm{P_A(b,a)}_{\op},\norm{P_A(b,a)^{-1}}_{\op}\}
- \le\exp\left(\int_a^b\norm{A(s)}_{\op}\,\dd s\right).
-\end{equation}
-Applying these bounds to the two factors in \eqref{node:eq:gradient}
-gives the useful two-sided estimate
-\begin{equation}\label{node:eq:basic-adjoint-bound}
- e^{-B(A)}\norm E_{\F}
- \le\norm{\Gcal_A(E)}_{\Hcal}
- \le e^{B(A)}\norm E_{\F}.
-\end{equation}
-The exponents for the two propagators add to $B(A)$ because
-their depth intervals partition $[0,1]$.
-
-The loss gives an upper bound on the endpoint norm and a
-potentially vacuous lower bound on its smallest singular value:
-\[
- \norm{P_t}_{\op}\le\norm T_{\op}+\sqrt{2\Delta_0},
- \qquad
- \sigma_{\min}(P_t)\ge\beta_1-\sqrt{2\Delta_t}.
-\]
-The second inequality is the singular-value perturbation bound.
-In particular, the squared-loss distance from $T$ to singular
-matrices is $\beta_1^2/2$. This is the threshold behind the
-local convergence result below.
-
-Full actuation does not remove this boundary issue. For the
-matrix-entry vector fields $V_{ab}(X)=E_{ab}X$,
-\[
- \sum_{a,b}\ip Y{V_{ab}(X)}^2=\norm{YX^\top}_{\F}^2.
-\]
-They span every tangent space inside $\GL^+(d)$, but their
-nondegeneracy deteriorates as $\sigma_{\min}(X)\downarrow0$.
-The endpoint loss can remain bounded during this degeneration.
+For squared loss and $\eta=0$ the scalar equation is simply
+$\dot p=-p^2(p-T)$. Hence $p$ stays between $p_0$ and $T$,
+$\Delta_t\le\Delta_0 e^{-2\min(p_0,T)^2t}$, and $A_\infty$
+is the orthogonal projection of $A_0$ onto the hyperplane
+$\bar A=\log T$.
 
 \subsection{Conditional densities on finite-dimensional slices}\label{node:sec:slicing}
 
@@ -249,3 +149,59 @@ by lifting $(u,0)$ with $u\ne0$.
 This is a local form of the finite-codimension slicing principle
 of~\citet{Zajicek}. In particular the image of the initialization
 law under a nonlinear state map need not have a density.
+
+\subsection{A common trapping criterion}
+\label{node:sec:relative-trapping}
+
+Both kinds of collapse lead to a finite-dimensional saddle
+coupled to an infinite-dimensional profile. We use a single
+cone test. For total collapse the leading linear operator is
+fixed and a Lipschitz error estimate suffices. For partial
+collapse its positive mobility can grow without bound.
+
+\begin{lemma}[Trapping with a variable mobility]
+\label{node:thm:relative-mobility-graph}
+Let $J=\diag(I_p,-I_n)$ with $p>0$ and use the product norm
+on $\R^{p+n}\oplus\mathscr Z$, where $\mathscr Z$ is Hilbert.
+Consider a time-dependent field $F$ on convex domains of
+uniformly bounded diameter. Suppose for some $m>0$ that
+\[
+ F(x,z)=(MJx,0)+R(x,z),\qquad M=M^*\succeq mI,\qquad
+ \operatorname{Lip}(R)\le m/8
+\]
+with $M$ independent of the state. Alternatively, suppose $F$
+is $C^1$ in space with
+\[
+ DF=\begin{pmatrix}MJ&0\\0&0\end{pmatrix}
+       +\binom{R_x}{R_z},\qquad
+ M=M^*\succeq mI,\quad
+ \|M^{-1/2}R_x\|\le\sqrt m/8,\quad \|R_z\|\le m/8 .
+\]
+In this second case $M$ can also depend on the state, with
+no upper bound required. In either case the domains and $M$
+may vary with time.
+At any entry time the set of points whose trajectories remain
+in these domains lies on a $1$-Lipschitz graph of $x_+$ over
+a subset of $(x_-,z)$, of codimension $p$.
+\end{lemma}
+\begin{proof}
+For the difference $(x,z)$ of two trapped solutions let
+$V=\langle x,Jx\rangle-\|z\|^2$. When $V\ge0$,
+$\|z\|\le\|x\|$ and $\|(x,z)\|\le\sqrt2\|x\|$.
+In the first case,
+\[
+ V'/2\ge m\|x\|^2-(m/8)\|(x,z)\|^2\ge m\|x\|^2/2.
+\]
+In the second case, at each point of the segment joining
+the solutions put $e=\|M^{1/2}Jx\|^2\ge m\|x\|^2$.
+By Cauchy--Schwarz in the $M$ metric,
+\[
+ \langle(Jx,-z),DF[(x,z)]\rangle
+ \ge e-\tfrac18(\sqrt{me}+m\|z\|)\|(x,z)\|
+ \ge e/2 .
+\]
+Integrating along the segment gives the same inequality.
+Thus $V'\ge mV$ whenever $V\ge0$. Positive $V$ contradicts
+bounded diameter, so $V\le0$ for every pair, exactly the
+graph inequality.
+\end{proof}

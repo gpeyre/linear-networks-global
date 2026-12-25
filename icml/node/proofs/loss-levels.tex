@@ -1,11 +1,9 @@
-\section{Loss levels and a sharp capture threshold}\label{node:sec:unrestricted}
+\section{Stationary components and limiting loss levels}\label{node:sec:unrestricted}
 \label{node:sec:partial}
 
-We specialize Theorem~\ref{node:prop:gram} to squared
-loss and $\eta=0$. In this case we can identify the possible limiting loss
-values in terms of the target singular values and prove that
-the two-direction threshold is sharp. The argument applies
-to every $L^2$ initial profile and requires no balance assumption.
+We specialize Theorem~\ref{node:prop:gram} to squared loss and
+$\eta=0$. The target singular values determine a finite set
+of possible limiting losses, even for rough initial controls.
 
 \subsection{Stationary subsequences and the residual}
 
@@ -138,31 +136,7 @@ the distance to any corank-one component stays positive
 along this subsequence for all sufficiently large indices.
 \end{proof}
 
-\begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}
-For $d\ge2$ and arbitrary $A_0\in\Hcal$, if at any finite time
-\begin{equation}\label{node:eq:two-mode-capture}
- \Delta_t\le a_2:=\tfrac12(\beta_1^2+\beta_2^2),
-\end{equation}
-then training converges strongly to an exact fit, eventually
-exponentially. For each fixed $T$, smooth failing controls exist
-with initial loss arbitrarily close to $a_2$ from above.
-\end{corollary}
-\begin{proof}
-A failure would have $\Delta_t>\Delta_\infty\ge a_2$ by the
-two preceding theorems. Use Corollary~\ref{node:prop:hitting} for the rate.
-
-For sharpness take an oriented SVD $T=U\diag(\beta_i)V^\top$,
-and let $J$ flip the first two signs. Choose a smooth path
-$O(s)\in\SO(d)$ from $V$ to $UJ$. The isometry
-\[
- A(s)=O'(s)O(s)^\top+O(s)D(s)O(s)^\top
-\]
-takes $\Phi(D)$ to $UJ\Phi(D)V^\top$ and intertwines training
-for the diagonal target $J\diag(\beta_i)$ with training for $T$.
-Start $D$ constant diagonal with endpoint
-$\diag(h_1,h_2,\beta_3,\ldots,\beta_d)$, $h_i>0$.
-This class is invariant: the first two entries of the endpoint
-obey $\dot h_i=-h_i^2(h_i+\beta_i)$ and decrease to zero; all
-other entries are fixed. The limiting loss is $a_2$ and the
-initial excess is $\sum_{i=1}^2(\beta_i h_i+h_i^2/2)$.
-\end{proof}
+For squared loss the threshold of Theorem~\ref{node:prop:gram}
+is $a_2=(\beta_1^2+\beta_2^2)/2$. The proof in
+Appendix~\ref{app:rhb-capture} gives the same sharpness example
+for all inertias, including zero.

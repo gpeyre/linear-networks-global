@@ -8,44 +8,13 @@ the theorem assumes bounded variation only of the symmetric
 trace-free part $\mathsf D A_0$. We identify the scalar part
 of the profile that leaves the entire predictor trajectory
 unchanged and regularize only that part.
-\begin{proposition}[The unused scalar depth profile can be removed]
-\label{node:prop:scalar-gauge}
-Define the closed subspace
-$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(s)\text{ is constant a.e.}\}$.
-For $A\in\Hcal$ set
-\[
- f_A(s):=d^{-1}\left(\tr A(s)-\int_0^1\tr A(u)\,\dd u\right),
- \qquad A^\circ:=A-f_AI_d.
-\]
-Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
-and $\Phi(A)=\Phi(A^\circ)$.
-Under \eqref{eq:rhb} at $N=\infty$, $A_t^\circ$ follows the same
-training law with projected initial data, and
-\[
- f_{A_t}=
- \begin{cases}
- f_{A_0},&\eta=0,\\
- f_{A_0}+\eta^2(1-e^{-t/\eta^2})f_{V_0},&\eta>0 .
- \end{cases}
-\]
-\end{proposition}
-\begin{proof}
-For any scalar $f\in L^2$ of zero integral,
-$X_{A+fI_d}(s)=e^{\int_0^s f}X_A(s)$.
-The scalar factors cancel in the endpoint and its adjoint
-derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
-Also $\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
-Projecting the equation gives the asserted dynamics on
-$\Hcal_{\rm red}$, while the orthogonal component solves
-$\eta^2\ddot f+\dot f=0$.
-\end{proof}
+We use the projection of Proposition~\ref{node:prop:scalar-gauge}.
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:deviatoric-gaussian}]
 We first prove boundedness for the reference ODE at $\eta=0$.
 We work under the more general slicing condition \eqref{node:eq:slice-law}.
 For $d=1$, every monotone Gram loss is radial, so
-Proposition~\ref{node:prop:scalar} and Lemma~\ref{node:lem:radial}
-suffice. For case (i) apply
+Proposition~\ref{node:prop:scalar-hb} suffices. For case (i) apply
 Corollary~\ref{node:cor:rough-plane} directly. In the radial case
 in any dimension Lemma~\ref{node:lem:radial} preserves the whole
 trajectory up to time change, in particular its bound $B_*$.
@@ -96,11 +65,11 @@ of each entry, $j\ge0$. Every derivative series converges absolutely
 and uniformly almost surely by summability in expectation, and
 all covariance eigenvalues are positive.
 
-Fix any successful initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
+Fix any successful initial curve and $0<\lambda<2\kappa q_*^2$.
 The cell averages converge in $\Hcal$ by density of continuous
 curves and contractivity of orthogonal projection. Thus $\xi=0$
 in Theorem~\ref{node:thm:finite-transfer}. The initial momentum vanishes
-for every $\eta$. Take $B>B_*$ with $2\kappa e^{-2B}>\lambda$.
+for every $\eta$. Take any $B>B_*$.
 The deterministic theorem now gives $N_0$ and $\eta_0>0$
 with \eqref{eq:rhb-generic} on the entire range
 $N\ge N_0$, $0\le\eta\le\eta_0$. Since $\cE_0^{(N,\eta)}=\Delta_0^{(N)}$

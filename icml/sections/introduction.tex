@@ -1,40 +1,16 @@
 \section{Introduction}\label{sec:intro}
 
-Momentum and residual connections are widely used to train
-deep networks \citep{SutskeverMartensDahlHinton2013,HeZhangRenSun2016Deep}.
-We study their effect on the training of linear networks,
-where the predictor is a product of matrices. Starting with
-two factors, we compare gradient flow and heavy-ball training
-in a common time variable. The coefficient of acceleration
-is $\eta^2$, so setting $\eta=0$ gives gradient flow directly.
-At zero inertia the difference of the two hidden Gram matrices
-is conserved. Its initial value can guarantee exponential
-convergence even for large prediction errors. We bound its
-variation under momentum by the energy dissipated during
-training. This gives an explicit interval of admissible inertias.
-For residual networks the same argument controls the cumulative
-variation across all adjacent layers, uniformly as the number
-of layers tends to infinity.
-
-A second difficulty arises already for gradient flow. A
-linear neural ODE can represent every square matrix of positive
-determinant, yet training from zero weights can fail even
-when the target is a rotation. We derive explicit rates for
-both finite networks and the ODE under conditions on the
-initial loss or on the smallest singular value of the predictor.
-In particular, a predictor margin gives a gradient-flow bound
-with no depth dependence. To allow arbitrary initial errors
-we study the probability of approaching a singular predictor.
-For squared loss and a target of positive determinant, we
-first prove that gradient flow for the ODE stays bounded
-almost surely under a full-support Gaussian law with smooth
-paths. Boundedness of this one trajectory then gives exponential
-convergence for the ODE and all sufficiently deep networks,
-simultaneously for all sufficiently small inertias. Both
-thresholds and the rate can depend on the initial profile. We extend
-this analysis to a class of losses defined by the Gram matrix
-of the prediction error, and give a strongly convex quadratic
-example for which an open set of initial profiles fails.
+Residual connections make it possible to train networks with
+hundreds of layers \citep{HeZhangRenSun2016Deep}, often with
+momentum to speed up optimization \citep{SutskeverMartensDahlHinton2013}.
+We study global convergence in this regime when the width stays
+fixed and the initial prediction can be far from the target.
+Even for linear networks, the choice of initialization matters.
+A linear neural ODE can represent a half-turn of the plane
+exactly, yet gradient flow from zero weights drives the predictor
+to the zero matrix. We show how random initialization overcomes
+this obstruction and why a single choice of momentum can then
+work at all sufficiently large depths.
 
 \paragraph{Two-layer linear networks.}
 The convergence rate for a two-layer linear network depends on
@@ -119,9 +95,8 @@ order $N^{-1/2}$ and a scalar readout,
 \citet[Theorem~4]{MarionChizat2024} give a high-probability
 guarantee under a depth-independent smallness condition on the
 initial excess risk. Our random initialization couples the
-layers through a single smooth function of depth. For squared
-loss this lets us dispense with small initial error at fixed
-square width.
+layers through a single smooth function of depth. For radial PL losses, including squared error, this lets us
+dispense with small initial error at fixed square width.
 
 \paragraph{Neural ODEs.}
 When the matrices $A_k$ sample a continuous depth profile $A(s)$,
@@ -145,8 +120,9 @@ for a continuum of neuron distributions. In control space,
 initial paths for step-two nilpotent, bracket-generating systems.
 The matrix fields here generate $\mathfrak{gl}_d$, which is
 not nilpotent for $d\ge2$. We show that a single bounded ODE
-trajectory controls all sufficiently deep networks, even for
-weakly converging initializations. Our analysis of random starts
+trajectory controls all sufficiently deep networks. Even for
+weakly converging initializations, the backpropagation operators
+converge uniformly over the entire training path. Our analysis of random starts
 separates two modes of rank loss. The gradient at the zero
 predictor governs total collapse. Partial collapse also depends
 on the interaction between vanishing and surviving directions.
@@ -163,9 +139,9 @@ a weight bound or from an initial loss or margin test
 (Theorems~\ref{thm:resnet-conditional} and~\ref{thm:resnet-margin}),
 with sharper estimates near balance
 (Proposition~\ref{prop:resnet-imbalance}).
-Theorem~\ref{node:thm:finite-transfer} transfers boundedness
-of one gradient-flow trajectory to all sufficiently large depths
-and small inertias.
+Theorem~\ref{node:thm:finite-transfer} transfers the gradient
+bound along one neural ODE trajectory to all sufficiently large
+depths and small inertias, even with layerwise noise.
 Section~\ref{node:sec:main} identifies a sharp energy threshold
 for squared loss (Theorem~\ref{node:prop:gram}). Without an
 initial loss restriction, Theorem~\ref{node:thm:deviatoric-gaussian}

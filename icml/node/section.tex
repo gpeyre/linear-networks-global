@@ -209,7 +209,7 @@ Fix $T\in\GL^+(d)$ and an $L$-smooth monotone Gram loss about
 $T$, allowing \eqref{node:eq:gram-increments}.
 Assume either
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
- \item $d=2$, $\ell$ is $C^2$, and the function $f$ in
+ \item $d=2$ and the function $f$ in
  \eqref{node:eq:sphere-loss} is real analytic or $C^2$ with
  only nondegenerate critical points, or
  \item $d$ is arbitrary and $\ell$ is radial, i.e.,
@@ -222,7 +222,8 @@ part of $A_0$ has bounded variation almost surely.
 
 For each such bounded reference path use cell averages and
 zero initial velocities for $\eta>0$. For any
-$0<\lambda<2\kappa e^{-2B_*}$ there exist $N_0<\infty$,
+$0<\lambda<2\kappa q_*^2$ with $q_*$ from
+\eqref{eq:rhb-reference-transmission}, there exist $N_0<\infty$,
 $\eta_0>0$ and $C<\infty$ such that the ODE and every network
 of depth $N\ge N_0$ converge to exact fits for all
 $0\le\eta\le\eta_0$, with
@@ -234,7 +235,8 @@ $0\le\eta\le\eta_0$, with
 
 At $\eta=0$ this gives
 $\Delta_t^{(N)}\le\Delta_0^{(N)}e^{-\lambda t}$
-with unit prefactor. In contrast to the energy test of Theorem~\ref{node:prop:gram},
+with unit prefactor. One may in particular take any positive
+$\lambda<2\kappa e^{-2B_*}$. In contrast to the energy test of Theorem~\ref{node:prop:gram},
 this result places no restriction on the initial loss.
 The allowable inertia and sufficient depth may depend on the
 draw. In dimensions $d\ge2$, almost-sure convergence at a prescribed
@@ -243,54 +245,78 @@ Theorem~\ref{node:thm:finite-transfer} also allows nonzero
 initial velocities under \eqref{eq:rhb-impulse}.
 
 \begin{proof}[Proof sketch]
-We first work exclusively at $\eta=0$.
-Lemma~\ref{node:lem:radial} reduces case (ii) to squared loss
-by a change of training time. In case (i) we keep the original
-loss.
+It suffices to study the ODE at $\eta=0$.
+In case (ii) the gradient is a positive scalar multiple of
+$P-T$ away from $T$, so only the training clock changes
+(Lemma~\ref{node:lem:radial}). In case (i) we work with the
+original loss. Dimension one follows from
+Proposition~\ref{node:prop:scalar-hb}.
 
 \emph{Total collapse.} In dimension two,
-Theorem~\ref{node:prop:gram} leaves only the limiting loss
-$\ell(0)$ for a failure. Put $r=(\det P)^{1/d}$,
-$B=A-(\log r)I_d$ and $Z=\Phi(B)=P/r$. In time
-$\dd\tau=r\,\dd t$ the normalized excess
-$(\ell(P)-\ell(0))/r$ controls the motion of $B$.
-For nonlinear losses the error in this dissipation estimate is
-integrable because $\int_0^\infty\|P_t\|_{\F}^2\,\dd t<\infty$
-along these failures (Theorem~\ref{node:thm:total-collapse-rigidity}).
-With $T_0=-\nabla\ell(0)$, the limiting shape is
-$Z_-=-c T_0^{-\top}$, $c=(\det T_0)^{1/d}$.
-At $r=0$ the shape flow ascends $\langle T_0,Z\rangle_{\F}$.
-On $Z=Z_-\exp V$ with $\tr V=0$ the second variation is
-$-c\tr(V^2)$, positive on skew directions. Thus a trajectory approaching this shape must lie on a
-center-stable graph of positive codimension.
+Theorem~\ref{node:prop:gram} forces every failure to have
+limiting loss $\ell(0)$. At this level in any dimension write
+$r=(\det P)^{1/d}$, $B=A-(\log r)I_d$, $Z=\Phi(B)=P/r$
+and $\dd\tau=r\,\dd t$. With $T_0=-\nabla\ell(0)$,
+the normalized gap $u=(\ell(P)-\ell(0))/r$ satisfies
+\[
+ \frac{\dd u}{\dd\tau}\le-\|\partial_\tau B\|_{\Hcal}^2
+       +O(u\|P\|_{\F}^2/r).
+\]
+The two-ended estimate gives $\int_0^\infty\|P_t\|_{\F}^2
+\,\dd t<\infty$ at this level. Thus $u$ stays bounded and
+the error is integrable. The end gradients then force
+$Z^\top E(0)=(\lim u/d)I_d$ at a subsequential limit,
+where $E(0)=-T_0$. Since $\det Z=1$, $d$ is even and the
+only possible shape is $Z_-=-c T_0^{-\top}$ with
+$c=(\det T_0)^{1/d}$. A second-order determinant expansion
+gives finite length of $B$ and convergence to this shape
+(Theorem~\ref{node:thm:total-collapse-rigidity}).
 
-\emph{Partial collapse.} In case (ii), when $q$ directions
-vanish and others survive, the conserved depth law
-\eqref{node:eq:depth-law} controls the interaction between the two
-blocks. In moving frames, let $S_t$ be the vanishing predictor
-block and $T_c$ the corresponding limiting target block. Then
-$q$ is even and $t S_t\to-T_c^{-\top}$ in squared-loss time
-(Theorem~\ref{node:thm:regular-partial}). Rotations within the missing block again give $q(q-1)/2$
-expanding directions. To allow the limiting profiles to vary,
-we compare pairs of trajectories at equal missing volume.
-Expansion forces their unstable separation to be bounded by
-their separation in the other coordinates, placing them on
-a common Lipschitz graph.
+At $r=0$ the profile flow ascends $\langle T_0,\Phi(B)\rangle_{\F}$.
+In the chart $Z=Z_-\exp H$, $\tr H=0$, the second variation
+is $-c\tr(H^2)$, strictly positive on skew directions.
+These rotations therefore expand under training.
 
-\emph{Probability zero.} In either case countably many local
-graphs suffice. In a transverse direction from a finite span of
-covariance eigenvectors, each local preimage meets a line at
-most once. Conditioning on the remaining coefficients gives
-probability zero (Appendix~\ref{node:sec:guide}).
+\emph{Partial collapse.} For squared loss, the conserved
+depth law compares the training metric to the balanced one
+and selects a limiting rank (Theorem~\ref{node:thm:rank-selection}).
+If $q$ directions vanish and others survive, write $S_t$
+for the vanishing block in moving frames and $T_c$ for
+the corresponding limiting target block. Separating its
+volume from its shape gives
+\[
+ q\text{ even},\qquad t S_t\longrightarrow -T_c^{-\top}
+\]
+in squared-loss time (Theorem~\ref{node:thm:regular-partial}).
+Again there are $q(q-1)/2$ expanding rotations. To compare
+different failing trajectories we use equal values of
+$-\log(\det S)/q$ as time and control the displacement of
+the surviving block from its instantaneous normal equilibrium
+(Theorem~\ref{node:thm:nonlinear-active-tracking}).
+
+\emph{Why the exceptional set is null.}
+For two trajectories confined to the same small chart,
+let $x_+$ denote their difference in expanding coordinates
+and $z$ the remaining difference. In both cases
+$D=\|x_+\|^2-\|z\|^2$ satisfies $D'\ge mD$ whenever
+$D\ge0$, with $m>0$ (Lemma~\ref{node:thm:relative-mobility-graph}).
+Boundedness precludes $D>0$, so entry points lie on a
+Lipschitz graph of positive codimension. Countably many
+charts and entry times suffice. Pulling back to initialization,
+the exceptional set has null slices in sufficiently many
+Gaussian coordinates. For total collapse the finite-time
+update gains one depth derivative, so this slicing argument
+works even without a Hessian of $\ell$ at zero
+(Lemma~\ref{node:lem:smoothing-slice}).
 
 \emph{Transfer to momentum and finite depth.}
 By \eqref{eq:rhb-entry-test} boundedness of the reference
 path is an open condition, hence dense by full support and
-the probability-one statement. Take $B>B_*$ with
-$2\kappa e^{-2B}>\lambda$. Cell averages give $\xi=0$ and
-the initial momentum vanishes. Theorem~\ref{node:thm:finite-transfer}
-gives \eqref{node:eq:common-rate} simultaneously for all
-sufficiently large depths and small inertias.
+the probability-one statement. Cell averages give $\xi=0$ and the initial momentum vanishes.
+The uniform adjoint comparison in
+Theorem~\ref{node:thm:finite-transfer} transfers every exponent
+below $2\kappa q_*^2$ to all sufficiently large depths and
+small inertias at once.
 \end{proof}
 
 For fixed-depth squared regression,
@@ -303,16 +329,16 @@ $\eta=0$ or any deterministic $\eta_N\to0$.
 Repeated singular values and nonzero Gaussian means are allowed.
 In dimension one the ODE succeeds from every initial curve at
 \emph{every} inertia (Proposition~\ref{node:prop:scalar-hb}).
-In dimension two no depth regularity is needed for the generic
-theorem, and the condition on $f$ concerns only the angle of
-the discarded direction. Appendix~\ref{node:sec:gram}
-gives a nonanalytic perturbation of least squares satisfying
-this condition. The conditional density assumption
+In dimension two, no depth regularity is needed.
+In case (i) only the function $f$ of the discarded direction
+requires extra regularity. Appendix~\ref{node:sec:gram}
+gives examples with nonanalytic $f$ or with no Hessian of
+$\ell$ at the zero predictor. The conditional density assumption
 \eqref{node:eq:slice-law} suffices in place of Gaussianity, with the
 same depth regularity.
 
 \paragraph{Partial collapse in higher dimensions.}
-For $C^2$ monotone Gram losses, total collapse has
+For $L$-smooth monotone Gram losses, total collapse has
 probability zero in every dimension
 (Theorem~\ref{node:thm:gaussian-collapse}). In $d\ge3$, excluding
 partial collapse remains open beyond the radial case. The
@@ -424,9 +450,10 @@ $\nabla^2\ell(T)\succeq c_-I$ implies local convexity.
 Independently of the initial curve, draw i.i.d.\ centered matrices
 $Z_k$ of finite second moment. Add $Z_k$ to the $k$th cell
 average at every depth $N\ge k$. This noise converges weakly
-to zero almost surely. Its cost
-in \eqref{eq:rhb-joint-bound} is exactly
-$\xi^2=\mathbb E\|Z_1\|_{\F}^2$. With fresh draws at each depth
+to zero almost surely. It contributes
+$\xi^2=\mathbb E\|Z_1\|_{\F}^2$ to the squared weight norm in
+\eqref{eq:rhb-joint-bound}, but the same exponents
+$\lambda<2\kappa q_*^2$ still apply. With fresh draws at each depth
 and $\eta_N\to0$, the probability of exact fitting still tends to one
 (Corollary~\ref{node:cor:finite-random}). With noise alone the weak
 limit is zero. For the rotation in Example~\ref{node:ex:collapse}

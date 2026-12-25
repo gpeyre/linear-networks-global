@@ -52,30 +52,7 @@ The factors converge to an optimal pair. The limiting covariance
 has the same rank as $\Sigma_0$.
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-Set $N_k:=\|G_kW_k\|_{\F}/\sqrt n$ and $c=(1-\varepsilon)h$.
-Inductively assume $\Delta_k\le\Delta_0$,
-$\omega(\imb_k-\imb_0)\le\varepsilon h$ and
-$\sum_{j<k}\tau_jN_j\le R_*$. Then Lemma~\ref{lem:gd-support}
-and PL give $N_k^2\ge 2\kappa c\Delta_k$.
-The length bound controls the factor norms by $K_*$, so the step
-restriction yields
-$\Delta_k-\Delta_{k+1}\ge(1-\varepsilon)\tau_kN_k^2$.
-Since $K_*\ge R_*^2$ and $\kappa\le L$, the same step
-controls the quadratic drift:
-\[
- \omega(\imb_{k+1}-\imb_0)
- \le\sum_{j\le k}\tau_j^2N_j^2
- \le \frac{\tau_*\Delta_0}{1-\varepsilon}\le\varepsilon h.
-\]
-Dividing the descent inequality by
-$\sqrt{\Delta_k}+\sqrt{\Delta_{k+1}}$ at positive gap and
-summing gives $\sum_{j\le k}\tau_jN_j\le R_*$. This closes the
-induction. Since $\sum_j\tau_j\|G_j\|_{\op}<\infty$ and
-$\tau_j\|G_j\|_{\op}<1$, the limiting update product is invertible.
-\end{proof}
-
-Indeed $h\le K_0\le K_*$ and $\kappa\le L$ give
+The factor in brackets lies in $(0,1)$: $h\le K_0\le K_*$ and $\kappa\le L$ give
 \[
  0<2\kappa\tau_k(1-\varepsilon)^2h
  \le 4\varepsilon(1-\varepsilon)^2/(1+\varepsilon)^2<1.

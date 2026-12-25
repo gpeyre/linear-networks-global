@@ -272,15 +272,103 @@ the multiplicities of its positive and negative eigenvalues.
 The unstable directions are the rotations of the normalized
 predictor. Variations of the profile within its fibre are neutral.
 
+We first explain how to pull the graph estimate back through a
+flow that may only be Lipschitz. The key fact is that, at each
+finite training time, the change in the weights has one more
+depth derivative than the weights themselves.
+
+\begin{lemma}[Pullback through a regularizing update]
+\label{node:lem:smoothing-slice}
+Let $S$ be a bi-Lipschitz map onto its image on a ball in
+$\Hcal$, with $S-I$ Lipschitz from that ball into $H^1$ in depth.
+Let $\Gamma$ be a Lipschitz graph over a subset of $U^\perp$
+with values in $U$, where $0<\dim U=p<\infty$.
+Then $S^{-1}(\Gamma)$ is null for every law satisfying
+\eqref{node:eq:slice-law}.
+\end{lemma}
+\begin{proof}
+Take the closure of the graph, which retains its chord bound
+$\|y\|\le C\|\pi_{U^\perp}y\|$ for differences $y$ of graph points.
+Write $P_n=\pi_{V_n}$. Compactness of $H^1\hookrightarrow\Hcal$
+and strong convergence $P_n\to I$ give
+$\operatorname{Lip}((I-P_n)(S-I))=o(1)$ in $\Hcal$:
+the normalized differences of $S-I$ lie in a bounded $H^1$ ball
+on whose closure in $\Hcal$ the projections converge uniformly.
+On a fixed affine $V_n$-slice take two preimages with difference
+$x$ and image difference $y$. Then
+\[
+ \|(I-P_n)y\|\le o(1)\|x\|\le o(1)\|y\|.
+\]
+For large $n$, $P_nU$ has dimension $p$ and its orthogonal
+projector converges in norm to $\pi_U$ (project a basis of $U$).
+Thus for $L_n=V_n\ominus P_nU$,
+$\|\pi_{U^\perp}y\|\le\|\pi_{L_n}y\|+o(1)\|y\|$.
+Absorbing the last term gives $\|x\|\le C'\|\pi_{L_n} y\|$.
+The preimages on the slice are therefore a Lipschitz image of
+a subset of $L_n$, of dimension $\dim V_n-p$. Such an image
+has Lebesgue measure zero in the slice. Conditioning as in
+Lemma~\ref{node:lem:gaussian-cone} proves the assertion.
+\end{proof}
+
 \begin{theorem}[Size of the total-collapse basin]\label{node:thm:gaussian-collapse}
-Assume $\ell$ is $C^2$. In even dimension the set $\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$
-is contained in a countable union of $C^1$ submanifolds of
-codimension $d(d-1)/2$. It is empty in odd dimension. In particular
-it is null for every initialization law satisfying \eqref{node:eq:slice-law}.
+For every $L$-smooth monotone Gram loss, the set
+$\{A_0:\Delta_\infty=a_{\mathrm{top}}\}$ is null under
+\eqref{node:eq:slice-law}. It is empty in odd dimension.
+In even dimension, if $\ell$ is $C^2$, it is contained in a
+countable union of $C^1$ submanifolds of codimension $d(d-1)/2$.
 \end{theorem}
 \begin{proof}
 By Theorem~\ref{node:thm:total-collapse-rigidity} it suffices to treat
 orbits converging to $(0,B_\infty)$ on the negative fibre.
+
+\emph{The graph at zero volume.}
+Write $b=B-B_\infty$, $H=\nabla^2_{\Hcal_0}\psi(B_\infty)$.
+For a large fixed $M$ use the coordinate $w=Mr$. Near the
+equilibrium, \eqref{node:eq:volume-flow} takes the form
+\[
+ (w',b')=(-c_0 w,Hb)+R(w,b),\qquad
+ \operatorname{Lip}(R)\le C/M+o(1)
+\]
+as the ball shrinks, with $C$ independent of $M\ge1$.
+Indeed $w'=-w\langle Z,E(wZ/M)\rangle_{\F}/d$. Its coefficient
+is locally Lipschitz uniformly for $M\ge1$ and equals $-c_0$
+at the origin, so the scalar remainder has Lipschitz constant
+$O(\epsilon)$ on a ball of radius $\epsilon$.
+For $b'$ the smooth term $\nabla\psi(B)$ leaves an $o(1)$
+Lipschitz remainder after linearization. The other term is
+$-\mathsf P_0\Gcal_B(E(wZ/M)-E(0))$; its Lipschitz constant is
+$O(1/M)$ on a fixed small ball, since $Z$ and $\Gcal_B$ are
+smooth and $E$ is Lipschitz. No Hessian of $\ell$ is needed.
+
+Split the nonzero spectrum of $\diag(-c_0,H)$ by sign and
+take its kernel as the profile space. On the finite-dimensional
+part its absolute value is a fixed positive mobility.
+First taking $M$ large and then the radius small, the first case
+of Lemma~\ref{node:thm:relative-mobility-graph} gives a graph
+over the complement of the positive eigenspace $U\subset\Hcal_0$,
+of codimension $d(d-1)/2$. In the original controls this is
+still a Lipschitz graph over a subset of $U^\perp$: the
+direction $I_d$ of $a=\log r$ is orthogonal to $U$, and $w=Me^a$ has
+bounded derivative in the ball.
+
+\emph{Return to the initialization.}
+Cover the negative fibre by countably many smaller balls by
+separability. Every convergent orbit stays in a corresponding
+trapping ball from some integer \emph{training} time $j$ onward,
+since $\tau(t)\to\infty$. Let $S_j$ be the time-$j$ map in
+the original weights. On bounded initial balls, dissipation
+bounds all trajectories up to $j$ in a common ball. The force
+$F(A)=\Gcal_A E(\Phi(A))$ is Lipschitz there into $H^1$:
+it is Lipschitz into $L^\infty$ by variation of constants,
+and $\partial_s F=FA^\top-A^\top F$ gives the $L^2$ estimate
+for the depth derivative of a difference. Gronwall in both
+time directions makes $S_j$ bi-Lipschitz onto its image, and
+$S_j-I=-\int_0^j F(S_t)\,\dd t$ is Lipschitz into $H^1$.
+Lemma~\ref{node:lem:smoothing-slice} and a countable union
+over balls and $j$ prove nullity.
+
+\emph{Smooth refinement.}
+Suppose now that $\ell$ is $C^2$.
 At such an equilibrium the linearization of \eqref{node:eq:volume-flow} is
 \begin{equation}\label{node:eq:boundary-linearization}
  \begin{pmatrix}
@@ -353,7 +441,7 @@ failure to the top loss level, so the preceding analysis
 suffices without any further regularity of the initial profile.
 
 \begin{corollary}[Dimension two without depth regularity]\label{node:cor:rough-plane}
-Let $d=2$ and let $\ell$ be a $C^2$, $L$-smooth monotone Gram
+Let $d=2$ and let $\ell$ be an $L$-smooth monotone Gram
 loss whose restriction $f$ in \eqref{node:eq:sphere-loss}
 satisfies \eqref{node:eq:sphere-KL} at each critical point. For every $A_0\in\Hcal$, either training converges to a
 finite exact fit or \eqref{node:eq:collapse-profile} holds.
@@ -375,7 +463,7 @@ $\Delta_\infty=a_{\mathrm{top}}$, since only the zero projector
 has rank at most $d-2$. Apply Theorems~\ref{node:thm:total-collapse-rigidity}
 and~\ref{node:thm:gaussian-collapse}. For squared loss $T_0=T$, so
 the strict normalized gap gives \eqref{node:eq:planar-capture}.
-In the failing family of Corollary~\ref{node:cor:two-mode-capture}
+In the failing family of Appendix~\ref{app:rhb-capture}
 take $h_i=\varepsilon/\beta_i$. Then
 $\sqrt{\det T\,\det P_0}=\varepsilon$ and
 $\Delta_0-a_{\mathrm{top}}=2\varepsilon+O(\varepsilon^2)$.

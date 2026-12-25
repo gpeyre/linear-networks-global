@@ -26,11 +26,11 @@ $r=0$ and read $\eta^2 H$ as zero throughout.
 Set
 \begin{equation}\label{eq:rhb-energy}
  \tau:=\frac1{1+3r},\qquad \mathcal V:=\cE+2\eta^2\tau\dot\Delta,
- \qquad \mathcal W:=\cE+\eta^2\tau\dot\Delta .
+ \qquad \mathcal W:=\tfrac12(\mathcal V+\cE).
 \end{equation}
 For $J:=\|F\|^2+\|F+V\|^2+rv^2$ we have
 \begin{equation}\label{eq:rhb-energy-estimate}
- -\dot{\mathcal V}\ge\tau J\ge2\tau\kappa q_t^2\mathcal V,\qquad
+ -\dot{\mathcal V}\ge\tau J\ge2\tau\kappa q_t^2\max\{\mathcal V,\mathcal W\},\qquad
  -\dot{\mathcal W}\ge q_t\sqrt{2\kappa\tau\mathcal W}\,v .
 \end{equation}
 In particular, for $t\ge t_0$ in the interval,
@@ -65,28 +65,24 @@ Since $2\tau\sqrt r\le1/\sqrt3$, both corrections are smaller
 in magnitude than $\cE$ whenever $\cE>0$. In particular,
 $\tfrac23\cE\le\mathcal W\le\tfrac43\cE$.
 
-\emph{Rate.}
-Substitution gives $-\dot{\mathcal V}\ge\tau J$.
-Indeed, $1-2r\tau=(1+r)\tau$. The three terms of $J$ control
-respectively $2\mu\Delta$, $4\eta^2\mu\tau\dot\Delta$ and
-$\eta^2\mu v^2$, since $\|F+V\|^2\ge4\max(0,\dot\Delta)$ and
-$\eta^2\mu\le r$. Thus $J\ge2\mu\mathcal V$.
-
-\emph{Length.}
-Halving the correction gives
-$-\dot{\mathcal W}\ge\tau(\|F\|^2+\dot\Delta+(1+2r)v^2)$.
-For $v>0$ put $x=\|F\|/v$, $y=\dot\Delta/v^2$, $w=\eta^2\mu$.
-Then $y\ge-x$, $0\le w\le r$ and
-$2\mu\mathcal W/v^2\le x^2+w+2w\tau y$. It suffices to show
+\emph{One dissipation estimate for both energies.}
+Since $1-2r\tau=(1+r)\tau$, completing the square gives
 \[
- (x^2+y+1+2r)^2-(1+3r)(x^2+w)-2wy\ge0 .
+ -\dot{\mathcal V}\ge
+ \tau\big(2\|F\|^2+2\langle F,V\rangle+(1+r)v^2\big)=\tau J .
 \]
-The left side increases with $y$ on $[-x,\infty)$. At $-x$ it equals
+In fact $J\ge 2\mu\max(\mathcal V,\mathcal W)$. Indeed,
+$\|F\|^2+rv^2\ge 2\mu\cE$, and the remaining square
+$\|F+V\|^2\ge4[\dot\Delta]_+$ bounds either correction
+because $\eta^2\mu\tau\le r\tau\le1$.
+This proves the rate inequality. For the length, use
+$\mathcal W=(\mathcal V+\cE)/2$ and the arithmetic--geometric
+mean inequality:
 \[
- (x-1)^2(x^2+1)+(r-w)(x-2)^2+w\big((x-1)^2+2\big)+r(4r-3w)\ge0 .
+ -\dot{\mathcal W}\ge\tfrac12(\tau J+v^2)
+ \ge \sqrt{\tau J}\,v\ge\sqrt{2\mu\tau\mathcal W}\,v .
 \]
-This proves the second inequality in \eqref{eq:rhb-energy-estimate},
-also immediate at $v=0$. Divide by $2\sqrt{\mathcal W}$ and
+Divide by $2\sqrt{\mathcal W}$ and
 integrate until the energy vanishes; thereafter dissipation
 forces $v=0$.
 

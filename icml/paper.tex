@@ -11,11 +11,11 @@
 \input{node/notation}
 \usepackage{bookmark}
 \graphicspath{{figures/}}
-\icmltitlerunning{Training Linear Networks: Momentum and Residual Depth}
+\icmltitlerunning{Global Convergence of Linear ResNets and Neural ODEs}
 
 \begin{document}
 \twocolumn[
-\icmltitle{Training Linear Networks: Momentum and Residual Depth}
+\icmltitle{Global Convergence of Linear ResNets\texorpdfstring{\\}{ }and Neural ODEs from Generic Initialization}
 \begin{icmlauthorlist}
 \icmlauthor{Stephen Zhang}{flatiron,nyu}
 \icmlauthor{Gabriel Peyr\'e}{ens}
@@ -58,25 +58,9 @@ mathematical arguments, drafting, and editing.
 \appendix
 \onecolumn
 \input{sections/notation}
-\section{Two-Factor Estimates and Sampling}\label{app:two-factor}
-Here we give the details of the two-factor estimates used in
-Section~\ref{sec:model}. We distinguish the part of the rate
-that depends only on the initial imbalance from the improvement
-available when the predictor stays away from rank deficiency.
-This distinction matters for sampling, since the two estimates
-require different information about the initial covariance.
-\input{sections/laws}
-\input{sections/convergence}
-\input{sections/sampling-details}
-\FloatBarrier
-\input{sections/mean-field}
 \input{sections/energy}
 \input{sections/appendix}
 \input{sections/appendix-momentum}
-\input{sections/appendix-laws}
-\input{sections/intrinsic}
-\input{sections/appendix-smooth-lasso}
 \FloatBarrier
 \input{node/appendices}
-\input{sections/appendix-residual-momentum}
 \end{document}
