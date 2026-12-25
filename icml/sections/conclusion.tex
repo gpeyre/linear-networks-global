@@ -2,12 +2,12 @@
 The energy dissipated by friction controls the change in Gram
 imbalance, for two factors as well as for a residual network
 of arbitrary depth. For two factors this gives an explicit
-damping threshold and recovers the first-order exponent in
-rescaled time. For residual networks the same predictor margin
+upper bound on the inertia and recovers the first-order
+exponent as $\eta\to0$. For residual networks the same predictor margin
 gives a common gradient-flow rate from a single layer to
 continuous depth. With bounded predictor sublevels and regular
 initial profiles we also obtain a rate uniform in depth at
-any fixed positive damping. For squared loss the ODE admits
+any fixed $\eta>0$. For squared loss the ODE admits
 a sharper test: the threshold depends on the two smallest target
 singular values because the determinant constraint rules out
 failure by the loss of just one direction.
@@ -21,6 +21,6 @@ and the input covariance couples them to the vanishing ones.
 For radial losses we can separate these two groups and prove
 almost-sure convergence for the ODE and, with the same draw,
 all sufficiently deep networks. Extending that argument to general
-regression, obtaining a damping threshold at prescribed
-confidence, and treating random starts at fixed damping
+regression, obtaining a bound on $\eta$ at prescribed
+confidence, and treating random starts at fixed $\eta>0$
 remain open.

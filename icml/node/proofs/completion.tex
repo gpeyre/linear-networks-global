@@ -11,24 +11,24 @@ unchanged and regularize only that part.
 \begin{proposition}[The unused scalar depth profile can be removed]
 \label{node:prop:scalar-gauge}
 Define the closed subspace
-$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(t)\text{ is constant a.e.}\}$.
+$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(s)\text{ is constant a.e.}\}$.
 For $A\in\Hcal$ set
 \[
- f_A(t):=d^{-1}\left(\tr A(t)-\int_0^1\tr A(u)\,\dd u\right),
+ f_A(s):=d^{-1}\left(\tr A(s)-\int_0^1\tr A(u)\,\dd u\right),
  \qquad A^\circ:=A-f_AI_d.
 \]
 Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
 and $\Phi(A)=\Phi(A^\circ)$.
-Along training, $f_{A_s}=f_{A_0}$ and
-$A_s=A_s^\circ+f_{A_0}I_d$, where $A_s^\circ$ follows the
+Along training, $f_{A_t}=f_{A_0}$ and
+$A_t=A_t^\circ+f_{A_0}I_d$, where $A_t^\circ$ follows the
 restricted gradient flow.
 \end{proposition}
 \begin{proof}
 For any scalar $f\in L^2$ of zero integral,
-$X_{A+fI_d}(t)=e^{\int_0^t f}X_A(t)$.
+$X_{A+fI_d}(s)=e^{\int_0^s f}X_A(s)$.
 The scalar factors cancel in the endpoint and its adjoint
 derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
-Also $\tr\Gcal_A(E)(t)=\ip E{\Phi(A)}$ is independent of depth.
+Also $\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
 These identities prove the assertion.
 \end{proof}
 
@@ -74,7 +74,7 @@ Conversely boundedness implies exact fitting by
 Theorem~\ref{thm:resnet-conditional}, with squared-loss exponent $2e^{-2B_*}$.
 
 Returning to the given loss in both cases, boundedness is equivalent
-to entering $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some finite time
+to entering $2\Delta_t<c_-\sigma_{\min}(T)^2$ at some finite time
 by the proof of Proposition~\ref{node:prop:gram}.
 The entrance set is open by continuous dependence at fixed time.
 It is dense because it has probability one for a full-support law
@@ -86,10 +86,10 @@ all covariance eigenvalues are positive.
 
 Fix any successful initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
 The cell averages converge in $\Hcal$ by density of continuous
-curves and contractivity of orthogonal projection. Thus $\eta=0$
+curves and contractivity of orthogonal projection. Thus $\xi=0$
 in Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
 $2\kappa e^{-2B}>\lambda$. By \eqref{node:eq:deep-bound} choose $N_0>B^2$
-so that $\sup_s\|A_s^{(N)}\|_{\Hcal}\le B$ for all $N\ge N_0$
+so that $\sup_t\|A_t^{(N)}\|_{\Hcal}\le B$ for all $N\ge N_0$
 and $2\kappa q_{N_0}(B)^2>\lambda$.
 Theorem~\ref{thm:resnet-conditional} gives \eqref{node:eq:common-rate}
 and convergence of the weights at every such depth.

@@ -31,42 +31,42 @@ The same second-order effect makes $\imb_k$ drift.
 \begin{theorem}[A sufficient step under predictor PL]
 \label{thm:gd}\label{thm:discrete-bootstrap}
 Under Assumption~\ref{ass:loss}, suppose $h>0$ in
-\eqref{eq:margin-h} and $\Delta_0>0$. Fix $0<\eta\le1/2$ and set
+\eqref{eq:margin-h} and $\Delta_0>0$. Fix $0<\varepsilon\le1/2$ and set
 \begin{equation}\label{eq:gd-constants}
 \begin{aligned}
  K_0&:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op},\quad
  e_*:=\sqrt{2L\Delta_0},\\
- R_*&:=\sqrt{\frac{2\Delta_0}{\kappa h(1-\eta)^3}},\qquad
+ R_*&:=\sqrt{\frac{2\Delta_0}{\kappa h(1-\varepsilon)^3}},\qquad
  K_*:=(\sqrt{K_0}+R_*)^2.
 \end{aligned}
 \end{equation}
 Any steps with $0<\tau_k\le\tau_*$ and $\sum_k\tau_k=\infty$, where
 \begin{equation}\label{eq:gd-step}
- \tau_*:=\frac{2\eta}{e_*+(1+\eta)^2LK_*},
+ \tau_*:=\frac{2\varepsilon}{e_*+(1+\varepsilon)^2LK_*},
 \end{equation}
 give, for every $k$,
 \[
- \Delta_{k+1}\le\big[1-2\kappa\tau_k(1-\eta)^2h\big]\Delta_k.
+ \Delta_{k+1}\le\big[1-2\kappa\tau_k(1-\varepsilon)^2h\big]\Delta_k.
 \]
 The factors converge to an optimal pair. The limiting covariance
 has the same rank as $\Sigma_0$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Set $N_k:=\|G_kW_k\|_{\F}/\sqrt n$ and $c=(1-\eta)h$.
+Set $N_k:=\|G_kW_k\|_{\F}/\sqrt n$ and $c=(1-\varepsilon)h$.
 Inductively assume $\Delta_k\le\Delta_0$,
-$\omega(\imb_k-\imb_0)\le\eta h$ and
+$\omega(\imb_k-\imb_0)\le\varepsilon h$ and
 $\sum_{j<k}\tau_jN_j\le R_*$. Then Lemma~\ref{lem:gd-support}
 and PL give $N_k^2\ge 2\kappa c\Delta_k$.
 The length bound controls the factor norms by $K_*$, so the step
 restriction yields
-$\Delta_k-\Delta_{k+1}\ge(1-\eta)\tau_kN_k^2$.
+$\Delta_k-\Delta_{k+1}\ge(1-\varepsilon)\tau_kN_k^2$.
 Since $K_*\ge R_*^2$ and $\kappa\le L$, the same step
 controls the quadratic drift:
 \[
  \omega(\imb_{k+1}-\imb_0)
  \le\sum_{j\le k}\tau_j^2N_j^2
- \le \frac{\tau_*\Delta_0}{1-\eta}\le\eta h.
+ \le \frac{\tau_*\Delta_0}{1-\varepsilon}\le\varepsilon h.
 \]
 Dividing the descent inequality by
 $\sqrt{\Delta_k}+\sqrt{\Delta_{k+1}}$ at positive gap and
@@ -77,11 +77,11 @@ $\tau_j\|G_j\|_{\op}<1$, the limiting update product is invertible.
 
 Indeed $h\le K_0\le K_*$ and $\kappa\le L$ give
 \[
- 0<2\kappa\tau_k(1-\eta)^2h
- \le 4\eta(1-\eta)^2/(1+\eta)^2<1.
+ 0<2\kappa\tau_k(1-\varepsilon)^2h
+ \le 4\varepsilon(1-\varepsilon)^2/(1+\varepsilon)^2<1.
 \]
 Thus the decay is geometric in $k$ when $\inf_k\tau_k>0$.
-As $\eta\downarrow0$, the guaranteed exponent
+As $\varepsilon\downarrow0$, the guaranteed exponent
 per unit training time $\sum_{j<k}\tau_j$ approaches $2\kappa h$
 at the price of smaller steps. For white initialization,
 $h=K_0=2\sigma^2$ with zero predictor margins. At fixed initial

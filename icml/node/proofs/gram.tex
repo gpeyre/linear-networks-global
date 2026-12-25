@@ -51,12 +51,12 @@ $0<c_-\le c_+<\infty$,
 \end{equation}
 For $C^2$ functions $h$ this is equivalent to the derivative
 bounds in Definition~\ref{node:def:gram}: integrate along
-$S+tH$ for one direction and differentiate along $H=xx^\top$
+$S+aH$ for one direction and differentiate along $H=xx^\top$
 for the other.
 
 On the interior of the cone, $h(S)=\ell(T+S^{1/2})$ is
 continuously differentiable. Apply \eqref{node:eq:gram-increments}
-to increments $t xx^\top$, divide by $t$ and send $t\downarrow0$.
+to increments $a xx^\top$, divide by $a$ and send $a\downarrow0$.
 This gives $c_- I_d\preceq2\nabla h(S)\preceq c_+ I_d$.
 For invertible $R$ the chain rule therefore gives
 \[
@@ -99,12 +99,12 @@ For $\rho\in C^2$, the additional condition
 $\sup_{u\ge0}u|\rho''(u)|<\infty$ suffices for $L$-smoothness:
 the Hessian of $y\mapsto\rho(\|y\|^2/2)$ has norm at most
 $B+2\sup_u u|\rho''(u)|$, and composition with $R\mapsto Rx$
-costs at most $\|x\|^2$. For $\rho(u)=u+\eta\log(1+u)$, $\eta>0$, this
+costs at most $\|x\|^2$. For $\rho(u)=u+\beta\log(1+u)$, $\beta>0$, this
 condition holds. A finitely supported input law then gives a
 real-analytic loss. Convexity can fail: for uniform inputs among
 the coordinate vectors, varying a single residual entry $z$ gives
-second derivative $(1+\eta(1-z^2/2)/(1+z^2/2)^2)/d$,
-negative at $z^2=6$ when $\eta>8$.
+second derivative $(1+\beta(1-z^2/2)/(1+z^2/2)^2)/d$,
+negative at $z^2=6$ when $\beta>8$.
 
 \paragraph{A nonanalytic planar example.}
 The regularity condition in Proposition~\ref{node:prop:gram}
@@ -137,15 +137,15 @@ $h(S)=\ell_\star+\varphi(\sqrt{\tr S})$. By
 Lemma~\ref{node:lem:radial}, the derivative of
 $u\mapsto 2\varphi(\sqrt u)$ lies in $[\kappa,L]$ for $u>0$.
 Integration and continuity at zero give the required bounds.
-For example, with $r=\|R\|_{\F}$ and $\eta>0$, take
+For example, with $r=\|R\|_{\F}$ and $\beta>0$, take
 \[
- \varphi(r)=\tfrac12 r^2+\tfrac\eta2\max\{r-1,0\}^2 .
+ \varphi(r)=\tfrac12 r^2+\tfrac\beta2\max\{r-1,0\}^2 .
 \]
-The second term is $\eta/2$ times the squared distance to
-the unit Frobenius ball. Its gradient is $\eta$ times the
+The second term is $\beta/2$ times the squared distance to
+the unit Frobenius ball. Its gradient is $\beta$ times the
 residual of orthogonal projection onto this ball, hence
-$\eta$-Lipschitz. The loss is $1$-strongly convex and
-$(1+\eta)$-smooth but has no second derivative in the radial
+$\beta$-Lipschitz. The loss is $1$-strongly convex and
+$(1+\beta)$-smooth but has no second derivative in the radial
 direction at $r=1$.
 
 \subsection{Singular limits and the two-direction threshold}
@@ -175,17 +175,17 @@ $T^\top\Pi T$ is then nonzero and positive semidefinite.
 \begin{proof}[Proof of Proposition~\ref{node:prop:gram}]
 \emph{Stationary subsequences.}
 The endpoints stay in a compact ball by the quadratic lower bound.
-Let $v_s=\|\dot A_s\|_{\Hcal}$, $H_s=(1+\|A_s\|_{\Hcal}^2)^{1/2}$.
+Let $v_t=\|\dot A_t\|_{\Hcal}$, $H_t=(1+\|A_t\|_{\Hcal}^2)^{1/2}$.
 By \eqref{node:eq:energy} and Lemma~\ref{node:lem:two-sided},
-$H_s^2=O(1+s)$, $N(P_s)\le 2\sqrt2 H_sv_s$, and $\int_0^\infty v_s^2\,\dd s<\infty$.
-Thus some sequence $s_j\to\infty$ has $N(P_{s_j})\to0$.
-If $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some time,
-$\|P_t-T\|_{\F}\le\sqrt{2\Delta_s/c_-}$ for $t\ge s$, giving a
+$H_t^2=O(1+t)$, $N(P_t)\le 2\sqrt2 H_tv_t$, and $\int_0^\infty v_t^2\,\dd t<\infty$.
+Thus some sequence $t_j\to\infty$ has $N(P_{t_j})\to0$.
+If $2\Delta_t<c_-\sigma_{\min}(T)^2$ at some time,
+$\|P_u-T\|_{\F}\le\sqrt{2\Delta_t/c_-}$ for $u\ge t$, giving a
 uniform positive singular-value floor. Theorem~\ref{thm:resnet-margin}
-applied at time $s$ gives boundedness.
+applied at time $t$ gives boundedness.
 Conversely, boundedness forces entrance by Theorem~\ref{thm:resnet-conditional}.
 
-Consequently, on an unbounded trajectory $\Delta_s$ decreases
+Consequently, on an unbounded trajectory $\Delta_t$ decreases
 strictly to some $a>0$, since the endpoint derivative is surjective.
 The set of subsequential limits $\bar P$ with $N(\bar P)=0$ is
 nonempty and compact: it is the intersection of the endpoint
@@ -195,27 +195,27 @@ has gap $a$ and equals $\Pi T$ for a proper projector $\Pi$.
 \emph{Corank one.}
 Suppose every stationary accumulation point has rank $d-1$.
 Fix one, $\bar P=(I_d-\bar n\bar n^\top)T$. Near $\bar P$ in
-$\GL^+(d)$ let $t$ be the smallest singular value and $n,v$
+$\GL^+(d)$ let $\sigma$ be the smallest singular value and $n,v$
 corresponding left and right singular vectors. Put
-$\Pi=I_d-nn^\top$, $P_n=\Pi T$, $X=\Pi P$, so $P=X+tnv^\top$.
+$\Pi=I_d-nn^\top$, $P_n=\Pi T$, $X=\Pi P$, so $P=X+\sigma nv^\top$.
 The orientation selects the sign of the missing mode:
 $nv^\top\to\nabla\det(\bar P)/\|\nabla\det(\bar P)\|_{\F}$.
 Indeed the cofactor matrix of $X$ is a positive multiple of
-$nv^\top$, since $\det(X+tnv^\top)>0$. The segment from $\bar P$
+$nv^\top$, since $\det(X+\sigma nv^\top)>0$. The segment from $\bar P$
 to $T$ has positive determinant derivative and negative loss
 derivative. As $E(\bar P)$ is normal to the rank-$(d-1)$
 manifold by the two residual equations, it follows that
 $\langle E(\bar P),nv^\top\rangle_{\F}$ is strictly negative
 near $\bar P$. Integrating along the segment from $X$ to $P$
-gives $\ell(P)\le\ell(X)-ct$ for some $c>0$.
+gives $\ell(P)\le\ell(X)-c\sigma$ for some $c>0$.
 
 We claim that locally, with $f$ from \eqref{node:eq:sphere-loss},
 \begin{equation}\label{node:eq:gram-normal}
  \|P-P_n\|_{\F}+\|\nabla_{\mathbb S}f(n)\|
  \le C N(P),\qquad
- \Delta(P)\le f(n)+C N(P)^2-ct .
+ \Delta(P)\le f(n)+C N(P)^2-c\sigma .
 \end{equation}
-First, $t\|E(P)\|_{\F}\le N(P)$ and $E(\bar P)\ne0$.
+First, $\sigma\|E(P)\|_{\F}\le N(P)$ and $E(\bar P)\ne0$.
 The other singular values stay bounded below, so
 $\|X-P_n\|_{\F}=\|\Pi(P-T)\|_{\F}\le C\|P^\top(P-T)\|_{\F}
 \le C' N(P)$ by \eqref{node:eq:gram-gradient}.
@@ -250,14 +250,14 @@ Combining \eqref{node:eq:gram-normal} and \eqref{node:eq:sphere-KL}
 gives $[\Delta(P)-a]_+^\theta\le C(N(P)+N(P)^{2\theta})\le C'N(P)$.
 Use finitely many neighborhoods of the compact set of stationary
 accumulation points and the largest of the exponents. Outside these
-neighborhoods $N(P_s)$ is bounded away from zero for all sufficiently
-late times, by the definition of that set. Thus, with $u_s=\Delta_s-a$,
+neighborhoods $N(P_t)$ is bounded away from zero for all sufficiently
+late times, by the definition of that set. Thus, with $u_t=\Delta_t-a$,
 \[
- -\partial_s u_s^{1-\theta}
- =(1-\theta)v_s^2/u_s^\theta\ge c\,v_s/H_s .
+ -\partial_t u_t^{1-\theta}
+ =(1-\theta)v_t^2/u_t^\theta\ge c\,v_t/H_t .
 \]
-Integrating bounds $\operatorname{arsinh}\|A_s\|_{\Hcal}$ since its
-derivative is at most $v_s/H_s$. This contradicts unboundedness and
+Integrating bounds $\operatorname{arsinh}\|A_t\|_{\Hcal}$ since its
+derivative is at most $v_t/H_t$. This contradicts unboundedness and
 proves that some stationary subsequence loses at least two directions.
 
 \emph{Capture.} Enlarge the image of the corresponding projector
@@ -287,7 +287,7 @@ leave it while decreasing the loss.
 \begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
 In every $d\ge2$ there is a smooth strongly convex quadratic
 with unique minimizer $I_d$ and a nonempty open set of
-$A_0\in\Hcal$ for which $\inf_{s\ge0}\Delta_s\ge1/2$ in the ODE.
+$A_0\in\Hcal$ for which $\inf_{t\ge0}\Delta_t\ge1/2$ in the ODE.
 The set has positive probability under every full-support law.
 \end{proposition}
 \begin{proof}

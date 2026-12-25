@@ -20,98 +20,98 @@ that the corresponding target block converges in these frames.
 \label{node:prop:moving-target}
 Assume $\mathcal C_{A_0}$ is a finite measure and that the component selected in
 Theorem~\ref{node:thm:rank-selection} has rank $r$, with $1\le r<d$.
-Put $q:=d-r$. For all sufficiently large $s$, there are $C^1$
-frames $\mathsf U_s,\mathsf V_s\in\SO(d)$ such that
+Put $q:=d-r$. For all sufficiently large $t$, there are $C^1$
+frames $\mathsf U_t,\mathsf V_t\in\SO(d)$ such that
 \begin{equation}\label{node:eq:moving-blocks}
- \widetilde P_s:=\mathsf U_s^\top P_s\mathsf V_s
- =\begin{pmatrix}D_s&0\\0&S_s\end{pmatrix},\qquad
- \widetilde T_s:=\mathsf U_s^\top T\mathsf V_s
- =\begin{pmatrix}T_{rr,s}&T_{rc,s}\\T_{cr,s}&T_{cc,s}\end{pmatrix},
+ \widetilde P_t:=\mathsf U_t^\top P_t\mathsf V_t
+ =\begin{pmatrix}D_t&0\\0&S_t\end{pmatrix},\qquad
+ \widetilde T_t:=\mathsf U_t^\top T\mathsf V_t
+ =\begin{pmatrix}T_{rr,t}&T_{rc,t}\\T_{cr,t}&T_{cc,t}\end{pmatrix},
 \end{equation}
-where $D_s\in\GL^+(r)$, $S_s\in\GL^+(q)$,
-$\sigma_{\min}(D_s)\ge\rho>0$, and
-$h_s:=\norm{S_s}_{\op}\to0$.
-The angular velocities $\Omega_{L,s}:=\mathsf U_s^\top\dot{\mathsf U}_s$
-and $\Omega_{R,s}:=\mathsf V_s^\top\dot{\mathsf V}_s$ have zero
-diagonal blocks. Writing $\zeta_s:=1+\log(\rho/h_s)$, with the
-initial time chosen so that $h_s\le\rho/2$, one has
+where $D_t\in\GL^+(r)$, $S_t\in\GL^+(q)$,
+$\sigma_{\min}(D_t)\ge\rho>0$, and
+$h_t:=\norm{S_t}_{\op}\to0$.
+The angular velocities $\Omega_{L,t}:=\mathsf U_t^\top\dot{\mathsf U}_t$
+and $\Omega_{R,t}:=\mathsf V_t^\top\dot{\mathsf V}_t$ have zero
+diagonal blocks. Writing $\zeta_t:=1+\log(\rho/h_t)$, with the
+initial time chosen so that $h_t\le\rho/2$, one has
 \begin{equation}\label{node:eq:moving-frame-bounds}
- \norm{\Omega_{L,s}}_{\F}+\norm{\Omega_{R,s}}_{\F}
- \le C\frac{v_s}{\sqrt{\zeta_s}},\qquad
- \norm{\dot T_{cc,s}}_{\F}+\norm{\dot T_{rr,s}}_{\F}
- \le C\frac{N(P_s)v_s}{\sqrt{\zeta_s}} .
+ \norm{\Omega_{L,t}}_{\F}+\norm{\Omega_{R,t}}_{\F}
+ \le C\frac{v_t}{\sqrt{\zeta_t}},\qquad
+ \norm{\dot T_{cc,t}}_{\F}+\norm{\dot T_{rr,t}}_{\F}
+ \le C\frac{N(P_t)v_t}{\sqrt{\zeta_t}} .
 \end{equation}
-In particular, $T_{cc,s}\to T_{cc,\infty}\in\GL^+(q)$, with singular values
+In particular, $T_{cc,t}\to T_{cc,\infty}\in\GL^+(q)$, with singular values
 equal to the missing target singular values, and
 \begin{equation}\label{node:eq:moving-target-tail}
- \int_s^\infty
- \bigl(\norm{\dot T_{cc,t}}_{\F}+\norm{\dot T_{rr,t}}_{\F}\bigr)\,\dd t
- \le C/(1+s).
+ \int_t^\infty
+ \bigl(\norm{\dot T_{cc,u}}_{\F}+\norm{\dot T_{rr,u}}_{\F}\bigr)\,\dd u
+ \le C/(1+t).
 \end{equation}
 No simple-spectrum assumption or convergence of the frames is required.
 \end{proposition}
 
 \begin{proof}
 The selected stationary component has $r$ positive singular values,
-uniformly bounded below by $\beta_1$. Its distance from $P_s$ tends
+uniformly bounded below by $\beta_1$. Its distance from $P_t$ tends
 to zero. Thus the retained and missing spectral subspaces are
-uniformly separated for large $s$; we may take $\rho=\beta_1/2$.
-Let $L_s,R_s$ be their retained orthogonal projectors on the left
+uniformly separated for large $t$; we may take $\rho=\beta_1/2$.
+Let $L_t,R_t$ be their retained orthogonal projectors on the left
 and right. Starting from an oriented singular-value decomposition,
 transport the frames by
-$\dot{\mathsf U}_s=[\dot L_s,L_s]\mathsf U_s$ and
-$\dot{\mathsf V}_s=[\dot R_s,R_s]\mathsf V_s$.
+$\dot{\mathsf U}_t=[\dot L_t,L_t]\mathsf U_t$ and
+$\dot{\mathsf V}_t=[\dot R_t,R_t]\mathsf V_t$.
 These skew generators intertwine the projectors, have zero
 diagonal blocks in the transported frames, and preserve determinant
-one. They give \eqref{node:eq:moving-blocks}. Initially $D_s,S_s$ have
+one. They give \eqref{node:eq:moving-blocks}. Initially $D_t,S_t$ have
 positive determinant; neither can become singular at a finite time.
 
-In these frames write $\widetilde E_s=\widetilde P_s-\widetilde T_s$,
+In these frames write $\widetilde E_t=\widetilde P_t-\widetilde T_t$,
 and let $\mathcal T$ consist of all matrices whose missing--missing
-block is zero. The residual $N(P_s)$ controls every active error:
+block is zero. The residual $N(P_t)$ controls every active error:
 \begin{equation}\label{node:eq:moving-active-error}
- \norm{\pi_{\mathcal T}\widetilde E_s}_{\F}\le C N(P_s).
+ \norm{\pi_{\mathcal T}\widetilde E_t}_{\F}\le C N(P_t).
 \end{equation}
-Indeed, $D_s^\top E_{rr}$ and $D_s^\top E_{rc}$ occur in
-$\widetilde P_s^\top\widetilde E_s$, and $E_{cr}D_s^\top$ occurs
-in $\widetilde E_s\widetilde P_s^\top$.
+Indeed, $D_t^\top E_{rr}$ and $D_t^\top E_{rc}$ occur in
+$\widetilde P_t^\top\widetilde E_t$, and $E_{cr}D_t^\top$ occurs
+in $\widetilde E_t\widetilde P_t^\top$.
 
-Let $\widetilde M_s$ be the endpoint metric in these frames, and
+Let $\widetilde M_t$ be the endpoint metric in these frames, and
 let $\mathcal X\subset\mathcal T$ contain just the two cross blocks.
 The balanced metric on $\mathcal X$ has coefficients
 $\mathsf L(a,b)$ with $\rho^2\le a\le\Lambda^2$ and
-$0<b\le h_s^2$. Since
-$\mathsf L(a,b)\le\Lambda^2/[2\log(\rho/h_s)]$,
+$0<b\le h_t^2$. Since
+$\mathsf L(a,b)\le\Lambda^2/[2\log(\rho/h_t)]$,
 metric comparison gives $M_{\mathcal X\mathcal X}\preceq
-C\zeta_s^{-1}I$.
+C\zeta_t^{-1}I$.
 For the raw endpoint velocity
-$W_s:=\mathsf U_s^\top\dot P_s\mathsf V_s=-\widetilde M_s\widetilde E_s$,
+$W_t:=\mathsf U_t^\top\dot P_t\mathsf V_t=-\widetilde M_t\widetilde E_t$,
 Cauchy--Schwarz in the metric yields
-$\norm{\pi_{\mathcal X}W_s}_{\F}\le C v_s/\sqrt{\zeta_s}$.
+$\norm{\pi_{\mathcal X}W_t}_{\F}\le C v_t/\sqrt{\zeta_t}$.
 Differentiating the left and right spectral projectors, whose
-spectral gaps are at least $\rho^2-h_s^2$, bounds both angular
-velocities by $C\norm{\pi_{\mathcal X}W_s}_{\F}$.
+spectral gaps are at least $\rho^2-h_t^2$, bounds both angular
+velocities by $C\norm{\pi_{\mathcal X}W_t}_{\F}$.
 For example the cross block of the derivative of
-$\widetilde P_s\widetilde P_s^\top$ before frame transport is
-$W_{cr,s}D_s^\top+S_sW_{rc,s}^\top$.
+$\widetilde P_t\widetilde P_t^\top$ before frame transport is
+$W_{cr,t}D_t^\top+S_tW_{rc,t}^\top$.
 
-Now $\dot{\widetilde T}_s=-\Omega_{L,s}\widetilde T_s+
-\widetilde T_s\Omega_{R,s}$. Its diagonal-block derivatives
-contain only angular cross blocks multiplied by $T_{rc,s}$ or
-$T_{cr,s}$. Equation~\eqref{node:eq:moving-active-error} proves
-\eqref{node:eq:moving-frame-bounds}. Since $N(P_s)\le C\sqrt{m_s}v_s$
-$m_s\le C\log(e+s)$, while $h_s^2\le\dist(P_s,\mathscr C)^2$
-gives $\zeta_s\ge c\log(e+s)$ by Theorem~\ref{node:thm:rank-selection}.
-Thus the tail is at most $C\int_s^\infty v_t^2\,\dd t=C u_s$,
+Now $\dot{\widetilde T}_t=-\Omega_{L,t}\widetilde T_t+
+\widetilde T_t\Omega_{R,t}$. Its diagonal-block derivatives
+contain only angular cross blocks multiplied by $T_{rc,t}$ or
+$T_{cr,t}$. Equation~\eqref{node:eq:moving-active-error} proves
+\eqref{node:eq:moving-frame-bounds}. Since $N(P_t)\le C\sqrt{m_t}v_t$
+$m_t\le C\log(e+t)$, while $h_t^2\le\dist(P_t,\mathscr C)^2$
+gives $\zeta_t\ge c\log(e+t)$ by Theorem~\ref{node:thm:rank-selection}.
+Thus the tail is at most $C\int_t^\infty v_u^2\,\dd u=C u_t$,
 proving \eqref{node:eq:moving-target-tail}.
 
 Thus both target diagonal blocks converge. Their cross blocks tend
-to zero, and $T_{rr,s}-D_s\to0$. The singular values of $D_s$
+to zero, and $T_{rr,t}-D_t\to0$. The singular values of $D_t$
 converge to the retained singular values of the selected component;
-those of $T_{cc,s}$ therefore converge to the complementary target
+those of $T_{cc,t}$ therefore converge to the complementary target
 singular values. In particular both limiting diagonal blocks are
-invertible. The first has positive determinant, since $\det D_s>0$;
-the identity $\det\widetilde T_s=\det T>0$ then gives
+invertible. The first has positive determinant, since $\det D_t>0$;
+the identity $\det\widetilde T_t=\det T>0$ then gives
 $\det T_{cc,\infty}>0$.
 \end{proof}
 
@@ -129,30 +129,30 @@ error in the equation for the collapsing scale.
 \begin{lemma}[A quantitative block-shear estimate]
 \label{node:lem:block-shear}
 Use the moving endpoint blocks of
-Proposition~\ref{node:prop:moving-target} and assume $h_s<e^{-1}$.
+Proposition~\ref{node:prop:moving-target} and assume $h_t<e^{-1}$.
 At each training time write the depth Gram matrix as
 \begin{equation}\label{node:eq:gram-shear}
- \widetilde G_s(t):=\mathsf V_s^\top G_s(t)\mathsf V_s
+ \widetilde G_t(s):=\mathsf V_t^\top G_t(s)\mathsf V_t
  =\begin{pmatrix}
- H_s&H_s\Theta_s\\
- \Theta_s^\top H_s&K_s+\Theta_s^\top H_s\Theta_s
+ H_t&H_t\Theta_t\\
+ \Theta_t^\top H_t&K_t+\Theta_t^\top H_t\Theta_t
  \end{pmatrix}.
 \end{equation}
-Here $H_s,K_s$ are positive definite and
-$\Theta_s(0)=\Theta_s(1)=0$;
-$K_s(0)=I_q$ and $K_s(1)=S_s^\top S_s$.
+Here $H_t,K_t$ are positive definite and
+$\Theta_t(0)=\Theta_t(1)=0$;
+$K_t(0)=I_q$ and $K_t(1)=S_t^\top S_t$.
 Define
 \[
- \lambda_s:=\log(1/h_s),\quad
- \varepsilon_s:=\sup_{0\le t\le1}
-       \norm{H_s^{1/2}\Theta_sK_s^{-1/2}}_{\F},\quad
- I_s:=\int_0^1\norm{H_s^{1/2}\Theta_sK_s^{-1/2}}_{\F}^2\,\dd t.
+ \lambda_t:=\log(1/h_t),\quad
+ \varepsilon_t:=\sup_{0\le s\le1}
+       \norm{H_t^{1/2}\Theta_tK_t^{-1/2}}_{\F},\quad
+ I_t:=\int_0^1\norm{H_t^{1/2}\Theta_tK_t^{-1/2}}_{\F}^2\,\dd s.
 \]
 Then
 \begin{equation}\label{node:eq:shear-estimates}
- \varepsilon_s\le\frac{C_{\mathrm{split}}}{\lambda_s},\qquad
- I_s\le\frac{C_{\mathrm{split}}^2}{\lambda_s^3},\qquad
- C_{\mathrm{split}}:=e^{4\eta_0}
+ \varepsilon_t\le\frac{C_{\mathrm{split}}}{\lambda_t},\qquad
+ I_t\le\frac{C_{\mathrm{split}}^2}{\lambda_t^3},\qquad
+ C_{\mathrm{split}}:=e^{4\chi_0}
  \frac{\max\{1,\Lambda^2\}}{\min\{1,\rho^2\}}
  |\mathcal C_{A_0}|((0,1)).
 \end{equation}
@@ -166,7 +166,7 @@ Theorem~\ref{node:prop:measure-gram-comparison}.
 \end{lemma}
 
 \begin{proof}
-Fix $s$ and omit it. All derivatives in this proof are in depth.
+Fix $t$ and omit it. All derivatives in this proof are in depth.
 Let $B(\Theta):=\left(\begin{smallmatrix}I_r&\Theta\\0&I_q\end{smallmatrix}\right)$,
 so $\widetilde G=B(\Theta)^\top\diag(H,K)B(\Theta)$.
 The affine-invariant kinetic energy decomposes exactly as
@@ -188,9 +188,9 @@ $\mu_0=|\mathcal C_{A_0}|$ by
 Theorem~\ref{node:prop:measure-gram-comparison}.
 Taking $V=\Theta$ therefore gives
 \begin{equation}\label{node:eq:shear-work}
- \int_0^1\norm{H^{1/2}\Theta'K^{-1/2}}_{\F}^2\,\dd t
+ \int_0^1\norm{H^{1/2}\Theta'K^{-1/2}}_{\F}^2\,\dd s
  \le\frac1{\sqrt2}\int_{(0,1)}
- \norm{H^{1/2}\Theta K^{-1/2}}_{\F}\,\mathrm d\mu_0(t).
+ \norm{H^{1/2}\Theta K^{-1/2}}_{\F}\,\mathrm d\mu_0(s).
 \end{equation}
 This identity remains valid with atoms in the depth law:
 $\widetilde G'$ is $BV$, its acceleration is a finite measure,
@@ -200,32 +200,32 @@ dimension, so their pairings against the measure converge.
 
 Gram comparison and monotonicity of Schur complements imply
 \[
- e^{-\eta_0}(D^\top D)^t\preceq H(t)
-       \preceq e^{\eta_0}(D^\top D)^t,\qquad
- e^{-\eta_0}(S^\top S)^t\preceq K(t)
-       \preceq e^{\eta_0}(S^\top S)^t.
+ e^{-\chi_0}(D^\top D)^s\preceq H(s)
+       \preceq e^{\chi_0}(D^\top D)^s,\qquad
+ e^{-\chi_0}(S^\top S)^s\preceq K(s)
+       \preceq e^{\chi_0}(S^\top S)^s.
 \]
 Diagonalize $S^\top S$ within its fixed input block, with
 eigenvalues $e^{-2\lambda_j}$, where $\lambda_j\ge\lambda$.
-Write $Y_j(t):=e^{\lambda_jt}\Theta_j(t)$ for the transformed
+Write $Y_j(s):=e^{\lambda_js}\Theta_j(s)$ for the transformed
 columns. Put
-$a_0:=e^{-2\eta_0}\min\{1,\rho^2\}$ and
-$b_0:=e^{2\eta_0}\max\{1,\Lambda^2\}$.
+$a_0:=e^{-2\chi_0}\min\{1,\rho^2\}$ and
+$b_0:=e^{2\chi_0}\max\{1,\Lambda^2\}$.
 The left side of \eqref{node:eq:shear-work} is at least
 $a_0\mathscr E$, where
 \[
  \mathscr E:=\sum_j\int_0^1
-       (\norm{Y_j'}^2+\lambda_j^2\norm{Y_j}^2)\,\dd t.
+       (\norm{Y_j'}^2+\lambda_j^2\norm{Y_j}^2)\,\dd s.
 \]
-Indeed, $e^{\lambda_jt}\Theta_j'=Y_j'-\lambda_jY_j$;
+Indeed, $e^{\lambda_js}\Theta_j'=Y_j'-\lambda_jY_j$;
 the cross term integrates to zero because $Y_j(0)=Y_j(1)=0$.
 The integrand on the right of \eqref{node:eq:shear-work} is at most
-$\sqrt{b_0}\norm{Y(t)}_{\F}$ against $\mu_0$.
+$\sqrt{b_0}\norm{Y(s)}_{\F}$ against $\mu_0$.
 Extending $Y$ by zero outside $[0,1]$ and integrating
-$\partial_t\norm Y_{\F}^2$ from both sides of any point gives
+$\partial_s\norm Y_{\F}^2$ from both sides of any point gives
 \[
- \sup_t\norm{Y(t)}_{\F}^2\le\frac{\mathscr E}{2\lambda},\qquad
- \int_0^1\norm{Y(t)}_{\F}^2\,\dd t\le\frac{\mathscr E}{\lambda^2}.
+ \sup_s\norm{Y(s)}_{\F}^2\le\frac{\mathscr E}{2\lambda},\qquad
+ \int_0^1\norm{Y(s)}_{\F}^2\,\dd s\le\frac{\mathscr E}{\lambda^2}.
 \]
 Consequently
 $\sqrt{\mathscr E}\le\sqrt{b_0}\mu_0((0,1))/(2a_0\sqrt\lambda)$.
@@ -235,7 +235,7 @@ now proves \eqref{node:eq:shear-estimates}, with room in both constants.
 The same calculation also retains the depth-energy bound
 \begin{equation}\label{node:eq:measure-shear-energy}
  \sum_j\int_0^1\bigl(\|Y_j'\|^2+\lambda_j^2\|Y_j\|^2\bigr)
-       \,\mathrm dt
+       \,\mathrm ds
  \le \frac{b_0\,\mu_0((0,1))^2}{4a_0^2\lambda}.
 \end{equation}
 Thus the weighted shear derivative is $O(\lambda^{-1/2})$
@@ -258,29 +258,29 @@ when differentiating the quotient.
 Assume $\mathcal C_{A_0}$ is a finite measure and that the stationary component
 selected in Theorem~\ref{node:thm:rank-selection} has rank
 $1\le r<d$ and loss $a=\Delta_\infty$.
-Put $q:=d-r$ and $u_s:=\Delta_s-a>0$.
+Put $q:=d-r$ and $u_t:=\Delta_t-a>0$.
 Use the parallel moving frames of
 Proposition~\ref{node:prop:moving-target}, and set
-$r_{c,s}:=(\det S_s)^{1/q}$ and
+$r_{c,t}:=(\det S_t)^{1/q}$ and
 $c_c:=(\det T_{cc,\infty})^{1/q}$.
 Then $q$ is even, and
 \begin{equation}\label{node:eq:regular-partial-profile}
- s r_{c,s}\longrightarrow c_c^{-1},\qquad
- sS_s\longrightarrow-T_{cc,\infty}^{-\top},\qquad
- s u_s\longrightarrow q.
+ t r_{c,t}\longrightarrow c_c^{-1},\qquad
+ tS_t\longrightarrow-T_{cc,\infty}^{-\top},\qquad
+ t u_t\longrightarrow q.
 \end{equation}
 In particular the missing block has bounded condition number,
-the missing clock $\tau_c(s)=\int_{s_0}^s r_{c,t}\,\dd t$ tends
-to infinity, and $m_s+\norm{A_s}_{\Hcal}=O(\log(e+s))$.
+the missing clock $\tau_c(t)=\int_{t_0}^t r_{c,v}\,\dd v$ tends
+to infinity, and $m_t+\norm{A_t}_{\Hcal}=O(\log(e+t))$.
 \end{theorem}
 
-For the proof write $\rho=r_{c,s}$, $Z=S/\rho$, $B=T_{cc,s}$,
-$B_\infty=T_{cc,\infty}$, and $\dd\tau=\rho\,\dd s$.
-We use a dot for physical time $s$ and a prime for $\tau$.
+For the proof write $\rho=r_{c,t}$, $Z=S/\rho$, $B=T_{cc,t}$,
+$B_\infty=T_{cc,\infty}$, and $\dd\tau=\rho\,\dd t$.
+We use a dot for physical time $t$ and a prime for $\tau$.
 Let $\Pi_c$ be the right missing projector in the original
 coordinates. Define two depth curves
 \[
- V(t):=-X_A(t)\Pi_c X_A(t)^{-1},\qquad U(t):=V(t)^\top.
+ V(s):=-X_A(s)\Pi_c X_A(s)^{-1},\qquad U(s):=V(s)^\top.
 \]
 The curve $V$ changes only the missing endpoint block. Its
 transpose $U$ is the gradient of $m_c:=-\log\det S=-q\log\rho$.
@@ -289,11 +289,11 @@ of $m_c$ is $-P^{-\top}\Pi_c$ by the separated singular groups.
 Apply \eqref{node:eq:gradient} to obtain $U$. In particular
 \begin{equation}\label{node:eq:projector-pair}
  \ip UV_{\Hcal}=q,\qquad
- \norm U_{\Hcal}^2=\norm V_{\Hcal}^2=q+I_s,\qquad
- \norm{U-V}_{\Hcal}^2=2I_s .
+ \norm U_{\Hcal}^2=\norm V_{\Hcal}^2=q+I_t,\qquad
+ \norm{U-V}_{\Hcal}^2=2I_t .
 \end{equation}
 The first identity is the trace of $V^2$ integrated in depth.
-For the second, the squared norm at depth $t$ is
+For the second, the squared norm at depth $s$ is
 $\tr[K^{-1}(K+\Theta^\top H\Theta)]$ by \eqref{node:eq:gram-shear}.
 
 \begin{lemma}[Dissipation after removing the volume velocity]
@@ -311,26 +311,26 @@ Let $\delta=\dist(P,\mathscr C)$. By \eqref{node:eq:gap-projection},
 \end{equation}
 Consequently $\dot m_c-u$ is integrable. Indeed $\delta^2$ is
 integrable by Theorem~\ref{node:thm:rank-selection}, and
-$\sqrt{I_s}v_s$ is integrable because
-$h_s\le\delta_s$ gives $I_s\le C\log^{-3}(e+s)$ by
-\eqref{node:eq:shear-estimates}, whereas $\int_t^{2t}v_s\,\dd s\le C$.
-Since $m_c\to\infty$, it follows that $\int^\infty u_s\,\dd s=\infty$.
+$\sqrt{I_t}v_t$ is integrable because
+$h_t\le\delta_t$ gives $I_t\le C\log^{-3}(e+t)$ by
+\eqref{node:eq:shear-estimates}, whereas $\int_{t_0}^{2t_0}v_t\,\dd t\le C$.
+Since $m_c\to\infty$, it follows that $\int^\infty u_t\,\dd t=\infty$.
 
 Complete the square using \eqref{node:eq:projector-pair}:
 \begin{equation}\label{node:eq:log-gap-square}
- \frac{\dd}{\dd s}\log f
+ \frac{\dd}{\dd t}\log f
  =-\frac{v^2}{u}+\frac{\dot m_c}{q}
  =-\frac{\norm Y_{\Hcal}^2}{u}
      +\frac{\ip Y{V-U}_{\Hcal}-\zeta}{q}.
 \end{equation}
 The right side is at most
-$-\norm Y_{\Hcal}^2/(2u)+C(uI_s+\delta^2)$.
-The error is integrable since $u_s=O(1/s)$.
+$-\norm Y_{\Hcal}^2/(2u)+C(uI_t+\delta^2)$.
+The error is integrable since $u_t=O(1/t)$.
 Subtracting the accumulated error leaves a nonincreasing
 function, so $f$ is bounded and converges, possibly to zero.
 Thus $\rho\ge c u$ and the new clock is infinite.
 Multiplying the inequality by $f$ and integrating gives
-$\int \norm Y_{\Hcal}^2/\rho\,\dd s=\int b^2\,\dd\tau<\infty$.
+$\int \norm Y_{\Hcal}^2/\rho\,\dd t=\int b^2\,\dd\tau<\infty$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:regular-partial}]
@@ -376,10 +376,10 @@ Taking determinants forces $q$ even and $f_\infty=qc_c$;
 the unique possible limit is $Z_-=-c_c B_\infty^{-\top}$.
 
 Finally let $R=\dot m_c-u\in L^1$. Then
-$\widetilde m=m_c+\int_s^\infty R_t\,\dd t$ satisfies
+$\widetilde m=m_c+\int_t^\infty R_v\,\dd v$ satisfies
 $\dot{\widetilde m}=u$ and
-$\partial_s e^{\widetilde m/q}=(f/q)e^{(\widetilde m-m_c)/q}\to c_c$.
-Thus $s\rho\to1/c_c$. Multiplying by $Z$ and $f$, respectively,
+$\partial_t e^{\widetilde m/q}=(f/q)e^{(\widetilde m-m_c)/q}\to c_c$.
+Thus $t\rho\to1/c_c$. Multiplying by $Z$ and $f$, respectively,
 gives the other two limits in \eqref{node:eq:regular-partial-profile}.
 \end{proof}
 
@@ -392,18 +392,18 @@ In the notation above,
 In particular the rescaled loss and radius satisfy
 \begin{equation}\label{node:eq:sharp-profile-rate}
  \begin{gathered}
- |su_s-q|+|c_c s\rho_s-1|\le C(\log s)^{-2},\\
- \int_s^\infty \left(|u_t-q/t|+|c_c\rho_t-1/t|\right)\,\dd t
- \le C(\log s)^{-2}.
+ |tu_t-q|+|c_c t\rho_t-1|\le C(\log t)^{-2},\\
+ \int_t^\infty \left(|u_v-q/v|+|c_c\rho_v-1/v|\right)\,\dd v
+ \le C(\log t)^{-2}.
  \end{gathered}
 \end{equation}
 \end{lemma}
 \begin{proof}
-Now $\tau\sim c_c^{-1}\log s$, $I_s=O((1+\tau)^{-3})$ and
+Now $\tau\sim c_c^{-1}\log t$, $I_t=O((1+\tau)^{-3})$ and
 $\rho+\norm{B-B_\infty}_{\F}\le C e^{-a\tau}$ for some $a>0$
 by \eqref{node:eq:moving-target-tail}. By the residual estimate,
 \[
- |\zeta|/\rho\le C\delta^2/\rho\le C m_s v_s^2/\rho
+ |\zeta|/\rho\le C\delta^2/\rho\le C m_t v_t^2/\rho
  \le C e^{-a'\tau}(1+b^2),\qquad 0<a'<a.
 \]
 Multiplying \eqref{node:eq:log-gap-square} by $f/\rho$ and using
@@ -411,7 +411,7 @@ Young's inequality therefore gives, for late times,
 \begin{equation}\label{node:eq:centered-tail-input}
  f'\le-\tfrac12 b^2+C(1+\tau)^{-3}.
 \end{equation}
-Here the mixed term is bounded by $Cb\sqrt{I_s}$.
+Here the mixed term is bounded by $Cb\sqrt{I_t}$.
 
 It remains to relate the height to this speed. From
 \eqref{node:eq:centered-shape},
@@ -435,16 +435,16 @@ The quadratic height bound above gives an $L^1(\dd\tau)$ tail
 of order $(1+\tau)^{-2}$ for $f-qc_c$. The same holds for
 $R/\rho=(\dot m_c-u)/\rho$: indeed
 \[
- |R|/\rho\le |\zeta|/\rho+\sqrt{2I_s}\,b+f I_s/q
+ |R|/\rho\le |\zeta|/\rho+\sqrt{2I_t}\,b+f I_t/q
 \]
 by \eqref{node:eq:projector-pair}, so use Cauchy--Schwarz and
 \eqref{node:eq:centered-tail}. Hence
-$\gamma:=(\log\rho)'+c_c=-(f-qc_c+R/\rho)/q$ has this
-integrable tail. The bounded function $y=s\rho$ solves
-$y'=1-c_c y+\gamma y$. Convolution of $\gamma y$ with the
+$\epsilon:=(\log\rho)'+c_c=-(f-qc_c+R/\rho)/q$ has this
+integrable tail. The bounded function $y=t\rho$ solves
+$y'=1-c_c y+\epsilon y$. Convolution of $\epsilon y$ with the
 decaying exponential bounds both $|y-1/c_c|$ and its $L^1$
 tail by $C(1+\tau)^{-2}$ (split at $\tau/2$).
-Use $su=yf$ and $\dd s/s=\dd\tau/y$, with $y$ bounded
+Use $tu=yf$ and $\dd t/t=\dd\tau/y$, with $y$ bounded
 away from zero, to conclude \eqref{node:eq:sharp-profile-rate}.
 \end{proof}
 
@@ -455,43 +455,43 @@ the change in volume. To analyze the evolution of the retained
 and cross blocks, we need bounds on their velocities in the
 original training time. We derive these bounds by eliminating
 the retained and cross components from the endpoint equation.
-From here on we reserve $r$ for the missing scale $r_{c,s}$.
+From here on we reserve $r$ for the missing scale $r_{c,t}$.
 
 In the moving frames of Proposition~\ref{node:prop:moving-target},
 let $\mathcal T$ consist of matrices with zero missing--missing
 block and identify $\mathcal N:=\mathcal T^\perp$
 with $\R^{q\times q}$. Write $M_{ab}$ for the blocks of
 \[
- \widetilde M_s(H):=\mathsf U_s^\top
- \mathcal M_{A_s}(\mathsf U_sH\mathsf V_s^\top)\mathsf V_s,
+ \widetilde M_t(H):=\mathsf U_t^\top
+ \mathcal M_{A_t}(\mathsf U_tH\mathsf V_t^\top)\mathsf V_t,
  \qquad
- \mathcal E_s:=M_{\mathcal N\mathcal N}
+ \mathcal E_t:=M_{\mathcal N\mathcal N}
  -M_{\mathcal N\mathcal T}M_{\mathcal T\mathcal T}^{-1}
   M_{\mathcal T\mathcal N}.
 \]
-Set $W_s:=\mathsf U_s^\top\dot P_s\mathsf V_s$ and
-$a_s:=\pi_{\mathcal T}W_s$, the \emph{raw} active velocity.
-Define $w_s^2:=\ip{a_s}{M_{\mathcal T\mathcal T}^{-1}a_s}$ and
-$\xi_s:=M_{\mathcal N\mathcal T}M_{\mathcal T\mathcal T}^{-1}a_s$.
+Set $W_t:=\mathsf U_t^\top\dot P_t\mathsf V_t$ and
+$a_t:=\pi_{\mathcal T}W_t$, the \emph{raw} active velocity.
+Define $w_t^2:=\ip{a_t}{M_{\mathcal T\mathcal T}^{-1}a_t}$ and
+$\xi_t:=M_{\mathcal N\mathcal T}M_{\mathcal T\mathcal T}^{-1}a_t$.
 Eliminating the active error from the two block equations for
-$W_s=-\widetilde M_s\widetilde E_s$ and completing the square gives
+$W_t=-\widetilde M_t\widetilde E_t$ and completing the square gives
 \begin{equation}\label{node:eq:physical-reduction}
- \dot S_s=-\mathcal E_s(S_s-T_{cc,s})+\xi_s,\qquad
- v_s^2=w_s^2+\ip{S_s-T_{cc,s}}{\mathcal E_s(S_s-T_{cc,s})}.
+ \dot S_t=-\mathcal E_t(S_t-T_{cc,t})+\xi_t,\qquad
+ v_t^2=w_t^2+\ip{S_t-T_{cc,t}}{\mathcal E_t(S_t-T_{cc,t})}.
 \end{equation}
 Here the diagonal blocks of the angular velocities vanish.
-The comparison \eqref{node:eq:metric-comparison} passes to $\mathcal E_s$
+The comparison \eqref{node:eq:metric-comparison} passes to $\mathcal E_t$
 by minimizing over the active block, since the balanced metric has
 no active--missing coupling.
 
 \begin{corollary}[Relative active energy]\label{node:prop:unweighted-active-energy}
 For $\upsilon=w/r$ in the missing clock,
 \begin{equation}\label{node:eq:unweighted-active-energy}
- \int_{\tau(s)}^\infty \upsilon^2\,\dd\tau
- =\int_s^\infty\frac{w_t^2}{r_t}\,\dd t
- \le C(\log s)^{-2}.
+ \int_{\tau(t)}^\infty \upsilon^2\,\dd\tau
+ =\int_t^\infty\frac{w_v^2}{r_v}\,\dd v
+ \le C(\log t)^{-2}.
 \end{equation}
-In particular $\int^\infty s w_s^2\,\dd s<\infty$.
+In particular $\int^\infty t w_t^2\,\dd t<\infty$.
 \end{corollary}
 \begin{proof}
 Let $J$ be the derivative $D\Phi(A)$ followed by rotation to the
@@ -502,64 +502,64 @@ $\dot A$ onto $(\ker J)^\perp$. But $V\in\ker J$ since
 $D\Phi(A)[V]=-P\Pi_c$. By \eqref{node:eq:projector-pair},
 \[
  w\le\norm{\dot A-(u/q)V}_{\Hcal}
- \le rb+(u/q)\sqrt{2I_s}.
+ \le rb+(u/q)\sqrt{2I_t}.
 \]
 Apply Lemma~\ref{node:lem:centered-tail} and use boundedness of
-$u/r$ and $I_s\le C(1+\tau)^{-3}$.
+$u/r$ and $I_t\le C(1+\tau)^{-3}$.
 \end{proof}
 
 For the depth profiles we also need the effect of this motion on
 the missing block. Introduce the metric obtained by using just
 the Schur Gram path $K$:
 \begin{equation}\label{node:eq:schur-gram-metric}
- \mathcal M_{c,s}(E):=
- \int_0^1 S_sK_s(t)^{-1}S_s^\top E K_s(t)\,\dd t.
+ \mathcal M_{c,t}(E):=
+ \int_0^1 S_tK_t(s)^{-1}S_t^\top E K_t(s)\,\dd s.
 \end{equation}
-Direct substitution gives $\mathcal M_{c,s}(S_s^{-\top})=S_s$.
+Direct substitution gives $\mathcal M_{c,t}(S_t^{-\top})=S_t$.
 The bounds on $K$ in Lemma~\ref{node:lem:block-shear} give the same
-$e^{\pm2\eta_0}$ comparison with $\Kcal_{S_s}$ as for the full metric.
+$e^{\pm2\chi_0}$ comparison with $\Kcal_{S_t}$ as for the full metric.
 
 \begin{proposition}[Averaged operator decoupling]
 \label{node:prop:averaged-decoupling}
 Under the assumptions of Theorem~\ref{node:thm:regular-partial}, there
 are constants $0<a\le b<\infty$ such that at all late times
 \begin{equation}\label{node:eq:averaged-decoupling}
- \norm{\mathcal E_s-\mathcal M_{c,s}}_{\op}
-       \le b r^2 I_s,\qquad
- \norm{\xi_s}_{\F}\le\sqrt{2b}\,r\sqrt{I_s}\,w_s,\qquad
- \norm{\mathcal E_s^{-1/2}\xi_s}_{\F}
-       \le C\sqrt{I_s}\,w_s.
+ \norm{\mathcal E_t-\mathcal M_{c,t}}_{\op}
+       \le b r^2 I_t,\qquad
+ \norm{\xi_t}_{\F}\le\sqrt{2b}\,r\sqrt{I_t}\,w_t,\qquad
+ \norm{\mathcal E_t^{-1/2}\xi_t}_{\F}
+       \le C\sqrt{I_t}\,w_t.
 \end{equation}
 Here operator norms act on Frobenius matrix space.
 \end{proposition}
 \begin{proof}
 Set $Z=S/r$. The matrices $Z,Z^{-1}$ are uniformly bounded.
 The Schur Gram comparison gives
-$K(t)=r^{2t}\overline K(t)$, with
-$\overline K(t),\overline K(t)^{-1}$ uniformly bounded. Consequently,
+$K(s)=r^{2s}\overline K(s)$, with
+$\overline K(s),\overline K(s)^{-1}$ uniformly bounded. Consequently,
 for the pointwise missing metric
-$\mathscr B_t(E)=SK(t)^{-1}S^\top E K(t)$,
+$\mathscr B_s(E)=SK(s)^{-1}S^\top E K(s)$,
 \[
- a r^2 I\preceq\mathscr B_t\preceq b r^2 I.
+ a r^2 I\preceq\mathscr B_s\preceq b r^2 I.
 \]
-Let $j(t):=\norm{H(t)^{1/2}\Theta(t)K(t)^{-1/2}}_{\F}^2$,
-so $\int_0^1j(t)\,\dd t=I_s$.
+Let $j(s):=\norm{H(s)^{1/2}\Theta(s)K(s)^{-1/2}}_{\F}^2$,
+so $\int_0^1j(s)\,\dd s=I_t$.
 At each depth the normal compression of the full metric
-$\mathscr M_t(E)=\widetilde P\widetilde G^{-1}\widetilde P^\top
+$\mathscr M_s(E)=\widetilde P\widetilde G^{-1}\widetilde P^\top
  E\widetilde G$ sends $E$ to
 $SK^{-1}S^\top E(K+\Theta^\top H\Theta)$. The normal compression
 of its inverse sends $E$ to
 $S^{-\top}(K+\Theta^\top H\Theta)S^{-1}E K^{-1}$.
-Since $\Theta^\top H\Theta\preceq j(t)K$, inversion of the
+Since $\Theta^\top H\Theta\preceq j(s)K$, inversion of the
 second compression gives
 \[
- \mathscr B_t\preceq(\mathscr M_t)_{\mathcal N\mathcal N}
-       \preceq(1+j(t))\mathscr B_t,\qquad
- \operatorname{Schur}(\mathscr M_t)
-       \succeq(1+j(t))^{-1}\mathscr B_t.
+ \mathscr B_s\preceq(\mathscr M_s)_{\mathcal N\mathcal N}
+       \preceq(1+j(s))\mathscr B_s,\qquad
+ \operatorname{Schur}(\mathscr M_s)
+       \succeq(1+j(s))^{-1}\mathscr B_s.
 \]
 Write $N=M_{\mathcal N\mathcal N}$ and
-$V:=\int_0^1j(t)\mathscr B_t\,\dd t\preceq b r^2 I_s I$.
+$V:=\int_0^1j(s)\mathscr B_s\,\dd s\preceq b r^2 I_t I$.
 The Schur complement of an integral dominates the integral of
 the Schur complements: minimizing over one common active block
 costs at least as much as separate pointwise minimizations. Hence
@@ -567,11 +567,11 @@ costs at least as much as separate pointwise minimizations. Hence
  0\preceq N-\mathcal M_c\preceq V,\qquad
  \mathcal M_c-V\preceq\mathcal E\preceq\mathcal M_c+V.
 \]
-Thus $\norm{\mathcal E-\mathcal M_c}_{\op}\le b r^2I_s$ and
-$0\preceq N-\mathcal E\preceq2b r^2I_s I$.
+Thus $\norm{\mathcal E-\mathcal M_c}_{\op}\le b r^2I_t$ and
+$0\preceq N-\mathcal E\preceq2b r^2I_t I$.
 Since $N-\mathcal E=M_{\mathcal N\mathcal T}
 M_{\mathcal T\mathcal T}^{-1}M_{\mathcal T\mathcal N}$,
-the definition of $w_s$ proves the bound on $\xi_s$.
-For large $s$, $I_s\to0$ and hence
+the definition of $w_t$ proves the bound on $\xi_t$.
+For large $t$, $I_t\to0$ and hence
 $\mathcal E\succeq(a/2)r^2I$. This proves the final bound.
 \end{proof}

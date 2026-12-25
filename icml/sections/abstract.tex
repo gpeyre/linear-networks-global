@@ -1,19 +1,20 @@
 We study how momentum and depth affect the convergence of
 linear network training. For two factors and a smooth
-Polyak--\L{}ojasiewicz (PL) predictor loss, heavy-ball flow
-from rest converges exponentially if the squared damping exceeds
-twice the initial loss gap divided by the effective imbalance.
-In rescaled time our bound recovers the gradient-flow exponent
-as damping increases. For linear residual networks we use
+Polyak--\L{}ojasiewicz (PL) predictor loss, we study heavy-ball
+flow with inverse damping $\eta$ and zero initial velocities.
+We prove exponential convergence if $2\eta^2$ times the initial
+loss gap is smaller than the effective imbalance. Our rate
+recovers the gradient-flow exponent as $\eta\to0$.
+For linear residual networks we use
 a common training time for every finite depth and the neural
 ODE. A predictor margin gives the same gradient-flow bound
 at all depths without requiring balance. With regular initial
 profiles and bounded predictor sublevels the same margin
-gives a rate uniform in depth at any fixed positive damping.
+gives a rate uniform in depth at any fixed $\eta>0$.
 
 For squared loss and a target of positive determinant,
 we prove a sharp energy threshold for the ODE with regular
-initial profiles. At any positive damping the initial energy
+initial profiles. For every $\eta>0$ the initial energy
 may be as large as half the sum of the two smallest squared
 target singular values. We then study random starts
 with no restriction on the initial loss. For analytic
@@ -21,7 +22,7 @@ monotone Gram losses in dimension two and radial PL losses
 in any dimension, a smooth Gaussian profile with full support
 in $L^2$ gives exponential convergence almost surely.
 One draw suffices for the ODE and all sufficiently deep
-networks. The result extends to heavy-ball flow at sufficiently
-large damping, with a threshold that may depend on the draw.
+networks. The result extends to heavy-ball flow for all sufficiently
+small $\eta$, with a threshold that may depend on the draw.
 A strongly convex quadratic example shows why PL alone
 cannot guarantee generic convergence.

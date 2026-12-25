@@ -32,22 +32,22 @@ Notation & Meaning & First reference\\
 \(\underline g,\overline\Delta,\overline B_0\)&Empirical support-gap lower bound, loss-gap and covariance-norm upper bounds&Eqs.~\eqref{eq:sampling-budgets}, \eqref{eq:sampling-event}\\
 \(X,Y,\imb\)&Normalized factors and Gram imbalance, $\imb=X^\top X-Y^\top Y$&Sections~\ref{sec:model}, \ref{sec:large-damping}\\
 \(\nu_u,\nu_v,h\)&Sublevel singular-value margins and improved conditioning bound&Eq.~\eqref{eq:margin-h}\\
-\(\tau_k,\eta,\tau_*\)&Factor step, descent tolerance and sufficient upper bound&Eqs.~\eqref{eq:gd-algorithm}, \eqref{eq:gd-step}\\
+\(\tau_k,\varepsilon,\tau_*\)&Factor step, descent tolerance and sufficient upper bound&Eqs.~\eqref{eq:gd-algorithm}, \eqref{eq:gd-step}\\
 \(K_0,e_*,R_*,K_*\)&Initial block size, gradient, length and size bounds&Eq.~\eqref{eq:gd-constants}\\
 \(x:=(u,v),y:=(p,q)\)&Phase position and velocity variables&Section~\ref{sec:momentum}\\
 \(\Phase,\Spos,\Xi,\Svel\)&Full phase moment and its position, mixed, velocity blocks&Eq.~\eqref{eq:phase}\\
-\(\gamma,\Jcan\)&Damping and canonical symplectic matrix&Eq.~\eqref{eq:finite-momentum}, Proposition~\ref{prop:phase-laws}\\
+\(\eta,\Jcan\)&Inverse damping (mass $\eta^2$) and canonical symplectic matrix&Eq.~\eqref{eq:finite-momentum}, Proposition~\ref{prop:phase-laws}\\
 \(\Mob_t,\Psi_t\)&Phase generator and characteristic matrix&Eq.~\eqref{eq:phase}; Proposition~\ref{prop:phase-laws}\\
-\(\omega,c,b,z,H\)&Imbalance drift, conditioning, length parameters and curvature bound&Theorem~\ref{thm:hb-high}\\
+\(\omega,c,b,z,H\)&Imbalance drift, conditioning, length parameters and curvature bound&Theorem~\ref{thm:hb-high}; Eq.~\eqref{eq:hb-curvature}\\
 \(D,Q\)&Velocity regression and residual covariance (Schur complement)&Eq.~\eqref{eq:regression}\\
 \(\mathcal{K},\cE\)&Kinetic and total mechanical excess energies; $\cE_t=\Delta_t+\mathcal{K}_t$&Section~\ref{sec:momentum}\\
-\(s,a_s,b_s,\rho_s,\lambda_s,\mathfrak S_s\)&Deformation budget, position tube, force bound, rate, certificate&Eq.~\eqref{eq:certificate}\\
-\(\sigma_{vu},\sigma_{qp}\)&White-position scale and matched per-coordinate velocity scale&Corollary~\ref{cor:two-scale-white-window}\\
-\(\varepsilon,\eta,q,\mathcal V\)&Momentum energy correction, Young parameter, equivalence constant, Lyapunov energy&Proposition~\ref{prop:tightened}\\
+\(\delta,a_\delta,b_\delta,\rho_\delta,\lambda_\delta,\mathfrak S_\delta\)&Deformation budget, position tube, force bound, rate, certificate&Eq.~\eqref{eq:certificate}\\
+\(\sigma_{vu},\sigma_{qp}\)&White position scale and root mean square per coordinate of $\eta\dot W_0$&Corollary~\ref{cor:two-scale-white-window}\\
+\(\varepsilon,\theta,q,\mathcal V\)&Momentum energy correction, Young parameter, equivalence constant, Lyapunov energy&Proposition~\ref{prop:tightened}\\
 \(\cN,\mathfrak C_0\)&Mean squared particle force and tightened initial energy prefactor&Lemma~\ref{lem:conditional}, Corollary~\ref{cor:tightened-bootstrap}\\
-\(s,t,N,\Hcal\)&Training time, depth coordinate, layer count and integrated weight space&Section~\ref{sec:resnets}\\
+\(t,s,N,\Hcal\)&Training time, depth coordinate, depth ($N=\infty$ for the ODE) and weight space&Sections~\ref{sec:model}, \ref{sec:resnets}\\
 \(U_k,A_k,\Phi_N\)&Layer map, trainable residual matrix $N(U_k-I_d)$, and finite endpoint&Section~\ref{sec:intro}; Eq.~\eqref{node:eq:stack}\\
-\(A_s,A_{s,k}\)&Weight profile at training time $s$ and its value on cell $k$&Section~\ref{sec:resnets}\\
+\(A_t(s),A_{t,k}\)&Residual matrix at training time $t$ and depth $s$, equal to $A_{t,k}$ on cell $k$ at finite depth&Section~\ref{sec:resnets}\\
 \(X_A,\Phi,Q_A\)&Forward solution, continuous endpoint and backward propagator&Section~\ref{sec:resnets}\\
 \(\Gcal_{N,A},E\)&Endpoint adjoint in the depth metric and endpoint gradient&Eq.~\eqref{node:eq:training}\\
 \(B,q_N(B)\)&Path bound and lower bound on transmission of gradients&Theorem~\ref{thm:resnet-conditional}\\
@@ -55,7 +55,7 @@ Notation & Meaning & First reference\\
 \(c,M\)&Predictor margin and uniform weight bound&Theorem~\ref{thm:resnet-margin}\\
 \(p_N,\lambda_N\)&Imbalance penalty and loss exponent&Eq.~\eqref{eq:resnet-imbalance}\\
 \(\mathcal C_A\)&Continuous depth law corresponding to the adjacent Gram differences&Eq.~\eqref{node:eq:depth-law}\\
-\(B_*,\eta,N_0\)&ODE path bound, initial norm discrepancy and sufficient depth&Theorem~\ref{node:thm:finite-transfer}\\
+\(B_*,\xi,N_0\)&ODE path bound, initial norm discrepancy and sufficient depth&Theorem~\ref{node:thm:finite-transfer}\\
 \(R,h,c_-,c_+\)&Prediction error, Gram loss function and its two slope bounds&Def.~\ref{node:def:gram}\\
 \(f(n)\)&Loss gap after projection onto the hyperplane normal to $n$&Eq.~\eqref{node:eq:sphere-loss}\\
 \(C(P),C_x\)&Error-dependent gradient factor and input second moment&Eq.~\eqref{node:eq:gram-gradient}; Section~\ref{node:sec:main}\\
@@ -63,7 +63,7 @@ Notation & Meaning & First reference\\
 \(a_2\)&Minimum loss gap after projecting away two output directions&Theorem~\ref{thm:rhb-capture}\\
 \(K,q,C,H_C\)&Depth-law budget, gradient lower bound, propagation and curvature bounds&Theorem~\ref{thm:rhb}\\
 \(r,\varphi,a(r)\)&Distance to the target, radial loss gap and relative training speed&Eqs.~\eqref{node:eq:radial}, \eqref{node:eq:radial-clock}\\
-\(T,\lambda,W_s^{(N)}\)&Reachable target, common loss exponent and weight update error&Section~\ref{node:sec:main}\\
+\(T,\lambda,W_t^{(N)}\)&Reachable target, common loss exponent and weight update error&Section~\ref{node:sec:main}\\
 \(\mathfrak o(J),\xi_A\)&Matrix Lie algebra and infinitesimal congruence field&Appendix~\ref{app:law-counting}\\
 \bottomrule
 \end{longtable}

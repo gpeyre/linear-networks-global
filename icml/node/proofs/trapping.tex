@@ -49,9 +49,9 @@ coordinate has norm $(\norm{x_-}^2+a\norm z^2)^{1/2}$.
 \begin{proof}
 Let $(x,z)$ now denote the difference of two trapped solutions.
 Average their Jacobian on the straight segment between them,
-which lies in the stated domain. With subscripts $t$ for points
+which lies in the stated domain. With subscripts $u$ for points
 on this segment, put
-$\mathcal E=\int_0^1\ip{Jx}{M_tJx}\,\dd t\ge m\norm x^2$,
+$\mathcal E=\int_0^1\ip{Jx}{M_uJx}\,\dd u\ge m\norm x^2$,
 $N_a=\norm x^2+a\norm z^2$, and
 $V=\ip x{Jx}-a\norm z^2$.
 The bounds before averaging imply, by Cauchy--Schwarz,
@@ -107,9 +107,9 @@ slow equation.
 
 In this subsection write $K=\widehat K$ and define the depth kernels
 \[
- (\mathcal V_\lambda^-f)(t)=\int_0^t e^{-\lambda(t-u)}f(u)\,\dd u,
+ (\mathcal V_\lambda^-f)(s)=\int_0^s e^{-\lambda(s-u)}f(u)\,\dd u,
  \qquad
- (\mathcal V_\lambda^+f)(t)=\int_t^1 e^{-\lambda(u-t)}f(u)\,\dd u .
+ (\mathcal V_\lambda^+f)(s)=\int_s^1 e^{-\lambda(u-s)}f(u)\,\dd u .
 \]
 Both have $L^2\to L^2$ norm at most $\lambda^{-1}$,
 $L^2\to L^\infty$ norm at most $(2\lambda)^{-1/2}$,
@@ -120,13 +120,13 @@ In particular no differentiation of a rough input path is needed.
 \begin{lemma}[Exact cancellation in the shear velocity]
 \label{node:lem:shear-slow-cancellation}
 Suppose that the active endpoint velocity vanishes. Put
-$Y=XVR_t^{-1}$, $h=\dot A/r$, $\mathcal B=Y^{-1}hY$,
+$Y=XVR_s^{-1}$, $h=\dot A/r$, $\mathcal B=Y^{-1}hY$,
 $a=\dot\lambda/r$, and $W=Y^{-1}\dot Y/r$.
 In the instantaneously fixed endpoint frames,
 \begin{equation}\label{node:eq:slow-depth-connection}
  \begin{aligned}
- W_{rr}(t)&=\int_0^t\mathcal B_{rr}(u)\,\dd u,&
- W_{cc}(t)&=\int_0^t\mathcal B_{cc}(u)\,\dd u+atI_q,\\
+ W_{rr}(s)&=\int_0^s\mathcal B_{rr}(u)\,\dd u,&
+ W_{cc}(s)&=\int_0^s\mathcal B_{cc}(u)\,\dd u+asI_q,\\
  W_{rc}&=-\mathcal V_\lambda^+\mathcal B_{rc},&
  W_{cr}&=\mathcal V_\lambda^-\mathcal B_{cr},&
  a&=-\frac1q\tr\int_0^1\mathcal B_{cc}(u)\,\dd u .
@@ -141,15 +141,15 @@ The normalized Schur velocities are exactly
                             K(W_{cc}-W_{cr}\Xi),\\
  \Xi_\theta&=W_{rc}+\Xi W_{cc}-W_{rr}\Xi-\Xi W_{cr}\Xi
                                       +H^{-1}W_{cr}^\top K,\\
- \zeta_\theta&=(\partial_t-\lambda)\Xi_\theta-a\Xi,
+ \zeta_\theta&=(\partial_s-\lambda)\Xi_\theta-a\Xi,
  \qquad Z_\theta=ZW_{cc}(1).
  \end{aligned}
 \end{equation}
 For the comparison middle factor
 \begin{equation}\label{node:eq:ideal-slow-middle}
- \mathcal B^0(t)=
- \begin{pmatrix}0&-\Xi(t)D_c(t)\\0&D_c(t)\end{pmatrix},
- \quad D_c(t)=K(t)^{-1}C K(t),\quad
+ \mathcal B^0(s)=
+ \begin{pmatrix}0&-\Xi(s)D_c(s)\\0&D_c(s)\end{pmatrix},
+ \quad D_c(s)=K(s)^{-1}C K(s),\quad
  C=Z^\top(T_{cc}-rZ),
 \end{equation}
 these formulas give
@@ -158,7 +158,7 @@ $K_\theta^0=W_c^\top K+KW_c$,
 $Z_\theta^0=ZW_c(1)$ and
 \begin{equation}\label{node:eq:ideal-shear-velocity}
  \zeta_\theta^0=\zeta W_c,\qquad
- W_c(t)=\int_0^tD_c(u)\,\dd u+a_0tI_q,\qquad
+ W_c(s)=\int_0^sD_c(u)\,\dd u+a_0sI_q,\qquad
  a_0=-\tr C/q.
 \end{equation}
 The comparison need not itself satisfy all endpoint compatibility
@@ -177,8 +177,8 @@ gives \eqref{node:eq:slow-schur-velocities}.
 For \eqref{node:eq:ideal-slow-middle}, $W_{rr}=W_{cr}=0$ and
 $W_{rc}=\mathcal V_\lambda^+(\Xi D_c)$.
 Consequently
-$(\partial_t-\lambda)W_{rc}=-\Xi D_c$ and
-$(\partial_t-\lambda)(\Xi W_c)
+$(\partial_s-\lambda)W_{rc}=-\Xi D_c$ and
+$(\partial_s-\lambda)(\Xi W_c)
 =\zeta W_c+\Xi(D_c+a_0I)$.
 The last term $-a_0\Xi$ in the shear equation cancels the
 remaining radial term. This proves \eqref{node:eq:ideal-shear-velocity}.
@@ -193,7 +193,7 @@ from $\mathcal B$ to the profile velocities in
 $H^1\times H^1\times L^2$, uniformly in $\lambda$.
 Its first derivatives in the profile variables have the same
 property. For example
-$(\partial_t-\lambda)\mathcal V_\lambda^-f
+$(\partial_s-\lambda)\mathcal V_\lambda^-f
 =f-2\lambda\mathcal V_\lambda^-f$ is uniformly bounded in $L^2$.
 When a depth derivative hits $H^{-1}$ or $K$, its $L^2$ norm
 is multiplied by the $L^\infty$ bound on a Volterra integral.
@@ -277,7 +277,7 @@ differs in $C^1_z$ from the ideal slow field with
 $\vartheta_\theta=0$ by at most
 \begin{equation}\label{node:eq:cluster-slow-comparison}
  C\bigl(\lambda^{-1/2}+r\lambda^N\bigr),
- \qquad \dd\theta=r\,\dd s .
+ \qquad \dd\theta=r\,\dd t .
 \end{equation}
 The clock speed satisfies the same comparison and is positive
 near $Z_-$ for large $\lambda$. The conclusion also holds in
@@ -335,8 +335,8 @@ The energy chart and the endpoint kernels give
 For clarity, the retained--retained pairing contains two
 factors $\Xi$, so it is bounded by
 $C\|\Xi\|_{L^2}^2$. A mixed pairing contains one factor
-$\Xi$ and either $e^{-\lambda t}$ or
-$e^{-\lambda(1-t)}$, so it is bounded by
+$\Xi$ and either $e^{-\lambda s}$ or
+$e^{-\lambda(1-s)}$, so it is bounded by
 $C\lambda^{-1/2}\|\Xi\|_{L^2}$.
 First profile or component derivatives retain these factors:
 differentiate the finite matrix multipliers and the inverse
@@ -345,7 +345,7 @@ This proves \eqref{node:eq:unscaled-normal-pairing}; substitution
 of $x_*$ adds only $Cr\lambda^N$.
 
 The row map $\mathscr B$ has bounded $C^1_z$ norm, because its
-control kernels contain only $1,r^t,r^{1-t}$ times bounded
+control kernels contain only $1,r^s,r^{1-s}$ times bounded
 profile multipliers and $L$ has bounded derivatives.
 Hence $\|\mathscr B^\dagger\|\le C\sqrt\lambda$ and
 $\|D_z\mathscr B^\dagger\|\le C\lambda$.
@@ -387,10 +387,10 @@ The map from these coefficients to diagonal $H^1$ velocities
 and energy-shear $L^2$ velocity has norm at most $C\sqrt\lambda$.
 For the potentially largest shear term this is the exact bound
 \[
- \|(\partial_t-\lambda)e^{-\lambda t}B\|_{L^2}
+ \|(\partial_s-\lambda)e^{-\lambda s}B\|_{L^2}
        \le\sqrt{2\lambda}\,\|B\|,
  \qquad
- (\partial_t-\lambda)e^{-\lambda(1-t)}B=0 .
+ (\partial_s-\lambda)e^{-\lambda(1-s)}B=0 .
 \]
 Products with the $H^1$ profile coefficients have the same
 bound; the terms containing $\Xi$ are controlled by
@@ -409,7 +409,7 @@ The ideal shear velocity must also be projected onto
 $\mathscr Z_\lambda$. Its perpendicular component is
 $O_{C^1_z}(\lambda^{-1})$: pair $\zeta W_c$ with the normalized
 kernel $h_\lambda$, use $W_c(0)=0$, and
-$\|t h_\lambda\|_{L^2}\le C/\lambda$.
+$\|s h_\lambda\|_{L^2}\le C/\lambda$.
 The isometric trivialization costs $O(\lambda^{-1})$ as well.
 Endpoint-constrained diagonal coordinates add only
 $O_{C^1_z}(r\lambda^N)$ by the implicit derivative bounds
@@ -659,11 +659,11 @@ training time. Choose smooth local frames in
 $P=U\diag(D,rZ)V^\top$, with $D$ uniformly invertible and
 $\det Z=1$. Write $\Omega_U=U^\top\dot U$,
 $\Omega_V=V^\top\dot V$, $\Pi_c=\diag(0,I_q)$, and
-$R_t=\diag(I_k,r^tI_q)$. Unlike
+$R_s=\diag(I_k,r^sI_q)$. Unlike
 Lemma~\ref{node:lem:shear-slow-cancellation}, do not divide velocities
 by $r$. Define
 \[
- Y=XVR_t^{-1},\quad \mathcal M=Y^\top Y,\quad
+ Y=XVR_s^{-1},\quad \mathcal M=Y^\top Y,\quad
  b=Y^{-1}\dot A\,Y,\quad
  w=Y^{-1}\dot Y,\quad a=\dot\lambda .
 \]
@@ -678,33 +678,33 @@ every state of the chart:
  \begin{aligned}
  b&=-\mathcal M^{-1}
  \begin{pmatrix}
- D^\top\widehat E_{rr}&r^tD^\top\widehat E_{rc}\\
- r^{1-t}Z^\top\widehat E_{cr}&rZ^\top\widehat E_{cc}
+ D^\top\widehat E_{rr}&r^sD^\top\widehat E_{rc}\\
+ r^{1-s}Z^\top\widehat E_{cr}&rZ^\top\widehat E_{cc}
  \end{pmatrix}\mathcal M,\\
- a&=-\frac1q\tr\int_0^1 b_{cc}(t)\,\dd t .
+ a&=-\frac1q\tr\int_0^1 b_{cc}(s)\,\dd s .
  \end{aligned}
 \end{equation}
 The endpoint velocity $F_P:=U^\top\dot P V$ is
 \begin{equation}\label{node:eq:endpoint-physical-jets}
  F_P=
  \begin{pmatrix}
- D\int b_{rr}&D\int r^t b_{rc}\\
- Z\int r^{1-t}b_{cr}&rZ\int b_{cc}
+ D\int b_{rr}&D\int r^s b_{rc}\\
+ Z\int r^{1-s}b_{cr}&rZ\int b_{cc}
  \end{pmatrix},
 \end{equation}
 where all integrals are over $[0,1]$. The normalized connection is
 \begin{equation}\label{node:eq:full-moving-depth-connection}
  \begin{aligned}
- w_{rr}(t)&=(\Omega_V)_{rr}+\int_0^t b_{rr},\\
- w_{cc}(t)&=(\Omega_V)_{cc}+\int_0^t b_{cc}+atI_q,\\
- w_{rc}(t)&=e^{-\lambda(1-t)}D^{-1}(\Omega_U)_{rc}Z
-                      -\mathcal V_\lambda^+b_{rc}(t),\\
- w_{cr}(t)&=e^{-\lambda t}(\Omega_V)_{cr}
-                      +\mathcal V_\lambda^-b_{cr}(t).
+ w_{rr}(s)&=(\Omega_V)_{rr}+\int_0^s b_{rr},\\
+ w_{cc}(s)&=(\Omega_V)_{cc}+\int_0^s b_{cc}+asI_q,\\
+ w_{rc}(s)&=e^{-\lambda(1-s)}D^{-1}(\Omega_U)_{rc}Z
+                      -\mathcal V_\lambda^+b_{rc}(s),\\
+ w_{cr}(s)&=e^{-\lambda s}(\Omega_V)_{cr}
+                      +\mathcal V_\lambda^-b_{cr}(s).
  \end{aligned}
 \end{equation}
 The profile equations are \eqref{node:eq:slow-schur-velocities} with
-$(W,a,\partial_\theta)$ replaced by $(w,a,\partial_s)$, except that
+$(W,a,\partial_\theta)$ replaced by $(w,a,\partial_t)$, except that
 \begin{equation}\label{node:eq:moving-shape-velocity}
  \dot Z=Zw_{cc}(1)-(\Omega_U)_{cc}Z .
 \end{equation}
@@ -715,7 +715,7 @@ fixed finite order. The constants and polynomial powers may
 depend on that order and on the profile chart, but not on $\lambda$.
 \end{lemma}
 \begin{proof}
-Substitute $X=YR_tV^\top$ in
+Substitute $X=YR_sV^\top$ in
 $\dot A=-X^{-\top}P^\top(P-T)X^\top$ to obtain the first
 formula. Integration of
 $\dot P=P\int X^{-1}\dot A X$ gives
@@ -755,7 +755,7 @@ The apparent $1/r$ in the shape velocity has already canceled
 in \eqref{node:eq:endpoint-physical-jets}.
 
 In \eqref{node:eq:physical-middle-jet}, the only explicit depth
-factors are $r^t$, $r^{1-t}$ and $r$. Their $\lambda$
+factors are $r^s$, $r^{1-s}$ and $r$. Their $\lambda$
 derivatives are uniformly bounded at every fixed order.
 Multiplication and inversion of the positive $H^1$ profiles
 are smooth with bounded derivatives on smaller bounded charts.

@@ -13,7 +13,7 @@ A perturbation $H$ changes the finite product by
 $N^{-1}\sum_{k=1}^N U_{>k}H_kU_{<k}$. The factor $N^{-1}$ is
 absorbed by the step-space inner product when taking the adjoint.
 At continuous depth, variation of constants gives
-$D\Phi(A)[H]=\int_0^1 Q_A(t)H(t)X_A(t)\,\dd t$.
+$D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s$.
 This proves both update formulas and the energy identity
 \eqref{node:eq:training}. Both vector fields are locally Lipschitz.
 At finite depth this follows from the product rule and $L$-smoothness.
@@ -22,10 +22,10 @@ operator norm at most $e^M$. Variation of constants bounds the
 difference between propagators for $A$ and $\widetilde A$ on any
 depth interval by $e^{2M}\|A-\widetilde A\|_{\Hcal}$. Applying this
 to both factors of the adjoint and using $L$-smoothness gives the claim.
-For $s\ge u$ in the existence interval,
+For $t\ge u$ in the existence interval,
 \[
- \|A_s-A_u\|_{\Hcal}^2\le(s-u)\int_u^s\|\partial_v A_v\|_{\Hcal}^2\,\dd v
- \le(s-u)\Delta_0 .
+ \|A_t-A_u\|_{\Hcal}^2\le(t-u)\int_u^t\|\partial_v A_v\|_{\Hcal}^2\,\dd v
+ \le(t-u)\Delta_0 .
 \]
 Thus at any finite maximal time the solution would have a strong
 limit from which it continues. This proves global existence without
@@ -45,19 +45,19 @@ We used $1+x\le e^x$ and $\prod_j(1-y_j)\ge1-\sum_j y_j$
 for $y_j\in[0,1]$. If every layer instead has norm at most $b<N$,
 the first product gives $q=(1-b/N)^{N-1}$, with $q=1$
 at depth one. At continuous depth, the two inverse propagator
-norms have product at most $\exp(\int_0^1\|A(t)\|_{\op}\,\dd t)$
+norms have product at most $\exp(\int_0^1\|A(s)\|_{\op}\,\dd s)$
 by Gronwall on the two disjoint intervals. This also shows that
 the ODE rate alone needs only a bound on this integral.
 
 Write $q$ for the relevant positive lower bound. On every interval
-where it holds, the speed $v_s=\|\partial_s A_s\|_{\Hcal}$ satisfies
-$v_s^2=-\partial_s\Delta_s\ge2\kappa q^2\Delta_s$. This proves
+where it holds, the speed $v_t=\|\partial_t A_t\|_{\Hcal}$ satisfies
+$v_t^2=-\partial_t\Delta_t\ge2\kappa q^2\Delta_t$. This proves
 \eqref{eq:resnet-rate} under the global path bound. Integrating
-$-\partial_s\sqrt{\Delta_s}\ge q\sqrt{\kappa/2}\,v_s$ up to any
-time $u\ge s$ in the interval gives
+$-\partial_t\sqrt{\Delta_t}\ge q\sqrt{\kappa/2}\,v_t$ up to any
+time $u\ge t$ in the interval gives
 \begin{equation}\label{eq:resnet-length}
- \|A_u-A_s\|_{\Hcal}\le\int_s^u v_\tau\,\dd\tau
- \le q^{-1}\sqrt{2\Delta_s/\kappa}.
+ \|A_u-A_t\|_{\Hcal}\le\int_t^u v_\tau\,\dd\tau
+ \le q^{-1}\sqrt{2\Delta_t/\kappa}.
 \end{equation}
 At zero loss gap the gradient vanishes and the flow stops.
 Under the global bound, the weights therefore have a strong limit,
@@ -67,20 +67,20 @@ a first subsequent time at which the norm reaches $B$.
 \end{proof}
 
 \paragraph{A sharper small-loss test.}
-To prove \eqref{eq:resnet-budget}, set $a_s:=\|A_s\|_{\Hcal}$.
-On any interval with $a_s\le B$ and $N>B^2$, apply the pointwise
-gradient bound with $a_s$ in place of $B$. Almost everywhere,
+To prove \eqref{eq:resnet-budget}, set $a_t:=\|A_t\|_{\Hcal}$.
+On any interval with $a_t\le B$ and $N>B^2$, apply the pointwise
+gradient bound with $a_t$ in place of $B$. Almost everywhere,
 \[
- -\partial_s\sqrt{2\Delta_s/\kappa}
- \ge q_N(a_s)\|\partial_s A_s\|_{\Hcal}
- \ge q_N(a_s)\partial_s a_s .
+ -\partial_t\sqrt{2\Delta_t/\kappa}
+ \ge q_N(a_t)\|\partial_t A_t\|_{\Hcal}
+ \ge q_N(a_t)\partial_t a_t .
 \]
 This holds also after the loss reaches its minimum because the
 flow then stops. Integrating gives
-$\int_{a_0}^{a_s}q_N(v)\,\dd v\le\sqrt{2\Delta_0/\kappa}$,
+$\int_{a_0}^{a_t}q_N(v)\,\dd v\le\sqrt{2\Delta_0/\kappa}$,
 which excludes a first hit of $B$ under \eqref{eq:resnet-budget}.
 At continuous depth this reads
-$e^{-a_s}\ge e^{-a_0}-\sqrt{2\Delta_0/\kappa}$, giving the stated
+$e^{-a_t}\ge e^{-a_0}-\sqrt{2\Delta_0/\kappa}$, giving the stated
 rate whenever the right side is positive.
 At $a_0=0$ and $B=1$, the integral for $N\ge2$ is at least
 $\int_0^1 e^{-v}(1-v^2/2)\,\dd v=3/(2e)$ and
@@ -107,7 +107,7 @@ from Lemma~\ref{node:lem:mesh-consistency}.
 \begin{proposition}[Sharp radius at fixed depth]
 \label{node:prop:sharp-depth}
 Fix $2\le N<\infty$ under Assumption~\ref{ass:loss}. If
-$\sup_s\|A_s\|_{\Hcal}\le B$ with $B^2<2N$, the conclusions of
+$\sup_t\|A_t\|_{\Hcal}\le B$ with $B^2<2N$, the conclusions of
 Theorem~\ref{thm:resnet-conditional} hold with the positive factor
 \[
  q=\frac{e^{-B}}{\sqrt N}\left(1-\frac{B^2}{2N}\right)^2 .
@@ -150,7 +150,7 @@ case we will use in the analysis of rank loss.
 
 \begin{lemma}[Endpoint residuals from backpropagation]\label{node:lem:two-sided}
 For $P=\Phi_N(A)$ at any depth, $F=\Gcal_{N,A} E$ and
-$a^2=\int_0^1\|A(t)\|_{\op}^2\,\dd t$, one has
+$a^2=\int_0^1\|A(s)\|_{\op}^2\,\dd s$, one has
 \begin{equation}\label{node:eq:two-sided}
  2\sigma_{\min}(P)\|E\|_{\F}
  \le\|P^\top E\|_{\F}+\|EP^\top\|_{\F}
@@ -175,27 +175,27 @@ $\|B_{k-1}\|_{\F}+\|B_k\|_{\F}\le
 \]
 Average over $k$ and use Cauchy--Schwarz. In the ODE,
 $F(0)=P^\top E$, $F(1)=EP^\top$ and
-$F'=FA^\top-A^\top F$ almost everywhere. For every $t$,
+$F'=FA^\top-A^\top F$ almost everywhere. For every $s$,
 \[
  \|F(0)\|_{\F}+\|F(1)\|_{\F}\le
- 2\|F(t)\|_{\F}+2\int_0^1\|A(u)\|_{\op}\|F(u)\|_{\F}\,\dd u .
+ 2\|F(s)\|_{\F}+2\int_0^1\|A(u)\|_{\op}\|F(u)\|_{\F}\,\dd u .
 \]
-Integrate in $t$. This argument works for any $H^1$ solution of
+Integrate in $s$. This argument works for any $H^1$ solution of
 the commutator equation, including $F$ shifted by a constant
 scalar matrix. The first inequality is immediate.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:resnet-margin}]
 In fact it suffices that the margin hold on the trajectory.
-Take $a_s$ to be either the norm in Lemma~\ref{node:lem:two-sided}
-or the larger $\|A_s\|_{\Hcal}$. Both are $1$-Lipschitz in $A$.
-While $\Delta_s>0$, put $v_s=\|\dot A_s\|_{\Hcal}$.
-Then $(1+a_s)v_s\ge c\sqrt{2\kappa\Delta_s}$, hence
+Take $a_t$ to be either the norm in Lemma~\ref{node:lem:two-sided}
+or the larger $\|A_t\|_{\Hcal}$. Both are $1$-Lipschitz in $A$.
+While $\Delta_t>0$, put $v_t=\|\dot A_t\|_{\Hcal}$.
+Then $(1+a_t)v_t\ge c\sqrt{2\kappa\Delta_t}$, hence
 \[
- \log\frac{1+a_s}{1+a_0}
- \le\int_0^s\frac{v_u}{1+a_u}\,\dd u
- \le\int_0^s\frac{-\dot\Delta_u}{c\sqrt{2\kappa\Delta_u}}\,\dd u
- =\frac{\sqrt{2/\kappa}}{c}(\sqrt{\Delta_0}-\sqrt{\Delta_s}).
+ \log\frac{1+a_t}{1+a_0}
+ \le\int_0^t\frac{v_u}{1+a_u}\,\dd u
+ \le\int_0^t\frac{-\dot\Delta_u}{c\sqrt{2\kappa\Delta_u}}\,\dd u
+ =\frac{\sqrt{2/\kappa}}{c}(\sqrt{\Delta_0}-\sqrt{\Delta_t}).
 \]
 At zero gap training stops. With $M$ computed using the chosen
 $a_0$, the gradient bound now holds with $q=c/M$.
@@ -218,7 +218,7 @@ positive diagonal $S$: start with an SVD of $U_1$ and use
 $U_{k+1}^\top U_{k+1}=O_k S^2 O_k^\top$ inductively.
 Thus $P=O_N S^N O_0^\top$, and the endpoint velocity is
 \begin{equation}\label{eq:resnet-balanced-metric}
- \partial_s P=-\frac1N\sum_{k=1}^N
+ \partial_t P=-\frac1N\sum_{k=1}^N
  (PP^\top)^{(N-k)/N} E (P^\top P)^{(k-1)/N}.
 \end{equation}
 Each summand before averaging is a positive operator with minimum eigenvalue
@@ -301,15 +301,15 @@ with $q^2=b^{N-1}e^{-p_N}$. If $Nh_N\to H$ then
 $Nh_N/[4(b-h_N)]\to H/4$.
 
 \emph{Depth limit and a direct ODE estimate.}
-For cell averages of a $C^1$ curve $A_0$, writing $t_k=k/N$,
+For cell averages of a $C^1$ curve $A_0$, writing $s_k=k/N$,
 \[
  N^2D_k=N(A_{k+1}+A_{k+1}^\top-A_k-A_k^\top)
          +A_{k+1}^\top A_{k+1}-A_k A_k^\top
-       =\mathcal C_{A_0}(t_k)+o(1)
+       =\mathcal C_{A_0}(s_k)+o(1)
 \]
 uniformly by continuity of $A'_0$, as in the continuum
 moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
-Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(t)\|_{\op}\,\dd t$.
+Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(s)\|_{\op}\,\dd s$.
 
 For the ODE a direct argument retains the signs of the
 eigenvalues of the depth law. Suppose $\mathcal C_{A_0}=C\,\mathrm d\mu$ for a finite
@@ -322,25 +322,25 @@ Under \eqref{eq:resnet-floor}, the ODE loss exponent is at least
 \]
 In particular $p_\infty\le H/4$ in the smooth case, and scalar
 depth defects cost nothing. At fixed training time write
-$X=X_{A_s}$, $G=X^\top X$. By conservation and the product rule
+$X=X_{A_t}$, $G=X^\top X$. By conservation and the product rule
 in the proof of Theorem~\ref{node:thm:gram-comparison},
-$\mathrm dG'=G'G^{-1}G'\,\dd t+X^\top C X\,\mathrm d\mu$.
-For any $v\ne0$ the function $f(t)=\log(v^\top G(t)v)$
+$\mathrm dG'=G'G^{-1}G'\,\dd s+X^\top C X\,\mathrm d\mu$.
+For any $v\ne0$ the function $f(s)=\log(v^\top G(s)v)$
 satisfies $f''\ge\lambda_{\min}(C)\,\mathrm d\mu$ in distributions,
 since $(v^\top G'v)^2\le(v^\top Gv)(v^\top G'G^{-1}G'v)$.
-With $K(t,u)=\min(t,u)-tu$, comparison with the chord yields
+With $K(s,u)=\min(s,u)-su$, comparison with the chord yields
 \[
- f(1)-f(t)\ge(1-t)\log c^2+
-             \int K(t,u)\lambda_{\min}(C(u))\,\mathrm d\mu(u).
+ f(1)-f(s)\ge(1-s)\log c^2+
+             \int K(s,u)\lambda_{\min}(C(u))\,\mathrm d\mu(u).
 \]
-As $X(t)v$ ranges over all nonzero vectors, this bounds
-$\log\sigma_{\min}(Q_{A_s}(t))^2$. For the prefix apply the same
-argument to $A_s(1-\cdot)^\top$: the depth law changes sign
-and reflects, so the bound for $\log\sigma_{\min}(X(t))^2$ is
-$t\log c^2-\int K(t,u)\lambda_{\max}(C(u))\,\mathrm d\mu(u)$.
+As $X(s)v$ ranges over all nonzero vectors, this bounds
+$\log\sigma_{\min}(Q_{A_t}(s))^2$. For the prefix apply the same
+argument to $A_t(1-\cdot)^\top$: the depth law changes sign
+and reflects, so the bound for $\log\sigma_{\min}(X(s))^2$ is
+$s\log c^2-\int K(s,u)\lambda_{\max}(C(u))\,\mathrm d\mu(u)$.
 Adding, exponentiating and averaging gives
-$\|\Gcal_{A_s} E\|_{\Hcal}^2\ge c^2 e^{-p_\infty}\|E\|_{\F}^2$
-by Jensen and $\int_0^1K(t,u)\,\dd t=u(1-u)/2$.
+$\|\Gcal_{A_t} E\|_{\Hcal}^2\ge c^2 e^{-p_\infty}\|E\|_{\F}^2$
+by Jensen and $\int_0^1K(s,u)\,\dd s=u(1-u)/2$.
 PL and the length bound give the rate. In fact only the symmetric
 trace-free part of $A_0$ need have bounded variation: subtract the
 zero-mean scalar profile as in Proposition~\ref{node:prop:scalar-gauge}.

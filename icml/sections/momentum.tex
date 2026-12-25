@@ -1,14 +1,13 @@
 \section{Heavy-Ball Flow Convergence}
 \label{sec:momentum}
 
-We study how much damping suffices for convergence when
-the two factors are trained with momentum. The first-order
+We study how much inertia can be added to gradient flow
+while retaining exponential convergence. The first-order
 rate \eqref{eq:shallow-main} relies on a conserved Gram
 difference. Under heavy-ball flow this difference varies at a
-rate determined by the velocities. We use the energy dissipated
-by friction to estimate its total variation, first for given
-initial weights and then for white initializations at a
-prescribed damping.
+rate determined by the velocities. We use energy dissipation
+to bound its total variation, first for given initial weights
+and then for white initializations at a prescribed inertia.
 
 \subsection{Dynamics and Phase Covariance}
 Under gradient flow the covariance of the weights determines
@@ -17,13 +16,20 @@ same weights can have different velocities and hence different
 predictor trajectories. We show that adjoining the velocities
 to the weights restores a closed covariance equation. We retain
 the normalization of Section~\ref{sec:model}, which amounts to
-taking $n\cL$ as the potential in the variable $W$. For
-$E:=\nabla\ell(\Svu)$ and damping $\gamma>0$ the equations are
+taking $n\cL$ as the potential in $W$. Write $E:=\nabla\ell(\Svu)$.
+We use inverse damping $\eta\ge0$ and measure training time
+on the gradient-flow scale:
 \begin{equation}\label{eq:finite-momentum}
- \ddot W+\gamma\dot W+G(\Svu)W=0,\qquad
+ \eta^2\ddot W+\dot W+G(\Svu)W=0,\quad
  G(\Svu):=\begin{psmallmatrix}0&E^\top\\E&0\end{psmallmatrix}.
 \end{equation}
-Write $(P,Q):=(\dot U,\dot V)$, so the columns of $W$ and $\dot W$ are
+At $\eta=0$ we recover gradient flow. For $\eta>0$ the usual
+unit-mass equation with damping $\gamma=1/\eta$ takes this form
+under the time change $t=\eta t_{\rm phys}$. Thus a velocity
+$\dot W$ in training time corresponds to $\eta\dot W$ in
+physical time, and an exponent $\lambda$ to $\eta\lambda$.
+
+For $\eta>0$ write $(P,Q):=(\dot U,\dot V)$, so the columns of $W$ and $\dot W$ are
 positions $x_i:=(u_i,v_i)$ and velocities $y_i:=(p_i,q_i)$ respectively.
 In this section $\Phase:=n^{-1}\binom W{\dot W}\binom W{\dot W}^{\!\top}$
 denotes the full $2m$-dimensional phase covariance. Its blocks are
@@ -32,8 +38,8 @@ $\Xi:=W\dot W^\top/n$; the predictor remains the $vu$ block of $\Spos$.
 With $G_t:=G(\Svu_t)$, define
 \[
  \Phase_t=\begin{pmatrix}\Spos_t&\Xi_t\\\Xi_t^\top&\Svel_t\end{pmatrix},
- \qquad
- \Mob_t:=\begin{pmatrix}0&\Id_m\\-G_t&-\gamma\Id_m\end{pmatrix}.
+ \quad
+ \Mob_t:=\frac1{\eta^2}\begin{pmatrix}0&\eta^2\Id_m\\-G_t&-\Id_m\end{pmatrix}.
 \]
 The covariance equation now closes on phase space:
 \begin{equation}\label{eq:phase}
@@ -43,13 +49,21 @@ Appendix~\ref{app:momentum-proof} gives the particle equations, measure
 formulation, and blockwise expansion.
 
 \paragraph{Energy dissipation.}
-As before, write $\Delta_t:=\ell(\Svu_t)-\ell_\star$ for the predictor loss gap. Define $\mathcal{K}_t:=\tr(\Svel_t)/2$ and $\cE_t:=\Delta_t+\mathcal{K}_t$ as the kinetic and mechanical excess energies. Differentiating $\cE_t$ along \eqref{eq:phase} gives $\dot{\cE}_t=-2\gamma\mathcal{K}_t$.
-This identity gives global existence of the solution to \eqref{eq:phase} from every $\Sigma_0 \succeq 0$ (Proposition~\ref{prop:global-phase}).
+With $\Delta_t=\ell(\Svu_t)-\ell_\star$, the kinetic and
+mechanical excess energies are
+\[
+ \mathcal K_t:=\tfrac12\eta^2\tr\Svel_t,\qquad
+ \cE_t:=\Delta_t+\mathcal K_t.
+\]
+Equation~\eqref{eq:phase} gives
+$\dot{\cE}_t=-\tr\Svel_t=-\|\dot W_t\|_{\F}^2/n$.
+This identity gives global existence for every initial phase
+covariance $\Phase_0\succeq0$ (Proposition~\ref{prop:global-phase}).
 
-\subsection{Sufficiently Large Damping}
+\subsection{Convergence for Small Inertia}
 \label{sec:large-damping}
-In this subsection we give a sufficient lower bound on the
-damping for a given initialization. A direct application of
+In this subsection we bound the admissible inertia in terms
+of the initialization. A direct application of
 \citet{ApidopoulosGinattaVilla2022} would require a PL inequality
 in the factors. Yet at zero weights both factor gradients vanish,
 even when the zero predictor is suboptimal. We therefore derive
@@ -58,7 +72,7 @@ the variation of the Gram difference
 $\imb_t:=X_t^\top X_t-Y_t^\top Y_t$ under inertia
 \citep{KuninEtAl2021,MarcotteGribonvalPeyre2024}. Differentiating gives
 \begin{equation}\label{eq:forced-balance}
- \ddot \imb+\gamma\dot \imb=2(\dot X^\top\dot X-\dot Y^\top\dot Y).
+ \eta^2\ddot \imb+\dot \imb=2\eta^2(\dot X^\top\dot X-\dot Y^\top\dot Y).
 \end{equation}
 A positive perturbation can reduce one support margin and
 a negative perturbation the other. To bound their combined
@@ -66,106 +80,114 @@ loss, for a symmetric matrix $D$ write
 $\omega(D):=[\lambda_{\max}(D)]_++[-\lambda_{\min}(D)]_+$,
 where $[x]_+:=\max\{x,0\}$. In \eqref{eq:forced-balance},
 $\dot X$ controls the positive part and $\dot Y$ the negative
-part. Integrating and using $\dot{\cE}=-2\gamma\mathcal K$ gives
+part.
+
+We first consider initialization \emph{from rest}, meaning
+$\dot U_0=0$ and $\dot V_0=0$. Then $\dot\imb_0=0$ and
+$\cE_0=\Delta_0$. Integrating \eqref{eq:forced-balance} and
+using $\dot{\cE}=-\|\dot X\|_{\F}^2-\|\dot Y\|_{\F}^2$ gives
 \begin{equation}\label{eq:hb-drift}
- \omega(\imb_t-\imb_0)\le
- \frac{\omega(\dot\imb_0)}{\gamma}+\frac{2\cE_0}{\gamma^2}.
+ \omega(\imb_t-\imb_0)\le 2\eta^2\Delta_0.
 \end{equation}
-From rest the drift is therefore $O(\gamma^{-2})$.
+It therefore suffices to choose $\eta$ so that this
+bound is smaller than the initial conditioning estimate.
 
 \begin{theorem}[Heavy-ball convergence from controlled imbalance]
 \label{thm:hb-high}
-Under Assumption~\ref{ass:loss}, let $\Phase_0\succeq0$ and
-$\cE_0>0$. Take $h=g(\Spos_0)$, or the larger bound
-\eqref{eq:margin-h} with margins valid on $\Delta\le\cE_0$.
-Suppose
+Under Assumption~\ref{ass:loss}, let $\eta>0$ and initialize \eqref{eq:finite-momentum}
+with $\dot U_0=0$ and $\dot V_0=0$. Take $h=g(\Spos_0)$ or
+the improved bound \eqref{eq:margin-h}. Suppose
 \begin{equation}\label{eq:hb-test}
- c:=h-\frac{\omega(\dot\imb_0)}{\gamma}
-               -\frac{2\cE_0}{\gamma^2}>0 .
+ c:=h-2\eta^2\Delta_0>0 .
 \end{equation}
-Let $K_0:=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$,
-$b:=\sqrt{(\gamma^2+\sqrt{2L\cE_0})/L}$ and define
+Then, with $H$ given by \eqref{eq:hb-curvature} at $\cE_0=\Delta_0$,
 \begin{equation}\label{eq:hb-high-rate}
- \begin{aligned}
- z&:=\arsinh(\sqrt{K_0}/b)
-              +\frac1\gamma\sqrt{\frac{22L\cE_0}{c\kappa}},\\
- H&:=L b^2\sinh^2 z+\sqrt{2L\cE_0},\\
- \lambda&:=\frac{2c\kappa\gamma}{\gamma^2+6H}.
- \end{aligned}
+ \cE_t\le C_\eta\Delta_0 e^{-\lambda t},\qquad
+ \lambda:=\frac{2\kappa c}{1+6\eta^2 H}.
 \end{equation}
-Then $\cE_t\le C_\gamma\cE_0 e^{-\lambda t}$ for all $t\ge0$, with
-$C_\gamma\le 7/4$ and $C_\gamma=1+O(\gamma^{-2})$ as
-$\gamma\to\infty$ for fixed initial data.
-Positions and their covariance converge at rate $O(e^{-\lambda t/2})$
-to limits with globally optimal predictor. Velocities decay at
-the same rate.
+Here $C_\eta\le 7/4$ and, for fixed initial weights,
+$C_\eta=1+O(\eta^2)$ and $H=O(1)$ as $\eta\downarrow0$.
+The factors and their covariance converge at rate $O(e^{-\lambda t/2})$
+to limits with globally optimal predictor. The velocities decay
+at the same rate.
 \end{theorem}
 
-\paragraph{Damping threshold.}
-From rest, \eqref{eq:hb-test} reduces to
-$\gamma^2>2\Delta_0/h$. For scalar loss $\ell(S)=(S-1)^2/2$
-and identity position covariance, $h=2$, so $\gamma>1/\sqrt2$
-suffices. For arbitrary velocities, one may replace
-$\omega(\dot\imb_0)$ by $4\sqrt{K_0\mathcal K_0}$ using only
-phase blocks (Appendix~\ref{app:momentum-proof}). Corollary~\ref{cor:hb-sampled} gives a test before sampling.
+\begin{remark}[Nonzero initial velocities]\label{rem:hb-velocity}
+Initial velocities contribute kinetic energy and can also
+change the Gram difference to first order. The same rate bound
+\eqref{eq:hb-high-rate} holds with $\Delta_0$ replaced by
+$\cE_0=\Delta_0+\eta^2\|\dot W_0\|_{\F}^2/(2n)$ provided
+\[
+ c:=h-\eta^2\big(\omega(\dot\imb_0)+2\cE_0\big)>0.
+\]
+Any predictor margins used in $h$ must now hold on
+$\Delta\le\cE_0$. Theorem~\ref{thm:hb-velocity} in
+Appendix~\ref{app:momentum-proof} gives the full statement
+and proof for arbitrary initial phase covariances.
+\end{remark}
 
-\begin{proof}[Proof sketch]
-Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$ and
+For example, with $\ell(S)=(S-1)^2/2$ and identity position
+covariance, $h=2$ and $\Delta_0=1/2$, so $\eta<\sqrt2$
+suffices at zero initial velocity. Corollary~\ref{cor:hb-sampled}
+gives an inertia bound before sampling the weights.
+
+\begin{proof}[Proof sketch for Theorem~\ref{thm:hb-high}]
+Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$,
+$K_0=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$ and
 $y_t=\sqrt{K_0}+\int_0^t v_u\,\dd u$. By \eqref{eq:hb-drift} and
 Lemma~\ref{lem:gd-support}, the sum of the two minimum eigenvalues
 of $XX^\top,YY^\top$ stays above $c$. The factor loss therefore
 satisfies PL with constant $c\kappa$ along the trajectory.
 Its curvature, however, can grow like $Ly_t^2$.
 
-We first bound $y_t$. With a time-dependent correction to the
+To bound $y_t$, set $b^2=(1+\eta^2\sqrt{2L\Delta_0})/L$.
+With a time-dependent correction to the
 energy, Lemma~\ref{lem:conditional} gives
-$\cE_t\le\tfrac74\cE_0 e^{-J_t}$, where $J_0=0$ and
-$\dot J_t=c\kappa\gamma/[4L(b^2+y_t^2)]$.
-Integrating $-\dot\cE=\gamma v^2$ against $e^{J/2}$ and applying
+$\cE_t\le\tfrac74\Delta_0 e^{-J_t}$, where $J_0=0$ and
+$\dot J_t=c\kappa/[4L(b^2+\eta^2 y_t^2)]$.
+Integrating $-\dot\cE=v^2$ against $e^{J/2}$ and applying
 Cauchy--Schwarz gives
-$\int_0^t\sqrt{\dot J}\,v\le\sqrt{11\cE_0/(2\gamma)}$.
-Substitution of $\dot y=v$ yields $y_t\le b\sinh z$.
+$\int_0^t\sqrt{\dot J}\,v\le\sqrt{11\Delta_0/2}$.
+Substituting $\dot y=v$ bounds $\arsinh(\eta y_t/b)$ by $z$
+in \eqref{eq:hb-curvature}.
 
 The curvature is now bounded by $H$ for all time. With
-$\tau=\gamma/(\gamma^2+6H)$, completing a square gives
+$\tau=(1+6\eta^2H)^{-1}$, completing a square gives
 $\dot{\mathcal V}\le-2\tau c\kappa\mathcal V$ for
-$\mathcal V=\cE+2\tau\dot\Delta$. Comparing the two energies
+$\mathcal V=\cE+2\eta^2\tau\dot\Delta$. Comparing the two energies
 at extrema of $e^{\lambda t}\cE_t$ gives the stated prefactor
 (Appendix~\ref{app:momentum-proof}).
 \end{proof}
 
 \begin{remark}[Recovering gradient flow]\label{rem:hb-gf}
-To recover \eqref{eq:shallow-main}, start from rest and
-measure time in units of $\gamma$. Write $u=t/\gamma$,
-$Z_\gamma(u):=W^{(\gamma)}_{\gamma u}/\sqrt n$ and let
-$f(Z):=\ell(YX^\top)$ for $Z=\binom XY$. Then \eqref{eq:finite-momentum} reads
+For $h>0$ the condition \eqref{eq:hb-test} holds for small
+$\eta$, and \eqref{eq:hb-high-rate} gives $C_\eta\to1$ and
+$\lambda\to2\kappa h$. To pass to the limit from rest, we
+only need convergence of the weights. Write $Z^\eta=W^\eta/\sqrt n$
+and $f(\binom XY)=\ell(YX^\top)$. Integrating once gives
 \[
- \gamma^{-2}Z_\gamma''+Z_\gamma'=-\nabla f(Z_\gamma),
- \qquad Z_\gamma'(0)=0 .
+ Z_t^\eta=Z_0-\int_0^t\nabla f(Z_r^\eta)\,\dd r
+              +\eta^2(\dot Z_0^\eta-\dot Z_t^\eta).
 \]
-On each bounded $u$-interval the factors converge uniformly
-to the gradient flow $Z'=-\nabla f(Z)$ from the same weights.
-Indeed, dissipation gives $\int_0^u\|Z_\gamma'(r)\|_{\F}^2\,\dd r\le\Delta_0$,
-so the factors stay in a common ball. There $\nabla f$ is
-bounded and Lipschitz. Integrating the velocity equation gives
-$\|Z_\gamma'\|_{\F}\le\sup\|\nabla f\|_{\F}$ on this ball,
-so the integrated inertial term is $O(\gamma^{-2})$ and
-Gronwall's inequality gives the claim.
+For bounded initial velocities, dissipation bounds the
+weights on each compact time interval, uniformly in $\eta$.
+The force is bounded and Lipschitz on this ball. The velocity
+equation then bounds $\dot Z^\eta$ uniformly, so Gronwall
+gives $Z^\eta=Z^0+O(\eta^2)$ there. Thus for every $t\ge0$
+we recover $\Delta_t^0\le\Delta_0 e^{-2\kappa h t}$, including
+\eqref{eq:shallow-main}. By dissipation the gradient-flow
+length on $[t,t+1]$ is at most $\sqrt{\Delta_t^0}$, yielding
+the factor rate $O(e^{-\kappa h t})$ by summation.
 
-For $h>0$, \eqref{eq:hb-test} holds at all sufficiently large
-dampings since $c=h-2\Delta_0/\gamma^2$. In \eqref{eq:hb-high-rate},
-$z=O(\gamma^{-1})$ and $H=O(1)$, hence $\gamma\lambda\to2\kappa h$.
-Since $\cE_0=\Delta_0$, Theorem~\ref{thm:hb-high} yields
+The initial velocities need only match for velocity convergence
+up to $t=0$. Indeed, variation of constants and Lipschitz
+continuity of the force along the paths give
 \[
- \Delta^{\rm GF}_u
- \le\lim_{\gamma\to\infty} C_\gamma\Delta_0 e^{-\gamma\lambda u}
- =\Delta_0 e^{-2\kappa h u}.
+ \dot Z_t^\eta-\dot Z_t^0
+ =e^{-t/\eta^2}(\dot Z_0^\eta+\nabla f(Z_0))+O(\eta^2).
 \]
-This includes the improvement \eqref{eq:margin-h} from predictor
-margins. The length of the gradient flow on $[u,u+1]$ is at
-most $\sqrt{\Delta^{\rm GF}_u}$ by dissipation and Cauchy--Schwarz.
-Summing over successive intervals gives convergence of the
-factors at rate $O(e^{-\kappa h u})$.
+Choosing $\dot Z_0^\eta=-\nabla f(Z_0)$ removes this initial
+layer. Starting from rest leaves the position limit unchanged.
 \end{remark}
 
 \subsection{Controlling the Full Position Spectrum}
@@ -173,10 +195,12 @@ factors at rate $O(e^{-\kappa h u})$.
 \centering
 \includegraphics[width=\linewidth]{momentum_empirical_vs_tightened_theory_by_sigma.pdf}
 \caption{
-Empirical predictor-loss trajectories (solid) and the corresponding upper bounds
-on mechanical excess energy (dotted) for white initializations with
-position covariance $\Spos_0=\sigma_{vu}^2 I_m$ and varying
-damping \(\gamma\): \textbf{(a)} $\sigma_{vu}=200$,
+Predictor loss (solid) and upper bounds on mechanical excess energy
+(dotted) for $\ell(S)=\|S-(I_2\ \ 0)\|_{\F}^2/2$ with $(d_u,d_v)=(3,2)$.
+The horizontal axis shows physical time $t_{\rm phys}=\gamma t$.
+We vary $\gamma=1/\eta$ at fixed initial energy by taking
+$\Spos_0=\sigma_{vu}^2 I_m$, $\eta^2\Svel_0=I_m$ and $\Xi_0=0$:
+\textbf{(a)} $\sigma_{vu}=200$,
 \textbf{(b)} $\sigma_{vu}=500$, and \textbf{(c)} $\sigma_{vu}=1000$.
 Each bound uses the rate in
 Corollary~\ref{cor:explicit-tightened-conditional-momentum-rate}
@@ -186,7 +210,7 @@ on a spectral interval certified by Theorem~\ref{thm:bootstrap-unconditional-rat
 \label{fig:momentum-empirical-vs-theory}\label{fig:momentum-envelopes}
 \end{figure*}
 
-We now fix the damping and study the effect of rescaling
+We now fix $\eta>0$ and study the effect of rescaling
 the initial weights. Theorem~\ref{thm:hb-high} allows singular
 position covariances, but its rate gives little information
 about the individual eigenvalues. For positive definite initial
@@ -194,81 +218,85 @@ covariance we can instead estimate how far each eigenvalue
 moves from its initial value. We use this estimate below to
 derive a convergence criterion for white initialization.
 Let $a_0:=\lambda_{\min}(\Spos_0)>0$ and $b_0:=\lambda_{\max}(\Spos_0)$.
-A deformation budget $s>0$ specifies a spectral interval $[a_s,b_s]:=[a_0e^{-2s},b_0e^{2s}]$ for $\Spos_t$.
-For $\cE_0>0$, put $\rho_s:=4b_sL+2\sqrt{2L\cE_0}$ and define
+A deformation budget $\delta>0$ specifies a spectral interval $[a_\delta,b_\delta]:=[a_0e^{-2\delta},b_0e^{2\delta}]$ for $\Spos_t$.
+For $\cE_0>0$, put $\rho_\delta:=4b_\delta L+2\sqrt{2L\cE_0}$ and define
 \begin{equation}\label{eq:certificate}
- \lambda_s(\gamma):=\tfrac{a_s\kappa\gamma}{\rho_s+2\gamma^2},\qquad
- \mathfrak S_s(\gamma):=\tfrac4{\lambda_s(\gamma)}
-             \sqrt{\tfrac{3\cE_0}{2a_s}}.
+ \lambda_\delta(\eta):=\tfrac{a_\delta\kappa}{2+\eta^2\rho_\delta},\qquad
+ \mathfrak S_\delta(\eta):=\tfrac4{\eta\lambda_\delta(\eta)}
+             \sqrt{\tfrac{3\cE_0}{2a_\delta}}.
 \end{equation}
-As long as the position spectrum stays in $[a_s,b_s]$,
-$\lambda_s$ is a guaranteed exponent for $\cE_t$ and
-$\mathfrak S_s$ bounds the accumulated deformation.
+As long as the position spectrum stays in $[a_\delta,b_\delta]$,
+$\lambda_\delta$ is a guaranteed exponent for $\cE_t$ and
+$\mathfrak S_\delta$ bounds the accumulated deformation.
 
 \begin{theorem}[Position deformation certificate]\label{thm:momentum}\label{thm:bootstrap-unconditional-rate}
 Under Assumption~\ref{ass:loss}, let $\Phase_0\succeq0$ with
 $\Spos_0\succ0$ and $\cE_0>0$. If
-$\mathfrak S_s(\gamma)<s$ for some $s>0$, then for all $t\ge0$,
+$\mathfrak S_\delta(\eta)<\delta$ for some $\delta>0$, then for all $t\ge0$,
 \[
- a_s\Id_m\preceq\Spos_t\preceq b_s\Id_m,\qquad
- \cE_t\le3\cE_0 e^{-\lambda_s(\gamma)t}.
+ a_\delta\Id_m\preceq\Spos_t\preceq b_\delta\Id_m,\qquad
+ \cE_t\le3\cE_0 e^{-\lambda_\delta(\eta)t}.
 \]
 The covariance $\Spos_t$ and any associated factors
-$(U_t,V_t)$ evolving under \eqref{eq:finite-momentum} converge exponentially with rate $\lambda_s/2$ to limits with optimal predictor and $\Spos_\infty\succ0$; $\Svel_t$ tends to zero.
+$(U_t,V_t)$ evolving under \eqref{eq:finite-momentum} converge exponentially with rate $\lambda_\delta/2$ to limits with optimal predictor and $\Spos_\infty\succ0$; $\Svel_t$ tends to zero.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Stop at the first contact of a position eigenvalue with $a_s$
-or $b_s$. Until then the squared force is at least
-$4a_s\kappa\Delta_t$, so Lemma~\ref{lem:conditional} gives
-$\cE_t\le3\cE_0 e^{-\lambda_s t}$. For
+Stop at the first contact of a position eigenvalue with $a_\delta$
+or $b_\delta$. Until then the squared force is at least
+$4a_\delta\kappa\Delta_t$, so Lemma~\ref{lem:conditional} gives
+$\cE_t\le3\cE_0 e^{-\lambda_\delta t}$. For
 $D_t:=\Xi_t^\top(\Spos_t)^{-1}$ the Schur complement gives
 $D_t\Spos_tD_t^\top\preceq\Svel_t$. Thus
 \[
  \int_0^t\|D_u\|_{\op}\,\dd u
- \le\int_0^t\sqrt{2\cE_u/a_s}\,\dd u
- \le\mathfrak S_s(\gamma)<s .
+ \le\frac1\eta\int_0^t\sqrt{2\cE_u/a_\delta}\,\dd u
+ \le\mathfrak S_\delta(\eta)<\delta .
 \]
 The fundamental matrix of $\dot x=D_t x$ transports $\Spos_0$
 to $\Spos_t$ by congruence. Its norm and inverse norm are strictly
-below $e^s$, excluding contact. The velocity bound gives convergence
+below $e^\delta$, excluding contact. The velocity bound gives convergence
 of the factors as above (Appendix~\ref{app:momentum-proof}).
 \end{proof}
 
 The test allows arbitrary initial position--velocity correlations
 compatible with positive semidefiniteness. Only the position block must
 be positive definite; the phase matrix may be singular. At fixed
-position scale and damping, sufficiently small initial energy suffices.
+position scale and $\eta>0$, sufficiently small initial energy suffices.
 Conversely, for white initial positions one can satisfy the test
 at a prescribed energy by increasing the position scale.
+
+To compare different $\eta$ at fixed kinetic energy, we report
+the initial speed on the scale of $\eta\dot W_0$.
 
 \begin{corollary}[Two-scale white initialization]
 \label{cor:two-scale-white-window}
 Under Assumption~\ref{ass:loss}, let
 \(\Spos_0=\sigma_{vu}^2\Id_m\), \(\Xi_0=0\), and
-\(\Svel_0\succeq0\) have trace \(m\sigma_{qp}^2\), with
+\(\Svel_0\succeq0\) satisfy \(\eta^2\tr\Svel_0=m\sigma_{qp}^2\), with
 \(\sigma_{vu}>0\), \(\sigma_{qp}\ge0\).
 Then \(\cE_0=\Delta+m\sigma_{qp}^2/2\), where
 \(\Delta:=\ell(0)-\ell_\star\).
 If $\cE_0>0$, the certificate is equivalent to
 \[
- 2\gamma^2+\rho_s <
- \frac{s\kappa\sigma_{vu}^3 e^{-3s}}{4\sqrt{3\cE_0/2}}\gamma.
+ 2+\eta^2\rho_\delta <
+ \frac{\eta\delta\kappa\sigma_{vu}^3 e^{-3\delta}}{4\sqrt{3\cE_0/2}}.
 \]
-For fixed \(s,\gamma>0,\Delta,\sigma_{qp},m,L,\kappa\), sufficiently
+For fixed \(\delta,\eta>0,\Delta,\sigma_{qp},m,L,\kappa\), sufficiently
 large \(\sigma_{vu}\) satisfies this condition.
 \end{corollary}
 
 Indeed, the right side is cubic in $\sigma_{vu}$ whereas the left
 side grows quadratically. At fixed $\sigma_{vu}$ this test gives
-a bounded interval of dampings. Theorem~\ref{thm:hb-high}
-covers the large-damping regime separately: here $\omega(\dot\imb_0)=2\sigma_{vu}\sqrt{\|\Svel_0\|_{\op}}$
-by the block formula in Appendix~\ref{app:momentum-proof}.
-Thus \eqref{eq:hb-test} holds at all sufficiently large damping,
-and from rest reduces to $\gamma^2>\Delta/\sigma_{vu}^2$.
-At fixed damping,
-the best certified exponent in \eqref{eq:certificate} tends to
-$\kappa\gamma/(4L)$ as $\sigma_{vu}\to\infty$
+a bounded interval of positive $\eta$ when feasible. The lower
+cutoff comes from the velocity estimate in the proof.
+Theorem~\ref{thm:hb-velocity} covers small $\eta$ separately:
+here $\omega(\dot\imb_0)=2\sigma_{vu}\sqrt{\|\Svel_0\|_{\op}}$
+is $O(1/\eta)$ at fixed $\sigma_{qp}$. Thus
+\eqref{eq:hb-velocity-test} holds for small $\eta$; at
+$\sigma_{qp}=0$ it reduces to $\eta^2\Delta<\sigma_{vu}^2$.
+At fixed $\eta$, the best certified exponent in
+\eqref{eq:certificate} tends to $\kappa/(4L\eta^2)$ as $\sigma_{vu}\to\infty$
 (Appendix~\ref{app:large-position-scale}), whereas the first-order
 imbalance exponent is $4\kappa\sigma_{vu}^2$.
 
@@ -276,7 +304,7 @@ imbalance exponent is $4\kappa\sigma_{vu}^2$.
 Figure~\ref{fig:momentum-empirical-vs-theory} compares the predictor
 loss with the energy envelopes from
 Corollary~\ref{cor:explicit-tightened-conditional-momentum-rate}.
-These use the fixed-damping test, with no fitting to trajectories.
+These use the spectral test, with no fitting to trajectories.
 The loss can oscillate even as mechanical energy decreases.
 Figures~\ref{fig:momentum-bootstrap-heatmap}
 and~\ref{fig:momentum-bootstrap-lambda-multi-sigma} show the

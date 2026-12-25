@@ -18,16 +18,16 @@ constructing a right inverse of the endpoint derivative.
 \label{node:prop:flow}
 The map $\Phi:\Hcal\to\GL^+(d)$ is smooth, and
 \begin{equation}\label{node:eq:gradient}
- D\Phi(A)[H]=\int_0^1Q_A(t)H(t)X_A(t)\,\dd t,\qquad
- \Gcal_A(E)(t):=D\Phi(A)^*[E](t)=Q_A(t)^\top E X_A(t)^\top.
+ D\Phi(A)[H]=\int_0^1Q_A(s)H(s)X_A(s)\,\dd s,\qquad
+ \Gcal_A(E)(s):=D\Phi(A)^*[E](s)=Q_A(s)^\top E X_A(s)^\top.
 \end{equation}
 For every $A_0\in\Hcal$, \eqref{node:eq:training} has a unique global
-solution. If $v_s:=\norm{\partial_s A_s}_{\Hcal}$, then
+solution. If $v_t:=\norm{\partial_t A_t}_{\Hcal}$, then
 \begin{equation}\label{node:eq:energy}
- \dot\Delta_s=-v_s^2,\qquad
- \int_0^\infty v_s^2\,\dd s\le\Delta_0,\qquad
- \norm{A_s-A_r}_{\Hcal}\le\sqrt{(s-r)\Delta_0}
- \quad(0\le r\le s).
+ \dot\Delta_t=-v_t^2,\qquad
+ \int_0^\infty v_t^2\,\dd t\le\Delta_0,\qquad
+ \norm{A_t-A_r}_{\Hcal}\le\sqrt{(t-r)\Delta_0}
+ \quad(0\le r\le t).
 \end{equation}
 The derivative $D\Phi(A)$ is surjective at every finite control.
 Thus $\nabla_{\Hcal}\Fcal(A)=0$ if and only if $\Phi(A)=T$.
@@ -39,21 +39,21 @@ Thus $\Phi$ is smooth on $\Hcal$. Variation of constants gives
 \eqref{node:eq:gradient}, and Theorem~\ref{thm:resnet-conditional}
 and its proof give global existence and \eqref{node:eq:energy}.
 For a prescribed matrix $Y$, the bounded curve
-$H(t):=Q_A(t)^{-1}YX_A(t)^{-1}$ satisfies $D\Phi(A)[H]=Y$.
+$H(s):=Q_A(s)^{-1}YX_A(s)^{-1}$ satisfies $D\Phi(A)[H]=Y$.
 This proves surjectivity and the critical-point assertion.
 \end{proof}
 
 In particular, the nonnegative loss decreases to a limit
-$\Delta_\infty:=\lim_{s\to\infty}\Delta_s$.
+$\Delta_\infty:=\lim_{t\to\infty}\Delta_t$.
 Finite squared speed does not imply finite trajectory length;
 the latter will follow only under additional convergence estimates.
 
 \begin{remark}[Reachable endpoints]\label{node:rem:reach}
 Liouville's formula gives
-$\det\Phi(A)=\exp(\int_0^1\tr A(t)\,\dd t)>0$.
+$\det\Phi(A)=\exp(\int_0^1\tr A(s)\,\dd s)>0$.
 Conversely, write a target as $T=OH$ in polar form, with
 $O\in\SO(d)$ and $H$ positive definite. Choose a skew-symmetric
-$K$ such that $e^K=O$. The path $X(t)=e^{tK}H^t$ is realized by
+$K$ such that $e^K=O$. The path $X(s)=e^{sK}H^s$ is realized by
 the smooth control $A=X'X^{-1}$ and has endpoint $T$.
 Thus the reachable set is exactly $\GL^+(d)$.
 \end{remark}
@@ -74,33 +74,33 @@ imposing a distribution on the initialization.
 
 \begin{proposition}[Explicit scalar convergence]\label{node:prop:scalar}
 Let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
-$p_0:=\exp(\int_0^1 A_0(t)\,\dd t)$. Then
+$p_0:=\exp(\int_0^1 A_0(s)\,\dd s)$. Then
 \begin{equation}\label{node:eq:scalar-special-flow}
- \dot p_s=-p_s^2(p_s-T),\qquad
- A_s(t)=A_0(t)+\log(p_s/p_0).
+ \dot p_t=-p_t^2(p_t-T),\qquad
+ A_t(s)=A_0(s)+\log(p_t/p_0).
 \end{equation}
 The endpoint stays between $p_0$ and $T$ and converges to $T$.
 Writing $m:=\min\{p_0,T\}>0$, one has
 \[
- \Delta_s\le\Delta_0e^{-2m^2s},\qquad
- \|A_s-A_\infty\|_{L^2}
- \le\frac{|p_0-T|}{m}e^{-m^2s}.
+ \Delta_t\le\Delta_0e^{-2m^2t},\qquad
+ \|A_t-A_\infty\|_{L^2}
+ \le\frac{|p_0-T|}{m}e^{-m^2t}.
 \]
-Here $A_\infty(t)=A_0(t)+\log(T/p_0)$ is the orthogonal
+Here $A_\infty(s)=A_0(s)+\log(T/p_0)$ is the orthogonal
 $L^2$ projection of $A_0$ onto the exact-fit set
-$\{A:\int_0^1 A(t)\,\dd t=\log T\}$.
+$\{A:\int_0^1 A(s)\,\dd s=\log T\}$.
 No depth regularity beyond $L^2$ is needed.
 \end{proposition}
 \begin{proof}
-Since $Q_A(t)X_A(t)=p$, the control gradient equals $p(p-T)$
-at every depth. Thus $\partial_s A_s$ is depth-independent,
-and differentiating $p_s=\exp(\int A_s)$ gives
+Since $Q_A(s)X_A(s)=p$, the control gradient equals $p(p-T)$
+at every depth. Thus $\partial_t A_t$ is depth-independent,
+and differentiating $p_t=\exp(\int A_t)$ gives
 \eqref{node:eq:scalar-special-flow}. The scalar equation is directed
 toward $T$, so the interval with endpoints $p_0,T$ is invariant.
 Moreover
-$\partial_s(p_s-T)^2=-2p_s^2(p_s-T)^2\le-2m^2(p_s-T)^2$.
+$\partial_t(p_t-T)^2=-2p_t^2(p_t-T)^2\le-2m^2(p_t-T)^2$.
 The loss bound follows, and the control estimate follows from
-$|\log p_s-\log T|\le |p_s-T|/m$.
+$|\log p_t-\log T|\le |p_t-T|/m$.
 The projection assertion follows because constants are the
 orthogonal complement of the zero-mean curves.
 \end{proof}
@@ -112,14 +112,14 @@ no uniform estimate along an unbounded trajectory. We quantify
 the possible deterioration in terms of two integrated norms
 of the depth profile. Define
 \[
- B(A):=\int_0^1\norm{A(t)}_{\op}\,\dd t,\qquad
- R(A):=\left(\int_0^1\norm{A(t)}_{\op}^2\,\dd t\right)^{1/2},
+ B(A):=\int_0^1\norm{A(s)}_{\op}\,\dd s,\qquad
+ R(A):=\left(\int_0^1\norm{A(s)}_{\op}^2\,\dd s\right)^{1/2},
  \qquad B(A)\le R(A)\le\norm A_{\Hcal}.
 \]
 For $0\le a\le b\le1$, Gronwall's inequality gives
 \begin{equation}\label{node:eq:basic-propagation}
  \max\{\norm{P_A(b,a)}_{\op},\norm{P_A(b,a)^{-1}}_{\op}\}
- \le\exp\left(\int_a^b\norm{A(t)}_{\op}\,\dd t\right).
+ \le\exp\left(\int_a^b\norm{A(s)}_{\op}\,\dd s\right).
 \end{equation}
 Applying these bounds to the two factors in \eqref{node:eq:gradient}
 gives the useful two-sided estimate
@@ -134,9 +134,9 @@ their depth intervals partition $[0,1]$.
 The loss gives an upper bound on the endpoint norm and a
 potentially vacuous lower bound on its smallest singular value:
 \[
- \norm{P_s}_{\op}\le\norm T_{\op}+\sqrt{2\Delta_0},
+ \norm{P_t}_{\op}\le\norm T_{\op}+\sqrt{2\Delta_0},
  \qquad
- \sigma_{\min}(P_s)\ge\beta_1-\sqrt{2\Delta_s}.
+ \sigma_{\min}(P_t)\ge\beta_1-\sqrt{2\Delta_t}.
 \]
 The second inequality is the singular-value perturbation bound.
 In particular, the squared-loss distance from $T$ to singular

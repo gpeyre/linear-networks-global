@@ -68,7 +68,7 @@ Here \(\aplus{\Sigma_0}=\aminus{\Sigma_0}=\alpha\). Taking
 $h=2\alpha$ gives the loss exponent $4\alpha\kappa$ in
 Theorem~\ref{thm:gf}. For the steps in Theorem~\ref{thm:gd}
 the corresponding contraction factor is
-$1-4\alpha\kappa(1-\eta)^2\tau_k$, although the discrete iterates
+$1-4\alpha\kappa(1-\varepsilon)^2\tau_k$, although the discrete iterates
 can leave the initial leaf.
 
 \paragraph{Finite-width form.}
@@ -138,8 +138,7 @@ at these general spectral values.
 With momentum, knowledge of the predictor alone no longer
 determines its velocity. We instead study when the position
 and mixed covariance blocks suffice to reconstruct the velocity
-covariance. The relevant spectral constraint now evolves with
-the damping.
+covariance. The spectral scale decays on the time scale $\eta^2$.
 \begin{definition}[Conformal symplectic isotropy]\label{def:csi}
 A phase covariance is conformally symplectically isotropic (CSI) at
 scale \(\theta\ge0\) if
@@ -153,7 +152,7 @@ $+i\theta,-i\theta$.
 The renormalized trace powers in Proposition~\ref{prop:phase-laws}
 are zero at odd orders and $2m(-1)^k\theta_0^{2k}$ at order $2k$.
 Conformal transport preserves \eqref{eq:intrinsic-csi} with
-$\theta_t=e^{-\gamma t}\theta_0$, including the singular boundary
+$\theta_t=e^{-t/\eta^2}\theta_0$, including the singular boundary
 $\theta_0=0$, which is specified algebraically, without diagonalizability.
 
 \begin{proposition}[Reduced phase dynamics]\label{prop:intrinsic-csi}
@@ -166,8 +165,8 @@ is equivalent to
 The reduced equations are
 \begin{equation}\label{eq:csi-reduced}
  \dot A=CA+AC,\qquad
- \dot C=-G-\gamma C-C^2+\theta_t^2A^{-2},
- \qquad\dot\theta_t=-\gamma\theta_t.
+ \dot C=-(G+C)/\eta^2-C^2+\theta_t^2A^{-2},
+ \qquad\dot\theta_t=-\theta_t/\eta^2.
 \end{equation}
 They use only the two symmetric matrices \(A,C\), with known scale
 \(\theta_t\).
@@ -182,7 +181,8 @@ Substitution in Proposition~\ref{prop:regression} gives
 \eqref{eq:csi-reduced}. This calculation includes \(\theta=0\).
 \end{proof}
 White position and velocity blocks with \(\Xi_0=0\) give
-\(\theta_0=\sigma_{vu}\sigma_{qp}\). Zero velocity gives
+\(\theta_0=\sigma_{vu}\sigma_{qp}/\eta\) in the convention of
+Corollary~\ref{cor:two-scale-white-window}. Zero velocity gives
 \(C_0=0,\theta_0=0\), allowing any \(A_0\succ0\).
 Neither choice is needed for convergence: the general theorem controls
 \(D\) by energy even when it is nonsymmetric and \(Q\) is independent.
@@ -192,6 +192,6 @@ Even on CSI, the two cross blocks \(\Svu,\Sqp\) do not generally form a
 closed state. With \(\theta=1,C=0\), choose \(A=\Id_2\) or \(2\Id_2\)
 and \(\Svel=A^{-1}\). Both have
 \(\Svu=\Sqp=\dot\Svu=0\), yet
-\(\ddot\Svu=-2E\) or \(-4E\) for the same nonzero scalar loss gradient.
+\(\eta^2\ddot\Svu=-2E\) or \(-4E\) for the same nonzero scalar loss gradient.
 Thus the full position block remains part of the intrinsic variables.
 \end{remark}

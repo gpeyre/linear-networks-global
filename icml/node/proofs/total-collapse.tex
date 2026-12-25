@@ -28,14 +28,14 @@ the shape of the predictor. We then rescale training time to
 describe the evolution of the shape as the determinant vanishes.
 Let
 \[
- \Hcal_0:=\left\{B\in\Hcal:\int_0^1\tr B(t)\,\dd t=0\right\},
+ \Hcal_0:=\left\{B\in\Hcal:\int_0^1\tr B(s)\,\dd s=0\right\},
  \qquad
- \mathsf P_0 H:=H-\frac1d\left(\int_0^1\tr H(t)\,\dd t\right)I_d.
+ \mathsf P_0 H:=H-\frac1d\left(\int_0^1\tr H(s)\,\dd s\right)I_d.
 \]
 In this appendix $r$ denotes the volume scale of $P$, rather than
 the distance in \eqref{node:eq:radial}. For a control $A$, define
 \begin{equation}\label{node:eq:volume-split}
- a:=\frac1d\int_0^1\tr A(t)\,\dd t,\qquad
+ a:=\frac1d\int_0^1\tr A(s)\,\dd s,\qquad
  r:=e^a,\qquad B:=A-aI_d,\qquad Z:=\Phi(B).
 \end{equation}
 Then $B\in\Hcal_0$, $\det Z=1$, $P=rZ$, and
@@ -45,7 +45,7 @@ Put $\psi(B):=\ip{T_0}{\Phi(B)}$ and $E(P):=\nabla\ell(P)$.
 
 \begin{proposition}[Exact rescaled flow and its boundary]
 \label{node:prop:volume-flow}
-With the clock $\tau(s):=\int_0^s r_u\,\dd u$ and primes denoting
+With the clock $\tau(t):=\int_0^t r_u\,\dd u$ and primes denoting
 $\tau$-derivatives, the flow becomes
 \begin{equation}\label{node:eq:volume-flow}
  r'=-\frac r d\ip{Z}{E(rZ)},\qquad
@@ -57,8 +57,8 @@ $\Hcal_0$.
 \end{proposition}
 \begin{proof}
 Scalar matrices commute with all depth matrices. Thus
-$X_A(t)=e^{at}X_B(t)$, $Q_A(t)=e^{a(1-t)}Q_B(t)$ and
-$\dot A=-r\Gcal_B(E(rZ))$, where dots denote $s$-derivatives.
+$X_A(s)=e^{as}X_B(s)$, $Q_A(s)=e^{a(1-s)}Q_B(s)$ and
+$\dot A=-r\Gcal_B(E(rZ))$, where dots denote $t$-derivatives.
 The depth trace identity gives $\dot a=-\ip{P}{E(P)}/d$.
 Projecting onto $\Hcal_0$ and using $\dot r=r\dot a$ gives
 \eqref{node:eq:volume-flow}. At $r=0$ the second equation reads
@@ -79,8 +79,8 @@ Suppose $\Delta_\infty=a_{\mathrm{top}}$. Write
  u:=\ell(P)-\ell(0),\qquad \delta:=\ip{P}{E(P)}-u,\qquad
  H:=(1+\norm A_{\Hcal}^2)^{1/2},\qquad v:=\norm{\dot A}_{\Hcal}.
 \]
-Then $\int_0^\infty(H^2v^2+\norm P_{\F}^2+|\delta|)\,\dd s<\infty$,
-$r_s\to0$, and $\int_0^\infty u_s\,\dd s=\infty$.
+Then $\int_0^\infty(H^2v^2+\norm P_{\F}^2+|\delta|)\,\dd t<\infty$,
+$r_t\to0$, and $\int_0^\infty u_t\,\dd t=\infty$.
 \end{lemma}
 \begin{proof}
 We have $u>0$ at finite times by strict descent. On the compact
@@ -106,11 +106,11 @@ by Cauchy--Schwarz. On each, \eqref{node:eq:basic-adjoint-bound}
 and PL give a fixed positive lower bound on $v$, a contradiction.
 Hence $u/(Hv)\to0$. Using $|\dot H|\le v$ we obtain eventually
 \[
- \partial_s(H^2u)\le-H^2v^2+2Hvu
+ \partial_t(H^2u)\le-H^2v^2+2Hvu
                               \le-\tfrac12 H^2v^2 .
 \]
 This proves all three integrability claims by \eqref{node:eq:gram-endpoint}.
-Finally $d\,\partial_s\log r=-u-\delta$ and $\delta\in L^1$.
+Finally $d\,\partial_t\log r=-u-\delta$ and $\delta\in L^1$.
 Some stationary subsequence tends to zero, so $\log r\to-\infty$
 along it. Thus $\int u=\infty$ and $r\to0$ on the whole trajectory.
 \end{proof}
@@ -128,15 +128,15 @@ Let $A_0\in\Hcal$ and $\Delta_\infty=a_{\mathrm{top}}$.
 Then $d$ is even, $\tau\to\infty$ and for some $B_\infty\in\Hcal_0$,
 \begin{equation}\label{node:eq:collapse-profile}
  \begin{gathered}
- B_s\longrightarrow B_\infty\text{ strongly in }\Hcal,\qquad
+ B_t\longrightarrow B_\infty\text{ strongly in }\Hcal,\qquad
  \Phi(B_\infty)=-c_0 T_0^{-\top},\\
- s r_s\longrightarrow c_0^{-1},\qquad
- sP_s\longrightarrow -T_0^{-\top},\qquad
- s(\Delta_s-a_{\mathrm{top}})\longrightarrow d .
+ t r_t\longrightarrow c_0^{-1},\qquad
+ tP_t\longrightarrow -T_0^{-\top},\qquad
+ t(\Delta_t-a_{\mathrm{top}})\longrightarrow d .
  \end{gathered}
 \end{equation}
 The convergence of $B$ is exponential in $\tau$.
-For squared loss one also has $\Delta_s>a_{\mathrm{top}}+dc_0 r_s$
+For squared loss one also has $\Delta_t>a_{\mathrm{top}}+dc_0 r_t$
 at every finite time.
 \end{theorem}
 \begin{proof}
@@ -148,11 +148,11 @@ define
 Since $\ip{\dot A}{I_d}_{\Hcal}=-u-\delta$ and $\dot u=-v^2$,
 completing the square gives
 \begin{equation}\label{node:eq:normalized-dissipation}
- \partial_s\log F=-\frac{\norm Y_{\Hcal}^2}{u}-\frac{\delta}{d},\qquad
+ \partial_t\log F=-\frac{\norm Y_{\Hcal}^2}{u}-\frac{\delta}{d},\qquad
  F'=-D-\frac{F\delta}{d r},\qquad \norm{B'}_{\Hcal}^2\le D .
 \end{equation}
-The first identity and $\delta\in L^1(\dd s)$ imply that $F$ is bounded
-and has a limit $F_\infty\ge0$. Since $\int u\,\dd s=\infty$ and
+The first identity and $\delta\in L^1(\dd t)$ imply that $F$ is bounded
+and has a limit $F_\infty\ge0$. Since $\int u\,\dd t=\infty$ and
 $u=rF$, the clock $\tau$ is unbounded. The second identity gives
 $\int_0^\infty D\,\dd\tau<\infty$. In particular
 $J:=1+\|B\|_{\Hcal}^2=O(1+\tau)$.
@@ -200,15 +200,15 @@ Apply Lemma~\ref{node:lem:weighted-gap-capture} to $2U$ and $B$
 using the Hilbert norm in place of $R$. This proves exponential
 convergence of $B$ in the new clock. The subsequence already found
 identifies $\Phi(B_\infty)$. Finally $\delta/r\to0$ since $Z$ is bounded,
-so $\partial_s(1/r)=(F+\delta/r)/d\to c_0$. Use $P=rZ$ and $u=rF$
+so $\partial_t(1/r)=(F+\delta/r)/d\to c_0$. Use $P=rZ$ and $u=rF$
 to finish.
 \end{proof}
 
 \begin{corollary}[Endpoint conditioning suffices]\label{node:thm:bounded-shape}
-For squared loss, if $\mathrm{cond}(P_s):=\sigma_{\max}(P_s)/\sigma_{\min}(P_s)$
+For squared loss, if $\mathrm{cond}(P_t):=\sigma_{\max}(P_t)/\sigma_{\min}(P_t)$
 is bounded along the stationary subsequence of
 Theorem~\ref{node:thm:loss-quantization}, either training succeeds
-or \eqref{node:eq:collapse-profile} holds. In both cases $B_s$
+or \eqref{node:eq:collapse-profile} holds. In both cases $B_t$
 converges strongly.
 \end{corollary}
 \begin{proof}
@@ -246,7 +246,7 @@ its kernel is exactly the tangent space of that fibre.
 \end{lemma}
 \begin{proof}
 For a tangent matrix $Y$ at $Z=\Phi(B)$, put
-$H(t):=Q_B(t)^{-1}YX_B(t)^{-1}$.
+$H(s):=Q_B(s)^{-1}YX_B(s)^{-1}$.
 Its trace is $\tr(Z^{-1}Y)=0$, so $H\in\Hcal_0$ and
 $D\Phi(B)[H]=Y$. Its norm is at most $e^{\norm B_{\Hcal}}\norm Y_{\F}$.
 Reachability in $\mathrm{SL}(d)$ follows by joining $I_d$ to $Z$
@@ -361,8 +361,8 @@ The second alternative is null under \eqref{node:eq:slice-law}, in
 particular under \emph{every} full-support Gaussian law on $\Hcal$.
 For squared loss a deterministic sufficient condition for success is
 \begin{equation}\label{node:eq:planar-capture}
- \Delta_s\le\tfrac12\norm T_{\F}^2+2\sqrt{\det T\,\det P_s}
- \qquad\text{at some finite }s.
+ \Delta_t\le\tfrac12\norm T_{\F}^2+2\sqrt{\det T\,\det P_t}
+ \qquad\text{at some finite }t.
 \end{equation}
 For each $T$, the coefficient $2$ cannot be increased.
 \end{corollary}
@@ -385,6 +385,6 @@ From now through Appendix~\ref{node:sec:basin-cones} we study
 \emph{squared loss} and use regularity in depth. In this setting write
 \begin{equation}\label{node:eq:log-volume-scale}
  \Lambda:=\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\},\qquad
- m_s:=1+\log\frac{\Lambda^d}{\det P_s}\ge1 .
+ m_t:=1+\log\frac{\Lambda^d}{\det P_t}\ge1 .
 \end{equation}
-Here $m_s$ measures loss of volume along the trajectory.
+Here $m_t$ measures loss of volume along the trajectory.

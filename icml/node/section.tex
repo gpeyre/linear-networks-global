@@ -73,7 +73,7 @@ only nondegenerate critical points. Then one can choose
 $\rankop\Pi\le d-2$. In particular $B_*<\infty$ whenever
 at some finite time
 \begin{equation}\label{node:eq:gram-capture}
- \Delta_s\le\min_{\substack{\Pi^2=\Pi=\Pi^\top\\\rankop\Pi=d-2}}
+ \Delta_t\le\min_{\substack{\Pi^2=\Pi=\Pi^\top\\\rankop\Pi=d-2}}
                  \big(\ell(\Pi T)-\ell(T)\big).
 \end{equation}
 \end{proposition}
@@ -81,8 +81,8 @@ at some finite time
 For $E=\nabla\ell(P)$, Lemma~\ref{node:lem:two-sided} bounds
 both $\|P^\top E\|_{\F}$ and $\|EP^\top\|_{\F}$ by
 $2(1+\|A\|_{\Hcal})\|\dot A\|_{\Hcal}$.
-Since $\|A_s\|_{\Hcal}^2=O(1+s)$ and
-$\int_0^\infty\|\dot A_s\|_{\Hcal}^2\,\dd s<\infty$, both products
+Since $\|A_t\|_{\Hcal}^2=O(1+t)$ and
+$\int_0^\infty\|\dot A_t\|_{\Hcal}^2\,\dd t<\infty$, both products
 tend to zero along a subsequence. At a limit point,
 \eqref{node:eq:gram-gradient} gives $\bar P^\top(\bar P-T)=0$,
 hence $\bar P=\Pi T$. Moving toward $T$ shrinks the error Gram
@@ -92,7 +92,7 @@ $\|\nabla_{\mathbb S} f(n)\|$ and the distance from $P$ to
 $(I_d-nn^\top)T$. The determinant sign gives descent in the
 missing direction. If all stationary limits had corank one,
 the gradient inequality for $f$ would then bound
-$\log(1+\|A_s\|_{\Hcal})$ (Appendix~\ref{node:sec:gram}).
+$\log(1+\|A_t\|_{\Hcal})$ (Appendix~\ref{node:sec:gram}).
 \end{proof}
 
 For quadratic regression the threshold in \eqref{node:eq:gram-capture}
@@ -115,7 +115,7 @@ that every open ball has positive probability.
 As an example of such a law, let the entries of all matrices
 $Z_j$ be independent standard Gaussians and set
 \[
- A_0(t):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi t).
+ A_0(s):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi s).
 \]
 The cosine basis is complete and every derivative series converges
 uniformly almost surely. For each fixed $\varepsilon>0$, initialization at
@@ -143,7 +143,7 @@ Whenever $B_*<\infty$, initialize the finite networks by
 there exists a finite $N_0$ such that the ODE and every network
 of depth $N\ge N_0$ converge to exact fits with
 \begin{equation}\label{node:eq:common-rate}
- \Delta_s^{(N)}\le\Delta_0^{(N)}e^{-\lambda s}\qquad(s\ge0).
+ \Delta_t^{(N)}\le\Delta_0^{(N)}e^{-\lambda t}\qquad(t\ge0).
 \end{equation}
 \end{theorem}
 
@@ -156,10 +156,10 @@ loss.
 Proposition~\ref{node:prop:gram} leaves only the limiting loss
 $\ell(0)$ for a failure. Put $r=(\det P)^{1/d}$,
 $B=A-(\log r)I_d$ and $Z=\Phi(B)=P/r$. In time
-$\dd\tau=r\,\dd s$ the normalized excess
+$\dd\tau=r\,\dd t$ the normalized excess
 $(\ell(P)-\ell(0))/r$ controls the motion of $B$.
 For nonlinear losses the error in this dissipation estimate is
-integrable because $\int_0^\infty\|P_s\|_{\F}^2\,\dd s<\infty$
+integrable because $\int_0^\infty\|P_t\|_{\F}^2\,\dd t<\infty$
 along these failures (Theorem~\ref{node:thm:total-collapse-rigidity}).
 With $T_0=-\nabla\ell(0)$, the limiting shape is
 $Z_-=-c T_0^{-\top}$, $c=(\det T_0)^{1/d}$.
@@ -171,9 +171,9 @@ center-stable graph of positive codimension.
 \emph{Partial collapse.} In case (ii), when $q$ directions
 vanish and others survive, the conserved depth law
 \eqref{node:eq:depth-law} controls the interaction between the two
-blocks. In moving frames, let $S_s$ be the vanishing predictor
+blocks. In moving frames, let $S_t$ be the vanishing predictor
 block and $T_c$ the corresponding limiting target block. Then
-$q$ is even and $s S_s\to-T_c^{-\top}$ in squared-loss time
+$q$ is even and $t S_t\to-T_c^{-\top}$ in squared-loss time
 (Theorem~\ref{node:thm:regular-partial}). Rotations within the missing block again give $q(q-1)/2$
 expanding directions. To allow the limiting profiles to vary,
 we compare pairs of trajectories at equal missing volume.
@@ -189,7 +189,7 @@ probability zero (Appendix~\ref{node:sec:guide}).
 
 \emph{Transfer.} Entering the open region
 $2\Delta<c_-\sigma_{\min}(T)^2$ is equivalent to boundedness.
-Full support gives density. For cell averages $\eta=0$ in
+Full support gives density. For cell averages $\xi=0$ in
 Theorem~\ref{node:thm:finite-transfer}, giving \eqref{node:eq:common-rate}.
 \end{proof}
 
@@ -247,14 +247,14 @@ Under Assumption~\ref{ass:loss}, suppose $B_*<\infty$ and
 initialize by \eqref{node:eq:averages}. Assume that $\ell$ is
 convex or $C^{2,\alpha}$ for some $\alpha>0$ near the limiting
 ODE predictor, or radial about its unique minimizer.
-Write $W_s^{(N)}:=(A_s^{(N)}-A_0^{(N)})-(A_s-A_0)$.
+Write $W_t^{(N)}:=(A_t^{(N)}-A_0^{(N)})-(A_t-A_0)$.
 For all sufficiently large finite $N$,
 \begin{equation}\label{node:eq:strong-transfer}
- \sup_{s\ge0}\big(\|P_s^{(N)}-P_s\|_{\F}
-   +\|W_s^{(N)}\|_{\Hcal}\big)\le C/N,
+ \sup_{t\ge0}\big(\|P_t^{(N)}-P_t\|_{\F}
+   +\|W_t^{(N)}\|_{\Hcal}\big)\le C/N,
 \end{equation}
 where $C$ is independent of $N$. If $A_0\in H^1$, then also
-$\sup_{s\ge0}\|A_s^{(N)}-A_s\|_{\Hcal}=O(N^{-1})$.
+$\sup_{t\ge0}\|A_t^{(N)}-A_t\|_{\Hcal}=O(N^{-1})$.
 \end{proposition}
 \begin{proof}[Proof sketch]
 Let $D=P^{(N)}-P$, $G_N=\Gcal_{N,A^{(N)}}$ and $M_N=G_N^*G_N$.
@@ -265,7 +265,7 @@ $J=\nabla\ell(P^{(N)})-\nabla\ell(P)$ cancels. In the derivative
 of $\|Q_ND\|_{\Hcal}^2/2$ it contributes $-\langle D,J\rangle_{\F}$.
 This term is nonpositive near a convex minimum. For a
 H\"older Hessian, its positive part is at most
-$Ce^{-\nu s}\|D\|_{\F}^2$ for some $\nu>0$, by exponential
+$Ce^{-\nu t}\|D\|_{\F}^2$ for some $\nu>0$, by exponential
 gradient decay and positivity of the Hessian at the minimum.
 The remaining coefficients are integrable by the length bound,
 so Gronwall preserves the $O(1/N)$ mesh error. For radial losses
@@ -284,7 +284,7 @@ $Z_k$ of finite second moment. Add $Z_k$ to the $k$th cell
 average at every depth $N\ge k$. This noise converges weakly
 to zero almost surely. Its cost
 in \eqref{node:eq:deep-bound} is exactly
-$\eta^2=\mathbb E\|Z_1\|_{\F}^2$. With fresh draws at each depth
+$\xi^2=\mathbb E\|Z_1\|_{\F}^2$. With fresh draws at each depth
 the probability of exact fitting still tends to one
 (Corollary~\ref{node:cor:finite-random}). With noise alone the weak
 limit is zero. For the rotation in Example~\ref{node:ex:collapse}

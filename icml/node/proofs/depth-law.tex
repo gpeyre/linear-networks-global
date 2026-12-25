@@ -30,28 +30,28 @@ requirement on the trace in Appendix~\ref{node:sec:completion}.
 
 The following identity holds in distributions for any predictor
 loss along a differentiable gradient flow. In particular, the
-singular part of $\partial_t(\operatorname{sym}A_s)$, including
+singular part of $\partial_s(\operatorname{sym}A_t)$, including
 any jumps, is independent of training time.
 
 \begin{proposition}[Depth conservation for $L^2$ controls]
 \label{node:prop:depth-conservation}
 For every $A_0\in\Hcal$, direct gradient flow preserves
-$\mathcal C_{A_s}=\mathcal C_{A_0}$ as distributions.
+$\mathcal C_{A_t}=\mathcal C_{A_0}$ as distributions.
 It also preserves the centered trace profile
-$\tr A_s(t)-\int_0^1\tr A_s(r)\,\dd r$.
+$\tr A_t(s)-\int_0^1\tr A_t(r)\,\dd r$.
 \end{proposition}
 \begin{proof}
 The propagators are bounded and belong to $H^1$ in depth. Writing
-$H:=\partial_s A=-\Gcal_A(E)$ therefore gives $H\in H^1$ and
-$\partial_tH=HA^\top-A^\top H$.
+$H:=\partial_t A=-\Gcal_A(E)$ therefore gives $H\in H^1$ and
+$\partial_sH=HA^\top-A^\top H$.
 Differentiating \eqref{node:eq:depth-law} in training time gives
 \[
- \partial_t(H+H^\top)+H^\top A+A^\top H-HA^\top-AH^\top=0 .
+ \partial_s(H+H^\top)+H^\top A+A^\top H-HA^\top-AH^\top=0 .
 \]
 This computation is valid in distributions: the quadratic map from
 $L^2$ to $L^1$ is continuously differentiable, and all products with
 $H$ are integrable. Finally,
-$\tr\Gcal_A(E)(t)=\ip E{\Phi(A)}$ is independent of depth.
+$\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
 \end{proof}
 
 \subsection{Gram comparison}
@@ -59,11 +59,11 @@ $\tr\Gcal_A(E)(t)=\ip E{\Phi(A)}$ is independent of depth.
 At a fixed training time, consider the Gram matrices of the
 forward propagators as depth varies from zero to one. For a
 balanced profile they follow the geodesic from $I_d$ to
-$P_s^\top P_s$. We estimate the deviation from this geodesic
+$P_t^\top P_t$. We estimate the deviation from this geodesic
 by expressing the covariant acceleration in terms of the
 conserved depth law.
 
-The Gram path $G_s(t):=X_{A_s}(t)^\top X_{A_s}(t)$ lies in the
+The Gram path $G_t(s):=X_{A_t}(s)^\top X_{A_t}(s)$ lies in the
 positive definite cone equipped with the affine-invariant metric
 \[
  \ip{H}{K}_G:=\tr(G^{-1}HG^{-1}K),\qquad
@@ -71,7 +71,7 @@ positive definite cone equipped with the affine-invariant metric
  \norm{\log(G^{-1/2}HG^{-1/2})}_{\F}.
 \]
 This complete, simply connected, nonpositively curved manifold has
-geodesic $t\mapsto H^t$ from $I_d$ to $H\succ0$; see \citet{BhatiaEMI}.
+geodesic $s\mapsto H^s$ from $I_d$ to $H\succ0$; see \citet{BhatiaEMI}.
 
 \begin{theorem}[Gram comparison for a finite depth measure]
 \label{node:thm:gram-comparison}
@@ -82,17 +82,17 @@ $\operatorname{sym}A_0\in BV([0,1];\R^{d\times d})$.
 In this case let $\mu_0:=|\mathcal C_{A_0}|$ be its total
 variation measure, using the Frobenius norm, and define
 \begin{equation}\label{node:eq:measure-depth-defect}
- D_0(t):=\int_{(0,1)}(\min(t,u)-tu)\,\mathrm d\mu_0(u),
- \qquad \eta_0:=\max_tD_0(t)\le\frac14\mu_0((0,1)).
+ D_0(s):=\int_{(0,1)}(\min(s,u)-su)\,\mathrm d\mu_0(u),
+ \qquad \chi_0:=\max_sD_0(s)\le\frac14\mu_0((0,1)).
 \end{equation}
 For every training time and depth,
 \begin{equation}\label{node:eq:gram-distance}
- d_{\mathrm{aff}}\bigl(G_s(t),(P_s^\top P_s)^t\bigr)\le D_0(t).
+ d_{\mathrm{aff}}\bigl(G_t(s),(P_t^\top P_t)^s\bigr)\le D_0(s).
 \end{equation}
 In particular,
 \begin{equation}\label{node:eq:gram-order}
- e^{-D_0(t)}(P_s^\top P_s)^t
- \preceq G_s(t)\preceq e^{D_0(t)}(P_s^\top P_s)^t.
+ e^{-D_0(s)}(P_t^\top P_t)^s
+ \preceq G_t(s)\preceq e^{D_0(s)}(P_t^\top P_t)^s.
 \end{equation}
 \end{theorem}
 \begin{proof}
@@ -108,14 +108,14 @@ $H^1$, while $D$ is bounded and has finite variation.
 Thus $G'=2X^\top DX$ is a bounded $BV$ curve and $G$ is
 Lipschitz. The distributional product rule gives
 \[
- \mathrm dG'-G'G^{-1}G'\,\mathrm dt
+ \mathrm dG'-G'G^{-1}G'\,\mathrm ds
        =X^\top\,\mathrm d\mathcal C_A\,X .
 \]
 Since $XG^{-1/2}$ is orthogonal, the affine-invariant norm
 of the covariant acceleration measure is exactly $\mu_0$.
 No derivative of the skew-symmetric part has been taken.
 
-For $\bar G(t)=(P^\top P)^t$, apply the smooth function
+For $\bar G(s)=(P^\top P)^s$, apply the smooth function
 $f_\varepsilon=(d_{\rm aff}(G,\bar G)^2+\varepsilon^2)^{1/2}$
 to the continuous pair of paths. Differentiating its first
 derivative in distributions is legitimate because $G'$ is
@@ -145,7 +145,7 @@ predictor singular values. For a general profile, define the
 positive self-adjoint endpoint operator
 \begin{equation}\label{node:eq:unbalanced-metric}
  \mathcal M_A(E):=D\Phi(A)D\Phi(A)^*[E]
- =\int_0^1P G(t)^{-1}P^\top E G(t)\,\dd t.
+ =\int_0^1P G(s)^{-1}P^\top E G(s)\,\dd s.
 \end{equation}
 Its balanced counterpart is $\Kcal_P$ defined below. Operator order
 always refers to the associated Frobenius quadratic forms.
@@ -153,7 +153,7 @@ always refers to the associated Frobenius quadratic forms.
 \begin{proposition}[Balanced endpoint metric]\label{node:prop:balanced-endpoint}
 The balanced operator is
 \begin{equation}\label{node:eq:balanced-endpoint}
- \Kcal_P(E):=\int_0^1(PP^\top)^{1-t}E(P^\top P)^t\,\dd t.
+ \Kcal_P(E):=\int_0^1(PP^\top)^{1-s}E(P^\top P)^s\,\dd s.
 \end{equation}
 For $P=U\diag(\sigma_i)V^\top$, it acts entrywise on $U^\top EV$
 with coefficients $\mathsf L(\sigma_i^2,\sigma_j^2)$, where
@@ -167,10 +167,10 @@ Consequently, as operators on Frobenius matrix space,
  \preceq\sigma_{\max}(P)^2 I .
 \end{equation}
 If $\mathcal C_{A_0}=0$, then
-$\dot P_s=-\Kcal_{P_s}(\nabla\ell(P_s))$ exactly.
+$\dot P_t=-\Kcal_{P_t}(\nabla\ell(P_t))$ exactly.
 \end{proposition}
 \begin{proof}
-Integration of $\sigma_i^{2(1-t)}\sigma_j^{2t}$ gives the
+Integration of $\sigma_i^{2(1-s)}\sigma_j^{2s}$ gives the
 logarithmic mean, which lies between its arguments.
 The last assertion follows from \eqref{node:eq:gram-distance} with
 $D_0=0$, substituted into \eqref{node:eq:unbalanced-metric}.
@@ -181,34 +181,34 @@ $D_0=0$, substituted into \eqref{node:eq:unbalanced-metric}.
 Along any trajectory with a finite measure-valued depth law,
 using the constants of Theorem~\ref{node:prop:measure-gram-comparison},
 \begin{equation}\label{node:eq:metric-comparison}
- e^{-2\eta_0}\Kcal_{P_s}\preceq\mathcal M_{A_s}
- \preceq e^{2\eta_0}\Kcal_{P_s}.
+ e^{-2\chi_0}\Kcal_{P_t}\preceq\mathcal M_{A_t}
+ \preceq e^{2\chi_0}\Kcal_{P_t}.
 \end{equation}
 Also, every forward propagator satisfies, for $0\le a\le b\le1$,
 \begin{equation}\label{node:eq:forward-comparison}
- \norm{P_{A_s}(b,a)}_{\op}
- \le e^{\eta_0}\norm{P_s}_{\op}^{\,b-a}.
+ \norm{P_{A_t}(b,a)}_{\op}
+ \le e^{\chi_0}\norm{P_t}_{\op}^{\,b-a}.
 \end{equation}
 For squared loss, all these norms are therefore at most
-$e^{\eta_0}\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\}$,
+$e^{\chi_0}\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\}$,
 uniformly in training time.
 \end{corollary}
 \begin{proof}
 At fixed depth, \eqref{node:eq:gram-order} bounds both $G$ and $G^{-1}$
 relative to the corresponding balanced matrices by factors
-$e^{\pm D_0(t)}$. Congruence by $P$ and positivity of tensor products
-give factors $e^{\pm2D_0(t)}$ for the operator
+$e^{\pm D_0(s)}$. Congruence by $P$ and positivity of tensor products
+give factors $e^{\pm2D_0(s)}$ for the operator
 $E\mapsto PG^{-1}P^\top EG$. Integration proves
 \eqref{node:eq:metric-comparison}, using
-$P(P^\top P)^{-t}P^\top=(PP^\top)^{1-t}$.
+$P(P^\top P)^{-s}P^\top=(PP^\top)^{1-s}$.
 
-Put $H=P_s^\top P_s$. Since its powers commute,
+Put $H=P_t^\top P_t$. Since its powers commute,
 \[
- G_s(b)\preceq e^{\eta_0}H^b
- \preceq e^{\eta_0}\norm{P_s}_{\op}^{2(b-a)}H^a
- \preceq e^{2\eta_0}\norm{P_s}_{\op}^{2(b-a)}G_s(a).
+ G_t(b)\preceq e^{\chi_0}H^b
+ \preceq e^{\chi_0}\norm{P_t}_{\op}^{2(b-a)}H^a
+ \preceq e^{2\chi_0}\norm{P_t}_{\op}^{2(b-a)}G_t(a).
 \]
-Conjugating by $X_{A_s}(a)^{-1}$ and taking square roots proves
+Conjugating by $X_{A_t}(a)^{-1}$ and taking square roots proves
 \eqref{node:eq:forward-comparison}. The loss bounds the endpoint norm
 as stated.
 \end{proof}
@@ -216,7 +216,7 @@ as stated.
 Forward propagation is thus bounded even on a failing trajectory.
 Inverse propagation can still diverge when the endpoint becomes
 singular. The operator in \eqref{node:eq:metric-comparison} still
-depends on the entire Gram path. Replacing it by $\Kcal_{P_s}$ would change the dynamics.
+depends on the entire Gram path. Replacing it by $\Kcal_{P_t}$ would change the dynamics.
 
 \subsection{Controlling the volume and the residual}
 
@@ -231,28 +231,28 @@ It relates changes in volume to the dissipation of the loss.
 For every $A_0\in\Hcal$, without a regularity assumption on its depth law,
 \begin{equation}\label{node:eq:volume-dissipation}
  \mathcal M_A(P^{-\top})=P,\qquad
- \dot m_s=\ip{P_s}{P_s-T},\qquad
- |\dot m_s|\le\sqrt d\,v_s.
+ \dot m_t=\ip{P_t}{P_t-T},\qquad
+ |\dot m_t|\le\sqrt d\,v_t.
 \end{equation}
 \end{lemma}
 \begin{proof}
 The adjoint endpoint derivative obeys
-$\Gcal_A(P^{-\top})(t)=I_d$ at every depth, and
+$\Gcal_A(P^{-\top})(s)=I_d$ at every depth, and
 $D\Phi(A)[I_d]=P$. This proves the operator identity.
 Liouville's formula and
 $\tr\Gcal_A(P-T)=\ip P{P-T}$ give the formula for $\dot m$.
-Pairing $\partial_sA$ with the constant curve $I_d$ proves its
+Pairing $\partial_tA$ with the constant curve $I_d$ proves its
 Cauchy--Schwarz bound.
 \end{proof}
 
 \begin{lemma}[Logarithmic residual estimate]
 \label{node:lem:log-residual}
-If $\mathcal C_{A_0}$ is a finite measure, then for all $s\ge0$,
+If $\mathcal C_{A_0}$ is a finite measure, then for all $t\ge0$,
 \begin{equation}\label{node:eq:log-residual}
- v_s^2\ge\frac{e^{-2\eta_0}}{4m_s}N(P_s)^2,
+ v_t^2\ge\frac{e^{-2\chi_0}}{4m_t}N(P_t)^2,
  \qquad
- \norm{\dot P_s}_{\F}
- \le e^{\eta_0}\norm{P_s}_{\op}v_s.
+ \norm{\dot P_t}_{\F}
+ \le e^{\chi_0}\norm{P_t}_{\op}v_t.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -266,15 +266,15 @@ $\mathsf L(a,a)=a$. For $a\ge b>0$,
 \]
 The first inequality is $1-e^{-x}\ge x/(1+x)$.
 Since all singular values are at most $\Lambda$,
-$\log\mathrm{cond}(P_s)\le m_s-1$.
+$\log\mathrm{cond}(P_t)\le m_t-1$.
 Thus each coefficient is at least
-$(\sigma_i^2+\sigma_j^2)/(4m_s)$.
+$(\sigma_i^2+\sigma_j^2)/(4m_t)$.
 Summation and \eqref{node:eq:metric-comparison} prove the first assertion.
 The same comparison gives
-$\norm{\mathcal M_{A_s}}\le e^{2\eta_0}\norm{P_s}_{\op}^2$.
+$\norm{\mathcal M_{A_t}}\le e^{2\chi_0}\norm{P_t}_{\op}^2$.
 For any positive self-adjoint operator $M$,
 $\norm{ME}^2\le\norm M\ip E{ME}$; apply this to
-$\dot P_s=-\mathcal M_{A_s}(P_s-T)$ to obtain the second assertion.
+$\dot P_t=-\mathcal M_{A_t}(P_t-T)$ to obtain the second assertion.
 \end{proof}
 
 Unlike the bound in \eqref{node:eq:two-sided}, the denominator now grows only
@@ -295,38 +295,38 @@ in \eqref{node:eq:log-residual} to the remainder.
 \begin{theorem}[Logarithmic growth and asymptotic rank selection]
 \label{node:thm:rank-selection}
 Suppose $\mathcal C_{A_0}$ is a finite measure, and let
-$a:=\Delta_\infty\in\mathscr Q_T$ and $u_s:=\Delta_s-a$.
+$a:=\Delta_\infty\in\mathscr Q_T$ and $u_t:=\Delta_t-a$.
 There are a connected component $\mathscr C\subseteq\mathscr S_a$
 and a finite constant $C$, depending on the initialization and
-target, such that for all $s\ge0$,
+target, such that for all $t\ge0$,
 \begin{equation}\label{node:eq:polylog-bounds}
  \begin{split}
- m_s+\norm{A_s}_{\Hcal}&\le C\log(e+s),\qquad
- u_s\le \frac{C}{1+s},\\
- N(P_s)^2+\dist(P_s,\mathscr C)^2
-      &\le \frac{C\sqrt{\log(e+s)}}{1+s}.
+ m_t+\norm{A_t}_{\Hcal}&\le C\log(e+t),\qquad
+ u_t\le \frac{C}{1+t},\\
+ N(P_t)^2+\dist(P_t,\mathscr C)^2
+      &\le \frac{C\sqrt{\log(e+t)}}{1+t}.
  \end{split}
 \end{equation}
 Moreover, for every $0\le p<1$,
 \begin{equation}\label{node:eq:weighted-square-integrability}
- \int_0^\infty(1+s)^p
- \bigl(v_s^2+N(P_s)^2+\dist(P_s,\mathscr C)^2\bigr)\,\dd s<\infty.
+ \int_0^\infty(1+t)^p
+ \bigl(v_t^2+N(P_t)^2+\dist(P_t,\mathscr C)^2\bigr)\,\dd t<\infty.
 \end{equation}
 In particular, the entire endpoint approaches one stationary
 component of a fixed rank. If $T$ has pairwise distinct singular
 values, then this component is a singleton and
-$P_s\to T\Pi$ for one spectral projector $\Pi$.
+$P_t\to T\Pi$ for one spectral projector $\Pi$.
 \end{theorem}
 
 \begin{proof}
 \emph{The first-order gap.}
 For late times let $\bar P$ be a nearest point of $\mathscr S_a$
-to $P=P_s$, and write $\delta=\norm{P-\bar P}_{\F}$.
+to $P=P_t$, and write $\delta=\norm{P-\bar P}_{\F}$.
 Let $\Pi_c$ project onto the right singular directions of $P$
 corresponding to its $d-\operatorname{rank}\bar P$ smallest
 singular values. Then
 \begin{equation}\label{node:eq:gap-projection}
- u_s=\ip{P-T}{P\Pi_c}+O(\delta^2).
+ u_t=\ip{P-T}{P\Pi_c}+O(\delta^2).
 \end{equation}
 Indeed, near $\bar P$ this projector is smooth by the spectral
 gap. The pairing vanishes at $\bar P$ and its derivative is
@@ -337,51 +337,51 @@ compactness; away from the stationary set boundedness suffices,
 with any choice at ties.
 
 In singular coordinates the pairing is a sum of diagonal terms
-$\sigma_i (U^\top E_s V)_{ii}$. These have squared weights
+$\sigma_i (U^\top E_t V)_{ii}$. These have squared weights
 $\sigma_i^2$ in the balanced metric. Cauchy--Schwarz and
 \eqref{node:eq:metric-comparison} therefore bound the pairing by
-$\sqrt d\,e^{\eta_0}v_s$. Lemmas~\ref{node:lem:stationary-error}
-and~\ref{node:lem:log-residual} bound the remainder by $Cm_sv_s^2$.
+$\sqrt d\,e^{\chi_0}v_t$. Lemmas~\ref{node:lem:stationary-error}
+and~\ref{node:lem:log-residual} bound the remainder by $Cm_tv_t^2$.
 Thus
 \begin{equation}\label{node:eq:gap-barrier}
- u_s\le C(v_s+m_s v_s^2).
+ u_t\le C(v_t+m_t v_t^2).
 \end{equation}
 
 \emph{A scalar barrier.}
-Whenever $m_s u_s$ is increasing, \eqref{node:eq:volume-dissipation}
-and $-\dot u_s=v_s^2$ give
-$m_s v_s\le\sqrt d\,u_s\le\sqrt d\,\Delta_0$.
-Multiplying \eqref{node:eq:gap-barrier} by $m_s$ thus bounds
-$m_s u_s$ at every point of increase, hence everywhere.
-Dividing \eqref{node:eq:gap-barrier} by $v_s$ gives
-$u_s/v_s\le C(1+m_s v_s)$, which is bounded when $m_s v_s\le1$;
-otherwise use $u_s/v_s\le m_s u_s$. We may ignore stationary
+Whenever $m_t u_t$ is increasing, \eqref{node:eq:volume-dissipation}
+and $-\dot u_t=v_t^2$ give
+$m_t v_t\le\sqrt d\,u_t\le\sqrt d\,\Delta_0$.
+Multiplying \eqref{node:eq:gap-barrier} by $m_t$ thus bounds
+$m_t u_t$ at every point of increase, hence everywhere.
+Dividing \eqref{node:eq:gap-barrier} by $v_t$ gives
+$u_t/v_t\le C(1+m_t v_t)$, which is bounded when $m_t v_t\le1$;
+otherwise use $u_t/v_t\le m_t u_t$. We may ignore stationary
 trajectories, for which the result is immediate. Consequently
-$-\dot u_s\ge c u_s^2$ on the tail, proving the $1/(1+s)$ bound.
-On each dyadic interval $[t,2t]$ the control length is at most
-$\sqrt{t u_t}\le C$. Summing gives the logarithmic estimates
-on the control and on $m_s$.
+$-\dot u_t\ge c u_t^2$ on the tail, proving the $1/(1+t)$ bound.
+On each dyadic interval $[t_0,2t_0]$ the control length is at most
+$\sqrt{t_0 u_{t_0}}\le C$. Summing gives the logarithmic estimates
+on the control and on $m_t$.
 
 \emph{From energy to pointwise estimates.}
-On $[t,2t]$ for $t\ge1$ we have $\int_t^{2t}v_s^2\,\dd s\le C/t$
-and $N(P_s)^2\le C\log(e+t)v_s^2$. Dyadic summation yields the
+On $[t_0,2t_0]$ for $t_0\ge1$ we have $\int_{t_0}^{2t_0}v_t^2\,\dd t\le C/t_0$
+and $N(P_t)^2\le C\log(e+t_0)v_t^2$. Dyadic summation yields the
 weighted integrability for both terms. Since the residual map
 has bounded derivative on the endpoint sublevel,
 \[
- \left|\frac{\dd}{\dd s}N(P_s)^2\right|
- \le C N(P_s)\norm{\dot P_s}_{\F}
- \le C\sqrt{\log(e+s)}\,v_s^2.
+ \left|\frac{\dd}{\dd t}N(P_t)^2\right|
+ \le C N(P_t)\norm{\dot P_t}_{\F}
+ \le C\sqrt{\log(e+t)}\,v_t^2.
 \]
-Integrating on successive dyadic intervals from $s$ to infinity
+Integrating on successive dyadic intervals from $t$ to infinity
 gives the claimed pointwise bound, since $N$ tends to zero
 along a subsequence by Theorem~\ref{node:thm:loss-quantization}.
 
 \emph{Selection of one component.}
 Lemma~\ref{node:lem:stationary-error} gives
-$\dist(P_s,\mathscr S_a)\to0$ with the same squared rate and
+$\dist(P_t,\mathscr S_a)\to0$ with the same squared rate and
 weighted integrability. The finitely many compact components
 of $\mathscr S_a$ have positive pairwise separation.
-For sufficiently large $s$, the continuous endpoint trajectory
+For sufficiently large $t$, the continuous endpoint trajectory
 lies in their disjoint small neighborhoods and cannot switch
 between them. Call the selected component $\mathscr C$.
 This proves the remaining assertions, after enlarging constants
@@ -390,7 +390,7 @@ values every commuting orthogonal projector is a discrete choice
 of singular vectors, so each component is a singleton.
 \end{proof}
 
-These estimates control the growth of $A_s$ even on a failing
+These estimates control the growth of $A_t$ even on a failing
 trajectory. Their constants depend on when the path enters a
 neighborhood of the selected critical level.
 For repeated target singular values, convergence to a component

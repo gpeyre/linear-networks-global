@@ -17,11 +17,11 @@ matrices.
 
 \begin{theorem}[Quantized limiting loss without balancedness]
 \label{node:thm:loss-quantization}
-For every $A_0\in\Hcal$, there are times $s_j\to\infty$ and an
+For every $A_0\in\Hcal$, there are times $t_j\to\infty$ and an
 orthogonal projector $\Pi$ commuting with $T^\top T$ such that
-$P_{s_j}\to T\Pi$. Consequently,
+$P_{t_j}\to T\Pi$. Consequently,
 \begin{equation}\label{node:eq:quantized-loss}
- \Delta_\infty:=\lim_{s\to\infty}\Delta_s
+ \Delta_\infty:=\lim_{t\to\infty}\Delta_t
  =\frac12\norm{T(I_d-\Pi)}_{\F}^2
  \in\left\{\frac12\sum_{i\in I}\sigma_i(T)^2:
               I\subseteq\{1,\ldots,d\}\right\}.
@@ -122,7 +122,7 @@ need the exclusion of corank one even at such a shared level.
 \label{node:thm:corank-one-exclusion}
 For every $A_0\in\Hcal$, a positive limiting loss $a$ is possible
 only if $\mathscr S_a$ contains a matrix of corank at least two.
-Moreover, $P_s$ cannot approach a corank-one stationary component,
+Moreover, $P_t$ cannot approach a corank-one stationary component,
 even if it shares its loss with other ranks.
 \end{theorem}
 \begin{proof}
@@ -139,21 +139,21 @@ the trajectory cannot approach a corank-one component.
 \begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}
 For $d\ge2$ and arbitrary $A_0\in\Hcal$, if at any finite time
 \begin{equation}\label{node:eq:two-mode-capture}
- \Delta_s\le a_2:=\tfrac12(\beta_1^2+\beta_2^2),
+ \Delta_t\le a_2:=\tfrac12(\beta_1^2+\beta_2^2),
 \end{equation}
 then training converges strongly to an exact fit, eventually
 exponentially. For each fixed $T$, smooth failing controls exist
 with initial loss arbitrarily close to $a_2$ from above.
 \end{corollary}
 \begin{proof}
-A failure would have $\Delta_s>\Delta_\infty\ge a_2$ by the
+A failure would have $\Delta_t>\Delta_\infty\ge a_2$ by the
 two preceding theorems. Use Corollary~\ref{node:prop:hitting} for the rate.
 
 For sharpness take an oriented SVD $T=U\diag(\beta_i)V^\top$,
 and let $J$ flip the first two signs. Choose a smooth path
-$O(t)\in\SO(d)$ from $V$ to $UJ$. The isometry
+$O(s)\in\SO(d)$ from $V$ to $UJ$. The isometry
 \[
- A(t)=O'(t)O(t)^\top+O(t)D(t)O(t)^\top
+ A(s)=O'(s)O(s)^\top+O(s)D(s)O(s)^\top
 \]
 takes $\Phi(D)$ to $UJ\Phi(D)V^\top$ and intertwines training
 for the diagonal target $J\diag(\beta_i)$ with training for $T$.

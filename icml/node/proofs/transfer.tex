@@ -5,11 +5,11 @@ Here we compare training of the finite networks with training
 of the ODE, allowing the initial weights to converge only weakly.
 In this setting the weights themselves may differ by an order-one
 quantity at time zero. We therefore estimate the error in the
-predictor and the error in the change of the weights. With $A_s$
-the ODE curve and $A_s^{(N)}$ the trained step field, put
+predictor and the error in the change of the weights. With $A_t$
+the ODE curve and $A_t^{(N)}$ the trained step field, put
 \[
- D_s:=P_s^{(N)}-P_s,\qquad
- W_s:= (A_s^{(N)}-A_0^{(N)})-(A_s-A_0).
+ D_t:=P_t^{(N)}-P_t,\qquad
+ W_t:= (A_t^{(N)}-A_0^{(N)})-(A_t-A_0).
 \]
 Here and below we suppress the index $N$ on the two errors.
 Comparing updates ensures $W_0=0$ even for weakly converging starts.
@@ -21,7 +21,7 @@ over each cell. It is therefore insensitive to any oscillation
 of zero mean on every cell. To preserve this cancellation in the
 error bound, we compare the primitives only at mesh points:
 \[
- \rho_N(H):=\max_{0\le j\le N}\left\|\int_0^{j/N}H(t)\,\dd t\right\|_{\F},
+ \rho_N(H):=\max_{0\le j\le N}\left\|\int_0^{j/N}H(s)\,\dd s\right\|_{\F},
  \qquad
  \epsilon_N:=\rho_N(A_0^{(N)}-A_0)+1/N .
 \]
@@ -46,7 +46,7 @@ Write $\bar A$ for the cell averages of $A$ and $I_k$ for cell $k$.
 The operator norms of all propagators and partial products below
 are bounded by the exponential of the corresponding $L^1$ norm.
 First compare $A$ with the Euler product for $\bar A$.
-Put $a_k:=\int_{I_k}\|A(t)\|_{\F}\,\dd t$. Expanding the ODE
+Put $a_k:=\int_{I_k}\|A(s)\|_{\F}\,\dd s$. Expanding the ODE
 integral equation once, its exact propagator across $I_k$ differs
 from $I_d+\bar A_k/N$ by at most $C a_k^2$ in Frobenius norm.
 By telescoping, the error on every union of consecutive cells is
@@ -62,7 +62,7 @@ $b$ down to $k+1$ and $J_k$ the product for $\bar A$ from $k-1$
 down to $a$. Telescoping gives the difference
 \[
  \sum_{k=a}^b L_k(H_k-H_{k-1})J_k,\qquad
- H_k:=\int_0^{k/N}(B-A)(t)\,\dd t .
+ H_k:=\int_0^{k/N}(B-A)(s)\,\dd s .
 \]
 Both product sequences have uniformly bounded total variation: adding
 or removing one factor costs at most $C\|B_j\|_{\F}/N$ or
@@ -84,51 +84,51 @@ can be bounded by their current loss gaps.
 On a fixed training interval $[0,S]$, both families of weights
 stay in a common ball by the energy estimate in
 Appendix~\ref{app:resnets}: the initial norms, endpoints and losses
-are uniformly bounded. Write $G_N:=\Gcal_{N,A_s^{(N)}}$ and
-$G:=\Gcal_{A_s}$. Since
-$\rho_N(A_s^{(N)}-A_s)\le\rho_N(A_0^{(N)}-A_0)+\|W_s\|_{\Hcal}$,
+are uniformly bounded. Write $G_N:=\Gcal_{N,A_t^{(N)}}$ and
+$G:=\Gcal_{A_t}$. Since
+$\rho_N(A_t^{(N)}-A_t)\le\rho_N(A_0^{(N)}-A_0)+\|W_t\|_{\Hcal}$,
 Lemma~\ref{node:lem:mesh-consistency} gives
 \begin{equation}\label{node:eq:finite-difference}
- \|D_s\|_{\F}+\|G_N-G\|_{\F\to\Hcal}
- \le C_S(\epsilon_N+\|W_s\|_{\Hcal}).
+ \|D_t\|_{\F}+\|G_N-G\|_{\F\to\Hcal}
+ \le C_S(\epsilon_N+\|W_t\|_{\Hcal}).
 \end{equation}
 The adjoints and endpoint gradients are bounded there.
 Subtracting the two training equations and using $L$-smoothness
-yields $\|\dot W_s\|_{\Hcal}\le C_S(\epsilon_N+\|W_s\|_{\Hcal})$.
-Thus $\sup_{s\le S}(\|D_s\|_{\F}+\|W_s\|_{\Hcal})\le C'_S\epsilon_N$.
+yields $\|\dot W_t\|_{\Hcal}\le C_S(\epsilon_N+\|W_t\|_{\Hcal})$.
+Thus $\sup_{t\le S}(\|D_t\|_{\F}+\|W_t\|_{\Hcal})\le C'_S\epsilon_N$.
 
 Let $F_N:=A_0^{(N)}-A_0\rightharpoonup0$. Its inner product with
-$A_s$ tends to zero uniformly on $[0,S]$ by compactness of the
+$A_t$ tends to zero uniformly on $[0,S]$ by compactness of the
 trajectory segment and boundedness of $(F_N)$. Expanding
-$\|A_s+F_N+W_s\|_{\Hcal}^2$ gives
+$\|A_t+F_N+W_t\|_{\Hcal}^2$ gives
 \[
- \limsup_N\sup_{s\le S}\|A_s^{(N)}\|_{\Hcal}^2
- \le B_*^2+\eta^2.
+ \limsup_N\sup_{t\le S}\|A_t^{(N)}\|_{\Hcal}^2
+ \le B_*^2+\xi^2.
 \]
-Choose $\sqrt{B_*^2+\eta^2}<b<B$. For $N\ge2B^2$ we have
+Choose $\sqrt{B_*^2+\xi^2}<b<B$. For $N\ge2B^2$ we have
 $q_N(B)\ge q:=e^{-B}/2$. Given any $0<\delta<B-b$, choose $S$
 so large that $q^{-1}\sqrt{2\Delta_S/\kappa}<\delta$ using
 Theorem~\ref{thm:resnet-conditional} for the ODE.
 For this fixed $S$, all sufficiently large $N$ satisfy
-$\sup_{s\le S}\|A_s^{(N)}\|_{\Hcal}\le b$ and
+$\sup_{t\le S}\|A_t^{(N)}\|_{\Hcal}\le b$ and
 $q^{-1}\sqrt{2\Delta_S^{(N)}/\kappa}<\delta$.
 The test \eqref{eq:resnet-local} thus prevents any exit after $S$.
 This proves the common bound $B$ and the rate for large $N$.
 
 By \eqref{eq:resnet-length} both tails have length at most $\delta$,
-so $\sup_{s\ge S}\|W_s\|_{\Hcal}\le\|W_S\|_{\Hcal}+2\delta$.
+so $\sup_{t\ge S}\|W_t\|_{\Hcal}\le\|W_S\|_{\Hcal}+2\delta$.
 Send $N$ to infinity and then $\delta$ to zero.
 Now \eqref{node:eq:finite-difference} holds on the entire half-line
 with a constant depending on $B$ alone for fixed dimension.
 This gives uniform endpoint convergence as well.
 
-By Theorem~\ref{thm:resnet-conditional}, $A_s$ has a strong limit
-as $s\to\infty$. Hence the whole ODE path has compact closure,
-so $\sup_{s\ge0}|\langle F_N,A_s\rangle_{\Hcal}|\to0$.
+By Theorem~\ref{thm:resnet-conditional}, $A_t$ has a strong limit
+as $t\to\infty$. Hence the whole ODE path has compact closure,
+so $\sup_{t\ge0}|\langle F_N,A_t\rangle_{\Hcal}|\to0$.
 Using the uniform update estimate in the same norm expansion gives
 \[
- \sup_{s\ge0}\left|\|A_s^{(N)}\|_{\Hcal}^2
-       -\|A_s\|_{\Hcal}^2-\|F_N\|_{\Hcal}^2\right|\longrightarrow0 .
+ \sup_{t\ge0}\left|\|A_t^{(N)}\|_{\Hcal}^2
+       -\|A_t\|_{\Hcal}^2-\|F_N\|_{\Hcal}^2\right|\longrightarrow0 .
 \]
 Taking the supremum of the squared norms and then the limit superior
 in $N$ proves \eqref{node:eq:deep-bound}.
@@ -157,11 +157,11 @@ $T$ the unique minimizer, the relative speed satisfies
 Set $a(0):=\kappa$. At each depth, let
 $\widehat A_\tau$ denote the trajectory for squared loss, with
 $\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
-The trajectory for $\ell$ is $A_s=\widehat A_{\tau(s)}$,
-where $\tau(s)$ is the inverse of
+The trajectory for $\ell$ is $A_t=\widehat A_{\tau(t)}$,
+where $\tau(t)$ is the inverse of
 \[
- s(\tau):=\int_0^\tau \frac{\dd v}{a(\widehat r_v)},\qquad
- \kappa s\le\tau(s)\le Ls.
+ t(\tau):=\int_0^\tau \frac{\dd v}{a(\widehat r_v)},\qquad
+ \kappa t\le\tau(t)\le Lt.
 \]
 In particular the two trajectories have the same weight bound
 and the same limit whenever either converges.
@@ -201,16 +201,16 @@ Assumption~\ref{ass:loss}, with limiting predictor $P_\infty$.
 Compare it with a family of paths $Y$ satisfying
 \[
  \dot Y=-\Gcal_{N,Y}\nabla\ell(\Phi_N(Y))+\mathcal R,\qquad
- \delta:=\epsilon_N+\int_0^\infty\|\mathcal R_s\|_{\Hcal}\,\dd s\to0,
+ \delta:=\epsilon_N+\int_0^\infty\|\mathcal R_t\|_{\Hcal}\,\dd t\to0,
 \]
 where $\epsilon_N=\rho_N(Y_0-X_0)+1/N$. Allow $N=\infty$
 with $Y_0=X_0$ and $\epsilon_\infty=0$. Suppose the paths
 have uniformly bounded norms and lengths, and
-$\|\nabla\ell(\Phi_N(Y_s))\|_{\F}\le C e^{-\nu s}$ for some common
+$\|\nabla\ell(\Phi_N(Y_t))\|_{\F}\le C e^{-\nu t}$ for some common
 $C,\nu>0$. If $\ell$ is convex or $C^{2,\alpha}$ ($\alpha>0$)
 near $P_\infty$, or radial about its unique minimizer, then
 \begin{equation}\label{node:eq:finite-update}
- \sup_{s\ge0}\big(\|D_s\|_{\F}+\|W_s\|_{\Hcal}\big)\le C'\delta,
+ \sup_{t\ge0}\big(\|D_t\|_{\F}+\|W_t\|_{\Hcal}\big)\le C'\delta,
  \qquad D:=\Phi_N(Y)-\Phi(X),\quad W:=(Y-Y_0)-(X-X_0).
 \end{equation}
 \end{lemma}
@@ -221,22 +221,22 @@ We first treat the two local hypotheses. On every fixed interval
 \eqref{node:eq:finite-difference} and Gronwall give an $O(\delta)$
 bound, since the forcing contributes at most $\delta$.
 By Theorem~\ref{thm:resnet-conditional} and smoothness,
-$\|P_s-P_\infty\|_{\F}+\|E_s\|_{\F}\le C e^{-\nu s}$, reducing
+$\|P_t-P_\infty\|_{\F}+\|E_t\|_{\F}\le C e^{-\nu t}$, reducing
 $\nu$ if necessary.
 
 \emph{The cost of negative curvature.}
 We claim that
 \[
- -\langle D,J\rangle_{\F}\le b(s)\|D\|_{\F}^2,
- \qquad \int_0^\infty b(s)\,\dd s\le C .
+ -\langle D,J\rangle_{\F}\le b(t)\|D\|_{\F}^2,
+ \qquad \int_0^\infty b(t)\,\dd t\le C .
 \]
 On a fixed initial interval take $b=L$. At late times, if
-$\|D\|_{\F}\ge e^{-\nu s/2}$, the bound $\|J\|_{\F}\le C e^{-\nu s}$
-gives $b=C e^{-\nu s/2}$. Otherwise the segment from $P$ to
-$P+D$ lies within $C e^{-\nu s/2}$ of $P_\infty$. Local convexity
+$\|D\|_{\F}\ge e^{-\nu t/2}$, the bound $\|J\|_{\F}\le C e^{-\nu t}$
+gives $b=C e^{-\nu t/2}$. Otherwise the segment from $P$ to
+$P+D$ lies within $C e^{-\nu t/2}$ of $P_\infty$. Local convexity
 then gives $b=0$. In the $C^{2,\alpha}$ case use
 $\nabla^2\ell(P_\infty)\succeq0$ and integrate the Hessian on
-the segment to obtain $b=C e^{-\alpha\nu s/2}$.
+the segment to obtain $b=C e^{-\alpha\nu t/2}$.
 
 \emph{Subtracting the predictor error.}
 Let $G_N=\Gcal_{N,Y}$, $G=\Gcal_X$, $M_N=G_N^*G_N$ and $M=G^*G$.
@@ -255,12 +255,12 @@ $\|D\|_{\F}+\|W\|_{\Hcal}$. The equations
  \dot W=-G_NJ-(G_N-G)E+\mathcal R
 \]
 show that $J$ cancels in $\dot Z$ and contributes only
-$-\langle D,J\rangle_{\F}$ to $\tfrac12\partial_s p^2$.
+$-\langle D,J\rangle_{\F}$ to $\tfrac12\partial_t p^2$.
 By \eqref{node:eq:finite-difference} and the second derivative
 bound in Lemma~\ref{lem:rhb-products}(i),
 \[
  \|M_N-M\|+\|G_N-G\|\le C(\epsilon_N+\|W\|_{\Hcal}),\qquad
- \|\partial_s M_N^{-1}\|+\|\dot Q_N\|\le C\|\dot Y\|_{\Hcal}.
+ \|\partial_t M_N^{-1}\|+\|\dot Q_N\|\le C\|\dot Y\|_{\Hcal}.
 \]
 Consequently $w:=p+\|Z\|_{\Hcal}$ satisfies, almost everywhere,
 \[
@@ -272,13 +272,13 @@ Since $W_0=0$ and $\|D_0\|_{\F}\le C\epsilon_N$, Gronwall with
 these integrable coefficients proves \eqref{node:eq:finite-update}.
 
 \emph{Radial losses.}
-Use the two clocks $\dd v=a(r)\,\dd s$ of Lemma~\ref{node:lem:radial},
+Use the two clocks $\dd v=a(r)\,\dd t$ of Lemma~\ref{node:lem:radial},
 one for each path. This gives squared-loss flows with forcing
 $\mathcal R/a(r)$ for $Y$ and zero for $X$. Both lengths and
 the integral norm of the forcing are unchanged. The gradients
 for squared loss still decay exponentially since $\kappa\le a\le L$.
 The convex case therefore gives \eqref{node:eq:finite-update}
-at equal $v$. Write $s_N(v),s_\infty(v)$ for the inverse clocks
+at equal $v$. Write $t_N(v),t_\infty(v)$ for the inverse clocks
 and $r_N(v),r_\infty(v)$ for the distances of the predictors to $T$.
 At equal $v$, subtracting the two radial gradients gives
 \[
@@ -288,11 +288,11 @@ Only the unperturbed radius needs to decrease:
 $r_\infty(v)\le e^{-c(v-u)}r_\infty(u)$ for $v\ge u$, by
 Theorem~\ref{thm:resnet-conditional} for squared loss. Thus
 \[
- r_\infty(v)|s_N(v)-s_\infty(v)|
+ r_\infty(v)|t_N(v)-t_\infty(v)|
  \le C\delta\kappa^{-2}\int_0^v e^{-c(v-u)}\,\dd u\le C'\delta .
 \]
-At equal $s$ let $v$ be the smaller of the two clock values.
-They differ by at most $L|s_N(v)-s_\infty(v)|$. Compare the
+At equal $t$ let $v$ be the smaller of the two clock values.
+They differ by at most $L|t_N(v)-t_\infty(v)|$. Compare the
 paths at the clock value of $Y$, then move only $X$ between
 the two clock values. Its weight and predictor speeds there
 are bounded by $C r_\infty(v)$, so this costs $O(\delta)$.
@@ -320,11 +320,11 @@ Draw $A_0$ as in Theorem~\ref{node:thm:deviatoric-gaussian}.
 Let $(Z_k)_{k\ge1}$ be independent identically distributed centered
 random matrices, independent of $A_0$, with finite second moment. Put
 \[
- A^{(N)}_{0,k}=N\int_{(k-1)/N}^{k/N} A_0(t)\,\dd t+Z_k .
+ A^{(N)}_{0,k}=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s+Z_k .
 \]
 Almost surely, \eqref{node:eq:deep-bound} holds with
-$\eta^2=\mathbb E\|Z_1\|_{\F}^2$, and the networks converge to exact
-fits at any common loss exponent $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\eta^2})$
+$\xi^2=\mathbb E\|Z_1\|_{\F}^2$, and the networks converge to exact
+fits at any common loss exponent $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\xi^2})$
 for all sufficiently large $N$.
 In particular the probability of exact fitting tends to one,
 also when new samples are drawn at each depth.
@@ -335,7 +335,7 @@ Almost surely $N^{-1}\sum_{k\le N}\|Z_k\|_{\F}^2\to\mathbb E\|Z_1\|_{\F}^2$ and
 $N^{-1}\max_{j\le N}\|\sum_{k\le j}Z_k\|_{\F}\to0$ by the strong law.
 Thus the step noise converges weakly to zero: test first against
 fixed interval indicators and then use density. Strong convergence
-of the cell averages gives the claimed value of $\eta^2$.
+of the cell averages gives the claimed value of $\xi^2$.
 Apply Theorem~\ref{node:thm:finite-transfer} pathwise on the full-measure
 event of Theorem~\ref{node:thm:deviatoric-gaussian}. The probability
 limit follows by bounded convergence since the success probability

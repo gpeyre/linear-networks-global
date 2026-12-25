@@ -16,8 +16,8 @@ function. Suppose, with $c>0$,
 \end{equation}
 Then $R(Y)\le R_*:=\sinh(\arsinh R(Y_0)+2\sqrt{u_0/c})$.
 With $b:=c/(1+R_*^2)$, one has
-$u_s\le u_0e^{-bs}$ and
-$\int_s^\infty\norm{Y'_v}_{\Hcal}\,\dd v\le2\sqrt{u_s/b}$.
+$u_t\le u_0e^{-bt}$ and
+$\int_t^\infty\norm{Y'_v}_{\Hcal}\,\dd v\le2\sqrt{u_t/b}$.
 \end{lemma}
 \begin{proof}
 Since $R$ is $1$-Lipschitz in the Hilbert norm, while $u>0$,
@@ -32,13 +32,13 @@ If $u$ vanishes both $u$ and $Y$ are constant thereafter.
 \end{proof}
 
 \begin{corollary}[Capture implies strong convergence]\label{node:prop:hitting}
-If $\Delta_s\to0$, then the controls converge strongly to a
+If $\Delta_t\to0$, then the controls converge strongly to a
 finite exact fit, exponentially after a finite time.
 \end{corollary}
 \begin{proof}
-Choose $s_0$ with $\Delta_{s_0}<\beta_1^2/2$.
+Choose $t_0$ with $\Delta_{t_0}<\beta_1^2/2$.
 Loss monotonicity gives
-$\sigma_{\min}(P_s)\ge\beta_1-\sqrt{2\Delta_{s_0}}>0$
-for all $s\ge s_0$. Apply Theorem~\ref{thm:resnet-margin} to the
+$\sigma_{\min}(P_t)\ge\beta_1-\sqrt{2\Delta_{t_0}}>0$
+for all $t\ge t_0$. Apply Theorem~\ref{thm:resnet-margin} to the
 restarted flow.
 \end{proof}

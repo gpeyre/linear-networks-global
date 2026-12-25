@@ -9,7 +9,7 @@ hidden Gram matrices. This gives a rate in terms of the initial
 factorization, even when the initial prediction error is large.
 With momentum this difference varies. We show that energy
 dissipation controls its variation and gives an explicit
-condition on the damping. For a residual network, the same
+bound on the inertia. For a residual network, the same
 calculation must account for all pairs of consecutive layers
 without losing the rate as the depth increases. We measure
 the residual weights by their root mean square over the layers.
@@ -71,7 +71,7 @@ the implicit bias of diagonal linear networks. For nonlinear networks,
 \citet{WuKungurtsevMondelli2023} study a mean-field heavy-ball
 limit and characterize optimality under convergence assumptions.
 For two matrix factors, our bound on the imbalance drift gives
-exponential convergence at sufficiently high damping whenever the
+exponential convergence for sufficiently small inertia whenever the
 initial effective imbalance is positive, even for singular
 position covariances. For residual products the same argument
 controls the sum of the drifts across all layers.
@@ -124,9 +124,9 @@ loss this lets us dispense with small initial error at fixed
 square width.
 
 \paragraph{Neural ODEs.}
-When the matrices $A_k$ sample a continuous depth profile $A(t)$,
+When the matrices $A_k$ sample a continuous depth profile $A(s)$,
 the residual updates are Euler steps for the neural ODE
-$x'(t)=A(t)x(t)$ on $[0,1]$ \citep{ChenRubanovaBettencourtDuvenaud2018}.
+$x'(s)=A(s)x(s)$ on $[0,1]$ \citep{ChenRubanovaBettencourtDuvenaud2018}.
 For balanced products, \citet{Cohen2023} identify the limiting
 operator governing the predictor. \citet{PfaffUhlenbeck2026}
 derive the continuous analogue of the adjacent Gram differences.
@@ -154,10 +154,13 @@ on the interaction between vanishing and surviving directions.
 \paragraph{Contributions.}
 Section~\ref{sec:model} recalls the two-factor rate and proves a
 finite-width transfer bound (Proposition~\ref{cor:finite-width}).
-Section~\ref{sec:momentum} bounds the damping needed for two
-factors and recovers the gradient-flow exponent at large damping
-(Theorem~\ref{thm:hb-high}). At fixed damping we instead give a
-condition on the initial covariance (Theorem~\ref{thm:momentum}).
+Section~\ref{sec:momentum} uses inverse damping $\eta$ so that
+the acceleration has coefficient $\eta^2$. For two factors with
+zero initial velocities we give an explicit upper bound on $\eta$
+and recover the gradient-flow exponent as $\eta\to0$
+(Theorem~\ref{thm:hb-high}). Theorem~\ref{thm:hb-velocity} extends
+the bound to arbitrary initial velocities. At fixed $\eta>0$ we give
+a condition on the initial covariance (Theorem~\ref{thm:momentum}).
 Section~\ref{sec:resnets} treats finite residual networks and the
 neural ODE together. We give rates under a weight bound or a
 predictor margin
@@ -176,10 +179,10 @@ to order $1/N$ uniformly in training time
 (Proposition~\ref{node:prop:approximation}).
 Section~\ref{sec:residual-momentum} gives explicit heavy-ball
 rates at every depth (Theorem~\ref{thm:rhb}). An energy threshold
-guarantees convergence at any positive damping for the ODE
+guarantees convergence for every $\eta>0$ for the ODE
 and all sufficiently deep networks; it is sharp for radial
 losses in the ODE (Theorem~\ref{thm:rhb-capture}).
-For the generic starts above, it gives convergence at high
-damping and a uniform error of order $N^{-1}+\gamma^{-2}$ from
-rest in rescaled time, where $\gamma$ is the damping
+For the generic starts above we prove convergence for sufficiently
+small $\eta$. With bounded initial velocities and the stated
+regularity, the error is $O(N^{-1}+\eta^2)$ uniformly in training time
 (Theorem~\ref{thm:rhb-transfer} and Corollary~\ref{cor:rhb-error}).
