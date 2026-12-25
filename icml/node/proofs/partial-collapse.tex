@@ -1,7 +1,8 @@
 \section{Classification of partial collapse}\label{node:sec:resolution-two}
 
-We now consider the case where some singular values of the
-predictor vanish and others stay bounded away from zero.
+We continue with squared loss for the ODE at $\eta=0$.
+Suppose some singular values of the predictor vanish and
+others stay bounded away from zero.
 We apply the volume normalization of Appendix~\ref{node:sec:collapse}
 to the vanishing block. The additional terms come from the
 rotation of the singular subspaces and from the interaction of
@@ -99,10 +100,10 @@ Now $\dot{\widetilde T}_t=-\Omega_{L,t}\widetilde T_t+
 \widetilde T_t\Omega_{R,t}$. Its diagonal-block derivatives
 contain only angular cross blocks multiplied by $T_{rc,t}$ or
 $T_{cr,t}$. Equation~\eqref{node:eq:moving-active-error} proves
-\eqref{node:eq:moving-frame-bounds}. Since $N(P_t)\le C\sqrt{m_t}v_t$
-$m_t\le C\log(e+t)$, while $h_t^2\le\dist(P_t,\mathscr C)^2$
-gives $\zeta_t\ge c\log(e+t)$ by Theorem~\ref{node:thm:rank-selection}.
-Thus the tail is at most $C\int_t^\infty v_u^2\,\dd u=C u_t$,
+\eqref{node:eq:moving-frame-bounds}. Lemma~\ref{node:lem:log-residual} gives $N(P_t)\le C\sqrt{m_t}v_t$.
+By Theorem~\ref{node:thm:rank-selection}, $m_t\le C\log(e+t)$,
+while $h_t^2\le\dist(P_t,\mathscr C)^2$ gives
+$\zeta_t\ge c\log(e+t)$. Thus the tail is at most $C\int_t^\infty v_u^2\,\dd u=C u_t$,
 proving \eqref{node:eq:moving-target-tail}.
 
 Thus both target diagonal blocks converge. Their cross blocks tend
@@ -276,7 +277,7 @@ to infinity, and $m_t+\norm{A_t}_{\Hcal}=O(\log(e+t))$.
 
 For the proof write $\rho=r_{c,t}$, $Z=S/\rho$, $B=T_{cc,t}$,
 $B_\infty=T_{cc,\infty}$, and $\dd\tau=\rho\,\dd t$.
-We use a dot for physical time $t$ and a prime for $\tau$.
+We use a dot for training time $t$ and a prime for $\tau$.
 Let $\Pi_c$ be the right missing projector in the original
 coordinates. Define two depth curves
 \[

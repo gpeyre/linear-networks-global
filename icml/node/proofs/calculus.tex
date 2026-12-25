@@ -73,7 +73,7 @@ by studying the evolution of this single scalar, without
 imposing a distribution on the initialization.
 
 \begin{proposition}[Explicit scalar convergence]\label{node:prop:scalar}
-Let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
+For squared loss and $\eta=0$, let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
 $p_0:=\exp(\int_0^1 A_0(s)\,\dd s)$. Then
 \begin{equation}\label{node:eq:scalar-special-flow}
  \dot p_t=-p_t^2(p_t-T),\qquad
@@ -103,6 +103,43 @@ The loss bound follows, and the control estimate follows from
 $|\log p_t-\log T|\le |p_t-T|/m$.
 The projection assertion follows because constants are the
 orthogonal complement of the zero-mean curves.
+\end{proof}
+
+\begin{proposition}[Scalar convergence at every inertia]\label{node:prop:scalar-hb}
+In the scalar ODE take a smooth radial PL loss with unique
+minimizer $T>0$. For every $A_0\in L^2$, every $\eta\ge0$ and
+any $V_0\in L^2$ if $\eta>0$, the weights converge exponentially
+to an exact fit. With $\bar H:=\int_0^1 H(s)\,\dd s$ and $p_t:=\exp(\bar A_t)$,
+\[
+ A_\infty=A_0+\log(T/p_0)+\eta^2(V_0-\bar V_0),\qquad
+ p_t\ge\min(p_0,T)\exp(-\eta\sqrt{2\cE_0}).
+\]
+For fixed initial fields the rates are uniform on each
+$[0,\eta_{\max}]$, also for all sufficiently deep networks
+initialized by cell averages.
+\end{proposition}
+\begin{proof}
+Write $z_t=\bar A_t=\log p_t$. The gradient is constant in depth, so
+\[
+ \eta^2\ddot z+\dot z=-p\,\ell'(p),\qquad
+ A_t-z_t=A_0-\bar A_0+\eta^2 k_\eta(t)(V_0-\bar V_0)
+\]
+with $k_\eta$ from \eqref{eq:rhb-kernel}. On any interval where
+$z<\log T$, the right side of the first equation is positive by
+\eqref{node:eq:radial-clock}. At zero inertia $z$ increases there.
+For $\eta>0$, starting at the left endpoint $u$ of that interval,
+$\dot z_t\ge e^{-(t-u)/\eta^2}\dot z_u$. Thus the total drop below
+$z_u$ is at most $\eta^2|\dot z_u|\le\eta\sqrt{2\cE_0}$.
+This proves the lower bound. The upper bound
+$p_t\le T+\sqrt{2\cE_0/\kappa}$ follows from the quadratic growth
+in Lemma~\ref{node:lem:radial}. Hence $A$ stays bounded, uniformly
+on each indicated interval of inertias. Apply
+Theorem~\ref{thm:resnet-conditional} and pass to the limit in
+the centered equation. For cell averages,
+Lemma~\ref{lem:rhb-entry} at each $\bar\eta\in[0,\eta_{\max}]$
+and a finite subcover give a common ball at all sufficiently
+large depths. Increase the depth threshold beyond twice the
+squared radius to obtain a common rate.
 \end{proof}
 
 \subsection{Propagation bounds and the singular boundary}

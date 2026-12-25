@@ -1,8 +1,8 @@
 \section{Loss levels and a sharp capture threshold}\label{node:sec:unrestricted}
 \label{node:sec:partial}
 
-We specialize Proposition~\ref{node:prop:gram} to squared
-loss. In this case we can identify the possible limiting loss
+We specialize Theorem~\ref{node:prop:gram} to squared
+loss and $\eta=0$. In this case we can identify the possible limiting loss
 values in terms of the target singular values and prove that
 the two-direction threshold is sharp. The argument applies
 to every $L^2$ initial profile and requires no balance assumption.
@@ -33,7 +33,7 @@ endpoint trajectory.
 \end{theorem}
 \begin{proof}
 The stationary subsequence argument in the proof of
-Proposition~\ref{node:prop:gram} gives a limit $\bar P$ with
+Theorem~\ref{node:prop:gram} gives a limit $\bar P$ with
 $\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
 Here the residual is
 $N(P)^2=\|P^\top(P-T)\|_{\F}^2+\|(P-T)P^\top\|_{\F}^2$.
@@ -122,18 +122,20 @@ need the exclusion of corank one even at such a shared level.
 \label{node:thm:corank-one-exclusion}
 For every $A_0\in\Hcal$, a positive limiting loss $a$ is possible
 only if $\mathscr S_a$ contains a matrix of corank at least two.
-Moreover, $P_t$ cannot approach a corank-one stationary component,
-even if it shares its loss with other ranks.
+Moreover, the distance from $P_t$ to a fixed corank-one
+stationary component cannot tend to zero, even if it shares
+its loss with other ranks.
 \end{theorem}
 \begin{proof}
 A positive limiting gap implies unbounded weights by Theorem~\ref{thm:resnet-conditional}.
 For squared loss the function in \eqref{node:eq:sphere-loss}
 is quadratic on the sphere. The proof of
-Proposition~\ref{node:prop:gram} therefore gives a stationary
+Theorem~\ref{node:prop:gram} therefore gives a stationary
 subsequential limit of corank at least two at level $a$.
 It belongs to $\mathscr S_a$ by the SVD argument above.
 As the components of $\mathscr S_a$ are compact and disjoint,
-the trajectory cannot approach a corank-one component.
+the distance to any corank-one component stays positive
+along this subsequence for all sufficiently large indices.
 \end{proof}
 
 \begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}

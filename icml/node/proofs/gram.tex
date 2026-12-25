@@ -2,7 +2,7 @@
 \label{node:sec:gram}
 
 In this appendix we identify the role of Gram monotonicity in
-Proposition~\ref{node:prop:gram}. The gradient representation
+Theorem~\ref{node:prop:gram}. The gradient representation
 restricts the possible singular limits to projections of the
 target. We use the orientation of the predictor to exclude
 failure by the loss of a single direction and show by example
@@ -38,7 +38,7 @@ of $\ell$ can have negative eigenvalues.
 
 \paragraph{Extension beyond $C^2$.}
 For all the Gram loss results in
-Sections~\ref{node:sec:main} and~\ref{sec:residual-momentum}
+Section~\ref{node:sec:main}
 we may replace the differentiability of $h$ by the following
 condition. Each result retains its other hypotheses, including
 any explicit regularity assumption on $\ell$ or $f$.
@@ -75,7 +75,7 @@ of the positive semidefinite cone is needed. In particular,
 This proves PL and uniqueness of the minimizer. If $\ell$ is
 $C^2$ near $T$, the quadratic lower bound also gives
 $\nabla^2\ell(T)\succeq c_-I$, as used in
-Proposition~\ref{node:prop:approximation}.
+Corollary~\ref{node:prop:approximation}.
 
 \subsection{Examples beyond least squares}
 
@@ -107,7 +107,7 @@ second derivative $(1+\beta(1-z^2/2)/(1+z^2/2)^2)/d$,
 negative at $z^2=6$ when $\beta>8$.
 
 \paragraph{A nonanalytic planar example.}
-The regularity condition in Proposition~\ref{node:prop:gram}
+The regularity condition in Theorem~\ref{node:prop:gram}
 only concerns hyperplane projections of $T$.
 For $d=2$ choose $C_x\succ0$ with $TC_xT^\top$ having distinct
 eigenvalues, and let $\psi$ be a smooth compactly supported
@@ -172,29 +172,15 @@ negative derivative at zero by \eqref{node:eq:gram-increments}.
 Moreover $\Delta(\Pi T)<\Delta(0)$ whenever $\Pi\ne0$, since
 $T^\top\Pi T$ is then nonzero and positive semidefinite.
 
-\begin{proof}[Proof of Proposition~\ref{node:prop:gram}]
-\emph{Stationary subsequences.}
-The endpoints stay in a compact ball by the quadratic lower bound.
-Let $v_t=\|\dot A_t\|_{\Hcal}$, $H_t=(1+\|A_t\|_{\Hcal}^2)^{1/2}$.
-By \eqref{node:eq:energy} and Lemma~\ref{node:lem:two-sided},
-$H_t^2=O(1+t)$, $N(P_t)\le 2\sqrt2 H_tv_t$, and $\int_0^\infty v_t^2\,\dd t<\infty$.
-Thus some sequence $t_j\to\infty$ has $N(P_{t_j})\to0$.
-If $2\Delta_t<c_-\sigma_{\min}(T)^2$ at some time,
-$\|P_u-T\|_{\F}\le\sqrt{2\Delta_t/c_-}$ for $u\ge t$, giving a
-uniform positive singular-value floor. Theorem~\ref{thm:resnet-margin}
-applied at time $t$ gives boundedness.
-Conversely, boundedness forces entrance by Theorem~\ref{thm:resnet-conditional}.
-
-Consequently, on an unbounded trajectory $\Delta_t$ decreases
-strictly to some $a>0$, since the endpoint derivative is surjective.
-The set of subsequential limits $\bar P$ with $N(\bar P)=0$ is
-nonempty and compact: it is the intersection of the endpoint
-cluster set with the closed zero set of $N$. Each such limit
-has gap $a$ and equals $\Pi T$ for a proper projector $\Pi$.
-
-\emph{Corank one.}
-Suppose every stationary accumulation point has rank $d-1$.
-Fix one, $\bar P=(I_d-\bar n\bar n^\top)T$. Near $\bar P$ in
+\begin{lemma}[One missing direction]\label{node:lem:corank-one}
+Let $\bar P=(I_d-\bar n\bar n^\top)T$ with $N(\bar P)=0$ and
+$a=\Delta(\bar P)$. Under the sphere or radial hypothesis of
+Theorem~\ref{node:prop:gram}, there are $1/2\le\theta<1$ and
+$C>0$ such that $[\Delta(P)-a]_+^\theta\le C N(P)$
+for $P\in\GL^+(d)$ sufficiently close to $\bar P$.
+\end{lemma}
+\begin{proof}
+For $P$ near $\bar P$ in
 $\GL^+(d)$ let $\sigma$ be the smallest singular value and $n,v$
 corresponding left and right singular vectors. Put
 $\Pi=I_d-nn^\top$, $P_n=\Pi T$, $X=\Pi P$, so $P=X+\sigma nv^\top$.
@@ -248,47 +234,37 @@ $[\kappa,L]$ by Lemma~\ref{node:lem:radial}.
 
 Combining \eqref{node:eq:gram-normal} and \eqref{node:eq:sphere-KL}
 gives $[\Delta(P)-a]_+^\theta\le C(N(P)+N(P)^{2\theta})\le C'N(P)$.
-Use finitely many neighborhoods of the compact set of stationary
-accumulation points and the largest of the exponents. Outside these
-neighborhoods $N(P_t)$ is bounded away from zero for all sufficiently
-late times, by the definition of that set. Thus, with $u_t=\Delta_t-a$,
-\[
- -\partial_t u_t^{1-\theta}
- =(1-\theta)v_t^2/u_t^\theta\ge c\,v_t/H_t .
-\]
-Integrating bounds $\operatorname{arsinh}\|A_t\|_{\Hcal}$ since its
-derivative is at most $v_t/H_t$. This contradicts unboundedness and
-proves that some stationary subsequence loses at least two directions.
-
-\emph{Capture.} Enlarge the image of the corresponding projector
-to dimension $d-2$. This decreases the error Gram matrix in the
-Loewner order, so $a$ is at least the minimum in
-\eqref{node:eq:gram-capture}. Strict decrease at positive loss
-rules out even equality in the test at a finite time on a failing path.
-For quadratic regression the minimum is
-$\tfrac12\min_{\rankop\Pi=d-2}\|(I_d-\Pi)TC_x^{1/2}\|_{\F}^2$
-over orthogonal projectors. Diagonalizing $TC_xT^\top$ gives
-the stated sum of the two smallest eigenvalues divided by two.
 \end{proof}
 
-For radial losses the corresponding two-direction threshold is
-sharp even without analyticity: apply
-Corollary~\ref{node:cor:two-mode-capture} in squared-loss time
-and then Lemma~\ref{node:lem:radial}.
+This local argument is independent of the training equation.
+Appendix~\ref{app:rhb-capture} combines it with dissipation to
+prove Theorem~\ref{node:prop:gram} for every $\eta\ge0$.
+For quadratic regression the minimum in \eqref{node:eq:gram-capture}
+equals $\tfrac12\min_{\rankop\Pi=d-j}\|(I_d-\Pi)TC_x^{1/2}\|_{\F}^2$
+over orthogonal projectors. Diagonalizing $TC_xT^\top$ gives
+half the sum of its $j$ smallest eigenvalues.
+
+At zero inertia, the sharp radial examples also follow by
+applying Lemma~\ref{node:lem:radial} to
+Corollary~\ref{node:cor:two-mode-capture}. For positive inertia
+Appendix~\ref{app:rhb-capture} proves sharpness directly in the
+original training time.
 
 \subsection{A strongly convex counterexample}
 
 To see why strong convexity alone cannot replace Gram
 monotonicity, we construct a quadratic loss whose sublevel
 intersects $\GL^+(d)$ in a component separated from the
-minimizer. A trajectory starting in that component cannot
-leave it while decreasing the loss.
+minimizer. A trajectory cannot leave that component if its
+initial total energy lies below the separating level.
 
 \begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
 In every $d\ge2$ there is a smooth strongly convex quadratic
 with unique minimizer $I_d$ and a nonempty open set of
-$A_0\in\Hcal$ for which $\inf_{t\ge0}\Delta_t\ge1/2$ in the ODE.
-The set has positive probability under every full-support law.
+$A_0\in\Hcal$ for which $\inf_{t\ge0}\Delta_t\ge1/2$ in the ODE
+simultaneously for all $\eta\ge0$, with zero initial velocity
+when $\eta>0$. The set has positive probability under every
+full-support law.
 \end{proposition}
 \begin{proof}
 Write $P=\left(\begin{smallmatrix}M&u\\v^\top&z\end{smallmatrix}\right)$
@@ -312,8 +288,11 @@ $z<v^\top M^{-1}u\le\|u\|^2+\|v\|^2$. Expanding at $\bar P$ gives
  \ell(P)\ge\tfrac12+\tfrac\kappa2\|P-\bar P\|_{\F}^2.
 \]
 Indeed the linear term $-z$ consumes at most half the penalty
-on $u,v$. Start inside this ball with $\ell(P_0)<1/2+\kappa/8$.
-Loss monotonicity and positive determinant prevent exit.
+on $u,v$. Start strictly inside this ball with
+$\cE_0<1/2+\kappa/8$. The determinant stays positive, so first
+contact would require $\Delta_t\ge1/2+\kappa/8$, contradicting
+$\Delta_t\le\cE_t\le\cE_0$. With zero initial kinetic energy
+the condition is just $\ell(P_0)<1/2+\kappa/8$ at every inertia.
 These strict conditions hold at $\diag(D,-\varepsilon)$ for all
 small $\varepsilon>0$. Reachability and continuity of $\Phi$
 give a nonempty open preimage.
@@ -326,8 +305,10 @@ Thus \eqref{node:eq:gram-gradient} fails even at this single point:
 the stationary predictor reverses a surviving direction instead of
 projecting the target.
 
-For these starts $B_*=\infty$ by Theorem~\ref{thm:resnet-conditional}.
-Under \eqref{node:eq:averages}, a common exponential bound for
-all large finite depths would pass to the ODE at each fixed time
-by Appendix~\ref{node:sec:finite-depth}, a contradiction. This
-argument leaves open convergence at any one finite depth.
+For these starts the ODE weights are unbounded at every inertia
+by Theorem~\ref{thm:resnet-conditional}. At each fixed $\eta$,
+a common exponential bound for all large finite depths initialized
+by \eqref{node:eq:averages} would pass to the ODE at every fixed time:
+use the finite-interval comparison in Lemma~\ref{lem:rhb-entry}
+with a ball containing that ODE segment in its interior.
+This leaves open convergence at any one finite depth.

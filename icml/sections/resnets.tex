@@ -1,45 +1,48 @@
 \section{Residual Networks: Conditional Convergence}
-\label{sec:resnets}\label{sec:deep-resnets}
-
-We study gradient flow for linear residual networks of
-arbitrary depth. Throughout Sections~\ref{sec:resnets}--\ref{sec:residual-momentum}
-we take $N\in\mathbb N\cup\{\infty\}$, where $N=1,2,\ldots$
-counts the residual layers and $N=\infty$ denotes the neural
-ODE. We set $1/\infty:=0$. Measuring the weights in the same
-depth-averaged norm gives a common training time and lets us
-compare convergence rates directly across depths.
+\label{sec:resnets}\label{sec:deep-resnets}\label{sec:residual-momentum}
 
 \ifdefined\ndstandalone
-For two factors, a positive effective imbalance suffices to
-bound the rate independently of the initial loss
+For two factors, a positive effective imbalance gives a
+gradient-flow rate independent of the initial loss
 \citep{MinVidalMallada2023}.
 \else
-For two factors, the initial imbalance alone gives the loss
+For two factors, the initial imbalance alone gives the gradient-flow
 exponent $2\kappa g(\Sigma_0)$ in \eqref{eq:shallow-main}.
 \fi
-At greater depth, estimating the gradient at a given layer
-requires controlling the products of all the factors before
-and after it, or the corresponding propagators in the ODE.
-We first derive rates for each model under a weight bound or
-a predictor margin. We then show that a bound on a single
-ODE trajectory suffices for all sufficiently deep networks.
+At greater depth, even a large gradient of the predictor loss
+can give a small gradient in the weights: each layer sees the
+products of all the layers before and after it. We estimate these
+products first under a weight bound, then from the initial
+loss or a predictor margin. Finally we show how a single
+bounded neural ODE trajectory controls all sufficiently deep
+networks.
+
+Throughout this and the next section,
+$N\in\mathbb N\cup\{\infty\}$ denotes depth, with $N=\infty$
+for the neural ODE and $1/\infty=0$. At each depth, $\eta=0$
+means gradient flow. We prescribe a velocity only for $\eta>0$.
+When comparing several inertias, we keep the initial weights
+fixed unless stated otherwise.
 
 \ifdefined\ndstandalone
 \begin{assumption}[Smooth PL loss]\label{ass:loss}
 The loss $\ell$ is bounded below, with $L$-Lipschitz gradient, and
 $\|\nabla\ell(P)\|_{\F}^2\ge 2\kappa(\ell(P)-\inf\ell)$
 for some $\kappa>0$ and all $P$. Write $\ell_\star:=\inf\ell$.
+The smoothness bound $\|\nabla\ell(P)\|_{\F}^2\le
+2L(\ell(P)-\ell_\star)$, obtained by taking one gradient step
+of size $1/L$, gives $\kappa\le L$ for nonconstant losses.
+For a constant loss take $\kappa=L>0$.
 \end{assumption}
 \fi
-\subsection{Gradient Flow at Finite and Continuous Depth}
 
-As in the two-factor case, $t\ge0$ denotes training time.
-We use $s\in[0,1]$ for depth, so $A_t(s)$ is the residual
+\subsection{Training at Finite and Continuous Depth}
+
+We use $t\ge0$ for training time and $s\in[0,1]$ for depth, so $A_t(s)$ is the residual
 matrix at depth $s$ after training for time $t$.
-The choice of time scale matters: training the factors in the
-usual Euclidean metric gives a predictor velocity proportional
-to the depth at identity initialization. We normalize time so
-that this velocity agrees with that of the neural ODE.
+Starting all layers at identity under Euclidean gradient flow
+makes the initial predictor velocity proportional to depth.
+We normalize the training metric to remove this dependence.
 For $N<\infty$, consider $N$ square layers of width $d$. Layer
 $k$ maps $x_{k-1}$ to $x_k=U_kx_{k-1}$. We parameterize
 the predictor $\Phi_N$ by the residual matrices
@@ -68,41 +71,53 @@ We abbreviate $\Delta_t:=\Delta(P_t)$ and use dots for
 training-time derivatives $\partial_t$.
 
 \paragraph{Backpropagation.}
-Let $\Gcal_{N,A}:=D\Phi_N(A)^*$ in the depth inner product and
-$\Gcal_A:=\Gcal_{\infty,A}$. The training equation and dissipation
-identity are
-\begin{equation}\label{node:eq:training}
- \partial_t A=-\Gcal_{N,A} E,\qquad
- -\partial_t\Delta=\|\Gcal_{N,A} E\|_{\Hcal}^2.
-\end{equation}
-For layer $k$, let $U_{>k}:=U_N\cdots U_{k+1}$ and
-$U_{<k}:=U_{k-1}\cdots U_1$, with empty products equal to $I_d$.
+Let $\Gcal_{N,A}:=D\Phi_N(A)^*$ in the depth inner product
+and $\Gcal_A:=\Gcal_{\infty,A}$. At finite depth set
+$U_{>k}:=U_N\cdots U_{k+1}$ and $U_{<k}:=U_{k-1}\cdots U_1$, with empty products equal to $I_d$.
 Then $(\Gcal_{N,A}E)_k=U_{>k}^\top E U_{<k}^\top$.
 In the ODE the corresponding propagators are
 $Q_A(s):=\Phi(A)X_A(s)^{-1}$ and $X_A(s)$, so
 $(\Gcal_A E)(s)=Q_A(s)^\top E X_A(s)^\top$.
 
-\paragraph{Training time in residual and factor coordinates.}
-At finite depth, training the residuals $A_k$ or the factors
-$U_k$ gives the same predictor path at different speeds.
-Indeed, $\|A\|_{\Hcal}^2=N^{-1}\sum_k\|A_k\|_{\F}^2$, so
-the chain rule and \eqref{node:eq:stack} give
-\begin{equation}\label{eq:resnet-clock}
- \partial_t A_k=-N\nabla_{A_k}\ell(P),\qquad
- \partial_t U_k=-N^{-1}\nabla_{U_k}\ell(P).
+\paragraph{Training dynamics.}
+Write $V=\dot A$ for the velocity and $F=\Gcal_{N,A} E$
+for the gradient in the depth-averaged metric. We study
+\begin{equation}\label{eq:rhb}
+ \eta^2\ddot A+\dot A=-F,\qquad
+ \cE:=\Delta+\tfrac12\eta^2\|V\|_{\Hcal}^2 .
 \end{equation}
-Thus one unit of our training time corresponds to $1/N$ units
-of Euclidean flow in the factors $U_k$, or $N$ units in the
-residuals $A_k$. This normalization \citep{SanderAblinPeyre2022}
-keeps the initial endpoint velocity at $-E$ for identity
-initialization at every depth.
+The energy satisfies $\dot\cE=-\|V\|_{\Hcal}^2$.
+At $\eta=0$ we recover gradient flow:
+\begin{equation}\label{node:eq:training}
+ \dot A=-\Gcal_{N,A}E,\qquad
+ -\dot\Delta=\|\Gcal_{N,A}E\|_{\Hcal}^2 .
+\end{equation}
+For $\eta>0$ we specify $V_0$ in the same space as $A_0$;
+initialization from rest means $V_0=0$ at every layer or
+almost everywhere in depth. In this case $\cE_0=\Delta_0$,
+as for gradient flow.
+
+\paragraph{Time normalization.}
+At finite depth the chain rule gives
+\begin{equation}\label{eq:resnet-clock}
+ \begin{aligned}
+ \eta^2\ddot A_k+\dot A_k&=-N\nabla_{A_k}\ell(P),\\
+ \eta^2\ddot U_k+\dot U_k&=-N^{-1}\nabla_{U_k}\ell(P).
+ \end{aligned}
+\end{equation}
+At $\eta=0$ one unit of training time corresponds to $1/N$
+units of Euclidean flow in the factors $U_k$
+\citep{SanderAblinPeyre2022}. Starting at identity, the initial
+predictor velocity is then $-E_0$ at every depth. With positive
+inertia and zero initial velocity we instead have
+$\eta^2\ddot P_0=-E_0$, again independent of depth.
 \ifdefined\ndstandalone\else
-For $N=2$, identifying $U_1=X^\top$ and $U_2=Y$ in
+At $\eta=0$ and $N=2$, identifying $U_1=X^\top$ and $U_2=Y$ in
 Section~\ref{sec:model} thus halves the exponent in
 \eqref{eq:shallow-main} to $\kappa g(\Sigma_0)$.
 \fi
 
-\subsection{Convergence under a Weight Bound}
+\subsection{A Rate under a Weight Bound}
 
 To use the PL inequality in Assumption~\ref{ass:loss}, we need
 to estimate how much of the predictor gradient reaches each
@@ -116,221 +131,279 @@ derive a corresponding lower bound for general, possibly
 noncommuting layers under a bound on the root mean square
 norm of the residual weights.
 
-\begin{theorem}[Conditional rate at finite and continuous depth]\label{thm:resnet-conditional}
-Under Assumption~\ref{ass:loss}, the flow \eqref{node:eq:training}
-has a unique global solution for every $N\in\mathbb N\cup\{\infty\}$.
-Suppose
+\begin{theorem}[Conditional rate at every depth and inertia]
+\label{thm:resnet-conditional}\label{thm:rhb}
+Under Assumption~\ref{ass:loss}, \eqref{eq:rhb} has a unique
+global solution. Suppose
 \begin{equation}\label{eq:resnet-bound}
  \sup_{t\ge0}\|A_t\|_{\Hcal}\le B<\infty,\qquad N>B^2.
 \end{equation}
-Set $q_N(B):=e^{-B}(1-B^2/N)$. For the ODE only the norm
-bound is required and $q_\infty(B)=e^{-B}$. Then
+Set $q=q_N(B):=e^{-B}(1-B^2/N)$, $C=e^B$ and
+$H_C:=LC^2+C\sqrt{2L\cE_0}$. Then
+\begin{equation}\label{eq:rhb-rate}
+ \begin{aligned}
+ \cE_t&\le\min\{4,1+8\eta^2H_C\}\cE_0e^{-\lambda t},\\
+ \lambda&:=2\kappa q^2/(1+3\eta^2H_C).
+ \end{aligned}
+\end{equation}
+For some global minimizer $A_\infty$,
+$\|A_t-A_\infty\|_{\Hcal}+\|V_t\|_{\Hcal}=O(e^{-\lambda t/2})$.
+\end{theorem}
+
+\paragraph{Dependence on depth and inertia.}
+At $\eta=0$ the prefactor is one and
 \begin{equation}\label{eq:resnet-rate}
  \Delta_t\le\Delta_0\exp(-2\kappa q_N(B)^2t).
 \end{equation}
-The weights converge in $\Hcal$ to a limit attaining $\ell_\star$
-at rate $O(e^{-\kappa q_N(B)^2t})$.
-\end{theorem}
+For fixed $B,\cE_0$ the exponent tends to the ODE exponent
+as $N\to\infty$, since $q_N(B)\to e^{-B}$. More generally,
+if the same $B$ and initial energy bound work for $N\ge N_0>B^2$
+and $0\le\eta\le\eta_{\max}$, evaluate \eqref{eq:rhb-rate}
+at $N_0,\eta_{\max}$ with that energy bound to get a common
+rate. The weight tails are uniform as well, and so are the
+velocity tails for bounded initial speeds \eqref{eq:common-speed}.
+
 \begin{proof}[Proof sketch]
-The energy identity gives
-$\|A_t-A_u\|_{\Hcal}^2\le(t-u)\Delta_0$ for $t\ge u$,
-so local solutions extend globally. For finite $N$, put
-$x_k:=\|A_k\|_{\op}/N$. Then $\sum_k x_k\le B$ and
-$\sum_k x_k^2\le B^2/N<1$. Since $(1-x)e^x\ge1-x^2$ on $[0,1]$,
+Dissipation bounds $\|A_t-A_0\|_{\Hcal}$ by $\sqrt{t\cE_0}$,
+so solutions extend globally. For finite $N$ put
+$x_k=\|A_k\|_{\op}/N$. Then $\sum_k x_k\le B$,
+$\sum_k x_k^2\le B^2/N$ and $(1-x)e^x\ge1-x^2$ on $[0,1]$.
+Thus for each layer
 \[
  \prod_{j\ne k}\sigma_{\min}(U_j)
  \ge e^{-\sum_j x_j}(1-\textstyle\sum_j x_j^2)\ge q_N(B).
 \]
-In the ODE the inverse propagator norms have product at most
-$\exp(\int_0^1\|A(s)\|_{\op}\,\dd s)\le e^B$.
-At either depth $v_t:=\|\partial_t A_t\|_{\Hcal}$ satisfies
-\[
- -\dot\Delta_t=v_t^2\ge 2\kappa q_N(B)^2\Delta_t .
-\]
-Integrating $-\partial_t\sqrt{\Delta_t}\ge
-q_N(B)\sqrt{\kappa/2}\,v_t$ bounds the remaining length by
-$q_N(B)^{-1}\sqrt{2\Delta_t/\kappa}$
-(Appendix~\ref{app:resnets}).
-\end{proof}
-
-For the ODE this gives the exponent $2\kappa e^{-2B}$.
-For finite $N\ge2B^2$ the guaranteed exponent is at least
-$\kappa e^{-2B}/2$ and tends to the ODE exponent.
-At fixed $2\le N<\infty$, a weaker rate holds up to the sharp threshold
-$B^2<2N$: a single singular block can still receive a gradient
-through the others, whereas two can block every update
-(Proposition~\ref{node:prop:sharp-depth}).
-
-\subsection{Explicit Guarantees from Initialization}
-\label{sec:resnet-explicit}
-
-The bound $B$ in Theorem~\ref{thm:resnet-conditional} depends
-on the entire trajectory. We derive two conditions that can
-instead be checked at initialization. The first uses the initial
-loss to bound how far the weights can travel. The second uses
-the distance of the initial loss sublevel to the singular
-matrices and applies even when $N\le B^2$.
-
-\paragraph{A small-loss test.}
-The kernel bounds of \citet{BarboniPeyreVialard2022ResNets}
-already imply local convergence in the continuous-depth case.
-For linear networks we can quantify the dependence of the
-admissible initial error on both the initial norm and the depth.
-For $N>B^2$, the length estimate in Theorem~\ref{thm:resnet-conditional}
-prevents exit from the ball of radius $B$ after time $u$ if
-\begin{equation}\label{eq:resnet-local}
- \|A_u\|_{\Hcal}+q_N(B)^{-1}\sqrt{2\Delta_u/\kappa}<B .
-\end{equation}
-We can sharpen this test by using the current norm in the gradient
-bound. Writing $a:=\|A_0\|_{\Hcal}<B$, it suffices that
-\begin{equation}\label{eq:resnet-budget}
- \sqrt{2\Delta_0/\kappa}<\int_a^B e^{-v}(1-v^2/N)\,\dd v .
-\end{equation}
-Then \eqref{eq:resnet-rate} holds from time zero.
-For the ODE this gives an explicit exponent
-$2\kappa(e^{-a}-\sqrt{2\Delta_0/\kappa})^2$ whenever
-$\sqrt{2\Delta_0/\kappa}<e^{-a}$
-(Appendix~\ref{app:resnets}).
-
-\paragraph{A margin without balance.}
-The preceding argument controls the partial products by
-restricting the distance traveled by the weights. We now
-use a lower bound on the smallest singular value of the full
-product instead. We formulate the deficiency margin of
-\citet{AroraCohenGolowichHu2019} as a condition on the
-initial loss sublevel:
-\begin{equation}\label{eq:resnet-floor}
- \sigma_{\min}(P)\ge c>0
- \quad\text{whenever }\ell(P)\le\ell(P_0).
-\end{equation}
-For flow in residual coordinates this alone gives a common
-rate across depths when the initial norms and losses are bounded.
-
-\begin{theorem}[Predictor margin at every depth]
-\label{thm:resnet-margin}
-Fix any $N\in\mathbb N\cup\{\infty\}$. Under
-Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor}, put
-\[
- M:=(1+\|A_0\|_{\Hcal})\exp\big(\sqrt{2\Delta_0/\kappa}/c\big).
-\]
-Then $1+\|A_t\|_{\Hcal}\le M$ for all $t\ge0$ and
-\[
- \Delta_t\le\Delta_0\exp(-2\kappa c^2 t/M^2).
-\]
-The weights converge to a global minimizer at exponent
-$\kappa c^2/M^2$.
-\end{theorem}
-\begin{proof}[Proof sketch]
-Write $F=\Gcal_{N,A} E$ and $v=\|F\|_{\Hcal}$. At finite
-depth, $U_{k+1}^\top F_{k+1}=F_k U_k^\top$.
-Summing from both ends of the network and averaging over $k$
+In the ODE, Gronwall bounds the product of the two inverse
+propagator norms by $e^B$. Hence
+$\|F\|_{\Hcal}^2\ge q^2\|E\|_{\F}^2\ge2\kappa q^2\Delta$.
+For disjoint depth intervals the norms of the corresponding
+propagators multiply to at most $C$. This bounds both $\|D\Phi_N\|$ and
+$\|D^2\Phi_N\|$ by $C$, so $\|\dot F\|_{\Hcal}\le H_C\|V\|_{\Hcal}$.
+With $\tau=(1+3\eta^2H_C)^{-1}$, Lemma~\ref{lem:rhb-energy}
 gives
 \[
- \|P^\top E\|_{\F}+\|EP^\top\|_{\F}
- \le 2(1+\|A\|_{\Hcal})v .
+ \dot{\mathcal V}\le-2\kappa q^2\tau\mathcal V,\qquad
+ \mathcal V=\cE+2\eta^2\tau\dot\Delta .
 \]
-In the ODE the same estimate follows by integrating
-$F'=FA^\top-A^\top F$ from both ends.
-The left side is at least $2c\sqrt{2\kappa\Delta}$.
-Consequently, while $\Delta>0$,
-\[
- \partial_t\log(1+\|A\|_{\Hcal})
- \le\frac{v}{1+\|A\|_{\Hcal}}
- \le-\frac{\sqrt{2/\kappa}}{c}\,\partial_t\sqrt\Delta .
-\]
-Integrate, then use $v^2=-\dot\Delta$ and the length
-estimate (Appendix~\ref{app:resnets}).
+It also bounds the remaining length by a constant times
+$\sqrt{\cE_t}$ (Appendix~\ref{app:rhb}).
 \end{proof}
 
-For squared regression with full-rank input second moment,
-boundedness at each
-fixed depth is already known \citep[Theorem~5]{BahRauhutTerstiegeWestdickenberg2022}.
-With a margin, Theorem~\ref{thm:resnet-margin} gives an explicit
-rate also for smooth PL losses. This is a flow result: the
-discrete step in \citet{AroraCohenGolowichHu2019} must also
-control changes in the adjacent Gram differences.
+For the ODE, $\int_0^1\|A_t(s)\|_{\op}\,\dd s\le B$ suffices.
+For fixed $2\le N<\infty$ a weaker estimate holds up to the
+sharp threshold $B^2<2N$. A single singular layer can still
+receive a gradient, whereas two can block every update from rest
+(Proposition~\ref{node:prop:sharp-depth}).
 
-\paragraph{Rate improvement near balance.}
-Theorem~\ref{thm:resnet-margin} makes no use of the relative
-scales of adjacent layers. To quantify the improvement available
-when the factors are nearly balanced, we use the fact that
-gradient flow for $P=U_N\cdots U_1$ conserves each
-$D_k:=U_{k+1}^\top U_{k+1}-U_kU_k^\top$. Balance means
-$D_k=0$ for every $k$. At depth two this makes the
-imbalance-only bound vanish. With a margin, however,
-the balanced loss exponent in Euclidean factor time is
-$2\kappa N c^{2-2/N}$ \citep[Table~1]{MinVidalMallada2023}.
-By \eqref{eq:resnet-clock}, this becomes $2\kappa c^{2-2/N}$
-and tends to $2\kappa c^2$. The unimodal and homogeneous cases in
-\citet{MinVidalMallada2023} can give rates even at zero margin.
-We retain \eqref{eq:resnet-floor} but allow arbitrary signs
-and eigenspaces of the $D_k$.
 
-\begin{proposition}[Rate beyond balance at finite depth]\label{prop:resnet-imbalance}
-Under Assumption~\ref{ass:loss} and \eqref{eq:resnet-floor},
-let $2\le N<\infty$, $b:=c^{2/N}$ and
-$h_N:=\sum_{j=1}^{N-1}\|D_j\|_{\op}$. The weights converge
-to a global minimizer and $\Delta_t\le\Delta_0e^{-\lambda_N t}$ with
-\begin{equation}\label{eq:resnet-imbalance}
- \begin{aligned}
- \lambda_N&:=2\kappa c^{2-2/N}e^{-p_N},\\
- p_N&:=(N+1)\log(1+h_N/b).
- \end{aligned}
+\subsection{Conditions on the Initialization}
+\label{sec:resnet-explicit}
+
+The weight bound in Theorem~\ref{thm:resnet-conditional} concerns
+the entire training path. We give two ways to verify it from
+the initial data. A small initial loss limits how far the weights
+can travel, as in the local analysis of
+\citet{BarboniPeyreVialard2022ResNets}. Alternatively, the
+deficiency margin of \citet{AroraCohenGolowichHu2019} controls
+the transmission of gradients even for large weights. For
+general losses the margin condition reads
+\begin{equation}\label{eq:resnet-floor}
+ \sigma_{\min}(P)\ge c>0
+ \quad\text{whenever }\Delta(P)\le\cE_0 .
 \end{equation}
-If $h_N<b$, one can also take
-$p_N=Nh_N/[4(b-h_N)]$. Thus for a common $c$ and
-$Nh_N\to H<\infty$, the latter exponent tends to
-$2\kappa c^2 e^{-H/4}$.
-\end{proposition}
-\begin{proof}[Proof sketch]
-Follow $x_j=U_jx_{j-1}$, $x_0\ne0$, and put
-$w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Cauchy--Schwarz gives
-$w_{j+1}\ge w_j-\|D_j\|_{\op}$ and $\prod_jw_j\ge b^N$.
-If $\prod_{j>k} w_j<b^{N-k}$, some $w_j<b$ after the split,
-so every preceding $w_i$ is at most $b+h_N$. Dividing the
-full product by the first $k$ terms gives
-$\prod_{j>k}w_j\ge b^{N-k}(1+h_N/b)^{-k}$.
-Apply the same argument to the transposed factors in reverse
-order to bound prefixes.
+With zero initial kinetic energy this is the initial loss
+sublevel, including for $\eta>0$.
 
-For $h_N<b$, the same split has some $w_i>b$ before it,
-hence $w_j\ge b-h_N$ after it. For each $i\le k<j$,
+\begin{theorem}[Length test from the initial loss or a margin]
+\label{thm:resnet-margin}\label{prop:rhb-budget}
+Under Assumption~\ref{ass:loss}, take $\eta\ge0$ and
+$V_0=0$ if $\eta>0$. Put $a=\|A_0\|_{\Hcal}$, $B\ge a$ and $C=e^B$.
+On $[a,B]$ use either
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
+\item $q(x)=e^{-x}(1-x^2/N)$ if $N>B^2$, or
+\item $q(x)=c/(1+x)$ under \eqref{eq:resnet-floor}, at any depth.
+\end{enumerate}
+If
+\begin{equation}\label{eq:rhb-rest-budget}
+ \sqrt{2(1+3\eta^2 H_C)\Delta_0/\kappa}
+ \le\int_a^B q(x)\,\dd x ,
+\end{equation}
+then $\sup_t\|A_t\|_{\Hcal}\le B$ and \eqref{eq:rhb-rate}
+holds with $q=q(B)$. The weights converge at exponent $\lambda/2$.
+\end{theorem}
+
+\paragraph{Gradient flow.}
+At $\eta=0$ the first test is
+\begin{equation}\label{eq:resnet-budget}
+ \sqrt{2\Delta_0/\kappa}\le\int_a^B e^{-x}(1-x^2/N)\,\dd x .
+\end{equation}
+For the ODE take $e^{-B}=e^{-a}-\sqrt{2\Delta_0/\kappa}$
+whenever positive. In case (ii) the integral is
+$c\log((1+B)/(1+a))$. Thus a margin alone suffices at every
+depth: with $M:=(1+a)\exp(\sqrt{2\Delta_0/\kappa}/c)$,
 \[
- \log(w_i/w_j)\le\sum_{\ell=i}^{j-1}\|D_\ell\|_{\op}/(b-h_N).
+ 1+\|A_t\|_{\Hcal}\le M,\qquad
+ \Delta_t\le\Delta_0 e^{-2\kappa c^2t/M^2}.
 \]
-Average over crossing pairs and then over layers. Each defect
-receives weight $\ell(N-\ell)/N\le N/4$ in the resulting
-logarithmic bound. Jensen's inequality and PL give the second
-rate (Appendix~\ref{app:resnets}).
+For squared regression with full-rank input second moment,
+boundedness at each fixed depth is known
+\citep[Theorem~5]{BahRauhutTerstiegeWestdickenberg2022}.
+Here the exponent for a given margin and initial size is
+independent of depth.
+
+\paragraph{Positive inertia.}
+With $\Delta_0>0$, strict inequality in the length test at
+$\eta=0$ gives a closed interval with positive upper endpoint:
+\[
+ 0\le\eta^2\le
+ \frac{1}{3H_C}\left[
+ \frac{\kappa}{2\Delta_0}\left(\int_a^B q(x)\,\dd x\right)^2-1\right].
+\]
+The same $B$ works throughout, including equality at the
+upper endpoint. For instance, in case (ii) take $1+B=(1+a)
+\exp(2\sqrt{2\Delta_0/\kappa}/c)$. It suffices that
+$\eta^2 H_{e^B}\le1$.
+
+\begin{proof}[Proof sketch]
+In case (ii), comparing the gradient at each layer with
+the two ends of the network gives
+\[
+ 2c\|E\|_{\F}\le\|P^\top E\|_{\F}+\|EP^\top\|_{\F}
+ \le2(1+\|A\|_{\Hcal})\|F\|_{\Hcal}.
+\]
+The right inequality follows by summing
+$U_{k+1}^\top F_{k+1}=F_k U_k^\top$ or integrating
+$F'=FA^\top-A^\top F$ in the ODE
+(Lemma~\ref{node:lem:two-sided}).
+Until $y_t:=a+\int_0^t\|V_u\|_{\Hcal}\,\dd u$ reaches $B$,
+the gradient bound holds with $q(y_t)$. To estimate the
+length, halve the correction used for the rate:
+$\mathcal W:=\cE+\eta^2\tau\dot\Delta$,
+$\tau=(1+3\eta^2H_C)^{-1}$. Lemma~\ref{lem:rhb-energy} gives
+\[
+ -\partial_t\sqrt{\mathcal W}
+ \ge \sqrt{\kappa\tau/2}\,q(y_t)\dot y_t
+\]
+while the energy is positive. Since $\mathcal W_0=\Delta_0$,
+integration shows that contact requires zero energy.
+The same proof works from any training time with the current
+$\mathcal W$ (Appendix~\ref{app:rhb-budget}).
 \end{proof}
 
-The continuous counterpart of the adjacent Gram differences
-is the depth law of \citet{PfaffUhlenbeck2026}:
+\subsection{Sharper Rates from the Gram Differences}
+
+The margin test above uses no information about the relative
+scales of the layers. We now exploit this information to
+recover the balanced product rate and extend it to momentum.
+With regular initial profiles and bounded predictor sublevels,
+this also removes the smallness condition on $\eta$.
+
+At finite depth define the adjacent Gram differences
+$D_k:=U_{k+1}^\top U_{k+1}-U_kU_k^\top$ for $k<N$.
+Their continuous counterpart is the depth law of
+\citet{PfaffUhlenbeck2026}:
 \begin{equation}\label{node:eq:depth-law}
  \mathcal C_A:=\partial_s(A+A^\top)+A^\top A-AA^\top .
 \end{equation}
-First-order ODE training preserves this quantity in the sense
-of distributions (Proposition~\ref{node:prop:depth-conservation}).
-For cell averages of a $C^1$ initial curve $A_0$, $N^2D_k$
-approximates $\mathcal C_{A_0}(k/N)$ uniformly in $k$. Thus
-$H$ is its integrated operator norm. For the ODE only its
-eigenvalue spread enters the sharper penalty
-(Appendix~\ref{app:resnets}).
+Write $D$ for the list of differences or the distribution
+$\mathcal C_A$. At $\eta=0$ these quantities are conserved
+(Proposition~\ref{node:prop:depth-conservation} for the ODE).
+At positive inertia we estimate their variation as in the
+two-factor case. The normalization matters: we use
+$|D|_N:=N\sum_{k<N}\|D_k\|_{\op}$, and for a measure
+$|D|_\infty$ denotes its Frobenius total variation on $(0,1)$.
+Define
+\begin{equation}\label{eq:rhb-drift}
+ K:=|D(0)|_N+\eta^2\big(|\dot D(0)|_N+2\cE_0\big).
+\end{equation}
+At zero inertia $K=|D(0)|_N$. For cell averages of fixed
+initial fields, $K$ is uniformly bounded in depth and on
+bounded inertia intervals if the symmetric parts of the
+prescribed fields have bounded variation.
 
-\paragraph{Target error at identity initialization.}
-To compare the two initialization criteria, consider squared
-loss $\ell(P)=\|P-T\|_{\F}^2/2$ and zero residual weights
-$A_0=0$. Every factor then starts at $I_d$, so $h_N=0$ and
-$2\Delta_0=r^2$ with $r:=\|I_d-T\|_{\F}$.
-The deficiency margin of \citet{AroraCohenGolowichHu2019} is
-$c=\sigma_{\min}(T)-r$. Thus $r<\sigma_{\min}(T)$ gives the
-balanced rate above; $r<1/2$ suffices since
+\begin{proposition}[A margin with arbitrary imbalance]
+\label{prop:resnet-imbalance}
+Under Assumption~\ref{ass:loss}, suppose $K<\infty$ and
+$\sigma_{\min}(P)\ge c>0$ on the component of
+$\{\Delta\le\cE_0\}$ containing $P_0$. For $\eta>0$ also assume
+$\|P\|_{\op}\le M$ there with $M\ge1$ and take $C=Me^K$.
+At $\eta=0$ omit the term $\eta^2 H_C$.
+Then the rate and convergence conclusions of
+Theorem~\ref{thm:resnet-conditional} hold without a weight
+bound, with $q=c^{1-1/N}e^{-p_N/2}$ and
+\begin{equation}\label{eq:resnet-imbalance}
+ p_N=\begin{cases}
+ (N+1)\log(1+K/(Nc^{2/N})),&N<\infty,\\
+ K/4,&N=\infty .
+ \end{cases}
+\end{equation}
+At $2\le N<\infty$, set $b=c^{2/N}$ and
+$\widehat h_N=(K+2\eta^2\cE_0)/N$.
+If $\widehat h_N<b$, one may also take
+$p_N=N\widehat h_N/[4(b-\widehat h_N)]$.
+\end{proposition}
+
+\paragraph{Gradient flow.}
+At zero inertia we need no upper bound on the predictor.
+For finite $N$, $h_N:=\sum_{k<N}\|D_k(0)\|_{\op}=K/N=\widehat h_N$,
+and the exponent becomes $2\kappa c^{2-2/N}e^{-p_N}$.
+Balance ($D_k=0$ for all $k$) gives the familiar rate
+of \citet[Table~1]{MinVidalMallada2023} after the time
+normalization \eqref{eq:resnet-clock}.
+If $Nh_N\to H<\infty$, the second exponent tends to
+$2\kappa c^2 e^{-H/4}$. For cell averages of a $C^1$ curve,
+$N^2D_k(0)$ approximates $\mathcal C_{A_0}(k/N)$ uniformly,
+so $H$ is its integrated operator norm.
+
+\paragraph{Uniformity with momentum.}
+Prescribe the same initial velocity at all positive inertias.
+A margin $c$ and upper bound $M$ on the component at
+$\eta_{\max}$ also hold for smaller $\eta$, by nesting of
+the energy sublevels. The budget $K$ is nondecreasing in
+$\eta$. If $K\le K_*$, the first choice in
+\eqref{eq:resnet-imbalance} gives $q\ge\min(1,c^2)e^{-K_*}$.
+Taking $C=Me^{K_*}$ in \eqref{eq:rhb-rate} gives a common
+exponent on $[0,\eta_{\max}]$. It is uniform in depth if
+$c,M,K_*$ and the initial energy bound are common to all depths.
+
+\begin{proof}[Proof sketch]
+The gradient terms cancel at each interface:
+\[
+ \eta^2\ddot D_k+\dot D_k
+ =\tfrac{2\eta^2}{N^2}(V_{k+1}^\top V_{k+1}-V_kV_k^\top).
+\]
+The ODE counterpart has right side $2\eta^2(V^\top V-VV^\top)$.
+Integration and dissipation bound $\sum_k\|D_k(t)\|_{\op}$ by $\widehat h_N$,
+and each one-sided sum $\sum_k[\lambda_{\max}(\pm D_k(t))]_+$
+by $K/N$ at finite depth.
+For $2\le N<\infty$ and $x_j=U_jx_{j-1}$ with $x_0\ne0$,
+the squared amplifications
+$w_j=\|x_j\|^2/\|x_{j-1}\|^2$ satisfy
+$w_{j+1}\ge w_j-[\lambda_{\max}(-D_j)]_+$
+and $\prod_jw_j\ge b^N$. These inequalities bound every
+suffix product from below. Reversing and transposing the
+factors bounds prefixes. The two estimates give
+$\|F\|_{\Hcal}\ge q\|E\|_{\F}$. In the ODE, the corresponding
+estimate follows by comparing $\log\|X_A(s)x_0\|^2$ to its
+chord. For $\eta>0$ the upper bound on the full product similarly
+controls the first two endpoint derivatives. The energy estimate
+then applies as in Theorem~\ref{thm:resnet-conditional}.
+Appendix~\ref{app:rhb} gives the details.
+\end{proof}
+
+\paragraph{Identity initialization.}
+Consider $\ell(P)=\|P-T\|_{\F}^2/2$, $A_0=0$ and rest for
+$\eta>0$. Put $r:=\|I_d-T\|_{\F}$, so $2\Delta_0=r^2$.
+If $r<\sigma_{\min}(T)$, use $c=\sigma_{\min}(T)-r$,
+$M=\max(1,\|T\|_{\op}+r)$ and $K=\eta^2r^2$.
+The resulting exponent is positive uniformly in depth for
+every fixed $\eta$; $r<1/2$ suffices since
 $\sigma_{\min}(T)\ge1-r$.
 
-The path test \eqref{eq:resnet-budget} gives a complementary
-guarantee even when the margin vanishes. Taking $B=1$ allows
-$r<3/(2e)$ at every $N\ge2$, with exponent at least $1/(2e^2)$.
-For any $r<1$ we obtain
+Even without a margin, Theorem~\ref{thm:resnet-margin}(i)
+with $B=1$ allows $r\sqrt{1+3\eta^2H_e}\le 3/(2e)$ at every
+$N\ge2$. At $\eta=0$ this gives exponent at least $1/(2e^2)$.
+Still at $\eta=0$, for any $r<1$ we obtain
 \begin{equation}\label{eq:resnet-identity}
  \begin{aligned}
  4/(1-r)<N<\infty:&\quad \lambda=(1-r)^2/8,\\
@@ -341,92 +414,126 @@ as sufficient exponents in $\Delta_t\le\Delta_0 e^{-\lambda t}$
 (Appendix~\ref{app:resnets}). Special targets can lie farther
 from $I_d$, as in the positive definite case of \citet{Bartlett2018}.
 
-\subsection{Transfer from Continuous to Finite Depth}
+\subsection{From One ODE to All Large Depths}
 
-The random initialization in Section~\ref{node:sec:main}
-couples all depths to one ODE profile. We would therefore
-like to deduce convergence of the finite networks from
-boundedness of that single ODE trajectory. An Euler
-approximation over a fixed training interval suffices if
-the interval ends when the remaining length estimate
-\eqref{eq:resnet-local} applies to the finite networks.
+In the next section we will obtain a bound on a single trajectory:
+the neural ODE trained by gradient flow. Here we show why this
+suffices for a whole family of residual networks trained with
+momentum. Unlike the tests above, the resulting thresholds on
+depth and inertia depend on the reference path.
 
-Write
-$A_t=A_t^{(\infty)}$ for the ODE weights and $A_t^{(N)}$ for the
-trained step fields. Use the same convention for endpoints
-$P_t$ and gaps $\Delta_t$. A natural initialization takes the cell averages
+Write $A_t=A_t^{(\infty,0)}$ for the reference weights,
+$A_t^{(N,\eta)}$ for the comparison path, and
+$A_t^{(N)}=A_t^{(N,0)}$. Use the same convention for predictors
+and loss gaps. We will often initialize by cell averages,
 \begin{equation}\label{node:eq:averages}
  A_{0,k}^{(N)}:=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s .
 \end{equation}
 These converge strongly to $A_0$. Even weak convergence suffices:
 it allows fluctuations that average out along depth.
-In contrast to the small-loss approximation of
-\citet{SanderAblinPeyre2022}, the hypothesis below concerns the
-ODE trajectory alone. The conclusion compares weight changes,
-so the initial fluctuations need not vanish in norm.
+Write $\mathsf p_0:=\eta^2 V_0$ for the initial momentum,
+zero at $\eta=0$. In the absence of a force the displacement
+for $\eta>0$ would be $(1-e^{-t/\eta^2})\mathsf p_0$.
+This same scale determines whether the updates track gradient flow.
 
-\begin{theorem}[From one ODE to all sufficiently large depths]\label{node:thm:finite-transfer}
-Under Assumption~\ref{ass:loss}, suppose the finite-depth
-initializations satisfy $A_0^{(N)}\rightharpoonup A_0$ in
-$\Hcal$ as $N\to\infty$ and the ODE trajectory satisfies
+\begin{theorem}[Joint transfer in depth and inertia]
+\label{node:thm:finite-transfer}\label{thm:rhb-transfer}
+Under Assumption~\ref{ass:loss}, suppose
 \begin{equation}\label{node:eq:bounded-draw}
- B_*:=\sup_{t\ge0}\|A_t\|_{\Hcal}<\infty .
+ B_*:=\sup_{t\ge0}\|A_t^{(\infty,0)}\|_{\Hcal}<\infty .
 \end{equation}
-Then the endpoints and weight updates $A_t^{(N)}-A_0^{(N)}$
-converge to $P_t$ and $A_t-A_0$, respectively, uniformly for $t\ge0$.
-With $\xi:=\limsup_N\|A_0^{(N)}-A_0\|_{\Hcal}$,
-\begin{equation}\label{node:eq:deep-bound}
- \limsup_{N\to\infty}\sup_{t\ge0}\|A_t^{(N)}\|_{\Hcal}^2=B_*^2+\xi^2 .
+Let $A_0^{(N)}\rightharpoonup A_0$ in $\Hcal$ and put
+$\xi:=\limsup_N\|A_0^{(N)}-A_0\|_{\Hcal}$.
+Include $N=\infty$ with $A_0^{(\infty)}=A_0$.
+Take joint limits as $(1/N,\eta)\to(0,0)$, allowing either
+coordinate to be zero. The weight updates
+$A_t^{(N,\eta)}-A_0^{(N)}$ converge
+uniformly for $t\ge0$ to those of the first-order ODE
+\emph{if and only if}
+\begin{equation}\label{eq:rhb-impulse}
+ \|\mathsf p_0^{(N,\eta)}\|_{\Hcal}\longrightarrow0 .
 \end{equation}
-For any $B>\sqrt{B_*^2+\xi^2}$ there exists a finite $N_0>B^2$
-such that the ODE and every network of depth $N\ge N_0$
-satisfy \eqref{eq:resnet-rate} with a common exponent
-$2\kappa q_{N_0}(B)^2>0$.
+Under this condition, the endpoints also converge uniformly and
+\begin{equation}\label{eq:rhb-joint-bound}
+ \limsup_{\substack{N\to\infty\\\eta\to0}}
+ \sup_{t\ge0}\|A_t^{(N,\eta)}\|_{\Hcal}^2=B_*^2+\xi^2 .
+\end{equation}
+For $B>\sqrt{B_*^2+\xi^2}$ and $0<\lambda_0<2\kappa e^{-2B}$
+there are $N_0>B^2$ and $\eta_0>0$ such that for every
+$N\ge N_0$ (including $\infty$) and $0\le\eta\le\eta_0$,
+the weights stay in the $B$-ball, converge to a global
+minimizer and satisfy
+\begin{equation}\label{eq:rhb-generic}
+ \cE_t^{(N,\eta)}
+ \le (1+C\eta^2)\cE_0^{(N,\eta)}
+          e^{-\lambda_0 t}\qquad(t\ge0)
+\end{equation}
+with $C$ independent of $N,\eta$. For the loss gap one may
+replace the initial energy on the right by
+$\Delta_0^{(N)}+D\|\mathsf p_0^{(N,\eta)}\|_{\Hcal}$, with $D$ uniform,
+even for unbounded initial kinetic energies.
 \end{theorem}
 
+At $\eta=0$, \eqref{eq:rhb-impulse} holds automatically,
+\eqref{eq:rhb-generic} has unit prefactor and one can use
+the exponent $2\kappa q_{N_0}(B)^2$. In particular,
+\begin{equation}\label{node:eq:deep-bound}
+ \limsup_{N\to\infty}\sup_{t\ge0}\|A_t^{(N)}\|_{\Hcal}^2
+ =B_*^2+\xi^2 .
+\end{equation}
+Bounded initial kinetic energy implies \eqref{eq:rhb-impulse},
+but even $\|V_0\|_{\Hcal}=\eta^{-3/2}$ is allowed.
+Necessity concerns convergence of the updates to the prescribed
+trajectory; larger initial momenta can still lead to an exact fit.
+
 \begin{proof}[Proof sketch]
-Set $F_N:=A_0^{(N)}-A_0$, $W_t:=A_t^{(N)}-A_t-F_N$ and
-$\epsilon_N:=N^{-1}+\max_{0\le j\le N}\|\int_0^{j/N} F_N(s)\,\dd s\|_{\F}$.
-Weak convergence and equicontinuity give $\epsilon_N\to0$.
-On $[0,S]$, Lemma~\ref{node:lem:mesh-consistency} and smoothness
-give $\|\dot W_t\|_{\Hcal}\le C_S(\epsilon_N+\|W_t\|_{\Hcal})$.
-Thus $W_0=0$ implies uniform convergence of updates and endpoints
-on this interval. Since $\langle A_t,F_N\rangle_{\Hcal}\to0$
-uniformly by compactness,
+Write $Y=A^{(N,\eta)}$ and $F_N$ for the weight gradient.
+At every inertia the integral equation is
 \[
- \|A_t^{(N)}\|_{\Hcal}^2
- =\|A_t\|_{\Hcal}^2+\|F_N\|_{\Hcal}^2+o(1).
+ Y_t-Y_0=k_\eta(t)\mathsf p_0-\int_0^t k_\eta(t-u)F_N(Y_u)\,\dd u ,
 \]
-Fix $B>\sqrt{B_*^2+\xi^2}$. Choose $S$ late enough that
-\eqref{eq:resnet-local} holds at $S$ for all large $N$, using
-$\Delta_S\to0$ and $q_N(B)\to e^{-B}$. Both remaining path
-lengths are then arbitrarily small. The expansion extends uniformly
-to $t\ge0$ since $A_t$ has a strong limit, proving
-\eqref{node:eq:deep-bound} (Appendix~\ref{node:sec:finite-depth}).
+where $k_\eta(t)=1-e^{-t/\eta^2}$ for $\eta>0$ and $k_0=1$.
+If updates converge uniformly, the forces stay bounded near
+zero. Taking $t=\eta^2$ yields $(1-e^{-1})\mathsf p_0=o(1)$.
+
+Conversely, $\int_0^S(1-k_\eta)\le\eta^2$.
+On a fixed interval $[0,S]$, mesh consistency and Gronwall
+therefore give convergence of updates up to a possible exit
+from the $B$-ball. Weak convergence makes the initial discrepancy
+asymptotically orthogonal to the reference path, precluding
+exit. At any fixed $S>0$ the initial velocity contributes
+$e^{-S/\eta^2}\mathsf p_0/\eta^2$ to the velocity for $\eta>0$,
+so the kinetic energy at $S$ vanishes in the joint limit.
+
+Choose $S$ late enough for the remaining length estimate
+to keep the weights in the ball. This extends convergence and
+the norm identity to the half-line. The ball itself bounds the
+curvature, so the rate follows from time zero even when the
+initial speed is large (Appendix~\ref{app:rhb-entry}).
 \end{proof}
 
-\paragraph{Divergence for a reachable target.}
-Liouville's formula gives $\det\Phi(A)=\exp(\int_0^1\tr A)>0$.
-Conversely, every matrix in $\GL^+(d)$, the set of real
-$d\times d$ matrices with positive determinant, is reachable
-(Remark~\ref{node:rem:reach}). Even for these targets the training
-weights can diverge along the ODE while the loss stays positive.
-
-\begin{example}[Rank loss for a rotation target]
-\label{node:ex:collapse}
-For $d\ge2$ let $\Pi$ project onto the first two coordinates.
-Take $T=I_d-2\Pi$, the rotation by $\pi$ in that plane, and
-$\ell(P)=\|P-T\|_{\F}^2/2$. Start at $A_0=0$.
-In the ODE and for every finite $N\ge2$, the endpoint tends
-to $I_d-\Pi$ and the loss tends to $1$.
-\end{example}
-
-Indeed, training preserves the form $A_t=z_t\Pi$. In the ODE,
-$\dot z=-e^z(e^z+1)$, so $z\to-\infty$. At finite depth $N\ge2$,
-$z\to-N$, giving a limiting weight norm $\sqrt{2}N$.
-The two axes shrink together, although a skew generator in the
-ODE or a single residual block at finite depth can realize the
-rotation. This is the continuous-time analogue of the obstruction
-in \citet{Bartlett2018}. For this target, random initialization
-rules out collapse almost surely under the hypotheses of
-Theorem~\ref{node:thm:deviatoric-gaussian}.
+\paragraph{Detecting a bounded ODE path.}
+Boundedness of the reference trajectory is the only dynamical
+hypothesis in Theorem~\ref{node:thm:finite-transfer}. The
+length test detects it in finite time, and works equally well
+at positive inertia.
+Fix $\eta\ge0$ and $N=\infty$. The path is bounded if and only
+if at some finite time $u$ there is $B>\|A_u\|_{\Hcal}$ with
+\begin{equation}\label{eq:rhb-entry-test}
+ \sqrt{2\big((1+3\eta^2 H_C)\cE_u+\eta^2\dot\Delta_u\big)/\kappa}
+ < e^{-\|A_u\|_{\Hcal}}-e^{-B},
+\end{equation}
+where $C=e^B$ and $H_C=LC^2+C\sqrt{2L\cE_u}$ is evaluated
+at the restart time $u$. Indeed, the left side equals
+$\sqrt{2\mathcal W_u/(\kappa\tau)}$, so the length argument
+of Theorem~\ref{thm:resnet-margin} bounds the future path. Conversely, on a bounded path take
+$B$ larger than its supremum. The right side stays positive
+and bounded away from zero, whereas the left side tends to
+zero by Theorem~\ref{thm:resnet-conditional}. At $\eta=0$ we can eliminate
+$B$: the criterion is simply
+$\sqrt{2\Delta_u/\kappa}<e^{-\|A_u\|_{\Hcal}}$
+at some finite time.
+For a bounded reference path at a fixed $\bar\eta>0$,
+Lemma~\ref{lem:rhb-entry} likewise gives convergence for nearby
+inertias and all large depths for weakly convergent initial weights and
+strongly convergent initial velocities. We use this form of the result below.

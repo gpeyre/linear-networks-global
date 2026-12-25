@@ -403,23 +403,26 @@ $r$, in $z$. Thus $z$ includes the target-component coordinate,
 the missing shape and both diagonal profiles, as well as the
 energy shear. The coordinate $x=0$ means that the active endpoint
 equals the selected stationary component. Write
-$f_x(r,x,z)$ for its physical-time velocity, and
+$f_x(r,x,z)$ for its training-time velocity, and
 $H_0$ for the fixed invertible Morse Hessian in this subsection.
 All assertions below are local on a bounded profile chart.
+Powers $\lambda^j$ in the estimates below and in
+Appendix~\ref{node:sec:basin-cones} denote polynomial bounds
+with a finite exponent that may increase from line to line.
 
 \begin{proposition}[A profile-dependent zero-normal-force graph]
 \label{node:prop:active-zero-force}
 For all sufficiently large $\lambda$, there is a unique small
 solution $x_*(r,z)$ of $f_x(r,x_*(r,z),z)=0$. More precisely,
-uniqueness holds in a ball $\norm x<\lambda^{-N}$ for a fixed
-chart-dependent exponent $N$, after increasing the entry value
+uniqueness holds in a ball $\norm x<\lambda^{-j}$ for a fixed
+chart-dependent exponent $j$, after increasing the entry value
 of $\lambda$. The solution is smooth at every $r>0$, and
 \begin{equation}\label{node:eq:active-zero-force-size}
  \norm{x_*}\le Cr\lambda^{-1/2}\norm\zeta_{L^2},
  \qquad x_*(r,z)=0\quad\hbox{if }\zeta=0.
 \end{equation}
 Its first two profile derivatives and their first $\lambda$
-derivatives are bounded by $Cr\lambda^N$, with $N$ enlarged
+derivatives are bounded by $Cr\lambda^j$, with $j$ enlarged
 if necessary. In dimension three this applies to the largest,
 middle and smallest retained target modes. In every dimension,
 equal target singular values are included in the component
@@ -456,10 +459,10 @@ coordinates have polynomial derivative bounds. In particular
 $g$ and $J$, and their profile and active derivatives, retain a
 factor $r$, with polynomial bounds on the remaining factors.
 
-At $x=0$, $D_xf_x=-N_0H_0+O(r\lambda^N)$.
+At $x=0$, $D_xf_x=-N_0H_0+O(r\lambda^j)$.
 Its inverse has norm $O(\lambda)$, because $H_0$ is invertible.
 Quantitative contraction with this frozen inverse gives a root
-in a ball of radius $r\lambda^N$ and uniqueness in a sufficiently
+in a ball of radius $r\lambda^j$ and uniqueness in a sufficiently
 small polynomial-radius ball. Exponential smallness of
 $r=e^{-\lambda}$ dominates every polynomial loss in this argument.
 Differentiating the implicit equation gives the asserted derivative
@@ -494,7 +497,7 @@ shear, for some fixed $p$ and all sufficiently large $\lambda$,
 The diagonal profiles use $H^1$ and the energy shear uses $L^2$.
 \end{lemma}
 \begin{proof}
-Use the physical-time identities of
+Use the training-time identities of
 Lemma~\ref{node:lem:physical-profile-jets} below, which are
 kinematic identities on the whole chart, independent of tracking.
 In \eqref{node:eq:physical-middle-jet} the three active blocks

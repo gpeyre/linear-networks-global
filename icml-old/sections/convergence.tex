@@ -1,0 +1,109 @@
+\subsection{Known Rates With and Without a Predictor Margin}
+\label{sec:convergence}\label{sec:balanced-convergence}
+
+The estimate based on $g$ alone gives a zero exponent for
+balanced factors, even when the predictor is invertible.
+We recall how a margin on the predictor improves this estimate,
+following \citet[Lemma~8, Proposition~1 and Theorem~3]{MinTarmounVidalMallada2022}.
+To state the result for a general PL loss, write
+$\Delta_t:=\ell(S_t)-\ell_\star$ and $\cS_\star:=\arg\min\ell$.
+
+Let $\nu_u,\nu_v\ge0$ be any lower bounds on
+$\sigma_{d_u}(S),\sigma_{d_v}(S)$ throughout
+$\ell(S)\le\ell(S_0)$, using decreasing singular values padded by
+zeros. The choice $\nu_u=\nu_v=0$ is always available. With
+$p_\pm:=a_\pm(\Sigma_0)$ and $b_\pm:=[\lambda_{\max}(\pm \imb_0)]_+$,
+define
+\begin{equation}\label{eq:margin-h}
+\begin{aligned}
+ H(x,y,z)&:=\tfrac12\big(x-y+\sqrt{(x+y)^2+4z^2}\big),\\
+ h&:=H(p_+,b_-,\nu_u)+H(p_-,b_+,\nu_v).
+\end{aligned}
+\end{equation}
+One can compute $b_\pm$ from the outer signed eigenvalues of the
+covariance. Since $H(x,y,0)=x$, we have $h\ge g(\Sigma_0)$.
+
+\begin{theorem}[Two-factor rate of Min et al., restated]
+\label{thm:gf}\label{thm:balanced-convergence}
+Suppose $\ell$ is $C^1$, bounded below and $\kappa$-PL.
+Let $\Sigma_0\succeq0$ and $h>0$. Every maximal solution of
+\eqref{eq:bures-G} is global and
+\begin{equation}\label{eq:gf-rate}
+ \Delta_t\le\Delta_0 e^{-2\kappa h t}.
+\end{equation}
+The covariance, predictor and any realizing factors converge at
+rate $O(e^{-\kappa h t})$. The limiting covariance has the initial
+rank and $\Svu_\infty\in\cS_\star$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Conservation of $\imb_t$ and Lemma~\ref{lem:margin-root} give
+$\lambda_{\min}(\Suu_t)+\lambda_{\min}(\Svv_t)\ge h$ throughout
+the initial sublevel. Pairing $\dot S_t=-E_t\Suu_t-\Svv_tE_t$
+with $E_t$ gives $-\dot\Delta_t\ge h\|E_t\|_{\F}^2\ge2\kappa h\Delta_t$.
+Dividing by $2\sqrt{\Delta_t}$ and using PL once more yields
+\[
+ \int_t^u\|E_r\|_{\F}\,\dd r\le h^{-1}\sqrt{2\Delta_t/\kappa},
+ \qquad u\ge t .
+\]
+Since $\|G_{E_r}\|_{\op}\le\|E_r\|_{\F}$, both the fundamental
+matrix and its inverse stay bounded and converge. The limiting
+congruence preserves rank, and the same tail bound gives the
+trajectory rates (Proposition~\ref{prop:gf-lift-tail}).
+\end{proof}
+
+Global smoothness is unnecessary here. It ensures uniqueness and is
+used below for sampling errors, descent and inertia.
+
+\paragraph{Rate comparison.}
+With zero predictor margins, \eqref{eq:gf-rate} is
+\citet[Theorem~1(i)]{MinVidalMallada2023}: their PL constant is
+$2\kappa$ and their imbalance is $g(\Sigma_0)$ in $(X,Y)$ coordinates
+(up to transposition). There is no width gain from the time convention.
+For a unique minimizer $S_\star$ under Assumption~\ref{ass:loss}, the choice
+\[
+ \nu_i=\big[\sigma_{d_i}(S_\star)-\sqrt{2\Delta_0/\kappa}\big]_+,
+ \qquad i\in\{u,v\},
+\]
+follows from quadratic growth (Lemma~\ref{lem:pl}) and singular-value
+perturbation. The radius is at most
+$\sqrt{L/\kappa}\norm{S_0-S_\star}_{\F}$. For multiple minimizers,
+replace $\sigma_{d_i}(S_\star)$ by its infimum over $\cS_\star$.
+For scalar squared loss with target $1$, $X_0=Y_0=1/\sqrt2$
+gives $g=0$ but $h=1$.
+
+\paragraph{Regression, including deficient input rank.}
+For example, the quadratic
+$\ell(S)=\ell_\star+\ip{\quadH[S-\Svu_\star]}{S-\Svu_\star}/2$
+with nonzero self-adjoint $\quadH\succeq0$ has
+$L=\lambda_{\max}(\quadH)$ and $\kappa=\lambda_{\min}^+(\quadH)$,
+the smallest \emph{positive} eigenvalue. In least squares,
+$\quadH[Z]=ZC_z$ with $C_z:=\mathbb E[zz^\top]$ the input second
+moment and $\Svu_\star$ any least-squares solution.
+Write $C_z=R\Lambda R^\top$ with $R$ orthonormal on the $r>0$
+active directions and $\Lambda\succ0$. The component $(\Id-RR^\top)X$
+is frozen. Use $R^\top X,Y$ as factors, recomputing $\imb$
+and $h$ in dimensions $(r,d_v)$. Set $T:=\Svu_\star R\Lambda^{1/2}$.
+Since $2\Delta=\norm{SR\Lambda^{1/2}-T}_{\F}^2$, valid margins for $SR$
+are
+\[
+ \nu_i=\frac{[\sigma_{d_i}(T)-\sqrt{2\Delta_0}]_+}
+                 {\sqrt{\lambda_{\max}(\Lambda)}},
+ \qquad d_i\in\{r,d_v\}.
+\]
+Thus $2\lambda_{\min}(\Lambda)h$ recovers
+\citet[Theorem~3]{MinTarmounVidalMallada2022} with their $c(0)=2h$.
+Dropping the margins recovers
+\citet[Theorem~1]{MinTarmounVidalMallada2021}.
+For white covariance $\Sigma_0=\sigma^2\Id_m$, the latter exponent
+is $4\kappa\sigma^2$.
+
+\begin{remark}[Singular initializations]\label{rem:singular-support}
+Positive definiteness gives $g\ge2\lambda_{\min}(\Sigma_0)$ but
+is unnecessary: $\diag(\Id_{d_u},0_{d_v})$ gives $g=1$.
+A positive $p_+$ or $p_-$ forces rank at least $d_u$ or $d_v$,
+respectively. Some condition is essential: for $d_u=d_v=2$,
+$\Sigma_0=\diag(1,0,1,0)$ and
+$\ell(S)=\norm{S-e_2e_2^\top}_{\F}^2/2$, the flow is stationary
+and nonoptimal despite two nonzero signed eigenvalues.
+\end{remark}

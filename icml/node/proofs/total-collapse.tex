@@ -1,10 +1,10 @@
 \section{Total collapse for monotone Gram losses}
 \label{node:sec:collapse}
 
-We return to a general $L$-smooth monotone Gram loss and study
-trajectories whose limiting loss equals the loss at the zero
+For the ODE trained by gradient flow ($\eta=0$), we return to
+a general $L$-smooth monotone Gram loss and study trajectories whose limiting loss equals the loss at the zero
 predictor. In dimension two this is the only possible failure
-left by Proposition~\ref{node:prop:gram} under its hypothesis on $f$.
+left by Theorem~\ref{node:prop:gram} under its hypothesis on $f$.
 We treat it in arbitrary dimension, first identifying the
 shape of the predictor as it tends to zero and then using
 the instability of that shape to exclude convergence to it
@@ -348,7 +348,7 @@ the original control space. Apply Lemma~\ref{node:lem:gaussian-cone}.
 \subsection{The complete two-dimensional result}
 
 For a two-dimensional predictor, the only singular ranks are
-one and zero. Proposition~\ref{node:prop:gram} reduces any
+one and zero. Theorem~\ref{node:prop:gram} reduces any
 failure to the top loss level, so the preceding analysis
 suffices without any further regularity of the initial profile.
 
@@ -368,7 +368,9 @@ For each $T$, the coefficient $2$ cannot be increased.
 \end{corollary}
 \begin{proof}
 A bounded trajectory converges by Theorem~\ref{thm:resnet-conditional}.
-For an unbounded one, Proposition~\ref{node:prop:gram} forces
+For an unbounded one, the proof of Theorem~\ref{node:prop:gram}
+uses only \eqref{node:eq:sphere-KL} at the critical directions
+to exclude a purely corank-one level. Thus
 $\Delta_\infty=a_{\mathrm{top}}$, since only the zero projector
 has rank at most $d-2$. Apply Theorems~\ref{node:thm:total-collapse-rigidity}
 and~\ref{node:thm:gaussian-collapse}. For squared loss $T_0=T$, so

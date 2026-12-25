@@ -1,28 +1,30 @@
 We study how momentum and depth affect the convergence of
-linear network training. For two factors and a smooth
-Polyak--\L{}ojasiewicz (PL) predictor loss, we study heavy-ball
-flow with inverse damping $\eta$ and zero initial velocities.
-We prove exponential convergence if $2\eta^2$ times the initial
-loss gap is smaller than the effective imbalance. Our rate
-recovers the gradient-flow exponent as $\eta\to0$.
-For linear residual networks we use
-a common training time for every finite depth and the neural
-ODE. A predictor margin gives the same gradient-flow bound
-at all depths without requiring balance. With regular initial
-profiles and bounded predictor sublevels the same margin
-gives a rate uniform in depth at any fixed $\eta>0$.
+linear network training. We write $\eta^2$ for the coefficient
+of acceleration, so $\eta=0$ gives gradient flow. For two
+factors and a smooth Polyak--\L{}ojasiewicz (PL) predictor loss,
+we prove exponential convergence from zero initial kinetic
+energy when $2\eta^2$ times the initial loss gap is smaller
+than the effective imbalance. The estimate recovers the known
+gradient-flow exponent at zero. For subgaussian weights we
+can choose the width and inertia before sampling.
 
-For squared loss and a target of positive determinant,
-we prove a sharp energy threshold for the ODE with regular
-initial profiles. For every $\eta>0$ the initial energy
-may be as large as half the sum of the two smallest squared
-target singular values. We then study random starts
-with no restriction on the initial loss. For analytic
-monotone Gram losses in dimension two and radial PL losses
-in any dimension, a smooth Gaussian profile with full support
-in $L^2$ gives exponential convergence almost surely.
-One draw suffices for the ODE and all sufficiently deep
-networks. The result extends to heavy-ball flow for all sufficiently
-small $\eta$, with a threshold that may depend on the draw.
-A strongly convex quadratic example shows why PL alone
-cannot guarantee generic convergence.
+For residual networks we obtain rates uniform in depth,
+including the neural ODE. A predictor singular-value margin
+suffices for gradient flow. With regular initial profiles and
+bounded predictor sublevels the same margin gives exponential
+convergence at every inertia. For squared loss with a target
+of positive determinant in dimension at least two, we prove
+a sharp energy threshold for the ODE: the initial energy may
+be as large as half the sum of the two smallest squared target
+singular values.
+
+Without any restriction on the initial loss, we prove
+almost-sure convergence for smooth radial PL losses with a
+unique target of positive determinant, and for analytic
+monotone Gram losses in dimension two. One smooth Gaussian
+profile with full support in $L^2$ suffices for the ODE and
+all sufficiently deep networks, with zero initial kinetic
+energy. The guarantee holds simultaneously on an interval
+$[0,\eta_0]$ whose upper endpoint, like the depth threshold,
+may depend on the draw. A strongly convex quadratic example
+shows why PL alone cannot guarantee generic convergence.

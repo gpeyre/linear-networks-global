@@ -1,13 +1,13 @@
 \section{Heavy-Ball Flow Convergence}
 \label{sec:momentum}
 
-We study how much inertia can be added to gradient flow
-while retaining exponential convergence. The first-order
-rate \eqref{eq:shallow-main} relies on a conserved Gram
-difference. Under heavy-ball flow this difference varies at a
-rate determined by the velocities. We use energy dissipation
-to bound its total variation, first for given initial weights
-and then for white initializations at a prescribed inertia.
+For two factors, conservation of the Gram difference gives
+the gradient-flow exponent \eqref{eq:shallow-main}. We study
+how this estimate changes when the weights have inertia.
+The Gram difference now varies, but the energy dissipated
+during training bounds its variation. This gives an explicit
+range of inertias containing zero and a rate throughout that
+range.
 
 \subsection{Dynamics and Phase Covariance}
 Under gradient flow the covariance of the weights determines
@@ -23,42 +23,45 @@ on the gradient-flow scale:
  \eta^2\ddot W+\dot W+G(\Svu)W=0,\quad
  G(\Svu):=\begin{psmallmatrix}0&E^\top\\E&0\end{psmallmatrix}.
 \end{equation}
-At $\eta=0$ we recover gradient flow. For $\eta>0$ the usual
-unit-mass equation with damping $\gamma=1/\eta$ takes this form
-under the time change $t=\eta t_{\rm phys}$. Thus a velocity
-$\dot W$ in training time corresponds to $\eta\dot W$ in
-physical time, and an exponent $\lambda$ to $\eta\lambda$.
+At $\eta=0$ we prescribe only $W_0$: the equation fixes
+$\dot W=-G(\Svu)W$. Throughout, terms multiplied by $\eta^2$
+are omitted at zero. For $\eta>0$ we prescribe $\dot W_0$ as
+well. In physical time $t_{\rm phys}=t/\eta$ this is the
+unit-mass equation with damping $\gamma=1/\eta$.
 
-For $\eta>0$ write $(P,Q):=(\dot U,\dot V)$, so the columns of $W$ and $\dot W$ are
-positions $x_i:=(u_i,v_i)$ and velocities $y_i:=(p_i,q_i)$ respectively.
-In this section $\Phase:=n^{-1}\binom W{\dot W}\binom W{\dot W}^{\!\top}$
-denotes the full $2m$-dimensional phase covariance. Its blocks are
-$\Spos:=WW^\top/n$, $\Svel:=\dot W\dot W^\top/n$, and
-$\Xi:=W\dot W^\top/n$; the predictor remains the $vu$ block of $\Spos$.
-With $G_t:=G(\Svu_t)$, define
+Write $G_t:=G(\Svu_t)$ and $(P,Q):=(\dot U,\dot V)$.
+The phase covariance collects the position, mixed and
+velocity blocks:
 \[
- \Phase_t=\begin{pmatrix}\Spos_t&\Xi_t\\\Xi_t^\top&\Svel_t\end{pmatrix},
- \quad
- \Mob_t:=\frac1{\eta^2}\begin{pmatrix}0&\eta^2\Id_m\\-G_t&-\Id_m\end{pmatrix}.
+ \Phase:=\frac1n\binom W{\dot W}\binom W{\dot W}^{\!\top}
+ =\begin{pmatrix}\Spos&\Xi\\\Xi^\top&\Svel\end{pmatrix}.
 \]
-The covariance equation now closes on phase space:
+The product rule closes the dynamics at every inertia:
 \begin{equation}\label{eq:phase}
- \dot\Phase_t=\Mob_t\Phase_t+\Phase_t\Mob_t^\top.
+ \begin{aligned}
+ \dSpos&=\Xi+\Xi^\top,\\
+ \eta^2\dot\Xi&=\eta^2\Svel-\Spos G-\Xi,\\
+ \eta^2\dSvel&=-G\Xi-\Xi^\top G-2\Svel.
+ \end{aligned}
 \end{equation}
-Appendix~\ref{app:momentum-proof} gives the particle equations, measure
-formulation, and blockwise expansion.
+At $\eta=0$ the last two equations become algebraic:
+$\Xi=-\Spos G$ and $\Svel=G\Spos G$. The first then reads
+$\dSpos=-G\Spos-\Spos G$, the gradient-flow equation
+for the position covariance alone.
 
 \paragraph{Energy dissipation.}
-With $\Delta_t=\ell(\Svu_t)-\ell_\star$, the kinetic and
-mechanical excess energies are
+With $Z:=W/\sqrt n=\binom XY$ and $\Delta_t:=\ell(\Svu_t)-\ell_\star$,
+the same energy identity holds for all $\eta\ge0$:
 \[
- \mathcal K_t:=\tfrac12\eta^2\tr\Svel_t,\qquad
- \cE_t:=\Delta_t+\mathcal K_t.
+ \mathcal K:=\tfrac12\eta^2\|\dot Z\|_{\F}^2,\quad
+ \cE:=\Delta+\mathcal K,\qquad
+ \dot\cE=-\|\dot Z\|_{\F}^2 .
 \]
-Equation~\eqref{eq:phase} gives
-$\dot{\cE}_t=-\tr\Svel_t=-\|\dot W_t\|_{\F}^2/n$.
-This identity gives global existence for every initial phase
-covariance $\Phase_0\succeq0$ (Proposition~\ref{prop:global-phase}).
+Indeed $\dot\Delta=\langle GZ,\dot Z\rangle_{\F}$.
+At $\eta=0$ this is the loss dissipation identity. For every
+$\eta$, Cauchy--Schwarz bounds the displacement on $[0,t]$ by
+$\sqrt{t\cE_0}$ in normalized coordinates, ruling out finite-time
+escape (Proposition~\ref{prop:global-phase}).
 
 \subsection{Convergence for Small Inertia}
 \label{sec:large-damping}
@@ -82,115 +85,104 @@ where $[x]_+:=\max\{x,0\}$. In \eqref{eq:forced-balance},
 $\dot X$ controls the positive part and $\dot Y$ the negative
 part.
 
-We first consider initialization \emph{from rest}, meaning
-$\dot U_0=0$ and $\dot V_0=0$. Then $\dot\imb_0=0$ and
+For $\eta>0$ consider initialization from rest, meaning
+$\dot U_0=\dot V_0=0$. At $\eta=0$ the two gradient terms
+in $\dot\imb$ cancel. In both cases $\dot\imb_0=0$ and
 $\cE_0=\Delta_0$. Integrating \eqref{eq:forced-balance} and
-using $\dot{\cE}=-\|\dot X\|_{\F}^2-\|\dot Y\|_{\F}^2$ gives
+using dissipation gives
 \begin{equation}\label{eq:hb-drift}
  \omega(\imb_t-\imb_0)\le 2\eta^2\Delta_0.
 \end{equation}
-It therefore suffices to choose $\eta$ so that this
-bound is smaller than the initial conditioning estimate.
+The next theorem compares this possible loss of conditioning
+with the margin supplied by the initial factorization.
 
-\begin{theorem}[Heavy-ball convergence from controlled imbalance]
+\begin{theorem}[Convergence from controlled imbalance]
 \label{thm:hb-high}
-Under Assumption~\ref{ass:loss}, let $\eta>0$ and initialize \eqref{eq:finite-momentum}
-with $\dot U_0=0$ and $\dot V_0=0$. Take $h=g(\Spos_0)$ or
-the improved bound \eqref{eq:margin-h}. Suppose
+Under Assumption~\ref{ass:loss}, let $\eta\ge0$ in
+\eqref{eq:finite-momentum}, starting from rest if $\eta>0$.
+Take $h=g(\Spos_0)$ or the improved bound \eqref{eq:margin-h}.
+Suppose
 \begin{equation}\label{eq:hb-test}
- c:=h-2\eta^2\Delta_0>0 .
+ c_\eta:=h-2\eta^2\Delta_0>0 .
 \end{equation}
-Then, with $H$ given by \eqref{eq:hb-curvature} at $\cE_0=\Delta_0$,
+With $R_\eta,C_\eta$ given by \eqref{eq:hb-curvature}
+at $\cE_0=\Delta_0$, we have
 \begin{equation}\label{eq:hb-high-rate}
- \cE_t\le C_\eta\Delta_0 e^{-\lambda t},\qquad
- \lambda:=\frac{2\kappa c}{1+6\eta^2 H}.
+ \cE_t\le C_\eta\Delta_0 e^{-\lambda_\eta t},\qquad
+ \lambda_\eta:=\frac{2\kappa c_\eta}{1+6R_\eta}.
 \end{equation}
-Here $C_\eta\le 7/4$ and, for fixed initial weights,
-$C_\eta=1+O(\eta^2)$ and $H=O(1)$ as $\eta\downarrow0$.
-The factors and their covariance converge at rate $O(e^{-\lambda t/2})$
-to limits with globally optimal predictor. The velocities decay
-at the same rate.
+Here $R_0=0$, $C_0=1$ and $C_\eta\le7/4$. For fixed initial
+weights, $R_\eta=O(\eta^2)$ and $C_\eta=1+O(\eta^2)$.
+The factors, position covariance and predictor converge at
+rate $O(e^{-\lambda_\eta t/2})$ to limits attaining the minimum;
+the velocities decay at the same rate.
 \end{theorem}
 
-\begin{remark}[Nonzero initial velocities]\label{rem:hb-velocity}
-Initial velocities contribute kinetic energy and can also
-change the Gram difference to first order. The same rate bound
-\eqref{eq:hb-high-rate} holds with $\Delta_0$ replaced by
-$\cE_0=\Delta_0+\eta^2\|\dot W_0\|_{\F}^2/(2n)$ provided
+At $\eta=0$, \eqref{eq:hb-drift} is exact conservation and
+\eqref{eq:hb-high-rate} reads
+$\Delta_t\le\Delta_0 e^{-2\kappa h t}$. This gives
+\citet[Theorem~1(i)]{MinVidalMallada2023} for $h=g(\Spos_0)$
+and the margin refinement of \citet{MinTarmounVidalMallada2022}
+in \eqref{eq:gf-rate}. At this endpoint the loss and factor
+bounds hold even for a $C^1$ PL loss, and the limiting position
+covariance retains its rank (Theorem~\ref{thm:gf}).
+For $2\eta_0^2\Delta_0<h$, the exponent $\lambda_{\eta_0}>0$
+and prefactor $7/4$ work on all of $[0,\eta_0]$.
+Allowing a larger prefactor gives the faster estimate
 \[
- c:=h-\eta^2\big(\omega(\dot\imb_0)+2\cE_0\big)>0.
+ \cE_t\le\min\{4,1+8R_\eta\}\Delta_0
+ \exp\!\left(-\frac{2\kappa c_\eta t}{1+3R_\eta}\right).
 \]
-Any predictor margins used in $h$ must now hold on
-$\Delta\le\cE_0$. Theorem~\ref{thm:hb-velocity} in
-Appendix~\ref{app:momentum-proof} gives the full statement
-and proof for arbitrary initial phase covariances.
-\end{remark}
+The two estimates agree at zero inertia.
 
-For example, with $\ell(S)=(S-1)^2/2$ and identity position
-covariance, $h=2$ and $\Delta_0=1/2$, so $\eta<\sqrt2$
-suffices at zero initial velocity. Corollary~\ref{cor:hb-sampled}
-gives an inertia bound before sampling the weights.
+\begin{proof}[Proof sketch]
+By \eqref{eq:hb-drift} and Lemma~\ref{lem:gd-support}, the sum
+of the minimum eigenvalues of $XX^\top$ and $YY^\top$ stays
+above $c_\eta$. Thus $\|GZ\|_{\F}^2\ge2\kappa c_\eta\Delta$.
+The difficulty is that the curvature of the factor loss grows
+with the weights. Write $y_t=\sqrt{K_0}+\int_0^t\|\dot Z_u\|_{\F}\,\dd u$
+with $K_0=\|\Suu_0\|_{\op}+\|\Svv_0\|_{\op}$.
+The product rule bounds the curvature by
+$H(y_t)=Ly_t^2+\sqrt{2L\Delta_0}$.
 
-\begin{proof}[Proof sketch for Theorem~\ref{thm:hb-high}]
-Write $Z=\binom XY$, $v=\|\dot Z\|_{\F}$,
-$K_0=\norm{\Suu_0}_{\op}+\norm{\Svv_0}_{\op}$ and
-$y_t=\sqrt{K_0}+\int_0^t v_u\,\dd u$. By \eqref{eq:hb-drift} and
-Lemma~\ref{lem:gd-support}, the sum of the two minimum eigenvalues
-of $XX^\top,YY^\top$ stays above $c$. The factor loss therefore
-satisfies PL with constant $c\kappa$ along the trajectory.
-Its curvature, however, can grow like $Ly_t^2$.
+We use the length estimate of Lemma~\ref{lem:rhb-energy}
+with $\tau_t=(1+3\eta^2 H(y_t))^{-1}$. Differentiating
+$\sqrt{\cE+\eta^2\tau_t\dot\Delta}$ and integrating gives
+\[
+ \int_{\sqrt{K_0}}^{y_t}\frac{\dd y}{\sqrt{1+3\eta^2 H(y)}}
+ \le\sqrt{\frac{6\Delta_0}{\kappa c_\eta}} .
+\]
+The left side diverges as $y_t\to\infty$, even at positive
+inertia. Inverting it yields $\eta^2 H(y_t)\le R_\eta$.
 
-To bound $y_t$, set $b^2=(1+\eta^2\sqrt{2L\Delta_0})/L$.
-With a time-dependent correction to the
-energy, Lemma~\ref{lem:conditional} gives
-$\cE_t\le\tfrac74\Delta_0 e^{-J_t}$, where $J_0=0$ and
-$\dot J_t=c\kappa/[4L(b^2+\eta^2 y_t^2)]$.
-Integrating $-\dot\cE=v^2$ against $e^{J/2}$ and applying
-Cauchy--Schwarz gives
-$\int_0^t\sqrt{\dot J}\,v\le\sqrt{11\Delta_0/2}$.
-Substituting $\dot y=v$ bounds $\arsinh(\eta y_t/b)$ by $z$
-in \eqref{eq:hb-curvature}.
-
-The curvature is now bounded by $H$ for all time. With
-$\tau=(1+6\eta^2H)^{-1}$, completing a square gives
-$\dot{\mathcal V}\le-2\tau c\kappa\mathcal V$ for
-$\mathcal V=\cE+2\eta^2\tau\dot\Delta$. Comparing the two energies
-at extrema of $e^{\lambda t}\cE_t$ gives the stated prefactor
-(Appendix~\ref{app:momentum-proof}).
+With $\tau$ now fixed at $(1+6R_\eta)^{-1}$ or
+$(1+3R_\eta)^{-1}$, the same lemma gives
+$\dot{\mathcal V}\le-2\tau\kappa c_\eta\mathcal V$ for
+$\mathcal V=\cE+2\eta^2\tau\dot\Delta$. At zero inertia
+$\tau=1$ and $\mathcal V=\Delta$ throughout.
+Appendix~\ref{app:momentum-proof} gives the constants.
 \end{proof}
 
-\begin{remark}[Recovering gradient flow]\label{rem:hb-gf}
-For $h>0$ the condition \eqref{eq:hb-test} holds for small
-$\eta$, and \eqref{eq:hb-high-rate} gives $C_\eta\to1$ and
-$\lambda\to2\kappa h$. To pass to the limit from rest, we
-only need convergence of the weights. Write $Z^\eta=W^\eta/\sqrt n$
-and $f(\binom XY)=\ell(YX^\top)$. Integrating once gives
+\begin{remark}[Initial velocities and the first-order endpoint]\label{rem:hb-velocity}
+For arbitrary initial velocities at $\eta>0$, replace $\Delta_0$
+in the energy bound by $\cE_0$ and use
 \[
- Z_t^\eta=Z_0-\int_0^t\nabla f(Z_r^\eta)\,\dd r
-              +\eta^2(\dot Z_0^\eta-\dot Z_t^\eta).
+ c_\eta=h-\eta^2\big(\omega(\dot\imb_0)+2\cE_0\big)>0
 \]
-For bounded initial velocities, dissipation bounds the
-weights on each compact time interval, uniformly in $\eta$.
-The force is bounded and Lipschitz on this ball. The velocity
-equation then bounds $\dot Z^\eta$ uniformly, so Gronwall
-gives $Z^\eta=Z^0+O(\eta^2)$ there. Thus for every $t\ge0$
-we recover $\Delta_t^0\le\Delta_0 e^{-2\kappa h t}$, including
-\eqref{eq:shallow-main}. By dissipation the gradient-flow
-length on $[t,t+1]$ is at most $\sqrt{\Delta_t^0}$, yielding
-the factor rate $O(e^{-\kappa h t})$ by summation.
-
-The initial velocities need only match for velocity convergence
-up to $t=0$. Indeed, variation of constants and Lipschitz
-continuity of the force along the paths give
-\[
- \dot Z_t^\eta-\dot Z_t^0
- =e^{-t/\eta^2}(\dot Z_0^\eta+\nabla f(Z_0))+O(\eta^2).
-\]
-Choosing $\dot Z_0^\eta=-\nabla f(Z_0)$ removes this initial
-layer. Starting from rest leaves the position limit unchanged.
+with margins valid on $\Delta\le\cE_0$
+(Theorem~\ref{thm:hb-velocity}). Both rest and the choice
+$\dot Z_0=-G_0Z_0$ give $\dot\imb_0=0$. Only the latter
+matches the initial gradient-flow velocity. With
+$g(\Spos_0)>0$, the positions converge uniformly on the whole
+training half-line to gradient flow if and only if
+$\eta^2\dot Z_0\to0$ as $\eta\downarrow0$. This allows
+even diverging initial kinetic energies
+(Proposition~\ref{prop:hb-impulse}).
+Corollary~\ref{cor:hb-sampled}
+gives a choice of inertia before sampling the weights.
 \end{remark}
 
-\subsection{Controlling the Full Position Spectrum}
+\subsection{Controlling the Full Position Spectrum}\label{sec:old-spectrum}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{momentum_empirical_vs_tightened_theory_by_sigma.pdf}
@@ -256,7 +248,7 @@ $D_t\Spos_tD_t^\top\preceq\Svel_t$. Thus
 The fundamental matrix of $\dot x=D_t x$ transports $\Spos_0$
 to $\Spos_t$ by congruence. Its norm and inverse norm are strictly
 below $e^\delta$, excluding contact. The velocity bound gives convergence
-of the factors as above (Appendix~\ref{app:momentum-proof}).
+of the factors as above (Appendix~\ref{app:hb-spectrum}).
 \end{proof}
 
 The test allows arbitrary initial position--velocity correlations

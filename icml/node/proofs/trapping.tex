@@ -24,7 +24,9 @@ convex coordinate neighborhood.
 \begin{theorem}[Trapping graphs with mobility-weighted remainders]
 \label{node:thm:relative-mobility-graph}
 Let $J=\diag(I_p,-I_n)$, $p>0$, and let
-$(x,z)\in\R^{p+n}\times\mathscr Z$. On convex coordinate domains,
+$(x,z)\in\R^{p+n}\times\mathscr Z$ with $\mathscr Z$ Hilbert.
+Use $\theta$ for time, take $m,a>0$ and all error bounds
+nonnegative. On convex coordinate domains,
 suppose a possibly time-dependent $C^1$ field has derivative
 \begin{equation}\label{node:eq:relative-mobility-jacobian}
  DF=
@@ -267,16 +269,16 @@ $C=Z^\top(T_{cc}-rZ)$. With $h=\dot A$, one has
 \begin{equation}\label{node:eq:cluster-force-frame-bounds}
  \begin{aligned}
  \|h/r-h^0\|_{C^1_z(L^2)}
-       &\le C\bigl(\lambda^{-1/2}+r\lambda^N\bigr),\\
+       &\le C\bigl(\lambda^{-1/2}+r\lambda^j\bigr),\\
  \|\Omega_U/r\|_{C^1_z}+\|\Omega_V/r\|_{C^1_z}
-       &\le C\bigl(\lambda^{-1}+r\lambda^N\bigr).
+       &\le C\bigl(\lambda^{-1}+r\lambda^j\bigr).
  \end{aligned}
 \end{equation}
 The full remaining state field, including the component coordinate,
 differs in $C^1_z$ from the ideal slow field with
 $\vartheta_\theta=0$ by at most
 \begin{equation}\label{node:eq:cluster-slow-comparison}
- C\bigl(\lambda^{-1/2}+r\lambda^N\bigr),
+ C\bigl(\lambda^{-1/2}+r\lambda^j\bigr),
  \qquad \dd\theta=r\,\dd t .
 \end{equation}
 The clock speed satisfies the same comparison and is positive
@@ -314,8 +316,8 @@ $-\mathscr B^*H_0x+h_{\mathcal N}
 velocity $\mathscr B h$ is zero.
 Only the rows normal to the stationary component enter $\Pi_x$,
 leaving the tangential velocity free.
-Since $x_*=O_{C^1_z}(r\lambda^N)$, the term involving
-$R_{\mathcal T}/r$ is $O_{C^1_z}(r\lambda^N)$, also after
+Since $x_*=O_{C^1_z}(r\lambda^j)$, the term involving
+$R_{\mathcal T}/r$ is $O_{C^1_z}(r\lambda^j)$, also after
 projection. Here we use the implicit derivative bounds in
 Proposition~\ref{node:prop:active-zero-force}.
 
@@ -327,9 +329,9 @@ The energy chart and the endpoint kernels give
 \begin{equation}\label{node:eq:unscaled-normal-pairing}
  \begin{aligned}
  \|\mathscr D_{rr}(h_{\mathcal N}/r)\|_{C^1_z}
-       &\le C\lambda^{-2}+Cr\lambda^N,\\
+       &\le C\lambda^{-2}+Cr\lambda^j,\\
  \|\mathscr D_{\mathrm{mix}}(h_{\mathcal N}/r)\|_{C^1_z}
-       &\le C\lambda^{-3/2}+Cr\lambda^N .
+       &\le C\lambda^{-3/2}+Cr\lambda^j .
  \end{aligned}
 \end{equation}
 For clarity, the retained--retained pairing contains two
@@ -342,7 +344,7 @@ First profile or component derivatives retain these factors:
 differentiate the finite matrix multipliers and the inverse
 energy map, whose $L^2\to L^2$ norm is at most $1/\lambda$.
 This proves \eqref{node:eq:unscaled-normal-pairing}; substitution
-of $x_*$ adds only $Cr\lambda^N$.
+of $x_*$ adds only $Cr\lambda^j$.
 
 The row map $\mathscr B$ has bounded $C^1_z$ norm, because its
 control kernels contain only $1,r^s,r^{1-s}$ times bounded
@@ -357,11 +359,11 @@ The latter follows, for a variation $D\mathscr B$, from
 \]
 Put $g=\mathscr B(h_{\mathcal N}/r)$.
 Equation \eqref{node:eq:unscaled-normal-pairing} gives
-$\|g\|_{C^1_z}\le C\lambda^{-3/2}+Cr\lambda^N$.
+$\|g\|_{C^1_z}\le C\lambda^{-3/2}+Cr\lambda^j$.
 Differentiate the product $\Pi_x(h_{\mathcal N}/r)
 =\mathscr B^\dagger g$ as a whole to retain the small factor $g$.
-Its value is $O(\lambda^{-1}+r\lambda^N)$ and its
-$C^1_z$ norm is $O(\lambda^{-1/2}+r\lambda^N)$.
+Its value is $O(\lambda^{-1}+r\lambda^j)$ and its
+$C^1_z$ norm is $O(\lambda^{-1/2}+r\lambda^j)$.
 Finally $h_{\mathcal N}/r-h^0=O_{C^1_z(L^2)}(\lambda^{-1})$
 by the triangular Gram formula. This proves the first estimate
 in \eqref{node:eq:cluster-force-frame-bounds}.
@@ -370,10 +372,10 @@ in \eqref{node:eq:cluster-force-frame-bounds}.
 The mixed row map has $C^1_z$ operator norm at most
 $C/\sqrt\lambda$.
 Moreover $\mathscr D_{\mathrm{mix}}h^0
-=O_{C^1_z}(\lambda^{-3/2}+r\lambda^N)$:
+=O_{C^1_z}(\lambda^{-3/2}+r\lambda^j)$:
 the same one-shear pairing applies.
 Thus the mixed endpoint velocity divided by $r$ is
-$O_{C^1_z}(\lambda^{-1}+r\lambda^N)$.
+$O_{C^1_z}(\lambda^{-1}+r\lambda^j)$.
 The uniformly separated retained/missing Sylvester equations
 in Lemma~\ref{node:lem:physical-profile-jets} give the frame estimate
 in \eqref{node:eq:cluster-force-frame-bounds}, including the
@@ -382,7 +384,7 @@ within-block velocities of the chosen local frame sections.
 Use the exact moving-boundary connection
 \eqref{node:eq:full-moving-depth-connection}, divided by $r$.
 Its extra boundary terms have coefficients
-$O_{C^1_z}(\lambda^{-1}+r\lambda^N)$.
+$O_{C^1_z}(\lambda^{-1}+r\lambda^j)$.
 The map from these coefficients to diagonal $H^1$ velocities
 and energy-shear $L^2$ velocity has norm at most $C\sqrt\lambda$.
 For the potentially largest shear term this is the exact bound
@@ -398,11 +400,11 @@ $\|\Xi\|_\infty\le C/\sqrt\lambda$ and the energy identity.
 The uniform Volterra estimate after
 Lemma~\ref{node:lem:shear-slow-cancellation} handles the interior
 force error. Both contributions are therefore
-$O_{C^1_z}(\lambda^{-1/2}+r\lambda^N)$.
+$O_{C^1_z}(\lambda^{-1/2}+r\lambda^j)$.
 The finite component velocity is bounded by the active endpoint
 velocity, hence has this bound as well.
 
-In the adapted frames $T_{cc}=T_{cc,*}+O_{C^1_z}(r\lambda^N)$
+In the adapted frames $T_{cc}=T_{cc,*}+O_{C^1_z}(r\lambda^j)$
 on the graph. Freezing it at $T_{cc,*}$ therefore gives the
 stated ideal field, independent of $\vartheta$.
 The ideal shear velocity must also be projected onto
@@ -412,7 +414,7 @@ kernel $h_\lambda$, use $W_c(0)=0$, and
 $\|s h_\lambda\|_{L^2}\le C/\lambda$.
 The isometric trivialization costs $O(\lambda^{-1})$ as well.
 Endpoint-constrained diagonal coordinates add only
-$O_{C^1_z}(r\lambda^N)$ by the implicit derivative bounds
+$O_{C^1_z}(r\lambda^j)$ by the implicit derivative bounds
 for $x_*$. Finally $a_0=c$ at $Z_-$, so division by the
 positive clock speed, including its derivative, preserves
 the stated error estimate.
@@ -532,12 +534,12 @@ last term of \eqref{node:eq:fast-fibre-first-jet}. Finally
 $D_yu=\sqrt r I$ at fixed $\lambda$.
 \end{proof}
 
-The proved centering estimates give $F_0=O(r\lambda^N)$.
+The proved centering estimates give $F_0=O(r\lambda^j)$.
 The coefficient scales needed for the application are
-$A^{-1}=O(r\lambda^N)$ and $B=O(r^{-1}\lambda^N)$, with
+$A^{-1}=O(r\lambda^j)$ and $B=O(r^{-1}\lambda^j)$, with
 the indicated profile derivatives. They make $C$
 polynomially bounded and the new slow field differ from the
-reduced field by $CF_0=O(r\lambda^N)$.
+reduced field by $CF_0=O(r\lambda^j)$.
 In particular, the bound on $B$ is a transverse derivative
 estimate: it is not implied by the reduced comparison alone.
 The following Taylor criterion specifies the coefficient bounds
@@ -556,19 +558,19 @@ profile charts and $\norm u\le r^{7/4}$, the expansions
 where
 \[
  \norm{\mathcal R_F}_{C^1_z}+\norm{\mathcal R_G}_{C^1_z}
-       \le \lambda^N r^{-2}\norm u^2,\qquad
+       \le \lambda^j r^{-2}\norm u^2,\qquad
  \norm{D_u\mathcal R_F}_{C^1_z}
        +\norm{D_u\mathcal R_G}_{C^1_z}
-       \le \lambda^N r^{-2}\norm u .
+       \le \lambda^j r^{-2}\norm u .
 \]
 Assume $C$ in $C^2_z$, $\partial_\lambda C$ in $C^1_z$,
 and $G_0$ in $C^2_z$ have polynomial bounds,
-$F_0=O_{C^2_z}(r\lambda^N)$, and
-$A=M_fJ_f+O_{C^1_z}(\lambda^N)$ after a fixed Morse change,
+$F_0=O_{C^2_z}(r\lambda^j)$, and
+$A=M_fJ_f+O_{C^1_z}(\lambda^j)$ after a fixed Morse change,
 where $J_f$ is a signature matrix and
 \[
  \frac{c}{r\lambda}I\preceq M_f\preceq\frac Cr I,
- \qquad \norm{D_zM_f}\le r^{-1}\lambda^N .
+ \qquad \norm{D_zM_f}\le r^{-1}\lambda^j .
 \]
 Assume also the reduced slow comparison of
 Proposition~\ref{node:prop:cluster-slow-comparison}.
@@ -581,10 +583,10 @@ $q(q-1)/2$.
 \begin{proof}
 Apply \eqref{node:eq:fast-fibre-change} and shrink the coordinate
 neighborhood slightly so its inverse is defined on the stated
-product domains. The first-jet calculation removes $B$ from
-the slow derivative. Its residual constant term is
-$O(r\lambda^N)$ and its derivative in $y$ at zero is
-$O(\sqrt r\lambda^N)$.
+product domains. At $y=0$ the slow velocity differs from $G_0$ by
+$-CF_0=O_{C^1_z}(r\lambda^j)$.
+Lemma~\ref{node:lem:fast-fibre-cancellation} bounds its
+$y$ derivative there by $O(\sqrt r\lambda^j)$.
 
 To extend the estimate to the full domain, fix $\lambda$ and
 substitute $u=\sqrt r\,y$.
@@ -594,24 +596,24 @@ $r^{-1/2}\mathcal R_F$ and $\mathcal R_G$. Their derivatives
 with respect to $y$ have bounds
 \[
  \|D_y(r^{-1/2}\mathcal R_F)\|
-       \le\lambda^N r^{-3/2}\|y\|,\qquad
+       \le\lambda^j r^{-3/2}\|y\|,\qquad
  \|D_y\mathcal R_G\|
-       \le\lambda^N r^{-1}\|y\|.
+       \le\lambda^j r^{-1}\|y\|.
 \]
 Multiplication of the fast row by $M_f^{-1/2}$ costs at most
 $C\sqrt{r\lambda}$, reducing its first bound to
-$C\lambda^{N+1/2}\|y\|/r$. Profile derivatives have the same
+$C\lambda^{j+1/2}\|y\|/r$. Profile derivatives have the same
 or smaller bounds, by the assumed $C^1_z$ estimates.
 The profile derivative of the leading fast term $M_fJ_fy$
-costs at most $r^{-1}\lambda^N\|y\|$ before this weighting,
+costs at most $r^{-1}\lambda^j\|y\|$ before this weighting,
 and its additive polynomial linear remainder costs only
-$C\sqrt r\,\lambda^{N+1/2}$ after weighting.
+$C\sqrt r\,\lambda^{j+1/2}$ after weighting.
 The forcing $F_0/\sqrt r$ and its profile derivatives are
-$O(\sqrt r\lambda^N)$.
+$O(\sqrt r\lambda^j)$.
 
 The inverse of $\chi=z-C(\lambda,z)u$ has
-$D_\chi z=I+O(\lambda^N\|u\|)$ and
-$D_yz=O(\sqrt r\lambda^N)$. Thus substitution into these
+$D_\chi z=I+O(\lambda^j\|u\|)$ and
+$D_yz=O(\sqrt r\lambda^j)$. Thus substitution into these
 bounds, and differentiation of the exact first-jet identity
 in Lemma~\ref{node:lem:fast-fibre-cancellation}, introduce only
 polynomial factors and the same powers of $r$.
@@ -619,9 +621,9 @@ Writing $R_{\rm fast}$ and $R_{\rm slow}$ for these additional
 Jacobian remainders, we obtain, on the entire product domain,
 \begin{equation}\label{node:eq:weighted-taylor-error-budget}
  \|M_f^{-1/2}R_{\rm fast}\|+\|R_{\rm slow}\|
- \le C\lambda^{N'}\bigl(\sqrt r+\|y\|/r\bigr)
+ \le C\lambda^{j'}\bigl(\sqrt r+\|y\|/r\bigr)
 \end{equation}
-for a fixed finite $N'$. This bound is separate from the
+for a fixed finite $j'$. This bound is separate from the
 on-graph slow comparison, whose error is made small by late
 entry and a small fixed profile ball.
 Since $\norm y<r^{5/4}$, both bounds tend to zero, at least
@@ -638,7 +640,7 @@ are convex in the new coordinates at each fixed $\lambda$.
 \end{proof}
 
 The exponents $7/4$ and $5/4$ leave some slack.
-Tracking gives $u=O(r^2\lambda^N)$, so every regular failure
+Tracking gives $u=O(r^2\lambda^j)$, so every regular failure
 eventually satisfies the stronger restriction
 $\norm u<r^{7/4}$. Any exponent strictly between $3/2$ and
 $2$ for $u$ gives the same mechanism, provided the corresponding
@@ -652,10 +654,10 @@ The endpoint-frame velocities contribute to derivatives
 transverse to the graph, even when their contribution to the
 reduced equation vanishes. We exploit the decay of the depth
 kernels multiplying these velocities to estimate the field
-in physical time before dividing by the speed of the new clock.
+in training time before dividing by the speed of the new clock.
 
-In this subsection $K=\widehat K$ and a dot denotes physical
-training time. Choose smooth local frames in
+In this subsection $K=\widehat K$ and a dot denotes a
+derivative in training time $t$. Choose smooth local frames in
 $P=U\diag(D,rZ)V^\top$, with $D$ uniformly invertible and
 $\det Z=1$. Write $\Omega_U=U^\top\dot U$,
 $\Omega_V=V^\top\dot V$, $\Pi_c=\diag(0,I_q)$, and
@@ -709,7 +711,7 @@ $(W,a,\partial_\theta)$ replaced by $(w,a,\partial_t)$, except that
  \dot Z=Zw_{cc}(1)-(\Omega_U)_{cc}Z .
 \end{equation}
 In any fixed local endpoint-constrained profile coordinates, the
-entire physical field $(\dot\lambda,\dot x,\dot z)$ has
+entire training field $(\dot\lambda,\dot x,\dot z)$ has
 polynomially bounded derivatives in $(\lambda,x,z)$ of every
 fixed finite order. The constants and polynomial powers may
 depend on that order and on the profile chart, but not on $\lambda$.
@@ -791,18 +793,18 @@ large $\lambda$.
 \end{proposition}
 \begin{proof}
 \emph{Step 1: derivative scales on the zero-force graph.}
-Write the physical field as $(a,f,v)$ in $(\lambda,x,z)$
+Write the training field as $(a,f,v)$ in $(\lambda,x,z)$
 coordinates and put $x=x_*(\lambda,z)+u$.
 Use a tilde for this substitution. On $u=0$,
 \begin{equation}\label{node:eq:physical-centered-jet-scales}
  \begin{aligned}
  \widetilde f=0,\qquad
  &cr\le\widetilde a\le Cr,\\
- \widetilde a,\widetilde v=O_{C^j_z}(r\lambda^N),\qquad
- &x_*=O_{C^j_z}(r\lambda^N),
+ \widetilde a,\widetilde v=O_{C^i_z}(r\lambda^j),\qquad
+ &x_*=O_{C^i_z}(r\lambda^j),
  \end{aligned}
 \end{equation}
-for every fixed $j$, with the same type of bounds after
+for every fixed $i$, with the same type of bounds after
 one $\lambda$ derivative.
 The two-sided clock bound follows from
 Proposition~\ref{node:prop:cluster-slow-comparison}.
@@ -814,16 +816,16 @@ At $x=0$ all active residuals vanish. After substitution of
 $x_*$ they, and their profile derivatives, retain a factor $r$.
 Formula \eqref{node:eq:physical-middle-jet} then gives the same
 factor for $b$ and, through the moving-frame formulas, for
-the entire physical field restricted to the graph.
+the entire training field restricted to the graph.
 This proves \eqref{node:eq:physical-centered-jet-scales} including
 the derivative bounds.
 
 \emph{Step 2: centering and the change of clock.}
 On $\|u\|\le r^{7/4}$, the mean-value formula and the
-polynomial physical jets imply
+polynomial bounds on derivatives in the original clock imply
 $\widetilde a\ge cr/2$ and
-$D_z^j\widetilde a,D_z^j\widetilde v
-=O(r\lambda^N)$, for the required finite set of orders.
+$D_z^i\widetilde a,D_z^i\widetilde v
+=O(r\lambda^j)$, for the required finite set of orders.
 All derivatives involving $u$ are polynomially bounded.
 The exact common-clock equations are
 \begin{equation}\label{node:eq:exact-common-clock-centering}
@@ -831,8 +833,8 @@ The exact common-clock equations are
  F=\frac{\widetilde f}{\widetilde a}
            -\partial_\lambda x_*-D_zx_*\,G .
 \end{equation}
-In particular $F_0=O_{C^2_z}(r\lambda^N)$ and
-$G_0=O_{C^2_z}(\lambda^N)$.
+In particular $F_0=O_{C^2_z}(r\lambda^j)$ and
+$G_0=O_{C^2_z}(\lambda^j)$.
 
 \emph{Step 3: off-graph Taylor bounds.}
 Division by the clock does not cost a third inverse power
@@ -847,35 +849,35 @@ $v$ as above and active directions $h,k$,
              +\frac{2vD_ua[h]D_ua[k]}{a^3}.
  \end{aligned}
 \]
-Here $v=O(r\lambda^N)$ throughout the tube, so this is
-$O(r^{-2}\lambda^N)$. The same conclusion holds after
+Here $v=O(r\lambda^j)$ throughout the tube, so this is
+$O(r^{-2}\lambda^j)$. The same conclusion holds after
 one profile derivative: profile derivatives of $a$ and $v$
 retain their factor $r$. Applying this to
 \eqref{node:eq:exact-common-clock-centering} gives
 \[
  \|D_u^2F\|_{C^1_z}+\|D_u^2G\|_{C^1_z}
-                       \le C r^{-2}\lambda^N .
+                       \le C r^{-2}\lambda^j .
 \]
 Taylor's integral formula proves both remainder estimates
 in \eqref{node:eq:weighted-taylor-expansions}.
 This calculation explicitly includes the derivative of the clock.
 
 \emph{Step 4: inverse fast block and slow comparison.}
-At $u=0$ the physical fast derivative is
-$D_xf=-N_*H_0+O_{C^2_z}(r\lambda^N)$, by
+At $u=0$ the fast derivative in training time is
+$D_xf=-N_*H_0+O_{C^2_z}(r\lambda^j)$, by
 \eqref{node:eq:zero-force-active-equation}. Therefore
 \[
- A=-\frac{N_*}{a_*}H_0+O_{C^2_z}(\lambda^N),\qquad
- B=O_{C^2_z}(r^{-1}\lambda^N),
+ A=-\frac{N_*}{a_*}H_0+O_{C^2_z}(\lambda^j),\qquad
+ B=O_{C^2_z}(r^{-1}\lambda^j),
  \quad a_*=\widetilde a|_0 .
 \]
 The centering correction $D_zx_* B$ is only polynomial.
 A fixed congruence of the Morse Hessian writes the principal
 part as $M_fJ_f$, with
 $c/(r\lambda)I\preceq M_f\preceq C/rI$ and
-$D_zM_f=O(r^{-1}\lambda^N)$.
+$D_zM_f=O(r^{-1}\lambda^j)$.
 The polynomial perturbation is smaller than its least
-singular value, so $A^{-1}=O_{C^2_z}(r\lambda^N)$.
+singular value, so $A^{-1}=O_{C^2_z}(r\lambda^j)$.
 The same estimates hold after one $\lambda$ derivative.
 Consequently $C=BA^{-1}$ and its required derivatives are
 polynomially bounded. The on-graph slow comparison was proved
@@ -886,7 +888,7 @@ for the full field.
 \end{proof}
 
 In particular the estimates include the derivative of the
-change of time. For a physical velocity $V$ and clock speed
+change of time. For a training velocity $V$ and clock speed
 $a>0$, this derivative is
 $D_z(V/a)=a^{-1}D_zV-(V/a)\otimes D_z\log a$.
 For repeated target singular values the on-graph estimate
@@ -925,23 +927,28 @@ For $w=\varphi_{t(z)}(z)$ its derivative is
  \left(I-\frac{V(w)\otimes D\lambda(w)}
                     {D\lambda(w)[V(w)]}\right)D\varphi_{t(z)}(z).
 \]
-The first factor is a projection onto the tangent space of the
-level, equal to the identity there. The finite-time flow
+The first factor is the projection onto the tangent space of
+the level along the direction of the vector field. The finite-time flow
 derivative is invertible. Surjectivity then follows, and is
 preserved after composition with the state submersion in
 Proposition~\ref{node:prop:gram-submersion}.
 Apply Lemma~\ref{node:lem:gaussian-cone} to local section coordinates.
-For a cover of eventual collapses, take integer physical entry
-times, integer levels $\Lambda$, and countably many local
+To cover eventual collapses we use integer training times,
+integer levels $\Lambda$, and countably many local
 profile and hitting-map charts. More explicitly, after a
 trajectory has entered its eventual profile tube, choose an
-integer physical time $m$ and an integer level
+integer training time $m$ and an integer level
 $\Lambda>\lambda(A_m)$ beyond that tube's entry threshold.
 Monotonicity and divergence of $\lambda$ give a finite transverse
 hit. Local existence and the implicit-function theorem make
 the hitting map valid on an open neighborhood of $A_m$.
-For each fixed pair $(m,\Lambda)$ these neighborhoods have a
-countable subcover, since the control space is separable.
+For each fixed pair $(m,\Lambda)$ take the first hit after $m$
+on the increasing branch. This choice is consistent on overlaps:
+on the compact segment up to the hit, $\dot\lambda$ has a positive
+minimum, so smaller open neighborhoods retain strict increase
+up to and just beyond the hit. For each of the countably many
+profile charts these neighborhoods have a countable subcover
+of the relevant entry points by separability.
 Pulling back by the time-$m$ flow and then taking the countable
 union over $(m,\Lambda)$ proves the assertion.
 The slicing argument thus applies to the original law of the
@@ -973,7 +980,7 @@ even corank $q<d$, and a local component chart.
 Every regular failure whose endpoint limit lies in it has
 convergent diagonal profiles and vanishing energy shear.
 Its normal active lag satisfies
-$u=O(r^2\lambda^N)$ by
+$u=O(r^2\lambda^j)$ by
 Theorem~\ref{node:thm:nonlinear-active-tracking}, while its shape
 tends to $Z_-$ and $\lambda\to\infty$.
 Moreover $\dot\lambda/r$ is eventually bounded below by a

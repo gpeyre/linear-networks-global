@@ -1,0 +1,84 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{icml2026}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5> rsfs5 <6.5-8> rsfs7 <8-> rsfs10}{}
+\usepackage{enumitem,longtable,tabularx,needspace,placeins,xfrac,xurl}
+\usepackage{macros}
+\input{node/notation}
+\usepackage{bookmark}
+\graphicspath{{figures/}}
+\icmltitlerunning{Training Linear Networks: Momentum and Residual Depth}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Training Linear Networks: Momentum and Residual Depth}
+\begin{icmlauthorlist}
+\icmlauthor{Stephen Zhang}{flatiron,nyu}
+\icmlauthor{Gabriel Peyr\'e}{ens}
+\end{icmlauthorlist}
+\icmlaffiliation{flatiron}{Flatiron Institute, New York, USA}
+\icmlaffiliation{nyu}{New York University, New York, USA}
+\icmlaffiliation{ens}{CNRS, ENS, Universit\'e PSL, Paris, France}
+\icmlcorrespondingauthor{Stephen Zhang}{syz@syz.id.au}
+\icmlcorrespondingauthor{Gabriel Peyr\'e}{gabriel.peyre@ens.fr}
+\icmlkeywords{Linear networks, gradient flow, residual networks, heavy-ball momentum}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/sampling}
+\input{sections/momentum}
+\FloatBarrier
+\input{sections/resnets}
+\input{node/section}
+\FloatBarrier
+\input{sections/residual-momentum}
+\input{sections/conclusion}
+
+\section*{Impact Statement}
+This work studies optimization guarantees for linear models. The bounds
+address training loss. Assessing generalization and suitability
+for deployment requires separate, application-specific evidence.
+
+\section*{Use of AI Tools}
+Generative AI tools assisted with literature searches, research ideation,
+mathematical arguments, drafting, and editing.
+
+\bibliography{references,node/nodes}
+\bibliographystyle{icml2026}
+
+\clearpage
+\appendix
+\onecolumn
+\input{sections/notation}
+\section{Two-Factor Gradient Flow and Sampling}\label{app:two-factor}
+Here we give the details of the two-factor estimates used in
+Section~\ref{sec:model}. We distinguish the part of the rate
+that depends only on the initial imbalance from the improvement
+available when the predictor stays away from rank deficiency.
+This distinction matters for sampling, since the two estimates
+require different information about the initial covariance.
+\input{sections/laws}
+\input{sections/convergence}
+\input{sections/sampling-details}
+\FloatBarrier
+\input{sections/mean-field}
+\input{sections/energy}
+\input{sections/appendix}
+\input{sections/appendix-momentum}
+\input{sections/appendix-laws}
+\input{sections/intrinsic}
+\input{sections/appendix-smooth-lasso}
+\FloatBarrier
+\input{node/appendices}
+\input{sections/appendix-residual-momentum}
+\end{document}

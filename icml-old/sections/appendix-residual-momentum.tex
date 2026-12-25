@@ -1,0 +1,646 @@
+\section{Heavy-ball training at finite and continuous depth}
+\label{app:rhb}
+
+The proofs in this appendix separate the effect of depth
+from the effect of inertia. We first estimate the derivatives
+of the predictor map along training. Once these estimates
+are available, the same energy and length arguments apply
+to the finite network and the ODE. We use the length bound
+to extend the comparison between the two models to all
+training times.
+
+We use the same Hilbert norm for step fields and ODE controls.
+Dots denote derivatives in the common training time $t$.
+We suppress the norm
+subscript on controls. The endpoint calculus in
+Appendix~\ref{app:resnets} gives a locally Lipschitz force.
+For all $\eta\ge0$, dissipation gives
+$\|A_t-A_0\|\le\sqrt{t\cE_0}$. On each finite interval the force
+is therefore bounded. For $\eta=0$ this bounds the velocity
+$V=-F$; for $\eta>0$ the energy also bounds $\eta\|V\|$.
+The state and its time derivative stay bounded, proving global
+existence and uniqueness by continuation.
+
+\subsection{The cost of inertia in the depth law}
+
+The partial product estimates of
+Proposition~\ref{prop:resnet-imbalance} use the Gram differences
+only at the time of the estimate. To apply them under momentum
+we therefore need a uniform bound on their variation. We
+derive this bound by differentiating each difference twice
+and summing the contributions of the layer velocities.
+For finite $N$, the first derivative of the map $A\mapsto D_k$
+annihilates $F$ by $U_{k+1}^\top F_{k+1}=F_kU_k^\top$.
+At $\eta=0$ this gives $\dot D_k=0$. Otherwise the constant
+second derivative gives
+\[
+ \eta^2\ddot D_k+\dot D_k=\eta^2 B_k,\qquad
+ B_k:=\frac{2}{N^2}(V_{k+1}^\top V_{k+1}-V_kV_k^\top).
+\]
+Likewise, \eqref{node:eq:depth-law} is a linear plus quadratic map
+from $\Hcal$ to distributions. Its derivative annihilates $F$
+by the commutator identity in the proof of
+Proposition~\ref{node:prop:depth-conservation}. Thus $\dot D=0$
+at zero inertia, and at positive inertia
+\[
+ \eta^2\ddot D+\dot D=\eta^2 B,\qquad
+ B:=2(V^\top V-VV^\top)\,\mathrm ds .
+\]
+In either model, with $k_0(t)=1$ and
+$k_\eta(t)=1-e^{-t/\eta^2}$ for $\eta>0$, we have
+\begin{equation}\label{eq:rhb-kernel}
+ D(t)=D(0)+\eta^2 k_\eta(t)\dot D(0)+
+ \eta^2\int_0^t k_\eta(t-r)B(r)\,\dd r .
+\end{equation}
+This holds in distributions for the ODE. Since
+$|B|_N\le4\|V\|^2$ and $\int_0^\infty\|V\|^2\,\dd t\le\cE_0$,
+\[
+ |D(t)|_N\le K+2\eta^2\cE_0\le 2K.
+\]
+At finite depth the first bound gives
+$\sum_{j<N}\|D_j(t)\|_{\op}\le\widehat h_N$. The operator norm in
+the finite sum suffices throughout, since each Gram matrix
+has operator norm bounded by the squared Frobenius norm
+of its factor.
+
+At finite depth we can charge each sign separately. For a list
+$D$ write $h_\pm(D)=\sum_{j<N}[\lambda_{\max}(\pm D_j)]_+$.
+Both functions are subadditive and positively homogeneous.
+Keeping only the positive term in $\pm B_j$ gives
+$Nh_\pm(B)\le2\|V\|^2$. Thus
+\begin{equation}\label{eq:rhb-signed-drift}
+ Nh_+(D(t))\le K,\qquad Nh_-(D(t))\le K .
+\end{equation}
+The distinction between the two one-sided estimates and
+$|D(t)|_N\le2K$ accounts for the coefficient $2$ in
+\eqref{eq:rhb-drift}.
+
+For cell averages, the initial data satisfy the depth-independent bounds
+\[
+ \begin{aligned}
+ |D(0)|_N &\le 2\operatorname{Var}(\operatorname{sym} A_0)+2\|A_0\|^2,\\
+ |\dot D(0)|_N &\le 2\operatorname{Var}(\operatorname{sym} V_0)
+                         +4\|A_0\|\|V_0\|.
+ \end{aligned}
+\]
+Indeed, expanding $N D_k$ gives twice the adjacent difference
+of the symmetric parts and the difference of two quadratic terms
+divided by $N$. The sum of adjacent variations of cell means is
+bounded by total variation: average the variation along grids with
+a common offset in the first cell. Apply Cauchy--Schwarz to the
+quadratic terms and to their derivatives. The distributional
+formula gives the same bounds directly at $N=\infty$.
+
+\begin{lemma}[Bounds on partial products]\label{lem:rhb-products}
+In either case of Theorem~\ref{thm:rhb}, the following lower
+bound holds for all $\eta\ge0$. The upper bounds apply when
+$C$ is specified, with linear and bilinear operator norms into
+Frobenius space:
+\begin{equation}\label{eq:rhb-calculus}
+ \|D\Phi_N(A)\|\le C,\qquad
+ \|D^2\Phi_N(A)\|\le C,\qquad
+ \|\Gcal_{N,A} E\|\ge q\|E\|_{\F}\quad\text{for all }E .
+\end{equation}
+In case (ii) the two upper bounds require only $\|P\|_{\op}\le M$
+and the depth-law budget.
+\end{lemma}
+\begin{proof}
+For the upper bounds assume $C$ is specified.
+The first variation inserts one perturbation between two
+propagators; the second inserts two perturbations in both
+orders between three propagators. It therefore suffices for
+the upper bounds that the product of the corresponding
+propagator norms be at most $C$. For instance,
+\[
+ \|D^2\Phi_N(A)[Y,Z]\|_{\F}
+ \le \frac C{N^2}\sum_{i\ne j}\|Y_i\|_{\F}\|Z_j\|_{\F}
+ \le C\|Y\|\|Z\|.
+\]
+For the ODE the two orderings cover the integration square
+up to a null set. In case (i) use the exponential of the sum
+of the depth integrals of $\|A(s)\|_{\op}$ and the lower bound
+of Theorem~\ref{thm:resnet-conditional}. In fact, for
+$2\le N<\infty$ the alternative $q$ of
+Proposition~\ref{node:prop:sharp-depth} extends case (i) to
+$B^2<2N$; its two-block obstruction still applies from rest.
+
+\emph{Finite depth in case (ii).}
+Write $d_j^\pm=[\lambda_{\max}(\pm D_j)]_+$.
+When an upper estimate is needed, start the amplification argument of
+Proposition~\ref{prop:resnet-imbalance} with a unit top right
+singular vector of $U_1$. Then $w_1=\|U_1\|_{\op}^2$ and
+$w_{j+1}\ge w_j-d_j^-$. If $w_1>h_-(D)$, all amplifications
+are positive and $\prod_jw_j\le M^2$, hence
+$w_1\le M^{2/N}+h_-(D)$. Otherwise this bound is immediate.
+As $\|U_{j+1}\|_{\op}^2\le\|U_j\|_{\op}^2+d_j^+$,
+\[
+ \|U_j\|_{\op}^2\le M^{2/N}+2K/N\le M^{2/N}e^{2K/N}
+\]
+by \eqref{eq:rhb-signed-drift}. This proves the upper bounds
+for any disjoint intervals with at most $N$ layers in total.
+For the lower estimate only $\sigma_{\min}(P)\ge c$ is needed.
+Apply the first partial-product
+bound of Proposition~\ref{prop:resnet-imbalance} at the current
+state: for suffixes the inequality $w_{j+1}\ge w_j-d_j^-$
+uses only $h_-(D)$, and for prefixes reversal and transposition
+use only $h_+(D)$. Substituting $K/N$ for both gives the stated
+$q$ (for $N=1$ the adjoint is the identity).
+For the refinement use the second, pointwise estimate in the
+same proof. The penalty $Nx/[4(b-x)]$ is increasing on $0\le x<b$,
+so $\widehat h_N$ can replace the current sum of operator norms.
+This proves the claimed improvement, including $x=h_N$ at $\eta=0$.
+The uniform estimate
+$q\ge\min(1,c^2)e^{-K}$ follows from
+$1+K/(Nc^{2/N})\le(1+K/N)\max(1,c^{-2/N})$.
+
+\emph{Continuous depth in case (ii).}
+For a symmetric measure $D=C_D\,\mathrm d\mu$ with finite
+variation define
+\begin{equation}\label{eq:rhb-spread}
+ \mathfrak p(D):=\tfrac12\int_{(0,1)}s(1-s)
+ \big(\lambda_{\max}(C_D(s))-\lambda_{\min}(C_D(s))\big)\,\mathrm d\mu(s).
+\end{equation}
+The integrand is positively homogeneous, so the definition is
+independent of the dominating positive measure. Taking a common
+measure gives subadditivity. Applying the pointwise chord estimate
+at the end of the proof of Proposition~\ref{prop:resnet-imbalance}
+to the current field gives
+$\|\Gcal_A E\|^2\ge c^2 e^{-\mathfrak p(D(t))}\|E\|_{\F}^2$.
+The estimate uses only the depth law at this time, not conservation.
+Since $s(1-s)\le1/4$, we have
+$\mathfrak p(D)\le |D|_\infty/4$.
+For the forcing $B$, the two positive semidefinite terms
+$V^\top V,VV^\top$ each have norm at most $\|V(s)\|_{\F}^2$,
+so $\mathfrak p(B)\le\|V\|^2/2$. Consequently \eqref{eq:rhb-kernel}
+gives
+\[
+ \mathfrak p(D(t))\le\mathfrak p(D(0))+
+ \eta^2\big(\mathfrak p(\dot D(0))+\cE_0/2\big)\le K/4 .
+\]
+At zero inertia this retains precisely the initial spread.
+
+For the upper bounds the static Gram comparison
+\eqref{node:eq:gram-order} applies with
+$\chi_0\le|D(t)|_\infty/4\le K/2$. For the propagator from $a$
+to $b$ the squared norm is
+\[
+ \sup_{v\ne0}\frac{v^\top G(b)v}{v^\top G(a)v}
+ \le e^{D_0(a)+D_0(b)}M^{2(b-a)}
+\]
+where $D_0$ in \eqref{node:eq:measure-depth-defect} is computed
+with the current measure and vanishes at both ends.
+Thus the three intervals in the second derivative together
+cost at most $Me^{2\chi_0}\le C$. All arguments also apply
+after removing zero-mean scalar profiles:
+Proposition~\ref{node:prop:scalar-gauge} preserves the endpoint,
+its derivatives and the force. The discarded part is constant at
+$\eta=0$ and solves the free damped equation otherwise; the
+projected kinetic energy is no larger.
+\end{proof}
+
+\subsection{From partial products to convergence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rhb}]
+By Lemma~\ref{lem:rhb-products} and PL,
+$\|F\|^2\ge 2\kappa q^2\Delta$.
+At positive inertia we also need the two upper bounds in
+\eqref{eq:rhb-calculus}. For any upper bound $\overline{\mathcal E}$
+on the energy, they give
+\[
+ \|F\|^2\le2LC^2\Delta,\qquad
+ \|\dot F\|\le H_C\|V\|\quad\text{a.e.},\qquad
+ H_C=LC^2+C\sqrt{2L\overline{\mathcal E}} .
+\]
+Indeed, differentiating the endpoint gradient costs at most
+$LC^2\|V\|$ and differentiating the adjoint costs at most
+$C\|\nabla\ell(P)\|_{\F}\|V\|$. Lipschitz continuity of
+$\nabla\ell$ suffices along the endpoint curve.
+Also $\kappa q^2\le LC^2$ since $q\le C$ and $\kappa\le L$
+(take $\kappa=L$ for a constant loss).
+
+Apply Lemma~\ref{lem:rhb-energy} with $r=\eta^2 H_C$ and
+$\overline{\mathcal E}=\cE_0$, taking $r=0$ at zero inertia.
+It gives \eqref{eq:rhb-rate} and bounds the remaining length
+from time $t$ by $\sqrt{8\cE_t/(3\kappa\tau)}/q$.
+Thus the weights have a strong limit, optimal by continuity.
+For $\eta>0$ we have $\eta\|V_t\|\le\sqrt{2\cE_t}$. At zero inertia
+the length bound gives a bounded path and hence
+$\|V_t\|=\|F_t\|\le e^{\sup_u\|A_u\|}\sqrt{2L\Delta_t}$.
+\end{proof}
+
+\subsection{Initialization tests without depth regularity}
+\label{app:rhb-budget}
+
+We prove the length test for arbitrary initial velocities, so
+it can also be applied at a later training time.
+Write $a=\|A_0\|$, choose $B\ge a$ and put $C=e^B$,
+$H_C=LC^2+C\sqrt{2L\cE_0}$. Take either
+\[
+ q(x)=e^{-x}(1-x^2/N)\quad(N>B^2),\qquad
+ q(x)=\frac{c}{1+x}\quad
+  \big(\sigma_{\min}(P)\ge c>0\ \text{on }\Delta(P)\le\cE_0\big).
+\]
+In the second case there is no restriction on depth.
+The conclusions of Proposition~\ref{prop:rhb-budget} hold if
+\begin{equation}\label{eq:rhb-budget}
+ \sqrt{\frac{2}{\kappa}
+   \big((1+3\eta^2H_C)\cE_0+\eta^2\dot\Delta_0\big)}
+ \le\int_a^B q(x)\,\dd x .
+\end{equation}
+The left side is $\sqrt{2\mathcal W_0/(\kappa\tau)}$ with
+$r=\eta^2H_C$ in \eqref{eq:rhb-energy}. With zero initial kinetic
+energy this is exactly \eqref{eq:rhb-rest-budget}, since either
+$\eta=0$ or $\dot\Delta_0=0$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rhb-budget} and \eqref{eq:rhb-budget}]
+Until $y_t=a+\int_0^t\|V_u\|\,\dd u$ first reaches $B$,
+we have $\|A_t\|\le y_t\le B$. The partial product estimate
+in Theorem~\ref{thm:resnet-conditional} or the two-ended estimate
+in Lemma~\ref{node:lem:two-sided} gives
+$\|F_t\|\ge q(y_t)\|\nabla\ell(P_t)\|_{\F}$.
+The derivative bounds hold with $C=e^B$.
+By \eqref{eq:rhb-length},
+\[
+ \int_a^{y_t}q(x)\,\dd x
+ \le\sqrt{\frac{2}{\kappa\tau}}
+ \big(\sqrt{\mathcal W_0}-\sqrt{\mathcal W_t}\big).
+\]
+At contact, \eqref{eq:rhb-budget} forces $\mathcal W_t=0$,
+hence zero energy and stationarity. This includes $B=a$.
+We may therefore use $q(B)$ throughout and conclude as in
+Theorem~\ref{thm:rhb}.
+\end{proof}
+
+\subsection{Stability in depth and inertia}
+\label{app:rhb-entry}
+
+We compare a finite network to a bounded ODE trajectory at a
+reference parameter $\bar\eta$. The same argument applies to
+heavy-ball flow ($\bar\eta>0$) and gradient flow ($\bar\eta=0$).
+We only need a finite-time comparison until the remaining
+length estimate prevents exit from a common ball.
+
+\begin{lemma}[Stability of a bounded ODE path]\label{lem:rhb-entry}
+Let $X_t$ be the ODE training path at $\bar\eta\ge0$ from $A_0$,
+with initial velocity $V_0$ if $\bar\eta>0$.
+Suppose $\sup_t\|X_t\|=B_0<\infty$.
+Assume the weak convergence of initial weights in
+Theorem~\ref{thm:rhb-transfer}, and write
+$Y_t=A_t^{(N,\eta)}$ for the approximating weights.
+Assume the initial momenta satisfy
+$\mathsf p_0^{(N,\eta)}\to\overline{\mathsf p}_0$ strongly as
+$N\to\infty$ and $\eta\to\bar\eta$, where
+$\overline{\mathsf p}_0=\bar\eta^2 V_0$ if $\bar\eta>0$ and $\overline{\mathsf p}_0=0$ otherwise.
+This includes cell averages of a fixed velocity profile.
+For each $B>\sqrt{B_0^2+\xi^2}$,
+\[
+ \sup_{t\ge0}\|Y_t\|\le B
+ \quad\text{for all sufficiently large $N$ and $\eta$ near $\bar\eta$}.
+\]
+Here $N=\infty$ is allowed. The updates and endpoints converge
+uniformly on the half-line to those of $X$ as $N\to\infty$ and
+$\eta\to\bar\eta$. The same holds for the weights if $\xi=0$.
+\end{lemma}
+
+\begin{proof}
+Put $Z_N=A_0^{(N)}-A_0$, $Z_\infty=0$ and $W=Y-X-Z_N$.
+Write $F_N(Y)=\Gcal_{N,Y}\nabla\ell(\Phi_N(Y))$.
+For cell averages, $\xi=0$.
+
+\emph{Finite-time comparison.}
+Fix $\sqrt{B_0^2+\xi^2}<b<B$. On $[0,S]$ work up to
+the first contact with the sphere of radius $B$.
+For $Z_N$ as above, \eqref{node:eq:finite-difference} and
+smoothness give
+\begin{equation}\label{eq:rhb-consistency}
+ \|F_N(Y)-F_\infty(X)\|+\|\Phi_N(Y)-\Phi(X)\|_{\F}
+ \le C_B(\epsilon_N+\|W\|),\qquad
+ \epsilon_N=\rho_N(Z_N)+1/N\longrightarrow0 .
+\end{equation}
+Use $\epsilon_\infty=0$; for cell averages $\epsilon_N=1/N$.
+Integrating the equation of motion with the kernel in
+\eqref{eq:rhb-kernel} gives
+\[
+ Y_t=Y_0+k_\eta(t)\mathsf p_0^{(N,\eta)}
+      -\int_0^t k_\eta(t-u)F_N(Y_u)\,\dd u .
+\]
+This includes gradient flow. Subtract the same identity for $X$.
+Since the kernels are ordered,
+$\int_0^\infty|k_\eta-k_{\bar\eta}|=|\eta^2-\bar\eta^2|$.
+Also $k_\eta \mathsf p_0^{(N,\eta)}\to k_{\bar\eta}\overline{\mathsf p}_0$ uniformly:
+at $\bar\eta=0$ use $\overline{\mathsf p}_0=0$, otherwise use uniform
+convergence of the kernels. Gronwall gives $\sup\|W_t\|\to0$
+up to contact. In particular at $\bar\eta=0$ the error is
+$O_S(\epsilon_N+\eta^2+\|\mathsf p_0^{(N,\eta)}\|)$.
+Weak convergence gives $\langle Z_N,X_t\rangle\to0$ uniformly
+on the compact reference segment. Hence $\|Y_t\|\le b$
+eventually, excluding contact and proving the estimates on
+$[0,S]$. At a fixed finite depth the same argument compares
+inertias at that depth with $Z_N=0$, $\epsilon_N=0$.
+
+At any fixed $S>0$ the energy converges to the reference
+energy. Indeed, the gaps converge by \eqref{eq:rhb-consistency}.
+For $\bar\eta>0$ the velocities converge by differentiating
+the integral formula. For $\bar\eta=0$ and $\eta>0$,
+\[
+ \|\dot Y_S\|\le\eta^{-2} e^{-S/\eta^2}\|\mathsf p_0^{(N,\eta)}\|
+                 +\sup_{t\le S}\|F_N(Y_t)\| .
+\]
+Thus $\eta\|\dot Y_S\|\to0$ even if the initial kinetic
+energies are unbounded.
+
+\emph{Uniform control after entry.}
+On the ball, $\|\Phi_N(Y)\|_{\F}\le\sqrt d\,e^B$. Therefore
+\eqref{eq:common-curvature} holds there with
+\begin{equation}\label{eq:rhb-ball-curvature}
+ H=Le^{2B}+e^B(\|\nabla\ell(0)\|_{\F}+L\sqrt d\, e^B)
+\end{equation}
+by the product rule in the proof of Theorem~\ref{thm:rhb}.
+This bound is independent of the initial velocities. From $S$
+until a possible first exit, use $q=e^{-B}/2$ for $N\ge2B^2$.
+For a local upper bound $\eta_{\max}$ on $\eta$,
+\eqref{eq:rhb-length} yields
+\[
+ \int_S^t\|\dot Y_u\|\,\dd u\le D\sqrt{\cE_S},\qquad
+ D:=\frac1q\sqrt{\frac{8(1+3\eta_{\max}^2H)}{3\kappa}} .
+\]
+The reference energy
+tends to zero by Theorem~\ref{thm:rhb}(i). Choose $S$ large, then
+$N$ large and $\eta$ close enough to $\bar\eta$, so that
+$D\sqrt{\cE_S}<B-b$. This precludes exit. Making the
+two remaining lengths arbitrarily small proves uniform convergence
+of the updates, hence of the endpoints by \eqref{eq:rhb-consistency}
+on the common ball. For $\bar\eta>0$ the velocities also
+converge uniformly by the tail energy bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{node:thm:finite-transfer} and~\ref{thm:rhb-transfer}]
+Suppose first that the updates converge uniformly.
+The initial norms are bounded, so the weights, and hence the
+forces, are bounded uniformly on $[0,1]$. For $\eta>0$ the
+integral equation at $t=\eta^2$ gives
+$Y_{\eta^2}-Y_0=(1-e^{-1})\mathsf p_0^{(N,\eta)}+O(\eta^2)$.
+The left side tends to zero by uniform convergence and continuity
+of the reference path at zero. This proves \eqref{eq:rhb-impulse}.
+
+Conversely, apply Lemma~\ref{lem:rhb-entry} at $\bar\eta=0$ and the stated
+radius $B$. The reference path has a strong limit by
+Theorem~\ref{thm:rhb}(i), so its image has compact closure.
+Consequently $\langle X_t,Z_N\rangle\to0$ uniformly in $t$
+by weak convergence and boundedness of $Z_N$. Uniform convergence
+of the updates now gives
+\[
+ \sup_{t\ge0}\|Y_t\|^2=B_*^2+\|Z_N\|^2+o(1).
+\]
+This proves \eqref{eq:rhb-joint-bound}, including when $\eta$
+is identically zero. Take $H$ from \eqref{eq:rhb-ball-curvature}.
+Increase $N_0$ and decrease $\eta_0$ so that
+\[
+ \frac{2\kappa q_{N_0}(B)^2}{1+3\eta_0^2H}\ge\lambda_0,
+\]
+which is possible since $\lambda_0<2\kappa e^{-2B}$.
+Apply Lemma~\ref{lem:rhb-energy} with $q=q_{N_0}(B)$ and
+$r=\eta^2H$. This gives \eqref{eq:rhb-generic} with $C=8H$.
+At zero inertia the momentum condition is automatic, the
+prefactor is one and the exponent is $2\kappa q_{N_0}(B)^2$.
+This proves Theorem~\ref{node:thm:finite-transfer} in full.
+
+On the common ball, the forces and initial gaps are bounded
+independently of depth and inertia. After reducing $\eta_0$ and
+increasing $N_0$ if needed, $\|\mathsf p_0^{(N,\eta)}\|\le1$ throughout.
+Apply Corollary~\ref{cor:initial-impulse} to the rate, valid
+from any starting time, to obtain the stated loss prefactor.
+For random initial weights we need only the part of the proof of
+Theorem~\ref{node:thm:deviatoric-gaussian} that excludes unbounded
+first-order ODE paths (Appendix~\ref{node:sec:guide}). On its
+probability-one event the argument above is deterministic.
+Uniqueness of the minimizing predictor then gives exact fitting.
+\end{proof}
+
+\subsection{The two-direction energy threshold}
+\label{app:rhb-capture}
+
+The first-order proof of Proposition~\ref{node:prop:gram}
+uses the fact that the loss approaches its limit from above.
+With momentum the loss may cross that level repeatedly. We
+apply the geometric estimate only to the positive part of the
+loss excess and control the remaining terms by dissipation
+of the corrected energy.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rhb-capture}]
+By Lemma~\ref{lem:rhb-entry} at fixed inertia, bounded ODE
+weights suffice to transfer the rate to all large depths.
+
+\emph{Positive inertia: remove the scalar profile.}
+For this step only suppose $\eta>0$.
+Project both $A$ and $V$ onto the constant-trace subspace
+of Proposition~\ref{node:prop:scalar-gauge}. The force is unchanged
+and lies in that subspace. The discarded part solves
+$\eta^2\ddot B+\dot B=0$, so it converges exponentially without
+affecting the predictor. In fact all the energy tests of
+Theorem~\ref{thm:rhb-capture} hold with the smaller quantity
+\[
+ \cE_t^\circ=\Delta_t+\tfrac12\eta^2\|V_t^\circ\|^2
+       =\cE_t-\tfrac d2\eta^2 e^{-2t/\eta^2}\|f_{V_0}\|_{L^2}^2
+\]
+using the notation of Proposition~\ref{node:prop:scalar-gauge}.
+We henceforth work with the projected data and omit circles.
+Their symmetric parts have bounded variation, so
+$K<\infty$ in \eqref{eq:rhb-drift}.
+
+\emph{Dissipation without a margin.}
+We claim that for every $\eta\ge0$ there is $b>0$ such that
+\[
+ -\dot{\mathcal V}\ge b(\|F\|^2+\|V\|^2),\qquad
+ \lim_{t\to\infty}\mathcal V_t=\lim_{t\to\infty}\cE_t
+ =\lim_{t\to\infty}\Delta_t=:a_\infty\ge0.
+\]
+Use Lemma~\ref{lem:rhb-energy} with $q=0$. At positive inertia
+the endpoints are bounded by Gram monotonicity and the energy
+bound, so Lemma~\ref{lem:rhb-products} gives a uniform curvature
+bound. At zero inertia no upper estimate is needed.
+Since $\|V\|^2\le2(\|F+V\|^2+\|F\|^2)$,
+\eqref{eq:rhb-energy-estimate} gives the claimed dissipation
+with $b=\tau/3$. For $\eta>0$ both $F$ and $V$ are then square
+integrable with bounded derivatives by \eqref{eq:common-curvature}
+and \eqref{eq:rhb}, hence tend to zero. This gives the common
+limit, immediate at $\eta=0$ since $\mathcal V=\cE=\Delta$.
+
+If $a_\infty=0$, restart at a time $T$ with $\cE_T<a_1$.
+Compactness gives a margin $c>0$ on the remaining sublevel.
+Apply \eqref{eq:rhb-length} with $q_t=c/(1+\|A_t\|)$ by
+Lemma~\ref{node:lem:two-sided}, keeping the same curvature bound
+when needed. This bounds $\log(1+\|A_t\|)$ by its value at $T$
+plus $\sqrt{2\mathcal W_T/(\kappa\tau)}/c$.
+
+Suppose $a_\infty>0$. With $N(P)$ the stationarity residual from
+Appendix~\ref{node:sec:gram}, the two-ended estimate gives
+\[
+ N(P_t)\le 2(1+\|A_t\|)\|F_t\|,\qquad
+ (1+\|A_t\|)^2=O(1+t).
+\]
+The second bound follows by Cauchy--Schwarz and dissipation.
+Hence $\liminf_{t\to\infty}N(P_t)=0$. The endpoint cluster
+points with $N(P)=0$ form a nonempty compact set. They all
+have gap $a_\infty$ and are of the form $\Pi T$ for proper orthogonal
+projectors by \eqref{node:eq:gram-gradient}.
+
+This proves the first assertion: on an unbounded path we must
+have $a_\infty>0$, and the segment from $\Pi T$ toward $T$
+enters $\GL^+(d)$ with strictly decreasing loss, as in
+Appendix~\ref{node:sec:gram}.
+
+\emph{Excluding a purely corank-one level.}
+Now impose the additional sphere or radial hypothesis.
+If all these points had corank one, the local estimate in
+the proof of Proposition~\ref{node:prop:gram} would give
+\begin{equation}\label{eq:rhb-corank}
+ [\Delta(P_t)-a_\infty]_+^\theta\le C N(P_t),\qquad
+ \tfrac12\le\theta<1
+\end{equation}
+on the tail. Indeed, \eqref{node:eq:gram-normal} and
+\eqref{node:eq:sphere-KL} apply on the positive determinant side
+for all the stated losses, including radial ones. A finite cover
+of the stationary cluster points gives a common exponent. Outside
+this cover $N$ is bounded away from zero at late times.
+
+Now $u=\mathcal V-a_\infty$ is nonnegative. At zero inertia
+$u=\Delta-a_\infty$ exactly. At positive inertia
+$u\le[\Delta-a_\infty]_++C(\|V\|^2+\|F\|^2)$, where the second term
+tends to zero. Since $2\theta\ge1$, in both cases \eqref{eq:rhb-corank} gives
+\[
+ u^\theta\le C(1+\|A\|)(\|F\|+\|V\|),\qquad
+ -\partial_t u^{1-\theta}\ge b'\frac{\|V\|}{1+\|A\|}
+\]
+for some $b'>0$. Here $u$ cannot vanish at finite time:
+otherwise dissipation forces $F=V=0$ thereafter, which
+implies optimality by the ODE endpoint submersion and PL.
+Integration bounds $\log(1+\|A\|)$, so
+Theorem~\ref{thm:rhb}(i) contradicts $a_\infty>0$.
+
+Consequently some stationary cluster point loses at least
+two directions, so $a_\infty\ge a_2$ by the projection argument of
+Proposition~\ref{node:prop:gram}. But at positive limiting gap
+$\cE_t>a_\infty$ at every finite time: equality forces $V=0$ forever
+and hence $F=0$. This contradicts the assumed energy test,
+including equality. Restoring the scalar profile gives a bounded
+ODE trajectory. Apply Lemma~\ref{lem:rhb-entry} at this $\eta$
+and Theorem~\ref{thm:rhb}(i) to get the common rate.
+
+\emph{Uniformity in inertia.}
+For fixed fields, $\cE_0=\Delta_0+\eta^2\|V_0\|^2/2$ increases
+with $\eta$. Thus the hypothesis at $\eta_{\max}$ gives the
+energy test on the whole interval $[0,\eta_{\max}]$.
+For each $\bar\eta$ in this interval, including zero,
+Lemma~\ref{lem:rhb-entry} gives a neighborhood with a common ball
+and depth threshold. The same proof works if $\eta V_0$ is fixed
+instead of $V_0$: the initial kinetic energy is then constant for
+$\eta>0$, and then $\eta^2 V_0\to0$ as required at zero.
+Take a finite subcover and increase the common depth threshold
+to at least $2B^2$ for the largest radius $B$. We may take
+$q=e^{-B}/2$, $C=e^B$ and a common initial energy bound.
+Equations~\eqref{eq:rhb-precise} and~\eqref{eq:resnet-rate} give
+an exponent of at least $2\kappa q^2/(1+3\eta_{\max}^2H_C)$.
+
+\emph{Sharpness for radial losses.}
+Use the oriented singular frames and smooth orthogonal change
+of variables from Corollary~\ref{node:cor:two-mode-capture}.
+That affine isometry also intertwines \eqref{eq:rhb}, since its
+linear part is independent of training time. In the resulting
+diagonal coordinates the first two target entries are
+$-\beta_1,-\beta_2$ and all others are positive. Take constant
+diagonal controls with predictors $h_i=e^{z_i}>0$ in the first
+two directions, fit the others exactly and start from rest.
+The family is invariant: the backward and forward scalar
+propagators multiply to $h_i$ at every depth. Thus
+\[
+ \eta^2\ddot z_i+\dot z_i
+ =-a(r)e^{z_i}(e^{z_i}+\beta_i),\qquad
+ r^2=\sum_{i=1}^2(e^{z_i}+\beta_i)^2,\quad i=1,2,
+\]
+with $a(r)$ from \eqref{node:eq:radial-clock}.
+At zero inertia $\dot z_i$ equals the strictly negative right side.
+At positive inertia the velocity is its exponential average from
+rest. Each $z_i$ decreases to $-\infty$, since a finite limit would
+keep the force bounded away from zero. The limiting gap is
+$\varphi(\sqrt{\beta_1^2+\beta_2^2})=a_2$, and the initial
+energy tends to it from above as both $h_i(0)\downarrow0$.
+\end{proof}
+
+\subsection{Uniform error relative to gradient flow}
+
+To quantify Lemma~\ref{lem:rhb-entry} at $\bar\eta=0$,
+we regard the inertial term as a perturbation of first-order
+training. Its pointwise size near initialization need not be
+small. We estimate its integral over the full training interval
+and use that estimate together with the depth discretization
+error.
+
+\begin{proof}[Proof of Corollary~\ref{cor:rhb-error}]
+Write $Y_t=A_t^{(N,\eta)}$ and $\mathcal R_t=\dot Y_t+F_N(Y_t)$.
+By \eqref{eq:rhb-ball-curvature}, $\|\partial_t F_N(Y)\|\le H\|\dot Y\|$
+almost everywhere. The equations for the velocity and the
+residual give
+\[
+ \eta^2\partial_t\|\dot Y\|+\|\dot Y\|\le\|F_N(Y)\|,\qquad
+ \eta^2\partial_t\|\mathcal R\|+\|\mathcal R\|
+ \le\eta^2 H\|\dot Y\|,
+\]
+also valid at $\eta=0$ since $\mathcal R=0$.
+The gradient satisfies
+$\|F_N(Y_t)\|\le e^B\sqrt{2L\Delta_t^{(N,\eta)}}=O(e^{-\lambda_0t/2})$
+uniformly by Theorem~\ref{thm:rhb-transfer}.
+Integration first bounds the length by
+$\|\mathsf p_0^{(N,\eta)}\|+\int_0^\infty\|F_N(Y_t)\|\,\dd t=O(1)$,
+then gives
+\[
+ \int_0^\infty\|\mathcal R_t\|\,\dd t
+ \le\eta^2\left(\|\mathcal R_0\|
+             +H\int_0^\infty\|\dot Y_t\|\,\dd t\right).
+\]
+Since $\mathcal R_0=V_0^{(N,\eta)}+F_N(Y_0)$,
+$\epsilon_N+\|\mathcal R\|_{L^1(\dd t;\Hcal)}
+=O(\delta)$ with the $\delta$ of the corollary, also at $\eta=0$.
+For $\delta=0$ the two paths coincide by uniqueness.
+
+\emph{General PL losses.}
+Take $X$ to be the first-order ODE path in
+Lemma~\ref{lem:rhb-entry}. In \eqref{eq:rhb-consistency} the
+constant can now be chosen independently of $S$, since both
+paths stay in a common ball. Integrate
+$\partial_t W=-F_N(Y)+F_\infty(X)+\mathcal R$ and apply Gronwall.
+For some $K_1>0$, both errors are $O(\delta e^{K_1 S})$ on
+$[0,S]$. For $S\ge1$ both remaining lengths are
+$O(e^{-\lambda_0 S/2})$ by \eqref{eq:rhb-precise} from
+time one and \eqref{eq:rhb-length}. The endpoint derivatives
+are bounded as well. Choose
+$S=\log(1/\delta)/(K_1+\lambda_0/2)$ for $0<\delta<1$.
+This proves the claim with $\theta=\lambda_0/(2K_1+\lambda_0)$.
+
+\emph{Order one.}
+For the additional hypotheses in Proposition~\ref{node:prop:approximation},
+apply Lemma~\ref{node:lem:update-stability}.
+The common ball and length bounds were proved above. By the
+uniform loss estimate,
+$\|\nabla\ell(\Phi_N(Y_t))\|_{\F}\le
+\sqrt{2L\Delta_t^{(N,\eta)}}=O(e^{-\lambda_0t/2})$.
+The mesh error and
+the integral of the forcing are $O(\delta)$, as required.
+\end{proof}
+
+\paragraph{Sharp orders.}
+Even scalar squared loss exhibits both errors in
+Corollary~\ref{cor:rhb-error}. For the depth term, use $A_0=1$
+and target $e$: at time zero the endpoints already differ by
+$e-(1+1/N)^N\sim e/(2N)$. For inertia take $N=\infty$,
+$A_0=0$, target $2$ and zero initial speed. The first-order
+path is bounded and $F_\infty(A_0)=-1$ as a constant field.
+At $t=\varepsilon:=\eta^2$, the integral equation in the
+proof of Lemma~\ref{lem:rhb-entry} gives
+$Y_\varepsilon=\varepsilon/e+O(\varepsilon^2)$, whereas the
+first-order solution is $\varepsilon+O(\varepsilon^2)$.
+Indeed both paths move by $O(\varepsilon)$ on this interval,
+so replacing the force by its initial value costs
+$O(\varepsilon^2)$. The endpoint exponential has derivative
+one at zero. Thus both the weight and endpoint errors are of
+order $\eta^2$ over the initial transient.

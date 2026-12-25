@@ -1,12 +1,15 @@
-\section{Two-Factor Training}\label{sec:model}
+\section{Two-Factor Training with Momentum}
+\label{sec:model}
 
-We begin by recalling how the initial factorization of a linear
-predictor affects the rate of gradient flow. The usual estimate
-involves a Gram matrix whose size grows with the width of the
-network. We express the same estimate in terms of a covariance
-matrix of fixed size. This form is convenient for comparing
-random initializations across widths and for studying the
-effect of momentum in Section~\ref{sec:momentum}.
+A linear predictor admits many factorizations. Even for a fixed
+initial predictor, the choice of factors affects how quickly the
+loss decreases. For gradient flow this dependence is quantified by
+the initial imbalance \citep{MinTarmounVidalMallada2021,MinVidalMallada2023}.
+We estimate how much of this imbalance survives under heavy-ball
+training. The estimate also tells us how to choose the inertia
+when the initial weights are sampled.
+
+\subsection{Model and Training Dynamics}\label{sec:momentum}
 
 For a width-$n$ network let $U\in\R^{d_u\times n}$ and
 $V\in\R^{d_v\times n}$ denote the input and output weights.
@@ -28,14 +31,83 @@ gradient, and satisfies
 $\|\nabla\ell(S)\|_{\F}^2\ge 2\kappa\Delta$ for every $S$, with
 $\kappa>0$.
 \end{assumption}
-We impose the Polyak--\L{}ojasiewicz (PL) inequality directly
-on the predictor loss $\ell$. For a nonconstant loss,
+For a nonconstant loss,
 $\kappa\le L$ follows from Lemma~\ref{lem:pl}. For a constant
 loss we choose $\kappa=L>0$.
 
-\paragraph{Known rate.}
-The effective imbalance of \citet{MinTarmounVidalMallada2021}
-can be read off from the covariance. For
+
+\paragraph{Training time.}
+We take the gradient in the normalized weights
+$Z:=W/\sqrt n=\binom XY$, or equivalently use the potential
+$n\cL$ in $W$. Write $E:=\nabla\ell(S)$ and let a dot denote
+differentiation in training time $t$. At inverse damping
+$\eta\ge0$ the equation is
+\begin{equation}\label{eq:finite-momentum}
+ \eta^2\ddot W+\dot W+G(\Svu)W=0,\quad
+ G(\Svu):=\begin{psmallmatrix}0&E^\top\\E&0\end{psmallmatrix}.
+\end{equation}
+At $\eta=0$ we prescribe only $W_0$: the equation fixes
+$\dot W=-G(\Svu)W$. Throughout, terms multiplied by $\eta^2$
+are omitted at zero. For $\eta>0$ we prescribe $\dot W_0$ as
+well. In physical time $t_{\rm phys}=t/\eta$ this is the
+unit-mass equation with damping $\gamma=1/\eta$.
+
+
+\paragraph{Covariance dynamics.}
+The predictor is a block of the position covariance
+$\Spos:=\Sigma$. With inertia we must also keep track of the
+velocity, since the same positions can lead to different
+predictor paths. Write $(P,Q):=(\dot U,\dot V)$ and
+$G_t:=G(S_t)$. The phase covariance collects the position, mixed and
+velocity blocks:
+\[
+ \Phase:=\frac1n\binom W{\dot W}\binom W{\dot W}^{\!\top}
+ =\begin{pmatrix}\Spos&\Xi\\\Xi^\top&\Svel\end{pmatrix}.
+\]
+The product rule closes the dynamics at every inertia:
+\begin{equation}\label{eq:phase}
+ \begin{aligned}
+ \dSpos&=\Xi+\Xi^\top,\\
+ \eta^2\dot\Xi&=\eta^2\Svel-\Spos G-\Xi,\\
+ \eta^2\dSvel&=-G\Xi-\Xi^\top G-2\Svel.
+ \end{aligned}
+\end{equation}
+At $\eta=0$ the last two equations become algebraic:
+$\Xi=-\Spos G$ and $\Svel=G\Spos G$. The first then reads
+$\dSpos=-G\Spos-\Spos G$, the gradient-flow equation
+for the position covariance alone.
+
+\paragraph{Energy dissipation.}
+With $\Delta_t:=\ell(S_t)-\ell_\star$, taking the inner product
+of the normalized equation with $\dot Z$ gives
+\[
+ \mathcal K:=\tfrac12\eta^2\|\dot Z\|_{\F}^2,\quad
+ \cE:=\Delta+\mathcal K,\qquad
+ \dot\cE=-\|\dot Z\|_{\F}^2 .
+\]
+Indeed $\dot\Delta=\langle GZ,\dot Z\rangle_{\F}$.
+At $\eta=0$ this is the loss dissipation identity. For every
+$\eta$, Cauchy--Schwarz bounds the displacement on $[0,t]$ by
+$\sqrt{t\cE_0}$ in normalized coordinates, ruling out finite-time
+escape (Proposition~\ref{prop:global-phase}).
+
+\subsection{Convergence from Initial Imbalance}
+\label{sec:large-damping}
+
+A PL inequality on $\ell$ need not hold in the factors:
+both factor gradients vanish at $X=Y=0$ even if the predictor
+is suboptimal. We need the inequality only along the trajectory.
+Indeed the weight gradient satisfies
+\[
+ \|GZ\|_{\F}^2\ge
+ (\lambda_{\min}(\Suu)+\lambda_{\min}(\Svv))\|E\|_{\F}^2 .
+\]
+The problem is to keep the sum of these eigenvalues away from
+zero. Under gradient flow the Gram difference
+$\imb:=X^\top X-Y^\top Y$ is constant. Its spectrum gives
+a lower bound on this sum, the effective imbalance
+\citep{MinTarmounVidalMallada2021}. We use its equivalent
+covariance formula (Appendix~\ref{app:two-factor}). For
 $J:=\diag(I_{d_u},-I_{d_v})$ put
 \begin{equation}\label{eq:margins}
 \begin{aligned}
@@ -45,17 +117,136 @@ $J:=\diag(I_{d_u},-I_{d_v})$ put
 \end{equation}
 For instance $g(\sigma^2 I_m)=2\sigma^2$, but even a singular
 covariance such as $\diag(I_{d_u},0_{d_v})$ has positive $g$.
-Write $t$ for training time and use subscripts for quantities
-along the flow, for instance $\Delta_t:=\ell(S_t)-\ell_\star$.
-For gradient flow in $(X,Y)$, \citet[Theorem~1(i)]{MinVidalMallada2023}
-give, in this normalization,
+
+\paragraph{Variation of the imbalance.}
+Since $GJ+JG=0$, the force terms cancel when we differentiate
+$\imb=Z^\top JZ$ along \eqref{eq:finite-momentum}
+\citep{KuninEtAl2021,MarcotteGribonvalPeyre2024}:
+\begin{equation}\label{eq:forced-balance}
+ \eta^2\ddot \imb+\dot \imb=2\eta^2(\dot X^\top\dot X-\dot Y^\top\dot Y).
+\end{equation}
+A positive perturbation can reduce one support margin and
+a negative perturbation the other. To bound their combined
+loss, for a symmetric matrix $D$ write
+$\omega(D):=[\lambda_{\max}(D)]_++[-\lambda_{\min}(D)]_+$,
+where $[x]_+:=\max\{x,0\}$. In \eqref{eq:forced-balance},
+$\dot X$ controls the positive part and $\dot Y$ the negative
+part.
+
+For $\eta>0$ consider initialization from rest, meaning
+$\dot U_0=\dot V_0=0$. At $\eta=0$ the two terms
+in $\dot\imb$ cancel. In both cases $\dot\imb_0=0$ and
+$\cE_0=\Delta_0$. Integrating \eqref{eq:forced-balance} and
+using dissipation gives
+\begin{equation}\label{eq:hb-drift}
+ \omega(\imb_t-\imb_0)\le 2\eta^2\Delta_0.
+\end{equation}
+The next theorem compares this possible loss of conditioning
+with the margin supplied by the initial factorization.
+
+\begin{theorem}[Convergence from controlled imbalance]
+\label{thm:hb-high}
+Under Assumption~\ref{ass:loss}, let $\eta\ge0$ in
+\eqref{eq:finite-momentum}, starting from rest if $\eta>0$.
+Take $h=g(\Spos_0)$ or the larger bound \eqref{eq:margin-h}
+using predictor margins on $\Delta\le\Delta_0$.
+Suppose
+\begin{equation}\label{eq:hb-test}
+ c_\eta:=h-2\eta^2\Delta_0>0 .
+\end{equation}
+Set $K_0:=\|\Suu_0\|_{\op}+\|\Svv_0\|_{\op}$.
+With $R_\eta,C_\eta$ given by \eqref{eq:hb-curvature}
+at $\cE_0=\Delta_0$, we have
+\begin{equation}\label{eq:hb-high-rate}
+ \cE_t\le C_\eta\Delta_0 e^{-\lambda_\eta t},\qquad
+ \lambda_\eta:=\frac{2\kappa c_\eta}{1+6R_\eta}.
+\end{equation}
+Here $R_0=0$, $C_0=1$ and $C_\eta\le7/4$. For fixed initial
+weights, $R_\eta=O(\eta^2)$ and $C_\eta=1+O(\eta^2)$.
+The factors, position covariance and predictor converge at
+rate $O(e^{-\lambda_\eta t/2})$ to limits attaining the minimum;
+the velocities decay at the same rate.
+\end{theorem}
+
+\paragraph{Gradient flow.}
+At $\eta=0$ the right side of \eqref{eq:forced-balance}
+vanishes. With $h=g(\Sigma_0)$ the theorem yields exactly
+the estimate of \citet[Theorem~1(i)]{MinVidalMallada2023}:
 \begin{equation}\label{eq:shallow-main}
  \Delta_t\le\Delta_0\exp(-2\kappa g(\Sigma_0)t).
 \end{equation}
-Indeed, writing $E=\nabla\ell(S)$, the predictor velocity
-$-E\Suu-\Svv E$ gives
-$-\dot\Delta\ge(\lambda_{\min}(\Suu)+\lambda_{\min}(\Svv))\|E\|_{\F}^2$.
-The sum of these two minimum eigenvalues stays above
-$g(\Sigma_0)$ for all $t$. Appendix~\ref{app:two-factor} recalls the proof
-and the sharper rate using predictor margins
-\citep{MinTarmounVidalMallada2022}.
+The refined $h$ in \eqref{eq:margin-h} recovers the predictor
+margin refinement of \citet{MinTarmounVidalMallada2022}.
+The first-order estimate holds even for a $C^1$ PL loss
+(Theorem~\ref{thm:gf}); a small-step analogue for gradient
+descent on the factors is given in Theorem~\ref{thm:gd}.
+
+\paragraph{Uniformity in the inertia.}
+Choose $\eta_{\max}$ so that $2\eta_{\max}^2\Delta_0<h$.
+For $\Delta_0>0$ the inequality must be strict: the certified
+exponent vanishes at the boundary.
+On $[0,\eta_{\max}]$ the energy estimate holds with common
+exponent $\lambda_{\eta_{\max}}$ and prefactor $7/4$.
+The position and velocity estimates are also uniform with
+half this exponent. For a given $\eta$, allowing a larger
+prefactor gives the faster estimate
+\[
+ \cE_t\le\min\{4,1+8R_\eta\}\Delta_0
+ \exp\!\left(-\frac{2\kappa c_\eta t}{1+3R_\eta}\right).
+\]
+The two estimates agree at zero inertia.
+
+\begin{proof}[Proof sketch]
+By \eqref{eq:hb-drift} and Lemma~\ref{lem:gd-support}, the sum
+of the minimum eigenvalues of $XX^\top$ and $YY^\top$ stays
+above $c_\eta$. Thus $\|GZ\|_{\F}^2\ge2\kappa c_\eta\Delta$.
+The difficulty is that the curvature of the factor loss grows
+with the weights. Write $y_t=\sqrt{K_0}+\int_0^t\|\dot Z_u\|_{\F}\,\dd u$.
+The product rule bounds the curvature by
+$H(y_t)=Ly_t^2+\sqrt{2L\Delta_0}$.
+
+We use the length estimate of Lemma~\ref{lem:rhb-energy}
+with $\tau_t=(1+3\eta^2 H(y_t))^{-1}$. Differentiating
+$\sqrt{\cE+\eta^2\tau_t\dot\Delta}$ and integrating gives
+\[
+ \int_{\sqrt{K_0}}^{y_t}\frac{\dd y}{\sqrt{1+3\eta^2 H(y)}}
+ \le\sqrt{\frac{6\Delta_0}{\kappa c_\eta}} .
+\]
+The left side diverges as $y_t\to\infty$, even at positive
+inertia. Inverting it yields $\eta^2 H(y_t)\le R_\eta$.
+
+With $\tau$ now fixed at $(1+6R_\eta)^{-1}$ or
+$(1+3R_\eta)^{-1}$, the same lemma gives
+$\dot{\mathcal V}\le-2\tau\kappa c_\eta\mathcal V$ for
+$\mathcal V=\cE+2\eta^2\tau\dot\Delta$. At zero inertia
+$\tau=1$ and $\mathcal V=\Delta$ throughout.
+Appendix~\ref{app:momentum-proof} gives the constants.
+\end{proof}
+
+\begin{remark}[Initial velocities and the first-order endpoint]\label{rem:hb-velocity}
+For arbitrary initial velocities at $\eta>0$, replace $\Delta_0$
+in the energy bound by $\cE_0$ and use
+\[
+ c_\eta=h-\eta^2\big(\omega(\dot\imb_0)+2\cE_0\big)>0
+\]
+with margins valid on $\Delta\le\cE_0$
+(Theorem~\ref{thm:hb-velocity}). Both rest and the choice
+$\dot Z_0=-G_0Z_0$ give $\dot\imb_0=0$. The latter
+also matches the initial gradient-flow velocity. For fixed
+initial positions with $g(\Spos_0)>0$, the positions converge
+uniformly on the whole training half-line to gradient flow
+if and only if
+$\eta^2\dot Z_0\to0$ as $\eta\downarrow0$. This allows
+even diverging initial kinetic energies
+(Proposition~\ref{prop:hb-impulse}).
+\end{remark}
+
+\begin{remark}[Controlling the full position spectrum]\label{rem:hb-spectrum}
+The rate needs only a lower bound on the sum of two block
+eigenvalues and can hold for singular position covariance.
+For $\Spos_0\succ0$, Appendix~\ref{app:hb-spectrum} gives a
+separate test for keeping \emph{every} position eigenvalue
+in a prescribed interval. It bounds the total displacement
+of the factors and applies down to $\eta=0$. From rest the
+test need only be checked at the largest inertia of interest.
+\end{remark}

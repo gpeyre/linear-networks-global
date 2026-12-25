@@ -1,0 +1,28 @@
+We study how momentum and depth affect the convergence of
+linear network training. For two factors and a smooth
+Polyak--\L{}ojasiewicz (PL) predictor loss, we prove exponential
+convergence when $2\eta^2$ times the initial loss gap is smaller
+than the effective imbalance. Here $\eta^2$ is the coefficient
+of acceleration, with zero initial velocities for $\eta>0$.
+At $\eta=0$ the bound gives the known gradient-flow rate.
+A weighted path-length estimate applies both to two factors
+and to residual networks at every depth, including the neural
+ODE. A predictor margin gives the same gradient-flow bound
+at all depths without requiring balance. With regular initial
+profiles and bounded predictor sublevels the same margin
+gives a rate uniform in depth for every fixed $\eta\ge0$.
+
+For squared loss and a target of positive determinant,
+we prove a sharp energy threshold for the ODE with regular
+initial profiles. For every $\eta\ge0$ the initial energy
+may be as large as half the sum of the two smallest squared
+target singular values. We then study random starts
+with no restriction on the initial loss. For analytic
+monotone Gram losses in dimension two and radial PL losses
+in any dimension, a smooth Gaussian profile with full support
+in $L^2$ gives exponential convergence almost surely.
+One draw suffices for the ODE and all sufficiently deep
+networks throughout an interval $0\le\eta\le\eta_0$ that
+may depend on the draw, with zero initial momentum.
+A strongly convex quadratic example shows why PL alone
+cannot guarantee generic convergence.

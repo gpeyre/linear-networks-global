@@ -1,8 +1,8 @@
 \subsection{Sampling: rank, accuracy and numerical comparison}
 \label{sec:sampling}\label{sec:finite-width}
 Proposition~\ref{cor:finite-width} estimates the width needed
-to preserve the imbalance contribution to the rate. We now
-examine the additional accuracy needed to preserve a predictor
+to preserve the imbalance contribution to the rate. At zero inertia this quantity alone suffices.
+We now examine the additional accuracy needed to preserve a predictor
 margin and to control the initial loss gap.
 
 In Proposition~\ref{cor:finite-width} the subgaussian norm is
@@ -18,24 +18,27 @@ The condition $\gap{\tSigma_0}>0$ forces $r_0\ge\min(d_u,d_v)$,
 and this minimum is attainable. If $d_u\le d_v$, take
 $\tSigma_0=\diag(2\sigma^2\Id_{d_u},0_{d_v})$, $\sigma>0$:
 then $r_0=d_u$ and $\gap{\tSigma_0}=2\sigma^2$.
-With Gaussian sampling, Proposition~\ref{cor:finite-width} gives width proportional to
+For gradient flow with Gaussian sampling, Proposition~\ref{cor:finite-width} gives width proportional to
 $\varepsilon^{-2}(d_u+\log(2/\delta))$ and rate $4(1-\varepsilon)\kappa\sigma^2$, the same as for full-rank
 population covariance $\sigma^2\Id_m$. Here every $v_i$ starts at zero,
 so $\Svu_0=0$ and $\Delta_0=\widetilde\Delta_0$ exactly.
+For positive inertia from rest, the same event works for
+$\eta^2\widetilde\Delta_0<(1-\varepsilon)\sigma^2$ by
+\eqref{eq:sample-inputs}, without a dimension-dependent loss correction.
 Exchanging the blocks gives dependence on $\min(d_u,d_v)$ in general.
 This improvement changes the initialization: for the full-rank white law,
 $r_0=m$. Its empirical support gap can vanish at small width even though its
 population support gap is positive (Example~\ref{ex:white-small-width}).
 \end{remark}
 
-For the sampling scheme in Proposition~\ref{cor:finite-width}, the prefactor is
+For gradient flow under the sampling scheme in Proposition~\ref{cor:finite-width}, the prefactor is
 the empirical initial loss gap $\Delta_0$, which need not equal the population
 loss gap $\widetilde\Delta_0$. Controlling it is a separate
 accuracy requirement: for isotropic Gaussian sampling and the standard quadratic loss,
 the expected excess initial error is $\sigma^4d_ud_v/(2n)$
 (Proposition~\ref{prop:gaussian}). Theorem~\ref{thm:sampling-budgets}
 gives a separate accuracy budget and a deterministic loss envelope.
-For population variance $\sigma^2 \Id_m$ and $\varepsilon=1/2$,
+At zero inertia, for population variance $\sigma^2 \Id_m$ and $\varepsilon=1/2$,
 the certified exponent is $2\kappa\sigma^2$.
 
 \paragraph{Numerical comparison.}

@@ -1,9 +1,13 @@
 \section{Roadmap for generic convergence}\label{node:sec:guide}
 
 To prove Theorem~\ref{node:thm:deviatoric-gaussian} it suffices
-to study the neural ODE ($N=\infty$). Theorem~\ref{node:thm:finite-transfer}
-then gives the result for all sufficiently large finite $N$.
-The analysis of collapse below concerns the ODE. We organize
+to study gradient flow for the neural ODE ($N=\infty$, $\eta=0$). Theorem~\ref{node:thm:finite-transfer}
+then gives the result for all sufficiently large depths and small
+inertias, including $N=\infty$ and $\eta=0$.
+Unless stated otherwise, the analysis from here through
+Appendix~\ref{node:sec:completion} concerns this first-order ODE.
+The estimates that transfer its conclusions to heavy-ball
+training are in Appendix~\ref{app:rhb}. We organize
 the argument by the rank of the limiting predictor. A first
 step, common to all dimensions, is to show that at least two
 directions must be lost on a failing trajectory. In dimension

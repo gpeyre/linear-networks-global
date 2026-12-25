@@ -135,8 +135,8 @@ at these general spectral values.
 \end{remark}
 
 \subsection{A single phase spectral scale: conformal symplectic isotropy}
-With momentum, knowledge of the predictor alone no longer
-determines its velocity. We instead study when the position
+At positive inertia, even the full position covariance leaves
+the predictor velocity undetermined. We instead study when the position
 and mixed covariance blocks suffice to reconstruct the velocity
 covariance. The spectral scale decays on the time scale $\eta^2$.
 \begin{definition}[Conformal symplectic isotropy]\label{def:csi}
@@ -162,7 +162,7 @@ is equivalent to
  D=C=C^\top,\qquad Q=\theta^2A^{-1},
  \qquad \Xi=AC,\quad \Svel=CAC+\theta^2A^{-1}.
 \]
-The reduced equations are
+For $\eta>0$ the reduced equations are
 \begin{equation}\label{eq:csi-reduced}
  \dot A=CA+AC,\qquad
  \dot C=-(G+C)/\eta^2-C^2+\theta_t^2A^{-2},
@@ -180,7 +180,15 @@ the other blocks follow.
 Substitution in Proposition~\ref{prop:regression} gives
 \eqref{eq:csi-reduced}. This calculation includes \(\theta=0\).
 \end{proof}
-White position and velocity blocks with \(\Xi_0=0\) give
+
+At $\eta=0$ there is no independent phase datum. By
+\eqref{eq:phase} the velocity is the graph of $-G$, so
+$C=-G$, $Q=0$ and $\theta=0$ for \emph{every} position
+covariance on this chart. This recovers $\dot A=-GA-AG$;
+the additional position constraint \eqref{eq:intrinsic-hi}
+is needed for the particular predictor reduction above.
+
+For $\eta>0$, white position and velocity blocks with \(\Xi_0=0\) give
 \(\theta_0=\sigma_{vu}\sigma_{qp}/\eta\) in the convention of
 Corollary~\ref{cor:two-scale-white-window}. Zero velocity gives
 \(C_0=0,\theta_0=0\), allowing any \(A_0\succ0\).

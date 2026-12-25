@@ -1,21 +1,38 @@
 \section{Residual Networks: Generic Global Convergence}
 \label{node:sec:main}
 
-In Example~\ref{node:ex:collapse}, the target is a rotation
-but the predictor, starting from the identity, contracts along
-the two axes of the rotation plane. In this section we study
-whether such failures persist when the initial weights are
-drawn at random. We draw one depth profile for the ODE and
-initialize each finite network by its cell averages.
-By Theorem~\ref{node:thm:finite-transfer}, almost-sure boundedness
-of the ODE weights then gives a common rate for the ODE and all
-sufficiently deep networks. We seek this conclusion without
-a smallness assumption on the initial loss.
+Theorem~\ref{node:thm:finite-transfer} reduces convergence
+at large depth and small inertia to boundedness of a single
+gradient-flow trajectory. We now study that condition for random
+initial weights. The distinction between deterministic and
+generic convergence already appears for a rotation of the plane.
 
-This requires some information about the loss beyond the PL
+\begin{example}[A reachable target with a failing initialization]
+\label{node:ex:collapse}
+Let $d\ge2$ and let $\Pi$ project onto the first two coordinates.
+Take $T=I_d-2\Pi$, the rotation by $\pi$ in that plane, and
+$\ell(P)=\|P-T\|_{\F}^2/2$. Start at $A_0=0$ and use zero
+initial velocity for $\eta>0$. In the ODE for every $\eta\ge0$,
+and at finite depth $N\ge2$ whenever $8\eta^2\le N$, we have
+$P_t\to I_d-\Pi$ and $\Delta_t\to1$.
+\end{example}
+
+A constant skew generator realizes the rotation in the ODE,
+and a single residual block can do so at finite depth.
+Training from zero preserves the scalar family $A_t=z_t\Pi$
+throughout depth. In the ODE,
+$\eta^2\ddot z+\dot z=-e^z(e^z+1)$, so $z$ decreases to
+$-\infty$: a finite limit would leave a strictly negative force.
+At finite depth the active factor $1+z/N$ decreases to zero
+under the stated bound on $\eta$ (Appendix~\ref{app:resnets}).
+The limiting weight norm $\sqrt2 N$ diverges with depth.
+This is related to the obstruction of \citet{Bartlett2018}.
+
+To rule out such failures generically we need more than the PL
 inequality. Indeed, Proposition~\ref{node:prop:pl-trap} gives a
 strongly convex quadratic for which an open set of initial
-profiles leads to unbounded weights. We use a property of
+profiles leads to unbounded ODE weights at every inertia, even
+with zero initial kinetic energy. We use a property of
 regression losses to identify the singular predictors that
 can arise along an unbounded trajectory. We then study the
 stability of the dynamics near these predictors.
@@ -36,11 +53,13 @@ $0<c_-\le c_+<\infty$,
 \]
 \end{definition}
 
-For $L$-smoothness, i.e., $\|\nabla^2\ell(P)\|_{\op}\le L$, it
-suffices that $\|S\|_{\op}\|\nabla^2 h(S)\|_{\op}\le (L-c_+)/4$
+We retain the $L$-smoothness assumption on $\ell$ throughout.
+For $\|\nabla^2\ell(P)\|_{\op}\le L$ it suffices that $\|S\|_{\op}\|\nabla^2 h(S)\|_{\op}\le (L-c_+)/4$
 for all $S\succeq0$. Appendix~\ref{node:sec:gram} proves this
 bound and treats more general examples, including $L$-smooth
-losses that are not $C^2$.
+losses that are not $C^2$. In particular, any $L$-smooth
+radial PL loss with unique minimizer $T$ satisfies the more
+general condition \eqref{node:eq:gram-increments}.
 
 By the chain rule, with $C(P):=2\nabla h(R^\top R)$,
 \begin{equation}\label{node:eq:gram-gradient}
@@ -53,83 +72,146 @@ $C_x:=\mathbb E[xx^\top]\succ0$, we have $h(S)=\tr(C_x S)/2$.
 Thus $C(P)=C_x$ and the optimal constants are
 $\kappa=\lambda_{\min}(C_x)$ and $L=\lambda_{\max}(C_x)$.
 
-\paragraph{Rank of singular limits.}
-To study the loss of one output direction, let $f$ denote
-the error after projecting the target onto the hyperplane
-orthogonal to a unit vector $n$:
+\subsection{Singular Limits and the Energy Threshold}
+
+Liouville's formula gives $\det\Phi(A)=\exp(\int_0^1\tr A)>0$.
+Conversely every matrix of positive determinant is reachable
+(Remark~\ref{node:rem:reach}). As the example shows, the
+predictor can nevertheless approach the singular boundary.
+To study the loss of one direction, consider the cost of
+projecting the target onto the hyperplane orthogonal to $n$:
 \begin{equation}\label{node:eq:sphere-loss}
  f(n):=\Delta((I_d-nn^\top)T),\qquad n\in\mathbb S^{d-1}.
 \end{equation}
 For least squares $f(n)=n^\top TC_xT^\top n/2$.
-
-\begin{proposition}[Loss of output directions in the ODE]\label{node:prop:gram}
-For a smooth monotone Gram loss, every ODE trajectory with $B_*=\infty$
-has a subsequence of endpoints converging to $\bar P=\Pi T$
-for a proper orthogonal projector $\Pi$. The segment from $\bar P$
-to $T$ immediately enters $\GL^+(d)$ and strictly decreases the loss.
-
-For $d\ge2$, suppose $f$ is real analytic or is $C^2$ with
-only nondegenerate critical points. Then one can choose
-$\rankop\Pi\le d-2$. In particular $B_*<\infty$ whenever
-at some finite time
+For $d\ge2$ define the costs of losing one or two directions,
 \begin{equation}\label{node:eq:gram-capture}
- \Delta_t\le\min_{\substack{\Pi^2=\Pi=\Pi^\top\\\rankop\Pi=d-2}}
-                 \big(\ell(\Pi T)-\ell(T)\big).
+ a_j:=\min_{\rankop P\le d-j}\Delta(P),\qquad j=1,2.
 \end{equation}
-\end{proposition}
+One can restrict the minimum to $P=\Pi T$ for orthogonal
+projections of rank $d-j$: projecting $T$ onto a space
+containing the columns of $P$ only decreases the error Gram
+matrix. Thus $a_1=\min_n f(n)$. For quadratic regression
+$a_j$ is half the sum of the $j$ smallest squared singular
+values of $TC_x^{1/2}$.
+
+Entry into $\cE<a_1$ gives a predictor margin, by compactness
+of the loss sublevels. For the ODE we can allow entry into
+$\cE\le a_2$ by ruling out failure through loss of only one
+direction. With inertia we must use the total energy because
+the predictor loss can increase.
+
+\begin{theorem}[Loss of directions and the energy threshold]
+\label{node:prop:gram}\label{thm:rhb-capture}
+Fix an $L$-smooth monotone Gram loss with $T\in\GL^+(d)$, $d\ge2$.
+Consider the ODE at any fixed $\eta\ge0$. For $\eta>0$ assume
+that the symmetric trace-free parts of $A_0,V_0$ have bounded
+variation. If the weights are unbounded, some sequence of
+predictors converges to $\Pi T$ for a proper orthogonal
+projector $\Pi$. The segment from $\Pi T$ toward $T$ enters
+$\GL^+(d)$ with strictly decreasing loss.
+Assume further that $f$ is real analytic or $C^2$ with only
+nondegenerate critical points, or that $\ell$ is radial
+(the gap depends only on $\|P-T\|_{\F}$).
+Then one can take $\rankop\Pi\le d-2$.
+Under this additional hypothesis, if $\cE_t\le a_2$ at some
+finite ODE training time, the ODE and all sufficiently deep
+networks converge exponentially to exact fits. Initialize each
+network by cell averages of the initial ODE weights and, for
+$\eta>0$, velocities.
+
+Fix $A_0,V_0$ with the above regularity. If
+$\Delta_0+\eta_{\max}^2\|V_0\|_{\Hcal}^2/2\le a_2$ for some
+$\eta_{\max}>0$, a common depth threshold and a positive loss
+exponent work on $[0,\eta_{\max}]$. Use $V_0$ only when $\eta>0$.
+For radial losses and every $\eta\ge0$, smooth failing ODE starts
+with zero initial kinetic energy can have gaps arbitrarily close
+to $a_2$ from above.
+\end{theorem}
+
+At $\eta=0$ the threshold is on $\Delta_t$ alone and the initial
+weights may be arbitrary in $L^2$. Conversely, bounded ODE
+weights imply vanishing energy by
+Theorem~\ref{thm:resnet-conditional}. Thus under the additional
+hypothesis on $f$ or $\ell$, at each admissible inertia,
+\[
+ \sup_{t\ge0}\|A_t^{(\infty,\eta)}\|_{\Hcal}<\infty
+ \iff \exists\,t<\infty:\ \cE_t^{(\infty,\eta)}\le a_2.
+\]
+
 \begin{proof}[Proof sketch]
-For $E=\nabla\ell(P)$, Lemma~\ref{node:lem:two-sided} bounds
-both $\|P^\top E\|_{\F}$ and $\|EP^\top\|_{\F}$ by
-$2(1+\|A\|_{\Hcal})\|\dot A\|_{\Hcal}$.
-Since $\|A_t\|_{\Hcal}^2=O(1+t)$ and
-$\int_0^\infty\|\dot A_t\|_{\Hcal}^2\,\dd t<\infty$, both products
-tend to zero along a subsequence. At a limit point,
-\eqref{node:eq:gram-gradient} gives $\bar P^\top(\bar P-T)=0$,
-hence $\bar P=\Pi T$. Moving toward $T$ shrinks the error Gram
-matrix. Near a corank-one limit, take $n$ to be a least left
-singular vector of $P$. The two products control both
-$\|\nabla_{\mathbb S} f(n)\|$ and the distance from $P$ to
-$(I_d-nn^\top)T$. The determinant sign gives descent in the
-missing direction. If all stationary limits had corank one,
-the gradient inequality for $f$ would then bound
-$\log(1+\|A_t\|_{\Hcal})$ (Appendix~\ref{node:sec:gram}).
+At zero inertia, $\mathcal V=\Delta$ and $V=-F$.
+At positive inertia we first remove a scalar multiple of $I_d$
+with zero depth average. It has no effect on the predictor.
+The remaining depth law has finite variation and controls the
+first two endpoint derivatives. In either case
+$\cE,\Delta,\mathcal V$ have a common limit $a$ and
+$-\dot{\mathcal V}\ge b(\|F\|_{\Hcal}^2+\|V\|_{\Hcal}^2)$
+for some $b>0$. If $a=0$, restart below $a_1$ using the
+margin estimate. Otherwise, the two-ended estimate of
+Lemma~\ref{node:lem:two-sided} and $\|A_t\|_{\Hcal}^2=O(1+t)$
+give a subsequence along which $P^\top E$ and $EP^\top$
+both vanish in the limit. By \eqref{node:eq:gram-gradient}
+the limit satisfies $\bar P^\top(\bar P-T)=0$, so $\bar P=\Pi T$.
+
+If every stationary accumulation point had corank one, the
+sphere gradient inequality in Appendix~\ref{node:sec:gram} would give
+\[
+ [\Delta-a]_+^\theta\le C(1+\|A\|_{\Hcal})\|F\|_{\Hcal},
+ \qquad 1/2\le\theta<1.
+\]
+Since $\mathcal V-\Delta$ is quadratic in $F,V$, the same
+bound holds for $(\mathcal V-a)^\theta$ with $\|F\|_{\Hcal}$
+replaced by $\|F\|_{\Hcal}+\|V\|_{\Hcal}$. Integrating
+$-\partial_t(\mathcal V-a)^{1-\theta}$ bounds
+$\log(1+\|A\|_{\Hcal})$, contradicting positive limiting energy.
+Some stationary limit therefore loses at least two directions,
+forcing $\cE_t>a\ge a_2$ at every finite time.
+
+Hence the test gives vanishing energy and a margin on the
+tail. Finite-time comparison and a remaining-length bound
+transfer convergence to nearby values of $\eta$ and large depths.
+A finite cover of $[0,\eta_{\max}]$ gives the uniform statement
+(Appendix~\ref{app:rhb-capture}).
 \end{proof}
 
-For quadratic regression the threshold in \eqref{node:eq:gram-capture}
-is half the sum of the two smallest squared singular values of
-$TC_x^{1/2}$. The usual margin test sees only the smallest.
+For example, for $d\ge2$ take $T=I_d$ and initialize with a constant
+skew generator rotating one plane by $\pi/3$, starting
+from rest for $\eta>0$. The squared-loss
+gap is $2(1-\cos(\pi/3))=1=a_2$. The sublevel contains singular
+matrices, yet the theorem applies for every $\eta\ge0$.
 
-\subsection{Almost-Sure Convergence under Random Initialization}
+\subsection{Almost-Sure Convergence}
 
-In Example~\ref{node:ex:collapse} the loss decreases along
-the segment from the limiting predictor to the target, yet
-the trajectory never follows that segment. The difficulty
-is that the predictor moves increasingly slowly in certain
-directions as it approaches a singular matrix. To exclude
-such behavior for almost every initialization, we study the
-instability of the dynamics near the limits identified in
-Proposition~\ref{node:prop:gram}. We take the initial profile
-to have a Gaussian law with full support on $\Hcal$, meaning
-that every open ball has positive probability.
+The energy threshold leaves open what happens from an
+arbitrarily large initial error. We first exclude unbounded
+gradient-flow trajectories for almost every initial profile.
+The deterministic comparison of Section~\ref{sec:resnets}
+then gives convergence on a full interval of inertias for
+each such profile. This order matters: a change of training
+time that preserves gradient-flow paths need not preserve
+heavy-ball paths.
 
+We take a Gaussian law with full support on $\Hcal$, so every
+open ball has positive probability.
 As an example of such a law, let the entries of all matrices
 $Z_j$ be independent standard Gaussians and set
 \[
  A_0(s):=\sum_{j=0}^\infty 2^{-j} Z_j\cos(j\pi s).
 \]
 The cosine basis is complete and every derivative series converges
-uniformly almost surely. For each fixed $\varepsilon>0$, initialization at
-$\varepsilon A_0$ gives almost-sure convergence to the rotation
-in Example~\ref{node:ex:collapse}.
+uniformly almost surely. The same draw supplies the initial weights at every depth
+through \eqref{node:eq:averages}.
 
 \begin{theorem}[Generic convergence for the ODE and deep networks]
 \label{node:thm:deviatoric-gaussian}
-Fix $T\in\GL^+(d)$ and a smooth monotone Gram loss about $T$.
+Fix $T\in\GL^+(d)$ and an $L$-smooth monotone Gram loss about
+$T$, allowing \eqref{node:eq:gram-increments}.
 Assume either
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=*]
  \item $d=2$, $\ell$ is $C^2$, and the function $f$ in
- \eqref{node:eq:sphere-loss} satisfies the hypothesis of
- Proposition~\ref{node:prop:gram}, or
+ \eqref{node:eq:sphere-loss} is real analytic or $C^2$ with
+ only nondegenerate critical points, or
  \item $d$ is arbitrary and $\ell$ is radial, i.e.,
  $\Delta(P)=\varphi(\|P-T\|_{\F})$.
 \end{enumerate}
@@ -138,22 +220,36 @@ and dense. It has probability one under any full-support Gaussian
 law on $\Hcal$, provided for $d\ge3$ that the symmetric trace-free
 part of $A_0$ has bounded variation almost surely.
 
-Whenever $B_*<\infty$, initialize the finite networks by
-\eqref{node:eq:averages}. For any $0<\lambda<2\kappa e^{-2B_*}$
-there exists a finite $N_0$ such that the ODE and every network
-of depth $N\ge N_0$ converge to exact fits with
+For each such bounded reference path use cell averages and
+zero initial velocities for $\eta>0$. For any
+$0<\lambda<2\kappa e^{-2B_*}$ there exist $N_0<\infty$,
+$\eta_0>0$ and $C<\infty$ such that the ODE and every network
+of depth $N\ge N_0$ converge to exact fits for all
+$0\le\eta\le\eta_0$, with
 \begin{equation}\label{node:eq:common-rate}
- \Delta_t^{(N)}\le\Delta_0^{(N)}e^{-\lambda t}\qquad(t\ge0).
+ \cE_t^{(N,\eta)}
+ \le(1+C\eta^2)\Delta_0^{(N)}e^{-\lambda t}\qquad(t\ge0).
 \end{equation}
 \end{theorem}
 
+At $\eta=0$ this gives
+$\Delta_t^{(N)}\le\Delta_0^{(N)}e^{-\lambda t}$
+with unit prefactor. In contrast to the energy test of Theorem~\ref{node:prop:gram},
+this result places no restriction on the initial loss.
+The allowable inertia and sufficient depth may depend on the
+draw. In dimensions $d\ge2$, almost-sure convergence at a prescribed
+$\eta>0$ for arbitrary initial loss remains open.
+Theorem~\ref{node:thm:finite-transfer} also allows nonzero
+initial velocities under \eqref{eq:rhb-impulse}.
+
 \begin{proof}[Proof sketch]
+We first work exclusively at $\eta=0$.
 Lemma~\ref{node:lem:radial} reduces case (ii) to squared loss
 by a change of training time. In case (i) we keep the original
 loss.
 
 \emph{Total collapse.} In dimension two,
-Proposition~\ref{node:prop:gram} leaves only the limiting loss
+Theorem~\ref{node:prop:gram} leaves only the limiting loss
 $\ell(0)$ for a failure. Put $r=(\det P)^{1/d}$,
 $B=A-(\log r)I_d$ and $Z=\Phi(B)=P/r$. In time
 $\dd\tau=r\,\dd t$ the normalized excess
@@ -187,22 +283,29 @@ covariance eigenvectors, each local preimage meets a line at
 most once. Conditioning on the remaining coefficients gives
 probability zero (Appendix~\ref{node:sec:guide}).
 
-\emph{Transfer.} Entering the open region
-$2\Delta<c_-\sigma_{\min}(T)^2$ is equivalent to boundedness.
-Full support gives density. For cell averages $\xi=0$ in
-Theorem~\ref{node:thm:finite-transfer}, giving \eqref{node:eq:common-rate}.
+\emph{Transfer to momentum and finite depth.}
+By \eqref{eq:rhb-entry-test} boundedness of the reference
+path is an open condition, hence dense by full support and
+the probability-one statement. Take $B>B_*$ with
+$2\kappa e^{-2B}>\lambda$. Cell averages give $\xi=0$ and
+the initial momentum vanishes. Theorem~\ref{node:thm:finite-transfer}
+gives \eqref{node:eq:common-rate} simultaneously for all
+sufficiently large depths and small inertias.
 \end{proof}
 
 For fixed-depth squared regression,
 \citet[Theorem~39]{BahRauhutTerstiegeWestdickenberg2022}
 obtain almost-sure optimality at some rank. Here the limit
 has full rank and one draw works across depths. Since the depth threshold is finite almost surely, the
-probability of success tends to one as depth increases.
+probability of success tends to one as depth increases with
+$\eta=0$ or any deterministic $\eta_N\to0$.
 
 Repeated singular values and nonzero Gaussian means are allowed.
-In dimension one every initial curve succeeds. In dimension two
-no depth regularity is needed, and the condition on $f$ concerns
-just the angle of the discarded direction. Appendix~\ref{node:sec:gram}
+In dimension one the ODE succeeds from every initial curve at
+\emph{every} inertia (Proposition~\ref{node:prop:scalar-hb}).
+In dimension two no depth regularity is needed for the generic
+theorem, and the condition on $f$ concerns only the angle of
+the discarded direction. Appendix~\ref{node:sec:gram}
 gives a nonanalytic perturbation of least squares satisfying
 this condition. The conditional density assumption
 \eqref{node:eq:slice-law} suffices in place of Gaussianity, with the
@@ -225,51 +328,90 @@ same. Full support gives this neighborhood positive probability.
 Thus $B_*$ is finite almost surely and has unbounded support.
 In fact no deterministic $\lambda>0$ can give
 \eqref{node:eq:common-rate} almost surely: choose a time when the
-zero start violates that inequality strictly in the ODE and use
-continuous dependence again. Both the certified exponent and the
-sufficient depth may depend on the draw.
+zero start violates the inequality strictly in the ODE at
+$\eta=0$ and use continuous dependence. For every fixed
+$\varepsilon>0$, however, the smooth Gaussian example above
+initialized at $\varepsilon A_0$ gives almost-sure convergence
+even for the rotation in Example~\ref{node:ex:collapse}.
 
 \subsection{Uniform Approximation During Training}
 
-Theorem~\ref{node:thm:finite-transfer} gives convergence as
-the depth increases but does not estimate the error at a given
-depth. For small, regular initial weights,
+We conclude by estimating the joint effect of finite depth
+and positive inertia on the approximation of gradient flow
+for the neural ODE. For small, regular initial weights,
 \citet[Theorem~1]{SanderAblinPeyre2022} obtain an $O(1/N)$
 error in the depth supremum norm, uniformly in training time.
 For an $L^2$ initial profile, even the error of cell averaging
 at time zero can decay arbitrarily slowly. To separate this
 initial error from the error incurred during training, we
 compare the changes in the weights since initialization.
+Write $Y_t=A_t^{(N,\eta)}$ and $A_t=A_t^{(\infty,0)}$.
 
-\begin{proposition}[Uniform approximation by cell averages]
-\label{node:prop:approximation}
-Under Assumption~\ref{ass:loss}, suppose $B_*<\infty$ and
-initialize by \eqref{node:eq:averages}. Assume that $\ell$ is
-convex or $C^{2,\alpha}$ for some $\alpha>0$ near the limiting
-ODE predictor, or radial about its unique minimizer.
-Write $W_t^{(N)}:=(A_t^{(N)}-A_0^{(N)})-(A_t-A_0)$.
-For all sufficiently large finite $N$,
+\begin{corollary}[Joint approximation in depth and inertia]
+\label{node:prop:approximation}\label{cor:rhb-error}
+Under the hypotheses of Theorem~\ref{thm:rhb-transfer},
+including \eqref{eq:rhb-impulse},
+put $\delta:=\epsilon_N+\eta^2+\|\mathsf p_0\|_{\Hcal}$, where
+$\epsilon_\infty=0$ and for finite $N$
+\[
+ \epsilon_N:=\frac1N+\max_{0\le j\le N}
+ \left\|\int_0^{j/N}(A_0^{(N)}-A_0)(s)\,\dd s\right\|_{\F}.
+\]
+For some $\theta>0$ we have
+\[
+ \begin{aligned}
+ \sup_{t\ge0}\big(&\|\Phi_N(Y_t)-\Phi(A_t)\|_{\F}\\
+   &+\|(Y_t-Y_0)-(A_t-A_0)\|_{\Hcal}\big)
+   =O(\delta^\theta).
+ \end{aligned}
+\]
+One can take $\theta=1$ if $\ell$ is convex or $C^{2,\alpha}$
+for some $\alpha>0$ near the limiting ODE predictor, or radial
+about its unique minimizer.
+With cell averages and bounded initial velocities, the
+order-one bound is $O(N^{-1}+\eta^2)$.
+Neither term in $N^{-1}+\eta^2$ can be improved in general,
+even with zero initial kinetic energy.
+\end{corollary}
+
+At $\eta=0$ with cell averages, the order-one conclusion is
 \begin{equation}\label{node:eq:strong-transfer}
  \sup_{t\ge0}\big(\|P_t^{(N)}-P_t\|_{\F}
    +\|W_t^{(N)}\|_{\Hcal}\big)\le C/N,
 \end{equation}
-where $C$ is independent of $N$. If $A_0\in H^1$, then also
-$\sup_{t\ge0}\|A_t^{(N)}-A_t\|_{\Hcal}=O(N^{-1})$.
-\end{proposition}
+where $W_t^{(N)}=(A_t^{(N)}-A_0^{(N)})-(A_t-A_0)$.
+Under the same order-one hypotheses, $A_0\in H^1$ gives this
+rate for the weights themselves.
+With bounded initial velocities, inertia and finite depth
+give comparable error bounds when $\eta\asymp N^{-1/2}$.
+Comparing velocities requires accounting for the initial
+transient. With $\eta>0$ the additional term is
+$e^{-t/\eta^2}(V_0+F_N(Y_0))$, which vanishes for
+gradient-matched initialization (Appendix~\ref{app:rhb-error}).
+
 \begin{proof}[Proof sketch]
-Let $D=P^{(N)}-P$, $G_N=\Gcal_{N,A^{(N)}}$ and $M_N=G_N^*G_N$.
-The common weight bound gives $M_N\succeq cI$. The perturbation
-$Q_ND:=G_N M_N^{-1}D$ produces the predictor change $D$ to first
-order. In the derivative of $W^{(N)}-Q_ND$ the gradient difference
-$J=\nabla\ell(P^{(N)})-\nabla\ell(P)$ cancels. In the derivative
-of $\|Q_ND\|_{\Hcal}^2/2$ it contributes $-\langle D,J\rangle_{\F}$.
-This term is nonpositive near a convex minimum. For a
-H\"older Hessian, its positive part is at most
-$Ce^{-\nu t}\|D\|_{\F}^2$ for some $\nu>0$, by exponential
-gradient decay and positivity of the Hessian at the minimum.
-The remaining coefficients are integrable by the length bound,
-so Gronwall preserves the $O(1/N)$ mesh error. For radial losses
-we compare the squared-loss clocks
+Let $F_N(Y)$ denote the weight gradient. The residual
+$\mathcal R=\dot Y+F_N(Y)$ vanishes at $\eta=0$. Otherwise it satisfies
+$\eta^2\dot{\mathcal R}+\mathcal R=\eta^2\partial_t F_N(Y)$.
+Taking norms and integrating with the curvature bound $H$
+of \eqref{eq:rhb-ball-curvature} gives
+\[
+ \|\mathcal R\|_{L^1}\le\eta^2
+ \big(\|V_0+F_N(Y_0)\|_{\Hcal}+H\|\dot Y\|_{L^1}\big).
+\]
+Similarly the length is at most
+$\|\mathsf p_0\|_{\Hcal}+\int_0^\infty\|F_N(Y_t)\|_{\Hcal}\,\dd t$,
+uniformly bounded by the exponential gap estimate.
+Thus the total forcing is $O(\delta)$.
+Balancing the finite-time Gronwall error against the exponential
+tail gives a positive power of $\delta$.
+For the order-one estimate, write $D$ for the predictor error
+and $G_N=\Gcal_{N,Y}$. Subtract $G_N(G_N^*G_N)^{-1}D$ from
+the update error. Its derivative then contains no difference
+of predictor gradients. The remaining terms are controlled by
+the integrable velocities and the forcing; convexity or local
+Hessian regularity controls the predictor error. For radial
+losses we compare the squared-loss clocks
 (Appendix~\ref{node:sec:tracking-bound}).
 \end{proof}
 
@@ -283,9 +425,9 @@ Independently of the initial curve, draw i.i.d.\ centered matrices
 $Z_k$ of finite second moment. Add $Z_k$ to the $k$th cell
 average at every depth $N\ge k$. This noise converges weakly
 to zero almost surely. Its cost
-in \eqref{node:eq:deep-bound} is exactly
+in \eqref{eq:rhb-joint-bound} is exactly
 $\xi^2=\mathbb E\|Z_1\|_{\F}^2$. With fresh draws at each depth
-the probability of exact fitting still tends to one
+and $\eta_N\to0$, the probability of exact fitting still tends to one
 (Corollary~\ref{node:cor:finite-random}). With noise alone the weak
 limit is zero. For the rotation in Example~\ref{node:ex:collapse}
 this limit fails, so the transfer theorem gives no guarantee.

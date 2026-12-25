@@ -73,66 +73,26 @@ adjoint gives the same bound there. Combining the comparisons
 proves \eqref{node:eq:finite-consistency}.
 \end{proof}
 
-\subsection{A finite-time comparison suffices for smooth PL losses}
-
-A direct Gronwall estimate of the error grows with the length
-of the training interval. We use it only until the ODE loss is
-small enough that the remaining lengths of both trajectories
-can be bounded by their current loss gaps.
-
-\begin{proof}[Proof of Theorem~\ref{node:thm:finite-transfer}]
-On a fixed training interval $[0,S]$, both families of weights
-stay in a common ball by the energy estimate in
-Appendix~\ref{app:resnets}: the initial norms, endpoints and losses
-are uniformly bounded. Write $G_N:=\Gcal_{N,A_t^{(N)}}$ and
-$G:=\Gcal_{A_t}$. Since
+The same estimate applies at every training time for arbitrary
+paths in a common ball of radius $B$. Write
+$G_N:=\Gcal_{N,A_t^{(N)}}$ and $G:=\Gcal_{A_t}$. Since
 $\rho_N(A_t^{(N)}-A_t)\le\rho_N(A_0^{(N)}-A_0)+\|W_t\|_{\Hcal}$,
 Lemma~\ref{node:lem:mesh-consistency} gives
 \begin{equation}\label{node:eq:finite-difference}
  \|D_t\|_{\F}+\|G_N-G\|_{\F\to\Hcal}
- \le C_S(\epsilon_N+\|W_t\|_{\Hcal}).
+ \le C_B(\epsilon_N+\|W_t\|_{\Hcal}).
 \end{equation}
-The adjoints and endpoint gradients are bounded there.
-Subtracting the two training equations and using $L$-smoothness
-yields $\|\dot W_t\|_{\Hcal}\le C_S(\epsilon_N+\|W_t\|_{\Hcal})$.
-Thus $\sup_{t\le S}(\|D_t\|_{\F}+\|W_t\|_{\Hcal})\le C'_S\epsilon_N$.
+This estimate compares the predictors and the two adjoints
+without any assumption on their training equations.
 
-Let $F_N:=A_0^{(N)}-A_0\rightharpoonup0$. Its inner product with
-$A_t$ tends to zero uniformly on $[0,S]$ by compactness of the
-trajectory segment and boundedness of $(F_N)$. Expanding
-$\|A_t+F_N+W_t\|_{\Hcal}^2$ gives
-\[
- \limsup_N\sup_{t\le S}\|A_t^{(N)}\|_{\Hcal}^2
- \le B_*^2+\xi^2.
-\]
-Choose $\sqrt{B_*^2+\xi^2}<b<B$. For $N\ge2B^2$ we have
-$q_N(B)\ge q:=e^{-B}/2$. Given any $0<\delta<B-b$, choose $S$
-so large that $q^{-1}\sqrt{2\Delta_S/\kappa}<\delta$ using
-Theorem~\ref{thm:resnet-conditional} for the ODE.
-For this fixed $S$, all sufficiently large $N$ satisfy
-$\sup_{t\le S}\|A_t^{(N)}\|_{\Hcal}\le b$ and
-$q^{-1}\sqrt{2\Delta_S^{(N)}/\kappa}<\delta$.
-The test \eqref{eq:resnet-local} thus prevents any exit after $S$.
-This proves the common bound $B$ and the rate for large $N$.
-
-By \eqref{eq:resnet-length} both tails have length at most $\delta$,
-so $\sup_{t\ge S}\|W_t\|_{\Hcal}\le\|W_S\|_{\Hcal}+2\delta$.
-Send $N$ to infinity and then $\delta$ to zero.
-Now \eqref{node:eq:finite-difference} holds on the entire half-line
-with a constant depending on $B$ alone for fixed dimension.
-This gives uniform endpoint convergence as well.
-
-By Theorem~\ref{thm:resnet-conditional}, $A_t$ has a strong limit
-as $t\to\infty$. Hence the whole ODE path has compact closure,
-so $\sup_{t\ge0}|\langle F_N,A_t\rangle_{\Hcal}|\to0$.
-Using the uniform update estimate in the same norm expansion gives
-\[
- \sup_{t\ge0}\left|\|A_t^{(N)}\|_{\Hcal}^2
-       -\|A_t\|_{\Hcal}^2-\|F_N\|_{\Hcal}^2\right|\longrightarrow0 .
-\]
-Taking the supremum of the squared norms and then the limit superior
-in $N$ proves \eqref{node:eq:deep-bound}.
-\end{proof}
+\paragraph{Transfer at zero and positive inertia.}
+We prove Theorem~\ref{node:thm:finite-transfer} in Appendix~\ref{app:rhb-entry}.
+The proof uses \eqref{node:eq:finite-difference} up to the
+time when the remaining length estimate takes over. At zero
+inertia its only other inputs are the partial product bounds
+and gradient-flow dissipation. In particular the transfer
+argument is deterministic and independent of the analysis
+of random starts.
 
 \subsection{Radial PL losses and the training clock}
 \label{node:sec:radial}
@@ -143,8 +103,9 @@ target:
  \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F}.
 \end{equation}
 Its gradient is a scalar multiple of the squared-loss gradient.
-Thus the two flows visit the same weights,
-which suffices to study boundedness. To compare the finite network
+At $\eta=0$ the two gradient flows therefore visit the same
+weights. At positive inertia this argument applies only to
+the first-order reference flow used for comparison. To compare the finite network
 and the ODE at the same training time, we also need bounds on
 the change of time along each path.
 
@@ -157,7 +118,7 @@ $T$ the unique minimizer, the relative speed satisfies
 Set $a(0):=\kappa$. At each depth, let
 $\widehat A_\tau$ denote the trajectory for squared loss, with
 $\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
-The trajectory for $\ell$ is $A_t=\widehat A_{\tau(t)}$,
+For $\eta=0$ the trajectory for $\ell$ is $A_t=\widehat A_{\tau(t)}$,
 where $\tau(t)$ is the inverse of
 \[
  t(\tau):=\int_0^\tau \frac{\dd v}{a(\widehat r_v)},\qquad
@@ -298,12 +259,12 @@ the two clock values. Its weight and predictor speeds there
 are bounded by $C r_\infty(v)$, so this costs $O(\delta)$.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
-Apply Lemma~\ref{node:lem:update-stability} with $\mathcal R=0$.
-Theorem~\ref{node:thm:finite-transfer} gives a common ball and
-exponential loss decay, hence uniform length bounds by
-\eqref{eq:resnet-length} and exponential gradient decay by smoothness.
-This proves \eqref{node:eq:finite-update} even for weak starts.
+\paragraph{Cell averages.}
+Appendix~\ref{app:rhb-error} proves Corollary~\ref{cor:rhb-error}
+by applying Lemma~\ref{node:lem:update-stability} to the inertial
+trajectory, with zero forcing at $\eta=0$.
+In this last case, the error is $O(\epsilon_N)$ under the local
+regularity or radial hypothesis.
 Cell averages have $\epsilon_N=1/N$, proving
 \eqref{node:eq:strong-transfer}. The full weight error
 is at most $\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.
@@ -312,7 +273,6 @@ term by $N^{-1}\|A_0'\|_{\Hcal}$. Left endpoint samples of $H^1$
 curves satisfy the same initial bound, hence $\epsilon_N=O(N^{-1})$
 and the same convergence order. These estimates include the
 trained limits by continuity.
-\end{proof}
 
 \begin{corollary}[Correlated initialization with layer noise]
 \label{node:cor:finite-random}
@@ -322,12 +282,14 @@ random matrices, independent of $A_0$, with finite second moment. Put
 \[
  A^{(N)}_{0,k}=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s+Z_k .
 \]
-Almost surely, \eqref{node:eq:deep-bound} holds with
-$\xi^2=\mathbb E\|Z_1\|_{\F}^2$, and the networks converge to exact
-fits at any common loss exponent $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\xi^2})$
-for all sufficiently large $N$.
+Use zero initial velocities when $\eta>0$. Almost surely
+\eqref{eq:rhb-joint-bound} holds with $\xi^2=\mathbb E\|Z_1\|_{\F}^2$.
+For any $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\xi^2})$
+the networks converge to exact fits with \eqref{node:eq:common-rate}
+for all sufficiently large $N$ and sufficiently small $\eta\ge0$.
 In particular the probability of exact fitting tends to one,
-also when new samples are drawn at each depth.
+also when new samples are drawn at each depth, for any deterministic
+sequence $\eta_N\to0$.
 \end{corollary}
 \begin{proof}
 Initialize each depth with the first $N$ terms of the same sequence.

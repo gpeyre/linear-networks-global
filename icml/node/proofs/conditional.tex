@@ -8,28 +8,23 @@ gradient at both ends of the network and requires only a
 margin on the full product. We then quantify the improvement
 available when adjacent factors are nearly balanced.
 
-\begin{proof}[Proof of Theorem~\ref{thm:resnet-conditional}]
+\paragraph{Endpoint derivative and the weight bound.}
+We prove the pointwise estimates used in
+Theorem~\ref{thm:resnet-conditional}. The energy argument for
+all inertias is in Appendix~\ref{app:rhb}.
 A perturbation $H$ changes the finite product by
 $N^{-1}\sum_{k=1}^N U_{>k}H_kU_{<k}$. The factor $N^{-1}$ is
 absorbed by the step-space inner product when taking the adjoint.
 At continuous depth, variation of constants gives
 $D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s$.
-This proves both update formulas and the energy identity
-\eqref{node:eq:training}. Both vector fields are locally Lipschitz.
-At finite depth this follows from the product rule and $L$-smoothness.
-In the ODE, on a ball of radius $M$ in $\Hcal$, each propagator has
-operator norm at most $e^M$. Variation of constants bounds the
-difference between propagators for $A$ and $\widetilde A$ on any
-depth interval by $e^{2M}\|A-\widetilde A\|_{\Hcal}$. Applying this
-to both factors of the adjoint and using $L$-smoothness gives the claim.
-For $t\ge u$ in the existence interval,
-\[
- \|A_t-A_u\|_{\Hcal}^2\le(t-u)\int_u^t\|\partial_v A_v\|_{\Hcal}^2\,\dd v
- \le(t-u)\Delta_0 .
-\]
-Thus at any finite maximal time the solution would have a strong
-limit from which it continues. This proves global existence without
-a bound on the weights.
+These derivatives give the force in \eqref{eq:rhb} and, at
+$\eta=0$, the gradient flow \eqref{node:eq:training}. The force
+is locally Lipschitz at every depth. At finite depth this follows
+from the product rule and $L$-smoothness. For the ODE on a ball
+of radius $M$ in $\Hcal$, each propagator has norm at most
+$e^M$. Variation of constants bounds the difference of propagators
+on any depth interval by $e^{2M}\|A-\widetilde A\|_{\Hcal}$.
+Apply this to both factors of the adjoint and use $L$-smoothness.
 
 Assume now $\|A\|_{\Hcal}\le B$ at a given time. For finite $N>B^2$,
 put $x_k=\|A_k\|_{\op}/N$. We have $\sum x_k\le B$ by
@@ -49,40 +44,25 @@ norms have product at most $\exp(\int_0^1\|A(s)\|_{\op}\,\dd s)$
 by Gronwall on the two disjoint intervals. This also shows that
 the ODE rate alone needs only a bound on this integral.
 
-Write $q$ for the relevant positive lower bound. On every interval
-where it holds, the speed $v_t=\|\partial_t A_t\|_{\Hcal}$ satisfies
-$v_t^2=-\partial_t\Delta_t\ge2\kappa q^2\Delta_t$. This proves
-\eqref{eq:resnet-rate} under the global path bound. Integrating
-$-\partial_t\sqrt{\Delta_t}\ge q\sqrt{\kappa/2}\,v_t$ up to any
-time $u\ge t$ in the interval gives
+\paragraph{First-order consequences.}
+At $\eta=0$, Lemma~\ref{lem:rhb-energy} with any constant lower
+bound $q>0$ on gradient transmission gives \eqref{eq:resnet-rate}
+for $q=q_N(B)$ and, on any interval where the bound holds,
 \begin{equation}\label{eq:resnet-length}
- \|A_u-A_t\|_{\Hcal}\le\int_t^u v_\tau\,\dd\tau
+ \|A_u-A_t\|_{\Hcal}\le\int_t^u\|\dot A_\tau\|_{\Hcal}\,\dd\tau
  \le q^{-1}\sqrt{2\Delta_t/\kappa}.
 \end{equation}
-At zero loss gap the gradient vanishes and the flow stops.
-Under the global bound, the weights therefore have a strong limit,
-optimal by continuity of the endpoint map. Starting the length
-estimate at any time $u$ satisfying \eqref{eq:resnet-local} rules out
-a first subsequent time at which the norm reaches $B$.
-\end{proof}
+In particular the trajectory cannot reach the sphere of radius
+$B$ after a time $u$ at which
+\begin{equation}\label{eq:resnet-local}
+ \|A_u\|_{\Hcal}+q_N(B)^{-1}\sqrt{2\Delta_u/\kappa}<B,\qquad B^2<N .
+\end{equation}
 
-\paragraph{A sharper small-loss test.}
-To prove \eqref{eq:resnet-budget}, set $a_t:=\|A_t\|_{\Hcal}$.
-On any interval with $a_t\le B$ and $N>B^2$, apply the pointwise
-gradient bound with $a_t$ in place of $B$. Almost everywhere,
-\[
- -\partial_t\sqrt{2\Delta_t/\kappa}
- \ge q_N(a_t)\|\partial_t A_t\|_{\Hcal}
- \ge q_N(a_t)\partial_t a_t .
-\]
-This holds also after the loss reaches its minimum because the
-flow then stops. Integrating gives
-$\int_{a_0}^{a_t}q_N(v)\,\dd v\le\sqrt{2\Delta_0/\kappa}$,
-which excludes a first hit of $B$ under \eqref{eq:resnet-budget}.
-At continuous depth this reads
-$e^{-a_t}\ge e^{-a_0}-\sqrt{2\Delta_0/\kappa}$, giving the stated
-rate whenever the right side is positive.
-At $a_0=0$ and $B=1$, the integral for $N\ge2$ is at least
+\paragraph{Identity initialization.}
+Theorem~\ref{thm:resnet-margin}(i), proved for every inertia in
+Appendix~\ref{app:rhb-budget}, integrates $q_N$ along the length.
+Here we evaluate the resulting first-order test \eqref{eq:resnet-budget}.
+Write $a_0=\|A_0\|_{\Hcal}$. At $a_0=0$ and $B=1$, the integral for $N\ge2$ is at least
 $\int_0^1 e^{-v}(1-v^2/2)\,\dd v=3/(2e)$ and
 $q_N(1)\ge1/(2e)$.
 
@@ -185,24 +165,12 @@ the commutator equation, including $F$ shifted by a constant
 scalar matrix. The first inequality is immediate.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:resnet-margin}]
-In fact it suffices that the margin hold on the trajectory.
-Take $a_t$ to be either the norm in Lemma~\ref{node:lem:two-sided}
-or the larger $\|A_t\|_{\Hcal}$. Both are $1$-Lipschitz in $A$.
-While $\Delta_t>0$, put $v_t=\|\dot A_t\|_{\Hcal}$.
-Then $(1+a_t)v_t\ge c\sqrt{2\kappa\Delta_t}$, hence
-\[
- \log\frac{1+a_t}{1+a_0}
- \le\int_0^t\frac{v_u}{1+a_u}\,\dd u
- \le\int_0^t\frac{-\dot\Delta_u}{c\sqrt{2\kappa\Delta_u}}\,\dd u
- =\frac{\sqrt{2/\kappa}}{c}(\sqrt{\Delta_0}-\sqrt{\Delta_t}).
-\]
-At zero gap training stops. With $M$ computed using the chosen
-$a_0$, the gradient bound now holds with $q=c/M$.
-The dissipation and length estimate \eqref{eq:resnet-length}
-give both assertions. This proof includes $N=1$ and needs no
-relation between the initial weight size and depth.
-\end{proof}
+In Theorem~\ref{thm:resnet-margin}(ii), the above estimate and
+the upper bounds on endpoint derivatives can equally use
+$a_t=(\int_0^1\|A_t(s)\|_{\op}^2\,\dd s)^{1/2}$ instead of
+the larger $\|A_t\|_{\Hcal}$. Both norms are $1$-Lipschitz
+in the training metric. Thus the same proof bounds $a_t$ by
+$B$ if the test uses $a=a_0$.
 
 \subsection{Comparison with the balanced product rate}
 
@@ -227,14 +195,14 @@ $P$ to \eqref{node:eq:balanced-endpoint} by Riemann summation
 \citep{Cohen2023}. The next argument allows unequal Gram matrices and
 does not require a simultaneous choice of singular frames.
 
-\begin{proof}[Proof of Proposition~\ref{prop:resnet-imbalance}]
-Fix a training time. By \eqref{eq:resnet-clock} and the product rule,
-$\dot U_{k+1}^{\top}U_{k+1}=U_k\dot U_k^\top$. Adding the transpose
-gives $\dot D_k=0$. In particular $h_N$ is known at initialization.
-
-\emph{Amplification along depth.}
-By monotonicity of the loss and \eqref{eq:resnet-floor},
-$\sigma_{\min}(P)\ge c$, so every square factor is invertible.
+\subsection{Pointwise amplification estimates}\label{app:amplifications}
+Fix any weights for which $\sigma_{\min}(P)\ge c$.
+Set $h_N=\sum_{j<N}\|D_j\|_{\op}$ at these weights. The estimates
+below are independent of the training equation. For gradient flow
+$\dot D_j=0$ by \eqref{eq:resnet-clock}, so $h_N$ equals its initial
+value. Appendix~\ref{app:rhb} bounds its change with inertia
+and completes the proof of Proposition~\ref{prop:resnet-imbalance}.
+All square factors are invertible.
 For any $x_0\ne0$, set $x_j:=U_jx_{j-1}$ and
 $w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Cauchy--Schwarz gives
 \[
@@ -296,8 +264,8 @@ costs $L_{k-1}$. Jensen's inequality now gives
 \]
 using $\sum_{k=1}^{N-1}K_{kj}=j(N-j)/2$.
 Bounding $j(N-j)\le N^2/4$ gives the second penalty.
-For either estimate apply PL and \eqref{eq:resnet-length}
-with $q^2=b^{N-1}e^{-p_N}$. If $Nh_N\to H$ then
+Both estimates bound the squared transmission factor from below
+by $b^{N-1}e^{-p_N}$ with the corresponding pointwise penalty. If $Nh_N\to H$ then
 $Nh_N/[4(b-h_N)]\to H/4$.
 
 \emph{Depth limit and a direct ODE estimate.}
@@ -311,7 +279,7 @@ uniformly by continuity of $A'_0$, as in the continuum
 moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
 Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(s)\|_{\op}\,\dd s$.
 
-For the ODE a direct argument retains the signs of the
+For the ODE, specialize first to gradient flow. A direct argument retains the signs of the
 eigenvalues of the depth law. Suppose $\mathcal C_{A_0}=C\,\mathrm d\mu$ for a finite
 positive measure $\mu$ and an integrable symmetric density $C$.
 Under \eqref{eq:resnet-floor}, the ODE loss exponent is at least
@@ -347,7 +315,6 @@ zero-mean scalar profile as in Proposition~\ref{node:prop:scalar-gauge}.
 This leaves the endpoint and backpropagation unchanged and makes
 the depth law a finite measure. Its eigenvalue spread is independent
 of the scalar profile.
-\end{proof}
 
 \paragraph{Gradient descent versus gradient flow.}
 For squared loss, \citet[Theorem~1]{AroraCohenGolowichHu2019}
@@ -358,7 +325,7 @@ individual Gram defects and on the Euclidean step size scale as
 $N^{-3}$. Taking a step of this order in their bound gives
 $O(N^3\log(\Delta_0/\varepsilon))$ steps to reach loss $\varepsilon$.
 Smooth residual profiles typically have defects of order $N^{-2}$.
-For flow, Theorem~\ref{thm:resnet-margin}
+For gradient flow, Theorem~\ref{thm:resnet-margin}
 needs no defect bound, and Proposition~\ref{prop:resnet-imbalance}
 exploits this scale to improve the exponent near balance. A discrete update
 introduces a quadratic correction in the step size, so the flow
@@ -370,17 +337,20 @@ $I_d+(e^z-1)\Pi$. On the active plane, forward and backward propagators
 multiply to $e^z$ and the residual equals $(e^z+1)I_2$. The
 control gradient is therefore $e^z(e^z+1)\Pi$ at every depth.
 For $N$ layers the two subproducts contain $N-1$ scalar factors
-and the corresponding equation is
-\[
- \dot z=-(1+z/N)^{N-1}\big((1+z/N)^N+1\big),\qquad z(0)=0 .
-\]
-Uniqueness therefore keeps the trajectory in this one-dimensional
-family.
-For $N\ge2$, $-N$ is an equilibrium, and the derivative is strictly
-negative on $(-N,0]$, so $z\downarrow-N$. For the ODE the derivative
-is negative at every finite $z$ and $z\downarrow-\infty$. In both
-cases two endpoint singular values vanish and the limiting squared
-loss is $1$. At finite depth the single choice $A_1=N(T-I_d)$, with
+so $a=1+z/N$ obeys the equation in Example~\ref{node:ex:collapse}.
+For $\eta>0$, start from rest. While $a>0$, the region
+$0<a\le1$, $0\le w\le4/N$ for $w=-\dot a/a$ is invariant:
+$\dot a=-wa$, $\dot w\ge0$ at $w=0$, and at the upper face
+$\eta^2\dot w\le16\eta^2/N^2-2/N\le0$. Also
+$a(t)\ge e^{-4t/N}$, excluding a finite hit of zero.
+At $\eta=0$ the same bounds follow from the first-order equation.
+A positive limit of $a$ would force $\dot a$ to approach a
+strictly negative constant, by the velocity equation. Thus
+$a\downarrow0$ and $z\downarrow-N$. The same argument for the
+ODE gives $z\downarrow-\infty$ at every inertia, since
+$e^z(e^z+1)$ stays strictly positive at every finite $z$.
+In either case two singular values vanish and the gap tends
+to one. At finite depth the single choice $A_1=N(T-I_d)$, with
 all other layers zero, realizes $T$. In the ODE take a constant
 generator with first block $\left(\begin{smallmatrix}0&-\pi\\\pi&0\end{smallmatrix}\right)$
 and zeros elsewhere. Training from zero stays in the family $z\Pi$ and hence

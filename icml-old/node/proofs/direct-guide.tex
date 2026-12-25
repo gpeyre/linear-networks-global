@@ -1,0 +1,64 @@
+\section{Roadmap for generic convergence}\label{node:sec:guide}
+
+To prove Theorem~\ref{node:thm:deviatoric-gaussian} it suffices
+to study the neural ODE ($N=\infty$). Theorem~\ref{node:thm:finite-transfer}
+then gives the result for all sufficiently large finite $N$.
+The analysis of collapse below concerns the ODE. We organize
+the argument by the rank of the limiting predictor. A first
+step, common to all dimensions, is to show that at least two
+directions must be lost on a failing trajectory. In dimension
+two we can then normalize by the determinant of the full
+predictor. In higher dimensions we must first identify the
+subspaces on which to carry out this normalization.
+
+\paragraph{Notation.}
+Use $\Hcal=L^2([0,1];\R^{d\times d})$ with Frobenius inner product
+integrated in depth. Set $P_A(b,a)=X_A(b)X_A(a)^{-1}$,
+$Q_A(s)=P_A(1,s)$, $\Phi(A)=X_A(1)$ and
+$\Fcal(A)=\ell(\Phi(A))$ with $\ell(P)=\|P-T\|_{\F}^2/2$.
+This squared-loss convention applies unless otherwise specified.
+In general $P_t=\Phi(A_t)$, $E_t=\nabla\ell(P_t)$ and
+$\Delta_t=\ell(P_t)-\ell(T)$.
+Throughout $T\in\GL^+(d)$ has singular values
+$0<\beta_1\le\cdots\le\beta_d$ in \emph{increasing} order.
+The symbol $\mathsf D A=(A+A^\top)/2-d^{-1}\tr(A)I_d$
+denotes the symmetric trace-free projection.
+Bounded variation means that the distributional depth derivative
+is a finite matrix-valued measure. Time derivatives refer to
+training unless a new clock is specified.
+
+\paragraph{Gaussian initial profiles.}
+A full-support Gaussian on $\Hcal$ has the form
+$A_0=m+\sum_{j\ge1}\sqrt{\lambda_j}\,g_j e_j$
+for a mean $m\in\Hcal$, an orthonormal basis, independent standard
+normal $g_j$ and positive summable $\lambda_j$. Each open $L^2$ ball then has positive probability.
+The proof uses conditional densities on finite-dimensional
+slices. Sample regularity enters separately through the conserved
+depth quantity.
+
+\paragraph{Stationary limits and total collapse.}
+Appendices~\ref{node:sec:direct} and~\ref{node:sec:convergence}
+give the endpoint estimates and the criterion for a set of
+initializations to have probability zero.
+Appendix~\ref{node:sec:gram} reduces the exclusion of corank one
+to a gradient inequality on the sphere.
+Appendix~\ref{node:sec:unrestricted} identifies the limiting
+losses for squared error, including targets with repeated
+singular values. Appendix~\ref{node:sec:collapse} proves that
+the basin of total collapse has probability zero for $C^2$
+monotone Gram losses. This completes the planar argument.
+
+\paragraph{Partial collapse.}
+For radial losses we use squared-loss time
+(Lemma~\ref{node:lem:radial}). The conserved depth law controls
+the predictor metric and selects the limiting rank
+(Appendix~\ref{node:sec:gram-geometry}).
+Appendices~\ref{node:sec:resolution-two} and~\ref{node:sec:gram-state}
+separate the vanishing directions and prove convergence of
+the normalized profiles. The limiting profile depends on the
+initialization. To handle this dependence,
+Appendices~\ref{node:sec:full-neighborhoods} and~\ref{node:sec:basin-cones}
+compare nearby trajectories in common coordinates and cover
+the exceptional starts by countably many preimages of Lipschitz
+graphs. Appendix~\ref{node:sec:completion} removes the regularity
+requirement on the trace and concludes the proof.

@@ -1,40 +1,69 @@
-\paragraph{Sampling a reference covariance.}
-\citet[Lemma~11]{MinTarmounVidalMallada2022} give a
-high-probability imbalance bound for independent Gaussian
-factors. We bound the width needed to retain a prescribed fraction
-of the exponent in \eqref{eq:shallow-main} for a reference
-covariance $\tSigma_0\succeq0$ of rank $r_0$, allowing correlations
-and rank deficiency. Draw independent copies
-$\xi_i$ of a subgaussian vector $\xi\in\R^m$ with
+\subsection{Sampling a Reference Covariance}
+
+We now choose the width and inertia before sampling the weights.
+For gradient flow it suffices to preserve the initial imbalance,
+as in the Gaussian estimates of
+\citet[Lemma~11]{MinTarmounVidalMallada2022}. With momentum,
+\eqref{eq:hb-test} also requires control of the initial loss.
+Both follow from the same relative covariance estimate.
+
+Fix a reference covariance $\tSigma_0\succeq0$ of rank $r_0$.
+Use independent columns $\tSigma_0^{1/2}\xi_i$ for $W_0$,
+where $\xi_i$ are copies of a subgaussian vector with
 $\mathbb E[\xi\xi^\top]=I_m$ and
 $\sup_{\|z\|=1}\|\langle z,\xi\rangle\|_{\psi_2}\le K$.
-Use $\tSigma_0^{1/2}\xi_i$ as column $i$ of $W_0$.
-
-\begin{proposition}[Transfer of the imbalance rate]
-\label{cor:finite-width}\label{thm:finite-width}
-Under Assumption~\ref{ass:loss}, let $g(\tSigma_0)>0$ and
-$\varepsilon,\delta\in(0,1)$. For a universal $C$, if
-\begin{equation}\label{eq:width}
- n\ge CK^4\varepsilon^{-2}(r_0+\log(2/\delta)),
+Put $b_u:=\|\tSuu_0\|_{\op}$, $b_v:=\|\tSvv_0\|_{\op}$,
+$d_\wedge:=\min(d_u,d_v)$ and
+$\widetilde\Delta_0:=\ell(\tSvu_0)-\ell_\star$.
+For $0<\varepsilon<1$ define
+\begin{equation}\label{eq:sample-inputs}
+ \begin{aligned}
+ \underline g&:=(1-\varepsilon)g(\tSigma_0),\\
+ \overline K&:=(1+\varepsilon)(b_u+b_v),\\
+ \overline\Delta&:=\left(\sqrt{\widetilde\Delta_0}
+       +\varepsilon\sqrt{Ld_\wedge b_u b_v/2}\right)^2 .
+ \end{aligned}
 \end{equation}
-then with probability at least $1-\delta$,
-$g(\Sigma_0)\ge(1-\varepsilon)g(\tSigma_0)$.
-Thus \eqref{eq:shallow-main} holds with this lower bound, and
-the factors converge to an optimal pair.
+
+\begin{proposition}[Width and inertia from a reference covariance]
+\label{cor:finite-width}\label{thm:finite-width}
+Under Assumption~\ref{ass:loss}, suppose $g(\tSigma_0)>0$.
+Start from rest when $\eta>0$. For $\delta\in(0,1)$ take
+\begin{equation}\label{eq:width}
+ n\ge CK^4\varepsilon^{-2}(r_0+\log(2/\delta))
+\end{equation}
+with a universal $C$. With probability at least $1-\delta$,
+simultaneously for all $\eta\ge0$ satisfying
+$2\eta^2\overline\Delta<\underline g$, the factors converge to
+an optimal pair and
+\[
+ \cE_t\le C_\eta\Delta_0 e^{-\lambda_\eta t}
+       \le C_\eta\overline\Delta e^{-\lambda_\eta t}.
+\]
+Here $C_\eta,\lambda_\eta$ are computed by \eqref{eq:hb-curvature}
+with $c_\eta=\underline g-2\eta^2\overline\Delta$,
+$K_0=\overline K$ and $\cE_0=\overline\Delta$.
 \end{proposition}
+
+At $\eta=0$ the prefactor is one and the exponent is
+$2\kappa(1-\varepsilon)g(\tSigma_0)$. For positive inertia
+the extra term in $\overline\Delta$ can restrict the admissible
+range. It vanishes if one factor starts at zero.
+It suffices to check $2\eta_{\max}^2\overline\Delta<\underline g$
+once to obtain the common exponent $\lambda_{\eta_{\max}}$
+on $[0,\eta_{\max}]$ with prefactor $7/4$.
+Corollary~\ref{cor:hb-sampled} treats nonzero initial velocities.
+
 \begin{proof}[Proof sketch]
-Write $\tSigma_0=Q\Lambda Q^\top$ on its range and put
-$z_i:=Q^\top\xi_i$. These $r_0$-dimensional vectors are isotropic
-and $K$-subgaussian. Under \eqref{eq:width}, concentration
-\citep{Vershynin2018} gives
-$n^{-1}\sum_i z_i z_i^\top\succeq(1-\varepsilon)I_{r_0}$
-with probability at least $1-\delta$. Conjugate by
-$Q\Lambda^{1/2}$ to obtain $\Sigma_0\succeq(1-\varepsilon)\tSigma_0$.
-For either sign, $\tSigma_0\succeq\pm aJ$ thus implies
-$\Sigma_0\succeq\pm(1-\varepsilon)aJ$. Sum the two margins and
-apply \eqref{eq:shallow-main}. Controlling the empirical prefactor
-$\Delta_0$ separately can require more samples
+Concentration on the range of $\tSigma_0$ gives
+$(1-\varepsilon)\tSigma_0\preceq\Sigma_0
+\preceq(1+\varepsilon)\tSigma_0$ \citep{Vershynin2018}.
+The two signs in \eqref{eq:margins} give $g(\Sigma_0)\ge\underline g$,
+and the upper bound gives $K_0\le\overline K$.
+The relative error bound also implies
+$\|S_0-\tSvu_0\|_{\op}\le\varepsilon\sqrt{b_u b_v}$.
+Smoothness gives $\Delta_0\le\overline\Delta$.
+The proof of Theorem~\ref{thm:hb-high} now uses these three
+bounds on one event independent of $\eta$
 (Appendix~\ref{app:sampling}).
 \end{proof}
-A small-step version holds for gradient descent on the two
-factors (Theorem~\ref{thm:gd}, Appendix~\ref{app:gd}).

@@ -1,8 +1,8 @@
 \section{The conserved law and endpoint metric}
 \label{node:sec:gram-geometry}
 
-For the rest of the analysis of partial collapse we work with
-squared loss. When some singular values vanish and others stay
+We study partial collapse for squared loss under gradient
+flow ($\eta=0$). When some singular values vanish and others stay
 positive, we need to compare the speeds of training in different
 singular directions. The operator governing these speeds depends
 on the entire depth profile. We use the conserved quantity
@@ -85,7 +85,7 @@ variation measure, using the Frobenius norm, and define
  D_0(s):=\int_{(0,1)}(\min(s,u)-su)\,\mathrm d\mu_0(u),
  \qquad \chi_0:=\max_sD_0(s)\le\frac14\mu_0((0,1)).
 \end{equation}
-For every training time and depth,
+For every gradient-flow training time and depth,
 \begin{equation}\label{node:eq:gram-distance}
  d_{\mathrm{aff}}\bigl(G_t(s),(P_t^\top P_t)^s\bigr)\le D_0(s).
 \end{equation}
@@ -102,7 +102,10 @@ characterization of one-dimensional $BV$. Conservation in
 Proposition~\ref{node:prop:depth-conservation} preserves this
 measure and its total variation.
 
-Fix a training time. Write $D=\operatorname{sym}A$.
+The rest of the proof is pointwise in training time. It
+therefore applies at positive inertia too, provided $\mu_0$ and
+$D_0$ are computed from the current depth law.
+Write $D=\operatorname{sym}A$.
 The fundamental solution $X$ is continuous and belongs to
 $H^1$, while $D$ is bounded and has finite variation.
 Thus $G'=2X^\top DX$ is a bounded $BV$ curve and $G$ is

@@ -1,0 +1,339 @@
+\section{Choice of the energy correction for two factors}
+\label{app:tightened-conditional-momentum}\label{app:momentum-details}
+
+The proof of Theorem~\ref{thm:momentum} uses a convenient choice
+of Lyapunov coefficients. For comparison with the numerical
+trajectories, we study how much the resulting exponent can be
+improved for the same bounds on the position spectrum. We keep
+track of the prefactor because it also enters the condition
+ensuring that the spectrum stays within those bounds.
+
+\begin{proposition}[Tightened conditional energy decay]
+\label{prop:tightened-conditional-momentum-pl}\label{prop:tightened}
+Under the loss and constant position bounds of Lemma~\ref{lem:conditional}
+on $[0,T]$, fix $\theta\in(0,1)$ and $\varepsilon>0$. With its constants
+$\mathfrak K,\mathfrak L,\rho$, set
+\begin{align}
+ q&:=\eta\varepsilon\sqrt{\mathfrak L/2},\label{eq:tightened-momentum-q-definition}\\
+ r_{\varepsilon,\theta}
+ &:=\min\{\varepsilon(1-\theta)\mathfrak K,\,
+          (2-\varepsilon(\eta^2\rho+1/(2\theta)))/\eta^2\},\label{eq:tightened-momentum-dissipation-definition}\\
+ \lambda_{\varepsilon,\theta}
+ &:=r_{\varepsilon,\theta}/(1+q).\label{eq:tightened-momentum-rate-definition}
+\end{align}
+If $q<1$ and $r_{\varepsilon,\theta}>0$, the corrected energy
+$\mathcal V_t:=\cE_t+\varepsilon\eta^2\dot\Delta_t$ satisfies, for $0\le t\le T$,
+\begin{align}
+ (1-q)\cE_t&\le\mathcal V_t\le(1+q)\cE_t,\label{eq:tightened-momentum-lyapunov-equivalence}\\
+ \mathcal V_t&\le\mathcal V_0e^{-\lambda_{\varepsilon,\theta}t},\label{eq:tightened-conditional-momentum-rate}\\
+ \ell(\Svu_t)-\ell_\star
+ &\le\cE_t\le\frac{\mathcal V_0}{1-q}e^{-\lambda_{\varepsilon,\theta}t}
+ \le\frac{1+q}{1-q}\cE_0e^{-\lambda_{\varepsilon,\theta}t}.\label{eq:tightened-conditional-momentum-loss-rate}
+\end{align}
+If $\dot\Delta_0=0$, the first energy prefactor is $\cE_0/(1-q)$.
+\end{proposition}
+
+\begin{proof}
+The force bounds \eqref{eq:conditional-force-bounds} give
+$\eta|\dot\Delta|\le\sqrt{2\mathfrak L\Delta\mathcal{K}}
+\le\sqrt{\mathfrak L/2}\,\cE$, proving the equivalence.
+For the derivative, use $\dot{\cE}=-2\mathcal{K}/\eta^2$,
+$\eta^2\ddot\Delta\le\rho\mathcal{K}-\mathcal N-\dot\Delta$, and Young's inequality:
+\begin{equation}\label{eq:tightened-momentum-parameterized-young}
+ |\dot\Delta|\le\sqrt{2\mathcal{K}\mathcal N}/\eta
+ \le\theta\mathcal N+\frac{\mathcal{K}}{2\theta\eta^2}.
+\end{equation}
+Since $\mathcal N\ge\mathfrak K\Delta$, this yields
+\[
+ \dot{\mathcal V}
+ \le-\varepsilon(1-\theta)\mathcal N
+     -[2-\varepsilon(\eta^2\rho+1/(2\theta))]\mathcal{K}/\eta^2
+ \le-r_{\varepsilon,\theta}\cE
+ \le-\lambda_{\varepsilon,\theta}\mathcal V.
+\]
+Integrate on $[0,T]$ and use the equivalence once more.
+\end{proof}
+
+\begin{proposition}[Optimal rate within the Lyapunov bounds]
+\label{prop:optimal-tightened-conditional-momentum-rate}
+Under Proposition~\ref{prop:tightened}, fix $\theta\in(0,1)$ and write
+\begin{equation}\label{eq:tightened-momentum-A-B-definition}
+ A_\theta:=(1-\theta)\mathfrak K,\qquad
+ B_\theta:=\eta^2\rho+1/(2\theta).
+\end{equation}
+The unique maximizing correction at fixed $\theta$ is admissible and gives
+\begin{align}
+ \varepsilon_\theta^\star&=\frac{2}{\eta^2 A_\theta+B_\theta},\label{eq:tightened-momentum-optimal-epsilon}\\
+ q_\theta^\star&:=\eta\varepsilon_\theta^\star\sqrt{\mathfrak L/2}<1,\label{eq:tightened-momentum-optimal-q}\\
+ \lambda_\theta&:=\frac{2 A_\theta}
+ {\eta^2 A_\theta+B_\theta+\eta\sqrt{2\mathfrak L}}.\label{eq:tightened-momentum-fixed-eta-rate}
+\end{align}
+The unique maximizer over $\theta$ and its rate are
+\begin{align}
+ \theta_\star&=\frac{1}
+ {1+\sqrt{1+2\eta^2\rho+2\eta\sqrt{2\mathfrak L}}}
+ \in(0,1/2),\label{eq:tightened-momentum-optimal-eta}\\
+ \lambda_{\mathrm{opt}}&:=\max_{0<\theta<1}\lambda_\theta
+ =\frac{2\mathfrak K}
+ {\eta^2\mathfrak K+\frac12
+ (1+\sqrt{1+2\eta^2\rho+2\eta\sqrt{2\mathfrak L}})^2}.\label{eq:tightened-momentum-optimal-rate}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+At fixed $\theta$, the rate is the minimum of
+$\varepsilon A_\theta/(1+\varepsilon\eta\sqrt{\mathfrak L/2})$ and
+$(2-\varepsilon B_\theta)/[\eta^2(1+\varepsilon\eta\sqrt{\mathfrak L/2})]$.
+The first is strictly increasing and the second strictly decreasing,
+so their intersection gives the unique optimum.
+It is admissible because
+$B_\theta>\eta^2\rho+1/2\ge\eta\sqrt{2\rho}
+\ge\eta\sqrt{2\mathfrak L}$, hence $q_\theta^\star<1$.
+
+For the remaining optimization, set
+$\widetilde\rho:=\eta^2\rho+\eta\sqrt{2\mathfrak L}$ and divide numerator
+and denominator of \eqref{eq:tightened-momentum-fixed-eta-rate} by $1-\theta$.
+Maximizing the rate is equivalent to minimizing
+$(\widetilde\rho+1/(2\theta))/(1-\theta)$.
+Its derivative has the sign of
+$\widetilde\rho\theta^2+\theta-1/2$, which increases strictly
+and vanishes only at \eqref{eq:tightened-momentum-optimal-eta}.
+The quotient there is
+$\tfrac12(1+\sqrt{1+2\widetilde\rho})^2$, proving the formula.
+\end{proof}
+
+The numerical figures use the simpler admissible choice
+\begin{equation}\label{eq:tightened-momentum-eta-approx}
+ \theta_{\mathrm{approx}}:=\frac{1}{1+\sqrt{1+2\eta^2\rho}}\in(0,1/2).
+\end{equation}
+It minimizes $B_\theta/A_\theta$ and thus optimizes dissipation
+before accounting for the equivalence factor $1+q_\theta^\star$.
+We retain this factor in the following bound.
+
+\begin{corollary}[Explicit rate used in the figures]
+\label{cor:explicit-tightened-conditional-momentum-rate}\label{cor:tightened-choices}
+Under Proposition~\ref{prop:tightened}, use
+$\theta_{\mathrm{approx}}$ from \eqref{eq:tightened-momentum-eta-approx} and set
+\begin{align}
+ A_{\mathrm{approx}}&:=(1-\theta_{\mathrm{approx}})\mathfrak K,&
+ B_{\mathrm{approx}}&:=\eta^2\rho+\frac{1}{2\theta_{\mathrm{approx}}},\label{eq:tightened-momentum-explicit-A-B}\\
+ \varepsilon_{\mathrm{approx}}&:=\frac{2}{\eta^2 A_{\mathrm{approx}}+B_{\mathrm{approx}}},&
+ q_{\mathrm{approx}}&:=\eta\varepsilon_{\mathrm{approx}}\sqrt{\mathfrak L/2}.\label{eq:tightened-momentum-explicit-epsilon-q}
+\end{align}
+These parameters are admissible. With
+$\mathcal V_0=\cE_0+\varepsilon_{\mathrm{approx}}\eta^2\dot\Delta_0$,
+\begin{align}
+ \lambda_{\mathrm{approx}}
+ &:=\frac{\varepsilon_{\mathrm{approx}}A_{\mathrm{approx}}}
+         {1+q_{\mathrm{approx}}},\label{eq:tightened-momentum-explicit-rate}\\
+ \ell(\Svu_t)-\ell_\star
+ &\le\cE_t\le\frac{\mathcal V_0}{1-q_{\mathrm{approx}}}
+       e^{-\lambda_{\mathrm{approx}}t},\qquad 0\le t\le T.\label{eq:tightened-momentum-explicit-loss-rate}
+\end{align}
+If $\dot\Delta_0=0$, the prefactor is $\cE_0/(1-q_{\mathrm{approx}})$.
+\end{corollary}
+
+\begin{proof}
+The fixed-$\theta$ optimum in
+Proposition~\ref{prop:optimal-tightened-conditional-momentum-rate}
+is admissible for every $\theta\in(0,1)$.
+Apply Proposition~\ref{prop:tightened} with $\theta=\theta_{\mathrm{approx}}$.
+\end{proof}
+
+Both choices give rigorous upper bounds on the energy. The
+optimization defining $\lambda_{\mathrm{opt}}$ is restricted to this family of
+Lyapunov estimates.
+
+\begin{corollary}[Global bootstrap with the correct prefactor]
+\label{cor:tightened-bootstrap}
+Under the loss and initialization hypotheses of Theorem~\ref{thm:momentum},
+choose a tube $a_\delta:=a_0e^{-2\delta}$, $b_\delta:=b_0e^{2\delta}$ and an admissible
+$(\varepsilon,\theta)$ for its constants. Put
+\[
+ \mathfrak C_0:=\frac{\cE_0+\varepsilon\eta^2\dot\Delta_0}{(1-q)\cE_0}.
+\]
+If $\cE_0>0$ and
+\begin{equation}\label{eq:tightened-bootstrap}
+ \frac2{\eta\lambda_{\varepsilon,\theta}}
+ \sqrt{\frac{2\mathfrak C_0\cE_0}{a_\delta}}<\delta,
+\end{equation}
+then the tube and \eqref{eq:tightened-conditional-momentum-loss-rate} hold globally.
+A sufficient condition using only initial position bounds and total
+energy replaces $\mathfrak C_0$ by $(1+q)/(1-q)$.
+\end{corollary}
+\begin{proof}
+Until the first exit from the spectral interval,
+$\int_0^t\norm D_{\op}\le\eta^{-1}\int_0^t\sqrt{2\cE_r/a_\delta}\,\dd r$.
+Proposition~\ref{prop:tightened} bounds this by the left side of
+\eqref{eq:tightened-bootstrap}. The strict first-exit proof of
+Theorem~\ref{thm:momentum} then applies unchanged. Initial positivity and
+the Lyapunov equivalence imply $1\le \mathfrak C_0\le(1+q)/(1-q)$.
+\end{proof}
+
+\paragraph{The role of the prefactor.}
+A faster conditional exponent must be accompanied by its own prefactor
+when testing the global deformation budget.
+The sharper state-dependent prefactor uses the initial loss derivative
+$\dot\Delta_0=\langle E_0,\Sigma^{qu}_0+\Sigma^{vp}_0\rangle$
+as well as total energy. In particular, zero predictor speed gives
+$\mathfrak C_0=1/(1-q)$. The parameter-only prefactor uses no extra initial derivative.
+Maximizing the conditional exponent alone need not minimize the global
+budget: the same choice of parameters also changes $q$ and hence the
+prefactor. Recompute the prefactor when testing the closed-form optimizer
+in \eqref{eq:tightened-bootstrap}.
+
+\paragraph{Numerical damping windows.}
+Writing $\mathfrak G_\delta(\eta):=\mathfrak S_\delta(\eta)-\delta$,
+Figure~\ref{fig:momentum-bootstrap-heatmap} shows the boundaries
+$\mathfrak G_\delta(\eta)=0$ for $1\le\sigma_{vu}\le10^3$, with $(d_u,d_v)=(3,2)$,
+$\kappa=L=1$, $\sigma_{qp}=1$, and $\ell(0)-\ell_\star=1$.
+Each interior point gives a pair $(\delta,\eta)$ for which
+Theorem~\ref{thm:momentum} guarantees spectral bounds and exponential energy decay.
+For fixed $\eta$ and initial data, a smaller admissible $\delta$ gives a
+tighter tube and faster rate.
+\begin{figure}[t]
+\centering
+\includegraphics[width=.56\linewidth]{momentum_bootstrap_heatmap_notebook.pdf}
+\caption{Certified damping windows for white initialization.
+The axes show damping $\gamma=1/\eta$ and deformation budget
+$s=\delta$. Each curve bounds the region
+$\mathfrak G_s(1/\gamma)<0$ for the indicated $\sigma_{vu}$.}
+\label{fig:momentum-bootstrap-heatmap}\label{fig:momentum-window}
+
+\end{figure}
+
+\FloatBarrier
+\section{Inverse damping and rates for large initial weights}
+\label{app:large-position-scale-certificate}\label{app:large-position-scale}
+\label{subsec:large-position-scale-certificate}
+
+For the white initialization in
+Corollary~\ref{cor:two-scale-white-window}, increasing $\sigma_{vu}$
+leaves the predictor at zero. Fixing the scale $\sigma_{qp}$ of
+$\eta\dot W_0$ keeps $\cE_0=\ell(0)-\ell_\star+m\sigma_{qp}^2/2$
+constant. We assume $\cE_0>0$ and study the rate at fixed $\eta$
+and the range of $\eta$ allowed by the spectral test.
+With $\mathfrak G_\delta(\eta):=\mathfrak S_\delta(\eta)-\delta$, set
+\[
+ \delta_{\mathrm{cert}}(\eta)
+ :=\inf\{\delta>0:\mathfrak G_\delta(\eta)<0\}.
+\]
+Whenever the set is nonempty, define
+$\lambda_{\mathrm{cert}}(\eta):=
+\lambda_{\delta_{\mathrm{cert}}(\eta)}(\eta)$ by continuity.
+Since the rate decreases with $\delta$, this is the supremum of
+the certified rates. The lower endpoint in inverse damping is
+\[
+ \eta^{\mathrm{cert}}_{\min}(\sigma_{vu})
+ :=\inf\{\eta>0:\delta_{\mathrm{cert}}(\eta)<\infty\}.
+\]
+The lower cutoff comes from bounding the speed by
+$\sqrt{2\cE_t}/\eta$ in the spectral argument.
+The imbalance estimate in Theorem~\ref{thm:hb-velocity} avoids
+this loss and applies down to arbitrarily small $\eta$ when
+the effective imbalance is positive and $\cE_0$ stays bounded.
+
+\paragraph{Explicit interval and feasibility.}
+For a fixed deformation budget $\delta>0$, set
+\begin{equation}\label{eq:window}
+ c_\delta:=\frac{\delta\kappa a_\delta^{3/2}}{4\sqrt{3\cE_0/2}}.
+\end{equation}
+The spectral test is equivalent to
+$\rho_\delta\eta^2-c_\delta\eta+2<0$. Thus $c_\delta^2>8\rho_\delta$
+is necessary and sufficient for a nonempty interval, given by
+\begin{equation}\label{eq:window-roots}
+ \frac{c_\delta-\sqrt{c_\delta^2-8\rho_\delta}}{2\rho_\delta}<\eta<
+ \frac{c_\delta+\sqrt{c_\delta^2-8\rho_\delta}}{2\rho_\delta}.
+\end{equation}
+
+\paragraph{Optimizing feasibility.}
+To decide whether any budget admits a value of $\eta$, maximize
+\begin{equation}\label{eq:budget}
+ \frac{c_\delta^2}{8\rho_\delta}
+ =\frac{\delta^2\kappa^2a_0^3e^{-6\delta}}
+ {192\cE_0(4b_0Le^{2\delta}+2\sqrt{2L\cE_0})}.
+\end{equation}
+Its unique maximizer $\delta_{\rm feas}$ belongs to $(1/4,1/3)$ and satisfies
+\begin{equation}\label{eq:best-budget}
+ \frac1{\delta_{\rm feas}}
+ =3+\frac{4b_0Le^{2\delta_{\rm feas}}}
+ {4b_0Le^{2\delta_{\rm feas}}+2\sqrt{2L\cE_0}}.
+\end{equation}
+For a proof, write the denominator term as $Ae^{2\delta}+B$, with $A,B>0$.
+The logarithmic derivative is $2/\delta-6-2Ae^{2\delta}/(Ae^{2\delta}+B)$, and its
+derivative is $-2/\delta^2-4ABe^{2\delta}/(Ae^{2\delta}+B)^2<0$.
+It changes sign between $1/4$ and $1/3$. The resulting scalar equation
+is explicit and uniquely solvable; no trajectory has to be computed.
+The budget that maximizes this ratio need not minimize the lower
+endpoint or maximize the decay exponent.
+
+\paragraph{Asymptotic certificate bounds.}
+The next estimate distinguishes the rate at fixed inverse damping
+from the rate near the lower endpoint of the interval.
+\begin{proposition}[Large initial weights]
+\label{prop:large-position-scale-certificate}\label{prop:large-position}
+For the white initialization above, write $\sigma:=\sigma_{vu}$ and
+$D:=\sqrt{3\cE_0/2}$. As $\sigma\to\infty$, for fixed $\eta>0$,
+\begin{align*}
+ \delta_{\mathrm{cert}}(\eta)
+ &=\frac{16L\eta D}{\kappa\sigma}+O(\sigma^{-2}),\\
+ \lambda_{\mathrm{cert}}(\eta)
+ &=\frac{\kappa}{4L\eta^2}-\frac{16D}{\eta\sigma}
+ +O(\sigma^{-2}).
+\end{align*}
+The lower endpoint satisfies
+\[
+ \eta^{\mathrm{cert}}_{\min}(\sigma)
+ =\frac{24eD}{\kappa\sigma^3}(1+o(1)).
+\]
+For feasible pairs with $\eta/\eta^{\mathrm{cert}}_{\min}(\sigma)\to1$,
+we have $\delta\to1/3$ and
+$\lambda_\delta(\eta)\sim\kappa\sigma^2 e^{-2/3}/2$.
+\end{proposition}
+
+\begin{proof}
+Substituting $a_\delta=\sigma^2e^{-2\delta}$ and
+$\rho_\delta=4L\sigma^2e^{2\delta}+2\sqrt{2L\cE_0}$ into
+\eqref{eq:certificate} gives
+\[
+ \mathfrak S_\delta(\eta)=
+ \frac{4D e^{3\delta}}{\kappa\sigma^3}
+ \left(\frac2\eta+\eta\rho_\delta\right).
+\]
+For fixed $\eta>0$ this is
+$16L\eta D e^{5\delta}/(\kappa\sigma)+O(\sigma^{-3})$
+uniformly on bounded budget intervals. The gap is positive at
+$\delta=0$ and negative at $\delta=32L\eta D/(\kappa\sigma)$
+for large $\sigma$. Hence its first feasible boundary is a root
+of order $O(\sigma^{-1})$. Substituting this bound into the
+root equation gives the first expansion. The second follows from
+$\lambda_\delta(\eta)=\kappa e^{-4\delta}/(4L\eta^2)+O(\sigma^{-2})$.
+
+For the lower endpoint, dropping the positive $\eta\rho_\delta$
+term shows that every feasible pair satisfies
+\[
+ \eta>\frac{8D}{\kappa\sigma^3\delta e^{-3\delta}}
+ \ge\frac{24eD}{\kappa\sigma^3}.
+\]
+At $\delta=1/3$, taking $\eta=(1+\epsilon)24eD/(\kappa\sigma^3)$
+for any fixed $\epsilon>0$ gives $\eta^2\rho_\delta=O(\sigma^{-4})$,
+so the pair is feasible for large $\sigma$. This proves the claimed
+equivalent. Near equality forces $\delta\to1/3$ by the strict maximum
+of $\delta e^{-3\delta}$, and then $\eta^2\rho_\delta\to0$ gives
+the stated rate.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=.94\linewidth]{momentum_bootstrap_lambda_multi_sigma.pdf}
+\caption{Certified rates in physical time,
+$\lambda^\star(\gamma)=\lambda_{\mathrm{cert}}(1/\gamma)/\gamma$,
+with the parameters of Figure~\ref{fig:momentum-bootstrap-heatmap}.
+Solid curves use a grid of budgets. The dotted line is the
+large-$\sigma_{vu}$ limit $\kappa\gamma/(4L)$. Circles mark the
+largest feasible damping on the grid and its rate; crosses give
+their asymptotic values from Proposition~\ref{prop:large-position}.}
+\label{fig:momentum-bootstrap-lambda-multi-sigma}\label{fig:momentum-boundary}
+\end{figure}
+
+\FloatBarrier
