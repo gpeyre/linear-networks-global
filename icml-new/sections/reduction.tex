@@ -1,0 +1,204 @@
+\section{Deterministic Reduction to Neural ODE Gradient Flow}
+\label{sec:reduction}
+
+We first prove the estimates of Theorem~\ref{thm:main} for
+any fixed initial profile whose reference flow is bounded.
+A single observation of the predictor can certify this condition
+(Proposition~\ref{prop:margin}). Proposition~\ref{prop:transfer}
+then transfers convergence to finite depth and positive inertia.
+Both arguments apply to arbitrary $L^2$ profiles.
+
+\subsection{Bounded Weights and Exact Fitting}
+
+The key estimate relates the weight gradient to the prediction
+error $E_t=P_t-T$. At a fixed time, put $X=X_A$ and
+$Q(s)=P X(s)^{-1}$. A perturbation at depth $s$ acts on
+the input through $X(s)$ and on the output through $Q(s)$.
+Variation of constants gives
+\begin{equation}\label{eq:adjoint}
+ \dot A=-G_A E,\qquad
+ (G_A E)(s):=Q(s)^\top E X(s)^\top ,
+\end{equation}
+where $G_A=D\Phi(A)^*$. In particular $G_A$ is injective.
+If $\|A\|_{\Hcal}\le B$, Gronwall on $[0,s]$ and $[s,1]$
+bounds $\|Q(s)^{-1}\|_{\op}\|X(s)^{-1}\|_{\op}$ by $e^B$.
+The same estimate holds for the forward matrices, so
+\[
+ e^{-B}\|E\|_{\F}\le\|G_A E\|_{\Hcal}\le e^B\|E\|_{\F}.
+\]
+
+\begin{proposition}[A finite-time test for convergence]
+\label{prop:margin}
+For any $A_0\in\Hcal$, the reference flow satisfies
+\begin{equation}\label{eq:hitting}
+ B_*<\infty
+ \iff \exists\,t:\ \|P_t-T\|_{\F}<\sigma_{\min}(T).
+\end{equation}
+In this case $\Delta_t\le\Delta_0\exp(-2e^{-2B_*}t)$ and
+the weights converge in $\Hcal$.
+\end{proposition}
+\begin{proof}
+For a bounded path, \eqref{eq:energy} and \eqref{eq:adjoint}
+give $-\dot\Delta\ge2e^{-2B_*}\Delta$. Thus the error tends
+to zero and $\|\dot A\|_{\Hcal}\le e^{B_*}\sqrt{2\Delta}$ is
+integrable.
+
+Conversely, suppose the test holds at $u$. By loss monotonicity,
+$\sigma_{\min}(P_t)\ge c:=\sigma_{\min}(T)-\|E_u\|_{\F}>0$
+for $t\ge u$. Put $F=G_A E$. Then
+$F'=FA^\top-A^\top F$ in depth, and $F(0)=P^\top E$,
+$F(1)=EP^\top$. Integrating by parts gives
+\[
+ 2c\|E\|_{\F}\le\|F(0)\|_{\F}+\|F(1)\|_{\F}
+ \le 2(1+\|A\|_{\Hcal})\|F\|_{\Hcal}.
+\]
+Here the upper bound follows by writing $F(0)$ and $F(1)$
+as the mean of $F$ plus the integrals of $(s-1)F'$ and
+$sF'$, respectively. Since $-\partial_t\|E\|_{\F}=
+\|F\|_{\Hcal}^2/\|E\|_{\F}$ until exact fitting,
+\[
+ c\,\partial_t\log(1+\|A\|_{\Hcal})
+ \le -\partial_t\|E\|_{\F}.
+\]
+Up to time $u$ the length is at most $\sqrt{u\Delta_0}$
+by \eqref{eq:energy}. Integration after $u$ gives
+\begin{equation}\label{eq:finite-certificate}
+ 1+B_*\le
+ (1+\|A_0\|_{\Hcal}+\sqrt{u\Delta_0})\,e^{\|E_u\|_{\F}/c}.
+\end{equation}
+\end{proof}
+
+The margin in \eqref{eq:hitting} need only hold once, however
+late in training. In particular the successful initial profiles
+form an open set by continuous dependence at fixed time.
+
+\subsection{Finite Depth and Momentum}
+
+A direct comparison of weight trajectories by Gronwall would
+give an error growing exponentially in time. We instead compare
+the predictions first. Their difference satisfies a damped
+equation in which the error due to different weights is
+multiplied by the decaying reference residual.
+
+\begin{proposition}[Uniform transfer]\label{prop:transfer}
+Let $A_0\in\Hcal$ have $B_*<\infty$. Initialize by cell
+averages and, for positive inertia, zero velocity. Then for
+any $0<\lambda<2e^{-2B_*}$ and all sufficiently large $N$
+and small $\eta\ge0$, the weights converge to a finite limit
+with predictor $T$ and \eqref{eq:main-rate}--\eqref{eq:main-error}
+hold. With $Y=A^{(N,\eta)}$,
+\begin{equation}\label{eq:l1}
+ \int_0^\infty e^{\lambda t/2}\|\dot Y_t-\dot A_t\|_{\Hcal}\,\dd t
+ \le C(N^{-1}+\eta^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $\omega=\lambda/2$. Choose $B>B_*$ and $m$ such
+that $\omega<m<e^{-2B}$. Work until $Y$ exits the ball
+of radius $B$. Constants below are independent of the time
+horizon $S$ before exit, large depth and small inertia.
+
+\emph{The two predictors.}
+Write $G=G_A$, $G_N=D\Phi_N(Y)^*$, $E_N=\Phi_N(Y)-T$ and
+\[
+ D=E_N-E,\qquad W=(Y-Y_0)-(A-A_0).
+\]
+Omitting norm subscripts, we have on the ball
+\begin{equation}\label{eq:mesh}
+ \|G_N-G\|+\|D\|\le C(N^{-1}+\|W\|).
+\end{equation}
+Indeed, cell averaging matches the first-order term of
+each ODE step. The local remainders sum to at most
+$C\sum_k(\int_{\mathrm{cell}\ k}\|A\|)^2\le CB^2/N$.
+The cell averages of $Y-A$ are those of $W$, so telescoping
+the forward and backward products gives the first estimate
+(Lemma~\ref{node:lem:mesh-consistency}). Also
+$G_N^*G_N\succeq mI$ for large $N$: the product of the
+minimum singular values outside any one layer is at least
+$e^{-B}(1-B^2/N)$
+(Appendix~\ref{app:resnets}). At infinite depth both
+bounds follow directly from the propagator estimates.
+
+\emph{The cost of inertia.}
+Set $F_N=G_NE_N$ and $\mathcal R=\dot Y+F_N$. The chain
+rule gives
+\[
+ \dot E_N=-G_N^*G_NE_N+G_N^*\mathcal R .
+\]
+Put $I(f)=\int_0^S e^{\omega t}\|f_t\|\,\dd t$ and
+$h=m-\omega>0$. Integrating the norm inequality gives
+\begin{equation}\label{eq:weighted-residual}
+ e^{\omega S}\|E_N(S)\|+hI(E_N)
+ \le \|E_N(0)\|+e^B I(\mathcal R).
+\end{equation}
+At $\eta=0$ the last term vanishes. Otherwise
+$\eta^2\dot{\mathcal R}+\mathcal R=\eta^2\dot F_N$ and
+$\mathcal R_0=F_N(0)$. The kernel
+$\eta^{-2}e^{-t/\eta^2}$ has weighted integral at most two
+for $\omega\eta^2\le1/2$. Apply it first to the velocity
+equation, then to the equation for $\mathcal R$, using the
+uniform force Lipschitz bound \eqref{eq:rhb-ball-curvature}:
+\[
+ I(\dot Y)\le 2e^B I(E_N),\quad
+ I(\mathcal R)\le C\eta^2(\|E_N(0)\|+I(\dot Y)).
+\]
+For small $\eta$, \eqref{eq:weighted-residual} absorbs the
+term $C\eta^2 I(E_N)$. Hence $I(\mathcal R)\le
+C\eta^2\|E_N(0)\|$. Substitution and squaring prove
+\eqref{eq:main-rate} up to exit.
+
+\emph{Accumulation over training.}
+Subtracting the reference equation gives
+\[
+ \dot D=-G_N^*G_ND-(G_N^*G_N-G^*G)E+G_N^*\mathcal R .
+\]
+The same estimate as in \eqref{eq:weighted-residual} applies
+to $D$ with a right side bounded by
+\[
+ C\left(N^{-1}+\eta^2+I(\|W\|E)\right).
+\]
+Here we used \eqref{eq:mesh}, $W_0=0$ and $I(E)\le
+\|E_0\|/(e^{-2B_*}-\omega)$. Since
+$\dot W=-G_ND-(G_N-G)E+\mathcal R$, the same bound holds
+for $I(\dot W)$. Thus $Z(S):=e^{\omega S}\|D_S\|+I(\dot W)$
+satisfies
+\[
+ Z(S)\le C\left(N^{-1}+\eta^2+
+ \int_0^S Z(t)e^{\omega t}\|E_t\|\,\dd t\right).
+\]
+Gronwall now gives $Z(S)\le C'(N^{-1}+\eta^2)$
+\emph{independently of $S$} because the coefficient of
+$Z(t)$ is integrable. As $Y$ is the cell average of $A+W$,
+$\|Y_S\|\le B_*+Z(S)$. The estimate therefore precludes
+exit for large $N$ and small $\eta$. This proves
+\eqref{eq:l1} and \eqref{eq:main-error}. Both paths have
+finite length and their limiting predictors equal $T$.
+\end{proof}
+
+A finite run passing \eqref{eq:hitting} suffices to compute
+a conservative depth and inertia range: insert
+\eqref{eq:finite-certificate} into Appendix~\ref{app:explicit}.
+For the smooth profiles in \eqref{eq:series}, the cell-average
+error is $O(1/N)$. Hence \eqref{eq:l1} gives uniform weight
+error $O(N^{-1}+\eta^2)$, including at the trained limits.
+Neither term in the predictor bound can in general be improved
+(Appendix~\ref{app:rhb-error}).
+
+\paragraph{Stability under finite sampling.}
+Suppose the finite initialization differs from the cell
+averages by $\xi_N$ in $\Hcal$ norm, with $\xi_N\to0$.
+In \eqref{eq:mesh} the term $N^{-1}$ becomes $N^{-1}+\xi_N$
+by the Lipschitz bound, and the exit argument uses
+$\|Y_S\|\le B_*+\xi_N+Z(S)$. The proof is otherwise unchanged:
+\eqref{eq:main-rate} still holds, with an additional
+$C\xi_N$ in the error coefficient of \eqref{eq:main-error}.
+For \eqref{eq:finite-sampling} the mean value theorem gives
+\[
+ \xi_N\le \frac{\|A_0'\|_\infty}{N}
+   +\varepsilon 2^{-J_N/2}\sum_{j\ge0}2^{-j/2}\|Z_j\|_{\F}.
+\]
+The sum has finite expectation. Thus any $J_N\to\infty$
+suffices for convergence, and the stated choice retains
+the $O(N^{-1})$ depth error. It remains to show that the
+reference flow is bounded for almost every draw.

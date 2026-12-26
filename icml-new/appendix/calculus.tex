@@ -1,0 +1,207 @@
+\subsection{Reachability and critical points}\label{node:sec:direct}
+The map $\Phi$ is smooth on $\Hcal$: the term of degree $j$
+in the iterated integral for $X_A(1)$ has operator norm at
+most $\|A\|_{L^1}^j/j!$. The derivative from
+Appendix~\ref{app:resnets} satisfies
+\begin{equation}\label{node:eq:gradient}
+ D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s,\qquad
+ \Gcal_A(E)(s)=Q_A(s)^\top E X_A(s)^\top .
+\end{equation}
+For a prescribed matrix $Y$, the bounded field
+$H(s)=Q_A(s)^{-1}Y X_A(s)^{-1}$ realizes $D\Phi(A)[H]=Y$.
+Hence every finite critical point is optimal under PL.
+However, the derivative can degenerate along an unbounded
+path. For later use put
+\[
+ B(A)=\int_0^1\|A(s)\|_{\op}\,\dd s,\qquad
+ R(A)=\left(\int_0^1\|A(s)\|_{\op}^2\,\dd s\right)^{1/2},
+ \qquad B(A)\le R(A)\le\|A\|_{\Hcal}.
+\]
+Applying Gronwall to the two propagators and their inverses
+on complementary intervals as in Appendix~\ref{app:resnets} gives
+\begin{equation}\label{node:eq:basic-adjoint-bound}
+ e^{-B(A)}\|E\|_{\F}\le\|\Gcal_A(E)\|_{\Hcal}\le e^{B(A)}\|E\|_{\F}.
+\end{equation}
+
+\begin{remark}[Reachable endpoints]\label{node:rem:reach}
+Liouville's formula gives
+$\det\Phi(A)=\exp(\int_0^1\tr A(s)\,\dd s)>0$.
+Conversely, write a target as $T=OH$ in polar form, with
+$O\in\SO(d)$ and $H$ positive definite. Choose a skew-symmetric
+$K$ such that $e^K=O$. The path $X(s)=e^{sK}H^s$ is realized by
+the smooth control $A=X'X^{-1}$ and has endpoint $T$.
+Thus the reachable set is exactly $\GL^+(d)$.
+\end{remark}
+
+An orientation-reversing target is separated from this set by
+its smallest singular value. A singular target can be approached,
+but any such approximation has
+$\int\tr A=\log\det\Phi(A)\to-\infty$, and hence unbounded
+control norm. The target restriction in the theorem excludes
+these obstructions to a finite exact fit.
+
+\subsection{One real dimension}
+
+In one dimension only the depth average is trained.
+The remaining part of the initial velocity leaves an explicit
+shift in the limiting weights.
+
+\begin{proposition}[Scalar convergence at every inertia]\label{node:prop:scalar-hb}
+In the scalar ODE take a smooth radial PL loss with unique
+minimizer $T>0$. For every $A_0\in L^2$, every $\eta\ge0$ and
+any $V_0\in L^2$ if $\eta>0$, the weights converge exponentially
+to an exact fit. With $\bar H:=\int_0^1 H(s)\,\dd s$ and $p_t:=\exp(\bar A_t)$,
+\[
+ A_\infty=A_0+\log(T/p_0)+\eta^2(V_0-\bar V_0),\qquad
+ p_t\ge\min(p_0,T)\exp(-\eta\sqrt{2\cE_0}).
+\]
+For fixed initial fields the rates are uniform on each
+$[0,\eta_{\max}]$, also for all sufficiently deep networks
+initialized by cell averages.
+\end{proposition}
+\begin{proof}
+Write $z_t=\bar A_t=\log p_t$. The gradient is constant in depth, so
+\[
+ \eta^2\ddot z+\dot z=-p\,\ell'(p),\qquad
+ A_t-z_t=A_0-\bar A_0+\eta^2 k_\eta(t)(V_0-\bar V_0)
+\]
+with $k_\eta$ from \eqref{eq:rhb-kernel}. On any interval where
+$z<\log T$, the right side of the first equation is positive by
+\eqref{node:eq:radial-clock}. At zero inertia $z$ increases there.
+For $\eta>0$, starting at the left endpoint $u$ of that interval,
+$\dot z_t\ge e^{-(t-u)/\eta^2}\dot z_u$. Thus the total drop below
+$z_u$ is at most $\eta^2|\dot z_u|\le\eta\sqrt{2\cE_0}$.
+This proves the lower bound. The upper bound
+$p_t\le T+\sqrt{2\cE_0/\kappa}$ follows from the quadratic growth
+in Lemma~\ref{node:lem:radial}. Hence $A$ stays bounded, uniformly
+on each indicated interval of inertias. Apply
+Theorem~\ref{thm:resnet-conditional} and pass to the limit in
+the centered equation. For cell averages,
+Lemma~\ref{lem:rhb-entry} at each $\bar\eta\in[0,\eta_{\max}]$
+and a finite subcover give a common ball at all sufficiently
+large depths. Increase the depth threshold beyond twice the
+squared radius to obtain a common rate.
+\end{proof}
+
+For squared loss and $\eta=0$ the scalar equation is simply
+$\dot p=-p^2(p-T)$. Hence $p$ stays between $p_0$ and $T$,
+$\Delta_t\le\Delta_0 e^{-2\min(p_0,T)^2t}$, and $A_\infty$
+is the orthogonal projection of $A_0$ onto the hyperplane
+$\bar A=\log T$.
+
+\subsection{Conditional densities on finite-dimensional slices}\label{node:sec:slicing}
+
+In the proofs below, exceptional trajectories will be confined
+locally to graphs of positive codimension. To show that such
+graphs have probability zero, we condition on all but finitely
+many directions and use absolute continuity in the remaining
+ones. For a law on a separable Hilbert space $\mathscr X$ we
+use the following assumption:
+\begin{equation}\label{node:eq:slice-law}
+ \begin{gathered}
+ V_1\subset V_2\subset\cdots\text{ are finite dimensional},
+ \qquad \overline{\bigcup_n V_n}=\mathscr X,\\
+ \operatorname{Law}(\pi_{V_n}A_0\mid\pi_{V_n^\perp}A_0)
+ \ll \text{Lebesgue measure on } V_n
+ \quad\text{almost surely for each } n .
+ \end{gathered}
+\end{equation}
+Here the $V_n$ are deterministic and $\pi$ denotes orthogonal
+projection. For a full-support Gaussian use the first $n$
+covariance eigenvectors. Independent coefficients with densities
+in any orthonormal basis also work, provided the series converges
+in $\mathscr X$. Full support is not required in the latter example.
+
+\begin{lemma}[Transverse graphs are null]\label{node:lem:gaussian-cone}
+Let $\mathscr U\ne\{0\}$ be finite dimensional, $\mathscr Z$ a
+separable Hilbert space, and $\Gamma\subset\mathscr U\oplus\mathscr Z$
+a set satisfying
+\begin{equation}\label{node:eq:cone-exclusion}
+ \norm{u_1-u_2}\le\norm{z_1-z_2}
+ \quad\text{for all }(u_i,z_i)\in\Gamma.
+\end{equation}
+Let $\Psi:\mathcal O\to\mathscr U\oplus\mathscr Z$ be $C^1$ on an
+open subset of $\mathscr X$. Suppose that at every
+$x\in\Psi^{-1}(\Gamma)$ some $h\in\mathscr X$ satisfies
+\begin{equation}\label{node:eq:cone-transversality}
+ \norm{\pi_{\mathscr U}D\Psi(x)h}>
+ \norm{\pi_{\mathscr Z}D\Psi(x)h}.
+\end{equation}
+Then $\Psi^{-1}(\Gamma)$ has zero outer measure for every law
+satisfying \eqref{node:eq:slice-law}. This includes positive finite-codimension
+$C^1$ submanifolds and local diffeomorphic preimages of Lipschitz
+graphs, after rescaling the $z$ coordinate if necessary.
+\end{lemma}
+\begin{proof}
+By density and strictness, choose $h\in V_n$ for some $n$.
+On a small ball about $x$, $D\Psi(y)h$ stays in a convex ball
+contained in the strict cone $\{\norm u>\norm z\}$.
+Integrating on any line parallel to $h$ shows that the image
+of a nonzero chord lies in this cone. Thus each line meets
+$\Psi^{-1}(\overline\Gamma)$ in the ball at most once, since
+\eqref{node:eq:cone-exclusion} passes to the closure.
+Each affine $V_n$-slice of this Borel set is Lebesgue-null by
+Fubini. Apply \eqref{node:eq:slice-law} and take a countable subcover
+by separability. For submersions the strict direction exists
+by lifting $(u,0)$ with $u\ne0$.
+\end{proof}
+
+This is a local form of the finite-codimension slicing principle
+of~\citet{Zajicek}. In particular the image of the initialization
+law under a nonlinear state map need not have a density.
+
+\subsection{A common trapping criterion}
+\label{node:sec:relative-trapping}
+
+Both kinds of collapse lead to a finite-dimensional saddle
+coupled to an infinite-dimensional profile. We use a single
+cone test. For total collapse the leading linear operator is
+fixed and a Lipschitz error estimate suffices. For partial
+collapse its positive mobility can grow without bound.
+
+\begin{lemma}[Trapping with a variable mobility]
+\label{node:thm:relative-mobility-graph}
+Let $J=\diag(I_p,-I_n)$ with $p>0$ and use the product norm
+on $\R^{p+n}\oplus\mathscr Z$, where $\mathscr Z$ is Hilbert.
+Consider a time-dependent field $F$ on convex domains of
+uniformly bounded diameter. Suppose for some $m>0$ that
+\[
+ F(x,z)=(MJx,0)+R(x,z),\qquad M=M^*\succeq mI,\qquad
+ \operatorname{Lip}(R)\le m/8
+\]
+with $M$ independent of the state. Alternatively, suppose $F$
+is $C^1$ in space with
+\[
+ DF=\begin{pmatrix}MJ&0\\0&0\end{pmatrix}
+       +\binom{R_x}{R_z},\qquad
+ M=M^*\succeq mI,\quad
+ \|M^{-1/2}R_x\|\le\sqrt m/8,\quad \|R_z\|\le m/8 .
+\]
+In this second case $M$ can also depend on the state, with
+no upper bound required. In either case the domains and $M$
+may vary with time.
+At any entry time the set of points whose trajectories remain
+in these domains lies on a $1$-Lipschitz graph of $x_+$ over
+a subset of $(x_-,z)$, of codimension $p$.
+\end{lemma}
+\begin{proof}
+For the difference $(x,z)$ of two trapped solutions let
+$V=\langle x,Jx\rangle-\|z\|^2$. When $V\ge0$,
+$\|z\|\le\|x\|$ and $\|(x,z)\|\le\sqrt2\|x\|$.
+In the first case,
+\[
+ V'/2\ge m\|x\|^2-(m/8)\|(x,z)\|^2\ge m\|x\|^2/2.
+\]
+In the second case, at each point of the segment joining
+the solutions put $e=\|M^{1/2}Jx\|^2\ge m\|x\|^2$.
+By Cauchy--Schwarz in the $M$ metric,
+\[
+ \langle(Jx,-z),DF[(x,z)]\rangle
+ \ge e-\tfrac18(\sqrt{me}+m\|z\|)\|(x,z)\|
+ \ge e/2 .
+\]
+Integrating along the segment gives the same inequality.
+Thus $V'\ge mV$ whenever $V\ge0$. Positive $V$ contradicts
+bounded diameter, so $V\le0$ for every pair, exactly the
+graph inequality.
+\end{proof}

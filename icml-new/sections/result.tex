@@ -1,0 +1,145 @@
+\section{Model and Main Result}\label{sec:model}
+
+We train networks of different depths to learn the same target
+$T\in\R^{d\times d}$, with $d\ge2$ and $\det T>0$. A single
+random profile initializes both the neural ODE and its
+finite-depth discretizations.
+
+\subsection{Model, Training and Initialization}
+
+We use $s\in[0,1]$ for depth, $t\ge0$ for training time,
+and $\|\cdot\|_{\F}$ for the Frobenius norm.
+
+\paragraph{One metric for all depths.}
+The trainable weights are square matrices $A_k$. A network
+of depth $N$ maps $x_0$ to $x_N$ by
+\[
+ x_k=x_{k-1}+\tfrac1N A_k x_{k-1},\qquad 1\le k\le N .
+\]
+Its predictor is $\Phi_N(A)=U_N\cdots U_1$ with
+$U_k=I_d+A_k/N$. We view $A$ as a step function equal to $A_k$
+on $((k-1)/N,k/N]$. At $N=\infty$ the predictor is
+\begin{equation}\label{eq:model}
+ \Phi(A)=X_A(1),\qquad X_A'=A X_A,\quad X_A(0)=I_d .
+\end{equation}
+The determinant condition is exact for this model:
+Liouville's formula gives $\det\Phi(A)=\exp(\int_0^1\tr A)>0$,
+and any smooth path $X$ of invertible matrices from $I_d$
+to $T$ yields the control $A=X'X^{-1}$. Such a path exists
+for every $T$ of positive determinant.
+
+Set $\Phi_\infty=\Phi$ and $1/\infty=0$.
+Both models use $\Hcal=L^2([0,1];\R^{d\times d})$ with
+$\|A\|_{\Hcal}^2=\int_0^1\|A(s)\|_{\F}^2\,\dd s$.
+For step functions this is the average squared layer norm.
+The gradient for this metric is $N$ times the Euclidean
+gradient in the $A_k$, so that an extra layer does not change
+the initial predictor speed at identity under gradient flow.
+
+\paragraph{Training.}
+For $\mathcal L_N(A):=\|\Phi_N(A)-T\|_{\F}^2/2$ we study
+the continuous heavy-ball equation
+\begin{equation}\label{eq:training}
+ \eta^2\ddot A_t+\dot A_t=-\nabla_{\Hcal}\mathcal L_N(A_t).
+\end{equation}
+At $\eta=0$ this is gradient flow. For $\eta>0$ we start
+with $\dot A_0=0$. Write $A_t^{(N,\eta)}$ for the weights,
+$P_t^{(N,\eta)}$ for the predictor and $\Delta_t^{(N,\eta)}$
+for the loss. Suppressing indices, the energy satisfies
+\begin{equation}\label{eq:energy}
+ \cE_t:=\Delta_t+\tfrac12\eta^2\|\dot A_t\|_{\Hcal}^2,
+ \qquad\dot\cE_t=-\|\dot A_t\|_{\Hcal}^2 .
+\end{equation}
+The force is locally Lipschitz. By \eqref{eq:energy},
+$\|A_t-A_0\|_{\Hcal}\le\sqrt{t\Delta_0}$, so solutions exist
+globally (Appendix~\ref{app:rhb}).
+
+\paragraph{A failure at zero initialization.}
+We call the neural ODE trained by gradient flow the
+\emph{reference flow} and write $A_t,P_t,\Delta_t$ for its
+weights, predictor and loss. For $T=-I_2$, the constant
+profile $\pi J$ realizes $T$, where
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Yet from $A_0=0$ the reference flow stays in the family
+$A_t(s)=a_t I_2$. Indeed, \eqref{eq:training} reduces to
+\[
+ \dot a_t=-e^{a_t}(e^{a_t}+1),\qquad P_t=e^{a_t}I_2.
+\]
+Thus $a_t\to-\infty$ and $\Delta_t\to1$.
+Appendix~\ref{app:half-turn} treats finite depth and momentum.
+
+\paragraph{One draw for all networks.}
+Fix any $C^1$ matrix profile $\bar A$ and any $\varepsilon>0$.
+Let the entries of all $Z_j\in\R^{d\times d}$ be independent
+standard Gaussians. Draw
+\begin{equation}\label{eq:series}
+ A_0(s)=\bar A(s)+\varepsilon\sum_{j=0}^{\infty}
+             2^{-j} Z_j\cos(j\pi s).
+\end{equation}
+The noise is smooth almost surely and its law has full support
+in $\Hcal$. Initialize the neural ODE by $A_0$ and each finite
+network by
+\begin{equation}\label{node:eq:averages}
+ A_{0,k}^{(N)}=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s .
+\end{equation}
+Alternatively, a depth-$N$ network can use just
+$1+\lceil2\log_2 N\rceil$ Gaussian matrices. Truncate
+\eqref{eq:series} after mode $J_N$ and sample at midpoints:
+\begin{equation}\label{eq:finite-sampling}
+ A_{0,k}^{(N)}=A_0^{[J_N]}\big((k-\tfrac12)/N\big),
+ \qquad J_N=\lceil 2\log_2 N\rceil .
+\end{equation}
+Both rules reuse the same $Z_j$ across depths. The initial
+layers are correlated, but the weights are untied.
+
+\subsection{Almost-Sure Exponential Convergence}
+
+For a single draw, we obtain a common exponential rate across
+depths and inertias, with no restriction on the initial loss.
+
+\begin{theorem}[Generic global convergence]\label{thm:main}
+Fix $T,\bar A,\varepsilon$ as above. Under \eqref{eq:series}
+with either \eqref{node:eq:averages} or \eqref{eq:finite-sampling},
+almost surely there exist
+$N_0<\infty$, $\eta_0>0$, $\lambda>0$ and $C<\infty$ such
+that for all $N\ge N_0$, including $\infty$, and all
+$0\le\eta\le\eta_0$, the weights converge to a finite limit
+with predictor $T$, and
+\begin{equation}\label{eq:main-rate}
+ \Delta_t^{(N,\eta)}
+ \le (1+C\eta^2)\Delta_0^{(N,\eta)}e^{-\lambda t}
+ \qquad(t\ge0).
+\end{equation}
+At every training time $t\ge0$, the predictor differs from
+that of the neural ODE trained by gradient flow by at most
+\begin{equation}\label{eq:main-error}
+ \|P_t^{(N,\eta)}-P_t^{(\infty,0)}\|_{\F}
+ \le C(N^{-1}+\eta^2)e^{-\lambda t/2}.
+\end{equation}
+\end{theorem}
+
+At $\eta=0$ the prefactor in \eqref{eq:main-rate} is one.
+For positive inertia, starting from rest forces the initial
+loss derivative to vanish, so a unit prefactor would fail
+whenever the initial loss is positive. The rate and the
+admissible range of depths and inertias can depend on the draw.
+
+\subsection{Proof Strategy}\label{sec:strategy}
+
+The proof of Theorem~\ref{thm:main} turns on a single quantity,
+the largest weight norm along the reference flow:
+\[
+ B_*:=\sup_{t\ge0}\|A_t^{(\infty,0)}\|_{\Hcal}.
+\]
+Section~\ref{sec:reduction} shows that $B_*<\infty$ suffices.
+Bounded weights give exponential decay of the reference loss.
+Comparing predictions throughout training then gives
+\eqref{eq:main-rate} and \eqref{eq:main-error} for all large
+depths and small inertias.
+
+Section~\ref{sec:collapse} proves $B_*<\infty$ almost surely.
+Every unbounded trajectory from a smooth start loses at least
+two directions. Rotations within the collapsing subspace
+are unstable, which confines the exceptional starts to a
+Gaussian-null set. Section~\ref{sec:numerics} illustrates
+the role of these rotations and the comparison across depths.

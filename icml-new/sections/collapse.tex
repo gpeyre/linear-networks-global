@@ -1,0 +1,310 @@
+\section{Almost-Sure Boundedness of Neural ODE Gradient Flow}\label{sec:collapse}
+
+To complete Theorem~\ref{thm:main}, we now study only the
+reference flow. We call $B_*=\infty$ a failure: by
+Proposition~\ref{prop:margin} this is equivalent to a positive
+limiting loss. Even then the predictor converges. We identify
+its possible limits and show why almost every draw avoids them.
+
+\begin{proposition}[Classification of failing starts]\label{prop:generic}
+Fix $T$ with $\det T>0$. For any $C^1$ start with
+$B_*=\infty$ there is an orthogonal projector $\Pi$ commuting
+with $T^\top T$ such that
+\[
+ P_t\to T\Pi,\qquad q:=d-\rankop\Pi\in\{2,4,\ldots\}.
+\]
+Writing $a=\|T(I_d-\Pi)\|_{\F}^2/2$, we have
+\begin{equation}\label{eq:escape-rate}
+ t(\Delta_t-a)\to q,\qquad
+ \frac{\|A_t\|_{\Hcal}}{\log t}\to\sqrt q .
+\end{equation}
+Every such $\Pi$ occurs for a smooth start. Yet for the
+initialization \eqref{eq:series}, the probability of failure
+is zero. The successful starts form an open dense set in
+$\Hcal$.
+\end{proposition}
+
+For example, in three dimensions the only possible failure
+is convergence to a rank-one map, with loss $a+2/t+o(1/t)$.
+The result includes repeated singular values, for which the
+possible limits can form a continuum.
+
+\paragraph{Realizing each limit.}
+Choose a singular value decomposition $T=U\diag(\beta_i)V^\top$
+with $\beta_1\le\cdots\le\beta_d$, $U,V\in\SO(d)$ and
+right singular vectors diagonalizing
+$\Pi$. Let $J_q$ flip the signs of the $q$ discarded coordinates.
+Since $q$ is even, a smooth rotation path $O$ joins $V$ to $UJ_q$.
+The affine isometry
+\[
+ A=O'O^\top+O D O^\top
+\]
+gives $\Phi(A)=UJ_q\Phi(D)V^\top$ by changing variables in
+\eqref{eq:model}. Hence training $A$ is equivalent to training
+$D$ toward $J_q\diag(\beta_i)$. For a constant diagonal profile
+$D=\diag(z_i)$, \eqref{eq:adjoint} acts separately on each
+coordinate. Keep $e^{z_i}=\beta_i$ in retained directions.
+In every discarded direction,
+\[
+ \dot z_i=-e^{z_i}(e^{z_i}+\beta_i),\qquad
+ \partial_t e^{-z_i}=e^{z_i}+\beta_i .
+\]
+Thus $e^{z_i}\sim 1/(\beta_i t)$ and $P_t\to T\Pi$.
+The rest of the proof shows why all smooth failures have
+these asymptotics and why almost every perturbation escapes.
+
+\subsection{Stationary Limits and the Loss Threshold}
+
+Suppose $B_*=\infty$. Then $a:=\lim_t\Delta_t>0$ by
+Proposition~\ref{prop:margin}.
+The energy identity gives $\int_0^\infty\|\dot A_t\|^2\,\dd t
+<\infty$ and $\|A_t\|=O(\sqrt{1+t})$. Choose times tending
+to infinity along which $(1+t)\|\dot A_t\|^2\to0$.
+By the two endpoint estimates in the proof of
+Proposition~\ref{prop:margin}, a subsequential predictor limit
+$\bar P$ satisfies
+\[
+ \bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0 .
+\]
+Taking a singular value decomposition shows that
+$\bar P=T\Pi$, where $\Pi$ projects onto an invariant subspace
+of $T^\top T$. Thus the limiting loss is half the sum of the
+squared target singular values in the discarded directions.
+Even for repeated singular values there are only finitely
+many possible loss levels.
+
+\paragraph{A sharp test for convergence.}
+A failing trajectory must have a stationary limit point
+missing at least two directions, even for $L^2$ starts
+(Theorem~\ref{node:thm:corank-one-exclusion}). Its limiting loss
+is therefore at least $(\beta_1^2+\beta_2^2)/2$. Since its
+loss decreases strictly by \eqref{eq:adjoint}, this sharpens
+the test in Proposition~\ref{prop:margin}:
+\[
+ B_*<\infty\iff\exists\,t:\quad
+ \|P_t-T\|_{\F}^2\le\beta_1^2+\beta_2^2 .
+\]
+The threshold cannot be increased: in the construction above,
+discard the two least singular directions and take their
+initial $e^{z_i}$ arbitrarily small. The initial squared
+error then approaches the threshold from above.
+
+\subsection{The Planar Mechanism: An Unstable Rotation}
+
+In the plane, the threshold leaves only the loss level
+$a=\|T\|_{\F}^2/2$, corresponding to total collapse.
+We analyze this level in any dimension. The critical point lies at infinity
+in weight space. To study it at finite coordinates, divide the
+predictor by its volume scale:
+\[
+ r=(\det P)^{1/d},\qquad B=A-(\log r)I_d .
+\]
+Then $Z:=\Phi(B)=P/r$ has determinant one.
+In the time variable $\dd\tau=r\,\dd t$,
+the equations extend to $r=0$. If $\mathsf P_0$ removes
+the mean trace, direct substitution in \eqref{eq:adjoint}
+gives
+\[
+ \frac{\dd B}{\dd\tau}=\mathsf P_0G_B(T-rZ),\qquad
+ \frac{\dd r}{\dd\tau}=\frac rd\langle Z,T-rZ\rangle_{\F}.
+\]
+At zero volume the first equation is gradient \emph{ascent}
+of $B\mapsto\langle T,\Phi(B)\rangle_{\F}$.
+
+\paragraph{Identifying the shape.}
+One must prove that the normalized profiles actually approach
+this boundary. At the top loss level put $u=\Delta-a>0$.
+The trace identity $d\,\partial_t\log r=-u-\|P\|_{\F}^2/2$
+and energy dissipation give
+\begin{equation}\label{eq:ratio}
+ -\partial_t\log(u/r)=
+ \frac{\|\dot A+(u/d)I_d\|_{\Hcal}^2}{u}
+ +\frac{\|P\|_{\F}^2}{2d}.
+\end{equation}
+This sign is special to squared loss. The normalized gap
+$u/r$ decreases, and its dissipation controls the shape
+velocity. Theorem~\ref{node:thm:total-collapse-rigidity}
+uses the endpoint estimates on the centered velocity, then
+a determinant expansion, to prove $\tau\to\infty$ and
+$B\to B_\infty$ in $\Hcal$, with
+\[
+ \Phi(B_\infty)=-cT^{-\top},\qquad c=(\det T)^{1/d}.
+\]
+Indeed a critical endpoint on $\det Z=1$ must satisfy
+$Z^\top T=\alpha I_d$. Approach from above the top loss
+level selects the negative sign. Thus $\det Z=1$ forces $d$
+even. Since $\partial_t(1/r)\to c$, we have $r_t\sim 1/(ct)$.
+Expanding the squared loss at zero gives $u_t\sim d/t$,
+and $A_t=B_t+(\log r_t)I_d$
+gives \eqref{eq:escape-rate} with $q=d$.
+
+\paragraph{Unstable rotations.}
+Write $Z=-cT^{-\top}\exp H$ with $\tr H=0$. The boundary
+objective has expansion
+\[
+ \langle T,Z\rangle_{\F}
+ =-cd-\tfrac c2\tr(H^2)+O(\|H\|_{\F}^3).
+\]
+For skew-symmetric $H$ the quadratic term is positive.
+All these directions are accessible: given an endpoint tangent
+$Y$, the control perturbation $Q_B^{-1}Y X_B^{-1}$ realizes
+$Y$ and has zero mean trace. The ascent flow therefore has
+$d(d-1)/2$ expanding directions. In dimension two the single
+one corresponds to rotation away from the collapsing path.
+Theorem~\ref{node:thm:gaussian-collapse} constructs local
+graphs containing the trapped trajectories, as described below.
+
+\subsection{When Some Directions Survive}
+
+In higher dimensions a predictor can retain a nonzero block.
+Normalizing the whole predictor by its determinant would
+then send the retained block to infinity. We first identify
+the vanishing subspace and only rescale within it.
+
+\paragraph{Selecting a rank.}
+The equation $F'=FA^\top-A^\top F$ from
+Section~\ref{sec:reduction}, together with $\dot A=-F$,
+implies conservation of
+\[
+ \mathcal C_A=\partial_s(A+A^\top)+A^\top A-AA^\top
+\]
+in the sense of distributions \citep{PfaffUhlenbeck2026}.
+Its value need not vanish. For the smooth starts in
+\eqref{eq:series}, it gives a fixed $K$ such that
+\[
+ e^{-K}(P^\top P)^s\preceq X(s)^\top X(s)
+                  \preceq e^K(P^\top P)^s .
+\]
+This compares the speed of training to that of a balanced
+product \citep{Cohen2023}. For instance, writing
+$P=U\diag(\sigma_i)V^\top$, it implies
+\[
+ \|\dot A\|_{\Hcal}^2\ge
+ e^{-2K}\sum_i\sigma_i^2 (U^\top E V)_{ii}^2 .
+\]
+Indeed, apply the comparison to both factors of
+\eqref{eq:adjoint} using $Q=PX^{-1}$, and retain only
+the diagonal terms. Near a stationary component the loss
+excess $u=\Delta-a$ agrees to first order with the sum of
+$\sigma_i(U^\top E V)_{ii}$ over the vanishing modes.
+Theorem~\ref{node:thm:rank-selection} controls the quadratic
+remainder and obtains $-\dot u\ge c u^2$ for some $c>0$.
+Thus $u=O(1/t)$ and the length on $[t,2t]$ is bounded by
+$\sqrt{tu_t}=O(1)$. This gives $\|A_t\|=O(\log(2+t))$;
+the same theorem shows convergence in distance to a single
+stationary component. Here regularity in depth enters the proof.
+
+\paragraph{Normalizing the missing block.}
+Let $q$ directions vanish and write $S_t$ for the corresponding
+$q\times q$ block in moving singular subspaces, using frames
+transported within each subspace. Let $T_c$ be the limiting
+target block in those frames. For $0<q<d$,
+Theorem~\ref{node:thm:regular-partial} gives
+\[
+ q\ \text{even},\qquad tS_t\longrightarrow -T_c^{-\top},
+ \qquad t(\Delta_t-a)\longrightarrow q .
+\]
+This is the same negative shape as in total collapse. To
+see how \eqref{eq:ratio} survives, set $\rho=(\det S)^{1/q}$
+and let $\Pi_c$ project onto the missing right singular space.
+The weight variation $V_c=-X\Pi_c X^{-1}$ contracts just
+this block, since $D\Phi(A)[V_c]=-P\Pi_c$. The gradient
+of $-\log\det S$, however, is $V_c^\top$. These directions
+coincide for total collapse, when both equal $-I_d$.
+For partial collapse the difference is controlled by the
+off-diagonal blocks of $X^\top X$. Lemma~\ref{node:lem:centered-velocity}
+gives, for an integrable error $e_t$,
+\[
+ \partial_t\log(u/\rho)
+ \le -\frac{\|\dot A-(u/q)V_c^\top\|_{\Hcal}^2}{2u}+e_t .
+\]
+This restores the dissipation estimate for the normalized
+shape despite the motion of the singular spaces. The limiting
+shape has positive determinant in oriented frames, so the
+minus sign in $-T_c^{-\top}$ again forces $q$ even.
+
+\paragraph{Convergence within a component.}
+When singular values coincide, selecting a rank alone does
+not identify the surviving subspace.
+Theorem~\ref{node:thm:partial-control-normal-form} proves that
+the endpoint frames have finite remaining length. Hence
+$P_t\to T\Pi$ for a single $\Pi$. It also proves that for
+a depth-dependent rank-$q$ orthogonal projector $\mathsf P$
+and $B_\infty\in\Hcal$,
+\[
+ A_t=-(\log t)\mathsf P+B_\infty+o_{\Hcal}(1).
+\]
+As $\|\mathsf P\|_{\Hcal}^2=q$, this proves the second limit
+in \eqref{eq:escape-rate} and completes the classification.
+
+% Queue the full-width figure for the page with the numerical illustrations.
+\input{sections/figure}
+\subsection{From Instability to a Null Set}
+
+An expanding direction along each exceptional orbit does not
+by itself bound the size of their union. We compare pairs of
+orbits in a common neighborhood. For partial collapse we
+compare them at equal values of $-q^{-1}\log\det S$, subtract
+the local equilibrium of the retained variables, and include
+the limiting depth profile among the coordinates that are
+allowed to vary. The tracking bound in
+Theorem~\ref{node:thm:nonlinear-active-tracking} controls the
+error from this change of coordinates.
+
+In these coordinates let $x=(x_+,x_-)$ denote the difference
+in the expanding and contracting variables of two orbits,
+and $z$ the difference in all remaining variables. Put
+$J_0=\diag(I,-I)$ on the first two blocks. The leading part
+of the linearization acts by $(x,z)\mapsto(MJ_0x,0)$ with
+$M\succeq m I$ for some $m>0$. It contributes
+$2\|M^{1/2}J_0x\|^2$ to the derivative of
+\[
+ D=\|x_+\|^2-\|x_-\|^2-\|z\|^2 .
+\]
+The difficulty is that $M$ can grow without bound. We measure
+the error in its first row of blocks after multiplication by
+$M^{-1/2}$. Cauchy--Schwarz then absorbs the error into the
+positive term whenever $D\ge0$, since $\|z\|\le\|x\|$.
+Integrating the derivative along the segment joining the
+two points yields $D'\ge mD$ in this cone
+(Lemma~\ref{node:thm:relative-mobility-graph} and
+Proposition~\ref{node:prop:full-field-taylor}).
+
+Positive $D$ would grow without bound. Thus any two trapped
+points satisfy $\|x_+\|^2\le\|x_-\|^2+\|z\|^2$: the trapped
+set lies on a Lipschitz graph. Its codimension counts the
+$q(q-1)/2$ rotations and one more direction for each pair
+in which a discarded singular value exceeds a retained one.
+For example, in dimension three a failing trajectory retains
+exactly one direction. For distinct target singular values
+the graph has codimension one, two or three according as
+the largest, middle or smallest survives.
+
+Finally, the initial profiles yielding such orbits are covered
+by countably many transverse pullbacks of these graphs
+(Corollary~\ref{node:cor:regular-partial-nullity} and
+Theorem~\ref{node:thm:gaussian-collapse}). To see the role of
+the initialization, approximate a transverse direction by
+a finite cosine polynomial. In a sufficiently small chart
+the resulting line is still transverse to the graph cone,
+so a slice meets the trapped set in at most one point.
+The finitely many Gaussian coefficients have a density,
+even conditional on the remaining coefficients. Fubini's
+theorem gives probability zero. The countable cover is essential:
+there can be a continuum of limiting projections.
+
+This proves Proposition~\ref{prop:generic}: the noise series
+and all its derivatives converge uniformly almost surely by
+summability in expectation. Completeness of the cosines and
+positive variance of every coefficient give full support,
+so the open set in \eqref{eq:hitting} is dense.
+Appendix~\ref{node:sec:guide} outlines the detailed
+argument.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:generic}, $B_*<\infty$ almost surely.
+For each such draw, Proposition~\ref{prop:transfer} gives the
+claim for cell averages. The sampling estimate at the end of
+Section~\ref{sec:reduction} gives the same conclusion for
+\eqref{eq:finite-sampling} since $\xi_N=O(N^{-1})$ almost surely.
+\end{proof}

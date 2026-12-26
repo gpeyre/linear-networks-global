@@ -1,0 +1,87 @@
+\section{Introduction}\label{sec:intro}
+
+Consider learning a half-turn of the plane. A linear neural ODE
+can realize it by rotating at constant angular speed. Yet if
+the initial vector field is zero, gradient flow contracts the
+plane to a point. The target is reachable, the loss is a
+strictly convex quadratic in the predictor, and training still
+fails.
+
+Every orientation-preserving target admits such failures.
+We show that adding smooth Gaussian noise to any $C^1$ initial
+profile restores exponential convergence almost surely, even
+at width equal to the input dimension and with arbitrarily
+large initial error. The same draw works at all sufficiently
+large depths and small inertias.
+
+\paragraph{Why infinite depth matters.}
+Residual connections allow each layer to make a small change
+to the input \citep{HeZhangRenSun2016Deep}. Scaling this change
+inversely with depth gives a discretization of a neural ODE
+\citep{ChenRubanovaBettencourtDuvenaud2018}. The linear ODE
+predictor is invertible for every finite weight profile.
+The derivative with respect to the weights is then surjective,
+so no suboptimal stationary point occurs at finite weights.
+The difficulty is that the weights may diverge
+while the predictor approaches a singular matrix. The half-turn
+exhibits exactly this behavior. Even an argument excluding all
+finite saddles would leave this possibility open.
+
+\paragraph{Depth and width.}
+For two factors, sufficient initial imbalance gives exponential
+convergence without a small initial loss
+\citep{MinTarmounVidalMallada2021,MinVidalMallada2023}.
+At greater depth, \citet{DuHu2019} use Gaussian initialization
+with sufficiently wide hidden layers.
+\citet{AroraCohenGolowichHu2019} use approximate
+balance and an initial prediction error below the distance of
+the target to singular matrices. For identity initialization,
+\citet{Bartlett2018} prove convergence for positive definite
+targets and exhibit failures for symmetric targets with negative
+eigenvalues. At fixed depth, \citet{BahRauhutTerstiegeWestdickenberg2022}
+prove convergence of gradient flow to a critical point and,
+for almost all starts, optimality at some rank. The rank need
+not be specified in advance. Here we prove that the limiting
+predictor has full rank and equals the target for all sufficiently
+large depths, using the same random profile across depths.
+
+\paragraph{Residual networks and continuous depth.}
+\citet{BarboniPeyreVialard2022ResNets} use a local convergence
+condition for continuous-depth networks.
+\citet{MarionChizat2024} study independent Gaussian residuals
+scaled by inverse square root of depth, with a scalar readout
+and small initial error.
+\citet{SanderAblinPeyre2022} give a first-order discretization
+bound throughout training for small, regular initial weights
+and small initial loss. \citet{MarionWuSanderBiau2023}
+treat nonlinear networks under local assumptions. Our comparison
+uses only boundedness of the limiting training trajectory.
+For balanced linear products, \citet{Cohen2023} identify the
+limiting predictor dynamics. We use the depth conservation
+law of \citet{PfaffUhlenbeck2026} to compare the training metric
+with its balanced counterpart even as the predictor loses rank.
+In control space, \citet{GassiatSuciu2026} prove almost-sure
+convergence from Brownian paths for step-two nilpotent systems.
+The matrix fields here generate $\mathfrak{gl}_d$, which is
+non-nilpotent for $d\ge2$.
+
+\paragraph{Momentum.}
+For wide deep linear networks, \citet{WangLinAbernethy2021}
+prove acceleration for discrete heavy-ball updates with
+orthogonal initialization. Exponential rates for heavy-ball
+flow \citep{Polyak1964} under a Polyak--\L{}ojasiewicz inequality
+\citep{ApidopoulosGinattaVilla2022} require a gradient bound
+that degenerates in the half-turn example. We prove that
+almost surely this bound holds along the limiting gradient
+flow and persists for small inertia. We make no acceleration claim.
+
+\paragraph{Contributions.}
+Theorem~\ref{thm:main} gives almost-sure exponential convergence
+using only $O(\log N)$ Gaussian matrices at depth $N$.
+Proposition~\ref{prop:transfer} reduces the proof to boundedness
+of one neural ODE gradient flow. It bounds the prediction error
+relative to that flow by $O(N^{-1}+\eta^2)$ times an exponentially
+decaying factor, where $\eta^2$ is the coefficient of acceleration.
+Proposition~\ref{prop:generic} establishes boundedness almost
+surely by classifying all possible singular limits and proving
+that the initial profiles leading to them form a Gaussian-null set.

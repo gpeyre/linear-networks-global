@@ -1,0 +1,97 @@
+\subsection{Computing a depth and inertia range from a finite run}
+\label{app:explicit}
+
+This subsection makes the choices in Proposition~\ref{prop:transfer}
+explicit for squared loss and cell averages. The bounds are conservative. They
+require only the target and a bound $b\ge B_*$, which can be
+computed from \eqref{eq:finite-certificate} at the first observed
+strict margin. In particular the calculation does not use a
+bound on any finite network or on any positive-inertia trajectory.
+
+\paragraph{Choices.}
+Choose $B>b$ and $0<\omega<m<e^{-2B}$. For example, take
+$B=b+1$, $m=e^{-2B}/2$ and $\omega=m/2$.
+Set
+\[
+ \begin{aligned}
+ M&=e^B,& R&=\sqrt d\,M+\|T\|_{\F},&
+ H&=M^2+MR,& K&=2M(1+B)^2,\\
+ h&=m-\omega,& L_0&=R/h,&
+ C_0&=2M(1+2H/h).
+ \end{aligned}
+\]
+Define
+\[
+ C_1=(1+M/h)(K+2MK+2MC_0R)+K+2C_0R,\qquad
+ C_2=C_1(1+L_0)e^{C_1L_0}.
+\]
+The following three inequalities suffice for the conclusions of
+Proposition~\ref{prop:transfer} with $\lambda=2\omega$:
+\begin{equation}\label{eq:explicit-range}
+ \frac{B^2}{N}\le 1-M\sqrt m,\qquad
+ \eta^2\max\{\omega,MC_0\}\le\frac12,\qquad
+ C_2(N^{-1}+\eta^2)\le\frac{B-b}{2}.
+\end{equation}
+In \eqref{eq:main-rate} one can take $C=6MC_0$ and in
+\eqref{eq:main-error} and \eqref{eq:l1} one can take $C=C_2$.
+For a prescribed $0<\lambda<2e^{-2b}$ choose $B$ close enough
+to $b$ that $e^{-2B}>\omega=\lambda/2$, then take any intervening $m$.
+
+\paragraph{Bounds on the ball.}
+We use the notation of the proof of Proposition~\ref{prop:transfer}.
+While $\|Y\|_{\Hcal}\le B$, both models have residual norm at most
+$R$ and first and second endpoint derivative norms at most $M$.
+For the second derivative, the two ordered insertions of two
+directions cover the depth square up to its diagonal; integrating
+their norm product costs at most the product of their $L^2$ norms.
+For finite depth the same argument sums over distinct layer pairs.
+The intervening product norms multiply to at most $M$. Thus
+$\|\dot F_N\|\le H\|\dot Y\|$. The first inequality in
+\eqref{eq:explicit-range} implies $G_N^*G_N\succeq mI$.
+
+The constant in \eqref{eq:mesh} can be taken to be $K$.
+Indeed, for cell $k$ write $a_k=\int_{\mathrm{cell}\ k}\|A(s)\|_{\F}\,\dd s$.
+The error of replacing its propagator by the Euler factor for the
+cell average is at most $e^{a_k}a_k^2/2$, by expanding the integral
+equation twice. Multiplication by the other factors and summation
+cost at most $M\sum_k a_k^2/2\le MB^2/(2N)$. This also bounds
+the cost of replacing all whole cells in the adjoint, since its two
+products use disjoint intervals. Omitting both pieces of the cell
+containing $s$ costs at most $Ma_k$ at that depth, hence at most
+$MB/N$ in $L^2$. Finally the displacement from the cell average of
+$A$ to $Y$ has norm at most $\|W\|$, and each of the two maps
+is $M$-Lipschitz. This proves the claimed bound, also at $N=\infty$
+by omitting the cell errors.
+
+\paragraph{Bounds up to exit.}
+Write $r_N=\|E_N(0)\|_{\F}$. The two convolution estimates and
+\eqref{eq:weighted-residual} give
+\[
+ I(\mathcal R)\le 2\eta^2\big(Mr_N+2HM I(E_N)\big)
+ \le C_0\eta^2\big(r_N+M I(\mathcal R)\big).
+\]
+Hence $I(\mathcal R)\le2C_0\eta^2r_N$ and
+$e^{\omega S}\|E_N(S)\|\le(1+2MC_0\eta^2)r_N$.
+Squaring uses $(1+x)^2\le1+3x$ for $0\le x\le1$.
+Let $\Gamma=I((N^{-1}+\|W\|)E)$, where the norm of $W$ is
+taken pointwise in training time. The difference equations give
+\[
+ \begin{aligned}
+ e^{\omega S}\|D_S\|+h I(D)
+ &\le K/N+2MK\Gamma+2MC_0R\eta^2,\\
+ I(\dot W)&\le M I(D)+K\Gamma+2C_0R\eta^2 .
+ \end{aligned}
+\]
+It follows that $Z(S)\le C_1(N^{-1}+\eta^2+\Gamma)$.
+As $I(E)\le L_0$, the integral form of Gronwall gives
+$Z(S)\le C_2(N^{-1}+\eta^2)$. The last condition in
+\eqref{eq:explicit-range} keeps $\|Y_S\|\le(b+B)/2<B$, as required.
+
+\paragraph{Other layer samples.}
+If the initial deviation from the cell averages is $\xi_N$,
+replace $1/N$ by $1/N+\xi_N$ in the consistency and error
+bounds, leaving the product and convolution bounds unchanged.
+Indeed, the segment from the cell averages of $A$ to $Y$ stays
+in the ball and has length at most $\|W\|+\xi_N$. The last
+test in \eqref{eq:explicit-range} becomes
+$\xi_N+C_2(N^{-1}+\xi_N+\eta^2)\le (B-b)/2$.

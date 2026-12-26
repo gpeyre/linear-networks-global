@@ -1,0 +1,566 @@
+\section{State coordinates and nonlinear tracking}\label{node:sec:full-neighborhoods}
+
+To estimate the probability of partial collapse, we need to
+compare trajectories whose limiting profiles may differ.
+We first construct coordinates in which the normalized profiles
+converge strongly. We then locate the instantaneous equilibrium
+of the retained variables and estimate the distance of a
+collapsing trajectory to this equilibrium. These estimates
+determine the size of the neighborhoods used in
+Appendix~\ref{node:sec:basin-cones}.
+
+\subsection{The state map is a submersion}
+
+We study instability in the endpoint and Gram variables,
+whereas the random initialization is specified in the control
+space. To transfer a transverse perturbation back to the
+controls, we construct a right inverse of the derivative of
+the state map. Its norm may grow near collapse, since we only
+need the construction at a finite time of entry into a
+neighborhood.
+
+\begin{proposition}[The full state map is a submersion]
+\label{node:prop:gram-submersion}
+Define the Hilbert state manifold
+\[
+ \mathscr G_d^1:=\{(P,G):P\in\GL^+(d),\quad
+ G\in H^1([0,1];\mathrm{Sym}(d)),\quad
+ G(s)\succ0,\ G(0)=I_d,\ G(1)=P^\top P\}.
+\]
+The map
+$\mathscr S:\Hcal\to\mathscr G_d^1$ given by
+$\mathscr S(A)=(\Phi(A),X_A^\top X_A)$ is smooth and a submersion.
+More precisely, fix $A$, put $X=X_A$, $P=\Phi(A)$, and $G=X^\top X$.
+For a tangent pair $(Y,H)$, where $H$ is symmetric and
+$H(0)=0$, $H(1)=P^\top Y+Y^\top P$, set
+\begin{equation}\label{node:eq:gram-state-right-inverse}
+ W(s):=G(s)^{-1}\bigl(H(s)/2+s\operatorname{skew}(P^\top Y)\bigr),
+ \qquad \mathscr R_A(Y,H)(s):=X(s)W'(s)X(s)^{-1}.
+\end{equation}
+Then $D\mathscr S(A)\mathscr R_A(Y,H)=(Y,H)$, and
+$\mathscr R_A$ is a bounded linear map from the state tangent space
+to $\Hcal$.
+
+Consequently, the inverse image under $\mathscr S$ of any local
+Lipschitz graph of positive finite codimension in a $C^1$ chart of
+$\mathscr G_d^1$ is Gaussian-null for every full-support Gaussian
+on $\Hcal$. The same holds after a finite-time flow pullback.
+\end{proposition}
+\begin{proof}
+The endpoint and Gram maps are smooth into $\R^{d\times d}$ and
+$H^1$, respectively: the integral equation for $X$ first gives
+smooth dependence into $C^0$, and $X'=AX$ gives smooth dependence
+of the depth derivative into $L^2$. Positive $H^1$ matrix paths
+form an open set, since $H^1\subset C^0$; the endpoint constraints
+give the indicated Hilbert submanifold.
+
+The path $W$ belongs to $H^1$, satisfies $W(0)=0$ and
+$W(1)=P^{-1}Y$, and obeys $GW+W^\top G=H$.
+For the control variation $V=\mathscr R_A(Y,H)$, the linearized
+fundamental solution is exactly $\delta X=XW$, because
+$(XW)'=A(XW)+VX$ and $XW(0)=0$. Therefore
+$\delta P=PW(1)=Y$ and
+$\delta G=W^\top G+GW=H$. Multiplication and inversion are
+continuous on the positive $H^1$ paths in question, proving the
+boundedness of the right inverse at each fixed $A$.
+
+In a local state chart, the derivative of its composition with
+$\mathscr S$ is onto. In particular it can reach any vector
+$(u,0)$ in the strict cone of Lemma~\ref{node:lem:gaussian-cone}.
+That lemma proves nullity; a finite-time flow is a local
+diffeomorphism, so its pullback has the same property.
+All derivatives in this argument are evaluated at a finite
+entry time.
+\end{proof}
+
+\subsection{Gauge reduction and profile convergence}
+
+Part of the variation in the limiting projector comes from
+orthogonal changes of coordinates along depth that leave the
+endpoint and Gram path unchanged. We pass to variables invariant
+under these changes and prove convergence in a separable Hilbert
+space. Separability will allow us to cover the possible limiting
+profiles by countably many neighborhoods.
+
+\begin{proposition}[The Gram state removes the full orthogonal depth gauge]
+\label{node:prop:gram-gauge-quotient}
+Two controls $A_1,A_2\in\Hcal$ have the same endpoint--Gram state
+if and only if there is $O\in H^1([0,1];\SO(d))$ with
+$O(0)=O(1)=I_d$ such that
+\begin{equation}\label{node:eq:gram-gauge-quotient}
+ A_2=O'O^\top+OA_1O^\top.
+\end{equation}
+This is an affine isometry of control space preserving the loss
+and intertwining the training flows. Thus no union over physical
+orthogonal depth gauges is needed when a trapping graph is proved
+in endpoint--Gram coordinates.
+\end{proposition}
+\begin{proof}
+If the states agree, put $O=X_{A_2}X_{A_1}^{-1}$.
+Equality of the Gram paths gives $O^\top O=I_d$, and equality
+of the endpoints gives both endpoint conditions. The paths and
+their inverses belong to $H^1$, so $O\in H^1$ and
+differentiation gives \eqref{node:eq:gram-gauge-quotient}.
+Conversely, that identity implies $X_{A_2}=OX_{A_1}$ and hence
+equality of the states. For fixed $O$, the linear part of the
+map is pointwise orthogonal conjugation and therefore unitary
+on $\Hcal$. Its endpoint is unchanged, so gradient equivariance
+follows by the chain rule. The state submersion in
+Proposition~\ref{node:prop:gram-submersion} provides the transversality
+needed to pull the exceptional set back to the initial controls.
+\end{proof}
+
+\begin{proposition}[Strong convergence of the normalized profiles]
+\label{node:prop:full-profile-chart}
+Near a selected rank-$k$ stationary component, use local smooth
+frames for the retained and missing endpoint subspaces and write
+$P=U\diag(D,rZ)V^\top$, $\det Z=1$.
+With the Schur factors of \eqref{node:eq:gram-shear}, set
+$\Xi(s):=r^{-s}\Theta(s)$ and $\widehat K(s):=r^{-2s}K(s)$.
+Then
+\begin{equation}\label{node:eq:profile-chart-reconstruction}
+ V^\top G(s)V
+ =R_s B(\Xi(s))^\top\diag(H(s),\widehat K(s))B(\Xi(s))R_s,
+ \qquad R_s:=\diag(I_k,r^sI_q).
+\end{equation}
+At every $r>0$ these are smooth invertible coordinates for the
+full $H^1$ endpoint--Gram state in the chosen endpoint chart.
+Along every regular partial collapse,
+\begin{equation}\label{node:eq:full-profile-hone-limit}
+ H_t\longrightarrow H_\infty,\qquad
+ \widehat K_t\longrightarrow K_\infty,\qquad \Xi_t\longrightarrow0
+ \quad\hbox{strongly in }H^1.
+\end{equation}
+Both limiting diagonal paths are uniformly positive. Moreover
+$\norm{\Xi_t}_{H^1}\le C\lambda_t^{-1/2}$.
+Together with convergence of the endpoint frames, $D_t,Z_t$,
+this is convergence of the entire normalized state, with $r_t\to0$.
+\end{proposition}
+\begin{proof}
+The reconstruction follows by conjugating the Schur factorization
+by $R_s$. Conversely its Schur complement recovers $H,\widehat K,\Xi$.
+The endpoint conditions are
+\[
+ H(0)=\widehat K(0)=I,\quad H(1)=D^\top D,\quad
+ \widehat K(1)=Z^\top Z,\quad \Xi(0)=\Xi(1)=0.
+\]
+All operations are smooth on positive $H^1$ paths at fixed
+positive $r$; smooth local frames avoid choosing individual
+singular vectors inside a repeated cluster.
+
+We prove convergence first in the parallel frames. Let
+$R_t=\mathscr X_{r,t}=X_tV_{r,t}$ and use the orthogonal
+projector $\mathsf P_t$ from
+Proposition~\ref{node:prop:physical-missing-frame}.
+Since $\mathsf P_tR_t=0$, its depth equation is
+\[
+ R_t'=(A_t+\log t\,\mathsf P_t)R_t.
+\]
+The coefficient converges to $B_\infty$ in $L^2$: the normal
+form gives this with $\mathsf P_\infty$, and the projector's
+$L^2$ error is $o(1/\log t)$.
+The initial frame $V_{r,t}$ also converges. Continuous dependence
+for the depth ODE gives strong $H^1$ convergence of $R_t$.
+Thus $H_t=R_t^\top R_t$ converges strongly in $H^1$.
+The missing-frame proof of
+Lemma~\ref{node:lem:missing-frame-hone} proves the same assertion
+for $\widehat K_t$.
+
+Finally
+$\Xi_t'=r_t^{-s}\Theta_t'+\lambda_t\Xi_t$.
+The weighted shear derivative is $O(\lambda_t^{-1/2})$ in
+$L^2$, while $\norm{\Xi_t}_{L^2}\le C\sqrt{I_t}
+=O(\lambda_t^{-3/2})$. This proves the stated $H^1$ estimate;
+all bounds follow from the finite measure-valued shear estimate.
+Uniform positivity follows from Gram comparison. Changing to
+local endpoint frames multiplies these paths by orthogonal
+matrices constant in depth which converge with the endpoint;
+the conclusions are unchanged.
+\end{proof}
+
+The first nontrivial case is $d=3$, $k=1$, $q=2$: the retained
+profile $H$ is a positive scalar path, the missing profile is a
+positive $2\times2$ path, and $\Xi$ is a $1\times2$ path.
+There is no need to fix any of their limiting values in advance.
+
+\subsection{The active equation in normal coordinates}
+
+The singular values retained at a stationary limit need not
+be the largest ones. Consequently, even the loss restricted to
+matrices of the retained rank can have a saddle at that limit.
+We separate directions normal to the stationary component from
+tangent directions, so that the normal equation can be estimated
+without following individual eigenspaces in time.
+
+\begin{lemma}[Normal equation on the retained stratum]
+\label{node:lem:normal-active}
+Near a limiting rank-$k$ stationary component there are smooth
+coordinates $(x,y)$ for the rank-$k$ truncation $\pi_k(P)$,
+with $x=0$ on the component. Put $e=\|E_{\mathcal T}\|_{\F}$.
+Then $e\asymp\|x\|$ and, for a fixed invertible symmetric
+signature matrix $H_0$, the normal velocity satisfies
+\[
+ \dot x=-N_tH_0 x+g_t+J_t x,\qquad
+ c\lambda^{-1}I\preceq N_t\preceq CI,\quad
+ \|N_t^{-1/2}g_t\|\le Cr\sqrt{I_t},\quad
+ \|N_t^{-1/2}J_t\|\le Cr .
+\]
+Here $r$ is the missing volume scale and $\lambda=-\log r$.
+\end{lemma}
+\begin{proof}
+Put $Q=\pi_k(P)$ and consider
+$V(Q)=\norm{Q-T}^2/2-\Delta_\infty$ on the rank-$k$ manifold.
+In target singular frames, a rank-$k$ chart at
+$\diag(D_*,0)$ is
+$Q=\left(\begin{smallmatrix}D_*+H&Y_1\\
+Y_2&Y_2(D_*+H)^{-1}Y_1\end{smallmatrix}\right)$.
+Its loss has quadratic part
+\[
+ \tfrac12(\|H\|_{\F}^2+\|Y_1\|_{\F}^2+\|Y_2\|_{\F}^2)
+       -\langle T_{cc,*},Y_2D_*^{-1}Y_1\rangle.
+\]
+The mixed Hessian eigenvalues are therefore
+$1\pm\beta_j^*/\alpha_i^*$. Their zero directions are exactly
+tangent to the stationary component, so the normal Hessian is
+nondegenerate. Local coordinates $(x,y)$,
+with $y$ along the component, can therefore be chosen so that
+$V=\ip x{H_0x}/2$ with a constant invertible symmetric signature
+matrix $H_0$. One direct construction is to Taylor expand in
+normal coordinates, write $V=\ip x{H(x,y)x}/2$, and smoothly
+congruence-reduce $H(x,y)$ to its value at the chart center.
+The inverse function theorem makes the resulting change of $x$
+a coordinate change. The norm of the
+rank-stratum gradient is comparable to $\|H_0x\|$. In the
+endpoint frames it is precisely $e$, since projection onto the
+tangent space deletes just the missing--missing block.
+
+Let $L_t:=D(x\circ\pi_k)(P_t)|_{\mathcal T}$ and
+$N_t:=L_tM_{\mathcal T\mathcal T,t}L_t^*$.
+The retained singular values stay bounded above and below,
+whereas the missing ones are $r$ times uniformly bounded
+positive factors. The logarithmic-mean formula for
+$\Kcal_P$ therefore gives
+$c/\lambda\le\mathsf L(\alpha_i^2,r^2\beta_j^2)\le C/\lambda$
+on mixed blocks; retained--retained coefficients stay of order one.
+Metric comparison and the uniformly onto differential $L_t$ give
+\begin{equation}\label{node:eq:active-tracking-mobility}
+  c\lambda^{-1}I\preceq N_t\preceq CI .
+\end{equation}
+The differential of singular truncation is the identity plus
+$O(r)$ on active blocks and zero on the missing block. Hence
+$\nabla_P(V\circ\pi_k)=E_{\mathcal T}+R_{\mathcal T}$ with
+$\norm{R_{\mathcal T}}\le Cre$. Indeed, differentiate
+$P=U\diag(D,S)V^\top$ and
+$\pi_k(P)=U\diag(D,0)V^\top$.
+Their cross derivatives differ by $\Omega_L S$ and $S\Omega_R$;
+separation of the retained and missing singular groups bounds
+both frame derivatives per unit endpoint variation. The normal
+block is annihilated exactly. The exact normal-coordinate equation
+therefore has the form
+\begin{equation}\label{node:eq:active-tracking-equation}
+ \partial_t x=-N_tH_0x+g_t+J_tx .
+\end{equation}
+Here $g_t=-L_tM_{\mathcal T\mathcal N}E_{\mathcal N}$.
+The map
+$N_t^{-1/2}L_tM_{\mathcal T\mathcal T}^{1/2}$ is a coisometry,
+so the averaged shear bound proves its displayed estimate.
+The truncation correction is $L_tM_{\mathcal T\mathcal T}
+R_{\mathcal T}$; it factors linearly through $x$ with the stated
+bound, since it vanishes on $x=0$ and its normal differential
+is $O(r)$. The argument uses only the smooth finite-dimensional endpoint maps.
+
+\end{proof}
+
+\subsection{Shear energy coordinates and an affine control section}
+\label{node:sec:shear-energy-chart}
+
+The normalization $\Xi=r^{-s}\Theta$ amplifies perturbations
+near the end of the depth interval. We choose a shear coordinate
+whose $L^2$ norm measures the size of the corresponding control
+variation. For $d=3$ with one retained mode it is a row of two
+functions; the same construction applies entrywise for all $k,q$.
+
+\begin{proposition}[An energy chart for the shear]
+\label{node:prop:shear-energy-chart}
+Let $\lambda=-\log r\ge1$ and $\Xi\in H^1_0([0,1];\R^{k\times q})$.
+Define
+\begin{equation}\label{node:eq:shear-energy-coordinate}
+ \zeta:=\Xi'-\lambda\Xi,\qquad
+ \mathscr Z_\lambda:=
+ \left\{z\in L^2:\int_0^1e^{-\lambda s}z(s)\,\dd s=0\right\}.
+\end{equation}
+The map $\Xi\mapsto\zeta$ is a bijection onto $\mathscr Z_\lambda$,
+with
+\begin{equation}\label{node:eq:shear-energy-isometry}
+ \norm\zeta_{L^2}^2
+ =\norm{\Xi'}_{L^2}^2+\lambda^2\norm\Xi_{L^2}^2,\qquad
+ \Xi(s)=-\int_s^1e^{-\lambda(u-s)}\zeta(u)\,\dd u .
+\end{equation}
+In particular $\norm\Xi_{L^2}\le\lambda^{-1}\norm\zeta_{L^2}$
+and $\norm\Xi_\infty\le(2\lambda)^{-1/2}\norm\zeta_{L^2}$.
+The spaces $\mathscr Z_\lambda$ admit isometric identifications with
+one fixed Hilbert space whose logarithmic derivative is $O(1/\lambda)$.
+Along every regular partial collapse,
+\begin{equation}\label{node:eq:shear-energy-preparation}
+ \norm{\zeta_t}_{L^2}
+ \le C\lambda_t^{-1/2}.
+\end{equation}
+Thus the chart can be refined to $\norm\zeta_{L^2}<\lambda^{-1/4}$
+without losing any eventual regular failure.
+\end{proposition}
+\begin{proof}
+Integration of $(e^{-\lambda s}\Xi)'=e^{-\lambda s}\zeta$
+gives both the compatibility condition and the inverse formula.
+The cross term in $\norm{\Xi'-\lambda\Xi}_{L^2}^2$ vanishes
+because both endpoint values of $\Xi$ are zero. Cauchy--Schwarz
+in the inverse formula gives the supremum bound.
+
+Normalize $e^{-\lambda s}$ to a unit vector
+$h_\lambda$ in scalar $L^2$. The orthogonal projection onto
+$\mathscr Z_\lambda$ is
+$P_\lambda=I-h_\lambda\otimes h_\lambda$, applied to every entry.
+Writing $\bar s_\lambda=\int s h_\lambda(s)^2\,\dd s$, one has
+$\partial_\lambda h_\lambda=-(s-\bar s_\lambda)h_\lambda$.
+Its norm is at most $C/\lambda$, by integration of $s^2e^{-2\lambda s}$.
+The unitary transport generated by
+$[\partial_\lambda P_\lambda,P_\lambda]$ therefore identifies
+these kernels and has derivative norm at most $C/\lambda$.
+Only local bounded $\lambda$ intervals are needed to construct it;
+unitarity extends it to all $\lambda\ge1$.
+Finally $\zeta=r^{-s}\Theta'$ exactly, so
+\eqref{node:eq:shear-energy-preparation} is the weighted shear-derivative
+estimate already proved. This is stronger than smallness of $\Xi$
+in an unweighted $H^1$ ball.
+\end{proof}
+
+These coordinates also give an explicit section of the gauge quotient.
+Reconstructing the control reveals a cancellation that removes
+a potentially large shear term.
+
+\begin{proposition}[Affine reconstruction in the energy shear]
+\label{node:prop:affine-shear-section}
+In a local endpoint chart put $L_1=H^{1/2}$, $L_2=\widehat K^{1/2}$,
+and choose a smooth orthogonal path $O(s)$ with
+\[
+ O(0)=V,\qquad
+ O(1)=U\diag\bigl(D(D^\top D)^{-1/2},
+                         Z(Z^\top Z)^{-1/2}\bigr).
+\]
+The choice can be made locally as a smooth function of the endpoint
+variables, independently of the interior profiles and $\zeta$.
+Then a control representing the given endpoint--Gram state is
+\begin{equation}\label{node:eq:affine-shear-section}
+ A=O'O^\top+
+ O\begin{pmatrix}
+ L_1'L_1^{-1}&L_1\zeta L_2^{-1}\\
+ 0&L_2'L_2^{-1}-\lambda I_q
+ \end{pmatrix}O^\top .
+\end{equation}
+In particular its dependence on $\zeta$ is affine. On bounded
+positive $H^1$ profile charts this section and its first two
+derivatives have at most polynomial growth in $\lambda$.
+This statement uses the isometric shear coordinates of
+Proposition~\ref{node:prop:shear-energy-chart}, and local coordinates
+respecting the endpoint constraints on $H,\widehat K$.
+\end{proposition}
+\begin{proof}
+Set $L=\diag(L_1,L_2)$ and
+$X=OLB(\Xi)R_sV^\top$. The endpoint conditions give $X(0)=I$
+and $X(1)=P$, and $X^\top X$ is
+\eqref{node:eq:profile-chart-reconstruction}. Moreover
+\[
+ B'B^{-1}
+ +B\diag(0,-\lambda I_q)B^{-1}
+ =\begin{pmatrix}0&\Xi'-\lambda\Xi\\0&-\lambda I_q\end{pmatrix}.
+\]
+Taking $X'X^{-1}$ proves the formula. Locally the two prescribed
+orthogonal endpoints can be joined by a fixed smooth path followed
+by small exponential corrections, so no global choice of matrix
+logarithm is required. The $H^1$ matrix paths form a Banach algebra; inversion and
+positive square root are smooth on the uniformly positive charts. The displayed formula has only a linear explicit
+factor $\lambda$; derivatives of the shear trivialization have
+polynomial bounds as well. This proves the last assertion.
+\end{proof}
+
+On a fixed profile ball the only unbounded term in this
+representative is $-\lambda$ times an orthogonal projector of
+rank $q$. The constraint $\zeta\in\mathscr Z_\lambda$ ensures
+that varying the shear leaves the endpoint unchanged.
+
+\subsection{Centering the fast variables at their zero-force graph}
+\label{node:sec:active-zero-force}
+
+The shear can induce a velocity in the retained modes even
+when their residual vanishes. To measure the departure of the
+fast variables from equilibrium as the profile changes, we
+therefore solve for the point at which their instantaneous
+velocity vanishes and center the coordinates at that point.
+
+Use the rank-stratum Morse coordinates from
+Lemma~\ref{node:lem:normal-active}. Denote their normal
+coordinate by $x$ and collect the other coordinates, apart from
+$r$, in $z$. Thus $z$ includes the target-component coordinate,
+the missing shape and both diagonal profiles, as well as the
+energy shear. The coordinate $x=0$ means that the active endpoint
+equals the selected stationary component. Write
+$f_x(r,x,z)$ for its training-time velocity, and
+$H_0$ for the fixed invertible Morse Hessian in this subsection.
+All assertions below are local on a bounded profile chart.
+Powers $\lambda^j$ in the estimates below and in
+Appendix~\ref{node:sec:basin-cones} denote polynomial bounds
+with a finite exponent that may increase from line to line.
+
+\begin{proposition}[A profile-dependent zero-normal-force graph]
+\label{node:prop:active-zero-force}
+For all sufficiently large $\lambda$, there is a unique small
+solution $x_*(r,z)$ of $f_x(r,x_*(r,z),z)=0$. More precisely,
+uniqueness holds in a ball $\norm x<\lambda^{-j}$ for a fixed
+chart-dependent exponent $j$, after increasing the entry value
+of $\lambda$. The solution is smooth at every $r>0$, and
+\begin{equation}\label{node:eq:active-zero-force-size}
+ \norm{x_*}\le Cr\lambda^{-1/2}\norm\zeta_{L^2},
+ \qquad x_*(r,z)=0\quad\hbox{if }\zeta=0.
+\end{equation}
+Its first two profile derivatives and their first $\lambda$
+derivatives are bounded by $Cr\lambda^j$, with $j$ enlarged
+if necessary. In dimension three this applies to the largest,
+middle and smallest retained target modes. In every dimension,
+equal target singular values are included in the component
+coordinate; they are not inverted in $H_0$.
+\end{proposition}
+\begin{proof}
+We track the constants in the implicit-function argument as
+$r\to0$. The active equation of
+Lemma~\ref{node:lem:normal-active} has the exact form
+\begin{equation}\label{node:eq:zero-force-active-equation}
+ f_x=-N(r,x,z)H_0x+g(r,x,z)+J(r,x,z)x,
+ \quad c\lambda^{-1}I\preceq N\preceq CI .
+\end{equation}
+Here $N=L M_{\mathcal T\mathcal T}L^*$ for the active coordinate
+map $L$, and
+$g=-L M_{\mathcal T\mathcal N}E_{\mathcal N}$.
+The coisometry and shear estimates give
+\[
+ \norm{N^{-1/2}g}\le Cr\norm\Xi_{L^2},\qquad
+ \norm{N^{-1/2}J}\le Cr .
+\]
+These estimates hold throughout the coordinate neighborhood.
+
+The coefficients in \eqref{node:eq:zero-force-active-equation} have
+polynomially bounded coordinate derivatives of each fixed finite
+order. One can check this directly in the Gram formula: its
+retained--missing factors contain $r^s$ or $r^{1-s}$, and its
+missing--missing factors contain $r^2$; the triangular inverse
+introduces no negative power after the endpoint factors have
+been included. Differentiation in $\lambda$ only inserts bounded
+powers of $s$ and $1-s$. The inverse shear map in
+\eqref{node:eq:shear-energy-isometry} and the endpoint profile
+coordinates have polynomial derivative bounds. In particular
+$g$ and $J$, and their profile and active derivatives, retain a
+factor $r$, with polynomial bounds on the remaining factors.
+
+At $x=0$, $D_xf_x=-N_0H_0+O(r\lambda^j)$.
+Its inverse has norm $O(\lambda)$, because $H_0$ is invertible.
+Quantitative contraction with this frozen inverse gives a root
+in a ball of radius $r\lambda^j$ and uniqueness in a sufficiently
+small polynomial-radius ball. Exponential smallness of
+$r=e^{-\lambda}$ dominates every polynomial loss in this argument.
+Differentiating the implicit equation gives the asserted derivative
+bounds, including the factor $r$.
+
+To sharpen the size estimate, evaluate
+\eqref{node:eq:zero-force-active-equation} at its root and multiply
+by $N^{-1}$. Since $\norm{N^{-1/2}}\le C\sqrt\lambda$,
+\[
+ \norm{x_*}
+ \le Cr\sqrt\lambda\,\norm\Xi_{L^2}
+       +Cr\sqrt\lambda\,\norm{x_*}.
+\]
+Absorb the last term and use
+$\norm\Xi_{L^2}\le\lambda^{-1}\norm\zeta_{L^2}$.
+When $\zeta=0$, the Gram metric is block diagonal,
+$M_{\mathcal T\mathcal N}=0$, so $x=0$ solves the equation.
+The local uniqueness just established completes the proof.
+\end{proof}
+
+Only the normal velocity vanishes on this graph. The component
+coordinate and the profiles can still move, so the graph need not
+be invariant. We now bound the lag behind this moving graph.
+
+\begin{lemma}[Physical speed in profile coordinates]
+\label{node:lem:energy-profile-speed}
+On a bounded, uniformly positive profile chart with bounded energy
+shear, for some fixed $p$ and all sufficiently large $\lambda$,
+\begin{equation}\label{node:eq:energy-profile-speed}
+ |\dot\lambda|+\|\dot z\|\le C(1+\lambda)^p(r+\|x\|).
+\end{equation}
+The diagonal profiles use $H^1$ and the energy shear uses $L^2$.
+\end{lemma}
+\begin{proof}
+Use the training-time identities of
+Lemma~\ref{node:lem:physical-profile-jets} below, which are
+kinematic identities on the whole chart, independent of tracking.
+In \eqref{node:eq:physical-middle-jet} the three active blocks
+are $O(e)$ and the fourth is $O(r)$, with uniformly bounded
+conjugating matrices. Thus the middle factor has $L^2$ norm
+$O(r+e)$. Equation~\eqref{node:eq:endpoint-physical-jets} and the
+separation of the two singular groups give the same estimate
+for the endpoint, frame and log-volume velocities. Both cross
+kernels in \eqref{node:eq:full-moving-depth-connection} decay, so
+taking one depth derivative costs at most $C(1+\lambda)$.
+The Schur equations and the derivative of
+$\zeta=\Xi'-\lambda\Xi$ cost at most one more such factor.
+Now use $e\asymp\|x\|$.
+\end{proof}
+
+\begin{theorem}[Tracking the nonlinear active equilibrium]
+\label{node:thm:nonlinear-active-tracking}
+Along every regular partial collapse, in a sufficiently late
+profile chart there is a finite exponent $p$ such that
+\begin{equation}\label{node:eq:nonlinear-active-tracking}
+ \norm{x_t-x_*(r_t,z_t)}\le Cr_t^2\lambda_t^p,\qquad
+ \frac{e_t}{r_t}\le C\lambda_t^{-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $u=x-x_*$ and keep the mobility at the \emph{actual} state.
+Subtract \eqref{node:eq:zero-force-active-equation} at $x_*$ from
+the same equation at $x$. The difference of the mobilities
+multiplies $H_0x_*$, which is $O(r\lambda^p)$, while the
+derivatives of $g$ and $J$ have a factor $r$.
+By \eqref{node:eq:energy-profile-speed} and the derivative bounds on
+$x_*$, its velocity is at most $Cr\lambda^p(r+\|u\|)$, increasing
+$p$ if needed. Consequently
+\[
+ \dot u=-N_tH_0u+f_t,\qquad
+ \|f_t\|\le Cr_t\lambda_t^p(\|u\|+r_t).
+\]
+The signed form $Q=u^\top H_0 u$ controls both signs of the
+Hessian. Since $H_0^2=I$, $\lambda_{\min}(N_t)\ge c/\lambda_t$
+and $r_t=e^{-\lambda_t}$, Young's inequality yields, for late $t$,
+\[
+ \dot Q\le-\frac{c}{\lambda_t}\|u\|^2
+             +C r_t^4\lambda_t^{2p+1}.
+\]
+No derivative of $N_t$ or its eigenspaces is needed.
+
+Fix large $t$ and integrate on $[t/2,2t]$. There
+$r_v\asymp r_t\asymp t^{-1}$ and $\lambda_v\asymp\lambda_t\asymp\log t$
+by Theorem~\ref{node:thm:regular-partial}. Use
+$w(v)=\exp(-b|v-t|/\lambda_t)$ with $b>0$ small and fixed.
+As $|Q|\le\|u\|^2$, the term involving $w'$ is absorbed by
+the negative quadratic term. Boundedness of $u$ on the chart
+controls both boundary terms. Since $\int w\le 2\lambda_t/b$,
+\[
+ \int_{t/2}^{2t}w(v)\|u_v\|^2\,\dd v
+ \le C\lambda_t e^{-bt/(2\lambda_t)}
+        +C r_t^4\lambda_t^{2p+3}.
+\]
+On $[t,t+1]$ the weight is bounded below. Choose a point
+where $\|u\|$ is at most its root mean square on that interval
+and integrate back to $t$ using $\|\dot u\|\le
+C\|u\|+Cr_t^2\lambda_t^p$. This proves the first estimate
+after enlarging $p$. Finally \eqref{node:eq:active-zero-force-size}
+and \eqref{node:eq:shear-energy-preparation} give
+$\|x_*\|\le Cr/\lambda$. Use $e\asymp\|x\|$ for the second.
+\end{proof}

@@ -1,0 +1,257 @@
+\section{Heavy-ball training at finite and continuous depth}
+\label{app:rhb}
+
+We estimate the derivatives of the predictor map along training,
+then apply the energy and length estimates of
+Appendix~\ref{app:common-energy}. The length estimate also
+controls the error when comparing a network to the ODE over
+an infinite training interval.
+
+We use the same Hilbert norm for step fields and ODE controls.
+Dots denote derivatives in the common training time $t$.
+We suppress the norm
+subscript on controls. The endpoint calculus in
+Appendix~\ref{app:resnets} gives a locally Lipschitz force.
+For all $\eta\ge0$, dissipation gives
+$\|A_t-A_0\|\le\sqrt{t\cE_0}$. On each finite interval the force
+is therefore bounded. For $\eta=0$ this bounds the velocity
+$V=-F$; for $\eta>0$ the energy also bounds $\eta\|V\|$.
+The state and its time derivative stay bounded, proving global
+existence and uniqueness by continuation.
+
+\subsection{The cost of inertia in the depth law}
+
+The partial product estimates of
+Appendix~\ref{app:amplifications} use the Gram differences
+only at the time of the estimate. To apply them under momentum
+we therefore need a uniform bound on their variation. We
+derive this bound by differentiating each difference twice
+and summing the contributions of the layer velocities.
+For finite $N$, the first derivative of the map $A\mapsto D_k$
+annihilates $F$ by $U_{k+1}^\top F_{k+1}=F_kU_k^\top$.
+At $\eta=0$ this gives $\dot D_k=0$. Otherwise the constant
+second derivative gives
+\[
+ \eta^2\ddot D_k+\dot D_k=\eta^2 B_k,\qquad
+ B_k:=\frac{2}{N^2}(V_{k+1}^\top V_{k+1}-V_kV_k^\top).
+\]
+Likewise, \eqref{node:eq:depth-law} is a linear plus quadratic map
+from $\Hcal$ to distributions. Its derivative annihilates $F$
+by the commutator identity in the proof of
+Proposition~\ref{node:prop:depth-conservation}. Thus $\dot D=0$
+at zero inertia, and at positive inertia
+\[
+ \eta^2\ddot D+\dot D=\eta^2 B,\qquad
+ B:=2(V^\top V-VV^\top)\,\mathrm ds .
+\]
+In either model, with $k_0(t)=1$ and
+$k_\eta(t)=1-e^{-t/\eta^2}$ for $\eta>0$, we have
+\begin{equation}\label{eq:rhb-kernel}
+ D(t)=D(0)+\eta^2 k_\eta(t)\dot D(0)+
+ \eta^2\int_0^t k_\eta(t-r)B(r)\,\dd r .
+\end{equation}
+For the ODE the formula holds in distributions. Pointwise,
+both $V^\top V$ and $VV^\top$ lie between zero and
+$\|V(s)\|_{\F}^2 I_d$. Thus $|B|_\infty\le 2\|V\|^2$ in
+operator-norm variation. Integration using
+$\int_0^\infty\|V\|^2\,\dd t\le\cE_0$ gives $|D(t)|_\infty\le K$.
+
+For finite $N$ use the two subadditive quantities
+$h_\pm(D)=\sum_{j<N}[\lambda_{\max}(\pm D_j)]_+$
+from Appendix~\ref{app:amplifications}. Keeping only the positive
+term in $\pm B_j$ gives $Nh_\pm(B)\le2\|V\|^2$. Thus
+\begin{equation}\label{eq:rhb-signed-drift}
+ N\max\{h_+(D(t)),h_-(D(t))\}\le K .
+\end{equation}
+Summing $\|B_j\|_{\op}$ instead would charge each interior
+velocity twice. The signed estimate avoids that loss in both
+partial-product bounds.
+
+For cell averages, the initial data satisfy the depth-independent bounds
+\[
+ \begin{aligned}
+ |D(0)|_N &\le 2\operatorname{Var}(\operatorname{sym} A_0)+2\|A_0\|^2,\\
+ |\dot D(0)|_N &\le 2\operatorname{Var}(\operatorname{sym} V_0)
+                         +4\|A_0\|\|V_0\|.
+ \end{aligned}
+\]
+Indeed, expanding $N D_k$ gives twice the adjacent difference
+of the symmetric parts and the difference of two quadratic terms
+divided by $N$. The sum of adjacent variations of cell means is
+bounded by total variation: average the variation along grids with
+a common offset in the first cell. Apply Cauchy--Schwarz to the
+quadratic terms and to their derivatives. The distributional
+formula gives the same bounds directly at $N=\infty$.
+
+\begin{lemma}[Bounds on partial products]\label{lem:rhb-products}
+Under the weight bound of Theorem~\ref{thm:resnet-conditional} (case (i))
+or the margin and depth-law assumptions of
+Proposition~\ref{prop:resnet-imbalance} (case (ii)), the following lower
+bound holds for all $\eta\ge0$. The upper bounds apply when
+$C$ is specified, with linear and bilinear operator norms into
+Frobenius space:
+\begin{equation}\label{eq:rhb-calculus}
+ \|D\Phi_N(A)\|\le C,\qquad
+ \|D^2\Phi_N(A)\|\le C,\qquad
+ \|\Gcal_{N,A} E\|\ge q\|E\|_{\F}\quad\text{for all }E .
+\end{equation}
+In case (ii) the two upper bounds require only $\|P\|_{\op}\le M$
+and the depth-law budget.
+\end{lemma}
+\begin{proof}
+For the upper bounds assume $C$ is specified.
+The first variation inserts one perturbation between two
+propagators; the second inserts two perturbations in both
+orders between three propagators. It therefore suffices for
+the upper bounds that the product of the corresponding
+propagator norms be at most $C$. For instance,
+\[
+ \|D^2\Phi_N(A)[Y,Z]\|_{\F}
+ \le \frac C{N^2}\sum_{i\ne j}\|Y_i\|_{\F}\|Z_j\|_{\F}
+ \le C\|Y\|\|Z\|.
+\]
+For the ODE the two orderings cover the integration square
+up to a null set. In case (i) use the exponential of the sum
+of the depth integrals of $\|A(s)\|_{\op}$ and the lower bound
+in Appendix~\ref{app:resnets}. In fact, for
+$2\le N<\infty$ the alternative $q$ of
+Proposition~\ref{node:prop:sharp-depth} extends case (i) to
+$B^2<2N$; its two-block obstruction still applies from rest.
+
+\emph{Finite depth in case (ii).}
+Write $d_j^\pm=[\lambda_{\max}(\pm D_j)]_+$.
+When an upper estimate is needed, start the amplification argument of
+Appendix~\ref{app:amplifications} with a unit top right
+singular vector of $U_1$. Then $w_1=\|U_1\|_{\op}^2$ and
+$w_{j+1}\ge w_j-d_j^-$. If $w_1>h_-(D)$, all amplifications
+are positive and $\prod_jw_j\le M^2$, hence
+$w_1\le M^{2/N}+h_-(D)$. Otherwise this bound is immediate.
+As $\|U_{j+1}\|_{\op}^2\le\|U_j\|_{\op}^2+d_j^+$,
+\[
+ \|U_j\|_{\op}^2\le M^{2/N}+2K/N\le M^{2/N}e^{2K/N}
+\]
+by \eqref{eq:rhb-signed-drift}. This proves the upper bounds
+for any disjoint intervals with at most $N$ layers in total.
+For the lower estimate only $\sigma_{\min}(P)\ge c$ is needed.
+Both estimates in Appendix~\ref{app:amplifications} now apply
+with $h$ replaced by $K/N$: the two penalties increase with $h$
+on their respective domains, and \eqref{eq:rhb-signed-drift}
+holds at each training time. At $N=1$ the adjoint is the identity.
+The uniform estimate
+$q\ge\min(1,c^2)e^{-K}$ follows from
+$1+K/(Nc^{2/N})\le(1+K/N)\max(1,c^{-2/N})$.
+
+\emph{Continuous depth in case (ii).}
+Write $\mathrm dD=C_D\,\mathrm d\mu$ for the current depth
+law. In \eqref{node:eq:signed-gram},
+\[
+ |d_\pm(s)|\le\tfrac14\int\|C_D\|_{\op}\,\dd\mu
+ =\tfrac14|D|_\infty\le K/4 .
+\]
+The same bound holds for the penalty $\mathfrak p(D)$ in
+\eqref{eq:rhb-spread}, since $\lambda_+(C_D)-\lambda_-(C_D)
+\le2\|C_D\|_{\op}$. This gives the lower estimate. Keeping the
+actual spread can improve it, for instance for scalar defects.
+
+For the upper bounds, let $G(s)=X_A(s)^\top X_A(s)$.
+By \eqref{node:eq:signed-gram} the squared propagator norm on
+$[a,b]$ is bounded by
+\[
+ \sup_{v\ne0}\frac{v^\top G(b)v}{v^\top G(a)v}
+ \le e^{d_+(a)-d_-(b)} M^{2(b-a)}
+\]
+since $(P^\top P)^b\preceq M^{2(b-a)}(P^\top P)^a$.
+For the three intervals $[0,a],[a,b],[b,1]$ the product of
+the norms is at most $Me^{K/2}$, as $d_\pm$ vanish at both
+endpoints. This even improves $C=Me^K$ at continuous depth.
+The same reasoning applies to two intervals. We can first
+remove a zero-mean scalar profile by
+Proposition~\ref{node:prop:scalar-gauge}: the endpoint and
+its derivatives are unchanged, and the projected kinetic
+energy is no larger.
+\end{proof}
+
+\subsection{From partial products to convergence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resnet-conditional} and Proposition~\ref{prop:resnet-imbalance}]
+By Lemma~\ref{lem:rhb-products} and PL,
+$\|F\|^2\ge 2\kappa q^2\Delta$.
+At positive inertia we also need the two upper bounds in
+\eqref{eq:rhb-calculus}. For any upper bound $\overline{\mathcal E}$
+on the energy, they give
+\[
+ \|F\|^2\le2LC^2\Delta,\qquad
+ \|\dot F\|\le H_C\|V\|\quad\text{a.e.},\qquad
+ H_C=LC^2+C\sqrt{2L\overline{\mathcal E}} .
+\]
+Indeed, differentiating the endpoint gradient costs at most
+$LC^2\|V\|$ and differentiating the adjoint costs at most
+$C\|\nabla\ell(P)\|_{\F}\|V\|$. Lipschitz continuity of
+$\nabla\ell$ suffices along the endpoint curve.
+Also $\kappa q^2\le LC^2$ since $q\le C$ and $\kappa\le L$
+(take $\kappa=L$ for a constant loss).
+
+Apply Lemma~\ref{lem:rhb-energy} with $r=\eta^2 H_C$ and
+$\overline{\mathcal E}=\cE_0$, taking $r=0$ at zero inertia.
+It gives \eqref{eq:rhb-rate} and bounds the remaining length
+from time $t$ by $\sqrt{8\cE_t/(3\kappa\tau)}/q$.
+Thus the weights have a strong limit, optimal by continuity.
+When $C$ is specified, $\|F_t\|\le C\sqrt{2L\Delta_t}$, so
+\eqref{eq:common-speed} gives the velocity estimate with
+$\nu=\lambda/2$. In particular the constants are uniform on
+a closed interval of inertias with common bounds on $C$, $1/q$,
+the initial energies and the initial speeds. Only at zero inertia
+can $C$ be absent. In this case the length estimate itself gives
+a bounded path, so $\|V_t\|=\|F_t\|\le
+e^{\sup_u\|A_u\|}\sqrt{2L\Delta_t}$.
+\end{proof}
+
+\subsection{Initialization tests without depth regularity}
+\label{app:rhb-budget}
+
+We prove Theorems~\ref{thm:resnet-small-loss} and~\ref{thm:resnet-margin}
+by a common length estimate. We allow arbitrary initial velocities
+so that the estimate also applies at a later training time.
+Write $a=\|A_0\|$, choose $B\ge a$ and put $C=e^B$,
+$H_C=LC^2+C\sqrt{2L\cE_0}$. Take either
+\[
+ q(x)=e^{-x}(1-x^2/N)\quad(N>B^2),\qquad
+ q(x)=\frac{c}{1+x}\quad
+  \big(\sigma_{\min}(P)\ge c>0\ \text{on }\Delta(P)\le\cE_0\big).
+\]
+In the second case there is no restriction on depth. In fact
+it suffices to have the margin on the connected component
+containing $P_0$, since $\Delta_t\le\cE_t\le\cE_0$.
+In either case $\sup_t\|A_t\|\le B$ and the convergence conclusions
+of Theorem~\ref{thm:resnet-conditional} hold with $q=q(B)$ if
+\begin{equation}\label{eq:rhb-budget}
+ \sqrt{\frac{2}{\kappa}
+   \big((1+3\eta^2H_C)\cE_0+\eta^2\dot\Delta_0\big)}
+ \le\int_a^B q(x)\,\dd x .
+\end{equation}
+The left side is $\sqrt{2\mathcal W_0/(\kappa\tau)}$ with
+$r=\eta^2H_C$ in \eqref{eq:rhb-energy}. With zero initial kinetic
+energy, either $\eta=0$ or $\dot\Delta_0=0$. The two choices of
+$q$ then give \eqref{eq:resnet-budget} and
+\eqref{eq:resnet-margin-budget}, respectively. For the latter at
+$\eta=0$, taking $B=(1+a)\exp(\sqrt{2\Delta_0/\kappa}/c)-1$
+gives the claimed gradient-flow bound.
+
+\begin{proof}[Proof of the length estimate]
+Until $y_t=a+\int_0^t\|V_u\|\,\dd u$ first reaches $B$,
+we have $\|A_t\|\le y_t\le B$. The partial product estimate
+in Theorem~\ref{thm:resnet-conditional} or the two-ended estimate
+in Lemma~\ref{node:lem:two-sided} gives
+$\|F_t\|\ge q(y_t)\|\nabla\ell(P_t)\|_{\F}$.
+The derivative bounds hold with $C=e^B$.
+By \eqref{eq:rhb-length},
+\[
+ \int_a^{y_t}q(x)\,\dd x
+ \le\sqrt{\frac{2}{\kappa\tau}}
+ \big(\sqrt{\mathcal W_0}-\sqrt{\mathcal W_t}\big).
+\]
+At contact, \eqref{eq:rhb-budget} forces $\mathcal W_t=0$,
+hence zero energy and stationarity. This includes $B=a$.
+We may therefore use $q(B)$ throughout and conclude as in
+Theorem~\ref{thm:resnet-conditional}.
+\end{proof}

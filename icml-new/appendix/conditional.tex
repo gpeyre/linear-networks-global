@@ -1,0 +1,495 @@
+\section{Conditioning at finite and continuous depth}
+\label{app:resnets}
+
+We give two lower bounds on the gradient in the depth
+metric. The first uses the size of the residual weights to
+control each partial product. The second compares the
+gradient at both ends of the network and requires only a
+margin on the full product. We then quantify the improvement
+available when adjacent factors are nearly balanced.
+
+\paragraph{Endpoint derivative and the weight bound.}
+We prove the pointwise estimates used in
+Theorem~\ref{thm:resnet-conditional}. The energy argument for
+all inertias is in Appendix~\ref{app:rhb}.
+A perturbation $H$ changes the finite product by
+$N^{-1}\sum_{k=1}^N U_{>k}H_kU_{<k}$. The factor $N^{-1}$ is
+absorbed by the step-space inner product when taking the adjoint.
+At continuous depth, variation of constants gives
+$D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s$.
+These derivatives give the force in \eqref{eq:rhb} and, at
+$\eta=0$, the gradient flow \eqref{node:eq:training}. The force
+is locally Lipschitz at every depth. At finite depth this follows
+from the product rule and $L$-smoothness. For the ODE on a ball
+of radius $M$ in $\Hcal$, each propagator has norm at most
+$e^M$. Variation of constants bounds the difference of propagators
+on any depth interval by $e^{2M}\|A-\widetilde A\|_{\Hcal}$.
+Apply this to both factors of the adjoint and use $L$-smoothness.
+
+Assume now $\|A\|_{\Hcal}\le B$ at a given time. For finite $N>B^2$,
+put $x_k=\|A_k\|_{\op}/N$. We have $\sum x_k\le B$ by
+Cauchy--Schwarz, $\sum x_k^2\le B^2/N$ and $0\le x_k<1$.
+Since $\sigma_{\min}(U_k)\ge1-x_k$, every backpropagated matrix obeys
+\[
+ \|U_{>k}^\top E U_{<k}^\top\|_{\F}
+ \ge \|E\|_{\F}\prod_{j\ne k}(1-x_j)
+ \ge \|E\|_{\F}e^{-\sum_j x_j}\prod_j(1-x_j^2)
+ \ge q_N(B)\|E\|_{\F}.
+\]
+We used $1+x\le e^x$ and $\prod_j(1-y_j)\ge1-\sum_j y_j$
+for $y_j\in[0,1]$. If every layer instead has norm at most $b<N$,
+the first product gives $q=(1-b/N)^{N-1}$, with $q=1$
+at depth one. At continuous depth, the two inverse propagator
+norms have product at most $\exp(\int_0^1\|A(s)\|_{\op}\,\dd s)$
+by Gronwall on the two disjoint intervals. This also shows that
+the ODE rate alone needs only a bound on this integral.
+
+\paragraph{Identity initialization.}
+Theorem~\ref{thm:resnet-small-loss}, proved for every inertia in
+Appendix~\ref{app:rhb-budget}, integrates $q_N$ along the length.
+Here we evaluate \eqref{eq:resnet-budget} at $\eta=0$.
+Write $a_0=\|A_0\|_{\Hcal}$. At $a_0=0$ and $B=1$, the integral for $N\ge2$ is at least
+$\int_0^1 e^{-v}(1-v^2/2)\,\dd v=3/(2e)$ and
+$q_N(1)\ge1/(2e)$.
+
+For the finite-depth bound in \eqref{eq:resnet-identity}, set
+$\delta:=1-r>0$ and $B:=\log(2/\delta)$. Since
+$\delta B^2=2B^2 e^{-B}\le8/e^2<2$, taking $N>4/\delta$
+gives $N>2B^2$. Consequently
+\[
+ \int_0^B q_N(v)\,\dd v
+ \ge 1-e^{-B}-\frac1N\int_0^\infty v^2e^{-v}\,\dd v
+ =1-\delta/2-2/N>r,\qquad
+ q_N(B)\ge\delta/4 .
+\]
+This gives the finite-depth exponent $2(\delta/4)^2$.
+For the ODE choose $B=-\log\delta$ instead: the integral
+is exactly $1-e^{-B}=r$ and the exponent is $2\delta^2$.
+More generally any strict ODE test
+$\sqrt{2\Delta_0/\kappa}<e^{-a_0}$ also works at all sufficiently
+large depths for strongly converging initial curves: choose $B$
+with strict slack at $N=\infty$ and use initial endpoint convergence
+from Lemma~\ref{node:lem:mesh-consistency}.
+
+\begin{proposition}[Sharp radius at fixed depth]
+\label{node:prop:sharp-depth}
+Fix $2\le N<\infty$ under Assumption~\ref{ass:loss}. If
+$\sup_t\|A_t\|_{\Hcal}\le B$ with $B^2<2N$, the conclusions of
+Theorem~\ref{thm:resnet-conditional} hold with the positive factor
+\[
+ q=\frac{e^{-B}}{\sqrt N}\left(1-\frac{B^2}{2N}\right)^2 .
+\]
+At $B^2=2N$ there are stationary nonoptimal examples even for squared
+loss to the identity.
+\end{proposition}
+\begin{proof}
+At any training time choose a layer $k$ maximizing
+$x_k=\|A_k\|_{\op}/N$. Set $a=B^2/(2N)<1$. Each $j\ne k$ satisfies
+$2x_j^2\le x_j^2+x_k^2\le 2a$. Thus all other layers are nonsingular.
+If $a>0$, concavity of $\log(1-y)$ on $[0,a]$ gives
+\[
+ \prod_{j\ne k}(1-x_j)
+ \ge e^{-B}\prod_{j\ne k}(1-x_j^2)
+ \ge e^{-B}(1-a)^{\sum_{j\ne k}x_j^2/a}
+ \ge e^{-B}(1-a)^2 .
+\]
+For $a=0$ the product is one. Keeping just the $k$th term in
+the squared depth norm gives $\|\Gcal_{N,A} E\|_{\Hcal}\ge q\|E\|_{\F}$.
+The dissipation and length arguments apply unchanged. This estimate
+is designed for a fixed depth; \eqref{eq:resnet-rate} is stronger
+as $N$ grows.
+
+For sharpness take $\Pi=e_1e_1^\top$, $A_1=A_2=-N\Pi$, and
+all other $A_j=0$. Both of the first two blocks equal $I_d-\Pi$.
+Then $\|A\|_{\Hcal}^2=2N$, $P=I_d-\Pi$ and $E=-\Pi$. Every
+backpropagated gradient includes at least one of the two projections
+and vanishes, while the loss is $1/2$.
+\end{proof}
+
+\subsection{A two-ended estimate at every depth}
+
+When only the full product is known to be well conditioned,
+the estimates on individual layers used above are unavailable.
+We instead compare the backpropagated gradient at an arbitrary
+layer with its values at the two ends of the network. The
+resulting inequality remains valid for singular products, a
+case we will use in the analysis of rank loss.
+
+\begin{lemma}[Endpoint residuals from backpropagation]\label{node:lem:two-sided}
+For $P=\Phi_N(A)$ at any depth, $F=\Gcal_{N,A} E$ and
+$a^2=\int_0^1\|A(s)\|_{\op}^2\,\dd s$, one has
+\begin{equation}\label{node:eq:two-sided}
+ 2\sigma_{\min}(P)\|E\|_{\F}
+ \le\|P^\top E\|_{\F}+\|EP^\top\|_{\F}
+ \le 2(1+a)\|F\|_{\Hcal}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At finite depth define $B_0=P^\top E$,
+$B_j=F_jU_j^\top$ for $1\le j\le N$.
+The product formula gives $B_N=EP^\top$ and
+$B_{j-1}=U_j^\top F_j$. Thus
+\[
+ B_j-B_{j-1}=(F_j A_j^\top-A_j^\top F_j)/N .
+\]
+Compare $B_0$ with $B_{k-1}$ and $B_N$ with $B_k$.
+The two sums of differences omit just layer $k$, where
+$\|B_{k-1}\|_{\F}+\|B_k\|_{\F}\le
+2(1+\|A_k\|_{\op}/N)\|F_k\|_{\F}$. Adding gives
+\[
+ \|B_0\|_{\F}+\|B_N\|_{\F}
+ \le 2\|F_k\|_{\F}+\frac2N\sum_{j=1}^N\|A_j\|_{\op}\|F_j\|_{\F}.
+\]
+Average over $k$ and use Cauchy--Schwarz. In the ODE,
+$F(0)=P^\top E$, $F(1)=EP^\top$ and
+$F'=FA^\top-A^\top F$ almost everywhere. For every $s$,
+\[
+ \|F(0)\|_{\F}+\|F(1)\|_{\F}\le
+ 2\|F(s)\|_{\F}+2\int_0^1\|A(u)\|_{\op}\|F(u)\|_{\F}\,\dd u .
+\]
+Integrate in $s$. This argument works for any $H^1$ solution of
+the commutator equation, including $F$ shifted by a constant
+scalar matrix. The first inequality is immediate.
+\end{proof}
+
+In Theorem~\ref{thm:resnet-margin}, the above estimate and
+the upper bounds on endpoint derivatives can equally use
+$a_t=(\int_0^1\|A_t(s)\|_{\op}^2\,\dd s)^{1/2}$ instead of
+the larger $\|A_t\|_{\Hcal}$. Both norms are $1$-Lipschitz
+in the training metric. Thus the same proof bounds $a_t$ by
+$B$ if the test uses $a=a_0$.
+
+\subsection{Comparison with the balanced product rate}
+
+To compare Proposition~\ref{prop:resnet-imbalance} with the
+balanced rate for deep linear networks, we first express both
+rates in the same training time. Under Euclidean gradient flow
+of $F(U_1,\ldots,U_N)=\ell(U_N\cdots U_1)$ in the factors,
+the endpoint velocity is a sum of $N$ contributions.
+The factor $1/N$ in \eqref{eq:resnet-clock} turns this sum into an
+average. For balanced square factors and nonsingular $P$, one can
+write $U_k=O_k S O_{k-1}^\top$ with orthogonal $O_k$ and a common
+positive diagonal $S$: start with an SVD of $U_1$ and use
+$U_{k+1}^\top U_{k+1}=O_k S^2 O_k^\top$ inductively.
+Thus $P=O_N S^N O_0^\top$, and the endpoint velocity is
+\begin{equation}\label{eq:resnet-balanced-metric}
+ \partial_t P=-\frac1N\sum_{k=1}^N
+ (PP^\top)^{(N-k)/N} E (P^\top P)^{(k-1)/N}.
+\end{equation}
+Each summand before averaging is a positive operator with minimum eigenvalue
+$\sigma_{\min}(P)^{2-2/N}$. The normalized operator converges at fixed
+$P$ to \eqref{node:eq:balanced-endpoint} by Riemann summation
+\citep{Cohen2023}. The next argument allows unequal Gram matrices and
+does not require a simultaneous choice of singular frames.
+
+\subsection{Pointwise amplification estimates}\label{app:amplifications}
+Fix any weights for which $\sigma_{\min}(P)\ge c$.
+We keep the positive and negative defects separate. Set
+\[
+ d_j^\pm=[\lambda_{\max}(\pm D_j)]_+,\qquad
+ h_\pm=\sum_{j<N}d_j^\pm,\qquad h=\max(h_+,h_-),\qquad b=c^{2/N}.
+\]
+All factors are invertible. Along $x_j=U_jx_{j-1}$ with
+$x_0\ne0$, put $w_j:=\|x_j\|^2/\|x_{j-1}\|^2$. Then
+$\prod_j w_j\ge b^N$. Since
+$\langle U_j^\top x_j,x_{j-1}\rangle=\|x_j\|^2$, Cauchy--Schwarz gives
+\[
+ w_{j+1}
+ =\frac{\|U_j^\top x_j\|^2+\langle x_j,D_j x_j\rangle}{\|x_j\|^2}
+ \ge w_j-d_j^- .
+\]
+Thus $w_i-w_r\le\sum_{i\le j<r}d_j^-\le h$ for $i<r$.
+Reversing and transposing the factors interchanges the signs.
+
+\emph{Bounds on partial products.}
+For a suffix of length $m\ge1$, either every amplification there
+is at least $b$, or one is smaller than $b$. In the second case
+all $N-m$ preceding amplifications are at most $b+h$. In both cases
+\[
+ \prod_{j=N-m+1}^N w_j
+ \ge \frac{b^N}{(b+h)^{N-m}}
+ =b^m(1+h/b)^{-(N-m)}.
+\]
+Every starting vector for the suffix is realized since the preceding
+product is invertible. This therefore bounds the squared minimum
+singular value of the suffix. The estimate holds also for $m=0$.
+Apply it to the reversed, transposed factors for $P^\top$ to bound
+prefixes: their adjacent differences are the $-D_j$ in reverse order.
+For layer $k$, the two lengths are $N-k$ and $k-1$, giving
+\[
+ \|U_{>k}^\top E U_{<k}^\top\|_{\F}^2
+ \ge b^{N-1}(1+h/b)^{-(N+1)}\|E\|_{\F}^2 .
+\]
+Averaging proves the first bound on the squared gradient relative
+to $\|E\|_{\F}^2$.
+
+\emph{Counting the effect of each defect.}
+Suppose $h<b$. For a split after layer $k$, define
+\[
+ K_{kj}:=\min(k,j)-kj/N,\qquad
+ L_k^\pm:=\frac1{b-h}\sum_{j<N}K_{kj}d_j^\pm .
+\]
+We claim that $\prod_{r>k}w_r\ge b^{N-k}e^{-L_k^-}$.
+If the product is below $b^{N-k}$, some $w_i>b$ for $i\le k$,
+so every $w_r$ with $r>k$ is at least $b-h$. Hence
+\[
+ (N-k)\log b-\sum_{r>k}\log w_r
+ \le\frac1N\sum_{i\le k<r}(\log w_i-\log w_r)
+ \le\frac1N\sum_{i\le k<r}\sum_{j=i}^{r-1}\frac{d_j^-}{b-h}=L_k^- .
+\]
+Indeed $\log w_i-\log w_r\le(w_i-w_r)/w_r$, and the number
+of pairs crossing $j$ is $\min(k,j)(N-\max(k,j))$.
+Since $K_{N-k,N-j}=K_{kj}$, the prefix before layer $k$
+costs $L_{k-1}^+$. Jensen's inequality gives
+\[
+ \|\Gcal_{N,A} E\|_{\Hcal}^2
+ \ge b^{N-1}\|E\|_{\F}^2\frac1N\sum_{k=1}^N e^{-L_{k-1}^+-L_k^-}
+ \ge b^{N-1}\|E\|_{\F}^2
+ \exp\left(-\sum_{j<N}\frac{j(N-j)}{2N}
+              \frac{d_j^++d_j^-}{b-h}\right).
+\]
+Here $\sum_{k=1}^{N-1}K_{kj}=j(N-j)/2$. The penalty is at most
+$Nh/[4(b-h)]$ by $j(N-j)\le N^2/4$ and $h_++h_-\le2h$.
+At zero inertia $h\le h_N=\sum_{j<N}\|D_j(0)\|_{\op}$;
+at every inertia we will use $h\le K/N$ from \eqref{eq:rhb-signed-drift}.
+
+\paragraph{Depth limit.}
+For cell averages of a $C^1$ curve $A_0$, writing $s_k=k/N$,
+\[
+ N^2D_k=N(A_{k+1}+A_{k+1}^\top-A_k-A_k^\top)
+         +A_{k+1}^\top A_{k+1}-A_k A_k^\top
+       =\mathcal C_{A_0}(s_k)+o(1)
+\]
+uniformly by continuity of $A'_0$, as in the continuum
+moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
+Thus $Nh_N\to H:=\int_0^1\|\mathcal C_{A_0}(s)\|_{\op}\,\dd s$.
+For $C^1$ initial velocities, the same expansion with $A_0+uV_0$
+in place of $A_0$ gives convergence of $N^2\dot D_k(0)$ to the
+corresponding derivative of the depth law: both sides are quadratic
+in $u$, so subtract their values at $u=\pm1$ and divide by two.
+Convergence of the initial energies then gives $K\to K_\infty$.
+
+\paragraph{Gradient descent versus gradient flow.}
+For squared loss, \citet[Theorem~1]{AroraCohenGolowichHu2019}
+use the same positive margin
+$c=\sigma_{\min}(T)-\|P_0-T\|_{\F}$ and require approximate balance.
+At fixed target and margin, their sufficient upper bounds on the
+individual Gram defects and on the Euclidean step size scale as
+$N^{-3}$. Taking a step of this order in their bound gives
+$O(N^3\log(\Delta_0/\varepsilon))$ steps to reach loss $\varepsilon$.
+Smooth residual profiles typically have defects of order $N^{-2}$.
+For gradient flow, Theorem~\ref{thm:resnet-margin}
+needs no defect bound, and Proposition~\ref{prop:resnet-imbalance}
+exploits this scale to improve the exponent near balance. A discrete update
+introduces a quadratic correction in the step size, so the flow
+estimate alone gives no iteration complexity.
+
+\subsection{Depth regularity and conservation}
+
+For smooth profiles the quantity $\mathcal C_A$ in
+\eqref{node:eq:depth-law} is the real form of the continuum
+moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
+We call an initial profile \emph{regular} if $\mathcal C_{A_0}$
+is a finite matrix-valued Radon measure on $(0,1)$, and
+\emph{balanced} if it vanishes. For gradient flow we need to check regularity only at initialization.
+
+\begin{remark}[Regularity of the symmetric part]
+For $A\in L^2$ the quadratic part $A^\top A-AA^\top$ lies in
+$L^1$. Thus regularity is equivalent to bounded variation of
+$\operatorname{sym} A:=(A+A^\top)/2$, and the depth law has an
+$L^1$ density precisely when $\operatorname{sym} A\in W^{1,1}$.
+The skew part needs no depth regularity. We can also eliminate
+the variable part of the trace without changing the predictor.
+\end{remark}
+
+The following identity holds in distributions for any predictor
+loss along a differentiable gradient flow. In particular, the
+singular part of $\partial_s(\operatorname{sym}A_t)$, including
+any jumps, is independent of training time.
+
+\begin{proposition}[Depth conservation for $L^2$ controls]
+\label{node:prop:depth-conservation}
+For every $A_0\in\Hcal$, direct gradient flow preserves
+$\mathcal C_{A_t}=\mathcal C_{A_0}$ as distributions.
+It also preserves the centered trace profile
+$\tr A_t(s)-\int_0^1\tr A_t(r)\,\dd r$.
+\end{proposition}
+\begin{proof}
+The propagators are bounded and belong to $H^1$ in depth. Writing
+$H:=\partial_t A=-\Gcal_A(E)$ therefore gives $H\in H^1$ and
+$\partial_sH=HA^\top-A^\top H$.
+Differentiating \eqref{node:eq:depth-law} in training time gives
+\[
+ \partial_s(H+H^\top)+H^\top A+A^\top H-HA^\top-AH^\top=0 .
+\]
+This computation is valid in distributions: the quadratic map from
+$L^2$ to $L^1$ is continuously differentiable, and all products with
+$H$ are integrable. Finally,
+$\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+\end{proof}
+
+\begin{proposition}[The unused scalar depth profile can be removed]
+\label{node:prop:scalar-gauge}
+Define the closed subspace
+$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(s)\text{ is constant a.e.}\}$.
+For $A\in\Hcal$ set
+\[
+ f_A(s):=d^{-1}\left(\tr A(s)-\int_0^1\tr A(u)\,\dd u\right),
+ \qquad A^\circ:=A-f_AI_d.
+\]
+Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
+and $\Phi(A)=\Phi(A^\circ)$.
+Under \eqref{eq:rhb} at $N=\infty$, $A_t^\circ$ follows the same
+training law with projected initial data, and
+\[
+ f_{A_t}=
+ \begin{cases}
+ f_{A_0},&\eta=0,\\
+ f_{A_0}+\eta^2(1-e^{-t/\eta^2})f_{V_0},&\eta>0 .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+For any scalar $f\in L^2$ of zero integral,
+$X_{A+fI_d}(s)=e^{\int_0^s f}X_A(s)$.
+The scalar factors cancel in the endpoint and its adjoint
+derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
+Also $\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+Projecting the equation gives the asserted dynamics on
+$\Hcal_{\rm red}$, while the orthogonal component solves
+$\eta^2\ddot f+\dot f=0$.
+\end{proof}
+
+\subsection{Signed Gram comparison at continuous depth}
+
+At a fixed training time write $X=X_A$, $P=X(1)$,
+$G(s)=X(s)^\top X(s)$ and $H=P^\top P$. The balanced profile
+has $G(s)=H^s$. The next estimate controls the deviation from
+this curve using only the current depth law. Keeping its two
+signs separate yields the rate in Proposition~\ref{prop:resnet-imbalance};
+the two-sided estimate will also be used near singular predictors.
+
+\begin{theorem}[Gram comparison for a finite depth measure]
+\label{node:thm:gram-comparison}\label{node:prop:measure-gram-comparison}
+Suppose $\operatorname{sym} A\in BV$ and write
+$\mathrm d\mathcal C_A=C\,\mathrm d\mu$ for a finite positive
+measure $\mu$. With $K(s,u)=\min(s,u)-su$, define
+\[
+ d_\pm(s)=\int_{(0,1)}K(s,u)\lambda_\pm(C(u))\,\mathrm d\mu(u),
+ \qquad \lambda_+=\lambda_{\max},\quad\lambda_-=\lambda_{\min}.
+\]
+Then
+\begin{equation}\label{node:eq:signed-gram}
+ e^{-d_+(s)} H^s\preceq G(s)\preceq e^{-d_-(s)}H^s .
+\end{equation}
+In particular, writing $\mu_0=|\mathcal C_A|$ for the Frobenius
+total variation measure, set
+\begin{equation}\label{node:eq:measure-depth-defect}
+ D_0(s):=\int_{(0,1)} K(s,u)\,\mathrm d\mu_0(u),\qquad
+ \chi_0:=\max_sD_0(s)\le\tfrac14\mu_0((0,1)).
+\end{equation}
+Since $|d_\pm|\le D_0$, it follows that
+\begin{equation}\label{node:eq:gram-order}
+ e^{-D_0(s)} H^s\preceq G(s)\preceq e^{D_0(s)} H^s .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The argument compares $G$ with $H^s$ in the most expanded
+direction at a possible interior maximum. Since $X\in H^1$
+and $G'=X^\top(A+A^\top)X$ is of bounded variation,
+the product rule and $XG^{-1}X^\top=I$ give the measure identity
+\[
+ \mathrm dG'=G'G^{-1}G'\,\dd s+X^\top C X\,\mathrm d\mu .
+\]
+In particular no derivative of the skew part of $A$ is required.
+Put $B=\tfrac12\log H$, $M(s)=e^{-sB}G(s)e^{-sB}$ and fix
+a unit vector $v$. For $w=e^{-sB}v$ and $f=v^\top Mv=w^\top Gw$
+one has $f'=w^\top z$ with $z=G'w-2GBw$. Differentiating once more,
+\[
+ \mathrm df'=w^\top X^\top C Xw\,\mathrm d\mu
+ +\big[z^\top G^{-1}z+2(v^\top MB^2v-v^\top BMBv)\big]\,\dd s .
+\]
+As $(f')^2\le f z^\top G^{-1}z$ and $-d_-''=\lambda_-(C)\,\mathrm d\mu$,
+\[
+ (\log f+d_-)''\ \ge\
+ \frac{2}{f}\big(v^\top MB^2v-v^\top BMBv\big)\,\dd s
+\]
+in distributions. Indeed $f$ is positive and Lipschitz with
+$f'\in BV$, so $\mathrm d(\log f)'=f^{-1}\mathrm df'-
+(f'/f)^2\,\dd s$ also accounts for the atoms of $\mathrm df'$.
+The right-hand density in the inequality is continuous.
+
+For $\epsilon>0$ maximize
+$\log(v^\top M(s)v)+d_-(s)-\epsilon s(1-s)$ over $s$ and unit $v$.
+The boundary values are zero. At an interior maximum $v$ is
+a top eigenvector of $M(s)$, so
+$v^\top MB^2v=\lambda_{\max}(M)\|Bv\|^2\ge v^\top BMBv$.
+With this $v$ fixed, the displayed inequality and the additional
+$2\epsilon$ imply strict convexity in a neighborhood, a contradiction.
+Letting $\epsilon\downarrow0$ proves the upper bound.
+For the field $-A^\top$ the fundamental solution is $X^{-\top}$,
+the Gram path is $G^{-1}$ and the depth law is $-\mathcal C_A$.
+The upper bound for this field gives the lower bound by inversion.
+\end{proof}
+
+\paragraph{Gradient transmission.}
+If $\sigma_{\min}(P)\ge c$, the two sides of \eqref{node:eq:signed-gram}
+control the prefix and suffix simultaneously. Indeed
+$Q_A(s)Q_A(s)^\top=P G(s)^{-1}P^\top$ and
+$P H^{-s}P^\top=(PP^\top)^{1-s}$. Thus
+\[
+ \|Q_A(s)^\top E X(s)^\top\|_{\F}^2
+ \ge e^{d_-(s)-d_+(s)}c^2\|E\|_{\F}^2 .
+\]
+Integrate and apply Jensen's inequality, using
+$\int_0^1 K(s,u)\,\dd s=u(1-u)/2$. This gives
+\begin{equation}\label{eq:rhb-spread}
+ \|\Gcal_A E\|_{\Hcal}^2\ge c^2e^{-\mathfrak p(\mathcal C_A)}\|E\|_{\F}^2,
+ \quad
+ \mathfrak p(\mathcal C_A):=\tfrac12\int_{(0,1)}
+ u(1-u)(\lambda_+(C)-\lambda_-(C))\,\mathrm d\mu .
+\end{equation}
+The spread is independent of the dominating measure by positive
+homogeneity. A common dominating measure gives subadditivity.
+Scalar multiples of the identity do not affect the spread.
+
+\subsection{The half-turn example}\label{app:half-turn}
+A scalar calculation on the active plane explains the failure of
+training from zero at finite and continuous depth.
+
+\begin{example}[A reachable target with a failing initialization]\label{node:ex:collapse}
+Let $\Pi$ project onto the first two coordinates of $\R^d$,
+$T=I_d-2\Pi$, and use squared loss. Start at $A_0=0$ with
+zero velocity for $\eta>0$. In the ODE for every $\eta\ge0$,
+and at depth $N\ge2$ if $8\eta^2\le N$, we have
+$P_t\to I_d-\Pi$ and $\Delta_t\to1$.
+\end{example}
+\begin{proof}
+Take the constant field $z\Pi$. Its ODE endpoint is
+$I_d+(e^z-1)\Pi$. On the active plane, forward and backward propagators
+multiply to $e^z$ and the residual equals $(e^z+1)I_2$. The
+control gradient is therefore $e^z(e^z+1)\Pi$ at every depth.
+For $N$ layers the two subproducts contain $N-1$ scalar factors
+so $a=1+z/N$ obeys
+\[
+ \eta^2\ddot a+\dot a=-a^{N-1}(1+a^N)/N,\qquad a(0)=1.
+\]
+For $\eta>0$, start from rest. While $a>0$, the region
+$0<a\le1$, $0\le w\le4/N$ for $w=-\dot a/a$ is invariant:
+$\dot a=-wa$, $\dot w\ge0$ at $w=0$, and at the upper face
+$\eta^2\dot w\le16\eta^2/N^2-2/N\le0$. Also
+$a(t)\ge e^{-4t/N}$, excluding a finite hit of zero.
+At $\eta=0$ the same bounds follow from the first-order equation.
+A positive limit of $a$ would force $\dot a$ to approach a
+strictly negative constant, by the velocity equation. Thus
+$a\downarrow0$ and $z\downarrow-N$. The same argument for the
+ODE gives $z\downarrow-\infty$ at every inertia, since
+$e^z(e^z+1)$ stays strictly positive at every finite $z$.
+In either case two singular values vanish and the gap tends
+to one. At finite depth the single choice $A_1=N(T-I_d)$, with
+all other layers zero, realizes $T$. In the ODE take a constant
+generator with first block $\left(\begin{smallmatrix}0&-\pi\\\pi&0\end{smallmatrix}\right)$
+and zeros elsewhere. Training from zero stays in the family $z\Pi$ and hence
+cannot reach the target.
+\end{proof}

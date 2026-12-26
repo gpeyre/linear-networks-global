@@ -1,0 +1,79 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{icml2026}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5> rsfs5 <6.5-8> rsfs7 <8-> rsfs10}{}
+\usepackage{enumitem,longtable,tabularx,needspace,placeins,xfrac,xurl}
+\usepackage{macros}
+\input{notation}
+\usepackage{bookmark}
+\graphicspath{{figures/}}
+\icmltitlerunning{Generic Global Convergence of Linear ResNets and Neural ODEs}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Generic Global Convergence of Linear ResNets and Neural ODEs}
+\begin{icmlauthorlist}
+\icmlauthor{Stephen Zhang}{flatiron,nyu}
+\icmlauthor{Gabriel Peyr\'e}{ens}
+\end{icmlauthorlist}
+\icmlaffiliation{flatiron}{Flatiron Institute, New York, USA}
+\icmlaffiliation{nyu}{New York University, New York, USA}
+\icmlaffiliation{ens}{CNRS, ENS, Universit\'e PSL, Paris, France}
+\icmlcorrespondingauthor{Stephen Zhang}{syz@syz.id.au}
+\icmlcorrespondingauthor{Gabriel Peyr\'e}{gabriel.peyre@ens.fr}
+\icmlkeywords{Linear networks, gradient flow, residual networks, heavy-ball momentum}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/result}
+\input{sections/reduction}
+\input{sections/collapse}
+\input{sections/numerics}
+\FloatBarrier
+\input{sections/conclusion}
+
+\section*{Impact Statement}
+This work studies optimization guarantees for linear models. The bounds
+address training loss. Assessing generalization and suitability
+for deployment requires separate, application-specific evidence.
+
+\section*{Use of AI Tools}
+Generative AI tools assisted with literature searches, research ideation,
+mathematical arguments, drafting, and editing.
+
+\bibliography{references,nodes}
+\bibliographystyle{icml2026}
+
+\clearpage
+\appendix
+\onecolumn
+\input{appendix/guide}
+\input{appendix/certificate}
+\input{appendix/conditions}
+\input{appendix/energy}
+\input{appendix/conditional}
+\input{appendix/appendix-residual-momentum}
+\input{appendix/transfer}
+\input{appendix/direct-guide}
+\input{appendix/calculus}
+\input{appendix/capture}
+\input{appendix/gram}
+\input{appendix/loss-levels}
+\input{appendix/total-collapse}
+\input{appendix/depth-law}
+\input{appendix/partial-collapse}
+\input{appendix/profiles}
+\input{appendix/tracking}
+\input{appendix/trapping}
+\input{appendix/completion}
+\input{appendix/shallow}
+\end{document}

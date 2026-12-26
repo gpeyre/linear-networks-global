@@ -1,0 +1,44 @@
+\section{Numerical Illustrations}\label{sec:numerics}
+
+We return to the half-turn $T=-I_2$. Figure~\ref{fig:half-turn}
+shows how a rotation breaks the symmetry of the failing
+trajectory from Section~\ref{sec:model}. We then compare the
+predictions at different depths and inertias.
+
+\paragraph{A small rotational perturbation.}
+Start the neural ODE at
+$A_0(s)=\varepsilon J$ with $0<\varepsilon<\pi/2$.
+The gradient flow in \eqref{eq:adjoint} preserves
+constant profiles $aI_2+bJ$, so $P=e^a\exp(bJ)$ and
+\[
+ \dot a=-e^a(e^a+\cos b),\qquad \dot b=e^a\sin b .
+\]
+With $w=e^{-a}$ we have $\dd w/\dd b=\csc b+w\cot b$.
+Since $w(\varepsilon)=1$, integration gives
+\[
+ \begin{aligned}
+ w&=\cot(\varepsilon/2)\sin b-\cos b,\\
+ t&=(b-\varepsilon)\cot(\varepsilon/2)
+    -\log\frac{\sin b}{\sin\varepsilon}.
+ \end{aligned}
+\]
+At $b=\pi/2$ the predictor has operator norm
+$\tan(\varepsilon/2)$, which can be arbitrarily small.
+Yet $b\to\pi$ and $w\to1$ as $t\to\infty$, so every such
+perturbation leads to $P_t\to-I_2$ (Figure~\ref{fig:half-turn}a).
+
+\paragraph{Noncommuting layers.}
+For Figure~\ref{fig:half-turn}b--d we use the finite rule
+\eqref{eq:finite-sampling} with $\bar A=0$ and $\varepsilon=1/4$.
+Depths $8$ and $2048$ use the first $7$ and $23$ Gaussian
+matrices of the same draw, respectively. We integrate the full
+matrix equations with an adaptive eighth-order solver.
+We record the largest Frobenius difference between predictors
+on the grid $0,0.05,\ldots,40$. Increasing depth from $64$ to
+$128$ reduces the error relative to depth $2048$ from $0.186$
+to $0.092$; the two reference depths $1024$ and $2048$ differ
+by $0.0062$. At depth $64$, halving $\eta$ from $0.10$ to
+$0.05$ reduces the error relative to gradient flow from
+$0.0433$ to $0.0109$. These finite-time comparisons illustrate
+the depth and inertia dependence of \eqref{eq:main-error}.
+The accompanying code reproduces all four panels.

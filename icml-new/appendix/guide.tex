@@ -1,0 +1,33 @@
+\section{Proof guide and explicit constants}\label{app:notation}
+\subsection{Roadmap}
+
+Theorem~\ref{thm:main} concerns squared loss.
+In the more general statements below, take $L=\kappa=1$,
+$\ell(P)=\|P-T\|_{\F}^2/2$ and $\dot A_0=0$ at positive inertia.
+
+\paragraph{Deterministic comparison.}
+Proposition~\ref{prop:transfer} uses the product estimate at
+the start of Appendix~\ref{app:resnets} and the mesh estimate
+of Lemma~\ref{node:lem:mesh-consistency}. The next subsection
+records explicit choices of the constants in that proof.
+Appendix~\ref{sec:resnets} collects quantitative alternatives
+for general smooth PL losses. Appendix~\ref{node:sec:finite-depth}
+allows weak convergence of the initial profiles and characterizes
+the necessary scaling of initial velocity.
+
+\paragraph{The exceptional set.}
+For Proposition~\ref{prop:generic}, start with the argument in
+Appendix~\ref{node:sec:guide}. The singular subsequence argument
+of Appendix~\ref{node:sec:gram} applies with $h(S)=\tr(S)/2$.
+Appendices~\ref{node:sec:unrestricted} and~\ref{node:sec:collapse}
+then suffice in the plane. At higher dimensions
+Appendices~\ref{node:sec:gram-geometry}--\ref{node:sec:basin-cones}
+also treat the case of surviving directions.
+Appendix~\ref{node:sec:completion} combines the null sets and
+extends the result to the larger class in Appendix~\ref{node:sec:main}.
+
+\paragraph{Two factors.}
+Appendix~\ref{app:shallow} is independent of the generic convergence
+proof. It illustrates how a one-sided spectral bound can replace
+predictor conditioning in the two-factor problem and gives a
+finite-width sampling rule for heavy-ball training.
