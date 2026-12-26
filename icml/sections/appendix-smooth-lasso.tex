@@ -1,40 +1,23 @@
-\section{A nonquadratic example: smoothed Lasso}
-\label{app:smooth-lasso}
-
-In the quadratic experiments of Figure~\ref{fig:bures-convergence-triptych},
-the curvature of the predictor loss is constant. To examine
-the same bounds when the curvature varies during training,
-we repeat the three experiments with a smoothed entrywise
-$\ell_1$ penalty on the predictor:
-\begin{equation}\label{eq:smooth-lasso-loss}
-  \ell(S)=\frac12\norm{S-S_{\rm teach}}_{\F}^2
-  +\lambda\sum_{i,j}\Bigl(\sqrt{S_{ij}^2+\delta^2}-\delta\Bigr),
-  \qquad \lambda=0.1,\quad \delta=0.01.
-\end{equation}
-The Hessian is diagonal, with entries
-$1+\lambda\delta^2/(S_{ij}^2+\delta^2)^{3/2}\in[1,1+\lambda/\delta]$.
-Thus $\ell$ is globally $1$-strongly convex and satisfies Assumption~\ref{ass:loss}
-with $\kappa=1$ and $L=11$.
-Since the penalty depends only on $S$, the covariance closure and
-spectral conservation laws apply unchanged.
-Its unique minimizer $S_{\rm reg}$ is generally different from the teacher; we compute it entrywise from
+\paragraph{A nonquadratic loss.}
+For Figure~\ref{fig:smooth-lasso-triptych} we replace the quadratic by
 \[
-  (S_{\rm reg})_{ij}-(S_{\rm teach})_{ij}
-  +\lambda\frac{(S_{\rm reg})_{ij}}{\sqrt{(S_{\rm reg})_{ij}^2+\delta^2}}=0.
+ \ell(S)=\tfrac12\|S-S_{\rm teach}\|_{\F}^2
+ +\lambda\sum_{i,j}\big(\sqrt{S_{ij}^2+\delta^2}-\delta\big),
+ \qquad \lambda=0.1,\quad \delta=0.01 .
 \]
-All loss gaps below are relative to $\ell_\star=\ell(S_{\rm reg})$.
-Positive smoothing does not generally yield exact sparsity; the nonsmooth limit $\delta=0$ is outside Assumption~\ref{ass:loss}.
+The Hessian is diagonal with entries
+$1+\lambda\delta^2/(S_{ij}^2+\delta^2)^{3/2}\in[1,11]$,
+so $\kappa=1$ and $L=11$ suffice. We compute the loss gap at
+the true minimizer by solving the strictly increasing scalar
+equation $x+\lambda x/\sqrt{x^2+\delta^2}=(S_{\rm teach})_{ij}$
+for each entry.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{bures_smooth_lasso_triptych.pdf}
 
-  \caption{Smoothed-Lasso counterpart of Figure~\ref{fig:bures-convergence-triptych}, using the same dimensions $(d_u,d_v)=(16,9)$, teacher,
-    initialization scales, and sampling seeds.
-    \textbf{(a)} White covariance $\Sigma_0=\alpha\Id_m$ for $\alpha=0.1,0.5,1,5$.
-    Dashed curves are the support-gap envelopes $\Delta_0 e^{-4\alpha\kappa t}$; dotted curves use the internal coarse determinant bound of Remark~\ref{rem:coarse-rate}.
-    \textbf{(b)} One input-output diagonal pair is scaled by $r\in\{0,1/8,\ldots,1\}$.
-    Here $g(\Sigma_0)=2r$; the dashed curve shows the white-reference envelope.
-    \textbf{(c)} The population covariance flow from $\Id_m$ and finite-width flows at widths $n=32,128,512,2048$, with five independent trials each.}
+  \caption{Smoothed-Lasso counterpart of Figure~\ref{fig:bures-convergence-triptych}, using the same teacher, initializations and sampling seeds.
+The solid curves show loss gaps relative to the penalized minimum.
+Dashed and dotted bounds use $\kappa=1$ as in the quadratic experiment.}
   \label{fig:smooth-lasso-triptych}
 \end{figure}

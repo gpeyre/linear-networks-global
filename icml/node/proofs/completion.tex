@@ -8,35 +8,13 @@ the theorem assumes bounded variation only of the symmetric
 trace-free part $\mathsf D A_0$. We identify the scalar part
 of the profile that leaves the entire predictor trajectory
 unchanged and regularize only that part.
-\begin{proposition}[The unused scalar depth profile can be removed]
-\label{node:prop:scalar-gauge}
-Define the closed subspace
-$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(t)\text{ is constant a.e.}\}$.
-For $A\in\Hcal$ set
-\[
- f_A(t):=d^{-1}\left(\tr A(t)-\int_0^1\tr A(u)\,\dd u\right),
- \qquad A^\circ:=A-f_AI_d.
-\]
-Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
-and $\Phi(A)=\Phi(A^\circ)$.
-Along training, $f_{A_s}=f_{A_0}$ and
-$A_s=A_s^\circ+f_{A_0}I_d$, where $A_s^\circ$ follows the
-restricted gradient flow.
-\end{proposition}
-\begin{proof}
-For any scalar $f\in L^2$ of zero integral,
-$X_{A+fI_d}(t)=e^{\int_0^t f}X_A(t)$.
-The scalar factors cancel in the endpoint and its adjoint
-derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
-Also $\tr\Gcal_A(E)(t)=\ip E{\Phi(A)}$ is independent of depth.
-These identities prove the assertion.
-\end{proof}
+We use the projection of Proposition~\ref{node:prop:scalar-gauge}.
 
 \begin{proof}[Proof of Theorem~\ref{node:thm:deviatoric-gaussian}]
+We first prove boundedness for the reference ODE at $\eta=0$.
 We work under the more general slicing condition \eqref{node:eq:slice-law}.
 For $d=1$, every monotone Gram loss is radial, so
-Proposition~\ref{node:prop:scalar} and Lemma~\ref{node:lem:radial}
-suffice. For case (i) apply
+Proposition~\ref{node:prop:scalar-hb} suffices. For case (i) apply
 Corollary~\ref{node:cor:rough-plane} directly. In the radial case
 in any dimension Lemma~\ref{node:lem:radial} preserves the whole
 trajectory up to time change, in particular its bound $B_*$.
@@ -74,8 +52,11 @@ Conversely boundedness implies exact fitting by
 Theorem~\ref{thm:resnet-conditional}, with squared-loss exponent $2e^{-2B_*}$.
 
 Returning to the given loss in both cases, boundedness is equivalent
-to entering $2\Delta_s<c_-\sigma_{\min}(T)^2$ at some finite time
-by the proof of Proposition~\ref{node:prop:gram}.
+to entering $2\Delta_t<c_-\sigma_{\min}(T)^2$ at some finite time
+for gradient flow: the quadratic lower bound gives a strict
+predictor margin after entry, so Theorem~\ref{thm:resnet-margin}(ii)
+applies there; conversely boundedness forces vanishing loss by
+Theorem~\ref{thm:resnet-conditional}.
 The entrance set is open by continuous dependence at fixed time.
 It is dense because it has probability one for a full-support law
 with smooth paths. For instance, take independent standard normal
@@ -84,15 +65,16 @@ of each entry, $j\ge0$. Every derivative series converges absolutely
 and uniformly almost surely by summability in expectation, and
 all covariance eigenvalues are positive.
 
-Fix any successful initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
+Fix any successful initial curve and $0<\lambda<2\kappa q_*^2$.
 The cell averages converge in $\Hcal$ by density of continuous
-curves and contractivity of orthogonal projection. Thus $\eta=0$
-in Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
-$2\kappa e^{-2B}>\lambda$. By \eqref{node:eq:deep-bound} choose $N_0>B^2$
-so that $\sup_s\|A_s^{(N)}\|_{\Hcal}\le B$ for all $N\ge N_0$
-and $2\kappa q_{N_0}(B)^2>\lambda$.
-Theorem~\ref{thm:resnet-conditional} gives \eqref{node:eq:common-rate}
-and convergence of the weights at every such depth.
+curves and contractivity of orthogonal projection. Thus $\xi=0$
+in Theorem~\ref{node:thm:finite-transfer}. The initial momentum vanishes
+for every $\eta$. Take any $B>B_*$.
+The deterministic theorem now gives $N_0$ and $\eta_0>0$
+with \eqref{eq:rhb-generic} on the entire range
+$N\ge N_0$, $0\le\eta\le\eta_0$. Since $\cE_0^{(N,\eta)}=\Delta_0^{(N)}$
+and the minimizing predictor is unique, this is precisely
+\eqref{node:eq:common-rate} with convergence to exact fits.
 \end{proof}
 
 \begin{example}[A non-Gaussian law of bounded support]

@@ -1,0 +1,304 @@
+\section{Uniform comparison with finite residual networks}
+\label{node:sec:finite-depth}
+
+Here we compare training of the finite networks with training
+of the ODE, allowing the initial weights to converge only weakly.
+In this setting the weights themselves may differ by an order-one
+quantity at time zero. We therefore estimate the error in the
+predictor and the error in the change of the weights. With $A_t$
+the ODE curve and $A_t^{(N)}$ the trained step field, put
+\[
+ D_t:=P_t^{(N)}-P_t,\qquad
+ W_t:= (A_t^{(N)}-A_0^{(N)})-(A_t-A_0).
+\]
+Here and below we suppress the index $N$ on the two errors.
+Comparing updates ensures $W_0=0$ even for weakly converging starts.
+
+\subsection{Consistency at the mesh points}
+
+The Euler product depends on the integral of the weight profile
+over each cell. It is therefore insensitive to any oscillation
+of zero mean on every cell. To preserve this cancellation in the
+error bound, we compare the primitives only at mesh points:
+\[
+ \rho_N(H):=\max_{0\le j\le N}\left\|\int_0^{j/N}H(s)\,\dd s\right\|_{\F},
+ \qquad
+ \epsilon_N:=\rho_N(A_0^{(N)}-A_0)+1/N .
+\]
+Under weak convergence the initial norms are bounded and
+$\epsilon_N\to0$: the primitives converge pointwise and are
+uniformly $1/2$-H\"older by Cauchy--Schwarz. For the cell averages
+\eqref{node:eq:averages}, $\epsilon_N=1/N$ exactly.
+
+\begin{lemma}[Consistency of the endpoint and its adjoint]
+\label{node:lem:mesh-consistency}
+For $A,B$ in a fixed $\Hcal$ ball, with $B$ a step field on the
+uniform mesh, one has
+\begin{equation}\label{node:eq:finite-consistency}
+ \|\Phi_N(B)-\Phi(A)\|_{\F}
+ +\|\Gcal_{N,B}-\Gcal_A\|_{\F\to\Hcal}
+ \le C\big(\rho_N(B-A)+1/N\big),
+\end{equation}
+where $C$ depends only on the radius and dimension.
+\end{lemma}
+\begin{proof}
+Write $\bar A$ for the cell averages of $A$ and $I_k$ for cell $k$.
+The operator norms of all propagators and partial products below
+are bounded by the exponential of the corresponding $L^1$ norm.
+First compare $A$ with the Euler product for $\bar A$.
+Put $a_k:=\int_{I_k}\|A(s)\|_{\F}\,\dd s$. Expanding the ODE
+integral equation once, its exact propagator across $I_k$ differs
+from $I_d+\bar A_k/N$ by at most $C a_k^2$ in Frobenius norm.
+By telescoping, the error on every union of consecutive cells is
+bounded by $C\sum_k a_k^2\le C\|A\|_{\Hcal}^2/N$.
+For the adjoint at an interior point of $I_k$, moving the forward
+and backward cut points to the cell boundaries costs another
+$C a_k$ per unit matrix argument. Its squared depth norm is at
+most $C N^{-1}\sum_k a_k^2=O(N^{-2})$.
+
+Next compare the Euler products of $B$ and $\bar A$.
+On layers $a,\ldots,b$, let $L_k$ be the product for $B$ from
+$b$ down to $k+1$ and $J_k$ the product for $\bar A$ from $k-1$
+down to $a$. Telescoping gives the difference
+\[
+ \sum_{k=a}^b L_k(H_k-H_{k-1})J_k,\qquad
+ H_k:=\int_0^{k/N}(B-A)(s)\,\dd s .
+\]
+Both product sequences have uniformly bounded total variation: adding
+or removing one factor costs at most $C\|B_j\|_{\F}/N$ or
+$C\|\bar A_j\|_{\F}/N$ for the corresponding index $j$.
+Summation by parts therefore bounds the display by
+$C\max_k\|H_k\|_{\F}$. Applying this to the two products in each
+adjoint gives the same bound there. Combining the comparisons
+proves \eqref{node:eq:finite-consistency}.
+\end{proof}
+
+The same estimate applies at every training time for arbitrary
+paths in a common ball of radius $B$. Write
+$G_N:=\Gcal_{N,A_t^{(N)}}$ and $G:=\Gcal_{A_t}$. Since
+$\rho_N(A_t^{(N)}-A_t)\le\rho_N(A_0^{(N)}-A_0)+\|W_t\|_{\Hcal}$,
+Lemma~\ref{node:lem:mesh-consistency} gives
+\begin{equation}\label{node:eq:finite-difference}
+ \|D_t\|_{\F}+\|G_N-G\|_{\F\to\Hcal}
+ \le C_B(\epsilon_N+\|W_t\|_{\Hcal}).
+\end{equation}
+This estimate compares the predictors and the two adjoints
+without any assumption on their training equations.
+
+\paragraph{Transfer at zero and positive inertia.}
+We prove Theorem~\ref{node:thm:finite-transfer} together with
+Theorem~\ref{thm:rhb-transfer} in Appendix~\ref{app:rhb-entry}.
+The proof uses \eqref{node:eq:finite-difference} up to the
+time when the remaining length estimate takes over. At zero
+inertia its only other inputs are the partial product bounds
+and gradient-flow dissipation. In particular the transfer
+argument is deterministic and independent of the analysis
+of random starts.
+
+\subsection{Radial PL losses and the training clock}
+\label{node:sec:radial}
+
+For a radial loss the gap depends only on the distance to the
+target:
+\begin{equation}\label{node:eq:radial}
+ \Delta(P)=\varphi(r),\qquad r:=\|P-T\|_{\F}.
+\end{equation}
+Its gradient is a scalar multiple of the squared-loss gradient.
+Thus the two flows visit the same weights,
+which suffices to study boundedness. To compare the finite network
+and the ODE at the same training time, we also need bounds on
+the change of time along each path.
+
+\begin{lemma}[Change of training time]\label{node:lem:radial}
+Under Assumption~\ref{ass:loss} and \eqref{node:eq:radial}, with
+$T$ the unique minimizer, the relative speed satisfies
+\begin{equation}\label{node:eq:radial-clock}
+ a(r):=\varphi'(r)/r,\qquad \kappa\le a(r)\le L\quad(r>0).
+\end{equation}
+Set $a(0):=\kappa$. At each depth, let
+$\widehat A_\tau$ denote the trajectory for squared loss, with
+$\widehat r_\tau=\|\Phi_N(\widehat A_\tau)-T\|_{\F}$.
+The trajectory for $\ell$ is $A_t=\widehat A_{\tau(t)}$,
+where $\tau(t)$ is the inverse of
+\[
+ t(\tau):=\int_0^\tau \frac{\dd v}{a(\widehat r_v)},\qquad
+ \kappa t\le\tau(t)\le Lt.
+\]
+In particular the two trajectories have the same weight bound
+and the same limit whenever either converges.
+\end{lemma}
+\begin{proof}
+For $r>0$, PL gives $|\varphi'(r)|\ge\sqrt{2\kappa\varphi(r)}>0$.
+The derivative is continuous and must be positive since
+$\varphi(0)=0<\varphi(r)$. Integrating
+$(\sqrt{\varphi})'\ge\sqrt{\kappa/2}$ from zero gives
+$\varphi(r)\ge\kappa r^2/2$, hence $\varphi'(r)\ge\kappa r$.
+The $L$-Lipschitz gradient vanishes at $T$, giving
+$\varphi'(r)\le Lr$. The radial gradient formula now proves
+\eqref{node:eq:radial-clock}. The chain rule in
+\eqref{node:eq:training} and uniqueness give the claimed time
+change. At an exact fit both trajectories are stationary and
+the convention $a(0)=\kappa$ suffices.
+\end{proof}
+
+For the example $\varphi(r)=r^2/2+\log(1+r^2)/2$, the tangential
+Hessian eigenvalue is $a(r)$ and the radial one is
+$1+(1-r^2)/(1+r^2)^2\in[7/8,2]$. Thus Assumption~\ref{ass:loss}
+holds, for instance with $\kappa=7/8$ and $L=2$.
+
+\subsection{Uniform comparison at equal training times}
+\label{node:sec:tracking-bound}
+
+The main difficulty in estimating the error over an infinite
+training interval is the possible accumulation of small gradient
+errors. We compare the two predictors in the metric induced by
+the finite network. This also lets us include an integrable
+forcing term, which will account for inertia in
+Corollary~\ref{cor:rhb-error}.
+
+\begin{lemma}[Stability of the updates]\label{node:lem:update-stability}
+Let $X$ be a bounded first-order ODE trajectory under
+Assumption~\ref{ass:loss}, with limiting predictor $P_\infty$.
+Compare it with a family of paths $Y$ satisfying
+\[
+ \dot Y=-\Gcal_{N,Y}\nabla\ell(\Phi_N(Y))+\mathcal R,\qquad
+ \delta:=\epsilon_N+\int_0^\infty\|\mathcal R_t\|_{\Hcal}\,\dd t\to0,
+\]
+where $\epsilon_N=\rho_N(Y_0-X_0)+1/N$. Allow $N=\infty$
+with $Y_0=X_0$ and $\epsilon_\infty=0$. Suppose the paths
+have uniformly bounded norms and lengths, and
+$\|\nabla\ell(\Phi_N(Y_t))\|_{\F}\le C e^{-\nu t}$ for some common
+$C,\nu>0$. If $\ell$ is convex or $C^{2,\alpha}$ ($\alpha>0$)
+near $P_\infty$, or radial about its unique minimizer, then
+\begin{equation}\label{node:eq:finite-update}
+ \sup_{t\ge0}\big(\|D_t\|_{\F}+\|W_t\|_{\Hcal}\big)\le C'\delta,
+ \qquad D:=\Phi_N(Y)-\Phi(X),\quad W:=(Y-Y_0)-(X-X_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $P=\Phi(X)$, $E=\nabla\ell(P)$, $J=\nabla\ell(P+D)-E$.
+We first treat the two local hypotheses. On every fixed interval
+\eqref{node:eq:finite-difference} and Gronwall give an $O(\delta)$
+bound, since the forcing contributes at most $\delta$.
+By Theorem~\ref{thm:resnet-conditional} and smoothness,
+$\|P_t-P_\infty\|_{\F}+\|E_t\|_{\F}\le C e^{-\nu t}$, reducing
+$\nu$ if necessary.
+
+\emph{The cost of negative curvature.}
+We claim that
+\[
+ -\langle D,J\rangle_{\F}\le b(t)\|D\|_{\F}^2,
+ \qquad \int_0^\infty b(t)\,\dd t\le C .
+\]
+On a fixed initial interval take $b=L$. At late times, if
+$\|D\|_{\F}\ge e^{-\nu t/2}$, the bound $\|J\|_{\F}\le C e^{-\nu t}$
+gives $b=C e^{-\nu t/2}$. Otherwise the segment from $P$ to
+$P+D$ lies within $C e^{-\nu t/2}$ of $P_\infty$. Local convexity
+then gives $b=0$. In the $C^{2,\alpha}$ case use
+$\nabla^2\ell(P_\infty)\succeq0$ and integrate the Hessian on
+the segment to obtain $b=C e^{-\alpha\nu t/2}$.
+
+\emph{Subtracting the predictor error.}
+Let $G_N=\Gcal_{N,Y}$, $G=\Gcal_X$, $M_N=G_N^*G_N$ and $M=G^*G$.
+The common weight bound gives $cI\preceq M_N\preceq CI$ for all
+large depths by the product estimates in Appendix~\ref{app:resnets}.
+Thus $Q_N:=G_N M_N^{-1}$ is the minimum-norm right inverse of
+$G_N^*$. Put
+\[
+ Z:=W-Q_N D,\qquad p:=\|Q_N D\|_{\Hcal}
+      =\langle D,M_N^{-1}D\rangle_{\F}^{1/2}.
+\]
+Then $p+\|Z\|_{\Hcal}$ is uniformly equivalent to
+$\|D\|_{\F}+\|W\|_{\Hcal}$. The equations
+\[
+ \dot D=-M_NJ-(M_N-M)E+G_N^*\mathcal R,\qquad
+ \dot W=-G_NJ-(G_N-G)E+\mathcal R
+\]
+show that $J$ cancels in $\dot Z$ and contributes only
+$-\langle D,J\rangle_{\F}$ to $\tfrac12\partial_t p^2$.
+By \eqref{node:eq:finite-difference} and the second derivative
+bound in Lemma~\ref{lem:rhb-products}(i),
+\[
+ \|M_N-M\|+\|G_N-G\|\le C(\epsilon_N+\|W\|_{\Hcal}),\qquad
+ \|\partial_t M_N^{-1}\|+\|\dot Q_N\|\le C\|\dot Y\|_{\Hcal}.
+\]
+Consequently $w:=p+\|Z\|_{\Hcal}$ satisfies, almost everywhere,
+\[
+ \dot w\le C(b+\|\dot Y\|_{\Hcal}+\|E\|_{\F})(\delta+w)
+                  +C\|\mathcal R\|_{\Hcal}.
+\]
+At zeros of either norm its derivative vanishes wherever it exists.
+Since $W_0=0$ and $\|D_0\|_{\F}\le C\epsilon_N$, Gronwall with
+these integrable coefficients proves \eqref{node:eq:finite-update}.
+
+\emph{Radial losses.}
+Use the two clocks $\dd v=a(r)\,\dd t$ of Lemma~\ref{node:lem:radial},
+one for each path. This gives squared-loss flows with forcing
+$\mathcal R/a(r)$ for $Y$ and zero for $X$. Both lengths and
+the integral norm of the forcing are unchanged. The gradients
+for squared loss still decay exponentially since $\kappa\le a\le L$.
+The convex case therefore gives \eqref{node:eq:finite-update}
+at equal $v$. Write $t_N(v),t_\infty(v)$ for the inverse clocks
+and $r_N(v),r_\infty(v)$ for the distances of the predictors to $T$.
+At equal $v$, subtracting the two radial gradients gives
+\[
+ r_\infty(v)|a(r_N(v))-a(r_\infty(v))|\le 2L\|D(v)\|_{\F}\le C\delta .
+\]
+Only the unperturbed radius needs to decrease:
+$r_\infty(v)\le e^{-c(v-u)}r_\infty(u)$ for $v\ge u$, by
+Theorem~\ref{thm:resnet-conditional} for squared loss. Thus
+\[
+ r_\infty(v)|t_N(v)-t_\infty(v)|
+ \le C\delta\kappa^{-2}\int_0^v e^{-c(v-u)}\,\dd u\le C'\delta .
+\]
+At equal $t$ let $v$ be the smaller of the two clock values.
+They differ by at most $L|t_N(v)-t_\infty(v)|$. Compare the
+paths at the clock value of $Y$, then move only $X$ between
+the two clock values. Its weight and predictor speeds there
+are bounded by $C r_\infty(v)$, so this costs $O(\delta)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{node:prop:approximation}]
+Apply Lemma~\ref{node:lem:update-stability} with $\mathcal R=0$.
+Theorem~\ref{node:thm:finite-transfer} gives a common ball and
+exponential loss decay, hence uniform length bounds by
+\eqref{eq:resnet-length} and exponential gradient decay by smoothness.
+This proves \eqref{node:eq:finite-update} even for weak starts.
+Cell averages have $\epsilon_N=1/N$, proving
+\eqref{node:eq:strong-transfer}. The full weight error
+is at most $\|A_0^{(N)}-A_0\|_{\Hcal}+C/N$.
+For $A_0\in H^1$, Cauchy--Schwarz on each cell bounds the first
+term by $N^{-1}\|A_0'\|_{\Hcal}$. Left endpoint samples of $H^1$
+curves satisfy the same initial bound, hence $\epsilon_N=O(N^{-1})$
+and the same convergence order. These estimates include the
+trained limits by continuity.
+\end{proof}
+
+\begin{corollary}[Correlated initialization with layer noise]
+\label{node:cor:finite-random}
+Draw $A_0$ as in Theorem~\ref{node:thm:deviatoric-gaussian}.
+Let $(Z_k)_{k\ge1}$ be independent identically distributed centered
+random matrices, independent of $A_0$, with finite second moment. Put
+\[
+ A^{(N)}_{0,k}=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s+Z_k .
+\]
+Almost surely, \eqref{node:eq:deep-bound} holds with
+$\xi^2=\mathbb E\|Z_1\|_{\F}^2$, and the networks converge to exact
+fits at any common loss exponent $0<\lambda<2\kappa\exp(-2\sqrt{B_*^2+\xi^2})$
+for all sufficiently large $N$.
+In particular the probability of exact fitting tends to one,
+also when new samples are drawn at each depth.
+\end{corollary}
+\begin{proof}
+Initialize each depth with the first $N$ terms of the same sequence.
+Almost surely $N^{-1}\sum_{k\le N}\|Z_k\|_{\F}^2\to\mathbb E\|Z_1\|_{\F}^2$ and
+$N^{-1}\max_{j\le N}\|\sum_{k\le j}Z_k\|_{\F}\to0$ by the strong law.
+Thus the step noise converges weakly to zero: test first against
+fixed interval indicators and then use density. Strong convergence
+of the cell averages gives the claimed value of $\xi^2$.
+Apply Theorem~\ref{node:thm:finite-transfer} pathwise on the full-measure
+event of Theorem~\ref{node:thm:deviatoric-gaussian}. The probability
+limit follows by bounded convergence since the success probability
+at each depth depends only on its marginal law.
+\end{proof}

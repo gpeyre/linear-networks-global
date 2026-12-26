@@ -1,11 +1,9 @@
-\section{Loss levels and a sharp capture threshold}\label{node:sec:unrestricted}
+\section{Stationary components and limiting loss levels}\label{node:sec:unrestricted}
 \label{node:sec:partial}
 
-We specialize Proposition~\ref{node:prop:gram} to squared
-loss. In this case we can identify the possible limiting loss
-values in terms of the target singular values and prove that
-the two-direction threshold is sharp. The argument applies
-to every $L^2$ initial profile and requires no balance assumption.
+We specialize Theorem~\ref{node:prop:gram} to squared loss and
+$\eta=0$. The target singular values determine a finite set
+of possible limiting losses, even for rough initial controls.
 
 \subsection{Stationary subsequences and the residual}
 
@@ -17,11 +15,11 @@ matrices.
 
 \begin{theorem}[Quantized limiting loss without balancedness]
 \label{node:thm:loss-quantization}
-For every $A_0\in\Hcal$, there are times $s_j\to\infty$ and an
+For every $A_0\in\Hcal$, there are times $t_j\to\infty$ and an
 orthogonal projector $\Pi$ commuting with $T^\top T$ such that
-$P_{s_j}\to T\Pi$. Consequently,
+$P_{t_j}\to T\Pi$. Consequently,
 \begin{equation}\label{node:eq:quantized-loss}
- \Delta_\infty:=\lim_{s\to\infty}\Delta_s
+ \Delta_\infty:=\lim_{t\to\infty}\Delta_t
  =\frac12\norm{T(I_d-\Pi)}_{\F}^2
  \in\left\{\frac12\sum_{i\in I}\sigma_i(T)^2:
               I\subseteq\{1,\ldots,d\}\right\}.
@@ -33,7 +31,7 @@ endpoint trajectory.
 \end{theorem}
 \begin{proof}
 The stationary subsequence argument in the proof of
-Proposition~\ref{node:prop:gram} gives a limit $\bar P$ with
+Theorem~\ref{node:prop:gram} gives a limit $\bar P$ with
 $\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
 Here the residual is
 $N(P)^2=\|P^\top(P-T)\|_{\F}^2+\|(P-T)P^\top\|_{\F}^2$.
@@ -122,45 +120,23 @@ need the exclusion of corank one even at such a shared level.
 \label{node:thm:corank-one-exclusion}
 For every $A_0\in\Hcal$, a positive limiting loss $a$ is possible
 only if $\mathscr S_a$ contains a matrix of corank at least two.
-Moreover, $P_s$ cannot approach a corank-one stationary component,
-even if it shares its loss with other ranks.
+Moreover, the distance from $P_t$ to a fixed corank-one
+stationary component cannot tend to zero, even if it shares
+its loss with other ranks.
 \end{theorem}
 \begin{proof}
 A positive limiting gap implies unbounded weights by Theorem~\ref{thm:resnet-conditional}.
 For squared loss the function in \eqref{node:eq:sphere-loss}
 is quadratic on the sphere. The proof of
-Proposition~\ref{node:prop:gram} therefore gives a stationary
+Theorem~\ref{node:prop:gram} therefore gives a stationary
 subsequential limit of corank at least two at level $a$.
 It belongs to $\mathscr S_a$ by the SVD argument above.
 As the components of $\mathscr S_a$ are compact and disjoint,
-the trajectory cannot approach a corank-one component.
+the distance to any corank-one component stays positive
+along this subsequence for all sufficiently large indices.
 \end{proof}
 
-\begin{corollary}[Sharp loss-only capture]\label{node:cor:two-mode-capture}
-For $d\ge2$ and arbitrary $A_0\in\Hcal$, if at any finite time
-\begin{equation}\label{node:eq:two-mode-capture}
- \Delta_s\le a_2:=\tfrac12(\beta_1^2+\beta_2^2),
-\end{equation}
-then training converges strongly to an exact fit, eventually
-exponentially. For each fixed $T$, smooth failing controls exist
-with initial loss arbitrarily close to $a_2$ from above.
-\end{corollary}
-\begin{proof}
-A failure would have $\Delta_s>\Delta_\infty\ge a_2$ by the
-two preceding theorems. Use Corollary~\ref{node:prop:hitting} for the rate.
-
-For sharpness take an oriented SVD $T=U\diag(\beta_i)V^\top$,
-and let $J$ flip the first two signs. Choose a smooth path
-$O(t)\in\SO(d)$ from $V$ to $UJ$. The isometry
-\[
- A(t)=O'(t)O(t)^\top+O(t)D(t)O(t)^\top
-\]
-takes $\Phi(D)$ to $UJ\Phi(D)V^\top$ and intertwines training
-for the diagonal target $J\diag(\beta_i)$ with training for $T$.
-Start $D$ constant diagonal with endpoint
-$\diag(h_1,h_2,\beta_3,\ldots,\beta_d)$, $h_i>0$.
-This class is invariant: the first two entries of the endpoint
-obey $\dot h_i=-h_i^2(h_i+\beta_i)$ and decrease to zero; all
-other entries are fixed. The limiting loss is $a_2$ and the
-initial excess is $\sum_{i=1}^2(\beta_i h_i+h_i^2/2)$.
-\end{proof}
+For squared loss the threshold of Theorem~\ref{node:prop:gram}
+is $a_2=(\beta_1^2+\beta_2^2)/2$. The proof in
+Appendix~\ref{app:rhb-capture} gives the same sharpness example
+for all inertias, including zero.

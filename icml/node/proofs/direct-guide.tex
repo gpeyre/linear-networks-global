@@ -1,24 +1,21 @@
-\section{Roadmap for generic convergence}\label{node:sec:guide}
+\section{Generic convergence: proof strategy and preliminaries}\label{node:sec:guide}
 
-To prove Theorem~\ref{node:thm:deviatoric-gaussian} it suffices
-to study the neural ODE ($N=\infty$). Theorem~\ref{node:thm:finite-transfer}
-then gives the result for all sufficiently large finite $N$.
-The analysis of collapse below concerns the ODE. We organize
-the argument by the rank of the limiting predictor. A first
-step, common to all dimensions, is to show that at least two
-directions must be lost on a failing trajectory. In dimension
-two we can then normalize by the determinant of the full
-predictor. In higher dimensions we must first identify the
-subspaces on which to carry out this normalization.
+By Theorem~\ref{node:thm:finite-transfer}, the only remaining
+task for Theorem~\ref{node:thm:deviatoric-gaussian} is to prove
+almost-sure boundedness of the neural ODE weights under gradient
+flow. First we show that a failing trajectory loses at least
+two directions along a subsequence. In dimension two this
+forces total collapse. In higher dimensions we also have to
+identify which subspaces survive.
 
 \paragraph{Notation.}
 Use $\Hcal=L^2([0,1];\R^{d\times d})$ with Frobenius inner product
 integrated in depth. Set $P_A(b,a)=X_A(b)X_A(a)^{-1}$,
-$Q_A(t)=P_A(1,t)$, $\Phi(A)=X_A(1)$ and
+$Q_A(s)=P_A(1,s)$, $\Phi(A)=X_A(1)$ and
 $\Fcal(A)=\ell(\Phi(A))$ with $\ell(P)=\|P-T\|_{\F}^2/2$.
 This squared-loss convention applies unless otherwise specified.
-In general $P_s=\Phi(A_s)$, $E_s=\nabla\ell(P_s)$ and
-$\Delta_s=\ell(P_s)-\ell(T)$.
+In general $P_t=\Phi(A_t)$, $E_t=\nabla\ell(P_t)$ and
+$\Delta_t=\ell(P_t)-\ell(T)$.
 Throughout $T\in\GL^+(d)$ has singular values
 $0<\beta_1\le\cdots\le\beta_d$ in \emph{increasing} order.
 The symbol $\mathsf D A=(A+A^\top)/2-d^{-1}\tr(A)I_d$
@@ -37,16 +34,20 @@ slices. Sample regularity enters separately through the conserved
 depth quantity.
 
 \paragraph{Stationary limits and total collapse.}
-Appendices~\ref{node:sec:direct} and~\ref{node:sec:convergence}
-give the endpoint estimates and the criterion for a set of
-initializations to have probability zero.
-Appendix~\ref{node:sec:gram} reduces the exclusion of corank one
-to a gradient inequality on the sphere.
+We first give the endpoint and probability estimates needed
+throughout the proof. Appendix~\ref{node:sec:gram} excludes
+loss of a single direction using a gradient inequality on the
+sphere and proves the energy threshold at every inertia.
+The remaining arguments concern gradient flow.
 Appendix~\ref{node:sec:unrestricted} identifies the limiting
 losses for squared error, including targets with repeated
 singular values. Appendix~\ref{node:sec:collapse} proves that
-the basin of total collapse has probability zero for $C^2$
-monotone Gram losses. This completes the planar argument.
+the basin of total collapse has probability zero for $L$-smooth
+monotone Gram losses. The comparison of two trajectories uses
+the same cone inequality as for partial collapse; the inverse
+image of the graph is null by the smoothing of the finite-time
+weight update. This completes the planar argument under
+the hypotheses of Theorem~\ref{node:thm:deviatoric-gaussian}(i).
 
 \paragraph{Partial collapse.}
 For radial losses we use squared-loss time

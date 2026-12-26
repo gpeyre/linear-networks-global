@@ -1,0 +1,399 @@
+\section{The conserved law and endpoint metric}
+\label{node:sec:gram-geometry}
+
+For the rest of the analysis of partial collapse we work with
+squared loss. When some singular values vanish and others stay
+positive, we need to compare the speeds of training in different
+singular directions. The operator governing these speeds depends
+on the entire depth profile. We use the conserved quantity
+\eqref{node:eq:depth-law} to compare it with the corresponding
+operator for a balanced network with the same predictor.
+
+\subsection{Depth regularity and conservation}
+
+For smooth profiles the quantity $\mathcal C_A$ in
+\eqref{node:eq:depth-law} is the real form of the continuum
+moment map of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
+We call an initial profile \emph{regular} if $\mathcal C_{A_0}$
+is a finite matrix-valued Radon measure on $(0,1)$, and
+\emph{balanced} if it vanishes. The comparison below requires
+regularity only at initialization.
+
+\begin{remark}[Regularity of the symmetric part]
+For $A\in L^2$ the quadratic part $A^\top A-AA^\top$ lies in
+$L^1$. Thus regularity is equivalent to bounded variation of
+$\operatorname{sym} A:=(A+A^\top)/2$, and the depth law has an
+$L^1$ density precisely when $\operatorname{sym} A\in W^{1,1}$.
+The skew part needs no depth regularity. We remove the
+requirement on the trace in Appendix~\ref{node:sec:completion}.
+\end{remark}
+
+The following identity holds in distributions for any predictor
+loss along a differentiable gradient flow. In particular, the
+singular part of $\partial_s(\operatorname{sym}A_t)$, including
+any jumps, is independent of training time.
+
+\begin{proposition}[Depth conservation for $L^2$ controls]
+\label{node:prop:depth-conservation}
+For every $A_0\in\Hcal$, direct gradient flow preserves
+$\mathcal C_{A_t}=\mathcal C_{A_0}$ as distributions.
+It also preserves the centered trace profile
+$\tr A_t(s)-\int_0^1\tr A_t(r)\,\dd r$.
+\end{proposition}
+\begin{proof}
+The propagators are bounded and belong to $H^1$ in depth. Writing
+$H:=\partial_t A=-\Gcal_A(E)$ therefore gives $H\in H^1$ and
+$\partial_sH=HA^\top-A^\top H$.
+Differentiating \eqref{node:eq:depth-law} in training time gives
+\[
+ \partial_s(H+H^\top)+H^\top A+A^\top H-HA^\top-AH^\top=0 .
+\]
+This computation is valid in distributions: the quadratic map from
+$L^2$ to $L^1$ is continuously differentiable, and all products with
+$H$ are integrable. Finally,
+$\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+\end{proof}
+
+\subsection{Gram comparison}
+
+At a fixed training time, consider the Gram matrices of the
+forward propagators as depth varies from zero to one. For a
+balanced profile they follow the geodesic from $I_d$ to
+$P_t^\top P_t$. We estimate the deviation from this geodesic
+by expressing the covariant acceleration in terms of the
+conserved depth law.
+
+The Gram path $G_t(s):=X_{A_t}(s)^\top X_{A_t}(s)$ lies in the
+positive definite cone equipped with the affine-invariant metric
+\[
+ \ip{H}{K}_G:=\tr(G^{-1}HG^{-1}K),\qquad
+ d_{\mathrm{aff}}(G,H):=
+ \norm{\log(G^{-1/2}HG^{-1/2})}_{\F}.
+\]
+This complete, simply connected, nonpositively curved manifold has
+geodesic $s\mapsto H^s$ from $I_d$ to $H\succ0$; see \citet{BhatiaEMI}.
+
+\begin{theorem}[Gram comparison for a finite depth measure]
+\label{node:thm:gram-comparison}
+\label{node:prop:measure-gram-comparison}
+For $A_0\in\Hcal$, the distribution $\mathcal C_{A_0}$ is a
+finite matrix-valued Radon measure if and only if
+$\operatorname{sym}A_0\in BV([0,1];\R^{d\times d})$.
+In this case let $\mu_0:=|\mathcal C_{A_0}|$ be its total
+variation measure, using the Frobenius norm, and define
+\begin{equation}\label{node:eq:measure-depth-defect}
+ D_0(s):=\int_{(0,1)}(\min(s,u)-su)\,\mathrm d\mu_0(u),
+ \qquad \chi_0:=\max_sD_0(s)\le\frac14\mu_0((0,1)).
+\end{equation}
+For every training time and depth,
+\begin{equation}\label{node:eq:gram-distance}
+ d_{\mathrm{aff}}\bigl(G_t(s),(P_t^\top P_t)^s\bigr)\le D_0(s).
+\end{equation}
+In particular,
+\begin{equation}\label{node:eq:gram-order}
+ e^{-D_0(s)}(P_t^\top P_t)^s
+ \preceq G_t(s)\preceq e^{D_0(s)}(P_t^\top P_t)^s.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The quadratic part of $\mathcal C_A$ belongs to $L^1$ for
+every $A\in L^2$, so the equivalence is the distributional
+characterization of one-dimensional $BV$. Conservation in
+Proposition~\ref{node:prop:depth-conservation} preserves this
+measure and its total variation.
+
+Fix a training time. Write $D=\operatorname{sym}A$.
+The fundamental solution $X$ is continuous and belongs to
+$H^1$, while $D$ is bounded and has finite variation.
+Thus $G'=2X^\top DX$ is a bounded $BV$ curve and $G$ is
+Lipschitz. The distributional product rule gives
+\[
+ \mathrm dG'-G'G^{-1}G'\,\mathrm ds
+       =X^\top\,\mathrm d\mathcal C_A\,X .
+\]
+Since $XG^{-1/2}$ is orthogonal, the affine-invariant norm
+of the covariant acceleration measure is exactly $\mu_0$.
+No derivative of the skew-symmetric part has been taken.
+
+For $\bar G(s)=(P^\top P)^s$, apply the smooth function
+$f_\varepsilon=(d_{\rm aff}(G,\bar G)^2+\varepsilon^2)^{1/2}$
+to the continuous pair of paths. Differentiating its first
+derivative in distributions is legitimate because $G'$ is
+$BV$: the Hessian terms are absolutely continuous and
+nonnegative, and the acceleration term is a measure paired
+with the gradient in the first variable, of norm at most one.
+Here the Hessian is nonnegative because distance between
+geodesics is convex and $u\mapsto\sqrt{u^2+\varepsilon^2}$
+is increasing and convex on $[0,\infty)$. Hence
+$f_\varepsilon''\ge-\mu_0$.
+Each atom of the depth law contributes a jump of $G'$.
+Since $D_0''=-\mu_0$ and the endpoint values of
+$f_\varepsilon$ are $\varepsilon$, convexity gives
+$f_\varepsilon\le D_0+\varepsilon$. Letting $\varepsilon$
+decrease to zero proves the distance bound.
+The distance controls every logarithmic eigenvalue of
+$\bar G^{-1/2}G\bar G^{-1/2}$ in absolute value by $D_0$,
+which proves the order bound.
+\end{proof}
+
+\subsection{Metric comparison and explicit convergence constants}
+We next translate the comparison of Gram paths into a
+comparison of the operators governing training. We use the
+balanced operator of \citet{Cohen2023} as a reference because
+its eigenvalues can be written explicitly in terms of the
+predictor singular values. For a general profile, define the
+positive self-adjoint endpoint operator
+\begin{equation}\label{node:eq:unbalanced-metric}
+ \mathcal M_A(E):=D\Phi(A)D\Phi(A)^*[E]
+ =\int_0^1P G(s)^{-1}P^\top E G(s)\,\dd s.
+\end{equation}
+Its balanced counterpart is $\Kcal_P$ defined below. Operator order
+always refers to the associated Frobenius quadratic forms.
+
+\begin{proposition}[Balanced endpoint metric]\label{node:prop:balanced-endpoint}
+The balanced operator is
+\begin{equation}\label{node:eq:balanced-endpoint}
+ \Kcal_P(E):=\int_0^1(PP^\top)^{1-s}E(P^\top P)^s\,\dd s.
+\end{equation}
+For $P=U\diag(\sigma_i)V^\top$, it acts entrywise on $U^\top EV$
+with coefficients $\mathsf L(\sigma_i^2,\sigma_j^2)$, where
+\[
+ \mathsf L(a,b):=\frac{a-b}{\log a-\log b}\ (a\ne b),\qquad
+ \mathsf L(a,a):=a .
+\]
+Consequently, as operators on Frobenius matrix space,
+\begin{equation}\label{node:eq:balanced-coercivity}
+ \sigma_{\min}(P)^2 I\preceq\Kcal_P
+ \preceq\sigma_{\max}(P)^2 I .
+\end{equation}
+If $\mathcal C_{A_0}=0$, then
+$\dot P_t=-\Kcal_{P_t}(\nabla\ell(P_t))$ exactly.
+\end{proposition}
+\begin{proof}
+Integration of $\sigma_i^{2(1-s)}\sigma_j^{2s}$ gives the
+logarithmic mean, which lies between its arguments.
+The last assertion follows from \eqref{node:eq:gram-distance} with
+$D_0=0$, substituted into \eqref{node:eq:unbalanced-metric}.
+\end{proof}
+
+\begin{corollary}[Balanced metric comparison without balancedness]
+\label{node:cor:metric-comparison}
+Along any trajectory with a finite measure-valued depth law,
+using the constants of Theorem~\ref{node:prop:measure-gram-comparison},
+\begin{equation}\label{node:eq:metric-comparison}
+ e^{-2\chi_0}\Kcal_{P_t}\preceq\mathcal M_{A_t}
+ \preceq e^{2\chi_0}\Kcal_{P_t}.
+\end{equation}
+Also, every forward propagator satisfies, for $0\le a\le b\le1$,
+\begin{equation}\label{node:eq:forward-comparison}
+ \norm{P_{A_t}(b,a)}_{\op}
+ \le e^{\chi_0}\norm{P_t}_{\op}^{\,b-a}.
+\end{equation}
+For squared loss, all these norms are therefore at most
+$e^{\chi_0}\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\}$,
+uniformly in training time.
+\end{corollary}
+\begin{proof}
+At fixed depth, \eqref{node:eq:gram-order} bounds both $G$ and $G^{-1}$
+relative to the corresponding balanced matrices by factors
+$e^{\pm D_0(s)}$. Congruence by $P$ and positivity of tensor products
+give factors $e^{\pm2D_0(s)}$ for the operator
+$E\mapsto PG^{-1}P^\top EG$. Integration proves
+\eqref{node:eq:metric-comparison}, using
+$P(P^\top P)^{-s}P^\top=(PP^\top)^{1-s}$.
+
+Put $H=P_t^\top P_t$. Since its powers commute,
+\[
+ G_t(b)\preceq e^{\chi_0}H^b
+ \preceq e^{\chi_0}\norm{P_t}_{\op}^{2(b-a)}H^a
+ \preceq e^{2\chi_0}\norm{P_t}_{\op}^{2(b-a)}G_t(a).
+\]
+Conjugating by $X_{A_t}(a)^{-1}$ and taking square roots proves
+\eqref{node:eq:forward-comparison}. The loss bounds the endpoint norm
+as stated.
+\end{proof}
+
+Forward propagation is thus bounded even on a failing trajectory.
+Inverse propagation can still diverge when the endpoint becomes
+singular. The operator in \eqref{node:eq:metric-comparison} still
+depends on the entire Gram path. Replacing it by $\Kcal_{P_t}$ would change the dynamics.
+
+\subsection{Controlling the volume and the residual}
+
+The comparison with the balanced metric becomes less
+informative as the determinant tends to zero. To control this
+degeneracy, we use an exact identity for the action of the
+endpoint operator on the gradient of the log determinant.
+It relates changes in volume to the dissipation of the loss.
+
+\begin{lemma}[Volume is controlled by dissipation]
+\label{node:lem:volume-dissipation}
+For every $A_0\in\Hcal$, without a regularity assumption on its depth law,
+\begin{equation}\label{node:eq:volume-dissipation}
+ \mathcal M_A(P^{-\top})=P,\qquad
+ \dot m_t=\ip{P_t}{P_t-T},\qquad
+ |\dot m_t|\le\sqrt d\,v_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The adjoint endpoint derivative obeys
+$\Gcal_A(P^{-\top})(s)=I_d$ at every depth, and
+$D\Phi(A)[I_d]=P$. This proves the operator identity.
+Liouville's formula and
+$\tr\Gcal_A(P-T)=\ip P{P-T}$ give the formula for $\dot m$.
+Pairing $\partial_tA$ with the constant curve $I_d$ proves its
+Cauchy--Schwarz bound.
+\end{proof}
+
+\begin{lemma}[Logarithmic residual estimate]
+\label{node:lem:log-residual}
+If $\mathcal C_{A_0}$ is a finite measure, then for all $t\ge0$,
+\begin{equation}\label{node:eq:log-residual}
+ v_t^2\ge\frac{e^{-2\chi_0}}{4m_t}N(P_t)^2,
+ \qquad
+ \norm{\dot P_t}_{\F}
+ \le e^{\chi_0}\norm{P_t}_{\op}v_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a singular-vector basis, $\Kcal_P$ has coefficients
+$\mathsf L(\sigma_i^2,\sigma_j^2)$, where
+$\mathsf L(a,b):=(a-b)/(\log a-\log b)$, extended by
+$\mathsf L(a,a)=a$. For $a\ge b>0$,
+\[
+ \mathsf L(a,b)\ge\frac{a}{1+\log(a/b)}
+ \ge\frac{a+b}{2(1+\log(a/b))}.
+\]
+The first inequality is $1-e^{-x}\ge x/(1+x)$.
+Since all singular values are at most $\Lambda$,
+$\log\mathrm{cond}(P_t)\le m_t-1$.
+Thus each coefficient is at least
+$(\sigma_i^2+\sigma_j^2)/(4m_t)$.
+Summation and \eqref{node:eq:metric-comparison} prove the first assertion.
+The same comparison gives
+$\norm{\mathcal M_{A_t}}\le e^{2\chi_0}\norm{P_t}_{\op}^2$.
+For any positive self-adjoint operator $M$,
+$\norm{ME}^2\le\norm M\ip E{ME}$; apply this to
+$\dot P_t=-\mathcal M_{A_t}(P_t-T)$ to obtain the second assertion.
+\end{proof}
+
+Unlike the bound in \eqref{node:eq:two-sided}, the denominator now grows only
+logarithmically with the reciprocal determinant. Its evolution is
+itself controlled by the gradient norm through
+Lemma~\ref{node:lem:volume-dissipation}.
+
+\subsection{Selection of a single stationary component}
+
+So far we have identified the limit only along a subsequence.
+For the subsequent analysis we need a fixed number of vanishing
+directions at all sufficiently late times. We prove this by
+estimating the distance to the stationary set throughout the
+tail. Separating the linear part of the loss excess from the
+quadratic remainder allows us to confine the logarithmic factor
+in \eqref{node:eq:log-residual} to the remainder.
+
+\begin{theorem}[Logarithmic growth and asymptotic rank selection]
+\label{node:thm:rank-selection}
+Suppose $\mathcal C_{A_0}$ is a finite measure, and let
+$a:=\Delta_\infty\in\mathscr Q_T$ and $u_t:=\Delta_t-a$.
+There are a connected component $\mathscr C\subseteq\mathscr S_a$
+and a finite constant $C$, depending on the initialization and
+target, such that for all $t\ge0$,
+\begin{equation}\label{node:eq:polylog-bounds}
+ \begin{split}
+ m_t+\norm{A_t}_{\Hcal}&\le C\log(e+t),\qquad
+ u_t\le \frac{C}{1+t},\\
+ N(P_t)^2+\dist(P_t,\mathscr C)^2
+      &\le \frac{C\sqrt{\log(e+t)}}{1+t}.
+ \end{split}
+\end{equation}
+Moreover, for every $0\le p<1$,
+\begin{equation}\label{node:eq:weighted-square-integrability}
+ \int_0^\infty(1+t)^p
+ \bigl(v_t^2+N(P_t)^2+\dist(P_t,\mathscr C)^2\bigr)\,\dd t<\infty.
+\end{equation}
+In particular, the entire endpoint approaches one stationary
+component of a fixed rank. If $T$ has pairwise distinct singular
+values, then this component is a singleton and
+$P_t\to T\Pi$ for one spectral projector $\Pi$.
+\end{theorem}
+
+\begin{proof}
+\emph{The first-order gap.}
+For late times let $\bar P$ be a nearest point of $\mathscr S_a$
+to $P=P_t$, and write $\delta=\norm{P-\bar P}_{\F}$.
+Let $\Pi_c$ project onto the right singular directions of $P$
+corresponding to its $d-\operatorname{rank}\bar P$ smallest
+singular values. Then
+\begin{equation}\label{node:eq:gap-projection}
+ u_t=\ip{P-T}{P\Pi_c}+O(\delta^2).
+\end{equation}
+Indeed, near $\bar P$ this projector is smooth by the spectral
+gap. The pairing vanishes at $\bar P$ and its derivative is
+$H\mapsto\ip{\bar P-T}H$: use $\bar P\Pi_c(\bar P)=0$,
+$(\bar P-T)\Pi_c(\bar P)=\bar P-T$ and
+$(\bar P-T)^\top\bar P=0$. The Taylor bound is uniform by
+compactness; away from the stationary set boundedness suffices,
+with any choice at ties.
+
+In singular coordinates the pairing is a sum of diagonal terms
+$\sigma_i (U^\top E_t V)_{ii}$. These have squared weights
+$\sigma_i^2$ in the balanced metric. Cauchy--Schwarz and
+\eqref{node:eq:metric-comparison} therefore bound the pairing by
+$\sqrt d\,e^{\chi_0}v_t$. Lemmas~\ref{node:lem:stationary-error}
+and~\ref{node:lem:log-residual} bound the remainder by $Cm_tv_t^2$.
+Thus
+\begin{equation}\label{node:eq:gap-barrier}
+ u_t\le C(v_t+m_t v_t^2).
+\end{equation}
+
+\emph{A scalar barrier.}
+Whenever $m_t u_t$ is increasing, \eqref{node:eq:volume-dissipation}
+and $-\dot u_t=v_t^2$ give
+$m_t v_t\le\sqrt d\,u_t\le\sqrt d\,\Delta_0$.
+Multiplying \eqref{node:eq:gap-barrier} by $m_t$ thus bounds
+$m_t u_t$ at every point of increase, hence everywhere.
+Dividing \eqref{node:eq:gap-barrier} by $v_t$ gives
+$u_t/v_t\le C(1+m_t v_t)$, which is bounded when $m_t v_t\le1$;
+otherwise use $u_t/v_t\le m_t u_t$. We may ignore stationary
+trajectories, for which the result is immediate. Consequently
+$-\dot u_t\ge c u_t^2$ on the tail, proving the $1/(1+t)$ bound.
+On each dyadic interval $[t_0,2t_0]$ the control length is at most
+$\sqrt{t_0 u_{t_0}}\le C$. Summing gives the logarithmic estimates
+on the control and on $m_t$.
+
+\emph{From energy to pointwise estimates.}
+On $[t_0,2t_0]$ for $t_0\ge1$ we have $\int_{t_0}^{2t_0}v_t^2\,\dd t\le C/t_0$
+and $N(P_t)^2\le C\log(e+t_0)v_t^2$. Dyadic summation yields the
+weighted integrability for both terms. Since the residual map
+has bounded derivative on the endpoint sublevel,
+\[
+ \left|\frac{\dd}{\dd t}N(P_t)^2\right|
+ \le C N(P_t)\norm{\dot P_t}_{\F}
+ \le C\sqrt{\log(e+t)}\,v_t^2.
+\]
+Integrating on successive dyadic intervals from $t$ to infinity
+gives the claimed pointwise bound, since $N$ tends to zero
+along a subsequence by Theorem~\ref{node:thm:loss-quantization}.
+
+\emph{Selection of one component.}
+Lemma~\ref{node:lem:stationary-error} gives
+$\dist(P_t,\mathscr S_a)\to0$ with the same squared rate and
+weighted integrability. The finitely many compact components
+of $\mathscr S_a$ have positive pairwise separation.
+For sufficiently large $t$, the continuous endpoint trajectory
+lies in their disjoint small neighborhoods and cannot switch
+between them. Call the selected component $\mathscr C$.
+This proves the remaining assertions, after enlarging constants
+to cover the initial finite interval. For simple target singular
+values every commuting orthogonal projector is a discrete choice
+of singular vectors, so each component is a singleton.
+\end{proof}
+
+These estimates control the growth of $A_t$ even on a failing
+trajectory. Their constants depend on when the path enters a
+neighborhood of the selected critical level.
+For repeated target singular values, convergence to a component
+does not by itself prove convergence to one point on it. That
+stronger conclusion is established for regular partial collapse in
+Theorem~\ref{node:thm:partial-control-normal-form}.

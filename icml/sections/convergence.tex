@@ -31,26 +31,11 @@ Let $\Sigma_0\succeq0$ and $h>0$. Every maximal solution of
 \begin{equation}\label{eq:gf-rate}
  \Delta_t\le\Delta_0 e^{-2\kappa h t}.
 \end{equation}
-The covariance, predictor and any realizing factors converge at
+The covariance, predictor and factors evolving by
+\eqref{eq:mean-field-gradient-flow} converge at
 rate $O(e^{-\kappa h t})$. The limiting covariance has the initial
 rank and $\Svu_\infty\in\cS_\star$.
 \end{theorem}
-
-\begin{proof}[Proof sketch]
-Conservation of $\imb_t$ and Lemma~\ref{lem:margin-root} give
-$\lambda_{\min}(\Suu_t)+\lambda_{\min}(\Svv_t)\ge h$ throughout
-the initial sublevel. Pairing $\dot S_t=-E_t\Suu_t-\Svv_tE_t$
-with $E_t$ gives $-\dot\Delta_t\ge h\|E_t\|_{\F}^2\ge2\kappa h\Delta_t$.
-Dividing by $2\sqrt{\Delta_t}$ and using PL once more yields
-\[
- \int_t^u\|E_r\|_{\F}\,\dd r\le h^{-1}\sqrt{2\Delta_t/\kappa},
- \qquad u\ge t .
-\]
-Since $\|G_{E_r}\|_{\op}\le\|E_r\|_{\F}$, both the fundamental
-matrix and its inverse stay bounded and converge. The limiting
-congruence preserves rank, and the same tail bound gives the
-trajectory rates (Proposition~\ref{prop:gf-lift-tail}).
-\end{proof}
 
 Global smoothness is unnecessary here. It ensures uniqueness and is
 used below for sampling errors, descent and inertia.

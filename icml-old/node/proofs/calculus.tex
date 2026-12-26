@@ -1,0 +1,214 @@
+\section{Analytical and probabilistic preliminaries}\label{node:sec:direct}
+
+We first distinguish critical points at finite weights from
+limits approached along unbounded trajectories. The former
+are all optimal, whereas the latter can have positive loss
+if the predictor approaches a singular matrix. We also specify
+the property of the initialization law used to exclude the
+exceptional trajectories in the subsequent proofs.
+
+\subsection{Reachability and critical points}
+
+To rule out a suboptimal stationary point in the weight space,
+we show that every first-order perturbation of the predictor
+can be realized by perturbing the control. This amounts to
+constructing a right inverse of the endpoint derivative.
+
+\begin{proposition}[Endpoint derivative and critical points]
+\label{node:prop:flow}
+The map $\Phi:\Hcal\to\GL^+(d)$ is smooth, and
+\begin{equation}\label{node:eq:gradient}
+ D\Phi(A)[H]=\int_0^1Q_A(s)H(s)X_A(s)\,\dd s,\qquad
+ \Gcal_A(E)(s):=D\Phi(A)^*[E](s)=Q_A(s)^\top E X_A(s)^\top.
+\end{equation}
+For every $A_0\in\Hcal$, \eqref{node:eq:training} has a unique global
+solution. If $v_t:=\norm{\partial_t A_t}_{\Hcal}$, then
+\begin{equation}\label{node:eq:energy}
+ \dot\Delta_t=-v_t^2,\qquad
+ \int_0^\infty v_t^2\,\dd t\le\Delta_0,\qquad
+ \norm{A_t-A_r}_{\Hcal}\le\sqrt{(t-r)\Delta_0}
+ \quad(0\le r\le t).
+\end{equation}
+The derivative $D\Phi(A)$ is surjective at every finite control.
+Thus $\nabla_{\Hcal}\Fcal(A)=0$ if and only if $\Phi(A)=T$.
+\end{proposition}
+\begin{proof}
+Iterating the ODE integral equation gives a power series whose
+degree-$j$ term is bounded by $\|A\|_{L^1}^j/j!$ in operator norm.
+Thus $\Phi$ is smooth on $\Hcal$. Variation of constants gives
+\eqref{node:eq:gradient}, and Theorem~\ref{thm:resnet-conditional}
+and its proof give global existence and \eqref{node:eq:energy}.
+For a prescribed matrix $Y$, the bounded curve
+$H(s):=Q_A(s)^{-1}YX_A(s)^{-1}$ satisfies $D\Phi(A)[H]=Y$.
+This proves surjectivity and the critical-point assertion.
+\end{proof}
+
+In particular, the nonnegative loss decreases to a limit
+$\Delta_\infty:=\lim_{t\to\infty}\Delta_t$.
+Finite squared speed does not imply finite trajectory length;
+the latter will follow only under additional convergence estimates.
+
+\begin{remark}[Reachable endpoints]\label{node:rem:reach}
+Liouville's formula gives
+$\det\Phi(A)=\exp(\int_0^1\tr A(s)\,\dd s)>0$.
+Conversely, write a target as $T=OH$ in polar form, with
+$O\in\SO(d)$ and $H$ positive definite. Choose a skew-symmetric
+$K$ such that $e^K=O$. The path $X(s)=e^{sK}H^s$ is realized by
+the smooth control $A=X'X^{-1}$ and has endpoint $T$.
+Thus the reachable set is exactly $\GL^+(d)$.
+\end{remark}
+
+An orientation-reversing target is separated from this set by
+its smallest singular value. A singular target can be approached,
+but any such approximation has
+$\int\tr A=\log\det\Phi(A)\to-\infty$, and hence unbounded
+control norm. The target restriction in the theorem excludes
+these obstructions to a finite exact fit.
+
+\subsection{One real dimension}
+
+In dimension one the endpoint depends only on the integral
+of the control. We can therefore solve for the limiting weights
+by studying the evolution of this single scalar, without
+imposing a distribution on the initialization.
+
+\begin{proposition}[Explicit scalar convergence]\label{node:prop:scalar}
+Let $d=1$, $T>0$, $A_0\in L^2(0,1)$, and
+$p_0:=\exp(\int_0^1 A_0(s)\,\dd s)$. Then
+\begin{equation}\label{node:eq:scalar-special-flow}
+ \dot p_t=-p_t^2(p_t-T),\qquad
+ A_t(s)=A_0(s)+\log(p_t/p_0).
+\end{equation}
+The endpoint stays between $p_0$ and $T$ and converges to $T$.
+Writing $m:=\min\{p_0,T\}>0$, one has
+\[
+ \Delta_t\le\Delta_0e^{-2m^2t},\qquad
+ \|A_t-A_\infty\|_{L^2}
+ \le\frac{|p_0-T|}{m}e^{-m^2t}.
+\]
+Here $A_\infty(s)=A_0(s)+\log(T/p_0)$ is the orthogonal
+$L^2$ projection of $A_0$ onto the exact-fit set
+$\{A:\int_0^1 A(s)\,\dd s=\log T\}$.
+No depth regularity beyond $L^2$ is needed.
+\end{proposition}
+\begin{proof}
+Since $Q_A(s)X_A(s)=p$, the control gradient equals $p(p-T)$
+at every depth. Thus $\partial_t A_t$ is depth-independent,
+and differentiating $p_t=\exp(\int A_t)$ gives
+\eqref{node:eq:scalar-special-flow}. The scalar equation is directed
+toward $T$, so the interval with endpoints $p_0,T$ is invariant.
+Moreover
+$\partial_t(p_t-T)^2=-2p_t^2(p_t-T)^2\le-2m^2(p_t-T)^2$.
+The loss bound follows, and the control estimate follows from
+$|\log p_t-\log T|\le |p_t-T|/m$.
+The projection assertion follows because constants are the
+orthogonal complement of the zero-mean curves.
+\end{proof}
+
+\subsection{Propagation bounds and the singular boundary}
+
+Surjectivity of the endpoint derivative at each control gives
+no uniform estimate along an unbounded trajectory. We quantify
+the possible deterioration in terms of two integrated norms
+of the depth profile. Define
+\[
+ B(A):=\int_0^1\norm{A(s)}_{\op}\,\dd s,\qquad
+ R(A):=\left(\int_0^1\norm{A(s)}_{\op}^2\,\dd s\right)^{1/2},
+ \qquad B(A)\le R(A)\le\norm A_{\Hcal}.
+\]
+For $0\le a\le b\le1$, Gronwall's inequality gives
+\begin{equation}\label{node:eq:basic-propagation}
+ \max\{\norm{P_A(b,a)}_{\op},\norm{P_A(b,a)^{-1}}_{\op}\}
+ \le\exp\left(\int_a^b\norm{A(s)}_{\op}\,\dd s\right).
+\end{equation}
+Applying these bounds to the two factors in \eqref{node:eq:gradient}
+gives the useful two-sided estimate
+\begin{equation}\label{node:eq:basic-adjoint-bound}
+ e^{-B(A)}\norm E_{\F}
+ \le\norm{\Gcal_A(E)}_{\Hcal}
+ \le e^{B(A)}\norm E_{\F}.
+\end{equation}
+The exponents for the two propagators add to $B(A)$ because
+their depth intervals partition $[0,1]$.
+
+The loss gives an upper bound on the endpoint norm and a
+potentially vacuous lower bound on its smallest singular value:
+\[
+ \norm{P_t}_{\op}\le\norm T_{\op}+\sqrt{2\Delta_0},
+ \qquad
+ \sigma_{\min}(P_t)\ge\beta_1-\sqrt{2\Delta_t}.
+\]
+The second inequality is the singular-value perturbation bound.
+In particular, the squared-loss distance from $T$ to singular
+matrices is $\beta_1^2/2$. This is the threshold behind the
+local convergence result below.
+
+Full actuation does not remove this boundary issue. For the
+matrix-entry vector fields $V_{ab}(X)=E_{ab}X$,
+\[
+ \sum_{a,b}\ip Y{V_{ab}(X)}^2=\norm{YX^\top}_{\F}^2.
+\]
+They span every tangent space inside $\GL^+(d)$, but their
+nondegeneracy deteriorates as $\sigma_{\min}(X)\downarrow0$.
+The endpoint loss can remain bounded during this degeneration.
+
+\subsection{Conditional densities on finite-dimensional slices}\label{node:sec:slicing}
+
+In the proofs below, exceptional trajectories will be confined
+locally to graphs of positive codimension. To show that such
+graphs have probability zero, we condition on all but finitely
+many directions and use absolute continuity in the remaining
+ones. For a law on a separable Hilbert space $\mathscr X$ we
+use the following assumption:
+\begin{equation}\label{node:eq:slice-law}
+ \begin{gathered}
+ V_1\subset V_2\subset\cdots\text{ are finite dimensional},
+ \qquad \overline{\bigcup_n V_n}=\mathscr X,\\
+ \operatorname{Law}(\pi_{V_n}A_0\mid\pi_{V_n^\perp}A_0)
+ \ll \text{Lebesgue measure on } V_n
+ \quad\text{almost surely for each } n .
+ \end{gathered}
+\end{equation}
+Here the $V_n$ are deterministic and $\pi$ denotes orthogonal
+projection. For a full-support Gaussian use the first $n$
+covariance eigenvectors. Independent coefficients with densities
+in any orthonormal basis also work, provided the series converges
+in $\mathscr X$. Full support is not required in the latter example.
+
+\begin{lemma}[Transverse graphs are null]\label{node:lem:gaussian-cone}
+Let $\mathscr U\ne\{0\}$ be finite dimensional, $\mathscr Z$ a
+separable Hilbert space, and $\Gamma\subset\mathscr U\oplus\mathscr Z$
+a set satisfying
+\begin{equation}\label{node:eq:cone-exclusion}
+ \norm{u_1-u_2}\le\norm{z_1-z_2}
+ \quad\text{for all }(u_i,z_i)\in\Gamma.
+\end{equation}
+Let $\Psi:\mathcal O\to\mathscr U\oplus\mathscr Z$ be $C^1$ on an
+open subset of $\mathscr X$. Suppose that at every
+$x\in\Psi^{-1}(\Gamma)$ some $h\in\mathscr X$ satisfies
+\begin{equation}\label{node:eq:cone-transversality}
+ \norm{\pi_{\mathscr U}D\Psi(x)h}>
+ \norm{\pi_{\mathscr Z}D\Psi(x)h}.
+\end{equation}
+Then $\Psi^{-1}(\Gamma)$ has zero outer measure for every law
+satisfying \eqref{node:eq:slice-law}. This includes positive finite-codimension
+$C^1$ submanifolds and local diffeomorphic preimages of Lipschitz
+graphs, after rescaling the $z$ coordinate if necessary.
+\end{lemma}
+\begin{proof}
+By density and strictness, choose $h\in V_n$ for some $n$.
+On a small ball about $x$, $D\Psi(y)h$ stays in a convex ball
+contained in the strict cone $\{\norm u>\norm z\}$.
+Integrating on any line parallel to $h$ shows that the image
+of a nonzero chord lies in this cone. Thus each line meets
+$\Psi^{-1}(\overline\Gamma)$ in the ball at most once, since
+\eqref{node:eq:cone-exclusion} passes to the closure.
+Each affine $V_n$-slice of this Borel set is Lebesgue-null by
+Fubini. Apply \eqref{node:eq:slice-law} and take a countable subcover
+by separability. For submersions the strict direction exists
+by lifting $(u,0)$ with $u\ne0$.
+\end{proof}
+
+This is a local form of the finite-codimension slicing principle
+of~\citet{Zajicek}. In particular the image of the initialization
+law under a nonlinear state map need not have a density.

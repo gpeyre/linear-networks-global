@@ -1,0 +1,109 @@
+\section{Generic convergence for the ODE and sufficiently deep networks}\label{node:sec:completion}
+
+We now combine the exclusions of total and partial collapse
+to prove Theorem~\ref{node:thm:deviatoric-gaussian}. One
+regularity issue remains in dimensions $d\ge3$. The analysis
+of partial collapse used $\operatorname{sym} A_0\in BV$, while
+the theorem assumes bounded variation only of the symmetric
+trace-free part $\mathsf D A_0$. We identify the scalar part
+of the profile that leaves the entire predictor trajectory
+unchanged and regularize only that part.
+\begin{proposition}[The unused scalar depth profile can be removed]
+\label{node:prop:scalar-gauge}
+Define the closed subspace
+$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(s)\text{ is constant a.e.}\}$.
+For $A\in\Hcal$ set
+\[
+ f_A(s):=d^{-1}\left(\tr A(s)-\int_0^1\tr A(u)\,\dd u\right),
+ \qquad A^\circ:=A-f_AI_d.
+\]
+Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
+and $\Phi(A)=\Phi(A^\circ)$.
+Along training, $f_{A_t}=f_{A_0}$ and
+$A_t=A_t^\circ+f_{A_0}I_d$, where $A_t^\circ$ follows the
+restricted gradient flow.
+\end{proposition}
+\begin{proof}
+For any scalar $f\in L^2$ of zero integral,
+$X_{A+fI_d}(s)=e^{\int_0^s f}X_A(s)$.
+The scalar factors cancel in the endpoint and its adjoint
+derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
+Also $\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+These identities prove the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{node:thm:deviatoric-gaussian}]
+We work under the more general slicing condition \eqref{node:eq:slice-law}.
+For $d=1$, every monotone Gram loss is radial, so
+Proposition~\ref{node:prop:scalar} and Lemma~\ref{node:lem:radial}
+suffice. For case (i) apply
+Corollary~\ref{node:cor:rough-plane} directly. In the radial case
+in any dimension Lemma~\ref{node:lem:radial} preserves the whole
+trajectory up to time change, in particular its bound $B_*$.
+Thus Corollary~\ref{node:cor:rough-plane} for squared loss also
+settles radial losses in dimension two without analyticity.
+It remains to prove boundedness for squared loss in $d\ge3$.
+
+First restrict attention to failures with $\operatorname{sym} A_0\in BV$.
+By Theorem~\ref{node:thm:rank-selection} each approaches a stationary
+component. Corank one is impossible by
+Theorem~\ref{node:thm:corank-one-exclusion}. Total collapse is covered by
+Theorem~\ref{node:thm:gaussian-collapse}; all remaining failures are regular
+partial collapses by Theorem~\ref{node:thm:regular-partial}, covered by
+Corollary~\ref{node:cor:regular-partial-nullity}. Thus this deterministic
+exceptional set lies in countably many transverse pullbacks as in
+Lemma~\ref{node:lem:gaussian-cone}.
+
+On zero-mean scalar $L^2$ let $S$ multiply the $j$th nonconstant
+cosine coefficient by $1/j$. Its range lies in $H^1$ and is
+dense in zero-mean $L^2$. The bounded linear map
+\[
+ \mathcal L A:=A^\circ+(S f_A)I_d
+\]
+therefore has dense range in $\Hcal$. It preserves the entire
+endpoint trajectory by Proposition~\ref{node:prop:scalar-gauge}.
+If $\mathsf D A\in BV$, then $\operatorname{sym}\mathcal L A\in BV$.
+Hence every failure under consideration maps into the exceptional
+set just described. Replace each chart $\Psi$ there by
+$\Psi\circ\mathcal L$: the strict inequality
+\eqref{node:eq:cone-transversality} persists by density of the range.
+Lemma~\ref{node:lem:gaussian-cone} applied in the original control space
+excludes these pullbacks almost surely. Corollary~\ref{node:prop:hitting}
+gives strong convergence, hence $B_*<\infty$.
+Conversely boundedness implies exact fitting by
+Theorem~\ref{thm:resnet-conditional}, with squared-loss exponent $2e^{-2B_*}$.
+
+Returning to the given loss in both cases, boundedness is equivalent
+to entering $2\Delta_t<c_-\sigma_{\min}(T)^2$ at some finite time
+by the proof of Proposition~\ref{node:prop:gram}.
+The entrance set is open by continuous dependence at fixed time.
+It is dense because it has probability one for a full-support law
+with smooth paths. For instance, take independent standard normal
+coefficients multiplied by $2^{-j}$ in the orthonormal cosine basis
+of each entry, $j\ge0$. Every derivative series converges absolutely
+and uniformly almost surely by summability in expectation, and
+all covariance eigenvalues are positive.
+
+Fix any successful initial curve and $0<\lambda<2\kappa e^{-2B_*}$.
+The cell averages converge in $\Hcal$ by density of continuous
+curves and contractivity of orthogonal projection. Thus $\xi=0$
+in Theorem~\ref{node:thm:finite-transfer}. Take $B>B_*$ with
+$2\kappa e^{-2B}>\lambda$. By \eqref{node:eq:deep-bound} choose $N_0>B^2$
+so that $\sup_t\|A_t^{(N)}\|_{\Hcal}\le B$ for all $N\ge N_0$
+and $2\kappa q_{N_0}(B)^2>\lambda$.
+Theorem~\ref{thm:resnet-conditional} gives \eqref{node:eq:common-rate}
+and convergence of the weights at every such depth.
+\end{proof}
+
+\begin{example}[A non-Gaussian law of bounded support]
+Let $(e_j)$ be a smooth orthonormal basis of $\Hcal$ and let
+$\xi_j$ be independent uniform variables on $[-1,1]$. For any
+$m\in\Hcal$ with $\mathsf Dm\in BV$, the initialization
+\[
+ A_0=m+\sum_{j\ge1}\frac{2^{-j}\xi_j}{1+\norm{e_j}_{C^1}}e_j
+\]
+satisfies \eqref{node:eq:slice-law} and the required regularity, since
+the perturbation converges absolutely in $C^1$. Multiplying the
+perturbation by any positive constant still works, even when
+$m$ itself is an exceptional control.
+\end{example}
