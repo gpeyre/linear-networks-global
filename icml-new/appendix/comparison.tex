@@ -1,0 +1,111 @@
+\subsection{Uniform comparison over the full training path}\label{app:comparison}
+
+The following proof works directly with differences of predictors
+and of weight displacements. In particular it does not require the
+initial profile to be differentiable in depth.
+
+\begin{proof}[Proof of Proposition~\ref{prop:transfer}]
+First take exact cell averages. Put $Y=A^{(N,\eta)}$ and
+$\omega=\lambda/2$. Choose $B>B_*$ and $m$ such
+that $\omega<m<e^{-2B}$. Work until $Y$ exits the ball
+of radius $B$. Constants below are independent of the time
+horizon $S$ before exit, large depth and small inertia.
+
+\emph{The two predictors.}
+Write $G=G_A$, $G_N=D\Phi_N(Y)^*$ and $E_N=\Phi_N(Y)-T$.
+We compare the predictors and the weight displacements:
+\[
+ \begin{aligned}
+ D&=P^{(N,\eta)}-P^{(\infty,0)}=E_N-E,\\
+ W&=(Y-Y_0)-(A-A_0).
+ \end{aligned}
+\]
+Omitting norm subscripts, we have on the ball
+\begin{equation}\label{eq:mesh}
+ \|G_N-G\|+\|D\|\le C(N^{-1}+\|W\|).
+\end{equation}
+Indeed, cell averaging matches the first-order term of
+each ODE step. The local remainders sum to at most
+$C\sum_k(\int_{\mathrm{cell}\ k}\|A\|)^2\le CB^2/N$.
+The cell averages of $Y-A$ are those of $W$, so telescoping
+the forward and backward products gives \eqref{eq:mesh}
+(Lemma~\ref{node:lem:mesh-consistency}). Also
+$G_N^*G_N\succeq mI$ for large $N$: the product of the
+minimum singular values outside any one layer is at least
+$e^{-B}(1-B^2/N)$
+(Appendix~\ref{app:resnets}). At infinite depth both
+bounds follow directly from the propagator estimates.
+
+\emph{The cost of inertia.}
+Set $F_N=G_NE_N$ and $\mathcal R=\dot Y+F_N$. The chain
+rule gives
+\[
+ \dot E_N=-G_N^*G_NE_N+G_N^*\mathcal R .
+\]
+Put $I(f)=\int_0^S e^{\omega t}\|f_t\|\,\dd t$ and
+$h=m-\omega>0$. Integrating the norm inequality gives
+\begin{equation}\label{eq:weighted-residual}
+ e^{\omega S}\|E_N(S)\|+hI(E_N)
+ \le \|E_N(0)\|+e^B I(\mathcal R).
+\end{equation}
+At $\eta=0$ the last term vanishes. Otherwise
+$\eta^2\dot{\mathcal R}+\mathcal R=\eta^2\dot F_N$ and
+$\mathcal R_0=F_N(0)$. The kernel
+$\eta^{-2}e^{-t/\eta^2}$ has weighted integral at most two
+for $\omega\eta^2\le1/2$. Apply it first to the velocity
+equation, then to the equation for $\mathcal R$, using the
+uniform force Lipschitz bound \eqref{eq:rhb-ball-curvature}:
+\[
+ I(\dot Y)\le 2e^B I(E_N),\quad
+ I(\mathcal R)\le C\eta^2(\|E_N(0)\|+I(\dot Y)).
+\]
+For small $\eta$, \eqref{eq:weighted-residual} absorbs the
+term $C\eta^2 I(E_N)$. Hence $I(\mathcal R)\le
+C\eta^2\|E_N(0)\|$. Substitution and squaring prove
+\eqref{eq:main-rate} up to exit.
+
+\emph{Accumulation over training.}
+Subtracting the reference equation gives
+\[
+ \dot D=-G_N^*G_ND-(G_N^*G_N-G^*G)E+G_N^*\mathcal R .
+\]
+The same estimate as in \eqref{eq:weighted-residual} applies
+to $D$ with a right side bounded by
+\[
+ C\left(N^{-1}+\eta^2+I(\|W\|E)\right).
+\]
+Here we used \eqref{eq:mesh}, $W_0=0$ and $I(E)\le
+\|E_0\|/(e^{-2B_*}-\omega)$. Since
+$\dot W=-G_ND-(G_N-G)E+\mathcal R$, the same bound holds
+for $I(\dot W)$. Thus $Z(S):=e^{\omega S}\|D_S\|+I(\dot W)$
+satisfies
+\[
+ Z(S)\le C\left(N^{-1}+\eta^2+
+ \int_0^S Z(t)e^{\omega t}\|E_t\|\,\dd t\right).
+\]
+Gronwall now gives $Z(S)\le C'(N^{-1}+\eta^2)$
+\emph{independently of $S$} because the coefficient of
+$Z(t)$ is integrable. As $Y$ is the cell average of $A+W$,
+$\|Y_S\|\le B_*+Z(S)$. The estimate therefore precludes
+exit for large $N$ and small $\eta$. Since
+$e^{\lambda S/2}\|D_S\|_{\F}\le Z(S)$, we obtain the predictor
+bound \eqref{eq:main-error} at every $S\ge0$. Letting $S\to\infty$
+in $I(\dot W)\le Z(S)$ also gives
+\begin{equation}\label{eq:l1}
+ \int_0^\infty e^{\lambda t/2}\|\dot Y_t-\dot A_t\|_{\Hcal}\,\dd t
+ \le C(N^{-1}+\eta^2).
+\end{equation}
+Both paths therefore have finite length and their limiting
+predictors equal $T$.
+
+\emph{Perturbed initial weights.}
+If $Y_0$ differs from the cell averages by $\xi_N$, then $Y$
+differs from the cell averages of $A+W$ by the same amount.
+Thus \eqref{eq:mesh} holds with $N^{-1}+\xi_N$ in place of
+$N^{-1}$, and $\|Y_S\|\le B_*+\xi_N+Z(S)$. The same Gronwall
+argument precludes exit whenever $\xi_N\to0$, with
+$\delta_N=N^{-1}+\xi_N$ in \eqref{eq:main-error} and the same
+quantity replacing $N^{-1}$ in \eqref{eq:l1}. For $\xi_N=O(N^{-1})$ the extra term
+is absorbed into $C$. The loss estimate \eqref{eq:main-rate}
+uses the actual initial loss and is unchanged.
+\end{proof}

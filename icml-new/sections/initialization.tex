@@ -1,0 +1,145 @@
+\section{Smooth Initialization: Proof of Theorem~\ref{thm:main}}
+\label{sec:proof}
+
+Varying the initial profile instead of the target gives us a
+dense set of perturbations in $\Hcal$. We use this freedom to
+exclude every singular limit in Proposition~\ref{prop:classification},
+even for targets with repeated singular values.
+
+\subsection{From Instability to a Null Set}\label{sec:instability}
+
+Every pair of lost directions admits an unstable rotation.
+To turn this instability into a probability statement we
+need a direction of perturbation that works for a whole
+family of nearby orbits, even when their limits differ.
+
+\begin{proposition}[Instability of collapse]\label{prop:instability}
+Fix an even $q$ with $2\le q\le d$. The $C^1$ initial
+profiles for which $P_t$ converges to a matrix of rank
+$d-q$ are covered by countably many Borel sets in $\Hcal$.
+For each set there is a nonzero matrix-valued cosine
+polynomial $H$ such that every line $A+\R H$ meets the set
+at most once.
+\end{proposition}
+
+For the half-turn $T=-I_2$, the line $A_0(s)=bJ$ illustrates
+the conclusion near $b=0$. The choice $b=0$ leads to
+collapse, whereas every sufficiently small nonzero $b$
+leads to the target (Section~\ref{sec:numerics}).
+The proposition allows a different direction $H$ for each
+piece of the cover, but the same $H$ must work on every
+parallel line for that piece.
+
+\begin{proof}
+\emph{The expanding directions.}
+For $q=d$, recall the ascent problem at zero volume in
+Section~\ref{sec:collapse}. Near its limit write
+$Z=-cT^{-\top}\exp K$ with $\tr K=0$. Then
+\[
+ \langle T,Z\rangle_{\F}
+ =-cd-\tfrac c2\tr(K^2)+O(\|K\|_{\F}^3).
+\]
+The quadratic term is positive for nonzero skew $K$.
+Every tangent $Y$ at $Z$ to $\det Z=1$ is accessible:
+with $Q_B=ZX_B^{-1}$, the perturbation $Q_B^{-1}Y X_B^{-1}$
+realizes $Y$ and has zero mean trace.
+Theorem~\ref{node:thm:gaussian-collapse} gives a countable
+cover by $C^1$ submanifolds of codimension $d(d-1)/2$.
+For $q<d$, the missing block has $q(q-1)/2$
+unstable rotations (Theorem~\ref{node:thm:coupled-gram-saddle}).
+We show how to obtain a graph despite the interaction
+with the surviving directions.
+
+\emph{A graph for nearby orbits.}
+We compare two orbits in a common neighborhood at equal
+values of $-q^{-1}\log\det S$. We subtract the local
+equilibrium of the retained variables and allow the limiting
+depth profile to vary. The tracking bound in
+Theorem~\ref{node:thm:nonlinear-active-tracking} controls the
+error from this change of coordinates.
+
+In these coordinates let $x=(x_+,x_-)$ denote the difference
+in the expanding and contracting variables of two orbits,
+and $z$ the difference in all remaining variables. Put
+$J_0=\diag(I,-I)$ on the first two blocks. The leading part
+of the linearization acts by $(x,z)\mapsto(MJ_0x,0)$ with
+$M\succeq m I$ for some $m>0$. It contributes
+$2\|M^{1/2}J_0x\|^2$ to the derivative of
+\[
+ D=\|x_+\|^2-\|x_-\|^2-\|z\|^2 .
+\]
+The difficulty is that $M$ can grow without bound. We measure
+the error in its first row of blocks after multiplication by
+$M^{-1/2}$. Cauchy--Schwarz then absorbs the error into the
+positive term whenever $D\ge0$, since $\|z\|\le\|x\|$.
+Integrating the derivative along the segment joining the
+two points yields $D'\ge mD$ in this cone
+(Lemma~\ref{node:thm:relative-mobility-graph} and
+Proposition~\ref{node:prop:full-field-taylor}).
+
+Positive $D$ would grow without bound. Thus any two trapped
+points satisfy $\|x_+\|^2\le\|x_-\|^2+\|z\|^2$: the trapped
+set lies on a Lipschitz graph. Its codimension counts the
+$q(q-1)/2$ rotations and one more direction for each pair
+in which a discarded singular value exceeds a retained one.
+For example, in dimension three a failing trajectory retains
+exactly one direction. For distinct target singular values
+the graph has codimension one, two or three according as
+the largest, middle or smallest survives.
+
+\emph{Returning to the initial profile.}
+Convergence of the normalized profiles places each orbit
+eventually in one of countably many charts. The maps from
+initial profiles to these charts are transverse to the
+graphs (Corollary~\ref{node:cor:regular-partial-nullity}).
+Thus in both cases some initial perturbation produces a
+variation with $D>0$ in local graph coordinates.
+
+This strict inequality persists if we approximate the
+perturbation in $\Hcal$ by a cosine polynomial $H$.
+On a small ball the images of $H$ under the chart derivatives
+lie in a convex neighborhood contained in $\{D>0\}$.
+Integrating along a line parallel to $H$ therefore puts
+every nonzero image chord in $\{D>0\}$. Chords of the
+closed graph satisfy $D\le0$, so at most one point on
+the line can belong to its preimage in the ball.
+The preimage of the graph closure in each ball is Borel,
+and separability gives a countable subcover
+(Lemma~\ref{node:lem:gaussian-cone}).
+\end{proof}
+
+\subsection{Conditioning on One Gaussian Coordinate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The series in \eqref{eq:series} is almost surely $C^1$:
+$K_Z:=\sum_{j\ge0}2^{-j/2}\|Z_j\|_{\F}$ has finite expectation
+and controls the absolute sums of the series and its derivative.
+If the reference flow fails to fit $T$, then by
+Proposition~\ref{prop:classification} its predictor loses
+an even number $q\ge2$ of directions.
+
+Fix one Borel set in Proposition~\ref{prop:instability}
+and the associated cosine polynomial $H$. Since every
+mode has nonzero variance, adding a multiple of $H$ amounts
+to varying one direction in a finite vector of standard
+Gaussians. In an orthonormal basis starting with this
+direction, the first coordinate is still standard Gaussian
+conditional on all the others. At most one value puts the
+profile in the Borel set, so its probability is zero.
+Taking the countable union and then the finite union over
+$q$ gives exact fitting almost surely.
+
+On this event Proposition~\ref{prop:margin} gives $B_*<\infty$.
+For \eqref{eq:finite-sampling} the initial discrepancy from
+the cell averages in $\Hcal$ is bounded by
+\[
+ \|A_0'\|_\infty/N+\varepsilon K_Z 2^{-J_N/2}=O(N^{-1}).
+\]
+The terms bound midpoint sampling and truncation respectively.
+Proposition~\ref{prop:transfer} therefore applies to both
+rules, with a common choice of thresholds and rate.
+\end{proof}
+
+The successful starts also form an open dense set in $\Hcal$.
+Openness follows from \eqref{eq:hitting}, and density from
+almost-sure convergence and full support of \eqref{eq:series}.

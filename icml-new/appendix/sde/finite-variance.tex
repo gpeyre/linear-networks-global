@@ -1,0 +1,46 @@
+\paragraph{Why finite variance suffices for convergence in probability.}
+Take factors $I_d+H_k/\sqrt N+a_k/N$ for iid centered
+matrices $H_k$ of covariance $c^2I$ in Frobenius coordinates.
+We show that as $N\to\infty$ and $\eta^2+h\to0$, the probability
+of exponential convergence to $T$ tends to one.
+The only probabilistic limit needed is weak convergence in the
+uniform topology of the polygonal untrained product $Z^N$ to $Z$.
+
+Indeed, near any successful continuous reference $Z$, both adjacent
+values of $Z^N$ on a cell differ from $Z(s)$ by at most
+$\|Z^N-Z\|_\infty+\omega_Z(1/N)$, where $\omega_Z$ is its
+modulus of continuity. Use this error instead of $N^{-\theta}$
+in the proof of Lemma~\ref{sde:lem:mesh}, adding $1/N$ for the
+sum of the cell remainders. There is therefore an open neighborhood
+of $Z$ on which the comparison prevents exit for all sufficiently
+large $N$ and sufficiently small $\eta^2+h$. Take the union of
+such neighborhoods with thresholds $N\ge j$ and $\eta^2+h\le1/j$.
+These open sets increase to a set of full limiting probability.
+The open-set lower bound for weak convergence, followed by
+$j\to\infty$, proves the claim.
+
+For completeness, write $\xi_k=H_k/\sqrt N$ and $Z_k^N=(I_d+\xi_k)Z_{k-1}^N$.
+Fix $m\le N$ and freeze the multiplier on blocks with endpoints
+$l_i=\lfloor iN/m\rfloor$: take $Y_0=I_d$ and
+$Y_k=Y_{k-1}+\xi_kY_{l_i}$ for $l_i<k\le l_{i+1}$.
+Orthogonality of martingale differences and discrete Gronwall give
+\[
+ \mathbb E\max_{k\le N}\|Y_k\|^2\le C,\qquad
+ \mathbb E\max_{k\le N}\|Z_k^N-Y_k\|^2\le C/m .
+\]
+For the first bound use $\mathbb E\|\xi_k\|^2=O(1/N)$
+and the martingale maximal inequality. For the second,
+$\mathbb E\|Y_k-Y_{l_i}\|^2\le C/m$ within each block, so the
+second moment of the difference at $k$ is at most
+$C/m+(C/N)\sum_{j<k}\mathbb E\|Z_j^N-Y_j\|^2$. Apply the same
+two inequalities. The polygon through the block endpoints of $Y$
+differs from the full interpolation by at most $2\max_k\|Y_k\|$
+times the maximum within-block oscillation of the partial sums
+of $\xi_k$. This last oscillation tends to zero in probability as
+first $N\to\infty$ and then $m\to\infty$, by the functional
+central limit theorem for iid vectors with finite second moments.
+For fixed $m$ the block polygon converges in law to the $m$-step
+Euler polygon of $Z$, by the ordinary central limit theorem.
+These Euler polygons converge uniformly in probability by the
+moment estimate in Lemma~\ref{sde:lem:mesh}. Testing against
+bounded Lipschitz functions gives the required weak convergence.

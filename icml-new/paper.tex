@@ -11,11 +11,11 @@
 \input{notation}
 \usepackage{bookmark}
 \graphicspath{{figures/}}
-\icmltitlerunning{Generic Global Convergence of Linear ResNets and Neural ODEs}
+\icmltitlerunning{Generic Global Convergence of Linear ResNets: ODE and SDE Limits}
 
 \begin{document}
 \twocolumn[
-\icmltitle{Generic Global Convergence of Linear ResNets and Neural ODEs}
+\icmltitle{Generic Global Convergence of Linear ResNets: ODE and SDE Limits}
 \begin{icmlauthorlist}
 \icmlauthor{Stephen Zhang}{flatiron,nyu}
 \icmlauthor{Gabriel Peyr\'e}{ens}
@@ -25,7 +25,7 @@
 \icmlaffiliation{ens}{CNRS, ENS, Universit\'e PSL, Paris, France}
 \icmlcorrespondingauthor{Stephen Zhang}{syz@syz.id.au}
 \icmlcorrespondingauthor{Gabriel Peyr\'e}{gabriel.peyre@ens.fr}
-\icmlkeywords{Linear networks, gradient flow, residual networks, heavy-ball momentum}
+\icmlkeywords{Linear networks, gradient flow, residual networks, neural SDEs, heavy-ball momentum}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
@@ -37,6 +37,9 @@
 \input{sections/result}
 \input{sections/reduction}
 \input{sections/collapse}
+\input{sections/target}
+\input{sections/initialization}
+\input{sections/independent}
 \input{sections/numerics}
 \FloatBarrier
 \input{sections/conclusion}
@@ -57,7 +60,10 @@ mathematical arguments, drafting, and editing.
 \appendix
 \onecolumn
 \input{appendix/guide}
+\input{appendix/scaling}
+\input{appendix/comparison}
 \input{appendix/certificate}
+\input{appendix/steps}
 \input{appendix/conditions}
 \input{appendix/energy}
 \input{appendix/conditional}
@@ -75,5 +81,18 @@ mathematical arguments, drafting, and editing.
 \input{appendix/tracking}
 \input{appendix/trapping}
 \input{appendix/completion}
+\input{appendix/classification}
+\input{appendix/target}
+\input{appendix/sde/guide}
+\input{appendix/sde/rank}
+\input{appendix/sde/exclusion}
+\input{appendix/sde/inversions}
+\input{appendix/sde/rough}
+\input{appendix/sde/splitting}
+\input{appendix/sde/strain}
+\input{appendix/sde/averaging}
+\input{appendix/sde/frames}
+\input{appendix/sde/conditioning}
+\input{appendix/sde/finite-variance}
 \input{appendix/shallow}
 \end{document}

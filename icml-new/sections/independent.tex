@@ -1,0 +1,77 @@
+\section{Independent Layers: Proof of Theorem~\ref{thm:sde}}\label{sec:sde}
+
+We again fix the target. For independent layers the random
+object at infinite depth is the initial propagator $Z$, whereas
+the trainable drift starts at zero. We first compare the
+networks after removing their initial propagators. We then
+explain how fluctuations of $Z$ exclude singular limits even
+though the initial drift is deterministic.
+
+\subsection{Comparing Displacements}
+
+Write $Z_k^N$ for the untrained product through layer $k$.
+Almost surely, for all large $N$ these matrices are invertible.
+Factoring the trained product as $X_k^N=Z_k^NY_k^N$ gives
+\[
+ Y_k^N=\left(I_d+(Z_k^N)^{-1}\tfrac{a_k}{N}Z_{k-1}^N\right)
+ Y_{k-1}^N .
+\]
+This is the discrete counterpart of \eqref{sde:eq:model}.
+On each cell both adjacent untrained products approximate
+$Z(s)$ to order $N^{-\theta}$. On bounded balls of displacements
+the same estimate holds for the predictor and its first two
+derivatives (Lemma~\ref{sde:lem:mesh}). The proof of
+Proposition~\ref{prop:transfer} now applies with depth error
+$\delta_N=N^{-\theta}$. It remains to prove boundedness of
+the reference displacement.
+
+% Queue the full-width half-turn figure for the next section.
+\input{sections/figure}
+\subsection{Excluding Collapse for the Diffusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sde}]
+\emph{The cost of losing volume.}
+The depth derivative in Section~\ref{sec:collapse} is
+unavailable for Brownian starts. Instead, if $q$ directions
+disappear, loss dissipation gives
+\[
+ \int_1^t u\|\dot a_u\|_{\Hcal}^2\,\dd u\le q\log t+O(1).
+\]
+Contracting volume in those directions requires the same
+leading cost. Near equality identifies the contracting
+subspace and forces $q$ to be even
+(Proposition~\ref{sde:thm:rank}).
+
+\emph{Instability.}
+Total collapse is unstable as in Section~\ref{sec:proof}.
+Exchanging a retained singular direction for a larger one
+also gives negative curvature (Proposition~\ref{sde:prop:fast}).
+This leaves the best rank-deficient fits. To use rotations
+in the lost space we must control the distortion within
+each space. The mean squared misalignment decays only as
+$1/\log t$. On short depth intervals its leading Brownian
+contribution averages to a scalar in each space. This cancels
+the leading change of scale in the normalized propagator,
+leaving an integrable error in logarithmic time
+(Appendix~\ref{app:sde-depth}). The unstable rotations then
+confine failing drifts to countably many local graphs
+(Proposition~\ref{sde:thm:conditioned}).
+
+\emph{Returning to zero drift.}
+As in Section~\ref{sec:proof}, an independent Gaussian
+initial drift with full support avoids these graphs almost
+surely. By Fubini, some deterministic $b\in\Hcal$ therefore
+succeeds for almost every $Z$. Starting at $b$ amounts to
+starting at zero after shifting $B$ by $c^{-1}\int_0^\cdot b(s)\,\dd s$.
+This shift preserves null sets (Lemma~\ref{sde:lem:slicing}).
+Hence almost surely the loss tends to zero from zero drift.
+Lemma~\ref{sde:lem:window} gives bounded displacement, so
+the comparison above concludes the proof.
+\end{proof}
+
+\paragraph{Beyond Gaussian layers.}
+For iid centered initial matrices $W_k$ of covariance $c^2I$,
+including independent signs scaled by $c$, the probability
+of convergence tends to one as $N\to\infty$ and $\eta^2+h\to0$.
+Only convergence in law of the untrained products is needed
+here (Appendix~\ref{app:sde-trap}).

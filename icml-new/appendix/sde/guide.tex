@@ -1,0 +1,128 @@
+\section{Independent layers: reduction and rank selection}\label{app:sde}
+
+We prove Theorem~\ref{thm:sde} in three steps. Here we reduce the
+problem to the gradient flow of the random endpoint map and show
+that a failure can only approach a best approximation of even
+corank. Appendix~\ref{app:sde-depth} controls the transport of the
+lost and retained directions, including their relative sizes
+within each group. Appendix~\ref{app:sde-trap} then uses the
+instability of a rotation in the lost directions. In dimension
+two the first step suffices.
+
+\subsection{Comparison with the limiting diffusion}\label{sde:comparison}
+
+The initial path is invertible: up to a first singularity,
+It\^o's formula gives $\log\det Z(s)=c\tr B(s)-dc^2s/2$,
+which has a finite continuous extension. Write
+$\mathcal L_Z(a)=\|\Phi_Z(a)-T\|_{\F}^2/2$.
+For any continuous invertible reference $Z$ with $Z(0)=I_d$,
+variation of constants in \eqref{sde:eq:model} gives
+\eqref{node:eq:gradient} with $X_a=ZY_a$. In particular
+the endpoint map is smooth with bounded derivatives on each
+$\Hcal$-ball. Gronwall in that equation bounds $X_a$ and its
+inverse uniformly on each ball. Thus $D\Phi_Z(a)^*$ is bounded
+above and below there, as in \eqref{node:eq:basic-adjoint-bound},
+with constants depending on $Z$. The energy identity
+\eqref{eq:energy} applied to the displacement gives global existence.
+
+\begin{lemma}[Comparison on displacement balls]\label{sde:lem:mesh}
+Almost surely the finite product as a function of $a$ and its
+first two derivatives approximate $\Phi_Z$ and its derivatives
+uniformly on each fixed $\Hcal$-ball to order $N^{-\theta}$.
+Consequently, if gradient flow for $\mathcal L_Z$ from zero has
+bounded displacement, the conclusions of Theorem~\ref{thm:sde}
+hold on that realization, including the assertion for the iterates.
+\end{lemma}
+\begin{proof}
+Write $\Phi_{Z,N}$ for the finite product with displacement
+$N\int_{s_{k-1}}^{s_k}a(s)\,\dd s$ in layer $k$.
+Let $Z_k^N$ be the untrained product through layer $k$.
+Interpolate it by the stochastic integral
+\[
+ Z^N(s)=I_d+c\int_0^s\mathrm d B(u)\,Z^N(\lfloor Nu\rfloor/N).
+\]
+For $p\ge2$ the martingale moment inequality and Gronwall give
+$\mathbb E\sup_s\|Z^N(s)\|^p\le C_p$, and the $p$th moment of each
+within-cell increment is at most $C_pN^{-p/2}$. Applying the
+same inequalities to the difference gives
+$\mathbb E\sup_s\|Z^N(s)-Z(s)\|^p\le C_pN^{-p/2}$.
+Choose $p(1/2-\theta)>1$ and apply Markov and Borel--Cantelli.
+Since $Z$ is $\theta$-H\"older almost surely, both adjacent
+grid values and their inverses approximate $Z(s)$ and its inverse
+within $O(N^{-\theta})$ on each cell, for all large $N$.
+
+Write $X_k^N=Z_k^NY_k^N$. Then
+\[
+ Y_k^N=\left[I_d+(Z_k^N)^{-1}
+           \left(\int_{s_{k-1}}^{s_k} a(s)\,\dd s\right)
+            Z_{k-1}^N\right]Y_{k-1}^N.
+\]
+Relative to the exact $Y_a$ step, the local error is
+$O(N^{-\theta}l_k+l_k^2)$, where $l_k=\int_{s_{k-1}}^{s_k}\|a\|$.
+The ordered series bounds products by $\exp(C\sum l_k)$, and
+$\sum l_k^2\le\|a\|_{\Hcal}^2/N$. Telescoping gives the claim
+for the maps, also for complex controls on a ball enlarged by two.
+Cauchy's formula along unit directions and polarization give
+the derivative bounds.
+
+Now apply Appendices~\ref{app:comparison} and~\ref{app:steps}
+to $Y=a^{(N,\eta)}$ and the reference $a$, both starting at zero.
+On a ball containing the bounded reference trajectory with margin
+one, the derivative bounds above give \eqref{eq:mesh} with
+$N^{-\theta}$ in place of $N^{-1}$ and $W=Y-a$.
+The adjoints have uniformly bounded norm, their least singular
+value is at least $\sqrt m>0$ for large $N$, and the forces have
+a common Lipschitz bound. These are precisely the inputs to
+\eqref{eq:weighted-residual} and \eqref{eq:step-absorb}:
+replace $e^B$ there by the common upper bound and take
+$0<\lambda/2<m$. The same Gronwall estimate prevents exit
+since $\|Y\|\le\sup_t\|a_t\|_{\Hcal}+\|W\|$. It proves
+\eqref{eq:main-rate}--\eqref{eq:main-error} with $\delta_N=N^{-\theta}$
+and finite weighted
+length, including the replacement $\eta^2\mapsto\eta^2+h$ for
+\eqref{eq:iteration}.
+\end{proof}
+
+\begin{lemma}[Sharp depth threshold]\label{sde:lem:sharp}
+For the coupling \eqref{sde:eq:grid}, almost surely
+\[
+ \limsup_{m\to\infty} 2^{m/2}
+ \|P_0^{(2^m,0)}-P_0\|_{\F}=\infty .
+\]
+\end{lemma}
+\begin{proof}
+The determinant already detects the fluctuations. Write
+$D_k=B(s_k)-B(s_{k-1})$ and
+$S_N=\sqrt N\sum_{k=1}^N(\tr(D_k^2)-d/N)$.
+The linear term in the log determinant sums to $c\tr B(1)$,
+and the mean quadratic term gives the It\^o correction. Thus
+along dyadic depths, almost surely,
+\[
+ \sqrt N\big(\log\det Z_N^N-\log\det Z(1)\big)
+ =-\tfrac12 c^2 S_N+o(1).
+\]
+Indeed $\max_k c\|D_k\|_{\op}\to0$ by continuity, so the real
+log determinants eventually admit the trace expansion.
+The centered cubic sum $\sqrt N\sum_k\tr(D_k^3)$ has second
+moment $O(N^{-1})$ by independence and symmetry. The remaining
+terms are bounded by $C\sqrt N\sum_k\|D_k\|_{\F}^4$, of expectation
+$O(N^{-1/2})$. Both bounds are summable over dyadic depths.
+
+On splitting each cell in half, let $H_k$ be the first half
+increment minus the second. Then
+\[
+ S_{2N}=(S_N+S_N')/\sqrt 2,\qquad
+ S_N'=\sqrt N\sum_{k=1}^N(\tr(H_k^2)-d/N).
+\]
+The $H_k$ have the same joint law as the $D_k$ and are independent
+of the grid at depth $N$ by Gaussian orthogonality. Consequently
+the variables $S_{2^m}'$ are independent across $m$. Each $S_N'$
+is a normalized sum of iid copies of $\tr(G^2)-d$ for a standard
+Gaussian matrix $G$. Its limiting law is Gaussian with variance
+$2d^2$, since $\tr(G^2)=\sum_i G_{ii}^2+2\sum_{i<j}G_{ij}G_{ji}$.
+For every positive integer $K$, the probabilities of $|S_{2^m}'|>K$
+are therefore bounded away from zero for all large $m$.
+By Borel--Cantelli the sequence is almost surely unbounded, and
+the recursion forces the same for $S_{2^m}$. Since $Z_N^N\to Z(1)$
+and $\log\det$ is locally Lipschitz there, the claim follows.
+\end{proof}

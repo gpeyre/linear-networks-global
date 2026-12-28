@@ -83,3 +83,52 @@ the perturbation converges absolutely in $C^1$. Multiplying the
 perturbation by any positive constant still works, even when
 $m$ itself is an exceptional control.
 \end{example}
+
+\subsection{Gaussian covariance kernels in Theorem~\ref{thm:main}}
+\label{app:covariances}
+
+Let $A_0=m+Z$ with $Z$ a centered Gaussian in $\Hcal$ and covariance
+operator $\mathcal Q$. We require
+$\langle H,\mathcal QH\rangle_{\Hcal}>0$ for every $H\ne0$.
+This is equivalent to full support: in the covariance eigenbasis every
+finite vector of coordinates has a positive density and the independent
+tail has arbitrarily small second moment for sufficiently many modes.
+In particular \eqref{node:eq:slice-law} holds in this basis. A smooth
+kernel alone does not suffice. For example $A_0(s)=g I_2$ with a single
+standard normal $g$ has a constant covariance kernel, but for
+$T=-I_2$ the scalar dynamics of Section~\ref{sec:target-law} still
+collapse for every $g$.
+
+For $d\ge3$ assume additionally $\mathsf D A_0\in BV$ almost surely,
+where $\mathsf D$ is the symmetric trace-free projection.
+Theorem~\ref{node:thm:deviatoric-gaussian} gives $B_*<\infty$ almost
+surely, with no such regularity assumption for $d=2$: total collapse
+is the only possible failure in the plane and its exclusion uses no
+depth regularity. Proposition~\ref{prop:transfer} now gives both
+\eqref{eq:main-rate} and \eqref{eq:main-error} for cell averages.
+The logarithmic mode count in \eqref{eq:finite-sampling} is specific
+to the series \eqref{eq:series}.
+
+For a concrete sufficient condition, assume $m\in H^1$ and let
+$\mathcal Q$ have a $C^2$ kernel $K$ on the closed square, acting
+on vectorized matrix fields by
+$(\mathcal Q H)(s)=\int_0^1 K(s,r)H(r)\,\dd r$.
+Here $K(s,r)$ is a $d^2$-by-$d^2$ matrix. One may take a version
+with $\mathbb E[Z(s)Z(r)^\top]=K(s,r)$ at every pair of points:
+local averages of $Z$ converge in mean square at each point by
+continuity of $K$, and in the joint $L^2$ space to the original
+field. For $0<h<1$,
+\[
+ \mathbb E\int_0^{1-h}
+ \left\|\frac{Z(s+h)-Z(s)}h\right\|^2\,\dd s
+ =\int_0^{1-h}\frac1{h^2}\int_s^{s+h}\int_s^{s+h}
+    \tr(\partial_1\partial_2 K)(u,v)\,\dd u\,\dd v\,\dd s
+ \le C .
+\]
+Extend the difference quotients by zero
+on $(1-h,1]$ and take a weakly convergent subsequence in the joint
+$L^2$ space of probability and depth. Testing against smooth
+compactly supported functions of depth times bounded random variables
+identifies the limit as the weak depth derivative. Using a countable
+dense family of tests gives $Z\in H^1$ almost surely. On an interval
+this implies bounded variation and proves the assertion.

@@ -1,30 +1,50 @@
 \section{Proof guide and explicit constants}\label{app:notation}
 \subsection{Roadmap}
 
-Theorem~\ref{thm:main} concerns squared loss.
+Theorems~\ref{thm:target}--\ref{thm:sde} concern squared loss.
 In the more general statements below, take $L=\kappa=1$,
 $\ell(P)=\|P-T\|_{\F}^2/2$ and $\dot A_0=0$ at positive inertia.
 
 \paragraph{Deterministic comparison.}
-Proposition~\ref{prop:transfer} uses the product estimate at
-the start of Appendix~\ref{app:resnets} and the mesh estimate
-of Lemma~\ref{node:lem:mesh-consistency}. The next subsection
-records explicit choices of the constants in that proof.
+Appendix~\ref{app:comparison} proves Proposition~\ref{prop:transfer}
+using the product bound of Appendix~\ref{app:resnets} and
+Lemma~\ref{node:lem:mesh-consistency}. Appendix~\ref{app:explicit}
+gives explicit constants and Appendix~\ref{app:steps} treats initial
+velocities and discrete momentum.
 Appendix~\ref{sec:resnets} collects quantitative alternatives
 for general smooth PL losses. Appendix~\ref{node:sec:finite-depth}
 allows weak convergence of the initial profiles and characterizes
 the necessary scaling of initial velocity.
 
-\paragraph{The exceptional set.}
-For Proposition~\ref{prop:generic}, start with the argument in
-Appendix~\ref{node:sec:guide}. The singular subsequence argument
-of Appendix~\ref{node:sec:gram} applies with $h(S)=\tr(S)/2$.
-Appendices~\ref{node:sec:unrestricted} and~\ref{node:sec:collapse}
-then suffice in the plane. At higher dimensions
-Appendices~\ref{node:sec:gram-geometry}--\ref{node:sec:basin-cones}
-also treat the case of surviving directions.
-Appendix~\ref{node:sec:completion} combines the null sets and
-extends the result to the larger class in Appendix~\ref{node:sec:main}.
+\paragraph{Classification of failure.}
+Appendix~\ref{app:classification} assembles the proof of
+Proposition~\ref{prop:classification}. The main inputs are the
+singular subsequence argument of Appendix~\ref{node:sec:gram}
+with $h(S)=\tr(S)/2$, the loss levels and total collapse in
+Appendices~\ref{node:sec:unrestricted} and~\ref{node:sec:collapse},
+and the analysis of partial collapse in
+Appendices~\ref{node:sec:gram-geometry}--\ref{node:sec:gram-state}.
+
+\paragraph{Exceptional sets for the neural ODE.}
+For random targets, Appendix~\ref{app:target} proves the analytic
+description of the exceptional rotations in Lemma~\ref{lem:target-local}.
+For smooth random profiles, Appendix~\ref{node:sec:guide} explains
+the strategy. Appendices~\ref{node:sec:full-neighborhoods}
+and~\ref{node:sec:basin-cones} establish the graph estimates
+behind Proposition~\ref{prop:instability} for partial collapse.
+Appendix~\ref{node:sec:completion} combines the null sets for
+the more general losses of Appendix~\ref{node:sec:main} and
+treats general Gaussian covariances.
+
+\paragraph{Independent layers.}
+For Theorem~\ref{thm:sde}, Appendix~\ref{app:sde} applies
+the same comparison to weight displacements, proves the
+sharp depth threshold in \eqref{eq:main-error}, adapts the
+total-collapse proof and reduces the problem to a best
+rank-deficient approximation. Appendix~\ref{app:sde-depth}
+controls distortion within each transported subspace using
+Brownian averaging. Appendix~\ref{app:sde-trap} proves the
+remaining graph estimate and concludes by Gaussian slicing.
 
 \paragraph{Two factors.}
 Appendix~\ref{app:shallow} is independent of the generic convergence

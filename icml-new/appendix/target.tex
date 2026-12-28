@@ -1,0 +1,175 @@
+\section{Zero initialization: an analytic equation on rotations}
+\label{app:target}
+
+We prove Lemma~\ref{lem:target-local}. Fix $D$ and a failing rotation
+in $\mathcal U$. In \eqref{eq:target-flow} reorder both sets of axes so
+that $D=\diag(D_a,D_c)$ with $D_c=\diag(\beta_1,\beta_2)$ and
+$D_a=\diag(\beta_3,\ldots,\beta_d)$. By \eqref{eq:discard} this is the
+only possible split on failure. In particular every failure in $\mathcal U$
+satisfies
+\begin{equation}\label{eq:target-ceiling}
+ Z_t\to\diag(D_a,0),\qquad m(t)\le m_c:=\tr D_a-\tr D_c .
+\end{equation}
+We will use the convergence to construct a local analytic graph at a
+late time. The inequality will then rule out exits followed by returns.
+
+\subsection{Coordinates and the three time scales}
+
+For $l\in\R^{2\times(d-2)}$ let
+$U(l)=\exp\left(\begin{smallmatrix}0&-l^\top\\ l&0\end{smallmatrix}\right)$.
+At time $t>1$ use coordinates
+\begin{equation}\label{eq:rotation-chart}
+ Z=U(l)\diag(B,t^{-1}Y)U(k)^\top,\qquad
+ B=D_a+p,\quad Y=-D_c^{-1}+H,\quad x=(l,k).
+\end{equation}
+At fixed large $t$ these coordinates are analytic near $(p,x,H)=0$:
+the leading left and right singular subspaces are separated from the
+small ones, and the exponential coordinates on each Grassmannian have
+identity derivative at zero. This uses only the spectral projections
+onto the two clusters, which are analytic by the resolvent formula.
+For a failing trajectory the coordinates tend to zero. For $H$ this
+follows from Theorem~\ref{node:thm:regular-partial}, since its relation
+$tS_t+T_{cc,t}^{-\top}\to0$ with the current target block is invariant
+under orthogonal changes of the two small frames.
+
+Write $L=\log t$ and use Euclidean norms in the coordinates. We claim
+that uniformly in a fixed small complex neighborhood and at all
+sufficiently large times the equations have the form
+\begin{equation}\label{eq:rotation-ode}
+ \begin{aligned}
+ \dot p&=-M p+f,& |f|&\le C(|p|^2+|x|^2),\\
+ \dot x&=L^{-1}(-\mathcal N x+g),& |g|&\le C(|p|+|x|+L^{-1})|x|,\\
+ \dot H&=t^{-1}(\mathcal A H+h)+L^{-1}j,&
+ |h|&\le C(|H|^2+|x|^2+t^{-1}),\qquad |j|\le C|x|^2 .
+ \end{aligned}
+\end{equation}
+Here $M,\mathcal N$ are positive definite self-adjoint operators. The operator $\mathcal A$
+is self-adjoint and negative on the symmetric subspace, positive
+on the one-dimensional skew subspace. The remainders are holomorphic
+in the state variables.
+
+To verify these assertions put $E=U(l)^\top D U(k)$,
+$\Omega=U(l)^\top\dot U(l)$, $\Xi=U(k)^\top\dot U(k)$.
+The diagonal blocks of $E$ equal those of $D$ up to $O(|x|^2)$, and
+\[
+ E_{ca}=-lD_a+D_c k+O(|x|^2),\qquad
+ E_{ac}^\top=-kD_a+D_c l+O(|x|^2).
+\]
+The lower left block of \eqref{eq:target-flow} gives
+\[
+ \Omega_{ca}B-t^{-1}Y\Xi_{ca}
+ =\int_0^1 e^{-2Ls}(YY^\top)^s E_{ca}(B^\top B)^{1-s}\,\dd s
+ =\frac{E_{ca}B^\top B}{2L}+O(|x|/L^2).
+\]
+For the last equality the factors after the exponential differ from
+their values at zero by $O(s|x|)$. For the transposed upper right
+block interchange $l,k$, transpose $B,Y,E$ and swap $\Omega,\Xi$.
+This linear system for the cross velocities is uniformly invertible.
+The diagonal frame velocities are $O(|x||\dot x|)$ and
+$\Omega_{ca}=\dot l+O(|x||\dot x|)$, with the analogous formula for $k$.
+Thus for a retained value $\alpha$ and a missing value $\beta$ the
+block of $\mathcal N$ acting on $(l_{ji},k_{ji})$ is
+$\tfrac12\left(\begin{smallmatrix}\alpha^2&-\alpha\beta\\
+-\alpha\beta&\alpha^2\end{smallmatrix}\right)$.
+It is positive definite precisely because $\alpha>\beta$.
+
+The diagonal equations are
+\[
+ \dot B=\Kcal_B(E_{aa}-B)-\Omega_{aa}B+B\Xi_{aa},
+ \qquad
+ \dot Y=t^{-1}\big[Y+\Kcal_Y(E_{cc}-t^{-1}Y)\big]
+            -\Omega_{cc}Y+Y\Xi_{cc}.
+\]
+Thus $M=\Kcal_{D_a}$. Since $\Kcal_Y(Y^{-\top})=Y$, the expression
+$Y+\Kcal_Y(D_c)$ vanishes at $Y_*=-D_c^{-1}$ and has derivative
+$\mathcal A H=-\Kcal_{Y_*}(D_c H^\top D_c)$. Entrywise this is minus
+transposition times the positive symmetric coefficient
+$\beta_i\beta_j\mathsf L(\beta_i^{-2},\beta_j^{-2})$ for $i,j\le2$.
+This proves the claimed signs. For complex extension we use ordinary
+transposes and the principal matrix logarithm near the fixed positive
+definite Gram matrices, having already factored out the scalar powers
+of $t$. All expansions above then hold on a common complex neighborhood.
+
+\subsection{The single expanding coordinate}
+
+Write $H_-,H_+$ for the symmetric and skew parts of $H$, and use
+the same subscripts for projections of $h,j$ and restrictions of
+$\mathcal A$. Fix $t_0$ large and put $u(t)=\int_{t_0}^t(\log v)^{-1}\,\dd v$.
+For sufficiently small $p_0,x_0,H_{-,0}$ at time $t_0$ there is an
+analytic choice $H_{+,0}=\psi(p_0,x_0,H_{-,0})$ giving a trajectory
+that stays small. Every trajectory remaining in a sufficiently small
+box from $t_0$ onward lies on this graph.
+
+Indeed, use the norm
+\[
+ \sup_{t\ge t_0}|p(t)|+
+ \sup_{t\ge t_0}e^{\gamma u(t)}|x(t)|+
+ \sup_{t\ge t_0}|H(t)|,\qquad 0<2\gamma<\lambda_{\min}(\mathcal N)
+\]
+on continuous complex paths. Use variation of constants forward
+from $t_0$ for $p,x,H_-$ with respective kernels $e^{-M(t-v)}$,
+$e^{-\mathcal N(u(t)-u(v))}$ and $e^{\mathcal A_-\log(t/v)}$. For $H_+$ use
+\[
+ H_+(t)=-\int_t^\infty e^{-\mathcal A_+\log(v/t)}
+ \left(\frac{h_+(v)}v+\frac{j_+(v)}{\log v}\right)\dd v.
+\]
+Both log-time kernels have bounded integral against $\dd v/v$ on
+their respective half intervals. The remaining $j$ term is integrable
+because $\int_{t_0}^\infty e^{-2\gamma u(v)}\,\dd u(v)=1/(2\gamma)$.
+
+On a ball of radius $\epsilon$ the nonlinear part has norm at most
+$C(\epsilon^2+\epsilon/\log t_0+1/t_0)$ and Lipschitz constant
+$C(\epsilon+1/\log t_0)$. For the weighted bounds, factor $g$ as
+an analytic matrix of size $O(\epsilon+1/\log t_0)$ times $x$ and
+$j$ as a bounded analytic bilinear form evaluated on $(x,x)$.
+Differences therefore gain respectively $e^{-\gamma u}$ and
+$e^{-2\gamma u}$. The term of size $t^{-1}$ in $h$ has state
+derivative $O(t^{-1})$ by the explicit equations above. These estimates
+also follow by Taylor expansion and Cauchy bounds on a smaller fixed
+neighborhood. Choose $\epsilon$ small, then $t_0$ large and the data
+smaller than a fixed multiple of $\epsilon$. The map is a contraction
+into the ball. Uniform convergence of its holomorphic iterates gives
+analyticity of $\psi$ by evaluation at $t_0$.
+
+Conversely, inside a small unweighted box the $x$ equation gives
+$|x(t)|\le |x_0|e^{-\gamma u(t)}$ directly by \eqref{eq:rotation-ode}.
+Boundedness forces the backward formula for $H_+$. Thus every orbit
+in a sufficiently small box belongs to the contraction ball and is
+on the graph. Along a graph orbit $x\to0$, and $p\to0$ by the
+stable $p$ equation, absorbing the $O(|p|^2)$ term. Boundedness of
+$Y$ then gives the singular endpoint in \eqref{eq:target-ceiling}.
+
+\subsection{Why a nearby failure cannot leave the chart}
+
+The polar factor in \eqref{eq:rotation-chart} is
+$U(l)\diag(\operatorname{pol}B,\operatorname{pol}Y)U(k)^\top$.
+In a small box the alignment satisfies
+\[
+ m\ge m_c+c|H_+|^2-C(|p|^2+|x|^2).
+\]
+Indeed the diagonal target blocks in these frames differ from
+$D_a,D_c$ by $O(|x|^2)$. The retained pairing loses only $O(|p|^2)$
+from its maximum at $D_a$. The other pairing gains at least
+$\frac12\beta_1\|\operatorname{pol}Y+I_2\|_{\F}^2\ge c|H_+|^2$,
+since the positive factor in the polar decomposition of $Y$ is bounded.
+By \eqref{eq:target-ceiling}, on a failing orbit
+$|H_+|\le C(|p|+|x|)$ up to first exit.
+
+Fix a box of radius $\rho$ small enough for the converse above.
+Before exit $x$ decays as above, and
+$\partial_t|p|\le-c|p|+C|x|^2$ in the upper derivative sense.
+The stable equation for $H_-$ gives
+\[
+ \sup|H_-|\le C\big(|H_{-,0}|+\rho^2+1/t_0+|x_0|^2\big)
+\]
+by integrating $|x|^2$ in the $u$ clock. Taking $\rho$ small, then
+$t_0$ large and the entry variables sufficiently small, these bounds
+preclude a first exit on any failing orbit.
+
+Choose such a late entry along the given failure. The finite-time flow
+of \eqref{eq:target-flow} is real analytic in the initial rotation,
+since all finite-time predictors are invertible. Nearby rotations
+enter the chart with the required smallness. For them failure is
+therefore equivalent to the vanishing of the single skew entry of
+$H_{+,0}-\psi(p_0,x_0,H_{-,0})$. This proves Lemma~\ref{lem:target-local}.
+\hfill$\square$

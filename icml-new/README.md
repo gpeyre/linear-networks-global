@@ -1,19 +1,17 @@
-# Generic Global Convergence of Linear ResNets and Neural ODEs
+# Generic Global Convergence of Linear ResNets: ODE and SDE Limits
 
 [Read the paper](paper.pdf) or open the [LaTeX source](paper.tex).
 This directory is self-contained. Run the commands below from here.
 
-[Theorem 2.1](sections/result.tex) establishes almost-sure exponential
-convergence from a smooth Gaussian initialization. One draw works for
-the neural ODE and all sufficiently deep linear residual networks at
-small inertia. The thresholds and rate can depend on the draw.
+[Section 2](sections/result.tex) states three results for squared loss. In each, a single draw gives exponential convergence to the target for the limiting model and all sufficiently deep linear ResNets, including heavy-ball training at small inertia. Rates and thresholds may depend on the draw.
 
-[Section 3](sections/reduction.tex) reduces the proof to boundedness of
-the neural ODE trained by gradient flow. [Section 4](sections/collapse.tex)
-proves this boundedness almost surely. [Section 5](sections/numerics.tex)
-illustrates how perturbations restore convergence for a half-turn and
-compares predictions at different depths and inertias.
-The [appendix guide](appendix/guide.tex) links to the detailed proofs.
+- **Theorem 2.1, random target.** From zero residual weights, training succeeds for almost every orientation-preserving target in the plane. In higher dimensions the theorem applies under the alignment condition (8).
+- **Theorem 2.2, smooth Gaussian initialization.** For every fixed orientation-preserving target, a smooth Gaussian perturbation of a fixed smooth profile gives almost-sure convergence. As in Theorem 2.1, the predictor error due to discretizing the neural ODE is $O(N^{-1})$.
+- **Theorem 2.3, independent Gaussian layers.** For every fixed orientation-preserving target, one Brownian path couples the neural SDE and the finite networks. The depth error is $O(N^{-\theta})$ for each $0<\theta<1/2$. The endpoint $1/2$ fails almost surely even at initialization.
+
+[Section 3](sections/reduction.tex) transfers convergence from one reference flow across depths and inertias. [Section 4](sections/collapse.tex) classifies singular limits for the neural ODE. The proofs then separate: [Section 5](sections/target.tex) varies the target, [Section 6](sections/initialization.tex) varies the smooth initial profile, and [Section 7](sections/independent.tex) studies the drift learned around a fixed Brownian realization. For non-Gaussian i.i.d. layers with the same covariance, success holds in probability as depth grows and the effective step tends to zero. [Section 8](sections/numerics.tex) illustrates the ODE results on a half-turn.
+
+The [appendix guide](appendix/guide.tex) links to the detailed arguments, including [discrete momentum](appendix/steps.tex) and [general Gaussian covariances](appendix/completion.tex).
 
 ## Build the paper
 

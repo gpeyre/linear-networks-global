@@ -1,12 +1,21 @@
 \section{Conclusion}
 
-For the linear neural ODE, every smooth start that fails to
-fit the target loses an even number of directions. Rotations
-in these directions explain why smooth random perturbations
-restore convergence almost surely. Once the limiting flow
-reaches a predictor margin, a finite segment of its trajectory
-suffices to certify convergence at large depth and small inertia.
-The admissible depth and inertia depend on the initialization.
-Two open problems are to prove almost-sure convergence at a
-prescribed positive inertia and to extend the result to
-anisotropic regression in dimensions above two.
+When a smooth initial profile fails to learn the target,
+the limiting rotation reverses an even number of singular
+directions. From zero weights, the cost of this reversal in
+alignment determines all planar exceptions. In higher
+dimensions it remains open whether almost every target is
+learned from zero without an alignment condition. For a
+fixed target, randomizing the weights gives a stronger result:
+every possible reversal has an unstable direction accessible
+to the noise. This holds for both smooth correlated weights and
+independent Gaussian layers. In the latter case the reference
+is a diffusion in depth; training learns a drift around one
+fixed realization. In all three results, convergence of one
+reference flow controls all sufficiently deep networks at
+small inertia. Whether almost-sure convergence holds at a
+prescribed positive inertia remains open. A separate question
+concerns independent residuals smaller than $N^{-1/2}$.
+Although their effect disappears at initialization, they
+might still allow a finite network to escape a collapse
+such as the half-turn.
