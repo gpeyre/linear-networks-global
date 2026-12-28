@@ -1,0 +1,324 @@
+\subsection{Averaging the angular strain}\label{sde:sec:iso}
+
+The equation in Proposition~\ref{sde:prop:angle-filter} determines
+the leading part of $D$ from the high frequencies of the
+reference. We compute this part before taking any averages.
+In the following formulas $c=\sigma/\sqrt d$ is the diffusion
+coefficient, $W=\mathrm{sym}\,B$ is the symmetric part of the
+original matrix Brownian motion, and $L_\tau(s)$ is the
+orthogonal projector onto $\operatorname{ran}P(s)$.
+Define the symmetric Gaussian field
+\[
+ \Xi_\tau(s)=c\int_0^1\operatorname{sgn}(s-u)
+                e^{-\tau|s-u|}\,\mathrm dW(u).
+\]
+Its kernel is deterministic. We use the version obtained by
+ordinary integration by parts on either side of $s$.
+
+\begin{lemma}[Leading field]\label{sde:lem:leading}
+On a single event of probability one, along every best proper
+partial collapse,
+\begin{equation}\label{sde:eq:leading}
+ \|D_\tau-[\Xi_\tau,L_\tau]\|_2
+          =O(\tau^{-1/2-1/64}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Resolving the filter.}
+The evolution operator in~\eqref{sde:eq:angle-filter} from $\mu$
+to $\tau\ge\mu$ is
+$(\mu^2+\mathcal A)(\tau^2+\mathcal A)^{-1}$ by the sine
+expansion. Its norm is at most one. Set $\mu=\tau^{15/16}$.
+Summing the unit interval errors from $\mu$ onwards costs
+$O(\mu^{-1/2-1/16})$. The contribution of
+$\mu^2(\tau^2+\mathcal A)^{-1}D_\mu$ is at most
+$C\mu^{3/2}/\tau^2$ by~\eqref{sde:eq:split-angle}.
+Both are $O(\tau^{-1/2-1/64})$. It remains to evaluate
+\[
+          (I-\tau^2(\tau^2+\mathcal A)^{-1})D_\mu .
+\]
+In $L^2$ this differs from
+\begin{equation}\label{sde:eq:highpass}
+ \int_{\R}\frac{\tau}{2}e^{-\tau|s-u|}
+                    (D_\mu(s)-D_\mu(u))\,\dd u
+\end{equation}
+by $O(\tau^{-1/2}\mu^{-1/2+})$, using the reflected
+kernels in the preceding proof and extending $D_\mu$ constantly
+outside $[0,1]$.
+
+\emph{Short increments.}
+Almost surely the original reference satisfies, uniformly in
+$x,y$ and for every small $\epsilon>0$,
+\[
+ Z(y)Z(x)^{-1}=I_d+c(B(y)-B(x))+O_\epsilon(|y-x|^{1-\epsilon}).
+\]
+For completeness, on each dyadic cell of length $h$ the remainder
+at the right endpoint has $p$th moment $O_p(h^p)$, by the
+stochastic integral moment estimate applied to the integral
+of the relative solution minus identity. A union bound and
+Borel--Cantelli with large $p$ give the claimed bound on all
+dyadic cells. Decompose an arbitrary interval into at most two
+dyadic cells per scale, using continuity at the endpoints.
+The products of two or more increments cost
+$O_\epsilon(|y-x|^{1-\epsilon})$, by summing their
+$(1-\epsilon)/2$-H\"older bounds before multiplying.
+Inversion gives the reverse order as well.
+
+At time $\mu$ the transported projection in the local reference
+frame has derivative
+$H^{-1}[\widetilde a_\mu,P_\mu]H$, with $H(v)=Z(v)Z(x)^{-1}$.
+Proposition~\ref{sde:thm:split} gives
+$\|\widetilde a_\mu+\mu P_\mu\|_2\le C\sqrt\mu$ by adding and subtracting
+$\mu L_\infty$. Since $[\widetilde a_\mu,P_\mu]=[\widetilde a_\mu+\mu P_\mu,P_\mu]$
+and $\|P_\mu\|_\infty$ is bounded, the same estimate holds
+for the commutator. Expanding the conjugation, then subtracting its
+transpose, shows that in~\eqref{sde:eq:highpass} we may replace
+$D_\mu(s)-D_\mu(u)$ by
+\[
+             2c[W(s)-W(u),L_\mu(s)] .
+\]
+Indeed the error for each pair is bounded by a constant times
+\[
+ |s-u|^{1-\epsilon}
+ +\mu^{-1/2+\epsilon}|s-u|^{1/2-\epsilon}
+ +\int_{[s,u]}\|[\widetilde a_\mu,P_\mu]\|\,\dd v ,
+\]
+where the segment is unoriented and endpoints outside $[0,1]$
+are clipped. We used $\|P_\mu-L_\mu\|_\infty=O(\mu^{-1/2+})$.
+Averaging the last term with the kernel and using the $L^2$
+translation bound costs $O(\sqrt\mu/\tau)$ in $L^2$.
+All three errors have the required order.
+
+With constant continuation of $W$, integration by parts gives
+exactly $[\Xi_\tau,L_\mu]$. The same representation and
+H\"older continuity give
+\begin{equation}\label{sde:eq:Xi-sup}
+ \|\Xi_\tau\|_\infty+
+ \tau\|\partial_\tau\Xi_\tau\|_\infty
+        =O(\tau^{-1/2+}).
+\end{equation}
+Finally $\|L_\mu-L_\tau\|_2=O(\mu^{-1/2})$ by
+Proposition~\ref{sde:thm:split} and~\eqref{sde:eq:split-angle}, so replacing
+$L_\mu$ by $L_\tau$ costs less than the claimed error.
+\end{proof}
+
+\subsubsection{Uniform averages without conditioning on the learned planes}
+
+For $2^n\le\tau<2^{n+1}$ partition depth into
+$2^{\lfloor15n/16\rfloor}$ equal intervals, denoting this
+partition by $\mathcal I(\tau)$. A cell has length comparable
+to $\tau^{-15/16}$;~\eqref{sde:eq:strain-local} applies there,
+if necessary splitting it into a bounded number of pieces.
+Let $E_\tau$ denote averaging on these cells.
+
+\begin{lemma}[Local isotropy of the square]\label{sde:lem:iso}
+Almost surely, with
+\[
+ Z_\tau^0=\frac{c^2}{2\tau}
+          \big(rL_\tau+q(I_d-L_\tau)\big),
+\]
+we have
+\begin{equation}\label{sde:eq:iso}
+ \|E_\tau(DD^\top-Z_\tau^0)\|_2
+       \le C\tau^{-1-1/128},\qquad
+ I_\tau=\frac{c^2qr}{2\tau}+O(\tau^{-1-1/128}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In Frobenius orthonormal coordinates on symmetric matrices
+the components of $W$ are independent standard Brownian motions.
+For any two corresponding entries $\xi_i,\xi_j$ of $\Xi_\tau$,
+almost surely on every sufficiently late cell $I$,
+\begin{equation}\label{sde:eq:cov-cell}
+ \left|\frac1{|I|}\int_I \xi_i\xi_j\,\dd s-\frac{c^2}{\tau}
+                         \mathbf 1_{i=j}\right|
+                \le C\tau^{-1-1/64}.
+\end{equation}
+Indeed, the variance at $s$ is
+$c^2(1-(e^{-2\tau s}+e^{-2\tau(1-s)})/2)/\tau$;
+the mean boundary error costs $O(\tau^{-2}/|I|)$.
+The absolute covariance between $s,u$ is at most
+$C\tau^{-1}e^{-\tau|s-u|/2}$ by convolution.
+Gaussian pairing therefore bounds the variance of the cell
+average by $C\tau^{-2}/(\tau |I|)$.
+For every even $p$ the centered $L^p$ norm is at most a constant
+depending on $p$ times the standard deviation: approximate by
+finite Gaussian quadratic forms, diagonalize, and expand the
+$p$th moment of $\sum a_i(g_i^2-1)$ for independent standard
+normals. Every surviving index occurs at least twice, so the
+sum is bounded by $C_p(\sum a_i^2)^{p/2}$.
+Taking $p=256$ yields a probability $O(\tau^{-4})$ of
+exceeding the stated tolerance for a fixed integer $\tau$
+and cell. Sum over cells and integers and apply Borel--Cantelli.
+Bound~\eqref{sde:eq:Xi-sup} extends the estimate from each integer
+to the next with the same partition.
+
+This finite tensor estimate holds simultaneously for every
+orthogonal projection $L$ of rank $q$, including random ones.
+In a basis diagonalizing $L$, the off-block matrix entries of
+an isotropic symmetric Gaussian of coordinate variance $c^2/\tau$
+have variance $c^2/(2\tau)$. Thus the cell average of
+$[\Xi_\tau,L][\Xi_\tau,L]^\top$ differs from
+$c^2(rL+q(I_d-L))/(2\tau)$ by $O(\tau^{-1-1/64})$.
+Freeze $L_\tau$ at one point of each cell; its oscillation
+is $O(\tau^{-1/12})$ by~\eqref{sde:eq:strain-local}.
+By~\eqref{sde:eq:Xi-sup} this replacement costs
+$O(\tau^{-1-1/12+})$. Now~\eqref{sde:eq:leading} and the
+supremum bounds for $D,\Xi_\tau$ give the first assertion
+by the $L^2$ contraction of averaging. Take half the integrated
+trace for the second.
+\end{proof}
+
+\subsubsection{Integrability of the trace-free velocities}
+
+The order $1/\tau$ in~\eqref{sde:eq:iso} is not integrable.
+Its leading term, however, pairs to zero with a trace-free
+endomorphism of either space. We use this first on the missing
+space, whose scalar comparison works in both time directions,
+and then on the retained space, where one must also subtract
+a volume term.
+
+\begin{proposition}[Internal velocity including its scalar part]\label{sde:prop:tracefree}
+Write $a_*=c^2qr/2$ and $\delta=1/256$. Then
+\begin{equation}\label{sde:eq:tracefree}
+ [H]_R+[J]_R+
+ \left[\beta-\frac{a_*}{r\tau}\right]_R=O(R^{-1-\delta}),
+ \qquad
+ \gamma=1-\frac{a_*}{q\tau}+O(\tau^{-1-\delta}).
+\end{equation}
+Thus after the displayed scalar corrections both diagonal
+blocks have integrable errors in logarithmic training time.
+\end{proposition}
+
+\begin{proof}
+\emph{Testing the cell average.}
+For $Y=H,J$ one has
+\begin{equation}\label{sde:eq:tracefree-pair}
+ |\ip PY_{\Hcal}|+|\ip QY_{\Hcal}|
+       \le C_0\tau^{-1-1/128}\|Y\|_2 .
+\end{equation}
+In fact the two pairings are opposite and, up to sign, equal
+to $\int\tr(YDD^\top)$ by the pointwise algebra above.
+Since $Y$ is supported on a single oblique block and is
+transported by conjugation,~\eqref{sde:eq:strain-local} gives
+$\|Y-E_\tau Y\|_2\le C_0\tau^{-1/12}\|Y\|_2$:
+the two scalar factors cancel. Test~\eqref{sde:eq:iso} against
+$E_\tau Y$, using
+$\|DD^\top\|_2=O(\tau^{-1+})$ for the averaging error.
+The integral of $\tr(YZ_\tau^0)$ is
+$O(\tau^{-3/2+})\|Y\|_2$ because $L_\tau$ can be
+replaced by $P$ to this accuracy, and $Y$ has zero trace.
+This proves~\eqref{sde:eq:tracefree-pair}.
+
+Put $N=G-\gamma P$ as in Lemma~\ref{sde:lem:strain-first}. Distinct oblique blocks have inner product
+bounded pointwise by $C_0\|D\|$ times the product of their
+norms, by comparison with the orthogonal blocks. Since
+$\gamma$ is bounded, for $Y=H,J$ we obtain
+\begin{equation}\label{sde:eq:block-diss}
+ \ip GY_{\Hcal}\ge \tfrac12\|Y\|_2^2-e,\qquad
+ e=C_0\big(\tau^{-2-1/64}+\|D\|_\infty^2\|N\|_2^2\big),
+ \qquad \int_R^{R+1}e\,\dd\tau=O(R^{-2-1/64}).
+\end{equation}
+
+\emph{Missing block.}
+Use parallel left and right singular block frames, with
+$S_m$ the missing block of $P_t$ and $T_m$ the corresponding
+block of $T$, and write $B_{\rm m}=t(S_m-T_m)^\top S_m$.
+The frame speeds are $t^{o(1)}$: this follows from the
+gap between retained and missing singular values and
+$\|\partial_\tau P_t\|\le t^{o(1)}$ by~\eqref{sde:eq:prop}
+and Proposition~\ref{sde:prop:best}. Since the cross blocks of
+the target have size $t^{-1+o(1)}$, the two diagonal target
+blocks have derivatives $t^{-1+o(1)}$. In particular these
+claims do not require a gap in $T$.
+
+Let $L_m(k)$ denote the missing compression, in the input
+frame, of $\int X_t(s)^{-1} k(s) X_t(s)\,\dd s$. Then
+$S_m'=S_m L_m(-G^\top)$ and $\|S_m'\|\le t^{-1+o(1)}$.
+Indeed $X_t(s)$ on the missing space has norm at most
+$t^{-s+o(1)}$ by back-propagating $S_m$, and the inverse
+has norm at most $t^{s+o(1)}$. Thus
+\[
+ B_{\rm m}'=B_{\rm m}+B_{\rm m} L_m(-G^\top)+O(t^{-1+o(1)}).
+\]
+Since $\|B_{\rm m}^{\pm1}\|\le t^{o(1)}$ and $\gamma=\tr B_{\rm m}/q$,
+differentiation gives
+\[
+ h_m=\log\gamma-\tfrac1q\log\det B_{\rm m},
+ \qquad h_m'=-\frac{\ip GH_{\Hcal}}{q\gamma}+O(t^{-1+o(1)}).
+\]
+Indeed the terms $B_{\rm m}$ in $B_{\rm m}'$ cancel between the two
+logarithms. The remaining main term is
+$\tr((B_{\rm m}-\gamma I_q)L_m(-G^\top))/(q\gamma)$.
+By cyclicity, embedding $B_{\rm m}-\gamma I_q$ in the missing
+input block and conjugating by $X_t(s)$ gives exactly $H(s)$.
+This trace calculation does not estimate the norm of the
+conjugation. As before $|h_m|\le C_0\|H\|_2^2$ by the trace-free
+determinant expansion and boundedness of $h_m$.
+Consequently~\eqref{sde:eq:block-diss} gives
+$h_m'\le-c_1|h_m|+C_0 e$ after enlarging $e$ by an
+exponentially small term. Integrating forward and backward
+on $[\tau/2,2\tau]$ as in Lemma~\ref{sde:lem:strain-first}
+gives $|h_m|=O(\tau^{-2-1/64})$ by summing the errors with
+exponential weights. Integration of the derivative identity
+now gives the desired bound for $H$.
+
+\emph{Retained block.}
+Write $S_r,T_r$ for the retained predictor and target blocks,
+and define
+\[
+ Y_r=\tfrac t2\|S_r-T_r\|^2,\qquad
+ l_r=\log|\det S_r|-\sum_{i=q+1}^d\log\beta_i .
+\]
+Both are $t^{-1+o(1)}$ by the distance to the best fit.
+The same parallel-frame calculation gives
+\[
+ Y_r'=-\ip GJ_{\Hcal}+\beta l_r'+O(t^{-1+o(1)}),
+ \qquad l_r'=-\ip GQ_{\Hcal}.
+\]
+Indeed the transported retained matrix $t(S_r-T_r)^\top S_r$
+is $J+\beta Q$, and the derivative of $T_r$ has the bound
+just proved. By~\eqref{sde:eq:strain-decomp},
+\[
+ (r+I_\tau)\beta
+    =\gamma I_\tau-l_r'-\ip{H+J+C}Q_{\Hcal}.
+\]
+The last pairing has unit-interval $L^2$ norm $O(R^{-2+})$
+by~\eqref{sde:eq:tracefree-pair},~\eqref{sde:eq:strain-cross}
+and~\eqref{sde:eq:first-gain}. Thus
+\[
+ \beta=\frac{c^2q}{2\tau}
+          -\frac{l_r'}{r+I_\tau}+b,\qquad
+ [b]_R=O(R^{-1-1/128}),
+\]
+using~\eqref{sde:eq:iso}. In $Y_r'$ absorb $b l_r'$ by the
+negative square, and integrate $(c^2q/(2\tau))l_r'$ by
+parts on $[R,R+1]$, at exponentially small cost since $l_r$
+is small. Keeping half of the negative square in
+\eqref{sde:eq:block-diss} and the volume term gives
+\[
+ \int_R^{R+1}(\|J\|_2^2+|l_r'|^2)\,\dd\tau
+                 =O(R^{-2-1/64}).
+\]
+The formula for $\beta$ now gives its asserted estimate.
+
+\emph{The missing scalar.}
+Recall $w=tu_t$, $p=\|G\|_2^2$, $w'=w-p$.
+Expand $G=\gamma P+N$ as in Lemma~\ref{sde:lem:strain-first}.
+By~\eqref{sde:eq:first-gain} and~\eqref{sde:eq:strain-pair},
+\[
+ p=\gamma^2(q+I_\tau)+e_1,\qquad
+           \int_R^{R+1}|e_1|\,\dd\tau=O(R^{-2+}).
+\]
+Set $d_\tau=q-w_\tau=O(1/\tau)$.
+Since $q\gamma=w+O(e^{-c_0\tau})$, $c_0>0$,
+substitution in $d_\tau'=p-w$ gives
+\[
+ d_\tau'+d_\tau=\frac{a_*}{\tau}+e_2,\qquad
+ \int_R^{R+1}|e_2|\,\dd\tau=O(R^{-1-1/128})
+\]
+by~\eqref{sde:eq:iso}. Subtract $a_*/\tau$ from $d_\tau$;
+the additional forcing is $O(\tau^{-2})$. Variation of
+constants, summing the unit interval errors with exponential
+weights, proves the pointwise expansion in~\eqref{sde:eq:tracefree}.
+\end{proof}

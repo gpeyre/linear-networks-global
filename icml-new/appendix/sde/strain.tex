@@ -1,0 +1,272 @@
+\subsection{Internal strain and motion of the oblique projection}\label{sde:sec:strain}
+
+We now control the distortion inside the two subspaces.
+For $t$ large set
+\[
+ K_t=\sup_s\max\{\kappa(X_t(s)|_{V_0}),\kappa(X_t(s)|_{E_0})\},
+ \qquad
+ \kappa(R)=\|R\|_{\op}\|R^{-1}\|_{\op},
+\]
+using the induced metrics on the domain and image of each
+restriction. This removes any scalar contraction common to
+all vectors of the same block.
+Write $P=\Pi$, $Q=I_d-P$ for the two transported projections,
+$D=P-P^\top$ and $G=G_\tau$. Thus $P$ without the training
+subscript denotes a projection here; the predictor is $P_t$.
+Write $\|\cdot\|_p$ for norms in depth, including $\|\cdot\|_2$
+for the norm of $\Hcal$. For a scalar or field $f$ put
+\[
+ [f]_R=\left(\int_R^{R+1}\|f_\tau\|_2^2\,\dd\tau\right)^{1/2}
+\]
+with absolute value in the scalar case. A power $O(R^{b+})$
+means $O_\varepsilon(R^{b+\varepsilon})$ for every $\varepsilon>0$.
+
+\begin{proposition}[Uniform limiting profile]\label{sde:thm:bounded}
+Almost surely in the Brownian reference the following holds for
+every initial drift selecting a best proper partial fit.
+Let $\Pi_0(t)$ be the orthogonal projector onto the bottom $q$
+right singular directions of $P_t$. Then $\Pi_0(t)$ has a limit
+$\Pi_0^\infty$, and there is a continuous path $X_*:[0,1]\to\GL^+(d)$
+such that, with $\delta=1/256$,
+\begin{equation}\label{sde:eq:profile-limit}
+ \sup_{0\le s\le1}
+ \big\|X_t(s)\big(I_d-\Pi_0(t)+t^s\Pi_0(t)\big)-X_*(s)\big\|
+                =O((\log t)^{-\delta}).
+\end{equation}
+In particular $\sup_{t\ge t_0}K_t<\infty$ for some $t_0$, and
+$P_t$ converges to the single best fit $T(I_d-\Pi_0^\infty)$,
+including at a tie in the target singular values.
+\end{proposition}
+
+The normalization in~\eqref{sde:eq:profile-limit} uses the current
+input plane. Replacing it by its limiting plane inside the
+factor $t^s\Pi_0(t)$ would require a much faster rate of
+convergence of the plane.
+
+The obstruction to integrating the velocity directly is an
+order $1/\tau$ term in the internal deformation. It comes from
+the \emph{square} of $D$. We proceed in three steps.
+First we obtain the equation of $D$ up to an error smaller than
+its natural scale. Then we identify its leading term as a filtered
+Brownian increment and average its square on short depth intervals.
+Finally the averaged angular correction cancels the scalar
+correction to the velocity in each block. A change of frame
+removes the rapidly varying part before integration in training time.
+
+\subsubsection{Separating scalar, internal and cross velocities}
+
+Use the decomposition
+\begin{equation}\label{sde:eq:strain-decomp}
+ G=\gamma P+\beta Q+H+J+C,\qquad
+ H=PGP-\gamma P,\quad J=QGQ-\beta Q,\quad C=PGQ+QGP ,
+\end{equation}
+where $\gamma=\tr(PG)/q$ and $\beta=\tr(QG)/r$, $r=d-q$,
+are constant in depth by similarity. Both $H$ and $J$ have zero
+trace. All five summands are transported by conjugation by $X_t$.
+By~\eqref{sde:eq:split-trace} and~\eqref{sde:eq:split-limit},
+$\gamma=1+O(1/\tau)$.
+The following estimates improve on $[G-P]_R=O(R^{-1/2})$.
+
+\begin{lemma}[First gain in the velocity]\label{sde:lem:strain-first}
+One has
+\begin{equation}\label{sde:eq:first-gain}
+ [H]_R+[J]_R+[C]_R+[\beta]_R=O(R^{-1+}),\qquad
+ \|D\|_\infty=O(\tau^{-1/2+}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Depth localization.}
+Using Brownian H\"older regularity for all exponents below $1/2$,
+we may replace the maximum in~\eqref{sde:eq:split-cells} by
+$O(\tau^{-1/2+})$. The geometric graph estimates of
+Lemma~\ref{sde:lem:split-planes}, including the endpoint comparison,
+give $\|P-D_s\|_\infty=O(\tau^{-1/2+})$ with $D_s$ the
+orthogonal projector of that lemma. This gives the asserted
+bound on $D$. By~\eqref{sde:eq:split-dom} the block $PGQ$ decays
+from the left end with bound $C_0 e^{-c_0\tau s}$ times
+its initial norm, and $QGP$ decays from the other end.
+By the bounded condition numbers on a single cell, either
+endpoint norm is at most $C_0\sqrt\tau\|C\|_2$. In particular
+\begin{equation}\label{sde:eq:strain-cross}
+ \|C\|_1\le C_0\tau^{-1/2}\|C\|_2.
+\end{equation}
+
+\emph{Pointwise algebra.}
+In an orthogonal splitting by the range of $P$ we have
+\[
+ P=\begin{pmatrix}I&Z\\0&0\end{pmatrix},\qquad
+ H=\begin{pmatrix}H_0&H_0 Z\\0&0\end{pmatrix},\qquad
+ DD^\top=\diag(ZZ^\top,Z^\top Z).
+\]
+Since $\tr H_0=0$,
+$\ip PH=\tr(H_0ZZ^\top)=\tr(H DD^\top)$ pointwise.
+Interchanging $P,Q$ gives $\ip QJ=\tr(J DD^\top)$.
+Also $\ip PQ=-\|D\|^2/2$,
+$\ip PJ=-\ip QJ$, and $|\ip PC|\le\|D\|\|C\|$
+because $\tr(PC)=0$. Thus for $N=G-\gamma P$,
+\begin{equation}\label{sde:eq:strain-pair}
+ |\ip PN_{\Hcal}|\le O(\tau^{-1+})\|N\|_2 .
+\end{equation}
+Here the cross term uses~\eqref{sde:eq:strain-cross}; each block
+norm and $|\beta|$ is bounded by a constant times $\|N\|_2$.
+
+\emph{Scalar comparison with a smaller error.}
+Recall $h=\log(w/(q c_*t\rho_t))$ from
+Lemma~\ref{sde:lem:split-scalar}. Since $w=q+O(1/\tau)$,
+$w/q-\gamma$ is exponentially small, and $p=e^{o(\tau)}$,
+its derivative satisfies
+\[
+ h'=-w^{-1}\big(\|N\|_2^2+\gamma\ip PN_{\Hcal}\big)
+       +O(e^{-c_0\tau})
+   \le -c_1\|N\|_2^2+O(\tau^{-2+}).
+\]
+Moreover $|h|\le C_0\|N\|_2^2+O(e^{-c_0\tau})$:
+the eigenvalues of $H|_{V_s}$ are those of $B_{\rm m}-\gamma I_q$
+at every depth and hence their squared moduli sum to at most
+$\|H\|_2^2$. Expand the determinant about $\gamma I_q$
+using zero trace when this norm is small, and use boundedness
+of $h$ otherwise. As in the proof of~\eqref{sde:eq:split-unit},
+integrate $h'\le-c_2|h|+O(\tau^{-2+})$ forward for
+$h_+$ and backward for $h_-$. This gives
+$|h|=O(\tau^{-2+})$ and then
+$\int_R^{R+1}\|N\|_2^2\,\dd\tau=O(R^{-2+})$.
+\end{proof}
+
+\subsubsection{A short depth scale with nearly scalar transports}
+
+Let $P_1=P$, $P_2=Q$, and $\chi_1=1$, $\chi_2=0$.
+We will use the estimates on a slightly longer interval than
+a single depth cell. They are in the original Euclidean frame.
+
+\begin{lemma}[Local transport]\label{sde:lem:strain-local}
+For $|y-s|\le 2\tau^{-15/16}$ in either order,
+\begin{equation}\label{sde:eq:strain-local}
+ \left\|e^{\chi_i\tau(y-s)}U_t(y,s)P_i(s)-P_i(s)\right\|_{\op}
+  +\|P_i(y)-P_i(s)\|_{\op}\le C_0\tau^{-1/12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the learned increment $\mathsf B_\tau$ in Section~\ref{sde:sec:split},
+$\|\mathrm{skew}\, \mathsf B_\tau\|_\infty=O(\tau^{1/2+})$.
+Indeed $N=G-\gamma P$ is transported by similarity, so its
+supremum is at most $C_0\sqrt\tau\|N\|_2$ by comparison
+on a cell. Integrate $\partial_\tau \mathsf B_\tau=-G^\top$
+from a fixed time, using~\eqref{sde:eq:first-gain} for $N$ and
+the skew part of $\gamma P$. Thus the rotation $O$ of
+Lemma~\ref{sde:lem:split-cell} varies by $O(\tau^{-1/2+})$
+on each cell. In the averaging step of that lemma now use
+$\lfloor\tau^{1/3}\rfloor$ cells. The uniform error in
+the two eigenvalue groups of $S/\tau$ is
+$O(\tau^{-1/6+})$, from the root mean square on such a
+block and its oscillation. The spectral projectors vary by
+$O(\tau^{-1/2+})$ on each cell, as do the $P_i$ by their
+graph bounds. Applying~\eqref{sde:eq:split-prop} to the two
+spaces gives the first estimate with error $O(\tau^{-1/6+})$
+on a cell, also on partial and reversed cells by inversion.
+Products of at most $C_0\tau^{1/16}$ such maps telescope
+on the transported spaces. Their relative errors sum to
+$O(\tau^{-5/48+})=O(\tau^{-1/12})$.
+\end{proof}
+
+\begin{lemma}[Uniform motion of the planes]\label{sde:lem:uniform-planes}
+For every late $R$,
+\[
+ \left(\int_R^{R+1}\|\partial_\tau P\|_\infty^2
+                            \,\dd\tau\right)^{1/2}
+                  =O(R^{-3/2+}).
+\]
+In particular $P$ converges uniformly in depth to a continuous
+orthogonal projector field, with error $O(\tau^{-1/2+})$.
+\end{lemma}
+\begin{proof}
+Repeat the boundary estimate in the proof of~\eqref{sde:eq:split-turn}
+with the two terms in the forcing separated. Since
+$[-G^\top,P]=\gamma[D,P]-[N^\top,P]$, convolution against
+$C_0 e^{-c_0\tau |s-u|}$ costs
+\[
+  C_0\big(\tau^{-1}\|D\|_\infty+
+                           \tau^{-1/2}\|N\|_2\big)
+\]
+uniformly in $s$, using the $L^1$ norm of the kernel for the
+first term and its $L^2$ norm for the second. The same bound
+holds at the two ends after absorbing their exponentially small
+coupling by symmetry there. Apply~\eqref{sde:eq:first-gain} and
+sum the resulting unit-interval length bounds. The limit is
+orthogonal since $\|D\|_\infty\to0$, and equals $L_\infty$
+almost everywhere by Proposition~\ref{sde:thm:split}.
+\end{proof}
+
+\subsubsection{The Dirichlet filter in training time}
+
+Let $\mathcal A=-\partial_s^2$ with Dirichlet boundary conditions
+on $[0,1]$, acting entrywise on fields. Use it through its
+resolvent; no depth derivative of a Brownian path is needed.
+
+\begin{proposition}[Evolution of the angle]\label{sde:prop:angle-filter}
+With a prime denoting differentiation in $\tau$,
+\begin{equation}\label{sde:eq:angle-filter}
+ D'=-2\tau(\tau^2+\mathcal A)^{-1}D+e_\tau,
+ \qquad [e]_R=O(R^{-3/2-1/16}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $Y=P'$, $Y_{12}=PYQ$, $Y_{21}=QYP$.
+Differentiation of the transported splitting as in the proof
+of~\eqref{sde:eq:split-turn} gives the forcing
+\[
+ [-G^\top,P]=[D,P]+F,\qquad [F]_R=O(R^{-1+})
+\]
+by Lemma~\ref{sde:lem:strain-first}. The $12$ and $21$ blocks of
+$[D,P]$ are $-PDQ$ and $QDP$. Write $A=PDQ$ and $B=QDP$.
+Then
+\[
+ B^\top=-A+O(\|D\|^2),\qquad A-A^\top=D+O(\|D\|^2)
+\]
+by replacing $P$ by the orthogonal projection onto its range
+in products with $D$ and using the block matrix for $D$ above.
+
+We give the endpoint terms explicitly. Up to errors specified
+below, the forward and backward equations are
+\begin{align*}
+ Y_{12}(s)&=e^{-\tau s}Y_{12}(0)
+           -\int_0^s e^{-\tau(s-u)}A(u)\,\dd u,\\
+ Y_{21}(s)&=e^{-\tau(1-s)}Y_{21}(1)
+           -\int_s^1 e^{-\tau(u-s)}B(u)\,\dd u .
+\end{align*}
+Indeed on each transported off-diagonal block the exact
+conjugation kernel is bounded by $C_0 e^{-c_0\tau |s-u|}$
+in the indicated direction. Its difference from scalar
+multiplication by $e^{-\tau |s-u|}$ is bounded by
+$C_0\tau^{-1/12} e^{-c_0'\tau |s-u|}$.
+For $|s-u|\le 2\tau^{-15/16}$ apply~\eqref{sde:eq:strain-local}
+on both sides of the block (on the right use
+$P_i(u)U_t(u,s)=U_t(u,s)P_i(s)$). Outside this window
+reduce the exponent in~\eqref{sde:eq:split-dom}.
+
+The errors in these two equations have $[\cdot]_R$ norm
+$O(R^{-3/2-1/16})$, and at either endpoint $L^2([R,R+1])$
+norm $O(R^{-1-1/16})$. In fact, the proof of
+\eqref{sde:eq:split-turn} bounds both endpoint data in this
+last time norm by $O(R^{-1})$. For the integrals apply the
+$L^1$ kernel bound $C_0/\tau$ in depth, or the $L^2$ bound
+$C_0/\sqrt\tau$ at an endpoint, to
+$\tau^{-1/12}\|D(\cdot)\|+\|F(\cdot)\|$.
+The same error bounds allow the replacements involving
+$O(\|D\|^2)$, since $\|\|D(\cdot)\|^2\|_2=O(\tau^{-1+})$.
+
+At both endpoints $Y_{12}=Y_{21}^\top$. Hence in the first
+formula $Y_{12}(0)$ can be replaced by
+$\int_0^1e^{-\tau u}A(u)\,\dd u$, and in the second
+$Y_{21}(1)$ by $-\int_0^1 e^{-\tau(1-u)}A(u)^\top\,\dd u$.
+The endpoint errors gain $\tau^{-1/2}$ in depth.
+Subtracting the transpose of $Y=Y_{12}+Y_{21}$ gives
+$D'=Y-Y^\top$ equal, to the stated accuracy, to the negative
+of the integral of $D(u)$ against
+\[
+ e^{-\tau|s-u|}-e^{-\tau(s+u)}
+                        -e^{-\tau(2-s-u)} .
+\]
+This differs uniformly by $O(e^{-\tau})$ from the kernel of
+$2\tau(\tau^2+\mathcal A)^{-1}$: for $s\le u$ the latter
+is $2\sinh(\tau s)\sinh(\tau(1-u))/\sinh\tau$.
+\end{proof}

@@ -1,0 +1,142 @@
+\section{Stationary components and limiting loss levels}\label{node:sec:unrestricted}
+\label{node:sec:partial}
+
+We specialize Theorem~\ref{node:prop:gram} to squared loss and
+$\eta=0$. The target singular values determine a finite set
+of possible limiting losses, even for rough initial controls.
+
+\subsection{Stationary subsequences and the residual}
+
+For squared loss, stationarity at the two ends of the network
+restricts the limit to a choice of singular subspaces of the
+target. This discreteness of the loss values persists even
+when repeated singular values allow a continuum of limiting
+matrices.
+
+\begin{theorem}[Quantized limiting loss without balancedness]
+\label{node:thm:loss-quantization}
+For every $A_0\in\Hcal$, there are times $t_j\to\infty$ and an
+orthogonal projector $\Pi$ commuting with $T^\top T$ such that
+$P_{t_j}\to T\Pi$. Consequently,
+\begin{equation}\label{node:eq:quantized-loss}
+ \Delta_\infty:=\lim_{t\to\infty}\Delta_t
+ =\frac12\norm{T(I_d-\Pi)}_{\F}^2
+ \in\left\{\frac12\sum_{i\in I}\sigma_i(T)^2:
+              I\subseteq\{1,\ldots,d\}\right\}.
+\end{equation}
+If this value is zero, the controls converge exponentially as in
+Corollary~\ref{node:prop:hitting}. Otherwise it is a positive member of
+this finite set. The theorem does not assert convergence of the entire
+endpoint trajectory.
+\end{theorem}
+\begin{proof}
+The stationary subsequence argument in the proof of
+Theorem~\ref{node:prop:gram} gives a limit $\bar P$ with
+$\bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0$.
+Here the residual is
+$N(P)^2=\|P^\top(P-T)\|_{\F}^2+\|(P-T)P^\top\|_{\F}^2$.
+For a rank-$r$ SVD $\bar P=U_r D_r V_r^\top$, these identities imply
+$TV_r=U_rD_r$ and $T^\top U_r=V_rD_r$.
+Hence $\Pi:=V_rV_r^\top$ commutes with $T^\top T$ and
+$\bar P=T\Pi$. The case $\bar P=0$ uses $\Pi=0$.
+Continuity of the loss and its monotonicity prove
+\eqref{node:eq:quantized-loss}; the zero case is
+Corollary~\ref{node:prop:hitting}.
+\end{proof}
+
+
+The relevant stationary sets need not be discrete, even though
+their loss values are. We use the following notation.
+\[
+ \mathscr Q_T:=
+ \left\{\tfrac12\sum_{i\in I}\beta_i^2:I\subseteq\{1,\ldots,d\}\right\},
+ \qquad
+ \mathscr S_a:=
+ \{T\Pi:\Pi^2=\Pi=\Pi^\top,\ [\Pi,T^\top T]=0,\ \ell(T\Pi)=a\}.
+\]
+Each $\mathscr S_a$ is a finite disjoint union of compact connected
+manifolds: for each distinct target singular value, choose the rank
+of $\Pi$ on its eigenspace, then vary that subspace in its real
+Grassmannian. Distinct choices give disjoint components, even if
+different choices have the same loss.
+
+\begin{lemma}[Stationarity residual controls distance]
+\label{node:lem:stationary-error}
+Fix $a\in\mathscr Q_T$ and an endpoint norm bound. For some
+$\varepsilon,C>0$, every matrix $P$ in this bounded set with
+$|\ell(P)-a|<\varepsilon$ satisfies
+\begin{equation}\label{node:eq:stationary-error}
+ \dist(P,\mathscr S_a)\le C N(P),\qquad
+ |\ell(P)-a|\le C N(P).
+\end{equation}
+Distances are Frobenius distances. The assertion includes singular
+matrices and repeated target singular values.
+\end{lemma}
+\begin{proof}
+Let
+$\mathscr R(P):=(P^\top(P-T),(P-T)P^\top)$, so
+$N(P)=\norm{\mathscr R(P)}$ in the product Frobenius norm.
+At a stationary matrix, choose singular coordinates with
+$\bar P=\diag(D,0)$ and $T=\diag(D,B)$, where
+$D=\diag(\alpha_i)$ and $B=\diag(\beta_j)$ are positive diagonal.
+For a variation $H=\left(\begin{smallmatrix}X&Y\\Z&S\end{smallmatrix}\right)$,
+\[
+ D\mathscr R(\bar P)[H]
+ =
+ \left(
+ \begin{pmatrix}DX&DY-Z^\top B\\0&-S^\top B\end{pmatrix},
+ \begin{pmatrix}XD&0\\ZD-BY^\top&-BS^\top\end{pmatrix}
+ \right).
+\]
+Its kernel has $X=S=0$ and, for each retained--missing pair,
+$\alpha_iY_{ij}=\beta_j Z_{ji}$ and
+$\alpha_i Z_{ji}=\beta_jY_{ij}$. Thus $Y_{ij}=Z_{ji}$ is free
+exactly when $\alpha_i=\beta_j$; all other entries vanish.
+These are precisely the tangent directions to the stationary
+component. For rank zero or full rank the same calculation has
+trivial kernel, omitting the empty blocks.
+
+Consequently the residual derivative is uniformly injective on
+the normal bundle of each compact component. In a tubular
+neighborhood write $P=\bar P+H$ with $H$ normal at its nearest
+point $\bar P$. Taylor expansion gives
+$N(P)\ge c\norm H_{\F}-C\norm H_{\F}^2$.
+This proves the first inequality locally. Choose the loss band to
+exclude all other critical values. On its compact closure away
+from these neighborhoods, $N$ is bounded below by a positive
+constant. This proves the distance bound on the whole band.
+Since $\ell$ is Lipschitz on bounded sets and equals $a$ on
+$\mathscr S_a$, the loss bound follows.
+\end{proof}
+
+
+\subsection{Orientation rules out the loss of just one mode}
+
+A loss value alone need not identify the rank: one squared
+singular value can equal a sum of several others. We will
+need the exclusion of corank one even at such a shared level.
+
+\begin{theorem}[Exclusion of corank-one collapse]
+\label{node:thm:corank-one-exclusion}
+For every $A_0\in\Hcal$, a positive limiting loss $a$ is possible
+only if $\mathscr S_a$ contains a matrix of corank at least two.
+Moreover, the distance from $P_t$ to a fixed corank-one
+stationary component cannot tend to zero, even if it shares
+its loss with other ranks.
+\end{theorem}
+\begin{proof}
+A positive limiting gap implies unbounded weights by Theorem~\ref{thm:resnet-conditional}.
+For squared loss the function in \eqref{node:eq:sphere-loss}
+is quadratic on the sphere. The proof of
+Theorem~\ref{node:prop:gram} therefore gives a stationary
+subsequential limit of corank at least two at level $a$.
+It belongs to $\mathscr S_a$ by the SVD argument above.
+As the components of $\mathscr S_a$ are compact and disjoint,
+the distance to any corank-one component stays positive
+along this subsequence for all sufficiently large indices.
+\end{proof}
+
+For squared loss the threshold of Theorem~\ref{node:prop:gram}
+is $a_2=(\beta_1^2+\beta_2^2)/2$. The proof in
+Appendix~\ref{app:rhb-capture} gives the same sharpness example
+for all inertias, including zero.

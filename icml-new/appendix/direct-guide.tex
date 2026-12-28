@@ -1,0 +1,65 @@
+\section{Generic convergence: proof strategy and preliminaries}\label{node:sec:guide}
+
+By Theorem~\ref{node:thm:finite-transfer}, the only remaining
+task for Theorem~\ref{node:thm:deviatoric-gaussian} is to prove
+almost-sure boundedness of the neural ODE weights under gradient
+flow. First we show that a failing trajectory loses at least
+two directions along a subsequence. In dimension two this
+forces total collapse. In higher dimensions we also have to
+identify which subspaces survive.
+
+\paragraph{Notation.}
+Use $\Hcal=L^2([0,1];\R^{d\times d})$ with Frobenius inner product
+integrated in depth. Set $P_A(b,a)=X_A(b)X_A(a)^{-1}$,
+$Q_A(s)=P_A(1,s)$, $\Phi(A)=X_A(1)$ and
+$\Fcal(A)=\ell(\Phi(A))$ with $\ell(P)=\|P-T\|_{\F}^2/2$.
+This squared-loss convention applies unless otherwise specified.
+In general $P_t=\Phi(A_t)$, $E_t=\nabla\ell(P_t)$ and
+$\Delta_t=\ell(P_t)-\ell(T)$.
+Throughout $T\in\GL^+(d)$ has singular values
+$0<\beta_1\le\cdots\le\beta_d$ in \emph{increasing} order.
+The symbol $\mathsf D A=(A+A^\top)/2-d^{-1}\tr(A)I_d$
+denotes the symmetric trace-free projection.
+Bounded variation means that the distributional depth derivative
+is a finite matrix-valued measure. Time derivatives refer to
+training unless a new clock is specified.
+
+\paragraph{Gaussian initial profiles.}
+A full-support Gaussian on $\Hcal$ has the form
+$A_0=m+\sum_{j\ge1}\sqrt{\lambda_j}\,g_j e_j$
+for a mean $m\in\Hcal$, an orthonormal basis, independent standard
+normal $g_j$ and positive summable $\lambda_j$. Each open $L^2$ ball then has positive probability.
+The proof uses conditional densities on finite-dimensional
+slices. Sample regularity enters separately through the conserved
+depth quantity.
+
+\paragraph{Stationary limits and total collapse.}
+We first give the endpoint and probability estimates needed
+throughout the proof. Appendix~\ref{node:sec:gram} excludes
+loss of a single direction using a gradient inequality on the
+sphere and proves the energy threshold at every inertia.
+The remaining arguments concern gradient flow.
+Appendix~\ref{node:sec:unrestricted} identifies the limiting
+losses for squared error, including targets with repeated
+singular values. Appendix~\ref{node:sec:collapse} proves that
+the basin of total collapse has probability zero for $L$-smooth
+monotone Gram losses. The comparison of two trajectories uses
+the same cone inequality as for partial collapse; the inverse
+image of the graph is null by the smoothing of the finite-time
+weight update. This completes the planar argument under
+the hypotheses of Theorem~\ref{node:thm:deviatoric-gaussian}(i).
+
+\paragraph{Partial collapse.}
+For radial losses we use squared-loss time
+(Lemma~\ref{node:lem:radial}). The conserved depth law controls
+the predictor metric and selects the limiting rank
+(Appendix~\ref{node:sec:gram-geometry}).
+Appendices~\ref{node:sec:resolution-two} and~\ref{node:sec:gram-state}
+separate the vanishing directions and prove convergence of
+the normalized profiles. The limiting profile depends on the
+initialization. To handle this dependence,
+Appendices~\ref{node:sec:full-neighborhoods} and~\ref{node:sec:basin-cones}
+compare nearby trajectories in common coordinates and cover
+the exceptional starts by countably many preimages of Lipschitz
+graphs. Appendix~\ref{node:sec:completion} removes the regularity
+requirement on the trace and concludes the proof.

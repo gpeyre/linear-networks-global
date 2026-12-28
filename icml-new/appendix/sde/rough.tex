@@ -1,0 +1,180 @@
+\section{Independent layers: control of internal distortion}\label{app:sde-depth}
+
+The purpose of this appendix is Proposition~\ref{sde:thm:bounded}.
+If $q$ directions disappear, multiplying the corresponding input
+columns at depth $s$ by $t^s$ yields a uniformly invertible path.
+We first locate these directions by a volume estimate, then use
+the local conservation law to separate them from the others.
+The last step is specific to the diffusion: the misalignment of
+these subspaces contributes a matrix of order $1/\log t$, whose
+cell average cancels the leading deformation of the normalized path.
+
+\subsection{A bound on the accumulated deviation}\label{sde:sec:rough}
+
+Fix a best partial collapse for the rest of the proof.
+We need uniform control inside the transported subspaces, although
+the whole predictor becomes singular. First we sharpen the volume
+argument to quantify how close the gradient is to a projection.
+Write
+\[
+ \tau=\log t,\quad \widetilde a_\tau=a_{e^\tau},\quad
+ G_\tau=-(\partial_\tau \widetilde a_\tau)^\top,\quad
+ w_\tau=e^\tau u_{e^\tau},\quad
+ p_\tau=\|G_\tau\|_{\Hcal}^2 .
+\]
+Thus $G_\tau$ is the transpose of the loss gradient
+multiplied by $t$, and $w'=w-p$ on the logarithmic clock.
+The estimates below hold on one event for all initial drifts.
+
+For dyadic $k$ let $\mathcal I_k$ be the uniform partition of depth
+into $k$ cells. For $I=[x,y]\in\mathcal I_k$ put
+$H_I(s)=Z(s)Z(x)^{-1}$ and
+$\omega_I=\sup_{s\in I}\norm{H_I(s)-I_d}$.
+For large $k$, $\max_I\omega_I=o(1)$ and
+$\sup_{s\in I}\norm{H_I(s)^{-1}-I_d}\le 2\omega_I$ on each cell.
+Almost surely on all dyadic partitions
+\begin{equation}\label{sde:eq:osc}
+ \sum_{I\in\mathcal I_k}\omega_I^2\le C .
+\end{equation}
+Indeed, relative solutions on disjoint cells are independent.
+The martingale moment estimate and Gronwall give
+$\mathbb E\omega_I^4\le C/k^2$. The sum therefore has bounded
+expectation and variance $O(1/k)$. Apply Chebyshev and
+Borel--Cantelli along dyadic scales.
+
+Let $E_k$ denote cell averaging on $\mathcal I_k$. For an arbitrary
+measurable orthogonal projector field $L$ of rank $q$ put
+\[
+ S_R(L)=\int_0^R\norm{G_\tau-L}_{\Hcal}^2\,\dd\tau,\qquad
+ e_\tau=\widetilde a_\tau+\tau L .
+\]
+The following bound couples depth scale $1/k$ with training
+times $\tau$ of order $k$.
+\begin{lemma}[Approximation by cell averages]\label{sde:lem:dyadic}
+On the event \eqref{sde:eq:osc}, for $R\ge2$,
+\begin{equation}\label{sde:eq:dyadic}
+ \sum_{k\le R,\ k\ {\rm dyadic}} k\norm{L-E_kL}_{\Hcal}^2
+       \le C\big(\log(2R)+S_R(L)\big).
+\end{equation}
+The constant is uniform in $L$ and $R$ for a fixed path and training
+initialization.
+\end{lemma}
+\begin{proof}
+Write $\delta_\tau=\norm{G_\tau-L}_{\Hcal}$. Since
+$e_\tau=\widetilde a_0-\int_0^\tau(G_z-L)^\top\,\dd z$, we have
+\begin{equation}\label{sde:eq:hardy}
+ \int_1^R\frac{\norm{e_\tau}_{\Hcal}^2}{\tau^2}\,\dd\tau
+ \le C(1+S_R(L)).
+\end{equation}
+Indeed, for $f(\tau)=\int_0^\tau\delta_z\,\dd z$, integration
+by parts and Cauchy--Schwarz give
+$\int_0^R f^2/\tau^2\le4\int_0^R\delta_z^2\,\dd z$.
+
+Fix $\tau\in[k/2,k]$ and one sufficiently small cell $I$.
+The similarity identity \eqref{sde:eq:similar} implies that
+$\bar G=H_I^{-1}G_\tau H_I$ is absolutely continuous and
+\[
+ \partial_s\bar G=[H_I^{-1}\widetilde a_\tau H_I,\bar G]
+                 =H_I^{-1}[\widetilde a_\tau,G_\tau]H_I .
+\]
+Clip $\bar G$ by metric projection onto the Frobenius ball of
+radius $4\sqrt d$, obtaining $V$. This clipping is nonexpansive
+and fixes $L$. Almost everywhere its differential costs at most
+$C/(1+\norm{\bar G})$, by the radial formula outside the ball
+and the Lipschitz bound inside. As
+$[\widetilde a_\tau,G_\tau]=[\widetilde a_\tau+\tau G_\tau,G_\tau]$,
+\[
+ \norm{\partial_s V}
+ \le C\big(\norm{e_\tau(s)}
+                +\tau\norm{G_\tau(s)-L(s)}\big),\qquad
+ \norm{V-L}\le C\big(\norm{G_\tau-L}+\omega_I\big).
+\]
+The second inequality follows by conjugating $G_\tau-L$ and
+using boundedness of $L$. Poincar\'e on each cell, summed using
+\eqref{sde:eq:osc}, yields
+\[
+ \norm{L-E_kL}_{\Hcal}^2
+ \le C\left(k^{-1}+\delta_\tau^2+
+                        k^{-2}\norm{e_\tau}_{\Hcal}^2\right).
+\]
+Integrate over $[k/2,k]$ and sum over dyadic $k\le R$.
+These intervals have disjoint interiors, so \eqref{sde:eq:hardy}
+proves \eqref{sde:eq:dyadic}. Finitely many coarse levels are harmless
+by boundedness of $L$.
+\end{proof}
+
+\begin{lemma}[Log-volume error]\label{sde:lem:rough-volume}
+Take $R$ large and let $L(s)$ project onto $X_{e^R}(s)V$
+for any $q$-plane $V$. On the event \eqref{sde:eq:osc},
+\begin{equation}\label{sde:eq:rough-volume}
+ \left|\log J_V(X_{e^R})-\ip L{\widetilde a_R}_{\Hcal}\right|
+ \le C\big(\log R+\sqrt{S_R(L)\log R}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define the ordinary finite sum
+\[
+ I_k(L):=\sum_{I=[x,y]\in\mathcal I_k}
+       \tr\big((E_k L)|_I\,(H_I(y)-I_d)\big).
+\]
+At a dyadic refinement the parent increment is the sum of its
+two child increments plus their ordered product. The products
+cost $O(1)$ in total by \eqref{sde:eq:osc}. Cauchy--Schwarz on the
+other terms gives
+\[
+ |I_{2k}(L)-I_k(L)|
+ \le C+C\sqrt{k}\,\norm{L-E_kL}_{\Hcal}.
+\]
+Telescope up to the largest dyadic $k\le R$ and use
+Cauchy--Schwarz in the scale index with \eqref{sde:eq:dyadic}.
+This bounds $|I_k(L)|$ by the right side of \eqref{sde:eq:rough-volume}.
+
+For the comparison at this last scale, write $\widetilde a_R=-RL+e_R$.
+In the local frame $H_I^{-1}$ let $\bar L$ be the orthogonal
+projector onto $H_I^{-1}X_{e^R}V$. The large term $-RH_I^{-1}LH_I$
+acts as $-RI$ on this plane. It contributes exactly $-Rq$ to
+the log-volume derivative and nothing to the plane velocity.
+Indeed for generator $C$ the latter is
+$(I_d-\bar L)C\bar L+\bar L C^\top(I_d-\bar L)$.
+Thus $\norm{\partial_s\bar L}\le C\norm{e_R(s)}$,
+$\norm{\bar L-L}\le C\omega_I$, and the derivative of log volume
+differs from $\tr(L\widetilde a_R)$ by at most $C\omega_I\norm{e_R(s)}$.
+Returning to the physical frame at $y$ adds
+$\tr(\bar L(y)(H_I(y)-I_d))+O(\omega_I^2)$
+by Taylor expansion of the log Gram determinant. Replacing $\bar L(y)$
+by the cell average of $L$ costs at most
+$C\omega_I(\omega_I+\int_I\norm{e_R}\,\dd s)$.
+The total error beyond $I_k(L)$ is therefore at most
+\[
+ C(1+k^{-1/2}\norm{e_R}_{\Hcal})
+ \le C(1+\sqrt{S_R(L)}),
+\]
+using \eqref{sde:eq:osc}, $k>R/2$ and the integral formula for $e_R$.
+No stochastic integral with an anticipative integrand was taken.
+\end{proof}
+
+\paragraph{Consequences for the upper bounds.}
+Put $D_R=\int_0^R(q-w_\tau)\,\dd\tau$. By
+Lemma~\ref{sde:lem:budget}, $D_R\ge-C$ and
+$\int_0^R p_\tau\,\dd\tau=qR-D_R+O(1)$. At a late good time
+$t=e^R$ choose the bottom $q$-plane and its transported $L=L_t$
+as in Proposition~\ref{sde:thm:rank}. Then
+$\log J_V(X_t)\le-qR+O(\log R)$, and expansion of the square gives
+\[
+ \begin{split}
+ S_R(L)+D_R
+ &=2qR+2\ip L{\widetilde a_R-\widetilde a_0}_{\Hcal}+O(1)\\
+ &\le C\big(\log R+\sqrt{S_R(L)\log R}\big).
+ \end{split}
+\]
+Absorbing proves $S_R(L)+|D_R|=O(\log R)$. Thus for each large $\tau$ we can take a good
+terminal $R\in[\tau,\tau+\log 2]$ and a projector field
+$L=L_{e^R}$ with
+\begin{equation}\label{sde:eq:rough-budget}
+ \int_0^\tau\|G_z-L\|_{\Hcal}^2\,\dd z\le C\log\tau,\qquad
+ \|\widetilde a_\tau+\tau L\|_{\Hcal}^2\le C\tau\log\tau,\qquad
+ \int_0^\tau w_z\,\dd z=q\tau+O(\log\tau).
+\end{equation}
+The second estimate is Cauchy--Schwarz; the last follows from
+the bound on $D_R$ since $w$ is bounded. The comparison field $L$
+may depend on the terminal time. We need no limiting profile here.

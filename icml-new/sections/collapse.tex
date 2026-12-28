@@ -1,0 +1,116 @@
+\section{Classification of Singular Limits}\label{sec:collapse}
+
+If the reference flow never passes \eqref{eq:hitting}, the
+weights are unbounded but the predictors stay in a compact
+loss sublevel. We show that the predictor then loses an even
+number of directions. Its limiting rotation records which
+directions disappear. For invertible $P$, write
+$\operatorname{pol}(P):=P(P^\top P)^{-1/2}$.
+
+\Needspace{11\baselineskip}
+\begin{proposition}[Rank, orientation and escape rate]\label{prop:classification}
+Let $A_0$ be $C^1$ and $\det T>0$. If the reference loss
+has a positive limit, there is an orthogonal projector
+$\Pi$ commuting with $T^\top T$ such that
+\[
+ \begin{aligned}
+ P_t&\to T\Pi,\qquad q:=\dim\ker\Pi\in\{2,4,\ldots\},\\
+ \operatorname{pol}(P_t)&\to\operatorname{pol}(T)(2\Pi-I_d).
+ \end{aligned}
+\]
+Every such $\Pi$ occurs for some smooth start. With
+$a=\|T(I_d-\Pi)\|_{\F}^2/2$, the rates are
+\begin{equation}\label{eq:escape-rate}
+ t(\Delta_t-a)\to q,\qquad
+ \frac{\|A_t\|_{\Hcal}}{\log t}\to\sqrt q .
+\end{equation}
+\end{proposition}
+
+Thus failure means total collapse in dimension two and
+convergence to a rank-one map in dimension three.
+The rotation agrees with the target on the surviving
+subspace and reverses it on the lost subspace. The latter
+contains a plane, which will be important in both proofs.
+
+\subsection{The Possible Loss Levels}
+
+Here and below we give the main steps of the proof;
+Appendix~\ref{app:classification} collects the detailed
+argument and the construction of each limit.
+By \eqref{eq:energy} there are times tending to infinity
+along which $(1+t)\|\dot A_t\|_{\Hcal}^2\to0$. Since
+$\|A_t\|_{\Hcal}=O(\sqrt{1+t})$, the endpoint estimates
+of Proposition~\ref{prop:margin} imply that a subsequential
+limit $\bar P$ satisfies
+\[
+ \bar P^\top(\bar P-T)=(\bar P-T)\bar P^\top=0 .
+\]
+Thus $\bar P=T\Pi$ with $\Pi$ as in the proposition: the
+row and column spaces are paired singular subspaces of $T$.
+There are only finitely many possible loss levels, even
+when a level contains a continuum of projectors.
+
+The parity conclusion below also sharpens the test for
+convergence. A failing flow from a smooth start has limiting
+squared error at least $\beta_1^2+\beta_2^2$. Its loss
+decreases strictly by injectivity of $G_A$. Hence
+\[
+ B_*<\infty\iff\exists\,t:\quad
+ \|P_t-T\|_{\F}^2\le\beta_1^2+\beta_2^2 .
+\]
+The bound is sharp, as shown in Appendix~\ref{app:classification}.
+The remaining difficulty is to pass from a subsequence to a
+single limiting projector and identify the orientation on
+the directions where the predictor vanishes.
+
+\subsection{The Shape of a Collapsing Block}
+
+\paragraph{Total collapse.}
+At the highest loss level $a=\|T\|_{\F}^2/2$, factor out
+the vanishing volume by setting $r=(\det P)^{1/d}$,
+$B=A-(\log r)I_d$ and $Z=\Phi(B)=P/r$. Thus $\det Z=1$.
+In time $\dd\tau=r\,\dd t$, the equation for $B$ at $r=0$
+is gradient ascent of $\langle T,\Phi(B)\rangle_{\F}$
+with zero mean trace. For $u=\Delta-a$, the identity
+\[
+ -\partial_t\log(u/r)=
+ \frac{\|\dot A+(u/d)I_d\|_{\Hcal}^2}{u}
+ +\frac{\|P\|_{\F}^2}{2d}
+\]
+controls the change in shape.
+Theorem~\ref{node:thm:total-collapse-rigidity} gives convergence
+to a critical endpoint $Z$ with $Z^\top T$ scalar. Approach
+from above the limiting loss selects the negative sign:
+$Z\to-cT^{-\top}$ with $c=(\det T)^{1/d}$.
+Since $\partial_t(1/r)\to c$, we get $tP_t\to-T^{-\top}$.
+
+\paragraph{Partial collapse.}
+We must now locate the missing subspace before rescaling.
+The conserved depth law \citep{PfaffUhlenbeck2026}
+\[
+ \mathcal C_A=\partial_s(A+A^\top)+A^\top A-AA^\top
+\]
+allows us to compare the endpoint metric to that of a
+balanced product \citep{Cohen2023}. The comparison is
+uniform in training time because $\mathcal C_{A_0}$ is a
+finite measure. Near a stationary component it yields
+$-\dot u\ge c_0 u^2$ for the excess loss $u=\Delta-a$.
+This selects a single limiting rank and gives
+$\|A_t\|_{\Hcal}=O(\log(2+t))$
+(Theorem~\ref{node:thm:rank-selection}).
+
+In moving frames separating the retained and vanishing
+singular spaces, let $S_t$ be the vanishing block of size $q$.
+With $\rho=(\det S_t)^{1/q}$ the dissipation estimate for
+$\log(u/\rho)$ acquires an integrable error from the coupling
+of the blocks. Theorems~\ref{node:thm:regular-partial}
+and~\ref{node:thm:partial-control-normal-form} give convergence
+of the frames, the rates in \eqref{eq:escape-rate}, and
+\[
+ tS_t\longrightarrow -T_c^{-\top},
+\]
+where $T_c$ is the limiting target block. The retained
+block approaches its target. Taking polar factors block by
+block gives the sign reversal in Proposition~\ref{prop:classification}.
+Since the predictor and target both preserve orientation,
+$q$ is even.\hfill$\square$

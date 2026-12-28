@@ -1,0 +1,44 @@
+\subsection{From endpoint conditioning to bounded weights}\label{node:sec:convergence}
+
+Near a singular limit the margin in
+Theorem~\ref{thm:resnet-margin} degenerates. We isolate the part
+of its proof that converts dissipation into a length bound,
+so that it can also be applied to the excess loss above a
+positive limiting level. Recall that $R(Y)$ denotes the
+root mean square operator norm of the control.
+
+\begin{lemma}[Weighted dissipation controls length]\label{node:lem:weighted-gap-capture}
+Let $Y$ be a $C^1$ curve in $\Hcal$ and $u$ a nonnegative $C^1$
+function. Suppose, with $c>0$,
+\begin{equation}\label{node:eq:weighted-gap-capture}
+ D:=-u'\ge\norm{Y'}_{\Hcal}^2,\qquad
+ D\ge\frac{c u}{1+R(Y)^2}.
+\end{equation}
+Then $R(Y)\le R_*:=\sinh(\arsinh R(Y_0)+2\sqrt{u_0/c})$.
+With $b:=c/(1+R_*^2)$, one has
+$u_t\le u_0e^{-bt}$ and
+$\int_t^\infty\norm{Y'_v}_{\Hcal}\,\dd v\le2\sqrt{u_t/b}$.
+\end{lemma}
+\begin{proof}
+Since $R$ is $1$-Lipschitz in the Hilbert norm, while $u>0$,
+\[
+ -(\sqrt u)'=\frac{D}{2\sqrt u}
+ \ge \frac{\sqrt c\,\norm{Y'}_{\Hcal}}{2\sqrt{1+R(Y)^2}}
+ \ge \tfrac12\sqrt c\,(\arsinh R(Y))'.
+\]
+Integrate to bound $R$. Now $D\ge bu$; integrate this inequality
+and $-(\sqrt u)'\ge\sqrt b\,\norm{Y'}_{\Hcal}/2$.
+If $u$ vanishes both $u$ and $Y$ are constant thereafter.
+\end{proof}
+
+\begin{corollary}[Capture implies strong convergence]\label{node:prop:hitting}
+For squared loss at $\eta=0$, if $\Delta_t\to0$, then the controls converge strongly to a
+finite exact fit, exponentially after a finite time.
+\end{corollary}
+\begin{proof}
+Choose $t_0$ with $\Delta_{t_0}<\beta_1^2/2$.
+Loss monotonicity gives
+$\sigma_{\min}(P_t)\ge\beta_1-\sqrt{2\Delta_{t_0}}>0$
+for all $t\ge t_0$. Apply Theorem~\ref{thm:resnet-margin} to the
+restarted flow.
+\end{proof}

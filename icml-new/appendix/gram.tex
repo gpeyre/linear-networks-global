@@ -1,0 +1,476 @@
+\section{Monotone Gram losses and the singular boundary}
+\label{node:sec:gram}
+
+In this appendix we identify the role of Gram monotonicity in
+Theorem~\ref{node:prop:gram}. The gradient representation
+restricts the possible singular limits to projections of the
+target. We use the orientation of the predictor to exclude
+failure by the loss of a single direction and show by example
+where this argument breaks down for a general PL loss.
+Throughout this appendix $E(P):=\nabla\ell(P)$ and
+$\Delta(P):=\ell(P)-\ell(T)$.
+
+\subsection{Smoothness and monotonicity of Gram losses}
+
+The two derivative bounds in Section~\ref{node:sec:main}
+serve different purposes. The gradient of $h$ controls the
+effect of increasing the squared error on each input. Its
+Hessian enters the smoothness estimate for the predictor loss.
+
+\paragraph{A sufficient Hessian bound.}
+Write $R:=P-T$, $S:=R^\top R$ and $Z:=R^\top H+H^\top R$ for
+a predictor perturbation $H$. Under Definition~\ref{node:def:gram},
+\[
+ D^2\ell(P)[H,H]
+ =2\langle\nabla h(S),H^\top H\rangle_{\F}+D^2h(S)[Z,Z].
+\]
+The first term lies between $c_-\|H\|_{\F}^2$ and
+$c_+\|H\|_{\F}^2$. Since $\|Z\|_{\F}\le
+2\|S\|_{\op}^{1/2}\|H\|_{\F}$, we obtain
+\[
+ \|\nabla^2\ell(P)\|_{\op}
+ \le c_++4\|S\|_{\op}\|\nabla^2h(S)\|_{\op},
+\]
+where both Hessian norms are induced by the Frobenius norm.
+At $P=T$ the second term in the chain rule vanishes, giving
+$\nabla^2\ell(T)\succeq c_- I$. Away from $T$, the Hessian
+of $\ell$ can have negative eigenvalues.
+
+\paragraph{Extension beyond $C^2$.}
+For all the Gram loss results in
+Section~\ref{node:sec:main}
+we may replace the differentiability of $h$ by the following
+condition. Each result retains its other hypotheses, including
+any explicit regularity assumption on $\ell$ or $f$.
+Let $\ell(P)=h(R^\top R)$
+have an $L$-Lipschitz gradient. We require only that
+$h:\Sp^d\to\R$ satisfy, for all $S,H\succeq0$ and some fixed
+$0<c_-\le c_+<\infty$,
+\begin{equation}\label{node:eq:gram-increments}
+ c_-\tr H\le 2[h(S+H)-h(S)]\le c_+\tr H .
+\end{equation}
+For $C^2$ functions $h$ this is equivalent to the derivative
+bounds in Definition~\ref{node:def:gram}: integrate along
+$S+aH$ for one direction and differentiate along $H=xx^\top$
+for the other.
+
+On the interior of the cone, $h(S)=\ell(T+S^{1/2})$ is
+continuously differentiable. Apply \eqref{node:eq:gram-increments}
+to increments $a xx^\top$, divide by $a$ and send $a\downarrow0$.
+This gives $c_- I_d\preceq2\nabla h(S)\preceq c_+ I_d$.
+For invertible $R$ the chain rule therefore gives
+\[
+ E(P)=R C(P),\qquad C(P)=2\nabla h(R^\top R).
+\]
+For singular $R$ take a sequence of invertible residuals tending
+to $R$. The corresponding $C$'s lie in a compact order interval,
+so continuity of $E$ proves \eqref{node:eq:gram-gradient} with any
+subsequential limit. No differentiability of $h$ at the boundary
+of the positive semidefinite cone is needed. In particular,
+\[
+ c_-\|R\|_{\F}^2\le 2\Delta(P)\le c_+\|R\|_{\F}^2,\qquad
+ \|E(P)\|_{\F}^2\ge c_-^2\|R\|_{\F}^2
+       \ge 2(c_-^2/c_+)\Delta(P).
+\]
+This proves PL and uniqueness of the minimizer. If $\ell$ is
+$C^2$ near $T$, the quadratic lower bound also gives
+$\nabla^2\ell(T)\succeq c_-I$, as used in
+Corollary~\ref{node:prop:approximation}.
+
+\subsection{Examples beyond least squares}
+
+The increment condition admits both regression losses that
+weight inputs according to their current errors and radial losses
+with limited differentiability.
+
+\paragraph{Nonlinear regression losses.}
+For $C_x:=\mathbb E[xx^\top]\succ0$ finite and
+$0<b\le\rho'(u)\le B$ on $[0,\infty)$, set
+\[
+ \ell(P):=\mathbb E[\rho(\|Rx\|^2/2)],\qquad
+ h(S):=\mathbb E[\rho(x^\top S x/2)].
+\]
+The bounds on $\rho'$ give \eqref{node:eq:gram-increments} with
+$c_-=b\lambda_{\min}(C_x)$ and $c_+=B\lambda_{\max}(C_x)$.
+Differentiation under the expectation is justified by the finite
+second moment and bounded derivative, and gives
+$C(P)=\mathbb E[\rho'(\|Rx\|^2/2)xx^\top]$.
+For $\rho\in C^2$, the additional condition
+$\sup_{u\ge0}u|\rho''(u)|<\infty$ suffices for $L$-smoothness:
+the Hessian of $y\mapsto\rho(\|y\|^2/2)$ has norm at most
+$B+2\sup_u u|\rho''(u)|$, and composition with $R\mapsto Rx$
+costs at most $\|x\|^2$. For $\rho(u)=u+\beta\log(1+u)$, $\beta>0$, this
+condition holds. A finitely supported input law then gives a
+real-analytic loss. Convexity can fail: for uniform inputs among
+the coordinate vectors, varying a single residual entry $z$ gives
+second derivative $(1+\beta(1-z^2/2)/(1+z^2/2)^2)/d$,
+negative at $z^2=6$ when $\beta>8$.
+
+\paragraph{A nonanalytic planar example.}
+The regularity condition in Theorem~\ref{node:prop:gram}
+only concerns hyperplane projections of $T$.
+For $d=2$ choose $C_x\succ0$ with $TC_xT^\top$ having distinct
+eigenvalues, and let $\psi$ be a smooth compactly supported
+function on the symmetric matrices. Set
+\[
+ h_\varepsilon(S)=\tfrac12\tr(C_x S)+\varepsilon\psi(S).
+\]
+For small $|\varepsilon|$ the gradient bounds persist, and
+the Hessian test of Section~\ref{node:sec:main} gives global
+smoothness of the predictor loss. On the unit circle,
+$f_\varepsilon(n)=n^\top TC_xT^\top n/2+
+\varepsilon[\psi(T^\top nn^\top T)-\psi(0)]$.
+The unperturbed function has four nondegenerate critical points.
+On small disjoint arcs around them the second derivative is
+bounded away from zero in absolute value, and off these arcs
+the first derivative is bounded away from zero. Both bounds
+persist for small $|\varepsilon|$. Thus
+Theorem~\ref{node:thm:deviatoric-gaussian} applies even if
+$\psi$ is a bump supported near a single $T^\top nn^\top T$
+and nonzero there, in which case $f_\varepsilon$ itself is
+nonanalytic for $\varepsilon\ne0$.
+
+\paragraph{Radial losses without a continuous Hessian.}
+Every $L$-smooth radial PL loss with unique minimizer $T$ is
+covered by \eqref{node:eq:gram-increments}. Indeed, take
+$h(S)=\ell_\star+\varphi(\sqrt{\tr S})$. By
+Lemma~\ref{node:lem:radial}, the derivative of
+$u\mapsto 2\varphi(\sqrt u)$ lies in $[\kappa,L]$ for $u>0$.
+Integration and continuity at zero give the required bounds.
+For example, with $r=\|R\|_{\F}$ and $\beta>0$, take
+\[
+ \varphi(r)=\tfrac12 r^2+\tfrac\beta2\max\{r-1,0\}^2 .
+\]
+The second term is $\beta/2$ times the squared distance to
+the unit Frobenius ball. Its gradient is $\beta$ times the
+residual of orthogonal projection onto this ball, hence
+$\beta$-Lipschitz. The loss is $1$-strongly convex and
+$(1+\beta)$-smooth but has no second derivative in the radial
+direction at $r=1$.
+
+\paragraph{A planar loss without a Hessian at the zero predictor.}
+For $d=2$, take $C_x\succ0$ nonscalar, $\beta>0$ and
+\[
+ \ell(P)=\tfrac12\|R C_x^{1/2}\|_{\F}^2+
+ \tfrac\beta2[\|R\|_{\F}-\|T\|_{\F}]_+^2 .
+\]
+The projection argument above gives a Lipschitz gradient, and
+\eqref{node:eq:gram-increments} holds with
+$c_-=\lambda_{\min}(C_x)$ and $c_+=\lambda_{\max}(C_x)+\beta$.
+Along $P=uT$ near zero the second term is
+$\tfrac\beta2[-u]_+^2\|T\|_{\F}^2$, so $\ell$ is not twice
+differentiable there. Yet on the projections in
+\eqref{node:eq:sphere-loss}, $\|R\|_{\F}=\|T^\top n\|<\|T\|_{\F}$.
+Thus $f$ is the analytic regression quadratic and
+Theorem~\ref{node:thm:deviatoric-gaussian}(i) applies.
+
+\subsection{Singular limits and the two-direction threshold}
+
+At a singular predictor, a nonzero loss gradient need not
+produce a large weight gradient. Lemma~\ref{node:lem:two-sided}
+suggests measuring the components that remain visible from
+the two ends of the network through the residual
+\[
+ N(P)^2:=\|P^\top E(P)\|_{\F}^2+\|E(P)P^\top\|_{\F}^2 .
+\]
+If $N(P)=0$, then $P^\top(P-T)=0$ by \eqref{node:eq:gram-gradient}.
+Thus $P=\Pi T$, where $\Pi$ projects orthogonally onto the image
+of $P$. The second identity $E(P)P^\top=0$ can further restrict
+$\Pi$; the first already gives a descent path. For a proper projector,
+\[
+ P_\varepsilon=(\Pi+\varepsilon(I_d-\Pi))T,\quad
+ \det P_\varepsilon=\varepsilon^{d-\rankop\Pi}\det T,\quad
+ (P_\varepsilon-T)^\top(P_\varepsilon-T)
+       =(1-\varepsilon)^2 T^\top(I_d-\Pi)T .
+\]
+Hence the loss decreases strictly on $[0,1]$, with strictly
+negative derivative at zero by \eqref{node:eq:gram-increments}.
+Moreover $\Delta(\Pi T)<\Delta(0)$ whenever $\Pi\ne0$, since
+$T^\top\Pi T$ is then nonzero and positive semidefinite.
+
+\begin{lemma}[One missing direction]\label{node:lem:corank-one}
+Let $\bar P=(I_d-\bar n\bar n^\top)T$ with $N(\bar P)=0$ and
+$a=\Delta(\bar P)$. Under the sphere or radial hypothesis of
+Theorem~\ref{node:prop:gram}, there are $1/2\le\theta<1$ and
+$C>0$ such that $[\Delta(P)-a]_+^\theta\le C N(P)$
+for $P\in\GL^+(d)$ sufficiently close to $\bar P$.
+\end{lemma}
+\begin{proof}
+For $P$ near $\bar P$ in
+$\GL^+(d)$ let $\sigma$ be the smallest singular value and $n,v$
+corresponding left and right singular vectors. Put
+$\Pi=I_d-nn^\top$, $P_n=\Pi T$, $X=\Pi P$, so $P=X+\sigma nv^\top$.
+The orientation selects the sign of the missing mode:
+$nv^\top\to\nabla\det(\bar P)/\|\nabla\det(\bar P)\|_{\F}$.
+Indeed the cofactor matrix of $X$ is a positive multiple of
+$nv^\top$, since $\det(X+\sigma nv^\top)>0$. The segment from $\bar P$
+to $T$ has positive determinant derivative and negative loss
+derivative. As $E(\bar P)$ is normal to the rank-$(d-1)$
+manifold by the two residual equations, it follows that
+$\langle E(\bar P),nv^\top\rangle_{\F}$ is strictly negative
+near $\bar P$. Integrating along the segment from $X$ to $P$
+gives $\ell(P)\le\ell(X)-c\sigma$ for some $c>0$.
+
+We claim that locally, with $f$ from \eqref{node:eq:sphere-loss},
+\begin{equation}\label{node:eq:gram-normal}
+ \|P-P_n\|_{\F}+\|\nabla_{\mathbb S}f(n)\|
+ \le C N(P),\qquad
+ \Delta(P)\le f(n)+C N(P)^2-c\sigma .
+\end{equation}
+First, $\sigma\|E(P)\|_{\F}\le N(P)$ and $E(\bar P)\ne0$.
+The other singular values stay bounded below, so
+$\|X-P_n\|_{\F}=\|\Pi(P-T)\|_{\F}\le C\|P^\top(P-T)\|_{\F}
+\le C' N(P)$ by \eqref{node:eq:gram-gradient}.
+Since $\Pi E(P_n)=0$, the linear term in the Taylor estimate
+of $\ell(X)$ at $P_n$ vanishes. This proves the loss bound.
+Finally, differentiating $f$ on the sphere gives
+$\nabla_{\mathbb S}f(n)=-P_n E(P_n)^\top n$.
+Its norm is at most $N(P_n)\le C N(P)$ by local Lipschitz
+continuity, as claimed.
+
+We need only the following gradient inequality near each
+critical direction $\bar n$ at level $a$:
+\begin{equation}\label{node:eq:sphere-KL}
+ |f(n)-a|^\theta\le C\|\nabla_{\mathbb S} f(n)\|,
+ \qquad 1/2\le\theta<1.
+\end{equation}
+For analytic $f$ this is the \L{}ojasiewicz inequality in
+local coordinates \citep[Lemma~2.1]{AbsilMahonyAndrews2005},
+increasing the exponent to $1/2$ if necessary. At a nondegenerate
+critical point Taylor expansion gives $\theta=1/2$ directly.
+In particular, for regression one can check this exponent even
+with repeated eigenvalues: in an eigenbasis of $TC_xT^\top$,
+$|f(n)-a|$ is bounded by a constant times the squared
+distance to the $2a$-eigenspace, while
+$\|\nabla_{\mathbb S}f(n)\|=\|(TC_xT^\top-2f(n)I_d)n\|$
+bounds that distance from below up to a constant.
+For a radial PL loss the same estimate follows by composition
+with the function of squared distance whose slopes lie in
+$[\kappa,L]$ by Lemma~\ref{node:lem:radial}.
+
+Combining \eqref{node:eq:gram-normal} and \eqref{node:eq:sphere-KL}
+gives $[\Delta(P)-a]_+^\theta\le C(N(P)+N(P)^{2\theta})\le C'N(P)$.
+\end{proof}
+
+For quadratic regression the minimum in \eqref{node:eq:gram-capture}
+equals $\tfrac12\min_{\rankop\Pi=d-j}\|(I_d-\Pi)TC_x^{1/2}\|_{\F}^2$
+over orthogonal projectors. Diagonalizing $TC_xT^\top$ gives
+half the sum of its $j$ smallest eigenvalues.
+
+\subsection{The two-direction energy threshold}
+\label{app:rhb-capture}
+
+Under gradient flow the loss approaches its limit from above.
+With momentum the loss may cross that level repeatedly. We
+apply the geometric estimate only to the positive part of the
+loss excess and control the remaining terms by dissipation
+of the corrected energy.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rhb-capture}]
+By Lemma~\ref{lem:rhb-entry} at fixed inertia, bounded ODE
+weights suffice to transfer the rate to all large depths.
+
+\emph{Positive inertia: remove the scalar profile.}
+For this step only suppose $\eta>0$.
+Project both $A$ and $V$ onto the constant-trace subspace
+of Proposition~\ref{node:prop:scalar-gauge}. The force is unchanged
+and lies in that subspace. The discarded part solves
+$\eta^2\ddot B+\dot B=0$, so it converges exponentially without
+affecting the predictor. In fact all the energy tests of
+Theorem~\ref{thm:rhb-capture} hold with the smaller quantity
+\[
+ \cE_t^\circ=\Delta_t+\tfrac12\eta^2\|V_t^\circ\|^2
+       =\cE_t-\tfrac d2\eta^2 e^{-2t/\eta^2}\|f_{V_0}\|_{L^2}^2
+\]
+using the notation of Proposition~\ref{node:prop:scalar-gauge}.
+We henceforth work with the projected data and omit circles.
+Their symmetric parts have bounded variation, so
+$K<\infty$ in \eqref{eq:rhb-drift}.
+
+\emph{Dissipation without a margin.}
+We claim that for every $\eta\ge0$ there is $b>0$ such that
+\[
+ -\dot{\mathcal V}\ge b(\|F\|^2+\|V\|^2),\qquad
+ \lim_{t\to\infty}\mathcal V_t=\lim_{t\to\infty}\cE_t
+ =\lim_{t\to\infty}\Delta_t=:a_\infty\ge0.
+\]
+Use Lemma~\ref{lem:rhb-energy} with $q=0$. At positive inertia
+the endpoints are bounded by Gram monotonicity and the energy
+bound, so Lemma~\ref{lem:rhb-products} gives a uniform curvature
+bound. At zero inertia no upper estimate is needed.
+Since $\|V\|^2\le2(\|F+V\|^2+\|F\|^2)$,
+\eqref{eq:rhb-energy-estimate} gives the claimed dissipation
+with $b=\tau/3$. For $\eta>0$ both $F$ and $V$ are then square
+integrable with bounded derivatives by \eqref{eq:common-curvature}
+and \eqref{eq:rhb}, hence tend to zero. This gives the common
+limit, immediate at $\eta=0$ since $\mathcal V=\cE=\Delta$.
+
+If $a_\infty=0$, restart at a time $T$ with $\cE_T<a_1$.
+Compactness gives a margin $c>0$ on the remaining sublevel.
+Apply \eqref{eq:rhb-length} with $q_t=c/(1+\|A_t\|)$ by
+Lemma~\ref{node:lem:two-sided}, keeping the same curvature bound
+when needed. This bounds $\log(1+\|A_t\|)$ by its value at $T$
+plus $\sqrt{2\mathcal W_T/(\kappa\tau)}/c$.
+
+Suppose $a_\infty>0$. With $N(P)$ the stationarity residual from
+Appendix~\ref{node:sec:gram}, the two-ended estimate gives
+\[
+ N(P_t)\le 2(1+\|A_t\|)\|F_t\|,\qquad
+ (1+\|A_t\|)^2=O(1+t).
+\]
+The second bound follows by Cauchy--Schwarz and dissipation.
+Hence $\liminf_{t\to\infty}N(P_t)=0$. The endpoint cluster
+points with $N(P)=0$ form a nonempty compact set. They all
+have gap $a_\infty$ and are of the form $\Pi T$ for proper orthogonal
+projectors by \eqref{node:eq:gram-gradient}.
+
+This proves the first assertion: on an unbounded path we must
+have $a_\infty>0$, and the segment from $\Pi T$ toward $T$
+enters $\GL^+(d)$ with strictly decreasing loss, as in
+Appendix~\ref{node:sec:gram}.
+
+\emph{Excluding a purely corank-one level.}
+Now impose the additional sphere or radial hypothesis.
+If all these points had corank one, the local estimate in
+Lemma~\ref{node:lem:corank-one} would give
+\begin{equation}\label{eq:rhb-corank}
+ [\Delta(P_t)-a_\infty]_+^\theta\le C N(P_t),\qquad
+ \tfrac12\le\theta<1
+\end{equation}
+on the tail. Indeed, \eqref{node:eq:gram-normal} and
+\eqref{node:eq:sphere-KL} apply on the positive determinant side
+for all the stated losses, including radial ones. A finite cover
+of the stationary cluster points gives a common exponent. Outside
+this cover $N$ is bounded away from zero at late times.
+
+Now $u=\mathcal V-a_\infty$ is nonnegative. At zero inertia
+$u=\Delta-a_\infty$ exactly. At positive inertia
+$u\le[\Delta-a_\infty]_++C(\|V\|^2+\|F\|^2)$, where the second term
+tends to zero. Since $2\theta\ge1$, in both cases \eqref{eq:rhb-corank} gives
+\[
+ u^\theta\le C(1+\|A\|)(\|F\|+\|V\|),\qquad
+ -\partial_t u^{1-\theta}\ge b'\frac{\|V\|}{1+\|A\|}
+\]
+for some $b'>0$. Here $u$ cannot vanish at finite time:
+otherwise dissipation forces $F=V=0$ thereafter, which
+implies optimality by the ODE endpoint submersion and PL.
+Integration bounds $\log(1+\|A\|)$, so
+Theorem~\ref{thm:resnet-conditional} contradicts $a_\infty>0$.
+
+Consequently some stationary cluster point loses at least
+two directions, so $a_\infty\ge a_2$ by \eqref{node:eq:gram-capture}. But at positive limiting gap
+$\cE_t>a_\infty$ at every finite time: equality forces $V=0$ forever
+and hence $F=0$. This contradicts the assumed energy test,
+including equality. Restoring the scalar profile gives a bounded
+ODE trajectory. Apply Lemma~\ref{lem:rhb-entry} at this $\eta$
+and Theorem~\ref{thm:resnet-conditional} to get the common rate.
+
+\emph{Uniformity in inertia.}
+For fixed fields, $\cE_0=\Delta_0+\eta^2\|V_0\|^2/2$ increases
+with $\eta$. Thus the hypothesis at $\eta_{\max}$ gives the
+energy test on the whole interval $[0,\eta_{\max}]$.
+For each $\bar\eta$ in this interval, including zero,
+Lemma~\ref{lem:rhb-entry} gives a neighborhood with a common ball
+and depth threshold. The same proof works if $\eta V_0$ is fixed
+instead of $V_0$: the initial kinetic energy is then constant for
+$\eta>0$, and then $\eta^2 V_0\to0$ as required at zero.
+Take a finite subcover and increase the common depth threshold
+to at least $2B^2$ for the largest radius $B$. We may take
+$q=e^{-B}/2$, $C=e^B$ and a common initial energy bound.
+Equations~\eqref{eq:rhb-precise} and~\eqref{eq:resnet-rate} give
+an exponent of at least $2\kappa q^2/(1+3\eta_{\max}^2H_C)$.
+
+\emph{Sharpness for radial losses.}
+Write $T=U\diag(\beta_i)V^\top$ with $U,V\in\SO(d)$
+and the singular values in increasing order. Let $J$ flip the
+first two signs. Choose a smooth path $O(s)$ in $\SO(d)$ from
+$V$ to $UJ$. The affine isometry
+\[
+ A(s)=O'(s)O(s)^\top+O(s)D(s)O(s)^\top
+\]
+takes $X_D$ to $O X_D V^\top$, so the endpoint becomes
+$UJ\Phi(D)V^\top$. Radiality turns the loss into the same
+function of the distance from $\Phi(D)$ to $J\diag(\beta_i)$.
+Since the linear part of this isometry is independent of training
+time, it intertwines \eqref{eq:rhb} at every inertia. Take constant
+diagonal controls with predictors $h_i=e^{z_i}>0$ in the first
+two directions, fit the others exactly and start from rest.
+The family is invariant: the backward and forward scalar
+propagators multiply to $h_i$ at every depth. Thus
+\[
+ \eta^2\ddot z_i+\dot z_i
+ =-a(r)e^{z_i}(e^{z_i}+\beta_i),\qquad
+ r^2=\sum_{i=1}^2(e^{z_i}+\beta_i)^2,\quad i=1,2,
+\]
+with $a(r)$ from \eqref{node:eq:radial-clock}.
+At zero inertia $\dot z_i$ equals the strictly negative right side.
+At positive inertia the velocity is its exponential average from
+rest. Each $z_i$ decreases to $-\infty$, since a finite limit would
+keep the force bounded away from zero. The limiting gap is
+$\varphi(\sqrt{\beta_1^2+\beta_2^2})=a_2$, and the initial
+energy tends to it from above as both $h_i(0)\downarrow0$.
+\end{proof}
+
+
+\subsection{A strongly convex counterexample}
+
+To see why strong convexity alone cannot replace Gram
+monotonicity, we construct a quadratic loss whose sublevel
+intersects $\GL^+(d)$ in a component separated from the
+minimizer. A trajectory cannot leave that component if its
+initial total energy lies below the separating level.
+
+\begin{proposition}[An open set of failures]\label{node:prop:pl-trap}
+In every $d\ge2$ there is a smooth strongly convex quadratic
+with unique minimizer $I_d$ and a nonempty open set of
+$A_0\in\Hcal$ for which $\inf_{t\ge0}\Delta_t\ge1/2$ in the ODE
+simultaneously for all $\eta\ge0$, with zero initial velocity
+when $\eta>0$. The set has positive probability under every
+full-support law.
+\end{proposition}
+\begin{proof}
+Write $P=\left(\begin{smallmatrix}M&u\\v^\top&z\end{smallmatrix}\right)$
+with $z$ scalar. Put $J_1=e_1e_1^\top$ in dimension $d-1$ and
+$D=I_{d-1}-2J_1$. Set
+\[
+ \begin{aligned}
+ \ell(P):={}&\tfrac12\|M-D-2zJ_1\|_{\F}^2+\tfrac12(z-1)^2\\
+             &+2(\|u\|^2+\|v\|^2).
+ \end{aligned}
+\]
+Only $M_{11}$ and $z$ couple. Their Hessian block is
+$\left(\begin{smallmatrix}1&-2\\-2&5\end{smallmatrix}\right)$,
+so $\kappa=3-2\sqrt2$ and $L=3+2\sqrt2$ work. The unique zero
+is $I_d$.
+
+Let $\bar P=\diag(D,0)$. For $\|P-\bar P\|_{\F}\le1/2$,
+$\det M<0$ and $\|M^{-1}\|_{\op}\le2$. Thus $\det P>0$ forces
+$z<v^\top M^{-1}u\le\|u\|^2+\|v\|^2$. Expanding at $\bar P$ gives
+\[
+ \ell(P)\ge\tfrac12+\tfrac\kappa2\|P-\bar P\|_{\F}^2.
+\]
+Indeed the linear term $-z$ consumes at most half the penalty
+on $u,v$. Start strictly inside this ball with
+$\cE_0<1/2+\kappa/8$. The determinant stays positive, so first
+contact would require $\Delta_t\ge1/2+\kappa/8$, contradicting
+$\Delta_t\le\cE_t\le\cE_0$. With zero initial kinetic energy
+the condition is just $\ell(P_0)<1/2+\kappa/8$ at every inertia.
+These strict conditions hold at $\diag(D,-\varepsilon)$ for all
+small $\varepsilon>0$. Reachability and continuity of $\Phi$
+give a nonempty open preimage.
+\end{proof}
+
+The obstruction is visible directly at $\bar P$. Its gradient has
+only one nonzero entry, $E(\bar P)_{dd}=-1$, so $N(\bar P)=0$.
+Yet $\bar P^\top(\bar P-I_d)\ne0$ because $D_{11}=-1$.
+Thus \eqref{node:eq:gram-gradient} fails even at this single point:
+the stationary predictor reverses a surviving direction instead of
+projecting the target.
+
+For these starts the ODE weights are unbounded at every inertia
+by Theorem~\ref{thm:resnet-conditional}. At each fixed $\eta$,
+a common exponential bound for all large finite depths initialized
+by \eqref{node:eq:averages} would pass to the ODE at every fixed time:
+use the finite-interval comparison in Lemma~\ref{lem:rhb-entry}
+with a ball containing that ODE segment in its interior.
+This leaves open convergence at any one finite depth.

@@ -1,0 +1,441 @@
+\section{Independent layers: exclusion of partial collapse}\label{app:sde-trap}
+
+It remains to pass from the profile in
+Proposition~\ref{sde:thm:bounded} to a forbidden cone as in
+Lemma~\ref{sde:lem:slicing}. All estimates in this appendix are
+for a fixed reference on the probability-one event of
+Proposition~\ref{sde:thm:bounded}.
+
+\begin{proposition}[Unstable rotations]\label{sde:thm:conditioned}
+For each even $2\le q<d$ the initial displacements leading
+to a best partial collapse of corank $q$ have the local cone
+property of Lemma~\ref{sde:lem:slicing}, with $\dim E=q(q-1)/2$.
+\end{proposition}
+
+The second derivative on the missing
+space approaches the form $\tr((Lh)^2)$, meaning the trace of the
+square of a matrix-valued variation $Lh$. Skew variations are
+unstable. The retained variables can be very stiff, so even a
+small error in projecting out their linearization can destroy a
+cone estimate. We use a second map $M$ close to $L$ whose adjoint
+annihilates their differential exactly. The fast part is then
+controlled by a one-sided estimate for the distance between two
+solutions. A one-sided estimate for the speed upgrades the averaged
+bounds to pointwise estimates. We can then keep the aperture
+of the comparison cone fixed throughout the argument.
+
+\subsection{Uniform charts at a failing trajectory}
+
+Fix such a trajectory. Use constants depending on the eventual
+bound on $K_t$ from Proposition~\ref{sde:thm:bounded}. In the proof $a=\widetilde a_\tau$ denotes
+its drift at logarithmic time $\tau$, $t=e^\tau$, and
+all control norms are in $\Hcal$. Use orthonormal singular
+\emph{block} frames at $a$ with retained block first. For nearby
+controls $b$ write
+\[
+ P(b)=\begin{pmatrix}A&B\\ C&J\end{pmatrix},\qquad
+ f(b)=(A,B,C),\qquad S(b)=J-CA^{-1}B .
+\]
+These frames are frozen for differentiation in the control. At $a$,
+$B=C=0$. Denote the missing block of $T$ by $H$ and put
+\[
+ \psi(f)=\tfrac12\left\|\begin{pmatrix}A&B\\ C&CA^{-1}B\end{pmatrix}
+              -T\right\|^2,\quad
+ W(b)=t(\mathcal L_Z(b)-\psi(f(b)))
+     =t\ip{CA^{-1}B-H}{S(b)}+\tfrac t2\|S(b)\|^2 .
+\]
+For a matrix $Z$ in the input frame let $[Z]_{22}$ denote the
+missing compression, and define
+\[
+ Lh=\int_0^1[X_t(s)^{-1}h(s)X_t(s)]_{22}\,\dd s,\qquad
+ Mh=L(\Pi^\top h\Pi^\top).
+\]
+Products of fields here and below are pointwise. Write
+$\mathcal J Y=-Y^\top$, so that
+$\ip Y{\mathcal J Y}=-\tr(Y^2)$.
+
+\begin{lemma}[Bounds in normalized coordinates]\label{sde:lem:internal-chart}
+On a control ball of fixed sufficiently small radius about $a$,
+the derivatives of orders one through three of
+\[
+       (A,\sqrt\tau B,\sqrt\tau C),\qquad t S,\qquad W
+\]
+are bounded uniformly at late times. The differential of the
+first map has a uniformly bounded right inverse throughout a
+possibly smaller ball. At its center,
+\begin{align}
+ DS[h]&=S Lh,\qquad Df\,M^*=0,\qquad
+ \|L-M\|_{\op}=O(\tau^{-1/2}),\qquad LL^*\succeq c_0 I ,
+ \label{sde:eq:internal-dual}\\
+ \|D^2 W-L^*(-\mathcal J)L\|_{\op}
+  &\le C(\|B_{\rm m}-I_q\|+\tau^{-1}),\qquad
+ \|\nabla W-\Pi^\top\|_{\Hcal}\le C\|B_{\rm m}-I_q\|.
+ \label{sde:eq:internal-second}
+\end{align}
+Here $B_{\rm m}=t(S-H)^\top S$ is as in~\eqref{sde:eq:split-trace}.
+\end{lemma}
+
+\begin{proof}
+\emph{Bounds on the two spaces.}
+By~\eqref{sde:eq:profile-limit}, on $E_0$ all singular values of
+$X_t(s)$ are comparable to one and on $V_0$ to $t^{-s}$.
+Consequently the restriction of $U_t(y,s)$ to the retained
+space and its inverse are uniformly bounded. On the missing
+space its singular values are comparable to $t^{s-y}$.
+The oblique projections are bounded. Hence forward propagators
+are bounded, and backward propagators from $y$ to $s\le y$
+are bounded by $Ct^{y-s}$. The latter ratios telescope
+in every ordered derivative.
+
+In particular the ordered series at $a$ for $P$ and $P^{-1}/t$
+have uniformly bounded derivatives of each fixed order on a
+fixed ball: their degree $n$ terms are bounded by
+$C^{n+1}\|h\|_{\Hcal}^n/n!$ for an increment $h$. For output
+in the missing block, the last forward segment contributes
+an additional $C e^{-c_0\tau(1-s_n)}$, and for input in it
+the first contributes $C e^{-c_0\tau s_1}$. Either gains
+$C/\sqrt\tau$ by Cauchy--Schwarz in that insertion; the
+other $n-1$ ordered integrals still give the factorial
+$(n-1)!$. This proves the claimed cross-block bounds.
+At the center $t S$ and its inverse are bounded by the endpoint
+condition number and volume. Since $t S=([P^{-1}/t]_{22})^{-1}$,
+inversion on a smaller ball proves the bounds on $t S$, and
+then on $W$.
+
+\emph{Right inverses.}
+To prescribe a single block of $Df$ at the center, take
+$h(s)=g(s)X_t(s)D X_t(s)^{-1}$ with $D$ supported on
+that block and $\int g=1$. Then $DP[h]=P_tD$.
+For the retained block take $g=1$. For the top right
+block use $g=\tau$ on $[0,1/\tau]$ and zero elsewhere.
+For the bottom left use the same density at the other end.
+The window propagators and inverses there are bounded by
+Lemma~\ref{sde:lem:split-cell}. Thus prescribing the unscaled
+cross blocks costs at most $C\sqrt\tau$ times their norm:
+for the bottom left use
+$X_t(s)D X_t(s)^{-1}=U_t(1,s)^{-1}P_tD P_t^{-1}U_t(1,s)$,
+where $P_t^{-1}$ acts on the retained block on the right.
+The scaled right inverse follows, and persists by the uniform
+second derivative bound. Taking $D$ supported in the missing
+block and $g=1$ instead gives a bounded right inverse of $L$.
+
+The pointwise kernels of $L$ are bounded by internal conditioning
+and $\|\Pi_s\|_{\op}=O(1)$. Since $Lh=L(\Pi h\Pi)$,
+\eqref{sde:eq:split-angle} gives the stated norm difference.
+$M^*Y=\Pi(L^*Y)\Pi$ acts only between missing spaces, so
+$Df\,M^*=0$. The variation formula gives $DS[h]=S Lh$,
+and $\nabla W=L^*(B_{\rm m}^\top)$ with $L^*I_q=\Pi^\top$.
+
+\emph{The missing Hessian.}
+In the relative frame put $K_s=X_t(s)^{-1}h(s)X_t(s)$ and
+$K_{ij}(s)=[K_s]_{ij}$. Expanding the inverse relative endpoint
+and then inverting its missing block gives
+\[
+ S(a)^{-1}D^2S(a)[h,h]
+   =2(Lh)^2-2\int_{s<y}[K_sK_y]_{22}\,\dd s\,\dd y .
+\]
+The cross term $K_{21}(s)K_{12}(y)$ has norm bounded by
+$Ce^{-c_0\tau(y-s)}\|h(s)\|\|h(y)\|$ by the scalar weights.
+Its integral is $O(\|h\|_{\Hcal}^2/\tau)$ by convolution.
+The other term uses the bounded kernels $K_{22}$, and
+$2\int_{s<y}\tr(K_{22}(s)K_{22}(y))=\tr((Lh)^2)$ with depth
+integration understood. Thus the trace of the displayed
+second derivative is $\tr((Lh)^2)+O(\|h\|_{\Hcal}^2/\tau)$,
+and its full norm is $O(\|h\|_{\Hcal}^2)$. In $D^2W$ the
+coefficient in this trace is $B_{\rm m}$ instead of $I_q$.
+The remaining terms $t\|DS[h]\|^2$ and the derivative of
+$CA^{-1}B$ paired with $tS$ cost $O((t^{-1}+\tau^{-1})
+\|h\|_{\Hcal}^2)$. This proves~\eqref{sde:eq:internal-second}.
+\end{proof}
+
+\begin{lemma}[Pointwise velocity and motion of the chart]\label{sde:lem:internal-time}
+Choose the input and output block frames by parallel transport
+within each block in $\tau$. Along a trajectory as above,
+\begin{equation}\label{sde:eq:internal-pointwise}
+ \|G_\tau-\Pi\|_{\Hcal}+\|B_{\rm m}-I_q\|+
+       \|\partial_\tau M\|_{\op}=O(\tau^{-1/4}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{One-sided control of the speed.}
+We first bound the negative part of the Hessian at the center
+of the chart:
+\begin{equation}\label{sde:eq:internal-slope}
+                 tD^2\mathcal L_Z(a)\succeq -C(1+\|G_\tau\|_{\Hcal})I .
+\end{equation}
+Write $g=\nabla\psi(f(a))$. The scaled right inverse in
+Lemma~\ref{sde:lem:internal-chart} gives
+\[
+ t\big(\|g_A\|+\tau^{-1/2}(\|g_B\|+\|g_C\|)\big)
+ \le C\|tDf^*g\|_{\Hcal}\le C(1+\|G_\tau\|_{\Hcal}),
+\]
+since $t\nabla\mathcal L_Z(a)=G_\tau^\top$ and $\nabla W$ is bounded.
+This controls the term $t\ip g{D^2f}$ by the scaled second
+derivative estimate. The Hessian of $W$ is bounded as well.
+At $B=C=0$ the remaining quadratic form is
+\[
+ D^2\psi[\dot f,\dot f]=
+ \|\dot A\|^2+\|\dot B\|^2+\|\dot C\|^2
+       -2\ip H{\dot C A^{-1}\dot B}.
+\]
+Here dots denote variations. The largest singular value of $H$
+is at most $\beta_q+O(N(P_t))$ and the smallest of $A$ is at
+least $\beta_{q+1}-O(N(P_t))$ by the nearest-fit comparison
+in~\eqref{sde:eq:split-trace}. Thus even at a tie the negative cost
+is at most $C N(P_t)(\|\dot B\|^2+\|\dot C\|^2)$.
+On inserting $Df$ and multiplying by $t$ this costs at most
+$C t N(P_t)/\tau\le C\|G_\tau\|_{\Hcal}$ by
+Lemma~\ref{sde:lem:window} and $R_t=O(\tau)$.
+This proves~\eqref{sde:eq:internal-slope}.
+
+Put $p=\|G_\tau\|_{\Hcal}^2$. The velocity equation gives
+$p'=2p-2tD^2\mathcal L_Z(a)[G_\tau^\top,G_\tau^\top]$.
+In particular $y=p/(1+p)$ satisfies $y'\le C$.
+On each late unit interval,
+\[
+ \int_R^{R+1}|p-q|\,\dd\tau=O(1/R).
+\]
+Indeed $p\ge w^2/q-O(e^{-c_0\tau})$ and $w=q+O(1/\tau)$,
+and $w'=w-p$ controls the signed integral. The same absolute
+integral bound holds for $y-q/(1+q)$. For an upper bound on
+$y(\tau)$ average on the preceding interval of length
+$\tau^{-1/2}$ and use $y'\le C$; for a lower bound average
+on the following interval. Thus $y=q/(1+q)+O(\tau^{-1/2})$
+and $p=q+O(\tau^{-1/2})$. Expanding
+$\|G_\tau-\Pi^\top\|_{\Hcal}^2=p+q+I_\tau-2\tr B_{\rm m}$
+gives the first estimate in~\eqref{sde:eq:internal-pointwise},
+since $\|\Pi-\Pi^\top\|_{\Hcal}^2=2I_\tau=O(1/\tau)$.
+The compression $\Pi_sG_\tau(s)|_{V_s}$ is conjugate to
+$B_{\rm m}$ with bounded condition number. Integrating gives
+$\|B_{\rm m}-I_q\|\le C\|G_\tau-\Pi\|_{\Hcal}$.
+
+\emph{Derivative of the comparison map.}
+Put $g_0=\|G_\tau^\top-\Pi\|_{\Hcal}$. Let $V$ be the parallel orthonormal input frame
+on $V_0$ and $R_s=t^sX_t(s)V$. By~\eqref{sde:eq:profile-limit},
+$R_s$ and its pseudoinverse are uniformly bounded.
+Writing $Lh=\int R_s^\dagger\Pi_s h(s)R_s\,\dd s$,
+we only need to bound the derivative of this normalized frame.
+For $\Pi_s R_s'$ differentiate the propagator and use
+$\Pi_0 V'=0$. Differentiating $t^s$ adds $sR_s$, equivalent
+to replacing the insertion $-G_\tau^\top$ by
+$-G_\tau^\top+\Pi$. On $V_s$ the exponential weights
+cancel, giving $\|\Pi_s R_s'\|\le Cg_0$.
+The other component is $\Pi_s'R_s$. Differentiation of
+$R_s^\dagger=(R_s^\top R_s)^{-1}R_s^\top$ and
+Cauchy--Schwarz in depth now bound $\|M'\|_{\op}$ by
+$C(g_0+\|\Pi'\|_{\Hcal})$. The proof of~\eqref{sde:eq:split-turn}
+gave $\|\Pi'\|_{\Hcal}\le Cg_0/\tau$, as needed.
+\end{proof}
+
+\begin{lemma}[Comparing transported projections]\label{sde:lem:internal-two}
+Consider two best partial collapses of the same corank for the
+same reference. With $z=b-a$ at the same late training time,
+\[
+ \|\Pi_b-\Pi_a\|_{L^\infty}\le
+       C\tau^{-1/2}\|z\|_{\Hcal},\qquad
+ \|\Pi_b-\Pi_a\|_{\Hcal}\le C\tau^{-1}\|z\|_{\Hcal}.
+\]
+\end{lemma}
+\begin{proof}
+Put $D=\Pi_b-\Pi_a$. In the two propagator frames,
+\[
+ \partial_s(X_b^{-1} D X_a)
+   =X_b^{-1}(z\Pi_a-\Pi_b z)X_a .
+\]
+This follows in the ordinary reference frame of~\eqref{sde:eq:model}.
+Only blocks $E_a\to V_b$ and $V_a\to E_b$ occur, since
+$D=\Pi_b(I-\Pi_a)-(I-\Pi_b)\Pi_a$. The former contracts
+forward, the latter backward, with the same exponential kernel
+as in~\eqref{sde:eq:split-dom}. Indeed~\eqref{sde:eq:profile-limit} gives uniform bounds
+for retained transports in either direction and the factor
+$e^{-\tau|s-u|}$ for forward missing transports, even
+when comparing blocks from different trajectories. At each end the two blocks of $D$ have
+equal Frobenius norms: both squared norms are
+$q-\tr(\Pi_b\Pi_a)$ by orthogonality there.
+The boundary argument for~\eqref{sde:eq:split-turn} therefore
+bounds the two endpoint norms by $C\|z\|_{\Hcal}/\sqrt\tau$.
+The interior estimate follows by convolution against
+$C\exp(-c_0\tau |s-r|)$ with forcing bounded by $C\|z(r)\|$,
+using its $L^2$ and $L^1$ norms respectively.
+\end{proof}
+
+\subsection{Comparison without a large Lipschitz constant}
+
+Let $a,b$ now denote two such trajectories at the same logarithmic
+time, and put $z=b-a$. Always freeze the chart at $a$ for the
+comparison, so $\psi,W,f,L,M$ refer to the first path.
+We work with $\|z\|_{\Hcal}\le r_0$ for a small fixed $r_0$.
+Constants can be chosen uniformly once the eventual bounds above
+are fixed. The following observations apply uniformly to both paths.
+
+First, the bottom input and output projectors of the two predictors
+differ by $O(\|z\|_{\Hcal}/\sqrt\tau)$. Indeed the cross blocks of
+$P(b)$ have this size, and its diagonal blocks remain separated
+by the chart bounds, so compare to the block diagonal matrix.
+Moreover
+\begin{equation}\label{sde:eq:internal-exit}
+ \|t S(b)-t S(a)\|=o(1).
+\end{equation}
+In each path's own singular frames $B_{\rm m}\to I_q$ implies
+$S^{-1}/t= -H^\top+o(1)$, since $tS$ has bounded inverse
+and $S\to0$. Thus in the original coordinates $P^{-1}/t$
+is $-T^\top$ projected on the left and right onto the missing
+input and output spaces, up to $o(1)$. The two normalized inverses
+differ by $o(1)$. Compress to the first chart and invert.
+
+For $i=a,b$ put $g_i=\nabla\psi(f(i))$ and
+\[
+ d_i=t\left(\|g_{i,A}\|+
+       \tau^{-1/2}(\|g_{i,B}\|+\|g_{i,C}\|)\right).
+\]
+For $\|z\|_{\Hcal}\le r_0$ we have
+\begin{equation}\label{sde:eq:internal-mult}
+ d_a+d_b\le C(\tau^{-1/4}+\|z\|_{\Hcal}).
+\end{equation}
+Here $G_i$ is the field $G_\tau$ for trajectory $i$.
+Indeed a scaled right inverse in Lemma~\ref{sde:lem:internal-chart}
+bounds $d_i$ by $C\|t Df(i)^*g_i\|_{\Hcal}$, and
+$t Df(i)^*g_i=G_i^\top-\nabla W(i)$. Apply~\eqref{sde:eq:internal-second}
+at $a$ and the uniform Lipschitz bound on $\nabla W$ between
+$a$ and $b$. Lemmas~\ref{sde:lem:internal-time}
+and~\ref{sde:lem:internal-two} bound the velocity errors and
+$\|\Pi_a-\Pi_b\|_{\Hcal}$, respectively.
+
+\begin{lemma}[One-sided control of the retained variables]\label{sde:lem:internal-fast}
+For $Z=t(Df(b)^*g_b-Df(a)^*g_a)$ one has
+\[
+ \|MZ\|\le C d_b\|z\|_{\Hcal},\qquad
+ \ip zZ_{\Hcal}\ge -C(d_a+d_b)\|z\|_{\Hcal}^2 .
+\]
+\end{lemma}
+\begin{proof}
+The first estimate follows from $M Df(a)^*=0$ and the scaled
+second derivative estimate. For the second, Taylor expansion
+from each end with the same estimate gives
+\[
+ \ip zZ_{\Hcal}
+ = t\ip{f(b)-f(a)}{g_b-g_a}
+       + O((d_a+d_b)\|z\|_{\Hcal}^2).
+\]
+At a strict gap $\psi$ is locally strongly convex. With ties we
+use the additional $1/\sqrt\tau$ in both cross blocks.
+
+Choose a nearest best fit to $P(a)$. Frames aligned with this fit differ from the frozen frames
+by $t^{-1+o(1)}$ after in-block rotations. Work in the
+original frozen chart. The best fits form a smooth critical manifold
+of $\psi$: in a tied singular space they are parametrized by
+orthogonal projectors of the prescribed rank, with all other
+blocks fixed. The tangent at the fit projects injectively onto
+the cross blocks with uniformly bounded inverse. Indeed in
+aligned frames it consists entirely of equal paired cross
+variations in the tied block, precisely the kernel in the
+rank Hessian computation of Lemma~\ref{sde:lem:gap}. Hence choose
+orthonormal coordinates $(x,y)$ in the original chart with $y$
+a subspace of the cross variables of this tangent dimension,
+such that the critical manifold is $x=\phi(y)$. The Hessian
+on $x$ is uniformly positive definite locally, by transversality
+to the kernel and nonnegativity at a best fit. The charts and
+derivative bounds can be chosen uniformly by compactness.
+
+For clarity put $n=x-\phi(y)$ and
+$\widetilde\psi(n,y)=\psi(n+\phi(y),y)$. The $nn$ Hessian
+is bounded below by $cI$, the mixed block is $O(\|n\|)$,
+and the $yy$ block is $O(\|n\|^2)$, by Taylor expansion of
+this smooth function which is constant with zero gradient
+on $n=0$. Also $\|n_i\|\le C\|g_i\|$ by the $nn$ bound.
+Along the straight segment in $(n,y)$, completing a square
+therefore bounds the gradient difference paired with the
+increment below by $-C(\|n_a\|+\|n_b\|)^2\|\Delta y\|^2$.
+Returning to $(x,y)$ costs at most
+$C(\|g_a\|+\|g_b\|)\|\Delta y\|^2$ by Taylor expansion of
+$\phi$ at each end. Since $\|\Delta y\|\le C\|z\|_{\Hcal}/\sqrt\tau$
+and $t\|g_i\|\le C\sqrt\tau\,d_i$, this proves the second
+estimate also at a tie.
+\end{proof}
+
+\subsection{Separation and the dimension of the exceptional set}
+
+\begin{proof}[Proof of Proposition~\ref{sde:thm:conditioned}]
+Write $x=Mz$ and use a prime for the derivative in $\tau$.
+By~\eqref{sde:eq:internal-second},~\eqref{sde:eq:internal-pointwise}
+and the uniform third derivative of $W$,
+\[
+ z'=-Z+L^*\mathcal J x+e,\qquad
+ \|e\|_{\Hcal}\le C(r_0+\tau^{-1/4})\|z\|_{\Hcal}.
+\]
+Only the slow gradient $\nabla W$ has been linearized here.
+Using Lemma~\ref{sde:lem:internal-fast},~\eqref{sde:eq:internal-mult}
+and $ML^*=LL^*+O(\tau^{-1/2})$ gives
+\begin{align*}
+ (\ip{x}{\mathcal J x})'&\ge c_0\|x\|^2-\nu\|z\|_{\Hcal}^2,\\
+ (\|z\|_{\Hcal}^2)'&\le C\|x\|\|z\|_{\Hcal}+\nu\|z\|_{\Hcal}^2,
+ \qquad \nu=C_1(r_0+\tau^{-1/4}).
+\end{align*}
+Indeed in the first derivative the principal term is
+$2\ip{\mathcal J x}{LL^*\mathcal J x}$ and
+$\|\mathcal J x\|=\|x\|$. In particular the $M'z$ term
+is controlled by~\eqref{sde:eq:internal-pointwise}.
+
+\emph{A cone of fixed aperture.}
+For a constant $0<\theta<1$ put
+\[
+ \mathcal Q_a(z)=\ip{Mz}{\mathcal J Mz}-\theta\|z\|_{\Hcal}^2 .
+\]
+When $\mathcal Q_a(z)\ge0$ and $\|z\|_{\Hcal}\le r_0$, the preceding
+inequalities yield
+\[
+ \mathcal Q_a(z)'\ge
+   (c_0-C\sqrt\theta-2\nu/\theta)\|x\|^2
+       \ge(c_0/2)\|x\|^2 .
+\]
+Choose $\theta$ small first, then $r_0$ small and the starting
+time large. Since $M$ has a uniformly bounded right inverse by
+\eqref{sde:eq:internal-dual}, we may also require $\mathcal Q_a$
+to be positive definite on the image of the skew matrices
+under this right inverse. The dimension is $m=q(q-1)/2$.
+
+\emph{No exit for two failing paths.}
+A chord starting strictly inside the cone must reach
+$\|z\|_{\Hcal}=r_0$ in finite logarithmic time: until exit
+$\mathcal Q_a(z)'\ge(c_0/2)\mathcal Q_a(z)$, whereas the form
+is uniformly bounded on the ball. But at exit
+\[
+ \sqrt\theta r_0\le\|Mz\|\le C\|t S(b)-t S(a)\|
+            +C r_0^2+C\tau^{-1/2}r_0 .
+\]
+The upper bound follows by Taylor expansion of $tS$ and
+\eqref{sde:eq:internal-dual}, since $(t S(a))^{-1}$ is bounded.
+This contradicts~\eqref{sde:eq:internal-exit}: its error is
+$O(\tau^{-1/4}+r_0/\sqrt\tau)$ by
+\eqref{sde:eq:internal-pointwise}. Thus at every sufficiently
+late time a chord of length at most $r_0$ between two such
+trajectories must satisfy $\mathcal Q_a(z)\le0$.
+
+\emph{Uniformity of the preceding implication.}
+Group the paths by corank, integer upper bounds on the chart
+and transport estimates and reciprocal lower bounds, then by
+an integer starting time $k$ in $\tau$. The estimates used
+above are uniform on each such class after taking $k$ large.
+Indeed~\eqref{sde:eq:internal-pointwise} is an individual path test,
+and Lemma~\ref{sde:lem:internal-two} uses only the individual cell
+estimates on a common grid. The chart estimates persist on the
+specified ball, and the rank Hessian estimates are uniform by
+compactness. The form $\mathcal Q_a$ is continuous along the
+class at the chosen time and independent of the frame used
+in the missing input space, since
+$\ip{x}{\mathcal J x}=-\tr(x^2)$. Around each class member a
+strict cone about its positive plane therefore remains forbidden
+for all short chords. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sde}]
+By Proposition~\ref{sde:thm:rank}, failure selects a stationary
+component with even corank. Total collapse and a strict
+inversion have already been excluded almost surely in
+Section~\ref{sde:sec:fast}. For a best proper partial fit use
+Proposition~\ref{sde:thm:conditioned} in Lemma~\ref{sde:lem:slicing},
+then take the finite union over $q$. Thus $\Delta_t\to0$
+almost surely. Lemma~\ref{sde:lem:window} gives a bounded
+displacement and Lemma~\ref{sde:lem:mesh} transfers convergence
+to all the stated depths, inertias and training steps.
+\end{proof}

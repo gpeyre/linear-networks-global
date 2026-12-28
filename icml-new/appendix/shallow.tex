@@ -1,0 +1,118 @@
+\section{Two factors: imbalance, inertia and sampling}\label{app:shallow}
+
+This appendix compares the argument for residual products with
+a different mechanism available for two factors. Here a lower
+bound on one of the two Gram matrices suffices even if the
+predictor is singular. No part of the proof of
+Theorem~\ref{thm:main} assumes such a bound.
+
+\paragraph{Effective imbalance.}
+Consider $U\in\R^{d_u\times n}$, $V\in\R^{d_v\times n}$,
+$W=\binom UV$ and $S=VU^\top$. Assume the predictor loss
+satisfies Assumption~\ref{ass:loss} on the rectangular matrix space.
+Put $\Delta=\ell(S)-\inf\ell$, $\Sigma=WW^\top$,
+$J=\diag(I_{d_u},-I_{d_v})$ and $D=W^\top JW$. Define
+\[
+ a_\pm=\max\{x\ge0:\Sigma\mp xJ\succeq0\},\qquad
+ g(\Sigma)=a_++a_- .
+\]
+Then $UU^\top\succeq a_+I$ and $VV^\top\succeq a_-I$.
+Equivalently $a_+=[\lambda_{d_u}^\downarrow(D)]_+$,
+$a_-=[\lambda_{d_v}^\downarrow(-D)]_+$ with decreasing eigenvalues,
+positive parts and missing indices set to zero.
+Indeed for invertible $\Sigma$ write $H=\Sigma^{1/2}J\Sigma^{1/2}$.
+The admissible signed values of $x$ for $\Sigma-xJ\succeq0$
+are determined by $I-xH^{-1}\succeq0$. The nonzero spectra
+of $H$ and $D$ coincide by the $AB,BA$ identity. For singular
+$\Sigma$ use $\Sigma+\epsilon I$ and let $\epsilon$ decrease
+to zero: the feasible intervals decrease to the required interval.
+This identifies $g$ with the effective imbalance used for
+gradient flow by \citet{MinTarmounVidalMallada2021,MinVidalMallada2023}.
+
+\begin{proposition}[Inertia from an initial Gram difference]
+Let $\eta^2\ddot W+\dot W=-\nabla_W\ell(VU^\top)$ in the
+Euclidean metric, with $\dot W_0=0$ at positive inertia.
+If $c:=g(\Sigma_0)-2\eta^2\Delta_0>0$, training converges to
+a global minimizer. More precisely, let
+$y_0^2=\|U_0\|_{\op}^2+\|V_0\|_{\op}^2$,
+$H(y)=Ly^2+\sqrt{2L\Delta_0}$ and define $Y\ge y_0$ by
+\[
+ \int_{y_0}^{Y}\frac{\dd y}{\sqrt{1+3\eta^2H(y)}}
+    =\sqrt{\frac{6\Delta_0}{\kappa c}} .
+\]
+Then for $r=\eta^2H(Y)$ we have
+\[
+ \Delta_t+\tfrac12\eta^2\|\dot W_t\|_{\F}^2
+ \le\min(4,1+8r)\Delta_0\exp\left(-\frac{2\kappa c}{1+3r}t\right).
+\]
+The integral is strictly increasing and unbounded. At zero
+inertia the exponent is $2\kappa g(\Sigma_0)$.
+\end{proposition}
+\begin{proof}
+Write $E=\nabla\ell(S)$ and
+$F=\binom{E^\top V}{EU}$. The energy identity \eqref{eq:energy}
+holds in the Euclidean metric and excludes finite-time escape.
+For positive inertia the force terms in $\eta^2\ddot D+\dot D$
+cancel. With $k_\eta(s)=1-e^{-s/\eta^2}$ we obtain
+\[
+ D_t-D_0=2\eta^2\int_0^t k_\eta(t-u)\dot W_u^\top J\dot W_u\,\dd u .
+\]
+At zero inertia $D$ is constant. By the spectral formula and
+Weyl's inequality, $a_+$ decreases by at most
+$2\eta^2\int_0^t\|\dot V\|_{\F}^2$ and $a_-$ by at most
+$2\eta^2\int_0^t\|\dot U\|_{\F}^2$. Thus $g(\Sigma_t)\ge c$,
+so $\|F\|_{\F}^2\ge c\|E\|_{\F}^2\ge2\kappa c\Delta$.
+
+Put $v=\|\dot W\|_{\F}$, $y_t=y_0+\int_0^t v_u\,\dd u$.
+The first two derivatives of the product have norms at most
+$y_t$ and $1$, respectively, by Cauchy--Schwarz. Hence
+$\|F\|^2\le2Ly_t^2\Delta$ and $\|\dot F\|\le H(y_t)v$.
+Apply the length calculation of Lemma~\ref{lem:rhb-energy}
+with $r_t=\eta^2H(y_t)$ and $\tau_t=(1+3r_t)^{-1}$.
+The additional term in $\dot{\mathcal W}$ is
+$\eta^2\dot\tau_t\dot\Delta_t$. Since $\mathcal W\ge2\cE/3$
+and $\eta^2|\dot\Delta|\le\sqrt{r_t}\cE$, this gives
+\[
+ \sqrt{\frac{\kappa c}{2}}\int_0^t\sqrt{\tau_u}v_u\,\dd u
+ \le \sqrt{\Delta_0}
+    +\sqrt{\frac{3\Delta_0}{8}}\int_0^t\sqrt{r_u}(-\dot\tau_u)\,\dd u .
+\]
+The last integral is at most
+$\int_0^1\sqrt{(1-x)/(3x)}\,\dd x=\pi/(2\sqrt3)$.
+As $1+\pi/(4\sqrt2)<\sqrt3$, we get $y_t\le Y$ and
+finite length. Lemma~\ref{lem:rhb-energy} with the fixed
+bound $H(Y)$ and $q=\sqrt c$ now gives the rate.
+\end{proof}
+
+\paragraph{Sampling before choosing the inertia.}
+Let $\widetilde\Sigma$ be a reference covariance of rank $r_0$
+with positive effective imbalance. Use independent columns
+$w_i=\widetilde\Sigma^{1/2}\xi_i/\sqrt n$, where
+$\mathbb E[\xi_i\xi_i^\top]=I$ and the subgaussian norms of all
+unit projections are at most $K$. Write $b_u,b_v$ for the
+operator norms of the diagonal reference blocks, $\widetilde S$
+for the lower off-diagonal block and
+$\widetilde\Delta=\ell(\widetilde S)-\inf\ell$. For
+$\delta,\epsilon\in(0,1)$, if
+\[
+ n\ge C K^4\epsilon^{-2}(r_0+\log(2/\delta)),
+\]
+then with probability at least $1-\delta$ the proposition
+holds simultaneously for all $\eta$ satisfying
+\[
+ 2\eta^2\left(\sqrt{\widetilde\Delta}
+       +\epsilon\sqrt{L\min(d_u,d_v)b_u b_v/2}\right)^2
+ <(1-\epsilon)g(\widetilde\Sigma).
+\]
+Indeed, subgaussian covariance concentration on the reference
+range \citep[Exercise~4.7.3]{Vershynin2018} gives
+$(1-\epsilon)\widetilde\Sigma\preceq\Sigma_0
+\preceq(1+\epsilon)\widetilde\Sigma$. The lower bound controls
+both margins, and the two bounds give
+$\|S_0-\widetilde S\|_{\op}\le\epsilon\sqrt{b_ub_v}$
+by testing the relative covariance error on the two block
+subspaces. The smoothness inequality and
+$\|\nabla\ell(\widetilde S)\|_{\F}^2\le2L\widetilde\Delta$
+bound $\Delta_0$ by the square in parentheses. One may use
+this upper bound, the lower bound on $g$ and
+$y_0^2\le(1+\epsilon)(b_u+b_v)$ directly in the rate.
