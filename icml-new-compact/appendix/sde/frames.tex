@@ -1,0 +1,197 @@
+\subsection{Convergence of the rescaled propagator}\label{sde:sec:gauge}
+
+The last step is to use the cancellation on short depth cells
+without multiplying condition numbers across cells. We work
+with a single $d$-by-$d$ matrix. Rotating the input frame
+removes its off-diagonal motion at the input, so that the
+off-diagonal velocity at any depth is determined by the
+motion of the projection there. We then absorb the part of
+the diagonal velocity with zero cell integrals into a bounded
+change of frame.
+
+\subsubsection{The equation in a fixed input splitting}
+
+Use $P=P_1$, $Q=P_2$ as in Section~\ref{sde:sec:strain}, and write
+$P(s)$ for the projection at depth $s$ and logarithmic training
+time $\tau$. At the input $P(0)=\Pi_0(t)$ is orthogonal.
+Fix a late time $\tau_0$ and solve in training time
+\[
+ O'=[P'(0),P(0)]O,\qquad O(\tau_0)=I_d.
+\]
+Then $O$ is orthogonal and $O^\top P(0)O$ is constant by
+differentiation of $P(0)^2=P(0)$. By Lemma~\ref{sde:lem:uniform-planes}
+$O$ has a limit with tail $O(\tau^{-1/2+})$.
+Let $\rho_1=\rho_t$ and
+$\rho_2=(\prod_{i=q+1}^d\sigma_i(P_t))^{1/r}$ be the endpoint
+geometric means of the missing and retained singular values.
+Define
+\[
+ F_s=X_t(s)(\rho_1^{-s}P(0)+\rho_2^{-s}Q(0))O,\qquad
+ \mathrm{Ad}_F A=FAF^{-1}.
+\]
+By Proposition~\ref{sde:thm:split}, $t\rho_1\to c_*^{-1}$ and
+$\rho_2$ tends to a positive constant. This normalization is
+therefore uniformly equivalent to that in~\eqref{sde:eq:profile-limit}.
+For all $s,u$ we have the exact identities
+\begin{equation}\label{sde:eq:rescaled-intertwining}
+ F_s^{-1}P(s)F_s=O^\top P(0)O,\qquad
+ F_s F_u^{-1}=U_t(s,u)\sum_{i=1}^2\rho_i^{\,u-s}P_i(u).
+\end{equation}
+In particular $\|F_s F_u^{-1}-I_d\|=O(\tau^{-1/8})$
+within each cell of $\mathcal I(\tau)$ by~\eqref{sde:eq:strain-local};
+the extra bounded scalar factors change this estimate by only
+$O(|s-u|)$.
+
+\begin{lemma}[Rescaled velocity]\label{sde:lem:internal-eqn}
+For $t=e^\tau$,
+\begin{align}
+ F_s' F_s^{-1}
+   &=B_s+\int_0^s\mathrm{Ad}_{F_sF_u^{-1}} A_u\,\dd u,
+    \label{sde:eq:gauge-eq}\\
+ B_s&=[P'(s),P(s)],\qquad
+ A_s=\sum_{i=1}^2\bigl(\lambda_iP_i(s)-P_i(s)G(s)^\top P_i(s)\bigr),
+ \nonumber\\
+ \lambda_i&=-(\log\rho_i)'=
+       \langle G,P_i\rangle_{\Hcal}/d_i,\qquad (d_1,d_2)=(q,r).
+ \nonumber
+\end{align}
+In particular $\int_0^1\tr(P_i(s)A_s)\,\dd s=0$ for $i=1,2$.
+The letters $A_s,B_s$ denote velocity fields only in this section.
+For $\delta=1/256$ the following bound holds:
+\begin{equation}\label{sde:eq:gauge-int}
+ \int_R^{R+1}
+ \left(\|B\|_\infty+
+ \max_{I\in\mathcal I(\tau)}\int_I\|A_u\|\,\dd u+
+ \sum_{I=[x,y]\in\mathcal I(\tau)}
+        \left\|\int_I\mathrm{Ad}_{F_x F_u^{-1}} A_u\,\dd u\right\|\right)
+ \,\dd\tau=O(R^{-1-\delta}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The equation.}
+Put $V_s=F_s'F_s^{-1}$. The first identity
+in~\eqref{sde:eq:rescaled-intertwining} gives $P'=[V_s,P]$,
+so the off-diagonal part $PV_sQ+QV_sP$ equals $[P',P]$.
+For the diagonal part, differentiate the three factors of $F_s$.
+The input rotation contributes only off-diagonal terms, and so
+does $P'(0)$ in the second factor. The endpoint-volume derivative
+gives the identity for $\lambda_i$
+as in Lemma~\ref{sde:lem:split-scalar}; normalization contributes
+$s\sum_i\lambda_iP_i(s)$. The contribution from $X_t$ is
+\[
+ \partial_\tau X_t(s)X_t(s)^{-1}
+       =-\int_0^s\mathrm{Ad}_{U_t(s,u)}G(u)^\top\,\dd u .
+\]
+Taking diagonal blocks projects the integrand at $u$ since the
+spaces intertwine. On these blocks the scalar weights in
+\eqref{sde:eq:rescaled-intertwining} cancel. This proves~\eqref{sde:eq:gauge-eq}.
+
+\emph{Centering the angular strain.}
+The term $B$ satisfies~\eqref{sde:eq:gauge-int} by
+Lemma~\ref{sde:lem:uniform-planes}. For $A$ use
+$P_iP_i^\top P_i=P_i+DD^\top P_i$ and
+$\|P\|_2^2=q+I_\tau$, $\langle P,Q\rangle_{\Hcal}=-I_\tau$.
+Substituting~\eqref{sde:eq:strain-decomp} gives exactly
+\begin{equation}\label{sde:eq:gauge-square}
+ A=(\gamma-\beta)\left(\frac{I_\tau}{q}P-
+       \frac{I_\tau}{r}Q-DD^\top(P-Q)\right)+E,\qquad
+ \|E\|_1\le C_0(\|H\|_2+\|J\|_2+\|D\|_\infty\|C\|_2).
+\end{equation}
+For the cross error use $P_iCP_i=0$ and replace $P_i$ by
+$P_i^\top$ at cost $O(\|D\|\|C\|)$, also in the scalar traces.
+The error is integrable by Proposition~\ref{sde:prop:tracefree}
+and Lemma~\ref{sde:lem:strain-first}. Since
+$\|P-L_\tau\|_\infty=O(\tau^{-1/2+})$ and
+$[\gamma-1]_R+[\beta]_R=O(R^{-1+})$, we obtain
+\[
+ A=(Z_\tau^0-DD^\top)(P-Q)+E_1,\qquad
+ \int_R^{R+1}\|E_1\|_1\,\dd\tau=O(R^{-1-\delta}).
+\]
+Here $Z_\tau^0$ is the block-scalar matrix in~\eqref{sde:eq:iso}.
+The mean scalar part has disappeared through the exact volume
+normalization, without computing its asymptotic coefficients.
+
+\emph{Cell bounds.}
+The displayed leading term has supremum $O(\tau^{-1+})$
+and depth $L^1$ norm $O(1/\tau)$. Its absolute integral
+on a single cell is $O(\tau^{-1-3/4+})$.
+For the sum in~\eqref{sde:eq:gauge-int}, replace each conjugation
+by the identity and freeze $P-Q$ at the left endpoint.
+Both changes together cost $O(\tau^{-1-1/8})$ after summing
+over cells by~\eqref{sde:eq:strain-local} and~\eqref{sde:eq:rescaled-intertwining}.
+The sum of the remaining norms is at most
+$C_0\|E_\tau(DD^\top-Z_\tau^0)\|_1$, bounded by
+$C_0\tau^{-1-1/128}$ by Lemma~\ref{sde:lem:iso}. All conjugations
+of the error $E_1$ here are within a single cell. This proves
+\eqref{sde:eq:gauge-int} without any global bound on $F_s$ or its
+inverse.
+\end{proof}
+
+\subsubsection{Removing the oscillatory part}
+
+\begin{proof}[Proof of Proposition~\ref{sde:thm:bounded}]
+For a cell $I=[x,y]$ define
+\[
+ \bar A_s=\mathrm{Ad}_{F_s F_x^{-1}}
+       \left(\frac1{|I|}\int_I\mathrm{Ad}_{F_x F_u^{-1}} A_u\,\dd u\right),
+ \qquad
+ M_s=\int_x^s\mathrm{Ad}_{F_s F_u^{-1}}(A_u-\bar A_u)\,\dd u .
+\]
+Then $M_s$ vanishes at both ends of each cell.
+By~\eqref{sde:eq:gauge-int} and bounded within-cell conjugation,
+\[
+ \int_R^\infty
+      \big(\|\bar A\|_1+\|B+M\|_\infty\big)\,\dd\tau=O(R^{-\delta}) .
+\]
+Indeed $\|\bar A\|_1$ is controlled by the sum in that equation,
+and $\|M\|_\infty$ by its middle term times a constant.
+In~\eqref{sde:eq:gauge-eq} all preceding full cells give zero
+for $A-\bar A$, since transport through their right endpoint
+factors out of the zero integral. This is an exact cancellation,
+independent of the conditioning over longer intervals. Thus
+\[
+ F_s' F_s^{-1}=B_s+M_s+\int_0^s
+                      \mathrm{Ad}_{F_s F_u^{-1}}\bar A_u\,\dd u .
+\]
+
+Solve $C_s'=-C_s(B_s+M_s)$ in training time with identity
+initial data at $\tau_0$. Both $C_s$ and $C_s^{-1}$ are
+bounded uniformly by Gronwall. Set $F_s^0=F_s(\tau_0)$ and
+$b_s=\mathrm{Ad}_{(F_s^0)^{-1}C_s}\bar A_s$.
+Then $b$ is integrable in time and depth, since the initial
+path and its inverse are bounded. The variation formula~\eqref{sde:eq:D}
+for the depth equation gives
+\[
+ C_sF_s=F_s^0Z_s,\qquad
+ \partial_s Z_s=\left(\int_{\tau_0}^{\tau}
+                           b_s(z)\,\dd z\right)Z_s,\qquad Z_0=I_d .
+\]
+Indeed $Z_s$ and $(F_s^0)^{-1}C_sF_s$ both start at $I_d$ and
+satisfy $Y_s'=Y_s\int_0^sY_u^{-1}b_uY_u\,\dd u$.
+For the now fixed coefficient $b$, this equation is locally
+Lipschitz on continuous invertible paths, with integrable
+Lipschitz factor on bounded sets with bounded inverse.
+These identities hold in integral form across partition changes.
+The depth equation bounds $Z_s^{\pm1}$ by
+$\exp(\int_{\tau_0}^\infty\|b\|_1\,\dd\tau)$.
+Returning to the equation for $F_s$ now gives
+$\int_R^\infty\sup_s\|F_s'\|\,\dd\tau=O(R^{-\delta})$,
+since the preceding argument bounds $F_s$ and $F_s^{-1}$
+uniformly. In particular $F$ has a uniform limit with bounded
+inverse. To return to the stated normalization, use
+\[
+ X_t(s)(Q(0)+t^sP(0))
+   =F_sO^\top\bigl(\rho_2^sQ(0)+(t\rho_1)^sP(0)\bigr).
+\]
+The extra factor and its inverse converge uniformly: the plane
+and rotation have error $O(\tau^{-1/2+})$, $t\rho_1$ has error
+$O(\tau^{-1})$, and $\rho_2$ has error $t^{-1+o(1)}$ by distance
+to the best-fit component. Thus~\eqref{sde:eq:profile-limit} follows.
+On either initial space the
+rescaling is a scalar, so both internal condition numbers
+are bounded. At $s=1$, $P_t$ tends to
+$X_*(1)(I_d-\Pi_0^\infty)$. This is a best fit with kernel
+$\operatorname{ran}\Pi_0^\infty$, hence equals
+$T(I_d-\Pi_0^\infty)$. This proves Proposition~\ref{sde:thm:bounded}.
+\end{proof}

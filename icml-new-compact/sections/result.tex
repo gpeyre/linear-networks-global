@@ -1,0 +1,246 @@
+\section{Model and Main Results}\label{sec:model}
+
+We first vary the target at zero weights. For a fixed target
+we scale the initial weights so that the limiting predictor
+remains both random and invertible.
+
+\subsection{Depth and Training Time}
+
+We use $s\in[0,1]$ for depth, $t\ge0$ for training time,
+and $\|\cdot\|_{\F}$ for the Frobenius norm. We take
+$d\ge2$ and $T\in\GL^+(d)$, the set of real $d\times d$
+matrices with positive determinant.
+
+\paragraph{One metric for all depths.}
+The trainable weights are square matrices $A_k$. A network
+of depth $N$ maps $x_0$ to $x_N$ by
+\[
+ x_k=x_{k-1}+\tfrac1N A_k x_{k-1},\qquad 1\le k\le N .
+\]
+Its predictor is $\Phi_N(A)=U_N\cdots U_1$ with
+$U_k=I_d+A_k/N$. We view $A$ as a step function equal to $A_k$
+on $((k-1)/N,k/N]$. For a square-integrable depth profile
+the infinite-depth predictor is
+\begin{equation}\label{eq:model}
+ \Phi(A)=X_A(1),\qquad X_A'=A X_A,\quad X_A(0)=I_d .
+\end{equation}
+The determinant condition is exact for this model:
+Liouville's formula gives $\det\Phi(A)=\exp(\int_0^1\tr A)>0$,
+and any smooth path $X$ of invertible matrices from $I_d$
+to $T$ yields the control $A=X'X^{-1}$. Such a path exists
+for every $T$ of positive determinant.
+
+Set $\Phi_\infty=\Phi$ in the ODE case and $1/\infty=0$.
+We use $\Hcal=L^2([0,1];\R^{d\times d})$ with
+$\|A\|_{\Hcal}^2=\int_0^1\|A(s)\|_{\F}^2\,\dd s$.
+For step functions this is the average squared layer norm.
+The gradient is $N$ times the Euclidean gradient in the
+$A_k$, making the initial predictor speed at zero weights
+independent of depth under gradient flow.
+
+\paragraph{From momentum updates to the flow.}
+Let $\mathcal L_N(A):=\|\Phi_N(A)-T\|_{\F}^2/2$ and
+$F_N:=\nabla_{\Hcal}\mathcal L_N$. With training step $h>0$
+and parameter $\eta\ge0$, gradient descent with momentum reads
+\begin{equation}\label{eq:iteration}
+ \begin{aligned}
+ A^{j+1}&=A^j+\mu(A^j-A^{j-1})-\alpha F_N(A^j),\\
+ \mu&=\frac{\eta^2}{\eta^2+h},\qquad
+ \alpha=\frac{h^2}{\eta^2+h}.
+ \end{aligned}
+\end{equation}
+Indeed, writing $V^j=(A^j-A^{j-1})/h$ gives
+$\eta^2(V^{j+1}-V^j)/h+V^{j+1}=-F_N(A^j)$.
+At times $t=jh$, the continuous limit as $h\downarrow0$
+at fixed $\eta$ is the heavy-ball equation
+\begin{equation}\label{eq:training}
+ \eta^2\ddot A_t+\dot A_t=-F_N(A_t).
+\end{equation}
+At $\eta=0$ these are gradient descent with step $h$
+and gradient flow, respectively. For $\eta>0$ we take
+$\dot A_0=0$ for simplicity ($A^{-1}=A^0$ in the iteration).
+
+Write $A_t^{(N,\eta)}$, $P_t^{(N,\eta)}$ and $\Delta_t^{(N,\eta)}$
+for the weights, predictor and loss. At every depth and inertia,
+suppressing these superscripts, the energy satisfies
+\begin{equation}\label{eq:energy}
+ \cE_t:=\Delta_t+\tfrac12\eta^2\|\dot A_t\|_{\Hcal}^2,
+ \qquad\dot\cE_t=-\|\dot A_t\|_{\Hcal}^2 .
+\end{equation}
+In particular $\|A_t-A_0\|_{\Hcal}\le\sqrt{t\Delta_0}$.
+Local Lipschitz continuity of the force then gives global
+existence (Appendix~\ref{app:rhb}). Without superscripts we
+mean the \emph{reference flow}: gradient flow for the limiting
+model, $(N,\eta)=(\infty,0)$.
+
+\paragraph{A common conclusion.}
+Each theorem couples all depths through one draw. We say that
+\emph{uniform convergence with depth error $\delta_N$} holds
+if there exist $N_0,C<\infty$ and $\eta_0,\lambda>0$ such that for every
+$N\ge N_0$, including $\infty$, and $0\le\eta\le\eta_0$,
+the change in weights from initialization converges in $\Hcal$
+to an exact fit of $T$, and for all $t\ge0$,
+\begin{align}
+ \Delta_t^{(N,\eta)}
+ &\le (1+C\eta^2)\Delta_0^{(N,\eta)}e^{-\lambda t},
+ \label{eq:main-rate}\\
+ \|P_t^{(N,\eta)}-P_t\|_{\F}
+ &\le C(\delta_N+\eta^2)e^{-\lambda t/2}.
+ \label{eq:main-error}
+\end{align}
+Here $\delta_\infty=0$ and the constants may depend on the draw.
+For $\eta>0$, starting at zero velocity gives $\dot\Delta_0=0$,
+precluding a unit prefactor when $\Delta_0>0$.
+
+\subsection{Zero Weights and a Random Target}\label{sec:target-law}
+
+\paragraph{A failure at zero initialization.}
+For $T=-I_2$, the constant
+profile $\pi J$ realizes $T$, where
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Yet from $A_0=0$ the reference flow stays in the family
+$A_t(s)=a_t I_2$. Indeed, \eqref{eq:training} reduces to
+\[
+ \dot a_t=-e^{a_t}(e^{a_t}+1),\qquad P_t=e^{a_t}I_2.
+\]
+Thus $a_t\to-\infty$ and $\Delta_t\to1$.
+Appendix~\ref{app:half-turn} treats finite depth and momentum.
+
+The example is exceptional in the plane. In higher dimensions
+we quantify the orientation of the target relative to the
+initial predictor $I_d$. Write $0<\beta_1\le\cdots\le\beta_d$
+for the singular values of $T$, and set
+\begin{equation}\label{eq:deficit}
+ b(T):=\tfrac12\bigg(\sum_{i=1}^d\beta_i-\tr T\bigg).
+\end{equation}
+This is half the deficit of $\langle I_d,T\rangle_{\F}$
+from the maximum pairing with a rotation.
+
+\begin{theorem}[Random target]\label{thm:target}
+Set $A_0=0$ at every depth and draw $T$ from a law with
+a density on $\GL^+(d)$. Uniform convergence with depth
+error $\delta_N=N^{-1}$ holds almost surely in dimension
+two and, for $d\ge3$, almost surely on the event
+\begin{equation}\label{eq:target-region}
+ b(T)<\beta_1+\beta_3 .
+\end{equation}
+\end{theorem}
+
+In the plane the reference flow fails exactly for symmetric
+negative definite targets. For $d\ge3$ the unrestricted
+statement is open. Condition~\eqref{eq:target-region} allows
+arbitrarily large initial loss: $b(T)=0$ for every symmetric
+positive definite target.
+
+\subsection{Smooth Initialization: ODE Limit}\label{sec:initialization}
+
+Fix any target, including the half-turn. At scale $1/N$,
+the sum of the residuals approximates the integral of a
+single smooth random profile. For the law below this is the
+only power yielding a random invertible limit for the product
+(Appendix~\ref{app:scaling}).
+
+\paragraph{One draw for all networks.}
+Fix any $C^1$ matrix profile $\bar A$ and any $\varepsilon>0$.
+Let the entries of all $Z_j\in\R^{d\times d}$ be independent
+standard Gaussians. Draw
+\begin{equation}\label{eq:series}
+ A_0(s)=\bar A(s)+\varepsilon\sum_{j=0}^{\infty}
+             2^{-j} Z_j\cos(j\pi s).
+\end{equation}
+The noise has full support in $\Hcal$. Use $A_0$ for the ODE
+and its cell averages at finite depth:
+\begin{equation}\label{node:eq:averages}
+ A_{0,k}^{(N)}=N\int_{(k-1)/N}^{k/N} A_0(s)\,\dd s .
+\end{equation}
+Alternatively, use only $O(\log N)$ Gaussian matrices by
+truncating after mode $J_N$ and sampling at midpoints:
+\begin{equation}\label{eq:finite-sampling}
+ A_{0,k}^{(N)}=A_0^{[J_N]}\big((k-\tfrac12)/N\big),
+ \qquad J_N=\lceil 2\log_2 N\rceil .
+\end{equation}
+Both rules reuse the same $Z_j$ across depths. The initial
+layers are correlated, but the weights are untied.
+
+\begin{theorem}[Smooth Gaussian initialization]\label{thm:main}
+Fix $T\in\GL^+(d)$, a $C^1$ profile $\bar A$ and $\varepsilon>0$.
+Under \eqref{eq:series}, uniform convergence with depth error
+$\delta_N=N^{-1}$ holds almost surely for both sampling
+rules \eqref{node:eq:averages} and~\eqref{eq:finite-sampling}.
+\end{theorem}
+
+\begin{remark*}[Other Gaussian covariances]
+Cell averaging works for any Gaussian law on $\Hcal$ with
+injective covariance if, for $d\ge3$, the symmetric trace-free
+part of $A_0$ has bounded variation almost surely. A $C^1$
+mean and a $C^2$ covariance kernel suffice for regularity
+(Appendix~\ref{app:covariances}).
+\end{remark*}
+
+\subsection{Independent Initialization: SDE Limit}\label{sec:sde-law}
+
+For centered i.i.d.\ Gaussian residuals of scale $N^{-\gamma}$,
+the variances add to order $N^{1-2\gamma}$. In probability,
+the initial product tends to $I_d$ for $\gamma>1/2$ and its
+determinant tends to zero for $0<\gamma<1/2$
+(Appendix~\ref{app:scaling}). Only $\gamma=1/2$ retains a
+random invertible limit.
+
+\paragraph{One draw for all networks.}
+Let $B$ be a matrix of independent standard Brownian motions,
+$c=\sigma/\sqrt d$ with $\sigma>0$, and $s_k=k/N$. Set
+\begin{equation}\label{sde:eq:grid}
+ A_{0,k}^{(N)}=Nc\big(B(s_k)-B(s_{k-1})\big).
+\end{equation}
+At each $N$ the entries are independent Gaussians of variance
+$Nc^2$. In coordinates $W_k=A_k/\sqrt N$ the factors are
+$I_d+W_k/\sqrt N$ and the metric is Euclidean. Since $A_0$
+has no $\Hcal$ limit, we write \eqref{eq:training} for the
+displacement $a_t=A_t-A_0$ starting at zero.
+
+\paragraph{The limiting predictor.}
+The untrained product converges to the It\^o diffusion
+$\dd Z=c\,\dd B\,Z$, $Z(0)=I_d$. Formally the trained model
+is $\dd X=aX\,\dd s+c\,\dd B\,X$. Training uses the entire
+fixed path, so $a$ need not be adapted. We define the
+predictor pathwise for $a\in\Hcal$ by factoring out $Z$:
+\begin{equation}\label{sde:eq:model}
+ \begin{aligned}
+ X_a(s)&=Z(s)Y_a(s),\qquad \Phi_Z(a)=X_a(1),\\
+ Y_a'&=Z^{-1}aZ\,Y_a,\qquad Y_a(0)=I_d .
+ \end{aligned}
+\end{equation}
+Here $\Phi_\infty=\Phi_Z$ and $P_t$ denotes the predictor
+of gradient flow for $\|\Phi_Z(a)-T\|_{\F}^2/2$ from $a_0=0$.
+
+\begin{theorem}[Independent Gaussian layers]\label{thm:sde}
+Fix $T\in\GL^+(d)$, $\sigma>0$ and $0<\theta<1/2$.
+Under \eqref{sde:eq:grid}, uniform convergence with depth
+error $\delta_N=N^{-\theta}$ holds almost surely.
+\end{theorem}
+
+Here $\theta$ measures approximation error; the initialization
+scale stays $N^{-1/2}$. At $t=0$ the predictor error is
+$O(N^{-1/2})$ in root mean square, yet almost surely
+$\sqrt N\|P_0^{(N,0)}-P_0\|_{\F}$ is unbounded along dyadic
+depths (Lemma~\ref{sde:lem:sharp}). Thus even $\theta=1/2$
+is impossible with one constant for all depths.
+
+\begin{remark}[Initial velocities and discrete training]
+For $\eta>0$ uniformly bounded initial velocities add a term
+of order $\eta^2\|\dot A_0^{(N,\eta)}\|_{\Hcal}$ to the prefactor
+in the square root of \eqref{eq:main-rate}. For
+\eqref{eq:iteration} started from rest, both bounds hold at
+$t=jh$ with $\eta^2$ replaced by $\eta^2+h$, the relaxation
+time $h/(1-\mu)$ of the velocity. A single sufficiently small
+step works across all admissible depths and inertias after
+adjusting the thresholds (Appendix~\ref{app:steps}).
+\end{remark}
+
+\paragraph{Organization of the proofs.}
+Section~\ref{sec:reduction} transfers convergence of the
+reference flow to finite depth and small inertia.
+Section~\ref{sec:collapse} classifies failures of the ODE
+reference flow. Sections~\ref{sec:target-proof}--\ref{sec:sde}
+prove the three theorems in order. The SDE proof reuses the
+transfer argument but needs a different analysis of failure.

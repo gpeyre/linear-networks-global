@@ -1,0 +1,61 @@
+\section{Exceptional sets and Gaussian slicing}\label{node:sec:guide}
+\label{node:sec:slicing}
+
+In the proofs below, exceptional trajectories will be confined
+locally to graphs of positive codimension. To show that such
+graphs have probability zero, we condition on all but finitely
+many directions and use absolute continuity in the remaining
+ones. For a law on a separable Hilbert space $\mathscr X$ we
+use the following assumption:
+\begin{equation}\label{node:eq:slice-law}
+ \begin{gathered}
+ V_1\subset V_2\subset\cdots\text{ are finite dimensional},
+ \qquad \overline{\bigcup_n V_n}=\mathscr X,\\
+ \operatorname{Law}(\pi_{V_n}A_0\mid\pi_{V_n^\perp}A_0)
+ \ll \text{Lebesgue measure on } V_n
+ \quad\text{almost surely for each } n .
+ \end{gathered}
+\end{equation}
+Here the $V_n$ are deterministic and $\pi$ denotes orthogonal
+projection. For a full-support Gaussian use the first $n$
+covariance eigenvectors. Independent coefficients with densities
+in any orthonormal basis also work, provided the series converges
+in $\mathscr X$. Full support is not required in the latter example.
+
+\begin{lemma}[Transverse graphs are null]\label{node:lem:gaussian-cone}
+Let $\mathscr U\ne\{0\}$ be finite dimensional, $\mathscr Z$ a
+separable Hilbert space, and $\Gamma\subset\mathscr U\oplus\mathscr Z$
+a set satisfying
+\begin{equation}\label{node:eq:cone-exclusion}
+ \norm{u_1-u_2}\le\norm{z_1-z_2}
+ \quad\text{for all }(u_i,z_i)\in\Gamma.
+\end{equation}
+Let $\Psi:\mathcal O\to\mathscr U\oplus\mathscr Z$ be $C^1$ on an
+open subset of $\mathscr X$. Suppose that at every
+$x\in\Psi^{-1}(\Gamma)$ some $h\in\mathscr X$ satisfies
+\begin{equation}\label{node:eq:cone-transversality}
+ \norm{\pi_{\mathscr U}D\Psi(x)h}>
+ \norm{\pi_{\mathscr Z}D\Psi(x)h}.
+\end{equation}
+Then $\Psi^{-1}(\Gamma)$ has zero outer measure for every law
+satisfying \eqref{node:eq:slice-law}. This includes positive finite-codimension
+$C^1$ submanifolds and local diffeomorphic preimages of Lipschitz
+graphs, after rescaling the $z$ coordinate if necessary.
+\end{lemma}
+\begin{proof}
+By density and strictness, choose $h\in V_n$ for some $n$.
+On a small ball about $x$, $D\Psi(y)h$ stays in a convex ball
+contained in the strict cone $\{\norm u>\norm z\}$.
+Integrating on any line parallel to $h$ shows that the image
+of a nonzero chord lies in this cone. Thus each line meets
+$\Psi^{-1}(\overline\Gamma)$ in the ball at most once, since
+\eqref{node:eq:cone-exclusion} passes to the closure.
+Each affine $V_n$-slice of this Borel set is Lebesgue-null by
+Fubini. Apply \eqref{node:eq:slice-law} and take a countable subcover
+by separability. For submersions the strict direction exists
+by lifting $(u,0)$ with $u\ne0$.
+\end{proof}
+
+This is a local form of the finite-codimension slicing principle
+of~\citet{Zajicek}. In particular the image of the initialization
+law under a nonlinear state map need not have a density.

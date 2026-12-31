@@ -1,0 +1,169 @@
+\section{Total collapse for squared loss}\label{node:sec:collapse}
+
+This argument applies to every fixed continuous reference
+$\mathcal Z$ from Appendix~\ref{app:reference}, including the ODE
+$\mathcal Z=I_d$. Write $A$ for its trainable control and
+$\Phi=\Phi_{\mathcal Z}$ for its endpoint map.
+Write $a_{\rm top}=\|T\|_{\F}^2/2$ and $c=(\det T)^{1/d}$.
+Separate volume from shape by
+\begin{equation}\label{node:eq:volume-split}
+ r=(\det P)^{1/d},\qquad B=A-(\log r)I_d,\qquad
+ Z=\Phi(B)=P/r,\qquad \det Z=1.
+\end{equation}
+Thus $B$ lies in the affine hyperplane
+$\mathscr B:=\{B:\int\tr B=-\log\det\mathcal Z(1)\}$.
+Let $\mathsf P_0$ project onto its tangent space
+$\Hcal_0=\{H:\int\tr H=0\}$ and use the clock
+$\dd\tau=r\,\dd t$. Scalar matrices commute with the propagators,
+so $\Gcal_A=r\Gcal_B$ and the trace identity gives
+\begin{equation}\label{node:eq:volume-flow}
+ r'=-\frac r d\langle Z,rZ-T\rangle,\qquad
+ B'=-\mathsf P_0\Gcal_B(rZ-T).
+\end{equation}
+Primes denote $\tau$-derivatives. This smooth field extends across
+$r=0$, where $B'=\nabla_{\Hcal_0}\psi(B)$ for
+$\psi(B)=\langle T,\Phi(B)\rangle$.
+
+\begin{theorem}[Rigidity at the top loss level]
+\label{node:thm:total-collapse-rigidity}
+If $A_0\in\Hcal$ and $\Delta_\infty=a_{\rm top}$, then $d$ is even,
+$\tau\to\infty$, and for some $B_\infty\in\mathscr B$,
+\begin{equation}\label{node:eq:collapse-profile}
+ B_t\to B_\infty,\quad \Phi(B_\infty)=-cT^{-\top},\quad
+ t r_t\to c^{-1},\quad tP_t\to-T^{-\top},\quad
+ t(\Delta_t-a_{\rm top})\to d.
+\end{equation}
+The convergence of $B$ is strong and exponential in $\tau$.
+\end{theorem}
+\begin{proof}
+\emph{A decreasing normalized gap.}
+Set $u=\Delta-a_{\rm top}>0$, $\delta=\|P\|_{\F}^2/2$ and
+$v=\|\dot A\|_{\Hcal}$. Since $\langle P,P-T\rangle=u+\delta$,
+$d\,\partial_t\log r=-u-\delta<0$.
+Proposition~\ref{sde:thm:rank} gives $P_t\to0$ at this loss
+level, so $r\downarrow0$.
+For $F=u/r$, $Y=\dot A+(u/d)I_d$ and $D=\|Y\|_{\Hcal}^2/r^2$,
+completing the square gives
+\begin{equation}\label{node:eq:normalized-dissipation}
+ \partial_t\log F=-\frac{\|Y\|_{\Hcal}^2}{u}-\frac{\delta}{d},
+ \qquad F'=-D-\frac{F r}{2d}\|Z\|_{\F}^2,
+ \qquad \|B'\|_{\Hcal}^2\le D.
+\end{equation}
+Hence $F$ decreases to a finite nonnegative limit and $\int D\,\dd\tau<\infty$.
+If $\tau$ had a finite endpoint, Cauchy--Schwarz would bound $B$
+and hence $Z$. Then $(\log r)'=-(F+r\|Z\|_{\F}^2/2)/d$ would
+be bounded, contradicting $r\to0$. Thus $\tau\to\infty$ and
+$J:=1+\|B\|_{\Hcal}^2=O(1+\tau)$.
+
+\emph{The determinant fixes the limiting shape.}
+On the compact endpoint band $a_{\rm top}\le\ell(P)\le\Delta_0$,
+the residual $N(P)$ vanishes only at zero. Since $T$ is invertible,
+$N(P)\ge c_1\|P\|_{\F}$ near zero. Compactness therefore gives
+\begin{equation}\label{node:eq:gram-endpoint}
+ \|P\|_{\F}\le C N(P)\le C(1+\|A\|_{\Hcal})v.
+\end{equation}
+Apply the endpoint windows~\eqref{sde:eq:endpoint-window} first
+to $\Gcal_A(P-T)$ for the last inequality, then to the shifted
+field $-Y/r=\Gcal_B(P-T)-(F/d)I_d$. Its endpoint values give
+\begin{equation}\label{node:eq:shape-window}
+ \begin{split}
+ &\|Z^\top(P-T)-(F/d)I_d\|_{\F}^2
+ +\|(P-T)Z^\top-(F/d)I_d\|_{\F}^2\le CJD,\\
+ &\|Z\|_{\F}^2\le C(1+JD).
+ \end{split}
+\end{equation}
+The second line follows by dividing the first inequality in
+\eqref{node:eq:gram-endpoint} by $r$ and using the first line
+and boundedness of $F$.
+Since $D$ is integrable and $J=O(1+\tau)$, choose $\tau_j\to\infty$
+with $JD\to0$. Then $Z$ is bounded, $P=rZ\to0$ and
+$-Z^\top T\to(F_\infty/d)I_d$. Taking determinants forces
+$(F_\infty/d)^d=(-1)^d\det T$. Thus $d$ is even,
+$F_\infty=dc>0$, and $Z\to-cT^{-\top}$ along this sequence.
+Strict decrease gives $F>dc$ at finite times.
+
+\emph{Finite length from the same dissipation.}
+We claim that $h:=F-dc$ satisfies, on the tail,
+\begin{equation}\label{node:eq:gram-shape-height}
+ 0<h\le CJ(-h'),\qquad -h'\ge\|B'\|_{\Hcal}^2.
+\end{equation}
+For $JD\le1$, $Z$ is bounded. Set $M=-Z^\top T$ and
+$m=\tr M/d=(F-r\|Z\|_{\F}^2/2)/d$. By \eqref{node:eq:shape-window},
+$\|M-mI_d\|_{\F}\le C(\sqrt{JD}+r)$. The linear term in the
+determinant expansion at $mI_d$ vanishes by tracelessness, so
+$|c^d-m^d|\le C(JD+r^2)$. Since $m\to c>0$ uniformly in this
+case, $h\le C(JD+r)$. For $JD>1$ boundedness of $h$ gives
+the same estimate. Finally $\det Z=1$ implies $\|Z\|_{\F}^2\ge d$;
+\eqref{node:eq:normalized-dissipation} therefore bounds both $D$
+and $r$ by a constant times $-h'$, proving the claim.
+Writing $D_h=-h'$, the claim gives
+$-(\sqrt h)'=D_h/(2\sqrt h)\ge
+c_2\|B'\|_{\Hcal}/\sqrt{1+\|B\|_{\Hcal}^2}
+\ge c_2(\arsinh\|B\|_{\Hcal})'$ almost everywhere.
+Integration bounds $B$, so $D_h\ge c_3h$ and
+$\int_\tau^\infty\|B'\|_{\Hcal}\,\dd v\le C\sqrt{h(\tau)}$.
+Thus $B$ converges strongly and exponentially; the subsequence
+identifies its endpoint. Now
+$\partial_t(1/r)=(F+r\|Z\|_{\F}^2/2)/d\to c$;
+using $P=rZ$ and $u=rF$ proves all the limits.
+\end{proof}
+
+\begin{theorem}[The total-collapse basin is null]
+\label{node:thm:gaussian-collapse}
+The initial controls with $\Delta_\infty=a_{\rm top}$ are covered
+by countably many local diffeomorphic preimages of Lipschitz graphs
+of positive finite codimension. They are null under
+\eqref{node:eq:slice-law}, and do not exist in odd dimension.
+\end{theorem}
+\begin{proof}
+At a limiting shape $B_\infty$, the map
+$\Phi:\mathscr B\to\mathrm{SL}(d)$ is a submersion: for tangent $W$
+at $Z=\Phi(B)$, the field $Q_B^{-1}WX_B^{-1}$ has zero trace
+and maps to $W$ under $D\Phi(B)$. In coordinates $Z=-cT^{-\top}e^K$,
+$\tr K=0$,
+\begin{equation}\label{node:eq:boundary-hessian}
+ \langle T,Z\rangle=-c\tr(e^K)
+ =-dc-\tfrac c2\tr(K^2)+O(\|K\|_{\F}^3).
+\end{equation}
+For symmetric trace-free $S$ and skew $K_0$,
+$\tr((S+K_0)^2)=\|S\|_{\F}^2-\|K_0\|_{\F}^2$.
+Thus the finite-rank self-adjoint Hessian
+$H=\nabla^2_{\Hcal_0}\psi(B_\infty)$ has
+$p=d(d-1)/2>0$ positive eigenvalues and kernel $\ker D\Phi(B_\infty)$.
+
+Use $w=Mr$, with $M$ a large constant, and $b=B-B_\infty$.
+Near $(0,0)$ the smooth field~\eqref{node:eq:volume-flow} is
+\[
+ (w',b')=(-cw,Hb)+R(w,b),\qquad
+ \operatorname{Lip}(R)\le C/M+o(1)
+\]
+as the ball shrinks. Indeed the derivative from $r$ into $B'$
+costs $O(M^{-1})$, and all other remainder derivatives vanish
+at the origin. Split the principal operator into its positive,
+negative and zero spectral spaces, with coordinates $(x_+,x_-,z)$.
+Let $m>0$ be its smallest nonzero absolute eigenvalue, and choose
+$M$ and the ball so that $\operatorname{Lip}(R)\le m/8$.
+For a difference of two trapped solutions put
+$V=\|x_+\|^2-\|x_-\|^2-\|z\|^2$. Whenever $V\ge0$,
+\[
+ V'/2\ge m\|(x_+,x_-)\|^2
+             -(m/8)\|(x_+,x_-,z)\|^2
+ \ge \tfrac m2\|(x_+,x_-)\|^2.
+\]
+Positive $V$ would grow exponentially, contradicting the bounded
+ball. Hence the trapped set satisfies $V\le0$ for every chord:
+it is a $1$-Lipschitz graph of $x_+$ over a subset of $(x_-,z)$.
+
+By separability, countably many smaller balls cover the limiting
+fibre. Every convergent trajectory remains in one corresponding
+trapping ball after some integer training time. The finite-time
+flow maps are local $C^1$ diffeomorphisms, as is $A\mapsto(Mr,B)$
+for $r>0$. Their graph preimages are null by
+Lemma~\ref{node:lem:gaussian-cone}. Take the countable union.
+\end{proof}
+
+For subsequent partial-collapse estimates define
+\begin{equation}\label{node:eq:log-volume-scale}
+ \Lambda=\max\{1,\|T\|_{\op}+\sqrt{2\Delta_0}\},\qquad
+ m_t=1+\log\frac{\Lambda^d}{\det P_t}\ge1.
+\end{equation}

@@ -1,0 +1,306 @@
+\subsection{Averaging the angular strain}\label{sde:sec:iso}
+
+The symmetric part of the conservation law gives a pair of scalar
+filters in a fixed splitting on each averaging cell.
+In the following formulas $c=\sigma/\sqrt d$ is the diffusion
+coefficient, $W=\mathrm{sym}\,B$ is the symmetric part of the
+original matrix Brownian motion, and $L_\tau(s)$ is the
+orthogonal projector onto $\operatorname{ran}P(s)$.
+Define the symmetric Gaussian field
+\[
+ \Xi_\tau(s)=c\int_0^1\operatorname{sgn}(s-u)
+                e^{-\tau|s-u|}\,\mathrm dW(u).
+\]
+Its kernel is deterministic. We use the version obtained by
+ordinary integration by parts on either side of $s$.
+
+For $2^n\le\tau<2^{n+1}$ partition depth into
+$2^{\lfloor3n/4\rfloor}$ equal intervals, denoting this
+partition by $\mathcal I(\tau)$. A cell has length comparable
+to $\tau^{-3/4}$;~\eqref{sde:eq:strain-local} applies there,
+if necessary splitting it into a bounded number of pieces.
+Let $E_\tau$ denote averaging on these cells.
+
+\begin{lemma}[Local isotropy of the square]\label{sde:lem:iso}
+Almost surely, with
+\[
+ Z_\tau^0=\frac{I_\tau}{q}L_\tau+
+                  \frac{I_\tau}{r}(I_d-L_\tau),
+\]
+we have
+\begin{equation}\label{sde:eq:iso}
+ \|E_\tau(DD^\top-Z_\tau^0)\|_2
+       \le C\tau^{-1-1/128}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{One small matrix.}
+Write $\mathsf B_\tau=S+K$ in symmetric and skew parts, and set
+$\mathsf Y=P+S/\tau$. By~\eqref{sde:eq:learned-projector}
+and~\eqref{sde:eq:first-gain},
+\[
+ \|\mathsf Y\|_\infty+\|D\|_\infty+\|K/\tau\|_\infty
+                  =O(\tau^{-1/2+})=: \eta_\tau,\qquad
+ \mathsf Y-\mathsf Y^\top=D.
+\]
+Put $V=\mathrm{skew}\,B$ and
+\[
+ \dd\xi=c\circ\dd W+\mathrm{sym}(a_1)\,\dd s,\qquad
+ \dd\omega=c\circ\dd V+(K+\mathrm{skew}(a_1))\,\dd s .
+\]
+The conservation identity of Lemma~\ref{sde:lem:split-cell} gives
+$\dd S=[\dd\omega,S]-[\dd\xi,K]$. Adding $\dd S/\tau$ to
+$\dd P=[S\,\dd s+\dd\omega+\dd\xi,P]$ yields exactly
+\begin{equation}\label{sde:eq:cell-conservation}
+ \dd\mathsf Y=[S\,\dd s+\dd\omega,\mathsf Y]
+                         +[\dd\xi,P-K/\tau].
+\end{equation}
+These are pathwise Stratonovich identities for the canonical Brownian
+rough path \citep[Chapters 3--4]{FrizHairer2020}. The scalar It\^o
+correction commutes with every matrix; no adaptedness is assumed.
+
+\emph{Freeze the plane on one cell.}
+Let $I=[x,y]$ have length $\ell\asymp\tau^{-3/4}$, and put
+$L_I=L_\tau(x)$. The local transport bound~\eqref{sde:eq:strain-local}
+gives, uniformly on $I$,
+\[
+ \|P-L_I\|+\|L_\tau-L_I\|=O(\tau^{-1/8}),\qquad
+ \|S+\tau L_I\|=O(\tau^{7/8}).
+\]
+In the fixed splitting $L_I\oplus(I_d-L_I)$, equation~\eqref{sde:eq:cell-conservation}
+therefore reads
+\[
+ \dd\mathsf Y_{12}=-\tau\mathsf Y_{12}\,\dd s-c\,\dd W_{12}+\dd E_{12},\qquad
+ \dd\mathsf Y_{21}=\tau\mathsf Y_{21}\,\dd s+c\,\dd W_{21}+\dd E_{21}.
+\]
+The drift errors are bounded by $C(\tau^{3/8+}+\|a_1\|)$,
+since $S+\tau L_I$ multiplies the small matrix $\mathsf Y$.
+The Brownian error coefficients have size $O(\tau^{-1/8})$.
+
+Their exponential convolutions are $O(\tau^{-5/8+})$. Here are
+pathwise bounds justifying this assertion even for learned coefficients.
+The state $(\mathsf B_\tau/\tau,P)$ has bounded linear Brownian
+coefficients and drift density $O(\tau^{1/2+}+\|a_1\|)$.
+For the first component use
+$\mathcal D_\tau=-\int_0^\tau[\mathsf B_z,G_z]\,\dd z
+=O(\tau^{3/2+})$ in supremum norm, by~\eqref{sde:eq:learned-projector}
+and the unit-interval bound on $\|N_z\|_\infty$ in Lemma~\ref{sde:lem:uniform-planes}.
+For the second use $[\mathsf B_\tau,P]=[\mathsf B_\tau+\tau P,P]$.
+The error coefficients are linear functions of this state. On an
+interval of length $h\le\tau^{-1}$, controlled rough integration
+\citep[Theorem 4.10]{FrizHairer2020} bounds their integrals by
+\[
+ C_\alpha\left(\tau^{-1/8}h^\alpha+h^{2\alpha}+h^{3\alpha}
+       +h^\alpha\left(\tau^{1/2+}h+\int_J\|a_1\|\right)\right)
+       =O(\tau^{-5/8+}),
+\]
+where $J\subseteq I$ is that interval and $\alpha<1/2$ is chosen
+arbitrarily close to $1/2$.
+The first two terms are the first two rough levels; the last keeps
+the drift variation separate. Integration by parts against exponential
+weights and a geometric sum give the convolution bound. The drift
+errors have the same bound in $L^2$ by the kernel's $O(\tau^{-1})$ mass.
+
+Integrate $\mathsf Y_{12}$ forward from $x$ and $\mathsf Y_{21}$ backward from $y$.
+Their endpoint values are $O(\eta_\tau)$, so the total $L^2$ cost
+over all cells is $O(\eta_\tau(\tau\ell)^{-1/2})=O(\tau^{-5/8+})$.
+The diagonal blocks of $D$ vanish in the $L_\tau$ splitting; in
+the $L_I$ splitting they cost $O(\tau^{-1/8}\eta_\tau)$.
+Subtracting transposes identifies $D$ with the filtered field locally.
+Integration by parts in its deterministic kernel gives
+\begin{equation}\label{sde:eq:Xi-sup}
+ \|\Xi_\tau\|_\infty+\tau\|\partial_\tau\Xi_\tau\|_\infty
+                         =O(\tau^{-1/2+}),
+\end{equation}
+also for its one-sided parts. Extending the cell integrals to $[0,1]$
+therefore has the same endpoint cost. With $\widehat L_\tau|_I=L_I$,
+\begin{equation}\label{sde:eq:leading}
+ \|D-[\Xi_\tau,\widehat L_\tau]\|_2=O(\tau^{-5/8+}),\qquad
+ \|\widehat L_\tau-L_\tau\|_\infty=O(\tau^{-1/8}).
+\end{equation}
+
+\emph{Cell averages, uniformly over the learned planes.}
+In Frobenius orthonormal coordinates on symmetric matrices
+the components of $W$ are independent standard Brownian motions.
+For any two corresponding entries $\xi_i,\xi_j$ of $\Xi_\tau$,
+almost surely on every sufficiently late cell $I$,
+\begin{equation}\label{sde:eq:cov-cell}
+ \left|\frac1{|I|}\int_I \xi_i\xi_j\,\dd s-\frac{c^2}{\tau}
+                         \mathbf 1_{i=j}\right|
+                \le C\tau^{-1-1/16}.
+\end{equation}
+Indeed, the variance at $s$ is
+$c^2(1-(e^{-2\tau s}+e^{-2\tau(1-s)})/2)/\tau$;
+the mean boundary error costs $O(\tau^{-2}/|I|)$.
+The absolute covariance between $s,u$ is at most
+$C\tau^{-1}e^{-\tau|s-u|/2}$ by convolution.
+Gaussian pairing therefore bounds the variance of the cell
+average by $C\tau^{-2}/(\tau |I|)$.
+For every even $p$ the centered $L^p$ norm is at most a constant
+depending on $p$ times the standard deviation: approximate by
+finite Gaussian quadratic forms, diagonalize, and expand the
+$p$th moment of $\sum a_i(g_i^2-1)$ for independent standard
+normals. Every surviving index occurs at least twice, so the
+sum is bounded by $C_p(\sum a_i^2)^{p/2}$.
+Taking $p=64$ yields a probability $O(\tau^{-4})$ of
+exceeding the stated tolerance for a fixed integer $\tau$
+and cell. Sum over cells and integers and apply Borel--Cantelli.
+Bound~\eqref{sde:eq:Xi-sup} extends the estimate from each integer
+to the next with the same partition.
+
+This finite tensor estimate holds simultaneously for every
+orthogonal projection $L$ of rank $q$, including random ones.
+In a basis diagonalizing $L$, the off-block matrix entries of
+an isotropic symmetric Gaussian of coordinate variance $c^2/\tau$
+have variance $c^2/(2\tau)$. Thus the cell average of
+$[\Xi_\tau,L][\Xi_\tau,L]^\top$ differs from
+$c^2(rL+q(I_d-L))/(2\tau)$ by $O(\tau^{-1-1/16})$.
+Apply this simultaneously to the constant $L_I$ on every cell.
+By~\eqref{sde:eq:leading}, replacing $[\Xi_\tau,\widehat L_\tau]$
+by $D$ in the square costs $O(\tau^{-9/8+})$ in $L^2$;
+replacing $\widehat L_\tau$ by $L_\tau$ in its scalar mean costs
+$O(\tau^{-9/8})$. Consequently
+\[
+ \left\|E_\tau\left(DD^\top-
+       \frac{c^2}{2\tau}(rL_\tau+q(I_d-L_\tau))\right)\right\|_2
+                    =O(\tau^{-1-1/128}).
+\]
+Half its integrated trace gives
+$I_\tau=c^2qr/(2\tau)+O(\tau^{-1-1/128})$.
+Replacing the scalar coefficient by $I_\tau/(qr)$ proves the claim.
+\end{proof}
+
+\subsubsection{Integrability of the trace-free velocities}
+
+The order $1/\tau$ in~\eqref{sde:eq:iso} is not integrable.
+Its leading term, however, pairs to zero with a trace-free
+endomorphism of either space. We use this first on the missing
+space, whose scalar comparison works in both time directions,
+and then on the retained space, where one must also subtract
+a volume term.
+
+\begin{proposition}[Integrable internal strain]\label{sde:prop:tracefree}
+For $\delta=1/256$,
+\begin{equation}\label{sde:eq:tracefree}
+ [H]_R+[J]_R=O(R^{-1-\delta}).
+\end{equation}
+Thus the trace-free diagonal blocks are integrable in
+logarithmic training time.
+\end{proposition}
+
+\begin{proof}
+\emph{Testing the cell average.}
+For $Y=H,J$ one has
+\begin{equation}\label{sde:eq:tracefree-pair}
+ |\ip PY_{\Hcal}|+|\ip QY_{\Hcal}|
+       \le C_0\tau^{-1-1/128}\|Y\|_2 .
+\end{equation}
+In fact the two pairings are opposite and, up to sign, equal
+to $\int\tr(YDD^\top)$ by the pointwise algebra above.
+Since $Y$ is supported on a single oblique block and is
+transported by conjugation,~\eqref{sde:eq:strain-local} gives
+$\|Y-E_\tau Y\|_2\le C_0\tau^{-1/8}\|Y\|_2$:
+the two scalar factors cancel. Test~\eqref{sde:eq:iso} against
+$E_\tau Y$, using
+$\|DD^\top\|_2=O(\tau^{-1+})$ for the averaging error.
+The integral of $\tr(YZ_\tau^0)$ is
+$O(\tau^{-3/2+})\|Y\|_2$ because $L_\tau$ can be
+replaced by $P$ to this accuracy, and $Y$ has zero trace.
+This proves~\eqref{sde:eq:tracefree-pair}.
+
+Put $N=G-\gamma P$ as in Lemma~\ref{sde:lem:strain-first}. Distinct oblique blocks have inner product
+bounded pointwise by $C_0\|D\|$ times the product of their
+norms, by comparison with the orthogonal blocks. Since
+$\gamma$ is bounded, for $Y=H,J$ we obtain
+\begin{equation}\label{sde:eq:block-diss}
+ \ip GY_{\Hcal}\ge \tfrac12\|Y\|_2^2-e,\qquad
+ e=C_0\big(\tau^{-2-1/64}+\|D\|_\infty^2\|N\|_2^2\big),
+ \qquad \int_R^{R+1}e\,\dd\tau=O(R^{-2-1/64}).
+\end{equation}
+
+\emph{Missing block.}
+Use parallel left and right singular block frames, with
+$S_m$ the missing block of $P_t$ and $T_m$ the corresponding
+block of $T$, and write $B_{\rm m}=t(S_m-T_m)^\top S_m$.
+The frame speeds are $t^{o(1)}$: this follows from the
+gap between retained and missing singular values and
+$\|\partial_\tau P_t\|\le t^{o(1)}$ by~\eqref{sde:eq:prop}
+and Proposition~\ref{sde:prop:best}. Since the cross blocks of
+the target have size $t^{-1+o(1)}$, the two diagonal target
+blocks have derivatives $t^{-1+o(1)}$. In particular these
+claims do not require a gap in $T$.
+
+Let $L_m(k)$ denote the missing compression, in the input
+frame, of $\int X_t(s)^{-1} k(s) X_t(s)\,\dd s$. Then
+$S_m'=S_m L_m(-G^\top)$ and $\|S_m'\|\le t^{-1+o(1)}$.
+Indeed $X_t(s)$ on the missing space has norm at most
+$t^{-s+o(1)}$ by back-propagating $S_m$, and the inverse
+has norm at most $t^{s+o(1)}$. Thus
+\[
+ B_{\rm m}'=B_{\rm m}+B_{\rm m} L_m(-G^\top)+O(t^{-1+o(1)}).
+\]
+In particular $|\gamma'|\le t^{o(1)}$.
+Since $\|B_{\rm m}^{\pm1}\|\le t^{o(1)}$ and $\gamma=\tr B_{\rm m}/q$,
+differentiation gives
+\[
+ h_m=\log\gamma-\tfrac1q\log\det B_{\rm m},
+ \qquad h_m'=-\frac{\ip GH_{\Hcal}}{q\gamma}+O(t^{-1+o(1)}).
+\]
+Indeed the terms $B_{\rm m}$ in $B_{\rm m}'$ cancel between the two
+logarithms. The remaining main term is
+$\tr((B_{\rm m}-\gamma I_q)L_m(-G^\top))/(q\gamma)$.
+By cyclicity, embedding $B_{\rm m}-\gamma I_q$ in the missing
+input block and conjugating by $X_t(s)$ gives exactly $H(s)$.
+This trace calculation does not estimate the norm of the
+conjugation. As before $|h_m|\le C_0\|H\|_2^2$ by the trace-free
+determinant expansion and boundedness of $h_m$.
+Consequently~\eqref{sde:eq:block-diss} gives
+$h_m'\le-c_1|h_m|+C_0 e$ after enlarging $e$ by an
+exponentially small term. Integrating forward and backward
+on $[\tau/2,2\tau]$ as in Lemma~\ref{sde:lem:strain-first}
+gives $|h_m|=O(\tau^{-2-1/64})$ by summing the errors with
+exponential weights. Integration of the derivative identity
+now gives the desired bound for $H$.
+
+\emph{Retained block.}
+Write $S_r,T_r$ for the retained predictor and target blocks,
+and define
+\[
+ Y_r=\tfrac t2\|S_r-T_r\|^2,\qquad
+ l_r=\log|\det S_r|-\sum_{i=q+1}^d\log\beta_i .
+\]
+Both are $t^{-1+o(1)}$ by the distance to the best fit.
+The same parallel-frame calculation gives
+\[
+ Y_r'=-\ip GJ_{\Hcal}+\beta l_r'+O(t^{-1+o(1)}),
+ \qquad l_r'=-\ip GQ_{\Hcal}.
+\]
+Indeed the transported retained matrix $t(S_r-T_r)^\top S_r$
+is $J+\beta Q$, and the derivative of $T_r$ has the bound
+just proved. By~\eqref{sde:eq:strain-decomp},
+\[
+ (r+I_\tau)\beta
+    =\gamma I_\tau-l_r'-\ip{H+J+C}Q_{\Hcal}.
+\]
+The last pairing has unit-interval $L^2$ norm $O(R^{-2+})$
+by~\eqref{sde:eq:tracefree-pair},~\eqref{sde:eq:strain-cross}
+and~\eqref{sde:eq:first-gain}. Hence
+\[
+ \beta=\alpha_\tau-\frac{l_r'}{r+I_\tau}+b,\qquad
+ \alpha_\tau=\frac{\gamma I_\tau}{r+I_\tau},\qquad
+ [b]_R=O(R^{-2+}).
+\]
+In $Y_r'$ absorb $b l_r'$ by half the negative square.
+Integrating $\alpha_\tau l_r'$ by parts costs only
+$e^{-R+o(R)}$: $|l_r|\le e^{-\tau+o(\tau)}$, $|\gamma'|\le e^{o(\tau)}$,
+and~\eqref{sde:eq:split-turn} gives
+$\int_R^{R+1}|I_\tau'|\,\dd\tau=O(R^{-2})$ by
+$I_\tau'=\langle D,D'\rangle_{\Hcal}$.
+Together with~\eqref{sde:eq:block-diss}, this yields
+\[
+ \int_R^{R+1}(\|J\|_2^2+|l_r'|^2)\,\dd\tau
+                 =O(R^{-2-1/64}).
+\]
+This proves the remaining bound. No expansion of either
+scalar velocity is needed.
+\end{proof}

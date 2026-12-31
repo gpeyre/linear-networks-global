@@ -1,0 +1,67 @@
+\subsection{Ruling out total collapse and strict inversions}\label{sde:sec:fast}
+
+We pass from a deterministic instability to a probability-zero
+statement in the same way for all three types of failure.
+A useful point is that we can apply the slicing argument of
+Appendix~\ref{node:sec:slicing} to an auxiliary random drift,
+even though the actual training starts at zero.
+
+\begin{lemma}[Perturbing the drift]\label{sde:lem:slicing}
+Let $\mathcal D_Z$ be the section at $Z$ of a Borel event in
+the reference and initial drift, determined by the physical
+trajectory $(X_t)_{t\ge0}$. Suppose that for almost every
+reference $\mathcal D_Z$ is covered by countably many classes
+with the following property. Locally around each class member,
+at some common finite training time $k$, all differences $z$
+of two members' controls obey
+\[
+             \|\pi_E z\|\le C\|\pi_{E^\perp}z\|
+\]
+for a fixed nonzero finite-dimensional subspace $E$.
+Then $\mathbb P(0\in\mathcal D_Z)=0$.
+\end{lemma}
+\begin{proof}
+For fixed $Z$ the finite-time solution map is $C^1$ with
+invertible derivative: solve its bounded linear variational
+equation backwards. The strict cone therefore has a preimage
+direction. By Lemma~\ref{node:lem:gaussian-cone} and a countable
+subcover, $\mathcal D_Z$ is null under any independent Gaussian
+drift $b$ with injective trace-class covariance. No measurable
+choice of the classes or neighborhoods is needed.
+Fubini gives a deterministic $b$ such that
+$\mathbb P(b\in\mathcal D_Z)=0$.
+
+For $Z^b=X_b$, substitution in \eqref{sde:eq:model} gives
+$\Phi_{Z^b}(a)=\Phi_Z(a+b)$, so the two training paths from
+zero and $b$ have the same physical propagators. The law of
+$Z^b$ is equivalent to that of $Z$: the It\^o product rule
+adds $bZ^b\,\dd s$ to the equation for $Z^b$. Under the positive
+density $\exp(-\int\ip f{\mathrm dB}-\|f\|_{\Hcal}^2/2)$,
+$f=b/c$, the driver $B+\int_0^\cdot f$ is Brownian by the
+joint Gaussian moment formula. Thus the original reference
+law is recovered under an equivalent probability.
+\end{proof}
+
+All events used below are Borel by continuous dependence at
+finite times and countable tests for the limiting loss and
+distance to a compact component. To verify the lemma it
+suffices to exclude a strict quadratic cone $Q_a(z)>0$ for short
+chords, where $Q_a$ depends continuously on the first orbit
+at time $k$ and is positive in some direction. Indeed a narrower
+fixed cone about that direction works on a neighborhood.
+
+\begin{corollary}[Strict inversions]\label{sde:prop:fast}
+Under the initialization of Theorem~\ref{thm:sde}, the
+probability of selecting a nonoptimal component is zero.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{common:prop:inversions} and
+Lemma~\ref{sde:lem:slicing}.
+\end{proof}
+
+\paragraph{Total collapse.}
+Theorem~\ref{node:thm:gaussian-collapse} already applies to
+$\Phi_Z$ for each continuous reference. Its countable trapping
+balls and finite-time pullbacks give the cone property in
+Lemma~\ref{sde:lem:slicing}, which returns the Gaussian-null
+conclusion to zero initial drift.

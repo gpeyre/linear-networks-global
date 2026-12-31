@@ -1,0 +1,18 @@
+\section{Gradient flow for a fixed continuous reference}
+\label{app:reference}
+
+Fix a continuous path $Z:[0,1]\to\GL^+(d)$ with $Z(0)=I_d$.
+Use the endpoint map $\Phi_Z$ in~\eqref{sde:eq:model} and squared
+loss $\mathcal L_Z(a)=\|\Phi_Z(a)-T\|_F^2/2$ on $\Hcal$.
+All results in this appendix are deterministic and allow every
+initial drift $a_0\in\Hcal$. Taking $Z=I_d$ gives the ODE.
+
+The ordered variation series makes $\Phi_Z$ smooth, with bounded
+derivatives on each $\Hcal$-ball. Gronwall bounds the propagator
+and its inverse there. Its adjoint derivative is therefore bounded
+above and below as in~\eqref{node:eq:basic-adjoint-bound}, with
+constants depending on $Z$ and the ball. The energy identity
+then gives global existence of gradient flow.
+
+\input{appendix/sde/rank}
+\input{appendix/sde/inversions}

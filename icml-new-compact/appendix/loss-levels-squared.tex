@@ -1,0 +1,73 @@
+\section{Stationary matrices and their residual}\label{node:sec:unrestricted}
+\label{node:sec:partial}
+
+For a matrix $P$ define
+\[
+ N(P)^2=\|P^\top(P-T)\|_{\F}^2+\|(P-T)P^\top\|_{\F}^2.
+\]
+Its zeros are exactly $T\Pi$, where $\Pi$ is an orthogonal
+projector commuting with $T^\top T$. Indeed, for a rank-$r$ SVD
+$P=U_rD_rV_r^\top$, the two vanishing residuals give
+$TV_r=U_rD_r$ and $T^\top U_r=V_rD_r$, so $\Pi=V_rV_r^\top$;
+for $P=0$ take $\Pi=0$. Write
+\[
+ \mathscr Q_T:=
+ \left\{\tfrac12\sum_{i\in I}\beta_i^2:I\subseteq\{1,\ldots,d\}\right\},
+ \qquad
+ \mathscr S_a:=
+ \{T\Pi:\Pi^2=\Pi=\Pi^\top,\ [\Pi,T^\top T]=0,\ \ell(T\Pi)=a\}.
+\]
+Each $\mathscr S_a$ is a finite disjoint union of compact connected
+manifolds: for each distinct target singular value, choose the rank
+of $\Pi$ on its eigenspace, then vary that subspace in its real
+Grassmannian. Distinct choices give disjoint components, even if
+different choices have the same loss.
+
+\begin{lemma}[Stationarity residual controls distance]
+\label{node:lem:stationary-error}
+Fix $a\in\mathscr Q_T$ and an endpoint norm bound. For some
+$\varepsilon,C>0$, every matrix $P$ in this bounded set with
+$|\ell(P)-a|<\varepsilon$ satisfies
+\begin{equation}\label{node:eq:stationary-error}
+ \dist(P,\mathscr S_a)\le C N(P),\qquad
+ |\ell(P)-a|\le C N(P).
+\end{equation}
+Distances are Frobenius distances. The assertion includes singular
+matrices and repeated target singular values.
+\end{lemma}
+\begin{proof}
+Let
+$\mathscr R(P):=(P^\top(P-T),(P-T)P^\top)$, so
+$N(P)=\norm{\mathscr R(P)}$ in the product Frobenius norm.
+At a stationary matrix, choose singular coordinates with
+$\bar P=\diag(D,0)$ and $T=\diag(D,B)$, where
+$D=\diag(\alpha_i)$ and $B=\diag(\beta_j)$ are positive diagonal.
+For a variation $H=\left(\begin{smallmatrix}X&Y\\Z&S\end{smallmatrix}\right)$,
+\[
+ D\mathscr R(\bar P)[H]
+ =
+ \left(
+ \begin{pmatrix}DX&DY-Z^\top B\\0&-S^\top B\end{pmatrix},
+ \begin{pmatrix}XD&0\\ZD-BY^\top&-BS^\top\end{pmatrix}
+ \right).
+\]
+Its kernel has $X=S=0$ and, for each retained--missing pair,
+$\alpha_iY_{ij}=\beta_j Z_{ji}$ and
+$\alpha_i Z_{ji}=\beta_jY_{ij}$. Thus $Y_{ij}=Z_{ji}$ is free
+exactly when $\alpha_i=\beta_j$; all other entries vanish.
+These are precisely the tangent directions to the stationary
+component. For rank zero or full rank the same calculation has
+trivial kernel, omitting the empty blocks.
+
+Consequently the residual derivative is uniformly injective on
+the normal bundle of each compact component. In a tubular
+neighborhood write $P=\bar P+H$ with $H$ normal at its nearest
+point $\bar P$. Taylor expansion gives
+$N(P)\ge c\norm H_{\F}-C\norm H_{\F}^2$.
+This proves the first inequality locally. Choose the loss band to
+exclude all other critical values. On its compact closure away
+from these neighborhoods, $N$ is bounded below by a positive
+constant. This proves the distance bound on the whole band.
+Since $\ell$ is Lipschitz on bounded sets and equals $a$ on
+$\mathscr S_a$, the loss bound follows.
+\end{proof}

@@ -1,0 +1,111 @@
+\subsection{Endpoint convergence and the sharp escape rate}
+
+The classification in Proposition~\ref{prop:classification} needs
+convergence of the endpoint and the leading norm of the control.
+Both follow from a finite-length estimate for the centered velocity.
+No quantitative rate for $tu_t-q$ or convergence of the normalized
+depth profiles is needed.
+
+\begin{corollary}[Finite endpoint length and sharp control growth]
+\label{node:cor:partial-endpoint-classification}
+Under the hypotheses of Theorem~\ref{node:thm:regular-partial},
+the endpoint and its parallel left and right block frames have
+finite remaining length. In particular, for one orthogonal
+projector $\Pi$ commuting with $T^\top T$,
+\begin{equation}\label{node:eq:partial-endpoint-classification}
+ P_t\longrightarrow T\Pi,\qquad
+ \norm{A_t}_{\Hcal}=\sqrt q\log t+O(1).
+\end{equation}
+This holds also when the target singular values are repeated.
+\end{corollary}
+\begin{proof}
+Use $\rho,\tau,u,Y,U,V,b$ from
+Lemma~\ref{node:lem:centered-velocity}, so
+$\dd\tau=\rho\,\dd t$, $Y=\dot A-(u/q)U$ and
+$b=\norm Y_{\Hcal}/\rho$. We first remove the volume velocity
+using $V$, which acts only on the missing endpoint block:
+\[
+ \mathcal R_t:=\dot A_t-(u_t/q)V_t
+             =Y_t+(u_t/q)(U_t-V_t).
+\]
+
+\emph{An integrable remainder.}
+We first obtain the energy tail directly from the dissipation
+identity~\eqref{node:eq:log-gap-square}. The regular asymptotics give
+$\tau\sim c_c^{-1}\log t$, $I_t=O(\tau^{-3})$, bounded $Z,Z^{-1}$,
+and $\rho+\|B-B_\infty\|\le Ce^{-a\tau}$ for some $a>0$.
+By the residual estimate and $v\le\rho(b+C)$,
+$|\zeta|/\rho\le C m_t v^2/\rho\le Ce^{-a'\tau}(1+b^2)$
+for some $a'>0$. Multiplying~\eqref{node:eq:log-gap-square}
+by $f/\rho$ and using Young's inequality gives
+\[
+ f'\le-\tfrac12 b^2+C\tau^{-3}.
+\]
+Furthermore~\eqref{node:eq:centered-shape} gives
+$\|Z^\top B_\infty+(f/q)I_q\|\le C(b+e^{-a\tau})$.
+Taking determinants, using $\det Z=1$ and $f\to qc_c>0$,
+then solving for $Z$ bounds $|f-qc_c|+\|Z-Z_-\|$ by the
+same expression. The function $Z\mapsto\langle B_\infty,Z\rangle$
+is critical at $Z_-$ on $\mathrm{SL}(q)$, so its value error is
+quadratic. Since
+$f=\rho\|Z\|^2-\langle B,Z\rangle-\zeta/\rho$, it follows that
+$|f-qc_c|\le C(b^2+e^{-a'\tau})$.
+Thus $g=f-qc_c$ satisfies $g'\le-cg+C\tau^{-3}$ and tends to zero.
+Scalar comparison gives $g\le C\tau^{-3}$; integrating the
+dissipation inequality to infinity yields
+\[
+ \int_\tau^\infty b(v)^2\,\dd v
+ \le 2g(\tau)+C\tau^{-2}\le C'\tau^{-2}.
+\]
+By Cauchy--Schwarz on the intervals $[2^j\tau,2^{j+1}\tau]$,
+\[
+ \int_\tau^\infty b(v)\,\dd v
+ \le C\sum_{j\ge0}(2^j\tau)^{-1/2}
+ \le C'\tau^{-1/2}.
+\]
+Since $u/\rho$ is bounded, $I_t=O(\tau^{-3})$, and
+$\norm{U-V}_{\Hcal}=\sqrt{2I_t}$, we obtain
+\begin{equation}\label{node:eq:integrable-volume-remainder}
+ \int_t^\infty\norm{\mathcal R_v}_{\Hcal}\,\dd v
+ \le C(\log t)^{-1/2}.
+\end{equation}
+Here $\norm Y\,\dd t=b\,\dd\tau$ and
+$u\sqrt I\,\dd t=(u/\rho)\sqrt I\,\dd\tau$.
+
+\emph{Endpoint and frame convergence.}
+Metric comparison bounds $\norm{D\Phi(A_t)}_{\Hcal\to\F}$ uniformly,
+because $\norm{D\Phi(A_t)}^2=\norm{\mathcal M_{A_t}}
+\le e^{2\chi_0}\norm{P_t}_{\op}^2$ and the loss bounds $P_t$.
+Also $D\Phi(A_t)[V_t]=-P_t\Pi_c(t)$ and
+$\norm{P_t\Pi_c(t)}_{\F}=\norm{S_t}_{\F}=O(t^{-1})$.
+Consequently
+\[
+ \dot P_t=-(u_t/q)P_t\Pi_c(t)+D\Phi(A_t)[\mathcal R_t],\qquad
+ \norm{\dot P_t}_{\F}\le C t^{-2}+C\norm{\mathcal R_t}_{\Hcal}.
+\]
+Thus $P_t$ has finite length. Rank selection identifies its limit
+as a single $T\Pi$ in the selected stationary component.
+The retained and missing spectral clusters stay separated; hence
+the derivatives of their left and right orthogonal projectors
+are bounded by $C\norm{\dot P_t}_{\F}$. Their parallel frames
+therefore also have finite length.
+
+\emph{The control norm from the shared energy budget.}
+Lemma~\ref{sde:lem:budget} and Cauchy--Schwarz give directly
+\[
+ \|A_t\|_{\Hcal}\le\|A_1\|_{\Hcal}
+   +\left(\log t\int_1^t v\|\dot A_v\|_{\Hcal}^2\,\dd v\right)^{1/2}
+ \le\sqrt q\log t+O(1).
+\]
+For the reverse bound apply the exact volume identity in
+Lemma~\ref{sde:lem:volume} with $Z=I_d$ to the bottom $q$ right
+singular space at time $t$. Its transported orthogonal projector
+has $\Hcal$-norm $\sqrt q$, so
+\[
+ q\log t+O(1)=|\log\det S_t|
+     =|\langle L_t,A_t\rangle_{\Hcal}|
+     \le\sqrt q\|A_t\|_{\Hcal}.
+\]
+The first equality is Theorem~\ref{node:thm:regular-partial}.
+Together these bounds prove the stated norm asymptotic.
+\end{proof}

@@ -1,0 +1,28 @@
+\section{Independent layers: exclusion of partial collapse}\label{app:sde-trap}
+
+\begin{proposition}[Unstable rotations]\label{sde:thm:conditioned}
+For each even $2\le q<d$ the initial displacements leading
+to a best partial collapse of corank $q$ have the local cone
+property of Lemma~\ref{sde:lem:slicing}, with $\dim E=q(q-1)/2$.
+\end{proposition}
+\begin{proof}
+Work on the probability-one Brownian event of
+Proposition~\ref{sde:thm:bounded}, which holds simultaneously
+for every initial drift. Its uniform limiting profile gives the
+first bound in~\eqref{common:eq:cone-inputs}: the limit and its
+inverse are bounded on the compact depth interval.
+Proposition~\ref{sde:thm:split} gives the other two limits.
+Apply Proposition~\ref{common:prop:control-cone}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sde}]
+By Proposition~\ref{sde:thm:rank}, failure selects a stationary
+component with even corank. Total collapse and a strict
+inversion have already been excluded almost surely in
+Section~\ref{sde:sec:fast}. For a best proper partial fit use
+Proposition~\ref{sde:thm:conditioned} in Lemma~\ref{sde:lem:slicing},
+then take the finite union over $q$. Thus $\Delta_t\to0$
+almost surely. Lemma~\ref{sde:lem:window} gives a bounded
+displacement and Lemma~\ref{sde:lem:mesh} transfers convergence
+to all the stated depths, inertias and training steps.
+\end{proof}

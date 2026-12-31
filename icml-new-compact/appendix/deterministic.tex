@@ -1,0 +1,240 @@
+\section{The deterministic estimates used below}\label{app:resnets}
+
+Throughout the appendix $\ell(P)=\|P-T\|_{\F}^2/2$, $E=P-T$,
+and $\Gcal_{N,A}=D\Phi_N(A)^*$ is the adjoint in the depth metric.
+Write $U_{>k}=U_N\cdots U_{k+1}$ and $U_{<k}=U_{k-1}\cdots U_1$.
+For continuous depth write $P_A(b,a)=X_A(b)X_A(a)^{-1}$.
+Then
+\begin{equation}\label{node:eq:gradient}
+ \begin{aligned}
+ (\Gcal_{N,A}E)_k=U_{>k}^\top E U_{<k}^\top,\qquad
+ (\Gcal_A E)(s)=Q_A(s)^\top E X_A(s)^\top,
+ \quad Q_A(s)=\Phi(A)X_A(s)^{-1},\\
+ D\Phi(A)[H]=\int_0^1 Q_A(s)H(s)X_A(s)\,\dd s .
+ \end{aligned}
+\end{equation}
+These follow by inserting one perturbation into the product or
+by variation of constants in the ODE. The ordered integral series
+is smooth on $\Hcal$. The field $H(s)=Q_A(s)^{-1}YX_A(s)^{-1}$
+realizes any endpoint variation $Y$, so every finite critical point
+of the ODE loss fits $T$ exactly. At zero inertia,
+\begin{equation}\label{node:eq:training}
+ \dot A=-\Gcal_{N,A}E,\qquad
+ -\dot\Delta=\|\Gcal_{N,A}E\|_{\Hcal}^2.
+\end{equation}
+
+\subsection{Product bounds and global existence}\label{app:rhb}
+On the ball $\|A\|_{\Hcal}\le B$, partial products and propagators
+have norm at most the exponential of the corresponding $L^1$ norm.
+Consequently $\|D\Phi_N\|,\|D^2\Phi_N\|\le e^B$ at every depth:
+for the second derivative, the two ordered insertions cover the depth
+square, or the distinct layer pairs, and their norm integral is at most
+the product of the two direction norms. Thus the force is locally
+Lipschitz, uniformly in depth, with
+\begin{equation}\label{eq:rhb-ball-curvature}
+ \|DF_N(A)\|\le H_B:=e^{2B}+e^B(\sqrt d\,e^B+\|T\|_{\F}).
+\end{equation}
+The energy identity~\eqref{eq:energy} gives
+$\|A_t-A_0\|\le\sqrt{t\cE_0}$. On each finite interval the force
+is therefore bounded; the velocity is bounded by the force when
+$\eta=0$ and by the kinetic energy when $\eta>0$. Continuation
+proves global existence and uniqueness for~\eqref{eq:training}.
+
+For finite $N>B^2$, set $q_N(B)=e^{-B}(1-B^2/N)$ and
+$x_k=\|A_k\|_{\op}/N$. Then $\sum x_k\le B$,
+$\sum x_k^2\le B^2/N$ and $x_k<1$, so
+\[
+ \|U_{>k}^\top E U_{<k}^\top\|_{\F}
+ \ge\|E\|_{\F}\prod_{j\ne k}(1-x_j)
+ \ge\|E\|_{\F}e^{-\sum_jx_j}\prod_j(1-x_j^2)
+ \ge q_N(B)\|E\|_{\F}.
+\]
+Here $1+x\le e^x$ and $\prod(1-y_j)\ge1-\sum y_j$.
+The upper bound is $e^B\|E\|_{\F}$. For the ODE, Gronwall on
+complementary intervals gives
+\begin{equation}\label{node:eq:basic-adjoint-bound}
+ e^{-B}\|E\|_{\F}\le\|\Gcal_A E\|_{\Hcal}\le e^B\|E\|_{\F}.
+\end{equation}
+
+\subsection{Depth regularity and conservation}
+
+Define the distributional depth law
+\begin{equation}\label{node:eq:depth-law}
+ \mathcal C_A=\partial_s(A+A^\top)+A^\top A-AA^\top.
+\end{equation}
+For smooth profiles this is the real continuum moment map
+of \citet[Theorem~2.4]{PfaffUhlenbeck2026}.
+We call an initial profile \emph{regular} if $\mathcal C_{A_0}$
+is a finite matrix-valued Radon measure on $(0,1)$, and
+\emph{balanced} if it vanishes. For gradient flow we need to check regularity only at initialization.
+
+\begin{remark}[Regularity of the symmetric part]
+For $A\in L^2$ the quadratic part $A^\top A-AA^\top$ lies in
+$L^1$. Thus regularity is equivalent to bounded variation of
+$\operatorname{sym} A:=(A+A^\top)/2$, and the depth law has an
+$L^1$ density precisely when $\operatorname{sym} A\in W^{1,1}$.
+The skew part needs no depth regularity. We can also eliminate
+the variable part of the trace without changing the predictor.
+\end{remark}
+
+The following identity holds in distributions for any predictor
+loss along a differentiable gradient flow. In particular, the
+singular part of $\partial_s(\operatorname{sym}A_t)$, including
+any jumps, is independent of training time.
+
+\begin{proposition}[Depth conservation for $L^2$ controls]
+\label{node:prop:depth-conservation}
+For every $A_0\in\Hcal$, direct gradient flow preserves
+$\mathcal C_{A_t}=\mathcal C_{A_0}$ as distributions.
+It also preserves the centered trace profile
+$\tr A_t(s)-\int_0^1\tr A_t(r)\,\dd r$.
+\end{proposition}
+\begin{proof}
+The propagators are bounded and belong to $H^1$ in depth. Writing
+$H:=\partial_t A=-\Gcal_A(E)$ therefore gives $H\in H^1$ and
+$\partial_sH=HA^\top-A^\top H$.
+Differentiating \eqref{node:eq:depth-law} in training time gives
+\[
+ \partial_s(H+H^\top)+H^\top A+A^\top H-HA^\top-AH^\top=0 .
+\]
+This computation is valid in distributions: the quadratic map from
+$L^2$ to $L^1$ is continuously differentiable, and all products with
+$H$ are integrable. Finally,
+$\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+\end{proof}
+
+\begin{proposition}[The unused scalar depth profile can be removed]
+\label{node:prop:scalar-gauge}
+Define the closed subspace
+$\Hcal_{\rm red}:=\{A\in\Hcal:\tr A(s)\text{ is constant a.e.}\}$.
+For $A\in\Hcal$ set
+\[
+ f_A(s):=d^{-1}\left(\tr A(s)-\int_0^1\tr A(u)\,\dd u\right),
+ \qquad A^\circ:=A-f_AI_d.
+\]
+Then $A^\circ$ is the orthogonal projection onto $\Hcal_{\rm red}$,
+and $\Phi(A)=\Phi(A^\circ)$.
+Under ODE gradient flow, $A_t^\circ$ follows the same training
+law from $A_0^\circ$, and $f_{A_t}=f_{A_0}$.
+\end{proposition}
+\begin{proof}
+For any scalar $f\in L^2$ of zero integral,
+$X_{A+fI_d}(s)=e^{\int_0^s f}X_A(s)$.
+The scalar factors cancel in the endpoint and its adjoint
+derivative, so $\Gcal_{A+fI_d}=\Gcal_A$.
+Also $\tr\Gcal_A(E)(s)=\ip E{\Phi(A)}$ is independent of depth.
+Projecting gradient flow gives the asserted dynamics on
+$\Hcal_{\rm red}$ and $\dot f=0$.
+\end{proof}
+
+\subsection{Signed Gram comparison at continuous depth}
+
+At a fixed training time write $X=X_A$, $P=X(1)$,
+$G(s)=X(s)^\top X(s)$ and $H=P^\top P$. The balanced profile
+has $G(s)=H^s$. The next estimate controls the deviation from
+this curve using only the current depth law. We will use the two-sided estimate near singular predictors.
+
+\begin{theorem}[Gram comparison for a finite depth measure]
+\label{node:thm:gram-comparison}\label{node:prop:measure-gram-comparison}
+Suppose $\operatorname{sym} A\in BV$ and write
+$\mathrm d\mathcal C_A=C\,\mathrm d\mu$ for a finite positive
+measure $\mu$. With $K(s,u)=\min(s,u)-su$, define
+\[
+ d_\pm(s)=\int_{(0,1)}K(s,u)\lambda_\pm(C(u))\,\mathrm d\mu(u),
+ \qquad \lambda_+=\lambda_{\max},\quad\lambda_-=\lambda_{\min}.
+\]
+Then
+\begin{equation}\label{node:eq:signed-gram}
+ e^{-d_+(s)} H^s\preceq G(s)\preceq e^{-d_-(s)}H^s .
+\end{equation}
+In particular, writing $\mu_0=|\mathcal C_A|$ for the Frobenius
+total variation measure, set
+\begin{equation}\label{node:eq:measure-depth-defect}
+ D_0(s):=\int_{(0,1)} K(s,u)\,\mathrm d\mu_0(u),\qquad
+ \chi_0:=\max_sD_0(s)\le\tfrac14\mu_0((0,1)).
+\end{equation}
+Since $|d_\pm|\le D_0$, it follows that
+\begin{equation}\label{node:eq:gram-order}
+ e^{-D_0(s)} H^s\preceq G(s)\preceq e^{D_0(s)} H^s .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The argument compares $G$ with $H^s$ in the most expanded
+direction at a possible interior maximum. Since $X\in H^1$
+and $G'=X^\top(A+A^\top)X$ is of bounded variation,
+the product rule and $XG^{-1}X^\top=I$ give the measure identity
+\[
+ \mathrm dG'=G'G^{-1}G'\,\dd s+X^\top C X\,\mathrm d\mu .
+\]
+In particular no derivative of the skew part of $A$ is required.
+Put $B=\tfrac12\log H$, $M(s)=e^{-sB}G(s)e^{-sB}$ and fix
+a unit vector $v$. For $w=e^{-sB}v$ and $f=v^\top Mv=w^\top Gw$
+one has $f'=w^\top z$ with $z=G'w-2GBw$. Differentiating once more,
+\[
+ \mathrm df'=w^\top X^\top C Xw\,\mathrm d\mu
+ +\big[z^\top G^{-1}z+2(v^\top MB^2v-v^\top BMBv)\big]\,\dd s .
+\]
+As $(f')^2\le f z^\top G^{-1}z$ and $-d_-''=\lambda_-(C)\,\mathrm d\mu$,
+\[
+ (\log f+d_-)''\ \ge\
+ \frac{2}{f}\big(v^\top MB^2v-v^\top BMBv\big)\,\dd s
+\]
+in distributions. Indeed $f$ is positive and Lipschitz with
+$f'\in BV$, so $\mathrm d(\log f)'=f^{-1}\mathrm df'-
+(f'/f)^2\,\dd s$ also accounts for the atoms of $\mathrm df'$.
+The right-hand density in the inequality is continuous.
+
+For $\epsilon>0$ maximize
+$\log(v^\top M(s)v)+d_-(s)-\epsilon s(1-s)$ over $s$ and unit $v$.
+The boundary values are zero. At an interior maximum $v$ is
+a top eigenvector of $M(s)$, so
+$v^\top MB^2v=\lambda_{\max}(M)\|Bv\|^2\ge v^\top BMBv$.
+With this $v$ fixed, the displayed inequality and the additional
+$2\epsilon$ imply strict convexity in a neighborhood, a contradiction.
+Letting $\epsilon\downarrow0$ proves the upper bound.
+For the field $-A^\top$ the fundamental solution is $X^{-\top}$,
+the Gram path is $G^{-1}$ and the depth law is $-\mathcal C_A$.
+The upper bound for this field gives the lower bound by inversion.
+\end{proof}
+
+
+\subsection{The half-turn example}\label{app:half-turn}
+A scalar calculation on the active plane explains the failure of
+training from zero at finite and continuous depth.
+
+\begin{example}[A reachable target with a failing initialization]\label{node:ex:collapse}
+Let $\Pi$ project onto the first two coordinates of $\R^d$,
+$T=I_d-2\Pi$, and use squared loss. Start at $A_0=0$ with
+zero velocity for $\eta>0$. In the ODE for every $\eta\ge0$,
+and at depth $N\ge2$ if $8\eta^2\le N$, we have
+$P_t\to I_d-\Pi$ and $\Delta_t\to1$.
+\end{example}
+\begin{proof}
+Take the constant field $z\Pi$. Its ODE endpoint is
+$I_d+(e^z-1)\Pi$. On the active plane, forward and backward propagators
+multiply to $e^z$ and the residual equals $(e^z+1)I_2$. The
+control gradient is therefore $e^z(e^z+1)\Pi$ at every depth.
+For $N$ layers the two subproducts contain $N-1$ scalar factors
+so $a=1+z/N$ obeys
+\[
+ \eta^2\ddot a+\dot a=-a^{N-1}(1+a^N)/N,\qquad a(0)=1.
+\]
+For $\eta>0$, start from rest. While $a>0$, the region
+$0<a\le1$, $0\le w\le4/N$ for $w=-\dot a/a$ is invariant:
+$\dot a=-wa$, $\dot w\ge0$ at $w=0$, and at the upper face
+$\eta^2\dot w\le16\eta^2/N^2-2/N\le0$. Also
+$a(t)\ge e^{-4t/N}$, excluding a finite hit of zero.
+At $\eta=0$ the same bounds follow from the first-order equation.
+A positive limit of $a$ would force $\dot a$ to approach a
+strictly negative constant, by the velocity equation. Thus
+$a\downarrow0$ and $z\downarrow-N$. The same argument for the
+ODE gives $z\downarrow-\infty$ at every inertia, since
+$e^z(e^z+1)$ stays strictly positive at every finite $z$.
+In either case two singular values vanish and the gap tends
+to one. At finite depth the single choice $A_1=N(T-I_d)$, with
+all other layers zero, realizes $T$. In the ODE take a constant
+generator with first block $\left(\begin{smallmatrix}0&-\pi\\\pi&0\end{smallmatrix}\right)$
+and zeros elsewhere. Training from zero stays in the family $z\Pi$ and hence
+cannot reach the target.
+\end{proof}

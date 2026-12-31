@@ -1,0 +1,132 @@
+\section{Random Targets: Proof of Theorem~\ref{thm:target}}
+\label{sec:target-proof}
+
+From zero weights we can follow the orientation of the
+predictor without tracking the layers. Its alignment with the
+target can only increase. By Section~\ref{sec:collapse}, losing
+a direction reverses its orientation, which costs twice the
+corresponding singular value in alignment. This already
+settles the planar case.
+
+\subsection{Monotonicity of Polar Alignment}
+
+Write $T=UDV^\top$ with $U,V\in\SO(d)$ and
+$D=\diag(\beta_1,\ldots,\beta_d)$. In these coordinates
+$Z_t:=U^\top P_tV$ starts at $R:=U^\top V$. The conserved
+depth law $\mathcal C_{A_0}$ vanishes at zero weights.
+Consequently the balanced endpoint equation
+(Proposition~\ref{node:prop:balanced-endpoint}) gives
+\begin{equation}\label{eq:target-flow}
+ \begin{aligned}
+ \dot Z&=\Kcal_Z(D-Z),\qquad Z_0=R,\\
+ \Kcal_Z(E)&=\int_0^1(ZZ^\top)^{1-s}E(Z^\top Z)^s\,\dd s .
+ \end{aligned}
+\end{equation}
+For fixed singular values, varying the target thus amounts
+to varying the initial rotation.
+
+\begin{proposition}[Alignment from zero]\label{prop:alignment}
+The function $m(t):=\langle\operatorname{pol}(Z_t),D\rangle_{\F}$
+is nondecreasing. If training fails, then
+\begin{equation}\label{eq:discard}
+ b(T)\ge \sum_{i\text{ lost}}\beta_i ,
+\end{equation}
+where the sum counts multiplicity on the missing subspace
+of Proposition~\ref{prop:classification}.
+\end{proposition}
+\begin{proof}
+Put $Q=\operatorname{pol}(Z)$, $H=Q^\top Z$ and
+$\Omega=Q^\top\dot Q$. Differentiating $Z=QH$ gives
+$\Omega H+H\Omega=Q^\top\dot Z-\dot Z^\top Q$.
+In a singular value decomposition $Z=L\diag(\sigma_i)W^\top$
+write $B=L^\top DW$. Writing $\mathsf L(a,b):=\int_0^1a^{1-s}b^s\,\dd s$,
+equation~\eqref{eq:target-flow} gives, for $i\ne j$,
+$(L^\top\dot ZW)_{ij}=\mathsf L(\sigma_i^2,\sigma_j^2)B_{ij}$.
+Solving for $W^\top\Omega W$ and pairing $\dot Q$ with $D$ yields
+\[
+ \dot m=\sum_{i<j}
+ \frac{\mathsf L(\sigma_i^2,\sigma_j^2)}{\sigma_i+\sigma_j}
+ (B_{ij}-B_{ji})^2\ge0 .
+\]
+This calculation differentiates only the polar factors,
+so it also covers repeated singular values. Initially
+$m(0)=\tr T$. On failure the polar limit in
+Proposition~\ref{prop:classification} gives
+$m(\infty)=\tr D-2\sum_{i\text{ lost}}\beta_i$.
+\end{proof}
+
+Since at least two directions must disappear, every target
+with $b(T)<\beta_1+\beta_2$ is learned. In dimension two,
+failure requires $\tr(R^\top D)=-\tr D$, hence $R=-I_2$.
+Equivalently $T$ is symmetric negative definite. Conversely,
+for $R=-I_2$ the entries of the diagonal solution satisfy
+$\dot z_i=z_i^2(\beta_i-z_i)$ and increase from $-1$ to zero.
+This identifies the exceptions exactly.
+
+\subsection{Excluding the Last Possible Pair}
+
+In higher dimensions \eqref{eq:target-region} leaves room
+for loss of the two smallest directions. We explain why the
+rotations leading to this loss occupy zero volume. The point
+is that the initial predictor in \eqref{eq:target-flow} is
+restricted to $\SO(d)$. A null set in matrix space could
+contain that entire group.
+
+\begin{lemma}[Local equation for failure]\label{lem:target-local}
+Fix $D$ with $\beta_2<\beta_3$. In the open set
+\[
+ \mathcal U=\{R\in\SO(d):
+ \langle R,D\rangle_{\F}>\tr D-2(\beta_1+\beta_3)\},
+\]
+near each failing rotation the failing set is exactly the
+zero set of a real analytic function of $R$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+By \eqref{eq:discard} the missing plane is known. Its block
+$S_t$ in moving singular frames satisfies
+$tS_t\to-\diag(\beta_1^{-1},\beta_2^{-1})$ in frames tending
+to the corresponding coordinate axes. The skew part of
+$tS_t$ is the only expanding coordinate. At a late fixed
+time, boundedness in these coordinates determines it as an
+analytic function of the other variables. For nearby failures
+the ceiling $m(t)\le\tr D-2(\beta_1+\beta_2)$ prevents
+exit from this neighborhood. This last step gives equality
+with the zero set, which is essential to the argument below.
+Appendix~\ref{app:target} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:target}]
+In the plane the exceptions found above are Lebesgue-null.
+For $d\ge3$ first fix $D$ with $\beta_2<\beta_3$. The set
+$\mathcal U$ is connected: shrink the angles of $R$ in its
+orthogonal rotation planes to zero. The contribution of each
+plane to $\langle R,D\rangle_{\F}$ is its angle cosine times
+the positive trace of $D$ on the plane, so the path stays
+in $\mathcal U$.
+
+The failing set is relatively closed by the strict test of
+Proposition~\ref{prop:margin}. Its interior is also relatively
+closed: at any limit point of the interior, the analytic
+function in Lemma~\ref{lem:target-local} vanishes on an open
+subset of a connected chart, hence throughout that chart.
+The identity succeeds, so connectedness forces empty interior.
+The local equations are therefore nontrivial. Their zero
+sets are null for Haar measure, the rotation-invariant
+probability on $\SO(d)$, by the real analytic zero-set theorem
+in a countable cover.
+
+To pass to target space, rotate any fixed $T$ on the left by
+an independent Haar rotation $O$. Its singular values are
+unchanged and the new relative rotation $U^\top O^\top V$
+is Haar. Averaging the failure indicator on the region
+\eqref{eq:target-region} over $O$ and then over each Frobenius
+ball gives zero, since repeated singular values are Lebesgue-null.
+The same integral in reverse order is the volume of failures
+in that region, by rotation invariance of the ball and
+Lebesgue measure. Measurability follows from the strict test.
+Thus almost surely on the stated event the reference flow
+learns $T$. In both cases Propositions~\ref{prop:margin}
+and~\ref{prop:transfer} give uniform convergence, since cell
+averaging preserves zero exactly.
+\end{proof}

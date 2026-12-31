@@ -1,0 +1,71 @@
+\section{Proof of Proposition~\ref{prop:classification}: classification of singular limits}
+\label{app:classification}
+
+Suppose $A_0$ is $C^1$ and $a=\Delta_\infty>0$.
+Proposition~\ref{sde:thm:rank}, applied with $Z=I_d$, selects
+one stationary component in $\mathscr S_a$, of even corank.
+
+\paragraph{Total collapse.}
+If $a=\|T\|_{\F}^2/2$, Theorem~\ref{node:thm:total-collapse-rigidity}
+gives even $d$, $tP_t\to-T^{-\top}$ and $t(\Delta_t-a)\to d$.
+Moreover $A_t=B_t+(\log r_t)I_d$, where $B_t$ converges and
+$tr_t\to(\det T)^{-1/d}$. Hence
+$\|A_t\|_{\Hcal}=\sqrt d\log t+O(1)$.
+Since $\operatorname{pol}(T^{-\top})=\operatorname{pol}(T)$,
+the polar limit is $-\operatorname{pol}(T)$.
+
+\paragraph{Partial collapse.}
+Otherwise Theorem~\ref{node:thm:regular-partial} and
+Corollary~\ref{node:cor:partial-endpoint-classification} give even
+missing dimension $q$, finite endpoint and frame length, and
+\[
+ P_t\to T\Pi,\qquad t(\Delta_t-a)\to q,\qquad
+ \|A_t\|_{\Hcal}=\sqrt q\log t+O(1).
+\]
+Here $\Pi$ commutes with $T^\top T$, including at repeated singular
+values. In the limiting block frames the target is $\diag(T_a,T_c)$;
+the retained predictor block tends to $T_a$ and $t$ times the missing
+block tends to $-T_c^{-\top}$. Taking polar factors block by block
+therefore gives $\operatorname{pol}(T)(2\Pi-I_d)$.
+
+\paragraph{Realizing each limit.}
+Choose a singular value decomposition $T=U\diag(\beta_i)V^\top$
+with $\beta_1\le\cdots\le\beta_d$, $U,V\in\SO(d)$ and
+right singular vectors diagonalizing
+$\Pi$. Let $J_q$ flip the signs of the $q$ discarded coordinates.
+Since $q$ is even, a smooth rotation path $O$ joins $V$ to $UJ_q$.
+The affine isometry
+\[
+ A=O'O^\top+O D O^\top
+\]
+gives $\Phi(A)=UJ_q\Phi(D)V^\top$ by changing variables in
+\eqref{eq:model}. Hence training $A$ is equivalent to training
+$D$ toward $J_q\diag(\beta_i)$. For a constant diagonal profile
+$D=\diag(z_i)$, \eqref{eq:adjoint} acts separately on each
+coordinate. Keep $e^{z_i}=\beta_i$ in retained directions.
+In every discarded direction,
+\[
+ \dot z_i=-e^{z_i}(e^{z_i}+\beta_i),\qquad
+ \partial_t e^{-z_i}=e^{z_i}+\beta_i .
+\]
+Thus $e^{z_i}\sim 1/(\beta_i t)$ and $P_t\to T\Pi$.
+
+
+\paragraph{A sharp test for convergence.}
+A failing trajectory approaches a stationary component
+missing an even number of directions, even for $L^2$ starts
+(Proposition~\ref{sde:thm:rank}). Its limiting loss
+is therefore at least $(\beta_1^2+\beta_2^2)/2$. Since its
+loss decreases strictly by \eqref{eq:adjoint}, this sharpens
+the test in Proposition~\ref{prop:margin}:
+\[
+ B_*<\infty\iff\exists\,t:\quad
+ \|P_t-T\|_{\F}^2\le\beta_1^2+\beta_2^2 .
+\]
+The threshold cannot be increased: in the construction above,
+discard the two least singular directions and take their
+initial $e^{z_i}$ arbitrarily small. The initial squared
+error then approaches the threshold from above.
+
+
+This proves all assertions of Proposition~\ref{prop:classification}.\hfill$\square$

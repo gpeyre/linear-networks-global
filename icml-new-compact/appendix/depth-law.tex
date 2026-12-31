@@ -1,0 +1,167 @@
+\section{The conserved law and endpoint metric}
+\label{node:sec:gram-geometry}
+
+We study partial collapse for squared loss under gradient
+flow ($\eta=0$). When some singular values vanish and others stay
+positive, we need to compare the speeds of training in different
+singular directions. The operator governing these speeds depends
+on the entire depth profile. We use the conserved quantity
+\eqref{node:eq:depth-law} to compare it with the corresponding
+operator for a balanced network with the same predictor.
+
+By Proposition~\ref{node:prop:depth-conservation} the measure
+$\mathcal C_{A_0}$ is fixed along training. We use
+$\mu_0=|\mathcal C_{A_0}|$ and $D_0,\chi_0$ from
+\eqref{node:eq:measure-depth-defect} at initialization. Thus
+\eqref{node:eq:gram-order} holds at every training time with
+the same bounds. Write $G_t(s)=X_{A_t}(s)^\top X_{A_t}(s)$.
+
+\subsection{Metric comparison and explicit convergence constants}
+We next translate the comparison of Gram paths into a
+comparison of the operators governing training. We use the
+balanced operator of \citet{Cohen2023} as a reference because
+its eigenvalues can be written explicitly in terms of the
+predictor singular values. For a general profile, define the
+positive self-adjoint endpoint operator
+\begin{equation}\label{node:eq:unbalanced-metric}
+ \mathcal M_A(E):=D\Phi(A)D\Phi(A)^*[E]
+ =\int_0^1P G(s)^{-1}P^\top E G(s)\,\dd s.
+\end{equation}
+Its balanced counterpart is $\Kcal_P$ defined below. Operator order
+always refers to the associated Frobenius quadratic forms.
+
+\begin{proposition}[Balanced endpoint metric]\label{node:prop:balanced-endpoint}
+The balanced operator is
+\begin{equation}\label{node:eq:balanced-endpoint}
+ \Kcal_P(E):=\int_0^1(PP^\top)^{1-s}E(P^\top P)^s\,\dd s.
+\end{equation}
+For $P=U\diag(\sigma_i)V^\top$, it acts entrywise on $U^\top EV$
+with coefficients $\mathsf L(\sigma_i^2,\sigma_j^2)$, where
+\[
+ \mathsf L(a,b):=\frac{a-b}{\log a-\log b}\ (a\ne b),\qquad
+ \mathsf L(a,a):=a .
+\]
+Consequently, as operators on Frobenius matrix space,
+\begin{equation}\label{node:eq:balanced-coercivity}
+ \sigma_{\min}(P)^2 I\preceq\Kcal_P
+ \preceq\sigma_{\max}(P)^2 I .
+\end{equation}
+If $\mathcal C_{A_0}=0$, then
+$\dot P_t=-\Kcal_{P_t}(\nabla\ell(P_t))$ exactly.
+\end{proposition}
+\begin{proof}
+Integration of $\sigma_i^{2(1-s)}\sigma_j^{2s}$ gives the
+logarithmic mean, which lies between its arguments.
+The last assertion follows from \eqref{node:eq:gram-order} with
+$D_0=0$, substituted into \eqref{node:eq:unbalanced-metric}.
+\end{proof}
+
+\begin{corollary}[Balanced metric comparison without balancedness]
+\label{node:cor:metric-comparison}
+Along any trajectory with a finite measure-valued depth law,
+using the constants of Theorem~\ref{node:prop:measure-gram-comparison},
+\begin{equation}\label{node:eq:metric-comparison}
+ e^{-2\chi_0}\Kcal_{P_t}\preceq\mathcal M_{A_t}
+ \preceq e^{2\chi_0}\Kcal_{P_t}.
+\end{equation}
+Also, every forward propagator satisfies, for $0\le a\le b\le1$,
+\begin{equation}\label{node:eq:forward-comparison}
+ \norm{P_{A_t}(b,a)}_{\op}
+ \le e^{\chi_0}\norm{P_t}_{\op}^{\,b-a}.
+\end{equation}
+For squared loss, all these norms are therefore at most
+$e^{\chi_0}\max\{1,\norm T_{\op}+\sqrt{2\Delta_0}\}$,
+uniformly in training time.
+\end{corollary}
+\begin{proof}
+At fixed depth, \eqref{node:eq:gram-order} bounds both $G$ and $G^{-1}$
+relative to the corresponding balanced matrices by factors
+$e^{\pm D_0(s)}$. Congruence by $P$ and positivity of tensor products
+give factors $e^{\pm2D_0(s)}$ for the operator
+$E\mapsto PG^{-1}P^\top EG$. Integration proves
+\eqref{node:eq:metric-comparison}, using
+$P(P^\top P)^{-s}P^\top=(PP^\top)^{1-s}$.
+
+Put $H=P_t^\top P_t$. Since its powers commute,
+\[
+ G_t(b)\preceq e^{\chi_0}H^b
+ \preceq e^{\chi_0}\norm{P_t}_{\op}^{2(b-a)}H^a
+ \preceq e^{2\chi_0}\norm{P_t}_{\op}^{2(b-a)}G_t(a).
+\]
+Conjugating by $X_{A_t}(a)^{-1}$ and taking square roots proves
+\eqref{node:eq:forward-comparison}. The loss bounds the endpoint norm
+as stated.
+\end{proof}
+
+Forward propagation is thus bounded even on a failing trajectory.
+Inverse propagation can still diverge when the endpoint becomes
+singular. The operator in \eqref{node:eq:metric-comparison} still
+depends on the entire Gram path. Replacing it by $\Kcal_{P_t}$ would change the dynamics.
+
+\subsection{Residual estimates from the conserved law}
+
+The general classification in Proposition~\ref{sde:thm:rank} already
+selects an even corank and gives logarithmic control growth. The
+conserved depth law supplies the stronger residual estimates needed
+for the moving-block argument.
+
+\begin{lemma}[Logarithmic residual estimate]
+\label{node:lem:log-residual}
+If $\mathcal C_{A_0}$ is a finite measure, then for all $t\ge0$,
+\begin{equation}\label{node:eq:log-residual}
+ v_t^2\ge\frac{e^{-2\chi_0}}{4m_t}N(P_t)^2,
+ \qquad
+ \norm{\dot P_t}_{\F}
+ \le e^{\chi_0}\norm{P_t}_{\op}v_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a singular-vector basis, $\Kcal_P$ has coefficients
+$\mathsf L(\sigma_i^2,\sigma_j^2)$, where
+$\mathsf L(a,b):=(a-b)/(\log a-\log b)$, extended by
+$\mathsf L(a,a)=a$. For $a\ge b>0$,
+\[
+ \mathsf L(a,b)\ge\frac{a}{1+\log(a/b)}
+ \ge\frac{a+b}{2(1+\log(a/b))}.
+\]
+The first inequality is $1-e^{-x}\ge x/(1+x)$.
+Since all singular values are at most $\Lambda$,
+$\log\mathrm{cond}(P_t)\le m_t-1$.
+Thus each coefficient is at least
+$(\sigma_i^2+\sigma_j^2)/(4m_t)$.
+Summation and \eqref{node:eq:metric-comparison} prove the first assertion.
+The same comparison gives
+$\norm{\mathcal M_{A_t}}\le e^{2\chi_0}\norm{P_t}_{\op}^2$.
+For any positive self-adjoint operator $M$,
+$\norm{ME}^2\le\norm M\ip E{ME}$; apply this to
+$\dot P_t=-\mathcal M_{A_t}(P_t-T)$ to obtain the second assertion.
+\end{proof}
+
+\begin{theorem}[Regular refinement of pathwise classification]
+\label{node:thm:rank-selection}
+Suppose $\mathcal C_{A_0}$ is a finite measure. The endpoint approaches
+one component $\mathscr C\subseteq\mathscr S_a$, where
+$a=\Delta_\infty$. With $u_t=\Delta_t-a$,
+\begin{equation}\label{node:eq:polylog-bounds}
+ m_t+\|A_t\|_{\Hcal}=O(\log(e+t)),\qquad u_t=O((1+t)^{-1}),\qquad
+ \int_0^\infty\bigl(N(P_t)^2+\dist(P_t,\mathscr C)^2\bigr)\,\dd t<\infty.
+\end{equation}
+If $a>0$, each missing singular value is $t^{-1+o(1)}$.
+\end{theorem}
+\begin{proof}
+If $a=0$, Proposition~\ref{prop:margin} gives all claims exponentially.
+Otherwise Lemma~\ref{sde:lem:budget} and Proposition~\ref{sde:thm:rank},
+with $Z=I_d$, give the component, control, loss and singular-value
+assertions. Liouville's formula bounds
+$m_t\le C+\sqrt d\|A_t\|_{\Hcal}$.
+On the tail, Lemmas~\ref{node:lem:stationary-error}
+and~\ref{node:lem:log-residual} give
+$\dist(P_t,\mathscr C)^2+N(P_t)^2\le C\log(e+t)v_t^2$:
+the other stationary components are separated from $\mathscr C$.
+Since $\int_t^{2t}v_z^2\,\dd z\le u_t\le C/t$, dyadic summation
+proves integrability.
+\end{proof}
+
+The convergence of the endpoint to a single point within a component,
+also at repeated target singular values, is proved in
+Corollary~\ref{node:cor:partial-endpoint-classification}.
