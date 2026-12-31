@@ -1,0 +1,38 @@
+\section{Proof guide, scaling and comparison}\label{app:notation}
+\subsection{Roadmap}
+
+The appendix supplies the details for the main-text results.
+We use squared loss throughout.
+
+\paragraph{Transfer from the reference flow.}
+Appendix~\ref{app:comparison} proves Proposition~\ref{prop:transfer}
+using the product bounds of Appendix~\ref{app:resnets} and the mesh
+estimate of Appendix~\ref{node:sec:finite-depth}.
+Appendices~\ref{app:explicit} and~\ref{app:steps} give explicit
+constants, initial velocities and discrete momentum. The mesh appendix
+also proves sharpness of the depth and inertia orders.
+
+\paragraph{Classification and smooth initialization.}
+Appendix~\ref{node:sec:unrestricted} identifies stationary matrices
+and bounds their distance by the endpoint residual.
+Appendix~\ref{app:reference} quantizes the limiting loss, selects a component of even corank
+and excludes strict inversions for every continuous reference,
+including the ODE. Appendix~\ref{node:sec:collapse} proves total-collapse
+rigidity and nullity from a decreasing normalized loss.
+The conserved depth law refines the shared rank estimates and
+controls partial collapse in
+Appendices~\ref{node:sec:gram-geometry}--\ref{node:sec:resolution-two};
+the endpoint-length corollary then completes the classification
+assembled in Appendix~\ref{app:classification}.
+Appendix~\ref{app:target} treats random targets.
+The common control-space graph criterion in
+Appendix~\ref{app:control-cones} and its ODE verification in
+Appendix~\ref{node:sec:basin-cones} exclude the remaining partial fits.
+Appendix~\ref{node:sec:completion} proves the covariance extension.
+
+\paragraph{Independent layers.}
+Appendix~\ref{app:sde} gives the pathwise comparison and its sharp depth
+threshold, and applies the shared total-collapse proof. The Brownian distortion
+estimates in Appendix~\ref{app:sde-depth} verify the common graph
+criterion. Appendix~\ref{app:sde-trap} concludes by Gaussian slicing
+and a Cameron--Martin shift, and treats finite-variance layer laws.

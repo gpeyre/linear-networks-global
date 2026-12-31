@@ -1,0 +1,163 @@
+\section{From One Flow to All Large Depths}\label{sec:reduction}
+
+We first treat the neural ODE with any initial profile
+$A_0\in\Hcal$. A single observation of the reference predictor
+can certify both estimates in Section~\ref{sec:model} with
+$\delta_N=N^{-1}$. The comparison with other depths and
+inertias will also apply to the SDE once we estimate its
+discretization error in Section~\ref{sec:sde}.
+
+\subsection{Bounded Weights and Exact Fitting}
+
+Many weight profiles yield the same predictor. Even the
+identity can be realized by arbitrarily large constant
+weights, by making any number of full turns in a plane.
+The link between predictor accuracy and bounded weights
+comes from the training dynamics.
+
+\Needspace{8\baselineskip}
+\begin{proposition}[A finite-time test for convergence]
+\label{prop:margin}
+Let $B_*:=\sup_{t\ge0}\|A_t\|_{\Hcal}$. Then
+\begin{equation}\label{eq:hitting}
+ \exists\,u\ge0:\ \|P_u-T\|_{\F}<\sigma_{\min}(T)
+ \iff B_*<\infty .
+\end{equation}
+Either condition is equivalent to $\Delta_t\to0$. In this
+case $A_t$ converges in $\Hcal$ and
+$\Delta_t\le\Delta_0\exp(-2e^{-2B_*}t)$ for every $t\ge0$.
+\end{proposition}
+
+Once the test holds, $\sigma_{\min}(P_t)$ stays above a
+positive constant $c$. The key estimate below bounds any
+increase in $\log(1+\|A_t\|_{\Hcal})$ by the drop in
+prediction error divided by $c$.
+
+\begin{proof}
+\emph{Bounded weights imply exponential decay.}
+Write $E_t=P_t-T$. At a fixed time, put $X=X_A$ and
+$Q(s)=P X(s)^{-1}$. A perturbation at depth $s$ acts on
+the input through $X(s)$ and on the output through $Q(s)$.
+Variation of constants gives
+\begin{equation}\label{eq:adjoint}
+ \dot A=-G_A E,\qquad
+ (G_A E)(s):=Q(s)^\top E X(s)^\top ,
+\end{equation}
+where $G_A=D\Phi(A)^*$. In particular $G_A$ is injective.
+If $\|A\|_{\Hcal}\le B$, Gronwall on $[0,s]$ and $[s,1]$
+bounds $\|Q(s)^{-1}\|_{\op}\|X(s)^{-1}\|_{\op}$ by $e^B$.
+The same estimate holds for the forward matrices, so
+\[
+ e^{-B}\|E\|_{\F}\le\|G_A E\|_{\Hcal}\le e^B\|E\|_{\F}.
+\]
+
+For a bounded path, \eqref{eq:energy} and \eqref{eq:adjoint}
+give $-\dot\Delta\ge2e^{-2B_*}\Delta$. Thus the error tends
+to zero and $\|\dot A\|_{\Hcal}\le e^{B_*}\sqrt{2\Delta}$ is
+integrable. In particular the test eventually holds.
+
+\emph{Passing the test bounds the weights.}
+Suppose the test holds at $u$. By loss monotonicity,
+$\sigma_{\min}(P_t)\ge c:=\sigma_{\min}(T)-\|E_u\|_{\F}>0$
+for $t\ge u$. Put $F=G_A E$. Then
+$F'=FA^\top-A^\top F$ in depth, and $F(0)=P^\top E$,
+$F(1)=EP^\top$. Integrating by parts gives
+\[
+ 2c\|E\|_{\F}\le\|F(0)\|_{\F}+\|F(1)\|_{\F}
+ \le 2(1+\|A\|_{\Hcal})\|F\|_{\Hcal}.
+\]
+Here the upper bound follows by writing $F(0)$ and $F(1)$
+as the mean of $F$ plus the integrals of $(s-1)F'$ and
+$sF'$, respectively. Since $-\partial_t\|E\|_{\F}=
+\|F\|_{\Hcal}^2/\|E\|_{\F}$ until exact fitting,
+\[
+ c\,\partial_t\log(1+\|A\|_{\Hcal})
+ \le -\partial_t\|E\|_{\F}.
+\]
+Up to time $u$ the length is at most $\sqrt{u\Delta_0}$
+by \eqref{eq:energy}. Integration after $u$ gives
+\begin{equation}\label{eq:finite-certificate}
+ 1+B_*\le
+ (1+\|A_0\|_{\Hcal}+\sqrt{u\Delta_0})\,e^{\|E_u\|_{\F}/c}.\qedhere
+\end{equation}
+\end{proof}
+
+Since the inequality in \eqref{eq:hitting} is strict,
+continuous dependence at fixed time makes the set of
+successful pairs $(T,A_0)$ open in $\GL^+(d)\times\Hcal$.
+
+\subsection{Finite Depth and Momentum}
+
+We next compare every trained network to this one bounded
+flow. No bound on a finite network or on a trajectory with
+momentum is assumed.
+
+\begin{proposition}[Uniform transfer]\label{prop:transfer}
+Assume $B_*<\infty$. Initialize finite networks within
+$O(N^{-1})$ of the cell averages \eqref{node:eq:averages}
+in $\Hcal$, and set $\dot A_0^{(N,\eta)}=0$ when $\eta>0$.
+Then uniform convergence holds with $\delta_N=N^{-1}$ and any exponent
+$0<\lambda<2e^{-2B_*}$ in \eqref{eq:main-rate}--\eqref{eq:main-error}.
+\end{proposition}
+
+The first estimate retains any rate strictly below the
+reference bound. The second tracks the entire prediction
+path. A direct Gronwall estimate on the weights would
+grow exponentially in time. Comparing predictors first
+multiplies the weight discrepancy by the decaying reference
+residual, making its effect integrable.
+
+\begin{proof}[Proof sketch]
+Write $Y=A^{(N,\eta)}$, $E_N=\Phi_N(Y)-T$ and
+$G_N=D\Phi_N(Y)^*$. Fix $\omega=\lambda/2$ and work up
+to a possible exit of $Y$ from a ball of radius $B>B_*$
+with $e^{-2B}>\omega$. Uniformly for large depths,
+$G_N^*G_N\succeq mI$ for some $m>\omega$. Indeed the least
+singular value of each product omitting one layer is at least
+$e^{-B}(1-B^2/N)$ by Appendix~\ref{app:resnets}.
+
+The defect $\mathcal R=\dot Y+G_NE_N$ vanishes for
+gradient flow. Otherwise it satisfies
+$\eta^2\dot{\mathcal R}+\mathcal R=\eta^2\partial_t(G_NE_N)$.
+Since $\dot E_N=-G_N^*G_NE_N+G_N^*\mathcal R$, integrating
+both equations with weight $e^{\omega t}$ gives
+\[
+ \int_0^S e^{\omega t}\|\mathcal R_t\|\,\dd t
+ \le C\eta^2\|E_N(0)\| .
+\]
+This gives \eqref{eq:main-rate} until exit.
+
+To rule out exit, put $W=(Y-Y_0)-(A-A_0)$,
+$D=E_N-E$ and $G=D\Phi(A)^*$. Matching the cell averages
+gives $\|G_N-G\|\le C(N^{-1}+\|W\|)$, whereas
+\[
+ \dot D=-G_N^*G_N D-(G_N^*G_N-G^*G)E+G_N^*\mathcal R .
+\]
+The term depending on $W$ is multiplied by the decaying
+reference error $E$. The same holds in the equation for
+$\dot W$. Thus for
+$Z(S)=e^{\omega S}\|D_S\|+\int_0^S e^{\omega t}\|\dot W_t\|\,\dd t$
+we obtain
+\[
+ Z(S)\le C\left(N^{-1}+\eta^2+
+ \int_0^S e^{\omega t}\|E_t\|Z(t)\,\dd t\right).
+\]
+Since $e^{\omega t}\|E_t\|$ is integrable, Gronwall gives
+\eqref{eq:main-error} uniformly in $S$. Also
+$\|Y_S\|\le B_*+Z(S)+O(N^{-1})$, preventing exit and
+giving finite length. Appendix~\ref{app:comparison} details
+the estimates.
+\end{proof}
+
+A finite run passing \eqref{eq:hitting} suffices to compute
+a conservative depth and inertia range: insert
+\eqref{eq:finite-certificate} into Appendix~\ref{app:explicit}.
+For $C^1$ profiles, cell averaging costs $O(N^{-1})$ in
+$\Hcal$. Thus the bound on $Z$ gives the same order
+$O(N^{-1}+\eta^2)$ for the uniform weight error.
+Neither term in the predictor bound can in general be improved
+(Appendix~\ref{app:rhb-error}).
+
+It remains to identify the pairs for which the test succeeds.
+Section~\ref{sec:collapse} first determines what the predictor
+must do if the test fails.

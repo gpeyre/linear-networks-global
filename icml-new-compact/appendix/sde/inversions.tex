@@ -1,0 +1,182 @@
+\subsection{Strict inversions and best partial fits}
+
+\subsubsection{The Hessian on a failing trajectory}
+
+Let $\mathscr A_t=-D^2\mathcal L_Z(a_t)$ be the self-adjoint linearization of
+training on $\Hcal$. Call a selected component \emph{nonoptimal at its
+rank} if some retained singular value is strictly smaller than a missing
+one. A tie need not produce an unstable direction.
+
+\begin{lemma}[Fast unstable subspace]\label{sde:lem:gap}
+Along a failing path selecting a component nonoptimal at its rank,
+$\mathscr A_t$ has a nonzero finite-dimensional spectral subspace
+with eigenvalues at least $c_1/(\log t)^2$ for all late times.
+The rest of the spectrum is bounded above by $t^{-1/2+o(1)}$.
+The orthogonal projector $D_t$ onto this upper band satisfies
+$\norm{\dot D_t}_{\op}\le t^{-1/2+o(1)}$.
+\end{lemma}
+\begin{proof}
+At a given late time freeze the left and right singular frames of $P_t$
+with the retained modes first. For nearby controls write the predictor as
+$\left(\begin{smallmatrix}A&B\\ C&J\end{smallmatrix}\right)$ in
+these frames and put
+\[
+ f=(A,B,C),\qquad S=J-CA^{-1}B,\qquad
+ p(f)=\begin{pmatrix}A&B\\ C&CA^{-1}B\end{pmatrix}.
+\]
+At the base point $B=C=0$, $A$ is uniformly invertible and
+$\norm S=t^{-1+o(1)}$. All $O(\cdot)$ bounds below are at this
+base point. By \eqref{sde:eq:prop}, the first two derivatives of
+$\Phi_Z^{-1}$ (matrix inversion of the endpoint) have norms
+$\le t^{1+o(1)}$: differentiating the inverse propagator inserts
+controls between backward segments whose lengths sum to one.
+Since $S=((\Phi_Z^{-1})_{22})^{-1}$, the inverse derivative formulas
+give $\norm{D^j S}\le t^{-1+o(1)}$ for $j=1,2$ as well.
+This cancellation in the Schur complement is essential; the same
+estimate need not hold for $D^2 J$.
+
+Let $\psi(f)=\frac12\norm{p(f)-T}^2$, with $T$ in the frozen frames,
+and let $f_*$ be the coordinates of a nearest stationary fit.
+This fit has invertible leading block and $\nabla\psi(f_*)=0$
+because the residual is normal to the rank manifold.
+Proposition~\ref{sde:thm:rank} and Lemma~\ref{sde:lem:spectral} give
+$\norm{f-f_*}\le t^{-1/2+o(1)}$.
+The first two derivatives of $f$ are $t^{o(1)}$ in norm.
+The chain rule therefore gives in operator norm
+\begin{equation}\label{sde:eq:pull}
+ \mathscr A_t= -Df^* D^2\psi(f_*) Df+O(t^{-1/2+o(1)}).
+\end{equation}
+In singular coordinates of the fit, with $T=\diag(D,H)$ as before,
+the quadratic form of the rank Hessian is
+\[
+ \norm{\delta A}^2+\norm{\delta B}^2+\norm{\delta C}^2
+ -2\sum_{i,j}\frac{H_{jj}}{D_{ii}}\,\delta B_{ij}\delta C_{ji}.
+\]
+Its negative index counts strict inversions, and the zero directions
+correspond to ties. Changing to the frozen chart gives a congruence
+by a uniformly conditioned map: at the fit the tangent projection
+onto the first three blocks has inverse $Dp(f_*)$ of bounded norm.
+All nonzero eigenvalues are thus separated from zero uniformly.
+
+For a cotangent vector $y$ of the first three blocks, insert zero
+in the last block to obtain $Y$. The proof of Lemma~\ref{sde:lem:window},
+with $Y$ in place of $E$, gives
+\[
+ R_t\norm{Df^*y}_{\Hcal}\ge c_2
+  \big(\norm{P_t^\top Y}+\norm{YP_t^\top}\big)\ge c_3\norm y.
+\]
+The second inequality uses the retained diagonal block in the frozen
+frames. Thus $Df$ is onto, and the nonzero spectrum of the leading
+operator in \eqref{sde:eq:pull} has modulus at least $c_4/R_t^2$.
+Indeed it equals the nonzero spectrum of the congruence by
+$(Df\,Df^*)^{1/2}$; the min--max principle on the images of the
+positive and negative spaces under the inverse gives the bound
+even with a kernel. The perturbation in \eqref{sde:eq:pull} is smaller
+than the gap, proving the spectral assertions.
+
+Finally, $\norm{\dot{\mathscr A}_t}\le\norm{D^3\mathcal L_Z(a_t)}v_t
+\le t^{-1/2+o(1)}$. The projector derivative is bounded by a
+constant times this quantity divided by the band separation.
+Indeed differentiation of $\mathcal L D=D\mathcal L$ determines
+the off-diagonal derivative by a Sylvester equation; in an eigenbasis
+of the upper band each column is obtained by a resolvent of the lower
+block with norm at most the reciprocal gap. The diagonal derivatives
+vanish by $D^2=D$, and the upper rank is bounded by $d^2$.
+\end{proof}
+
+\subsubsection{Separating two failing trajectories}
+
+\begin{proposition}[Strict inversions for a fixed reference]
+\label{common:prop:inversions}
+For any fixed continuous invertible reference $Z$, the initial
+drifts selecting a component nonoptimal at its rank have the
+local cone property of Lemma~\ref{sde:lem:slicing}.
+They are null for every full-support Gaussian law on $\Hcal$.
+\end{proposition}
+\begin{proof}
+We first record that the bound on $D^3\mathcal L_Z$ persists on shrinking balls.
+For a path satisfying \eqref{sde:eq:prop} let $K=\sup_{b\ge s}
+\norm{U_t(b,s)}_{\op}\le t^{o(1)}$. Variation of constants bounds
+all forward propagators at $a_t+h$ by
+$K\exp(K\norm h_{\Hcal})$. Inserting controls into these
+propagators bounds the first three endpoint derivatives, and thus
+$D^3\mathcal L_Z$, by $t^{o(1)}$ on $\norm h_{\Hcal}\le t^{-1/4}$.
+
+Group failing trajectories by an integer $k$ so large that for
+every $t\ge k$ all the following hold:
+\[
+ \begin{gathered}
+ v_t\le t^{-3/8},\qquad
+ \sup_{\norm h_{\Hcal}\le t^{-1/4}}\norm{D^3\mathcal L_Z(a_t+h)}\le t^{1/32},
+ \qquad \norm{\dot D_t}\le t^{-1/4},\\
+ \mathscr A_t|_{\operatorname{ran}D_t}\ge t^{-1/16} I,\qquad
+ \mathscr A_t|_{\ker D_t}\le t^{-1/4} I,\qquad D_t\ne0 .
+ \end{gathered}
+\]
+These exhaust the event by Lemma~\ref{sde:lem:gap}. One may use the
+spectral cut at $\tfrac12 t^{-1/16}$ for sufficiently large $k$.
+
+
+Fix this class and compare two members at time $k$. Suppose their
+difference $z$ satisfies $\norm z<k^{-1/4}$ and
+$\norm{D_kz}>\norm{(I-D_k)z}$ with the first trajectory
+defining the projector. As long as $\norm z\le t^{-1/4}$,
+\[
+ \dot z=\mathscr A_t z+e,\qquad \norm e\le t^{1/32}\norm z^2 .
+\]
+Put $p=\norm{D_t z}$, $w=\norm{(I-D_t)z}$. Differentiation gives
+\[
+ p'\ge t^{-1/16}p-\epsilon_t\norm z,\qquad
+ w'\le t^{-1/4}w+\epsilon_t\norm z,\qquad
+ \epsilon_t=t^{-1/4}+t^{-7/32},
+\]
+using the upper right derivative for $w=0$. Hence $p>w$ is preserved
+and $p'\ge \frac12t^{-1/16}p$ for large $k$. The difference must
+hit the shrinking radius. At the first hit the same expansion gives
+\[
+ \norm{\dot z}\ge t^{-1/16}p-t^{1/32}\norm z^2
+ \ge \tfrac13 t^{-5/16}.
+\]
+This contradicts $\norm{\dot z}\le2t^{-3/8}$ from the two velocity
+bounds. Thus the positive cone of
+$Q(z)=2\|D_k z\|^2-\|z\|^2$ is forbidden for short chords.
+The spectral cut makes this form continuous locally along the
+class. The countably many starting times $k$ give the local cone
+property. Pullback by the finite-time flow and
+Lemma~\ref{node:lem:gaussian-cone} prove Gaussian nullity.
+\end{proof}
+
+
+
+
+\subsubsection{The remaining case: a best proper partial fit}
+
+Thus only a best approximation of rank $d-q$ with even
+$2\le q<d$ remains. It retains the $d-q$ largest singular
+values of $T$, allowing all choices within ties. We call
+approach to this set a \emph{best partial collapse}.
+\begin{proposition}[Speed at a best fit]\label{sde:prop:best}
+If a trajectory selects a best rank-$r$ component with $0<r<d$,
+then $v_t+N(P_t)\le t^{-1+o(1)}$.
+\end{proposition}
+\begin{proof}
+The pullback calculation \eqref{sde:eq:pull} also applies here. Its leading
+operator is nonpositive. Before substituting the estimate on $N(P_t)$,
+the chain rule there gives
+\[
+ \sup\operatorname{spec}\mathscr A_t
+ \le t^{o(1)}(N(P_t)+t^{-1})
+ \le t^{o(1)}(v_t+t^{-1}).
+\]
+Indeed the error in using the nearest rank-critical Hessian is
+$O(N(P_t))$ times the bounds on the chart derivatives, and the
+Schur complement and its derivatives contribute $t^{-1+o(1)}$.
+If $v_t\le t^{-\gamma+o(1)}$ with $\gamma<1$, then
+$(\log v_t)'\le\sup\operatorname{spec}\mathscr A_t
+\le t^{-\gamma+o(1)}$. On $[t-t^{\gamma-\epsilon},t]$ the speed is
+therefore at least $v_t e^{-o(1)}$ for each fixed $0<\epsilon<\gamma$.
+Since the integral of its square there is $O(1/t)$, this improves
+$\gamma$ to $(1+\gamma)/2$ by letting $\epsilon\downarrow0$.
+Starting with $1/2$ and iterating proves the bound, using the
+window estimate once more for $n$.
+\end{proof}

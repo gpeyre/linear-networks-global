@@ -1,0 +1,105 @@
+\section{Introduction}\label{sec:intro}
+
+Consider learning a half-turn of the plane. A linear neural ODE
+can realize it by rotating at constant angular speed. Yet if
+the initial vector field is zero, gradient flow contracts the
+plane to a point. The target is reachable, the loss is a
+strictly convex quadratic in the predictor, and training still
+fails.
+
+From zero weights, training succeeds for almost every planar
+target of positive determinant. For any fixed target of positive
+determinant in any dimension, we prove almost-sure convergence
+under two random initializations: a smooth Gaussian perturbation
+of a depth profile, or independent Gaussian layers. The width
+equals the input dimension and the initial loss can be large.
+In both cases one random draw suffices for the limiting model
+and all sufficiently deep networks.
+
+\paragraph{Why infinite depth matters.}
+Residual connections allow each layer to make a small change
+to the input \citep{HeZhangRenSun2016Deep}. Scaling this change
+inversely with depth gives a discretization of a neural ODE
+\citep{ChenRubanovaBettencourtDuvenaud2018}. The linear ODE
+predictor is invertible for every finite weight profile.
+Its derivative with respect to the weights is surjective, so
+every finite stationary point is optimal. The half-turn
+illustrates the remaining difficulty: the weights can diverge
+while the predictor approaches a singular matrix.
+
+\paragraph{Depth and width.}
+For two factors, sufficient initial imbalance gives exponential
+convergence without a small initial loss
+\citep{MinTarmounVidalMallada2021,MinVidalMallada2023}.
+At greater depth, \citet{DuHu2019} use Gaussian initialization
+with sufficiently wide hidden layers.
+\citet{AroraCohenGolowichHu2019} use approximate
+balance and an initial prediction error below the distance of
+the target to singular matrices. For identity initialization,
+\citet{Bartlett2018} prove convergence for positive definite
+targets and exhibit failures for symmetric targets with negative
+eigenvalues. At fixed depth, \citet{BahRauhutTerstiegeWestdickenberg2022}
+prove convergence of gradient flow to a critical point and,
+for almost all starts, optimality at some rank. Our results
+guarantee recovery of the full-rank target itself.
+
+\paragraph{Depth scaling at initialization.}
+The scale depends on how the layers are correlated.
+\citet{PeluchettiFavaro2020} derive diffusion limits for deep
+random networks. For ResNets of depth $N$,
+\citet[Propositions~11--12]{MarionFermanianBiauVert2025}
+obtain an SDE at scale $1/\sqrt N$ for independent Gaussian
+layers and an ODE at scale $1/N$ for samples of a regular
+profile. We study training at these two critical scales.
+Other dependence structures admit other powers: long-range
+correlations can yield fractional Brownian limits
+\citep{BenningNourdinPeccati2026}.
+
+\paragraph{Training residual networks.}
+\citet{BarboniPeyreVialard2022ResNets} use a local convergence
+condition for continuous-depth networks.
+\citet{MarionChizat2024} study the $1/\sqrt N$ scaling with a
+scalar readout and small initial error. We allow arbitrary
+initial error for a square matrix predictor.
+\citet{SanderAblinPeyre2022} give a first-order discretization
+bound throughout training for small, regular initial weights
+and small initial loss. \citet{MarionWuSanderBiau2023}
+treat nonlinear networks under local assumptions. Our comparison
+uses only boundedness of the limiting training trajectory.
+For balanced linear products, \citet{Cohen2023} identify the
+limiting predictor dynamics. We use the depth conservation
+law of \citet{PfaffUhlenbeck2026} to compare the training metric
+with its balanced counterpart even as the predictor loses rank.
+In control space, \citet{GassiatSuciu2026} prove almost-sure
+convergence from Brownian paths for step-two nilpotent systems.
+The matrix fields here generate $\mathfrak{gl}_d$, which is
+non-nilpotent for $d\ge2$.
+
+\paragraph{Momentum.}
+For wide deep linear networks, \citet{WangLinAbernethy2021}
+prove acceleration for discrete heavy-ball updates with
+orthogonal initialization. Exponential rates for heavy-ball
+flow \citep{Polyak1964} under a Polyak--\L{}ojasiewicz inequality
+\citep{ApidopoulosGinattaVilla2022} require a gradient bound
+that degenerates in the half-turn example. We prove that
+almost surely this bound holds along the limiting gradient
+flow and persists for small inertia. We make no acceleration claim.
+
+\paragraph{Contributions.}
+From zero weights we identify all planar exceptions and give
+an explicit region of generic convergence in higher dimensions
+(Theorem~\ref{thm:target}). For each fixed target we prove
+almost-sure convergence both for smooth profiles sampled with
+only $O(\log N)$ Gaussian matrices at depth $N$
+(Theorem~\ref{thm:main}) and for independent Gaussian layers
+(Theorem~\ref{thm:sde}). For the neural ODE,
+Propositions~\ref{prop:margin} and~\ref{prop:transfer} give a
+finite-time test and a predictor error of order $N^{-1}+\eta^2$
+times an exponentially decaying factor, where $\eta^2$ is the
+coefficient of acceleration. For the neural SDE the depth
+exponent drops to any value below $1/2$. The main difficulty
+in both limits is to exclude collapse. For smooth profiles we
+use a conserved quantity to identify the directions lost on
+failure (Proposition~\ref{prop:classification}). For independent
+layers a volume estimate and averaging of Brownian increments
+replace this argument.

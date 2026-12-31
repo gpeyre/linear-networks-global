@@ -1,0 +1,57 @@
+\section{Mesh consistency and sharp approximation orders}\label{node:sec:finite-depth}
+
+Only cell averages and their small $L^2$ perturbations are needed
+for Proposition~\ref{prop:transfer}. The following estimate also
+supplies the explicit constant used in Appendix~\ref{app:explicit}.
+
+\begin{lemma}[Consistency of the endpoint and its adjoint]
+\label{node:lem:mesh-consistency}
+Let $\|A\|_{\Hcal},\|Y\|_{\Hcal}\le B$, with $Y$ a step field on
+the uniform mesh, and let $\bar A$ be the cell averages of $A$. Then
+\begin{equation}\label{node:eq:finite-consistency}
+ \|\Phi_N(Y)-\Phi(A)\|_{\F}
+ +\|\Gcal_{N,Y}-\Gcal_A\|_{\F\to\Hcal}
+ \le K\big(N^{-1}+\|Y-\bar A\|_{\Hcal}\big),
+ \qquad K=2e^B(1+B)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $M=e^B$ and $a_k=\int_{I_k}\|A(s)\|_{\F}\,\dd s$.
+Expanding the integral equation twice bounds the local Euler
+remainder by $e^{a_k}a_k^2/2$. The other product norms multiply
+to at most $e^{B-a_k}$, so telescoping costs
+$M\sum_k a_k^2/2\le MB^2/(2N)$ for the endpoint. The same
+bound holds for replacing whole cells in the adjoint: its two
+products use disjoint depth intervals. Omitting the two pieces
+of the cell containing $s$ costs at most $Ma_k$ there, hence
+$MB/N$ in $L^2$. Finally $\Phi_N$ and $\Gcal_N$ are both
+$M$-Lipschitz on the ball by Appendix~\ref{app:rhb}, and the
+segment from $\bar A$ to $Y$ lies in that ball. The combined
+bound is $M(B^2+B)/N+2M\|Y-\bar A\|_{\Hcal}$, which implies
+\eqref{node:eq:finite-consistency}.
+\end{proof}
+
+\subsection{Sharp orders and regular samples}\label{app:rhb-error}
+Both orders in Proposition~\ref{prop:transfer} are necessary.
+For depth, the constant scalar profile $A_0=1$ and target $e$
+already give $e-(1+1/N)^N\sim e/(2N)$ at time zero.
+For inertia, take the scalar ODE with $A_0=0$, target $2$ and
+zero initial speed. Its initial force is $-1$. Writing
+$\varepsilon=\eta^2$, the velocity equation gives
+\[
+ Y_\varepsilon=\int_0^\varepsilon
+ (1-e^{-(\varepsilon-s)/\varepsilon})(1+O(\varepsilon))\,\dd s
+ =\varepsilon/e+O(\varepsilon^2),
+\]
+whereas gradient flow gives $A_\varepsilon=\varepsilon+O(\varepsilon^2)$.
+Both paths move by $O(\varepsilon)$ on this interval, justifying
+replacement of the force by its initial value. Since the endpoint
+exponential has derivative one at zero, the predictor error is of
+order $\eta^2$. Embed either example as one diagonal coordinate,
+with all other coordinates already fitted, to obtain $d\ge2$.
+
+For $A_0\in H^1$, cellwise Cauchy--Schwarz gives
+$\|\bar A_0^{(N)}-A_0\|_{\Hcal}\le N^{-1}\|A'_0\|_{\Hcal}$.
+Left endpoint or midpoint samples obey the same order.
+The displacement estimate~\eqref{eq:l1} then yields uniform
+weight error $O(N^{-1}+\eta^2)$, including the trained limits.

@@ -1,0 +1,267 @@
+\subsection{Rank selection for a continuous reference}\label{sde:sec:rank}
+
+Fix $Z$ as above. Write $a_t$ for gradient flow of $\mathcal L_Z$
+from an arbitrary $a_0\in\Hcal$, $X_t=X_{a_t}$, $P_t=\Phi_Z(a_t)$
+and $\Delta_t=\mathcal L_Z(a_t)$. The extra initial drift is used
+only to test exceptional sets. Matrix norms are Frobenius unless
+subscripted by $\op$. Positive constants $C,c_0$ may change
+between estimates and depend on the path.
+Put $U_t(b,s)=X_t(b)X_t(s)^{-1}$ for $b\ge s$, $Q_t(s)=U_t(1,s)$,
+$E_t=P_t-T$, $M_t=P_t^\top E_t$, and $v_t=\norm{\dot a_t}_{\Hcal}$.
+Variation of constants gives
+\begin{align}
+ D\Phi_Z(a_t)[h]&=\int_0^1 Q_t(s)h(s)X_t(s)\,\dd s,\label{sde:eq:D}\\
+ -\dot a_t(s)&=Q_t(s)^\top E_t X_t(s)^\top
+ =X_t(s)^{-\top}M_t X_t(s)^\top,\qquad
+ \dot\Delta_t=-v_t^2 .\label{sde:eq:similar}
+\end{align}
+Unless initially optimal, $v_t>0$ at every finite time by
+\eqref{sde:eq:similar}, invertibility and uniqueness. Write
+\[
+ R_t:=1+\norm{a_0}_{\Hcal}+\int_0^t v_z\,\dd z,\qquad
+ N(P):=\big(\norm{P^\top(P-T)}^2+\norm{(P-T)P^\top}^2\big)^{1/2}.
+\]
+\begin{lemma}[Two endpoint windows]\label{sde:lem:window}
+For $F(s)=X_a(s)^{-\top}M X_a(s)^\top$, including a scalar
+shift of such a field,
+\begin{equation}\label{sde:eq:endpoint-window}
+ \|F(0)\|+\|F(1)\|\le C(1+\|a\|_{\Hcal})\|F\|_{\Hcal}.
+\end{equation}
+Consequently $N(P_t)\le C(1+\|a_t\|_{\Hcal})v_t\le C R_t v_t$.
+If $\Delta_t\to0$, then $a_t$ converges strongly and exponentially
+to an exact fit.
+\end{lemma}
+\begin{proof}
+Put $J=1+\|a\|_{\Hcal}$. On every interval of length $J^{-2}$,
+$\int\|a(s)\|\,\dd s\le1$, so~\eqref{sde:eq:model} bounds the
+propagator and its inverse by a constant depending only on $Z$.
+The field $F$ near either endpoint is therefore a uniformly
+conditioned similarity of its endpoint value. Integrating the
+two squared bounds proves~\eqref{sde:eq:endpoint-window}; scalar
+shifts preserve the similarity formula. Apply this with the gradient
+in~\eqref{sde:eq:similar} for the bound on $N(P_t)$.
+If $\Delta_t\to0$, then $P_t$ is eventually uniformly invertible, so
+$\sqrt{\Delta_t}\le C R_tv_t$. Thus
+$(\log R_t)'\le C v_t^2/\sqrt{\Delta_t}=-2C(\sqrt{\Delta_t})'$.
+This bounds $R_t$, yields exponential loss decay and, by the same
+integration on $[t,\infty)$, exponential convergence of the control.
+\end{proof}
+
+For the rest of the section suppose $\Delta_\infty:=\lim_t\Delta_t>0$,
+and let $u_t:=\Delta_t-\Delta_\infty>0$. Since $\int_0^\infty v_t^2\,\dd t<\infty$,
+there are $t_j\to\infty$ with $\sqrt{t_j}v_{t_j}\to0$.
+Then $R_{t_j}=O(\sqrt{t_j})$ and $N(P_{t_j})\to0$.
+By compactness and the algebra in Appendix~\ref{node:sec:unrestricted},
+a subsequence converges to a stationary matrix. Thus
+$\Delta_\infty\in\mathscr Q_T$ for every continuous reference,
+and the corresponding stationary set $\mathscr S_{\Delta_\infty}$
+is a finite union of compact components.
+We need the correct coefficient in the dissipation bound.
+\begin{lemma}[A sharp spectral estimate]\label{sde:lem:spectral}
+On the tail $\dist(P_t,\mathscr S_{\Delta_\infty})\le C N(P_t)$.
+Near a component missing $q$ directions one has
+\begin{equation}\label{sde:eq:trace}
+ u_t\le\sqrt q\, v_t+C N(P_t)^{1+1/d}.
+\end{equation}
+More precisely, $u_t$ differs by at most $C N(P_t)^{1+1/d}$ from
+the sum of $q$ eigenvalues of $M_t$, counted with multiplicities.
+\end{lemma}
+\begin{proof}
+The distance estimate is Lemma~\ref{node:lem:stationary-error},
+which concerns only the predictor. In its coordinates at a nearest
+fit let $T=\diag(D,H)$ with positive diagonals and
+$P_t=\left(\begin{smallmatrix}D+A&B\\ C'&J\end{smallmatrix}\right)$.
+Write $n=N(P_t)$ and suppress $t$. The lower left block of $M$ is
+$O(n^2)$ and $u=\tr M_{22}+O(n^2)$. Deleting the lower left block
+of $M/n$ perturbs a bounded matrix by $O(n)$. Its eigenvalues can
+be matched to the original ones within $O(n^{1/d})$. Indeed, along
+the straight perturbation, each root annihilates the original
+characteristic polynomial up to $O(n)$ by the determinant expansion.
+It thus lies in a union of disks of radius $C n^{1/d}$ around the
+original roots. Each connected cluster keeps its root count and has
+diameter at most $2d C n^{1/d}$. Restoring the scale gives the
+claimed sum, since the deleted matrix is block triangular.
+Finally, at \emph{each} depth the gradient in \eqref{sde:eq:similar} has
+the same spectrum as $M$. Complex Schur triangularization gives
+$\sum_i|\lambda_i(M)|^2\le v_t^2$. Apply Cauchy--Schwarz to the
+selected $q$ terms.
+\end{proof}
+
+\subsubsection{The energy budget for collapse}
+
+The coefficient $\sqrt q$ will match the exact cost of compressing
+$q$ directions. We first need a rough time scale that does not assume
+that the rank has already been selected.
+\begin{lemma}\label{sde:lem:budget}
+We have $u_t=O(1/t)$ and $R_t=O(\log t)$.
+Choose $K$ so large that $K>\sup_{t\ge1}tu_t$ and
+$K^2>\sup_{t\ge1}tu_t$. Call $t\ge1$ good if $tv_t\le K$.
+Every interval $[t,2t]$ contains a good time. At late good times
+the predictor is within $O((\log t)/t)$ of a single component.
+If $q$ is the largest corank occurring arbitrarily late at good times,
+then, for some $\delta>0$,
+\begin{equation}\label{sde:eq:budget}
+ tu_t\le q+O(t^{-\delta}),\qquad
+ \int_1^t z v_z^2\,\dd z\le q\log t+O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By compactness, \eqref{sde:eq:trace} holds on the tail with $\sqrt d$
+in place of $\sqrt q$, increasing $C$ away from the stationary set.
+With $p=1+1/d$ the window bound gives
+$u\le C(v+(Rv)^p)$. Using $u$ as a decreasing variable yields
+\[
+ -\frac{\mathrm d R}{\mathrm d u}=\frac1v
+ \le C/u+C R u^{-1/p}.
+\]
+The coefficient $u^{-1/p}$ is integrable at zero. Gronwall gives
+$R=O(1+|\log u|)$. Whenever $v\le u$, the error $(Rv)^p=o(u)$,
+so in all cases $v\ge c_0u$ eventually for some $c_0>0$.
+Integrating $-\dot u=v^2$ gives $u_t\le C/t$.
+The length on $[t,2t]$ is at most $\sqrt{tu_t}$, giving the logarithmic
+bound on $R$ by summation and a good time by averaging.
+
+The good-time distance estimate follows from the two lemmas above.
+Eventually their coranks are all at most $q$. Squaring
+\eqref{sde:eq:trace} after subtracting the error gives
+$t^2v_t^2\ge (tu_t)^2/q-O(t^{-\delta})$, say with $\delta=1/(2d)$.
+At other times this inequality holds by the choice of $K$.
+Thus $w=tu_t$ satisfies
+$\mathrm dw/\mathrm d\log t\le w-w^2/q+O(t^{-\delta})$.
+For $w\ge q$ the quadratic part is at most $-(w-q)$.
+Comparison gives the first bound of \eqref{sde:eq:budget}; integrating
+$-z\dot u_z$ by parts gives the second.
+\end{proof}
+
+\subsubsection{Volume saturation and selection of one component}
+
+Here is the only depth estimate required for rough paths. For an
+initial $q$-plane $V$ let $L(s)$ be the orthogonal projector onto
+$X_a(s)V$. Denote by $J_V(X_a)$ the $q$-volume of $X_a(1)$ applied
+to an orthonormal basis of $V$.
+\begin{lemma}[Volume and propagation]\label{sde:lem:volume}
+There is a modulus $\omega(h)\to0$ depending only on $Z$ such that
+for every sufficiently large integer $m$,
+\begin{equation}\label{sde:eq:vol}
+ \left|\log J_V(X_a)-\int_0^1\tr(L(s)a(s))\,\dd s\right|
+ \le C\omega(1/m)(m+\norm a_{\Hcal}).
+\end{equation}
+If $a=-\ell L_0+e$ with $\ell\ge0$ and any field of orthogonal
+projectors $L_0$, every propagator $U(b,s)=X_a(b)X_a(s)^{-1}$ obeys
+\begin{align*}
+ \log\norm{U(b,s)}_{\op}&\le D_m,\qquad
+ \log\norm{U(b,s)^{-1}}_{\op}\le (b-s)\ell+D_m,\\
+ D_m&:=\norm e_{\Hcal}+ C\omega(1/m)(m+\norm a_{\Hcal}).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Partition into $m$ equal cells, cutting also at $s,b$ for the second
+claim. On a cell starting at $x$, put $H(y)=Z(y)Z(x)^{-1}$.
+Both $H$ and $H^{-1}$ differ from $I$ by at most $\omega(1/m)$
+by uniform continuity. In this frame $H^{-1}X_a$ has generator
+$H^{-1}aH=a+O(\omega(1/m)\norm a)$. The logarithmic volume derivative
+in the frame is the trace against the transported orthogonal projector:
+differentiate half the log determinant of the Gram matrix of a basis.
+The projector differs from $L$ by $O(\omega(1/m))$ uniformly in
+the plane, by applying $H^{-1}$ to an orthonormal basis.
+Returning to the original frame at the end of each cell adds
+$O(\omega(1/m))$ to log volume. This proves \eqref{sde:eq:vol}.
+For lengths of vectors, the symmetric part of $-\ell L_0$ lies
+between $-\ell I$ and $0$. Integrating the two corresponding
+logarithmic length inequalities gives both operator estimates.
+\end{proof}
+
+\begin{proposition}[Pathwise classification]\label{sde:thm:rank}
+On every failing path, $P_t$ approaches one component of
+$\mathscr S_{\Delta_\infty}$, of corank $q$ as in Lemma~\ref{sde:lem:budget}.
+Uniformly over depth intervals,
+\begin{equation}\label{sde:eq:prop}
+ \norm{U_t(b,s)}_{\op}\le t^{o(1)},\qquad
+ \norm{U_t(b,s)^{-1}}_{\op}\le t^{b-s+o(1)} .
+\end{equation}
+Moreover $N(P_t)+v_t\le t^{-1/2+o(1)}$, the missing singular values
+are $t^{-1+o(1)}$, and $q$ is even.
+\end{proposition}
+\begin{proof}
+\emph{Saturation at a good time.}
+Take any sufficiently late good time $t$ with corank label $q$.
+Use its bottom $q$ right singular plane as $V$ in
+Lemma~\ref{sde:lem:volume}, writing $L_t$ for its transported projector.
+All $q$ small singular values are $O((\log t)/t)$ there. Thus
+$\log J_V(X_t)\le-q\log t+O(\log\log t)$.
+Taking $m=\lceil\log t\rceil$ in \eqref{sde:eq:vol} yields
+$\ip{L_t}{a_t}_{\Hcal}\le-q\log t+o(\log t)$. Since
+$\norm{L_t}_{\Hcal}^2=q$, expansion of the square and
+\eqref{sde:eq:budget} give
+\begin{equation}\label{sde:eq:saturation}
+ \int_1^t z\norm{\dot a_z+L_t/z}_{\Hcal}^2\,\dd z
+ =\int_1^t z v_z^2\,\dd z+2\ip{L_t}{a_t-a_1}_{\Hcal}+q\log t
+ =o(\log t).
+\end{equation}
+Here $L_t$ is fixed throughout the integral. By Cauchy--Schwarz,
+$\norm{a_r+(\log r)L_t}_{\Hcal}=o(\log t)$ uniformly for
+$\sqrt t\le r\le t$. Lemma~\ref{sde:lem:volume} proves \eqref{sde:eq:prop}
+throughout this backward interval with $r$ in place of $t$.
+
+\emph{No change of component.}
+On the interval just obtained, \eqref{sde:eq:D} gives
+$\norm{\dot P_r}\le r^{o(1)}v_r$.
+For each $r$ choose a one-sided interval of length $\sqrt r$ inside
+$[\sqrt t,t]$ with endpoint $r$. There $\int v_z^2\,\dd z\le C/r$,
+so at some point $v_z\le C r^{-3/4}$, and the predictor varies by
+at most $r^{-1/4+o(1)}$ on that interval. The window bound and
+Lemma~\ref{sde:lem:spectral} put the entire backward interval within
+$o(1)$ of $\mathscr S_{\Delta_\infty}$. By separation and continuity it has
+one component label, the label at $t$.
+
+Suppose arbitrarily late good times had a label different from a
+fixed component of corank $q$ recurring arbitrarily late.
+After any such time take the first good return $t$ to that component
+(the good set is closed and labels are separated there).
+The earlier time must precede $\sqrt t$. But there is a good time
+in $[\sqrt t,2\sqrt t]$, already in the returning component, a
+contradiction. Thus all late good times have that label.
+Since every $[r,2r]$ meets them, their backward intervals cover
+the tail. This proves selection and \eqref{sde:eq:prop}.
+
+\emph{Pointwise bounds.}
+The ordered variation formula for $D^j\Phi_Z$ inserts $j$ controls
+between $j+1$ forward propagators, summed over permutations.
+Thus \eqref{sde:eq:prop} bounds each fixed derivative by $t^{o(1)}$,
+in particular $\norm{D^2\mathcal L_Z(a_t)}_{\op}\le t^{o(1)}$.
+On $[t,t+1]$ some $v_z^2\le C/t$; integrate
+$|(\mathrm d/\mathrm dt)v_t^2|\le 2\norm{D^2\mathcal L_Z(a_t)}_{\op}v_t^2$
+between $t$ and that point, using
+$\int_t^{t+1}v_z^2\,\dd z\le C/t$. This gives
+$v_t^2\le t^{-1+o(1)}$ without exponentiating the Hessian bound.
+Use the window bound for $n$.
+By \eqref{sde:eq:model},
+$\log\det P_t=\log\det Z(1)+\int_0^1\tr a_t\,\dd s$,
+so its variation on $[t,2t]$ is bounded by the dyadic length
+times $\sqrt d$. At a good time there, the determinant is at most
+$C((\log t)/t)^q$. At time $t$ the smallest singular value is
+at least $t^{-1-o(1)}$ by \eqref{sde:eq:prop}, and the retained ones
+are bounded below. The product bound thus gives the matching
+$t^{-1+o(1)}$ upper bound on every missing singular value.
+
+\emph{Parity.}
+By \eqref{sde:eq:saturation} along good terminal times,
+$\int_1^t z v_z^2\,\dd z=q\log t+o(\log t)$, by the triangle
+inequality in weighted $L^2$. Integration by parts gives the same
+asymptotic for $\int_1^t u_z\,\dd z$. Thus in logarithmic time the
+averages of $zu_z$ and $z^2v_z^2$ both tend to $q$ along these
+terminals. Since $zu_z\le q+o(1)$ and
+$z^2v_z^2\ge (zu_z)^2/q-o(1)$, there is a sequence with
+$tu_t\to q$ and $tv_t\to\sqrt q$. Along it $N(P_t)=O((\log t)/t)$.
+In the coordinates of Lemma~\ref{sde:lem:spectral}, the $q$ matched
+eigenvalues of $tM_t$ have sum tending to $q$ and sum of squared
+moduli at most $q+o(1)$. Each tends to $1$, so $\det(tM_{22})\to1$
+by the same matching estimate. But
+$M_{22}=-J^\top H+O(n^2)$, where $J$ is the bottom right predictor
+block. The Schur complement of $D+A$ in $P_t$ is
+$J_0=J+O(n^2)$ with positive determinant, since both $P_t$ in these
+coordinates and $D+A$ have positive determinant. For $q=d$ take
+$J_0=P_t$ in those coordinates. As $t n=O(\log t)$, replacing
+$tM_{22}$ by $-tJ_0^\top H$ changes its determinant by
+$O((1+\log t)^{q+1}/t)=o(1)$. Its sign is $(-1)^q$, proving parity.
+\end{proof}

@@ -1,0 +1,112 @@
+\section{Smooth Initialization: Proof of Theorem~\ref{thm:main}}
+\label{sec:proof}
+
+Varying the initial profile instead of the target gives us a
+dense set of perturbations in $\Hcal$. Rank selection and the
+missing-block asymptotics let us use this freedom to exclude
+singular limits, even for targets with repeated singular values.
+
+\subsection{From Instability to a Null Set}\label{sec:instability}
+
+Every pair of lost directions admits an unstable rotation.
+To turn this instability into a probability statement we
+need a direction of perturbation that works for a whole
+family of nearby orbits, even when their limits differ.
+
+\begin{proposition}[Instability of collapse]\label{prop:instability}
+Fix an even $q$ with $2\le q\le d$. The $C^1$ initial
+profiles for which $P_t$ converges to a matrix of rank
+$d-q$ are covered by countably many Borel sets in $\Hcal$.
+For each set there is a nonzero matrix-valued cosine
+polynomial $H$ such that every line $A+\R H$ meets the set
+at most once.
+\end{proposition}
+
+The proposition allows a different direction $H$ for each
+piece of the cover, but the same $H$ must work on every
+parallel line for that piece.
+
+\begin{proof}
+We separate total collapse, strict inversions and best partial
+fits, then pull each local cone back to the initial profile.
+
+\emph{Total collapse and strict inversions.}
+For $q=d$, volume normalization gives the boundary ascent
+problem of Section~\ref{sec:collapse}. At its critical endpoint,
+write $Z=-cT^{-\top}\exp K$, where $c=(\det T)^{1/d}$ and
+$\tr K=0$. Then
+\[
+ \langle T,Z\rangle_F
+ =-cd-\tfrac c2\tr(K^2)+O(\|K\|_F^3).
+\]
+The skew directions are expanding. Theorem~\ref{node:thm:gaussian-collapse}
+gives the corresponding countable graph cover. For partial
+collapse retaining a singular value smaller than one it discards,
+the rank Hessian has a negative direction. The fixed-reference
+argument of Proposition~\ref{common:prop:inversions}, applied
+with $Z=I_d$, gives a forbidden cone in the original controls.
+
+\emph{Best partial fits.}
+For the remaining components we again compare controls directly.
+Gram comparison bounds the propagator after multiplying its
+missing input columns by $t^s$. The depth law and the normalized
+gap estimates give, with $\tau=\log t$,
+\[
+ \|\Pi\|_{\Hcal}^2-q=O(\tau^{-3}),\qquad
+ t(\Delta_t-\Delta_\infty)\longrightarrow q,
+\]
+where $\Pi_s$ projects onto the transported missing space along
+the retained space. These verify the inputs of the common
+control-space criterion, Proposition~\ref{common:prop:control-cone}.
+Its cone has $q(q-1)/2$ expanding rotational directions.
+Appendix~\ref{node:sec:basin-cones} gives the verification.
+
+\emph{A finite-mode direction at initialization.}
+In every case a local cone is forbidden for chords of failing
+trajectories at a finite time. The derivative of the finite-time
+flow is invertible, so its pullback has a strict transverse
+direction. Approximate it in $\Hcal$ by a cosine polynomial $H$.
+On a sufficiently small ball, every nonzero image chord parallel
+to $H$ remains strictly inside the forbidden cone. Thus each
+such line meets the graph preimage at most once. Taking graph
+closures gives Borel sets, and separability gives a countable
+cover (Lemma~\ref{node:lem:gaussian-cone}).
+\end{proof}
+
+\subsection{Conditioning on One Gaussian Coordinate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The series in \eqref{eq:series} is almost surely $C^1$:
+$K_Z:=\sum_{j\ge0}2^{-j/2}\|Z_j\|_{\F}$ has finite expectation
+and controls the absolute sums of the series and its derivative.
+If the reference flow fails to fit $T$, rank selection and
+the total- or partial-collapse asymptotics give an even missing
+dimension $q\ge2$. The graph cover constructed above applies
+to every such stationary component; see
+Appendix~\ref{node:sec:basin-cones} for partial collapse.
+
+Fix one Borel set in Proposition~\ref{prop:instability}
+and the associated cosine polynomial $H$. Since every
+mode has nonzero variance, adding a multiple of $H$ amounts
+to varying one direction in a finite vector of standard
+Gaussians. In an orthonormal basis starting with this
+direction, the first coordinate is still standard Gaussian
+conditional on all the others. At most one value puts the
+profile in the Borel set, so its probability is zero.
+Taking the countable union and then the finite union over
+$q$ gives exact fitting almost surely.
+
+On this event Proposition~\ref{prop:margin} gives $B_*<\infty$.
+For \eqref{eq:finite-sampling} the initial discrepancy from
+the cell averages in $\Hcal$ is bounded by
+\[
+ \|A_0'\|_\infty/N+\varepsilon K_Z 2^{-J_N/2}=O(N^{-1}).
+\]
+The terms bound midpoint sampling and truncation respectively.
+Proposition~\ref{prop:transfer} therefore applies to both
+rules, with a common choice of thresholds and rate.
+\end{proof}
+
+The successful starts also form an open dense set in $\Hcal$.
+Openness follows from \eqref{eq:hitting}, and density from
+almost-sure convergence and full support of \eqref{eq:series}.

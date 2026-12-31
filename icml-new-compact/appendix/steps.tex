@@ -1,0 +1,70 @@
+\subsection{Initial velocities and discrete momentum}\label{app:steps}
+
+We give the modifications to the proof of Proposition~\ref{prop:transfer}.
+Use its ball, rate $\lambda=2\omega$ and weighted integral $I$ up to any
+time $S$ before exit. Set $Y$ equal to the weight path being compared
+with the reference flow, $F(t)=F_N(Y_t)$, $E_N(t)=\Phi_N(Y_t)-T$ and
+$\mathcal R=\dot Y+F$. The weighted inequalities for $E_N,D,W$ in that
+proof hold for any absolutely continuous $Y$. Only the estimate of
+$I(\mathcal R)$ uses the training equation. Throughout,
+$\|\dot F\|\le H\|\dot Y\|$ almost everywhere on the ball, with $H$ as
+in Appendix~\ref{app:explicit}. In particular
+\begin{equation}\label{eq:step-absorb}
+ I(\dot Y)\le e^B I(E_N)+I(\mathcal R),\qquad
+ (m-\omega)I(E_N)\le\|E_N(0)\|+e^B I(\mathcal R).
+\end{equation}
+
+\paragraph{Initial velocities.}
+For $\eta>0$ let $V_0$ be any initial velocity with a common bound in
+$\Hcal$ across depths and inertias. Integrating the equation for
+$\mathcal R$ with $\mathcal R_0=V_0+F(0)$ gives, for $\omega\eta^2\le1/2$,
+\[
+ I(\mathcal R)\le 2\eta^2
+  \big(\|V_0\|+e^B\|E_N(0)\|+H I(\dot Y)\big).
+\]
+Using \eqref{eq:step-absorb} and absorbing for small $\eta$ yields
+$I(\mathcal R)\le C\eta^2(\|V_0\|+\|E_N(0)\|)$. Consequently
+\[
+ e^{\lambda t/2}\sqrt{2\Delta_t^{(N,\eta)}}
+ \le (1+C\eta^2)\sqrt{2\Delta_0^{(N,\eta)}}+C\eta^2\|V_0\|.
+\]
+The comparison and no-exit argument are unchanged, with the velocity
+bound entering the constants in \eqref{eq:main-error}. An additive
+term is necessary in general: a nonzero initial velocity can move an
+exact fit away from its target.
+
+\paragraph{Discrete momentum.}
+Interpolate the iterates of \eqref{eq:iteration} linearly at times $jh$,
+starting with $A^{-1}=A^0$. On $(jh,(j+1)h)$, $\dot Y=V^{j+1}$.
+At each positive mesh point $\mathcal R(jh+)=\mu\mathcal R(jh-)$,
+whereas $\mathcal R(0+)=\mu F(0)$. Between mesh points
+$\dot{\mathcal R}=\dot F$. Hence for $k=\lfloor t/h\rfloor$,
+using right limits,
+\[
+ \mathcal R(t)=\mu^{k+1} F(0)
+    +\int_0^t\mu^{k-\lfloor s/h\rfloor}\dot F(s)\,\dd s .
+\]
+This holds also for $\eta=0$ with $0^0=1$. The integral kernel is
+bounded by $\mu^{\lfloor(t-s)/h\rfloor}$. For $\omega(h+\eta^2)$
+sufficiently small its weighted mass is bounded by
+\[
+ \int_0^\infty e^{\omega u}\mu^{\lfloor u/h\rfloor}\,\dd u
+ \le \frac{h e^{\omega h}}{1-\mu e^{\omega h}}\le C(h+\eta^2),
+\]
+since $1-\mu=h/(h+\eta^2)$ and $e^{\omega h}-1\le 2\omega h$.
+The initial term has the additional factor $\mu$, giving
+\[
+ I(\mathcal R)\le C\eta^2 e^B\|E_N(0)\|+C(h+\eta^2)H I(\dot Y).
+\]
+By \eqref{eq:step-absorb}, $I(\mathcal R)\le C(h+\eta^2)\|E_N(0)\|$
+for $h+\eta^2$ small enough, uniformly in $S$. Substitution in
+\eqref{eq:weighted-residual} gives the claimed loss estimate. In the
+comparison of the predictors and weight displacements the right side
+of the Gronwall estimate now contains $N^{-1}+\eta^2+h$ in place of
+$N^{-1}+\eta^2$. Choosing $N_0$ large and $\eta_0,h_0>0$ small
+prevents exit simultaneously for $N\ge N_0$, $0\le\eta\le\eta_0$ and
+$0<h\le h_0$. The finite weighted length implies convergence of the
+iterates, and evaluation at $t=jh$ gives the asserted bounds. The rate
+is per unit of training time, so the loss factor per step is
+$e^{-\lambda h}$. No uniform choice of $h_0$ over different draws is
+claimed.

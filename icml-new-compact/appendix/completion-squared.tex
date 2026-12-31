@@ -1,0 +1,84 @@
+\section{General Gaussian covariances}\label{node:sec:completion}
+
+The main series proof uses smooth paths. We now prove the covariance
+extension stated after Theorem~\ref{thm:main}, including rough traces.
+Write $\mathsf D A=(A+A^\top)/2-d^{-1}\tr(A)I_d$.
+
+\begin{theorem}[Only the symmetric trace-free part needs regularity]
+\label{node:thm:deviatoric-gaussian}
+For a full-support Gaussian law on $\Hcal$, the reference flow fits
+$T$ almost surely if $d=2$, or if $d\ge3$ and $\mathsf D A_0\in BV$
+almost surely. Cell averages then satisfy the uniform convergence
+conclusions of Theorem~\ref{thm:main}.
+\end{theorem}
+\begin{proof}
+In dimension two, Proposition~\ref{sde:thm:rank} with $Z=I_d$
+leaves only the top loss level as a possible failure, and
+Theorem~\ref{node:thm:gaussian-collapse} excludes it almost surely.
+For $d\ge3$, first suppose $\operatorname{sym}A_0\in BV$ almost surely.
+The same proposition selects a stationary component of even corank.
+Total collapse is covered by Theorem~\ref{node:thm:gaussian-collapse};
+Theorem~\ref{node:thm:regular-partial} and
+Corollary~\ref{node:cor:regular-partial-nullity} cover all remaining
+failures by countably many transverse graph preimages, which are
+Gaussian-null by Lemma~\ref{node:lem:gaussian-cone}.
+
+To remove the trace regularity, use $A^\circ,f_A$ from
+Proposition~\ref{node:prop:scalar-gauge}. On zero-mean scalar $L^2$,
+let $S$ multiply the $j$th nonconstant cosine coefficient by $1/j$.
+Its range is contained in $H^1$ and dense in zero-mean $L^2$.
+The bounded linear map
+\[
+ \mathcal L A=A^\circ+(S f_A)I_d
+\]
+has dense range in $\Hcal$ and preserves the entire endpoint trajectory.
+If $\mathsf D A\in BV$, then $\operatorname{sym}\mathcal L A\in BV$.
+Moreover $\mathcal L A_0$ is again a full-support Gaussian:
+its covariance $\mathcal L\mathcal Q\mathcal L^*$ is injective because
+$\mathcal Q$ is injective and $\mathcal L^*$ has trivial kernel.
+Apply the case just proved to $\mathcal L A_0$ and use equality
+of the endpoint trajectories. Propositions~\ref{prop:margin}
+and~\ref{prop:transfer} give the conclusion.
+\end{proof}
+
+\subsection{Gaussian covariance kernels in Theorem~\ref{thm:main}}
+\label{app:covariances}
+
+Let $A_0=m+Z$ with $Z$ a centered Gaussian in $\Hcal$ and covariance
+operator $\mathcal Q$. We require
+$\langle H,\mathcal QH\rangle_{\Hcal}>0$ for every $H\ne0$.
+This is equivalent to full support: in the covariance eigenbasis every
+finite vector of coordinates has a positive density and the independent
+tail has arbitrarily small second moment for sufficiently many modes.
+In particular \eqref{node:eq:slice-law} holds in this basis. A smooth
+kernel alone does not suffice. For example $A_0(s)=g I_2$ with a single
+standard normal $g$ has a constant covariance kernel, but for
+$T=-I_2$ the scalar dynamics of Section~\ref{sec:target-law} still
+collapse for every $g$.
+
+The logarithmic mode count in \eqref{eq:finite-sampling} is specific
+to the series \eqref{eq:series}.
+
+For a concrete sufficient condition, assume $m\in H^1$ and let
+$\mathcal Q$ have a $C^2$ kernel $K$ on the closed square, acting
+on vectorized matrix fields by
+$(\mathcal Q H)(s)=\int_0^1 K(s,r)H(r)\,\dd r$.
+Here $K(s,r)$ is a $d^2$-by-$d^2$ matrix. One may take a version
+with $\mathbb E[Z(s)Z(r)^\top]=K(s,r)$ at every pair of points:
+local averages of $Z$ converge in mean square at each point by
+continuity of $K$, and in the joint $L^2$ space to the original
+field. For $0<h<1$,
+\[
+ \mathbb E\int_0^{1-h}
+ \left\|\frac{Z(s+h)-Z(s)}h\right\|^2\,\dd s
+ =\int_0^{1-h}\frac1{h^2}\int_s^{s+h}\int_s^{s+h}
+    \tr(\partial_1\partial_2 K)(u,v)\,\dd u\,\dd v\,\dd s
+ \le C .
+\]
+Extend the difference quotients by zero
+on $(1-h,1]$ and take a weakly convergent subsequence in the joint
+$L^2$ space of probability and depth. Testing against smooth
+compactly supported functions of depth times bounded random variables
+identifies the limit as the weak depth derivative. Using a countable
+dense family of tests gives $Z\in H^1$ almost surely. On an interval
+this implies bounded variation and proves the assertion.

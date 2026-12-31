@@ -1,0 +1,194 @@
+\subsection{Internal strain and motion of the oblique projection}\label{sde:sec:strain}
+
+We now control the distortion inside the two subspaces.
+For $t$ large set
+\[
+ K_t=\sup_s\max\{\kappa(X_t(s)|_{V_0}),\kappa(X_t(s)|_{E_0})\},
+ \qquad
+ \kappa(R)=\|R\|_{\op}\|R^{-1}\|_{\op},
+\]
+using the induced metrics on the domain and image of each
+restriction. This removes any scalar contraction common to
+all vectors of the same block.
+Write $P=\Pi$, $Q=I_d-P$ for the two transported projections,
+$D=P-P^\top$ and $G=G_\tau$. Thus $P$ without the training
+subscript denotes a projection here; the predictor is $P_t$.
+Write $\|\cdot\|_p$ for norms in depth, including $\|\cdot\|_2$
+for the norm of $\Hcal$. For a scalar or field $f$ put
+\[
+ [f]_R=\left(\int_R^{R+1}\|f_\tau\|_2^2\,\dd\tau\right)^{1/2}
+\]
+with absolute value in the scalar case. A power $O(R^{b+})$
+means $O_\varepsilon(R^{b+\varepsilon})$ for every $\varepsilon>0$.
+
+\begin{proposition}[Uniform limiting profile]\label{sde:thm:bounded}
+Almost surely in the Brownian reference the following holds for
+every initial drift selecting a best proper partial fit.
+Let $\Pi_0(t)$ be the orthogonal projector onto the bottom $q$
+right singular directions of $P_t$. Then $\Pi_0(t)$ has a limit
+$\Pi_0^\infty$, and there is a continuous path $X_*:[0,1]\to\GL^+(d)$
+such that, with $\delta=1/256$,
+\begin{equation}\label{sde:eq:profile-limit}
+ \sup_{0\le s\le1}
+ \big\|X_t(s)\big(I_d-\Pi_0(t)+t^s\Pi_0(t)\big)-X_*(s)\big\|
+                =O((\log t)^{-\delta}).
+\end{equation}
+In particular $\sup_{t\ge t_0}K_t<\infty$ for some $t_0$, and
+$P_t$ converges to the single best fit $T(I_d-\Pi_0^\infty)$,
+including at a tie in the target singular values.
+\end{proposition}
+
+The normalization in~\eqref{sde:eq:profile-limit} uses the current
+input plane. Replacing it by its limiting plane inside the
+factor $t^s\Pi_0(t)$ would require a much faster rate of
+convergence of the plane.
+
+The obstruction to integrating the velocity directly is an
+order $1/\tau$ term in the internal deformation. It comes from
+the \emph{square} of $D$. We proceed in three steps.
+First plane motion bounds the learned generator and its local
+transports. The conservation law then yields two scalar filters in
+a fixed splitting on each cell. A single covariance-tensor estimate
+averages their square.
+Finally we normalize each block by its endpoint volume, removing
+the scalar velocity exactly. The remaining angular correction
+has small cell averages, and a change of frame removes its
+rapidly varying part before integration in training time.
+
+\subsubsection{Separating scalar, internal and cross velocities}
+
+Use the decomposition
+\begin{equation}\label{sde:eq:strain-decomp}
+ G=\gamma P+\beta Q+H+J+C,\qquad
+ H=PGP-\gamma P,\quad J=QGQ-\beta Q,\quad C=PGQ+QGP ,
+\end{equation}
+where $\gamma=\tr(PG)/q$ and $\beta=\tr(QG)/r$, $r=d-q$,
+are constant in depth by similarity. Both $H$ and $J$ have zero
+trace. All five summands are transported by conjugation by $X_t$.
+By~\eqref{sde:eq:split-trace} and~\eqref{sde:eq:split-limit},
+$\gamma=1+O(1/\tau)$.
+The following estimates improve on $[G-P]_R=O(R^{-1/2})$.
+
+\begin{lemma}[First gain in the velocity]\label{sde:lem:strain-first}
+One has
+\begin{equation}\label{sde:eq:first-gain}
+ [H]_R+[J]_R+[C]_R+[\beta]_R=O(R^{-1+}),\qquad
+ \|D\|_\infty=O(\tau^{-1/2+}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Depth localization.}
+Using Brownian H\"older regularity for all exponents below $1/2$,
+we may replace the maximum in~\eqref{sde:eq:split-cells} by
+$O(\tau^{-1/2+})$. The geometric graph estimates of
+Lemma~\ref{sde:lem:split-planes}, including the endpoint comparison,
+give $\|P-D_s\|_\infty=O(\tau^{-1/2+})$ with $D_s$ the
+orthogonal projector of that lemma. This gives the asserted
+bound on $D$. By~\eqref{sde:eq:split-dom} the block $PGQ$ decays
+from the left end with bound $C_0 e^{-c_0\tau s}$ times
+its initial norm, and $QGP$ decays from the other end.
+By the bounded condition numbers on a single cell, either
+endpoint norm is at most $C_0\sqrt\tau\|C\|_2$. In particular
+\begin{equation}\label{sde:eq:strain-cross}
+ \|C\|_1\le C_0\tau^{-1/2}\|C\|_2.
+\end{equation}
+
+\emph{Pointwise algebra.}
+In an orthogonal splitting by the range of $P$ we have
+\[
+ P=\begin{pmatrix}I&Z\\0&0\end{pmatrix},\qquad
+ H=\begin{pmatrix}H_0&H_0 Z\\0&0\end{pmatrix},\qquad
+ DD^\top=\diag(ZZ^\top,Z^\top Z).
+\]
+Since $\tr H_0=0$,
+$\ip PH=\tr(H_0ZZ^\top)=\tr(H DD^\top)$ pointwise.
+Interchanging $P,Q$ gives $\ip QJ=\tr(J DD^\top)$.
+Also $\ip PQ=-\|D\|^2/2$,
+$\ip PJ=-\ip QJ$, and $|\ip PC|\le\|D\|\|C\|$
+because $\tr(PC)=0$. Thus for $N=G-\gamma P$,
+\begin{equation}\label{sde:eq:strain-pair}
+ |\ip PN_{\Hcal}|\le O(\tau^{-1+})\|N\|_2 .
+\end{equation}
+Here the cross term uses~\eqref{sde:eq:strain-cross}; each block
+norm and $|\beta|$ is bounded by a constant times $\|N\|_2$.
+
+\emph{Scalar comparison with a smaller error.}
+Recall $h=\log(w/(q c_*t\rho_t))$ from
+Lemma~\ref{sde:lem:split-scalar}. Since $w=q+O(1/\tau)$,
+$w/q-\gamma$ is exponentially small, and $p=e^{o(\tau)}$,
+its derivative satisfies
+\[
+ h'=-w^{-1}\big(\|N\|_2^2+\gamma\ip PN_{\Hcal}\big)
+       +O(e^{-c_0\tau})
+   \le -c_1\|N\|_2^2+O(\tau^{-2+}).
+\]
+Moreover $|h|\le C_0\|N\|_2^2+O(e^{-c_0\tau})$:
+the eigenvalues of $H|_{V_s}$ are those of $B_{\rm m}-\gamma I_q$
+at every depth and hence their squared moduli sum to at most
+$\|H\|_2^2$. Expand the determinant about $\gamma I_q$
+using zero trace when this norm is small, and use boundedness
+of $h$ otherwise. As in the proof of~\eqref{sde:eq:split-unit},
+integrate $h'\le-c_2|h|+O(\tau^{-2+})$ forward for
+$h_+$ and backward for $h_-$. This gives
+$|h|=O(\tau^{-2+})$ and then
+$\int_R^{R+1}\|N\|_2^2\,\dd\tau=O(R^{-2+})$.
+\end{proof}
+
+Let $P_1=P$, $P_2=Q$, and $\chi_1=1$, $\chi_2=0$.
+
+\begin{lemma}[Plane motion and local transport]\label{sde:lem:uniform-planes}
+\label{sde:lem:strain-local}
+For every late $R$,
+\[
+ \left(\int_R^{R+1}\|\partial_\tau P\|_\infty^2
+                            \,\dd\tau\right)^{1/2}
+                  =O(R^{-3/2+}).
+\]
+In particular $P$ converges uniformly in depth to a continuous
+orthogonal projector field, with error $O(\tau^{-1/2+})$. The learned
+increment $\mathsf B_\tau=\widetilde a_\tau-a_1$ satisfies
+\begin{equation}\label{sde:eq:learned-projector}
+ \|\mathsf B_\tau+\tau P\|_\infty=O(\tau^{1/2+}).
+\end{equation}
+For $|y-s|\le 2\tau^{-3/4}$ in either order,
+\begin{equation}\label{sde:eq:strain-local}
+ \left\|e^{\chi_i\tau(y-s)}U_t(y,s)P_i(s)-P_i(s)\right\|_{\op}
+  +\|P_i(y)-P_i(s)\|_{\op}\le C_0\tau^{-1/8}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Repeat the boundary estimate in the proof of~\eqref{sde:eq:split-turn}
+with the two terms in the forcing separated. Since
+$[-G^\top,P]=\gamma[D,P]-[N^\top,P]$, convolution against
+$C_0 e^{-c_0\tau |s-u|}$ costs
+\[
+  C_0\big(\tau^{-1}\|D\|_\infty+
+                           \tau^{-1/2}\|N\|_2\big)
+\]
+uniformly in $s$, using the $L^1$ norm of the kernel for the
+first term and its $L^2$ norm for the second. The same bound
+holds at the two ends after absorbing their exponentially small
+coupling by symmetry there. Apply~\eqref{sde:eq:first-gain} and
+sum the resulting unit-interval length bounds. The limit is
+orthogonal since $\|D\|_\infty\to0$, and equals $L_\infty$
+almost everywhere by Proposition~\ref{sde:thm:split}.
+To prove~\eqref{sde:eq:learned-projector}, single-cell comparison bounds
+$\|N_z\|_\infty\le C\sqrt z\|N_z\|_2$; hence its integral on
+$[j,j+1]$ is $O(j^{-1/2+})$ by~\eqref{sde:eq:first-gain}.
+Integrate $\partial_z\mathsf B_z=-\gamma P^\top-N^\top$,
+using $\gamma-1=O(z^{-1})$, $\|P-P^\top\|_\infty=O(z^{-1/2+})$
+and the just-proved uniform convergence of $P$.
+
+Fix $x$ and put $F(s)=U_t(s,x)e^{\tau(s-x)P(x)}$ and
+$H(s)=X_1(s)X_1(x)^{-1}$. Since $P(s)U_t(s,x)=U_t(s,x)P(x)$,
+ordinary differentiation in the reference frame gives exactly
+\[
+ \partial_s(H^{-1}F)=H^{-1}(\mathsf B_\tau+\tau P)H(H^{-1}F).
+\]
+For $h=|s-x|$, Brownian H\"older continuity and $a_1\in L^2$
+give $\|H-I_d\|+\|H^{-1}-I_d\|\le C_\alpha(h^\alpha+h^{1/2})$.
+Gronwall and~\eqref{sde:eq:learned-projector} therefore give
+$\|F-I_d\|=O(\tau^{-1/4+})$ when $h\le2\tau^{-3/4}$,
+also backwards. Now $FP_i(x)=e^{\chi_i\tau(s-x)}U_t(s,x)P_i(x)$
+and $P(s)=FP(x)F^{-1}$ prove the stated, weaker bound.
+\end{proof}

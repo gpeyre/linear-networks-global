@@ -1,0 +1,64 @@
+\subsection{Critical scales at initialization}\label{app:scaling}
+
+We justify the normalizations in Sections~\ref{sec:initialization}
+and~\ref{sec:sde-law} directly for the matrix product. The criterion
+is a limit in distribution that is almost surely invertible and whose
+law is not a point mass. It concerns initialization only: noise that
+vanishes in the limit may still influence training at finite depth.
+
+Let $r_N=N^{-\gamma}$, $\gamma>0$, and put
+$M_N=(I_d+r_N H_N)\cdots(I_d+r_N H_1)$, suppressing the dependence
+of the $H_k$ on $N$. The two critical limits below are the linear
+cases of the ODE and diffusion scalings in
+\citet[Propositions~11--12]{MarionFermanianBiauVert2025}.
+To check uniqueness we use, for $\|D\|_{\op}\le 1/2$,
+\[
+ \log\det(I_d+D)=\tr D-\tfrac12\tr(D^2)+O_d(\|D\|_{\op}^3).
+\]
+
+\paragraph{One smooth draw.}
+Let $H_k$ be the cell averages or truncated midpoint samples of
+\eqref{eq:series}. The step profiles converge uniformly almost surely
+to $A_0$, since the Gaussian series converges absolutely and uniformly.
+Hence
+\[
+ \frac{\log|\det M_N|}{Nr_N}
+ =\frac1N\sum_{k=1}^N\tr H_k+O(r_N)
+ \longrightarrow \int_0^1\tr\bar A(s)\,\dd s+\varepsilon\tr Z_0
+ \qquad\text{almost surely}.
+\]
+The limit is a nondegenerate Gaussian. For $\gamma<1$ the absolute
+determinant thus tends to zero or infinity according to the sign of that Gaussian.
+For $\gamma>1$ the bound
+$\|M_N-I_d\|_{\op}\le\exp(r_N\sum_k\|H_k\|_{\op})-1$
+gives the identity limit. At $\gamma=1$ the Euler product converges
+to $\Phi(A_0)$, whose log determinant is the Gaussian above.
+If only the noise is rescaled and the mean retains its $1/N$ factor,
+the same argument for $\gamma<1$ drops the mean from the display;
+for $\gamma>1$ the limit is the deterministic $\Phi(\bar A)$.
+
+\paragraph{Independent draws.}
+Let $H_k=cG_k$, where $c=\sigma/\sqrt d$ and all entries of the
+$G_k$ are independent standard Gaussians. If $\gamma>1/2$, conditioning
+successively on previous layers gives $\mathbb E M_N=I_d$ and
+\[
+ \mathbb E\|M_N-I_d\|_{\F}^2
+ =d\big((1+\sigma^2 r_N^2)^N-1\big)\longrightarrow0,
+\]
+since $\mathbb E H_k^\top H_k=\sigma^2 I_d$. If $0<\gamma<1/2$,
+Gaussian tails give $r_N\max_k\|H_k\|_{\op}\to0$ in probability.
+Consequently
+\[
+ \frac{\log|\det M_N|}{Nr_N^2}
+ =\frac{\sum_k\tr H_k}{Nr_N}
+ -\frac{1}{2N}\sum_k\tr(H_k^2)+o_{\mathbb P}(1)
+ \ \xrightarrow{\mathbb P}\ -\frac{\sigma^2}{2}.
+\]
+Indeed, the first term has variance $\sigma^2/(Nr_N^2)$,
+$\mathbb E\tr(H_k^2)=dc^2=\sigma^2$, and the remainder is bounded
+on the expansion event by $C_d r_N N^{-1}\sum_k\|H_k\|_{\op}^3$.
+Thus the determinant tends to zero in probability. At $\gamma=1/2$ the
+coupling \eqref{sde:eq:grid} gives the limit $Z(1)$
+(Lemma~\ref{sde:lem:mesh}), with log determinant
+$c\tr B(1)-\sigma^2/2$. This proves uniqueness for each of the
+two laws without imposing a lower bound on the width.

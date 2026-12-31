@@ -1,0 +1,376 @@
+\subsection{Separation in depth}\label{sde:sec:split}
+
+The estimate~\eqref{sde:eq:rough-budget} is integrated in training
+time. To rule out intermittent losses of control we separate
+the two groups of singular directions in depth at a fixed time.
+At $t=e^\tau$, let $V_0$ be the bottom $q$-dimensional right
+singular space of $P_t$ and $V_0^\perp$ its orthogonal complement.
+Write $V_s=X_t(s)V_0$, $E_s=X_t(s)V_0^\perp$ and let $\Pi_s$
+be the projection onto $V_s$ along $E_s$. Thus $\Pi_s$ projects onto the missing space. It is
+orthogonal at both ends of depth. Define
+\[
+ I_\tau=\|\Pi\|_{\Hcal}^2-q
+   =\tfrac12\|\Pi-\Pi^\top\|_{\Hcal}^2,\qquad
+ \rho_t=\left(\prod_{i=1}^q \sigma_i(P_t)\right)^{1/q},\qquad
+ c_*=\left(\prod_{i=1}^q\beta_i\right)^{1/q},
+\]
+where the $\sigma_i$ are in increasing order. The identity follows
+from $\Pi_s^2=\Pi_s$.
+
+\begin{proposition}[Uniform separation and loss asymptotics]\label{sde:thm:split}
+On the Brownian event of Section~\ref{sde:sec:rough}, suppose training
+selects a best partial fit with $0<q<d$. Without a gap assumption
+on the target, as $\tau=\log t\to\infty$,
+\begin{align}
+ \sup_s\|\Pi_s\|_{\op}&=1+o(1),\qquad I_\tau=O(1/\tau),
+ \label{sde:eq:split-angle}\\
+ |tu_t-q|+|c_*t\rho_t-1|&=O(1/\tau),
+ \label{sde:eq:split-limit}\\
+ \int_\tau^{\tau+1}
+ \left(\|G_z-\Pi(z)\|_{\Hcal}^2+
+             z^2\|\partial_z\Pi(z)\|_{\Hcal}^2\right)\,\dd z
+ &\le C/\tau .
+ \label{sde:eq:split-turn}
+\end{align}
+Here $\Pi(z)$ is the entire field at logarithmic time $z$.
+In particular $\|\Pi(\tau)-L_\infty\|_{\Hcal}=O(\tau^{-1/2})$
+for a limiting field of orthogonal projections $L_\infty$, and
+$\|\widetilde a_\tau+\tau L_\infty\|_{\Hcal}=O(\sqrt\tau)$.
+\end{proposition}
+
+The volume estimate for $\rho_t$ does not bound the ratios
+of the individual missing singular values. We will need this
+stronger control to compare nearby trajectories.
+
+\subsubsection{A local form of the conservation law}
+
+For a smooth total depth generator with symmetric and skew parts
+$S,K$, the quantity $\partial_s S-[K,S]$ is conserved in training.
+We will need only a local, integrated version. The key is to
+remove the rough reference \emph{before} differentiating in depth.
+
+Restart the description at $t=1$ with reference $Z_*=X_1$ and
+learned increment $\mathsf B_z=\widetilde a_z-\widetilde a_0$, where $\widetilde a_0=a_1$.
+For a cell $I=[x,y]$ put $H(s)=Z_*(s)Z_*(x)^{-1}$ and
+$\omega_I^*=\sup_I\|H-I_d\|$. By variation of constants the
+change from $Z$ to $Z_*$ costs at most $C\int_I\|a_1\|$.
+Consequently $\sum_I(\omega_I^*)^2=O(1)$ on dyadic partitions
+and $\max_I\omega_I^*=O(k^{-1/3})$ on the $k$-cell partition,
+using Brownian H\"older continuity. Use $k$ dyadic with
+$\tau\le k<2\tau$ and take
+the field $L$ in~\eqref{sde:eq:rough-budget} at this time. Put
+\[
+ b_I=1+\int_I\int_0^\tau
+                 \|\partial_z \mathsf B_z(s)+L(s)\|^2\,\dd z\,\dd s,
+ \qquad \epsilon_I=\omega_I^* b_I .
+\]
+By~\eqref{sde:eq:rough-budget}, $\sum_I(b_I-1)=O(\log\tau)$.
+Hence
+\begin{equation}\label{sde:eq:split-cells}
+ \max_I\epsilon_I=O(\tau^{-1/3}\log\tau),\qquad
+ \sum_I\epsilon_I^2=O(1).
+\end{equation}
+For the second assertion use $\sum_I(b_I-1)^2=O(\log^2\tau)$.
+
+Write $\mathsf B_\tau=S+K$ in symmetric and skew parts. Let $O$ solve
+$\partial_s O=KO$, $O(0)=I_d$, and put $\widehat S=O^\top S O$.
+The increment $\mathsf B_z$ is continuous in depth by~\eqref{sde:eq:similar},
+even for an initial drift in $\Hcal$.
+
+\begin{lemma}[Oscillation in the rotating frame]\label{sde:lem:split-cell}
+On each cell,
+\[
+ \sup_{s\in I}\|\widehat S(s)-\widehat S(x)\|
+ \le C\tau\epsilon_I .
+\]
+Uniformly in depth, $\widehat S/\tau$ has $q$ eigenvalues
+$-1+o(1)$ and the remaining eigenvalues are $o(1)$.
+For $x\le s\le y$,
+\begin{equation}\label{sde:eq:split-prop}
+ O(s)^\top U_t(s,x)O(x)
+  =\exp((s-x)\widehat S(x))+O(\epsilon_I).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A dot in this proof denotes differentiation in $z$.
+By~\eqref{sde:eq:similar}, $H^{-1}\dot{\mathsf B}_z^\top H$ has depth
+derivative $H^{-1}[\mathsf B_z,\dot{\mathsf B}_z^\top]H$. Integrating from
+$0$ to $\tau$ gives the absolutely continuous identity
+\[
+ \partial_s(H^{-1}\mathsf B_\tau^\top H)=H^{-1}D H,\qquad
+ D=\int_0^\tau[\mathsf B_z,\dot{\mathsf B}_z^\top]\,\dd z,\qquad
+ \mathrm{sym}\,D=[K,S].
+\]
+Indeed the symmetric part of the integrand is
+$\partial_z[\mathrm{skew}\,\mathsf B_z,\mathrm{sym}\,\mathsf B_z]$.
+This argument uses the ordinary differential equation in the
+$H$ frame; it differentiates no Brownian increment.
+Cauchy--Schwarz in training time, with $\mathsf B_0=0$, gives
+\[
+ \int_I(\|\mathsf B_\tau\|^2+\|D\|)\,\dd s
+ \le C\tau\int_I\int_0^\tau\|\dot{\mathsf B}_z\|^2\,\dd z\,\dd s
+ \le C\tau b_I .
+\]
+The derivative identity and averaging on $I$ therefore give
+$\sup_I\|\mathsf B_\tau\|\le C\tau b_I$.
+For $\bar S=\mathrm{sym}(H^{-1}\mathsf B_\tau^\top H)$,
+\[
+ \|\bar S-S\|\le C\omega_I^*\|\mathsf B_\tau\|,\qquad
+ \|\partial_s\bar S-[K,\bar S]\|
+ \le C\omega_I^*(\|D\|+\|\mathsf B_\tau\|^2).
+\]
+Integrate the derivative of $O^\top\bar S O$ and return to $S$
+to obtain the oscillation estimate.
+
+The squared $L^2$ distance of $S/\tau$ to the set of negatives
+of rank-$q$ orthogonal projectors is $O(\log\tau/\tau)$ by
+\eqref{sde:eq:rough-budget}. This distance is rotation invariant.
+In any block of $\lfloor\tau^{1/6}\rfloor$ adjacent cells
+it is $o(1)$ at some point, by averaging. Its oscillation there
+is $o(1)$ by~\eqref{sde:eq:split-cells}. This proves the uniform
+spectral assertion. Finally, in the frame $O^\top H^{-1}$ the
+generator is $O^\top(H^{-1}\mathsf B_\tau H-K)O$. Its $L^1(I)$ distance
+to $\widehat S(x)$ is $O(\epsilon_I)$ by the first estimate and
+the bound on $\mathsf B_\tau$. The constant generator has bounded
+$L^1(I)$ norm. Variation of constants and $\|H-I_d\|\le\omega_I^*$
+give~\eqref{sde:eq:split-prop}.
+\end{proof}
+
+\subsubsection{Propagation between the two ends of depth}
+
+Let $D_s$ denote the orthogonal spectral projector of $S(s)$
+onto its $q$ most negative eigenvalues. In the $O$ frame this
+projector varies by $O(\epsilon_I)$ across each cell by
+Lemma~\ref{sde:lem:split-cell} and the uniform spectral gap after
+division by $\tau$ (use the resolvent on the circle about
+$-1$ of radius $1/2$).
+
+\begin{lemma}[Transported splitting]\label{sde:lem:split-planes}
+Uniformly for late times,
+\[
+ \sup_s\|\Pi_s-D_s\|=o(1),\qquad
+ \int_0^1\|\Pi_s-D_s\|^2\,\dd s\le C/\tau .
+\]
+Moreover for $y\ge s$, with $U=U_t(y,s)$,
+\begin{equation}\label{sde:eq:split-dom}
+ \|U|_{V_s}\|_{\op}\,\|(U|_{E_s})^{-1}\|_{\op}
+       \le C e^{-c_0\tau(y-s)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the grid points use the orthogonal splittings
+$\ker D_s\oplus\operatorname{ran}D_s$. In these splittings a
+full cell map has blocks $L_{ij}$ with
+\[
+ \|L_{11}^{\pm1}\|_{\op}\le 1+o(1),\qquad
+ \|L_{22}\|_{\op}\le e^{-1/2}+o(1),\qquad
+ \|L_{12}\|+\|L_{21}\|\le C\epsilon_I .
+\]
+Indeed~\eqref{sde:eq:split-prop} gives these bounds in the splitting
+at the left end, and the change of projector costs $O(\epsilon_I)$.
+The inverse map has the same off-diagonal bound, and its bottom
+block has inverse norm at most $e^{-1/2}+o(1)$. All partial
+cell maps and their inverses are uniformly bounded.
+
+A graph $Z$ over the first block of norm at most one propagates
+forward to $(L_{21}+L_{22}Z)(L_{11}+L_{12}Z)^{-1}$, of norm
+at most $\theta\|Z\|+C\epsilon_I$ for a fixed $\theta<1$.
+The same estimate holds backward for a graph over the second
+block. First propagate $\ker D_0$ forward and
+$\operatorname{ran}D_1$ backward to obtain auxiliary spaces.
+Their graph norms are uniformly $o(1)$ and the sum of their
+squared norms over grid points is bounded: iterate the estimates
+and use the summable geometric kernel in $\ell^2$ with
+\eqref{sde:eq:split-cells}. On the auxiliary first space, the
+minimum expansion per cell is at least $1-o(1)$, and on the
+second space the forward norm is at most $e^{-1/2}+o(1)$.
+
+It remains to identify the boundary spaces for the actual
+predictor. The auxiliary second space at zero is mapped by
+$P_t$ with norm at most $e^{-c_0\tau}$. Since the retained
+singular values are bounded below, it is within $O(e^{-c_0\tau})$
+of $V_0$ in projector norm. At depth one, a unit vector in the
+auxiliary first space has a preimage of norm $e^{o(\tau)}$.
+Its projection onto $V_1$ is thus at most $e^{-\tau+o(\tau)}$
+by Proposition~\ref{sde:thm:rank}. Taking orthogonal complements at
+the respective ends shows that $E_0$ and $V_1$ start in the
+required graph neighborhoods. Propagate these actual spaces
+forward and backward respectively. The same geometric estimates
+hold, now with an $o(1)$ initial term. Within a cell the graph
+norms are bounded by a constant times the adjacent graph norms
+plus $C\epsilon_I$ by~\eqref{sde:eq:split-prop}. The oblique projector
+differs from $D_s$ by at most a constant times the sum of the
+two graph norms, by inversion of the block graph matrix.
+Integration gives the claimed bounds. Multiplication of the
+two expansion estimates over full cells, allowing a fixed factor
+for the two partial cells, proves~\eqref{sde:eq:split-dom}.
+\end{proof}
+
+This gives the upper bounds in~\eqref{sde:eq:split-angle}.
+The centered angular-square estimate of Lemma~\ref{sde:lem:iso}
+will use the fine scales of the Brownian path.
+
+\subsubsection{Excess loss versus missing volume}
+
+Use orthonormal left and right singular frames of $P_t$ in
+which the retained block comes first. Write $J$ for the
+missing block of $P_t$ and $H$ for the corresponding block
+of $T$ in these frames. Put $B_{\rm m}=t(J-H)^\top J$.
+There are uniform estimates, with some $\delta>0$,
+\begin{equation}\label{sde:eq:split-trace}
+ \tr B_{\rm m}=w_\tau+O(e^{-\delta\tau}),\qquad
+ \det B_{\rm m}=(c_*t\rho_t)^q(1+O(e^{-\delta\tau})).
+\end{equation}
+Indeed, by Proposition~\ref{sde:prop:best} and Lemma~\ref{sde:lem:spectral}
+the predictor is within $t^{-1+o(1)}$ of a best fit. The
+corresponding left and right retained projectors differ by
+$O(t^{-1+o(1)})$ from those of the fit, by the gap to zero.
+Thus the active residual blocks are $t^{-1+o(1)}$, and $H$
+has the missing target singular values up to this same error.
+In particular $\|H\|^2-\sum_{i\le q}\beta_i^2=O(t^{-2+o(1)})$:
+the trace of $T^\top T$ on the right missing space changes
+quadratically from the invariant space at the fit (its projector's
+diagonal blocks change quadratically), and the omitted cross block
+has squared norm $O(t^{-2+o(1)})$. Expanding $u_t$ gives the trace
+formula. Also $\det H>0$ in singular frames with positive diagonal
+blocks of $P_t$, since $\det T>0$, the retained block of $T$
+has positive determinant and the cross blocks vanish in the limit.
+Use even $q$ for the determinant formula.
+
+In this subsection abbreviate $w=w_\tau$, $p=p_\tau$.
+We have $w=e^{o(\tau)}$ in the two-sided sense: the lower
+bound follows from $N(P_t)\ge t^{-1-o(1)}$ by the smallest
+singular value and the nonvanishing residual, then the window
+bound and integration of $v_z^2$ on $[t,2t]$.
+Define the log ratio and a nonnegative discrepancy by
+\[
+ h=\log\frac{w}{q c_*t\rho_t},\qquad
+ D=\frac p{w^2}-\frac1q+e^{-\delta_0\tau},
+\]
+where $\delta_0>0$ is sufficiently small. In particular
+$h=o(\tau)$ by Proposition~\ref{sde:thm:rank}.
+
+\begin{lemma}[Scalar comparison]\label{sde:lem:split-scalar}
+On the tail,
+\begin{equation}\label{sde:eq:split-height}
+ D\ge c_0\min(1,|h|),\qquad
+ h'\le-\tfrac12 wD+Cw/\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The normalized eigenvalues $\xi_i$ of $B_{\rm m}/w$ satisfy
+\[
+ \sum_i|\xi_i-1/q|^2\le D,\qquad
+ \prod_i(q\xi_i)=e^{-qh}(1+O(e^{-\delta\tau})).
+\]
+For the first bound, $G_\tau(s)$ is similar to $tM_t^\top$,
+whose bottom block in the right frame is $B_{\rm m}$. The upper
+right block is $O(t^{-1+o(1)})$ since it is $t$ times a cross
+residual times $J$. The full matrix has norm $t^{o(1)}$. Deleting
+this small block changes eigenvalues by $O(e^{-c_0\tau})$
+by the matching argument of Lemma~\ref{sde:lem:spectral}.
+Schur triangularization and~\eqref{sde:eq:split-trace} thus give
+$\sum_i|\xi_i-1/q|^2\le p/w^2-1/q+O(e^{-c_0'\tau})$.
+Choose $\delta_0$ strictly smaller than these error exponents,
+so $D\ge \tfrac12 e^{-\delta_0\tau}$ as well. If $D$ is
+small, expansion of the product about $1/q$ now gives
+$|h|\le CD$: the linear term is exponentially small by the
+trace estimate. Larger $D$ already gives the first assertion.
+
+For the second, transporting the input projector and differentiating
+the product of the small singular values give the two identities
+\[
+ \ip{G_\tau}{\Pi^\top}_{\Hcal}=\tr B_{\rm m},
+ \qquad
+ q(\log\rho_t)'=-\ip{G_\tau}{\Pi}_{\Hcal}.
+\]
+The first follows by cyclicity. For the second, differentiate
+the log volume on the bottom right singular plane: its motion
+contributes zero since it is a singular plane. Equivalently,
+take the trace of $P_t^{-1}\partial_\tau P_t$ on that plane
+and use~\eqref{sde:eq:D}. Expanding a square therefore gives
+\[
+ \|G_\tau-(w/q)\Pi^\top\|_{\Hcal}^2
+       \le Cw^2(D+I_\tau),\qquad
+ |\ip{G_\tau}{\Pi}_{\Hcal}-w|
+       \le Cw(\sqrt{D I_\tau}+I_\tau+e^{-\delta_0\tau}).
+\]
+In the last inequality pair the centered field with
+$\Pi-\Pi^\top$ and use $\ip{\Pi^\top}{\Pi}_{\Hcal}=q$.
+Now $w'=w-p$ implies $h'=-p/w+\ip{G_\tau}{\Pi}_{\Hcal}/q$.
+Young's inequality and $I_\tau\le C/\tau$ finish the proof.
+\end{proof}
+
+\begin{proof}[Proof of the loss and volume limits]
+Since $\int_1^R w\,\dd\tau=qR+O(\log R)$, the two inequalities
+in~\eqref{sde:eq:split-height} imply $h\to0$. Indeed above any
+fixed positive threshold the derivative is at most $-c_0 w$,
+so the threshold must be crossed downwards and cannot be recrossed.
+Below the opposite threshold the same bound would persist forever,
+contradicting $h=o(\tau)$.
+
+We now have $h'\le-c_0w|h|+Cw/\tau$. For the positive part
+integrate forward from $\tau/2$ to $\tau$ with factor
+$\exp(-c_0\int_z^\tau w)$; the initial term is exponentially
+small and the forcing contributes $O(1/\tau)$.
+For the negative part integrate $h'\le c_0wh+Cw/\tau$
+backwards from $2\tau$ with factor $\exp(-c_0\int_\tau^z w)$.
+Thus $|h|\le C/\tau$, and integration of~\eqref{sde:eq:split-height}
+gives
+\begin{equation}\label{sde:eq:split-unit}
+ \int_\tau^{\tau+1} w D\,\dd z\le C/\tau .
+\end{equation}
+Finally $l=\log(q/w)$ satisfies
+$l'=e^{-l}-1+w(D-e^{-\delta_0\tau})$ and
+$l\ge-Ce^{-c_0\tau}$ by~\eqref{sde:eq:budget}.
+On a unit interval $l$ can increase while positive by at most
+$C/\tau$. If it stays above $1/2$ throughout that interval
+it drops by a fixed amount. Hence eventually $l\le1$;
+comparison of its positive part with
+$y'=-y/2+wD$ and summation of~\eqref{sde:eq:split-unit} with
+exponential weights give $l=O(1/\tau)$. This proves
+\eqref{sde:eq:split-limit}. The centered square in the preceding
+proof and $I_\tau=O(1/\tau)$ give the first integral
+bound in~\eqref{sde:eq:split-turn}.
+\end{proof}
+
+\subsubsection{Motion of the transported spaces}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{sde:thm:split}]
+Write $Y_s=\partial_\tau\Pi_s$, which exists by the endpoint
+singular gap. Differentiating $\Pi^2=\Pi$ shows that $Y$ has only
+off-diagonal blocks between $V_s$ and $E_s$; write $Y_{VE}$ for
+the map from $E_s$ to $V_s$ and conversely for $Y_{EV}$. In the
+reference frame the depth variational equation is the commutator
+equation with forcing $R_s=[-G_\tau(s)^\top,\Pi_s]$. More
+explicitly, variation of constants gives
+\[
+ Y_y=U_t(y,s)Y_sU_t(y,s)^{-1}
+    +\int_s^y U_t(y,r)R_rU_t(y,r)^{-1}\,\dd r .
+\]
+This follows also by differentiating
+$\Pi_y=U_t(y,s)\Pi_s U_t(y,s)^{-1}$.
+Set $g(s)=\|G_\tau(s)^\top-\Pi_s\|$; then $\|R_s\|\le C g(s)$.
+By~\eqref{sde:eq:split-dom} the $VE$ block is contracted forward,
+the $EV$ block backward. With $b_0=\|Y_0\|$, $b_1=\|Y_1\|$,
+\[
+ \|Y_s\|\le C\left(e^{-c_0\tau s}b_0+
+   e^{-c_0\tau(1-s)}b_1+
+   \int_0^1 e^{-c_0\tau|s-r|}g(r)\,\dd r\right).
+\]
+To bound the boundary terms, use symmetry of $Y$ at $0,1$:
+either off-diagonal block there determines its full norm.
+Estimate only $Y_{EV}$ at $0$ from the right and $Y_{VE}$
+at $1$ from the left. Cauchy--Schwarz yields
+$b_0+b_1\le Ce^{-c_0\tau}(b_0+b_1)+C\tau^{-1/2}\|g\|_2$.
+The exponential kernel has $L^1$ norm $O(1/\tau)$, so
+$\|Y\|_{\Hcal}\le C\|g\|_2/\tau$. This proves~\eqref{sde:eq:split-turn}
+using the first integral bound there and~\eqref{sde:eq:split-angle}.
+
+The variation of $\Pi$ on $[j,j+1]$ in $\Hcal$ is $O(j^{-3/2})$.
+Thus $\Pi$ has a limit with tail $O(\tau^{-1/2})$. Denote it by $L_\infty$; it is an orthogonal projector
+field almost everywhere by~\eqref{sde:eq:split-angle}.
+Consequently $\int_j^{j+1}\|G_z-L_\infty\|_{\Hcal}^2\,\dd z\le C/j$.
+Summing the corresponding length estimates gives the last bound
+of the proposition.
+\end{proof}

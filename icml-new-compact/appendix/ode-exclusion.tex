@@ -1,0 +1,55 @@
+\section{Smooth profiles: verification of the common cone criterion}
+\label{node:sec:basin-cones}
+
+The ODE is the fixed-reference problem with $Z=I_d$ and $a=A$.
+The direct comparison of Appendix~\ref{app:control-cones} avoids
+constructing a state chart for the limiting depth profile.
+Only uniform transport bounds and the scalar collapse asymptotics
+are needed. We verify them using the conserved depth law.
+
+\begin{corollary}[Gaussian-nullity of regular partial-collapse basins]
+\label{node:cor:simple-partial-nullity}
+\label{node:cor:regular-partial-nullity}
+For every $T\in\GL^+(d)$, the partial-collapse initializations with
+$\operatorname{sym}A_0\in BV$ are contained in a countable union
+of local $C^1$ transverse pullbacks of Lipschitz graphs of positive
+finite codimension. Every full-support Gaussian law on $\Hcal$
+assigns this union measure zero.
+\end{corollary}
+\begin{proof}
+The conserved depth law is a finite measure under the stated
+regularity. Theorem~\ref{node:thm:rank-selection} selects a
+stationary component, and Theorem~\ref{node:thm:regular-partial}
+gives its even corank $q\ge2$ and its missing-block asymptotics.
+If the component is nonoptimal at its rank, apply
+Proposition~\ref{common:prop:inversions} with $Z=I_d$.
+
+For a best partial fit we verify~\eqref{common:eq:cone-inputs}.
+In the moving orthonormal input frame write
+$P_t^\top P_t=\operatorname{diag}(D_t^\top D_t,S_t^\top S_t)$.
+The retained block and its inverse are uniformly bounded, and
+Theorem~\ref{node:thm:regular-partial} gives the same bounds for
+$tS_t$. Gram comparison~\eqref{node:eq:gram-order} implies
+\[
+ e^{-\chi_0}(P_t^\top P_t)^s
+ \preceq X_t(s)^\top X_t(s)
+ \preceq e^{\chi_0}(P_t^\top P_t)^s.
+\]
+Congruence by $I_d-\Pi_0(t)+t^s\Pi_0(t)$ therefore bounds
+$\widehat X_t(s)^\top\widehat X_t(s)$ above and below uniformly
+in $s,t$. This is the first input.
+
+In the Gram decomposition~\eqref{node:eq:gram-shear}, the
+transported missing projector satisfies
+\[
+ I_\tau=\|\Pi\|_{\Hcal}^2-q
+       =\int_0^1\|H_t^{1/2}\Theta_t K_t^{-1/2}\|_F^2\,\dd s.
+\]
+Lemma~\ref{node:lem:block-shear} bounds this by
+$C(\log(1/\|S_t\|_{\op}))^{-3}=O(\tau^{-3})$, since
+$tS_t$ and its inverse are bounded. Finally,
+Theorem~\ref{node:thm:regular-partial} gives $tu_t\to q$.
+This verifies all inputs without the later endpoint-length
+estimate. Proposition~\ref{common:prop:control-cone} supplies
+the graph cover and Gaussian nullity.
+\end{proof}
