@@ -1,0 +1,220 @@
+\section{Perturbing a conformal target in arbitrary dimension}\label{sec:tube}
+
+The angular restriction of Theorem~\ref{thm:cap} leaves many rotations
+untreated even when the target is very close to conformal. We now allow
+all but a neighborhood of rotations with \emph{two} simultaneous
+half-turns. We also obtain a bound on the probability of failure, uniform
+over the singular values in a shrinking interval. No simple-spectrum
+assumption is needed.
+
+Write $s_j(M)$ for the $j$th \emph{smallest} singular value and set
+$s_j=+\infty$ when $j>d$. Fix $0<c_+<\infty$ and write
+\[
+ \delta=\norm{D/c-I}_{\op},\quad 0<c\le c_+,\qquad
+ \mathcal B_D=\{R\in\SO(d): X_t\not\longrightarrow D
+                       \text{ in \eqref{eq:flow}}\}.
+\]
+All constants below can depend on $d,c_+$. There is no positive lower cutoff on $c$.
+
+\begin{theorem}[Two nearly reversing planes are needed]\label{thm:tube}
+There are $C,\delta_0>0$ such that for $d\ge4$, $0<\delta<\delta_0$,
+and normalized Haar measure $\mu$ on $\SO(d)$,
+\begin{align}
+ \mu\big\{R\in\mathcal B_D:
+ s_4(I+R)\ge C\delta^{2/5}\big\}&=0,\label{eq:tube}\\
+ \mu(\mathcal B_D)&\le C\,\delta^{12/5}.
+ \label{eq:haar}
+\end{align}
+In particular, given any fixed $\gamma>0$, for each sufficiently
+small spectral spread almost every rotation with $s_4(I+R)\ge\gamma$
+succeeds. The exponent is conservative.
+\end{theorem}
+
+\paragraph{Interpretation for random targets.}
+The test uses $T$ alone: $s_j(I+R)=s_j(I+\pol T)$ because
+$R=U^\top(\pol T)^\top U$. The null-set conclusion
+\eqref{eq:tube} thus applies to any law with a density on the
+indicated region, by the averaging argument of Section~\ref{sec:cap}.
+For the probability estimate \eqref{eq:haar} one needs control of
+the angular law. For example, take any positive definite matrix $H$
+with $\norm{H/c-I}_{\op}\le\delta$, possibly random, and take $T=OH$
+with $O$ independent Haar. Conditional on $H$, the relative rotation
+is Haar, so the probability of failing to obtain \eqref{eq:transfer}
+is at most $C\delta^{12/5}$. This includes a standard Gaussian matrix
+conditioned on positive determinant and on this spectral window:
+the conditioning preserves left rotation invariance.
+No bound on the loss prefactor or the required depth uniform in the
+draw is asserted.
+
+Only the probability bound uses the volume of a tube. The zero-measure
+assertion outside it requires an instability argument. For instance, a
+single nearly reversing plane can lead to extremely long transients, and
+in dimensions four and higher the motion on its complement can excite
+rotations within the plane. Control by continuous dependence on a fixed
+time interval would not exclude a positive-measure basin there.
+
+We rescale as in Section~\ref{sec:three}, using $D$ for the normalized
+target from now on, $\norm{D-I}_{\op}\le\delta$, and $X_0=kR$ with
+$k=1/c$. All time derivatives below refer to the normalized equation.
+The limiting alignment and rank statements transform by scaling.
+
+\subsection{The dynamics in a moving pair of subspaces}
+
+We give the local argument for any even number $q$ of small singular
+values, $2\le q<d$. Set $r=d-q$. We use the midpoint frames of
+Section~\ref{sec:opening}, now for arbitrary $q$ and with the two
+diagonal blocks centered at $I,-I$ rather than at moving targets.
+Here we compare two trapped trajectories directly. Write
+\[
+ J(w)=\begin{pmatrix}0&-w^\top\\ w&0\end{pmatrix},
+ \qquad U=F\e^{J(w)},\quad V=F\e^{-J(w)},\qquad
+ F\in\SO(d),\quad w\in\R^{q\times r}.
+\]
+Use the representation
+\begin{equation}\label{eq:pair}
+ X=U\diag(B,t^{-1}Y)V^\top,\qquad
+ B=I+p+a,\qquad Y=-I+y+z ,
+\end{equation}
+where $p,y$ are symmetric and $a,z$ skew. The columns in the first
+block of $F$ span the midpoint of the two leading singular subspaces.
+For close subspaces this choice is smooth locally: the differential
+of the map from the midpoint and $w$ to the two subspaces in a
+Grassmann chart is $(v,w)\mapsto(v+w,v-w)$. The inverse function
+theorem and compactness give uniform neighborhoods. The initial bases
+within the blocks are chosen by a local section; afterwards we transport
+them horizontally. More precisely, for $t\ge T_0$ large use
+\[
+ L=\log t,\quad u=\int_{T_0}^t\frac{\dd s}{\log s},
+ \quad h=L/t,\qquad F'=FJ(v),
+\]
+where a prime denotes $\dd/\dd u$. Thus $\int_0^\infty h\,\dd u=\infty$.
+Changing the initial bases by fixed within-block rotations gives
+equivalent coordinates. No choice of individual singular vectors is needed.
+
+Put $G=F^\top(D-I)F$, $b=G_{ca}$, $E=U^\top D V$, where $a,c$ in
+subscripts stand for the retained and small blocks. We work in a box
+\[
+ |w|,|p|,|a|,|y|,|z|\le \rho
+\]
+for a sufficiently small fixed $\rho$, with $\delta$ and $1/\log T_0$
+smaller still. Norms on tuples below are sums of Frobenius norms unless
+a maximum is specified. We use $C$ for uniform upper bounds and
+$\kappa>0$ for uniform lower bounds, allowing both to change between
+estimates.
+
+\begin{lemma}[The two time scales]\label{lem:pair}
+With $\Omega=U^\top U'$, $\Xi=V^\top V'$, the equations are
+\begin{align}
+ (p+a)'&=L\K_B(E_{aa}-B)-\Omega_{aa}B+B\Xi_{aa},
+ \label{eq:pairp}\\
+ (y+z)'&=h[Y+\K_Y(E_{cc}-Y/t)]-\Omega_{cc}Y+Y\Xi_{cc}.
+ \label{eq:pairy}
+\end{align}
+In this box the following bounds hold, with norm derivatives taken at
+nonzero arguments or as upper derivatives for upper bounds:
+\begin{align}
+ |v|&\le C(|b|+|w|),&
+ (|w|)'&\le-\kappa|w|+C|b|(|a|+|z|),\label{eq:pw}\\
+ (|a|)'&\le-\kappa L |a|+C\rho L |w|,&
+ (|z|)'&\ge\kappa h |z|-C(|b|+|w|)|w|\quad (z\ne0),\label{eq:pz}\\
+ -\big(\tfrac12\norm{X-D}_F^2\big)'&\ge
+             \kappa(|b|^2+|w|^2).&&\label{eq:pdiss}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Differentiating \eqref{eq:pair} gives the two diagonal equations.
+For the cross blocks, the computation of Lemma~\ref{lem:chart} gives
+\[
+ \Omega_{ca}B-t^{-1}Y\Xi_{ca}
+   =\tfrac12 E_{ca}B^\top B+O(|E_{ca}|/L)
+\]
+and its counterpart interchanging $\Omega,\Xi$ and transposing $B,Y,E$.
+The integral after multiplication by $L$ is uniformly smooth in
+$B,Y$ with bounded derivatives of each fixed order. The same is true
+of the displayed remainder divided by $1/L$, as a linear operator on
+$E_{ca}$: differentiate the expansion under the integral with weight
+$L\e^{-2Ls}$. The frame equations give
+$\Omega_{ca}=v+w'+O(|w|(|v|+|w'|))$ and
+$\Xi_{ca}=v-w'+O(|w|(|v|+|w'|))$. Thus the linear system for
+$v,w'$ is uniformly invertible. Since
+\[
+ E_{ca}=b-2w+O((\delta+|w|)|w|),\qquad
+ E_{ac}^\top=b+2w+O((\delta+|w|)|w|),
+\]
+both velocities are $O(|b|+|w|)$ and the limiting linearization of
+$w'$ in $w$ at the center is $-I$. At $w=0$ the two cross equations
+are identical when $a=z=0$, so $w'=0$ there. Their right sides at
+$w=0$ are linear in $b$, giving the sharper bound in \eqref{eq:pw}.
+The sum of the two cross-block dissipation forms in the $u$ clock
+dominates $|E_{ca}|^2+|E_{ac}|^2$ by the same integral expansion.
+This proves \eqref{eq:pdiss}.
+
+For either diagonal block the frame terms are
+$O(|w|(|b|+|w|))$, since the diagonal angular velocities vanish at
+$w=0$ and are linear in $(v,w')$. The target blocks differ from the
+corresponding blocks of $I+G$ by $O(|w|(|b|+|w|))$.
+With a symmetric target block the two bracketed vector fields
+$\K_B(E_{aa}-B)$ and $Y+\K_Y(E_{cc}-Y/t)$ preserve symmetry.
+At $G=w=0$, $B=I$, $Y=-I$, $1/t=0$, their derivatives in $B,Y$
+are respectively $-I$ on matrix space and $Z\mapsto-Z^\top$.
+This proves \eqref{eq:pz} by uniform smoothness.
+\end{proof}
+
+\subsection{Trapping forces exponential decay of the skew variables}
+
+Call an orbit trapped if it stays in the box for all $u\ge0$. The
+apparently weak expansion of $z$ in \eqref{eq:pz} is sufficient
+because $h$ has infinite integral and the coupling to the fast
+variables is square integrable.
+
+\begin{lemma}[Confinement and decay]\label{lem:decays}
+On every trapped orbit, with $m=\max(|w|,|a|)$,
+\[
+ |z(u)|\le m(u)\le m(0)\e^{-\kappa u}.
+\]
+Moreover, if the entry variables and $\delta,1/\log T_0$ are
+sufficiently small compared with $\rho$, then any orbit losing
+at least $q$ directions is trapped.
+\end{lemma}
+\begin{proof}
+The first two upper bounds in Lemma~\ref{lem:pair} imply
+$m'\le-\kappa m+C|b||z|$. If $|z|>m$ at any time, put
+$\nu=m/|z|$. While $\nu\le1$,
+\[
+ \nu'\le-\kappa\nu+C|b|+C(|b|+|w|)\nu^2
+       \le-\kappa\nu/2+C|b|.
+\]
+For small $\delta$ this preserves the cone, and the logarithmic
+lower bound on $|z|$ precludes a finite-time zero. Multiplying by
+$\nu$ and using \eqref{eq:pdiss} gives $\nu\in L^2(\dd u)$ on the
+remaining interval. Now
+$(\log|z|)'\ge\kappa h-C(|b|+|w|)\nu$ has divergent integral by
+Cauchy--Schwarz, contradicting trapping. Thus $|z|\le m$ everywhere;
+the differential inequality for $m$ gives exponential decay.
+
+For the entry assertion, assume at least $q$ directions are lost.
+Then $\ip{\pol X}D\le d-2q+C\delta$ by Lemma~\ref{lem:align}.
+In the box this gives
+\begin{equation}\label{eq:zcap}
+ |z|^2\le C(\delta+|a|^2+|w|^2).
+\end{equation}
+Indeed, for the identity target in this pairing the diagonal blocks of
+$U^\top V$ differ from identity by $O(|w|^2)$, the loss of trace on
+$\pol B$ is $O(|a|^2)$, and the gain on $\pol Y$ relative to $-I$ is
+$\norm{\pol Y+I}_F^2/2\ge c|z|^2$. The inequality for $m$ now gives
+$\sup m\le m(0)+C\delta\rho$ up to exit. Equation~\eqref{eq:pairp}
+gives $(|p|)'\le L(-\kappa |p|+C(\delta+\rho^2))$.
+In \eqref{eq:pairy} the symmetric part satisfies
+\[
+ (|y|)'\le h(-\kappa |y|+C(\rho^2+\delta+1/T_0))
+                  +C(|b|^2+|w|^2).
+\]
+The integral of the last term up to exit is at most
+$C(|p(0)|^2+|a(0)|^2+|w(0)|^2+\delta+1/T_0)$:
+by \eqref{eq:pdiss} it is bounded by the loss drop, the entry loss is
+at most $q/2$ plus this error, and the limiting loss is at least
+$q/2-C\delta$. Taking first $\rho$ small, then the entry errors
+sufficiently small, prevents a first exit. The two singular clusters
+stay separated, so the frames continue.
+\end{proof}

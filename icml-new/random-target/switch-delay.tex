@@ -1,0 +1,488 @@
+\section{How slowly the nearby successful runs would learn}
+\label{sec:wall-delay}
+
+An open set of failures would affect the time to fit even on the
+other side of its boundary. We quantify this for the first two
+possible losses of rank at a simple spectrum. The time we measure is
+\[
+ \tau_D(R):=\inf\{t\ge0:\|X_t(R)-D\|_F<\beta_1\},\qquad
+ \inf\varnothing=+\infty .
+\]
+It is finite exactly on the successful runs, by the classification
+of limits and monotonicity of the loss.
+
+Write $a=\beta_1,b=\beta_2$ and $c=\beta_3$.
+For the change of pair take the full-measure set of spectra of
+Theorem~\ref{thm:fast-symmetry}, excluding also the null set where
+$(a+b)/(c-b)$ is rational. Three rates enter the answer:
+\[
+ \lambda=\tfrac12 b(c-b),\qquad
+ \mu=\Lmean(b^2,\beta_4^2),\qquad
+ \alpha=ab\Lmean(a^{-2},b^{-2}).
+\]
+They govern, respectively, the change of surviving axis in time
+$u=\int_{T_0}^t\dd s/\log s$, the decay of the symmetry defect in
+time $t$, and the growth of the final angle in time $\log t$.
+
+\begin{theorem}[Delay across a change of lost pair]\label{thm:wall-delay}
+Let $d\ge4$. Suppose $R_*$ loses $\{1,3\}$ and satisfies the open
+cone hypothesis of Theorem~\ref{thm:fast-symmetry}. Let $R(h)$ be
+an analytic curve through $R_*$ losing $\{1,2\}$ for all sufficiently
+small $h>0$. Then
+\begin{equation}\label{eq:wall-delay}
+ \liminf_{h\downarrow0}
+ \frac{\log(1+\tau_D(R(-h)))}{\log(1/h)\log\log(1/h)}
+ \ \ge\ \frac{m\mu}{\lambda\alpha},
+\end{equation}
+where $m\ge1$ is the first growing order of the curve in the proof
+of Proposition~\ref{prop:ray-higher}.
+\end{theorem}
+
+The estimate needs no assumption on $R(-h)$. Its content for a
+successful run is that the fitting time exceeds every power of
+$1/h$. The change of surviving axis itself takes only order
+$\log(1/h)\log\log(1/h)$ in training time. Most of the delay comes
+after that change, while the two small singular directions remain
+almost exactly reversed.
+
+\subsection{The time to recover the two smallest directions}
+
+We first give a two-sided estimate that requires only a simple
+spectrum. At the split losing $\{1,2\}$ all mixed modes are stable.
+In the coordinates \eqref{eq:chart}, identify $\skw Z$ with its
+coefficient $z$ on a unit skew matrix, and put $H=\sym Z$,
+$y=(p,x,H)$. Lemma~\ref{lem:graph} gives a scalar graph
+$z=\psi_t(y)$. The signed error
+\[
+                        e_t=z-\psi_t(y)
+\]
+measures the angular displacement from the trajectories that
+continue to lose this pair. It includes the effect of any motion
+of the retained space still to come.
+
+\begin{proposition}[Fitting time from the angular error]
+\label{prop:angular-fit}
+Let $D$ be simple, $d\ge3$. There are a fixed neighborhood of zero
+in the chart losing $\{1,2\}$ and constants $T,C>0$ depending only
+on $D$ such that, if the trajectory from $R$ is in that neighborhood
+at $t_0\ge T$, then
+\begin{equation}\label{eq:angular-fit}
+ C^{-1}t_0 |e_{t_0}|^{-1/\alpha}\le \tau_D(R)
+        \le C t_0 |e_{t_0}|^{-1/\alpha},
+ \qquad \alpha=ab\Lmean(a^{-2},b^{-2}).
+\end{equation}
+Both bounds mean infinity when $e_{t_0}=0$.
+\end{proposition}
+
+\begin{proof}
+\textit{Growth up to exit.}
+Stop at the first time $t_1$ that one of $|p|,|x|,|H|,|z|$
+reaches a small fixed $r_0$. Start with each at most $r_0^2$
+and $t_0^{-1}\le r_0^2$. Since $N\succ0$, \eqref{eq:split} gives
+$|x(t)|\le |x(t_0)|\exp(-c_0(u(t)-u(t_0)))$.
+Forward convolution for $p,H$ then bounds both by $Cr_0^2$,
+using $\int |x|^2\,\dd u\le C|x(t_0)|^2$. Thus only $z$ can exit.
+Moreover, for every $t_0\le t\le t_1$ finite,
+\begin{equation}\label{eq:angular-integral}
+          \int_{t_0}^t |Z(s)|\,\frac{\dd s}{s}\le C .
+\end{equation}
+Indeed, use the stable convolution forward for $H$ and the
+unstable convolution \emph{backward from $t$} for $z$. Both
+kernels have bounded integral in logarithmic time. Integrating
+the bounds gives at most
+\[
+ C\left(|H(t_0)|+|z(t)|+t_0^{-1}
+    +\int_{t_0}^t |x|^2\,\dd u
+    +r_0\int_{t_0}^t |Z(s)|\,\frac{\dd s}{s}\right),
+\]
+and the last term is absorbed.
+
+The graphs $\psi_t$ have uniformly bounded derivatives on the
+box by the uniform holomorphic construction in Lemma~\ref{lem:graph}.
+They are locally invariant: following a graph point for a short time
+still gives a solution staying small. In particular they are $C^1$
+in $t$ locally, by flowing a smaller graph patch and inverting its
+projection onto $y$, which is the identity at time zero.
+Also $\psi_t(p,0,H)=0$: with $x=0$ a symmetric small block remains
+symmetric and converges in the stable box. Write $F_y,F_z$ for the
+two rows of the field. Subtract the invariance equation at the same
+$y$ to obtain
+\[
+ \dot e_t=e_t\int_0^1
+  (\partial_z F_z-\dd_y\psi_t\,\partial_z F_y)
+          (t,y,\psi_t(y)+s e_t)\,\dd s .
+\]
+The coefficient differs from $\alpha/t$ by at most
+\[
+ C\left(\frac{|Z|+t^{-1}}{t}+\frac{|x|}{\log t}\right).
+\]
+Indeed $\partial_z\dot p=O(|x|^2/\log t)$ since only the diagonal
+frame velocities in the exact $B$ equation depend on $Z$.
+Also $\partial_z\dot x=O(|x|/\log t)$. For the $Z$ rows use
+\eqref{eq:rest} with the uniform analytic expansion in
+Lemma~\ref{lem:chart}; on the segment the small-block error is
+at most $C(|Z|+|x|)$ since $|\psi_t|\le C|x|$.
+By \eqref{eq:angular-integral} the coefficient error has uniformly
+bounded integral. Hence
+\[
+                   |e_t|\asymp |e_{t_0}|(t/t_0)^\alpha
+\]
+up to exit, with constants independent of both times.
+If $e_{t_0}\ne0$ the exit is finite and $|e_{t_1}|\asymp r_0$.
+Otherwise the trajectory stays on the graph. Throughout the stay
+$X$ is within $O(1/t)$ of a rank-$(d-2)$ matrix, whose distance to
+$D$ is at least $\sqrt{a^2+b^2}>a$. Monotonicity therefore gives
+$\tau_D\ge t_1$.
+
+\paragraph{From exit to a fit.}
+At a finite exit \eqref{eq:ceiling-local} gives
+$m(t_1)\ge\tr D-2(a+b)+c_1r_0^2$, since $p,x=O(r_0^2)$.
+Above this level the only critical point of $Q\mapsto\ip QD$
+on $\SO(d)$ is $I$: at a critical point $Q^\top D$ is a symmetric
+square root of $D^2$, with an even number of negative signs.
+Away from a fixed small neighborhood of $I$, compactness and
+Lemma~\ref{lem:align} thus give
+\[
+ \dot m\ge \sigma_{\min}(X)\|\skw(Q^\top D)\|_F^2
+                 \ge c_2/(1+t)
+\]
+on this superlevel, using Proposition~\ref{prop:profile}'s singular
+value bounds. Within time $Ct_1$ the alignment therefore reaches
+a sufficiently high superlevel that $\sym(Q^\top D)\succeq(a/2)I$
+thereafter. Every $\sigma_i<a/4$ now satisfies
+$(1/\sigma_i)'\le-a/4$. Within another $Ct_1$ all singular values
+are bounded below by $a/4$ and remain so. Then
+$\K_X\succeq(a/4)^2 I$ on matrices, giving a fit within bounded
+additional time by exponential decay of the bounded loss.
+This proves $\tau_D\le Ct_1$ and completes \eqref{eq:angular-fit}.
+\end{proof}
+
+\begin{corollary}[Local moments at the bottom pair]\label{cor:bottom-moment}
+Near every rotation losing $\{1,2\}$, the fitting time restricted
+to successful rotations has some finite positive Haar moment.
+\end{corollary}
+\begin{proof}
+Choose one late entry time $t_0$ valid on a neighborhood.
+The function $R\mapsto e_{t_0}(R)$ is analytic. If identically
+zero there are no successes there. Otherwise some directional
+derivative of order $k\ge1$ is bounded away from zero on a smaller
+coordinate box. On each parallel line the set $|e_{t_0}|\le s$
+has length at most $C s^{1/k}$: from a set of length $l$ one can
+select $k+1$ points spaced at least $l/(2k+2)$ apart, and their
+divided difference is at most $C_k s/l^k$. Integrate over the
+transverse coordinates and use \eqref{eq:angular-fit}. Every
+$p<\alpha/k$ with $p>0$ works.
+\end{proof}
+
+\subsection{From individual derivatives to an entire disk}
+
+The constants in \eqref{eq:fast-symmetry} can depend arbitrarily on
+the derivative order. Taylor expansion to any fixed order would
+therefore lose the exponential estimate at the time of the exchange.
+The following observation uses the evolution of the coefficients.
+We work in finite-dimensional Euclidean spaces, complexified with
+their Hermitian norms.
+
+\begin{lemma}[Decay on a shrinking disk]\label{lem:disk-decay}
+Let $V(t,z)$ solve
+\[
+ \partial_t V=(A_*+E(t,z))V,\qquad A_*=\diag(-M,0),\qquad
+ M=M^*\succeq\mu I,\quad \mu>0 .
+\]
+For all large $t$, suppose $V,E$ are holomorphic and uniformly
+bounded on $|z|\le r(t)$, where $r>0$ is differentiable and
+$-(\log r)'=(\sigma+o(1))/\log t$, $\sigma>0$. Suppose
+$E(t,0)\to0$ and for every fixed $j\ge0$, $0<\nu<\mu$,
+\[
+               [z^j]V(t,z)=O_{j,\nu}(\e^{-\nu t}).
+\]
+For each $0<\nu<\mu$ there is an $\epsilon>0$ such that
+$\sup_{|z|\le\epsilon r(t)}|V(t,z)|=O_\nu(\e^{-\nu t})$.
+\end{lemma}
+
+\begin{proof}
+Choose $\nu<\nu_0<\nu_1<q<\nu_2<\mu$ and
+$q/\nu_2<\theta<1$. Set $\rho=\epsilon r$ and
+$\kappa=-(\log\rho)'$. Write $W_j=\rho^j[z^j]V$ and
+$E_j=\rho^j[z^j]E$. By Cauchy's estimate,
+$\sum_j|W_j|\le C$, and $\sum_j\|E_j\|\le\delta$ with $\delta$
+as small as desired by taking $\epsilon$ small and starting late.
+The equations at fixed $z$ give
+\[
+ \dot W_j=(A_*-j\kappa I)W_j+\sum_{i=0}^j E_iW_{j-i}.
+\]
+Fix a large terminal time $T$, and put
+\[
+ t_0=T^\theta,\qquad n=\lfloor(q/\sigma)\log T\rfloor .
+\]
+For $j\le n$ and all $t\ge t_0$, $j\kappa(t)\le q/\theta+o(1)$.
+For $j>n$ and $t_0\le t\le T$, $j\kappa(t)\ge q-o(1)$.
+The overlap between these two estimates allows us to treat the two
+ranges in different time directions.
+
+For the first $n+1$ equations put
+\[
+ B=\sup_{t\ge t_0}\e^{\nu_2(t-t_0)}\sum_{j=0}^n|W_j(t)|.
+\]
+For each fixed $T$ this is finite by the coefficient hypothesis
+with a rate above $\nu_2$. In the first block integrate forward
+from $t_0$, and in the zero block integrate backward from infinity.
+The latter boundary term vanishes since $q/\theta<\nu_2$.
+The forcing involves only these same orders. Summing the two
+variation-of-constants bounds gives
+\[
+ B\le C+\delta B\left(\frac1{\mu-\nu_2}
+                +\frac1{\nu_2-q/\theta-o(1)}\right).
+\]
+Thus $B$ is bounded independently of $T$, without a uniform bound
+in the coefficient hypothesis. On $[t_0,T]$ the sum
+$H=\sum_{j>n}|W_j|$ satisfies
+\[
+ D^+H\le-(\nu_1-\delta)H+C\delta\e^{-\nu_2(t-t_0)} .
+\]
+One can first integrate this inequality for finite partial sums,
+since the equations are triangular, and then pass to the limit.
+Taking $\delta<\nu_1-\nu_0$ sufficiently small gives
+$\sum_j|W_j(T)|\le C\e^{-\nu_0(T-t_0)}=O(\e^{-\nu T})$.
+\end{proof}
+
+\subsection{Following the change of axis}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wall-delay}]
+\textit{The departure time.}
+Use the analytic scale $r(u)$ of Lemma~\ref{lem:ray-scale}, as
+extended in the proof of Proposition~\ref{prop:ray-higher}.
+In the fixed chart \eqref{eq:chart} at the first split let
+$S(t,z)=(p,x,Z)$ be the trajectory from $R(z)$.
+For $|z|\le r(u(t))$ it is holomorphic and uniformly small,
+reducing the prefactor of $r$ if necessary. Indeed the change from
+the midpoint frames to \eqref{eq:chart} reads off the same two
+leading subspaces and rotates each diagonal block on the left and
+right within its own frames. In particular it acts on $Y$ without
+a factor of $t$. At $z=0$, $S\to0$, and
+\[
+ -\partial_t\log r(u(t))
+        =\frac{\lambda/m+o(1)}{\log t}.
+\]
+
+Take the single symmetry $g$ of Theorem~\ref{thm:fast-symmetry}.
+It acts isometrically and linearly on $S$, by signs and, in the
+transpose case, by interchanging $l,k$ and transposing both blocks.
+Every fixed coefficient of $V=S-gS$ decays at every rate below
+$\mu$. To see this in the new coordinates, first apply
+\eqref{eq:fast-symmetry} along $R(z)$. Each fixed derivative of
+$X_t(R(z))$ at zero is $\exp(o(t))$ in size or smaller, by Cauchy's
+bound on the above disk. The inverse chart from $X$ to $S$ has
+derivatives of each fixed order bounded by $C_j t$ near the limiting
+predictor: the leading subspaces have a fixed spectral gap and only
+the last block is multiplied by $t$. Applying the chain rule to
+the difference of the two inverse charts, or integrating its
+differential between $X$ and $gX$, proves the assertion.
+
+If $\mathcal F_t$ denotes the field in \eqref{eq:split}, then
+$\partial_t V=A(t,z)V$ with
+\[
+ A(t,z)=\int_0^1\dd\mathcal F_t(gS+sV)\,\dd s .
+\]
+Equivariance and reversal of the segment show that $A$ commutes
+with $g$. Restrict to its odd space $\{v:gv=-v\}$.
+By \eqref{eq:rest}, $A$ is uniformly bounded on the disk and
+$A(t,0)\to\diag(-\K_{D_a},0,0)$ there. The odd retained block has
+zero diagonal. Its indices belong to $2,4,\ldots,d$, so every
+off-diagonal multiplier of $\K_{D_a}$ is at least
+$\Lmean(b^2,\beta_4^2)=\mu$. Lemma~\ref{lem:disk-decay} applies.
+
+Fix $0<\nu<\mu$ and choose a sufficiently small fixed $\epsilon>0$
+as in that lemma. For $h>0$ small define $t_*$ by
+$h=\epsilon r(u(t_*))/2$. Then, with $L_h=\log(1/h)$,
+\begin{equation}\label{eq:wall-entry}
+ |V(t_*,-h)|\le C_\nu\e^{-\nu t_*},\qquad
+ t_*\sim(m/\lambda)L_h\log L_h .
+\end{equation}
+The second assertion follows by inverting $u(t)\sim t/\log t$.
+
+\paragraph{The arc on the opposite side.}
+From now on follow the real trajectory from $R(-h)$. In translated
+time $v=u(t)-u(t_*)$ its limiting motion is \eqref{eq:ray-orbit}
+with parameter $\xi=-\epsilon/2$. Indeed the identification for
+$v\le0$ extends from positive $\xi$ by the identity theorem on
+the parameter disk. At $v=0$ the entry law
+$\tan\theta=\delta\xi^m+O(\xi^{m+1})$ has a uniform remainder
+by the disk bound. Thus every subsequential limit has angle bounded
+away from zero for this fixed small $\epsilon$. For either sign,
+the limiting retained axis rotates from $e_2$ towards $\pm e_3$.
+The missing frame is
+$(e_1,-\sin\theta\,e_2+\cos\theta\,e_3)$, and in it the scaled
+block stays $-\diag(1/a,1/c)$. The other retained axes are fixed.
+The same forward continuation as for positive $\xi$ applies on
+each bounded $v$-interval: the compressed target stays positive
+definite, the fast block tracks it by stable convolution, and the
+slow equations have continuous dependence on these compact sets.
+
+The whole limiting arc is fixed by $g$ since the signs on axes
+$2,3$ agree. For fixed large $v_e$ let $u(t_e)=u(t_*)+v_e$.
+Then $t_e-t_*=O_{v_e}(\log t_*)$. The defect at $t_e$ is bounded
+by $\exp(-\nu t_*+o(t_*))$ in the chart of the final split.
+Indeed, cover the arc by finitely many frames centered at rotations
+in the $(2,3)$ plane. They commute with $J$, and the target in each
+frame is constant. The block equations in the proof of
+Lemma~\ref{lem:chart} have bounded physical-time derivatives with
+respect to the state there: the retained and scaled missing blocks
+stay uniformly invertible, and the cross velocities are
+$O(1/\log t)$ with the same derivative bound. Changes of frame
+have bounded derivatives as above. Gronwall's estimate on the
+stated time interval gives the claim.
+
+\paragraph{Adjustment of the small block.}
+In the final split $D_c=\diag(a,b)$ and $N\succ0$. By choosing
+$v_e$ large, then $h$ small, we can make $p_e,x_e$ arbitrarily
+small and $Y_e$ arbitrarily close to $-\diag(1/a,1/c)$.
+This last matrix is still different from $Y_*=-\diag(1/a,1/b)$.
+In time $w=\log(t/t_e)$ the comparison solution is
+\[
+ Y^0(w)=-\diag(1/a,y(w)),\qquad
+ y'=y(1-by),\quad y(0)=1/c .
+\]
+It solves $(Y^0)'=Y^0+\K_{Y^0}(D_c)$ and tends to $Y_*$.
+
+Here are the estimates needed to use this comparison. On a compact
+tube about the diagonal path, the $p,x$ estimates of
+Lemma~\ref{lem:chart} hold uniformly: the powers of $YY^\top$
+and their derivatives are bounded there. While $p,x$ are small,
+\[
+ |x(t)|\le |x_e|\e^{-c_0(u(t)-u(t_e))},\qquad
+ |p(t)|\le C(|p_e|+|x_e|^2)
+\]
+by positivity of $N$ and the stable convolution for $p$.
+The error in $Y'=Y+\K_Y(D_c)$ has integral on $0\le w\le W$
+bounded by
+\[
+ C_W\left(t_e^{-1}+\int_{u(t_e)}^{u(t)} |x|^2\,\dd u\right)
+ \le C_W(t_e^{-1}+|x_e|^2),\qquad t=\e^W t_e .
+\]
+This follows from the exact $Y$ equation in Lemma~\ref{lem:chart}:
+the two diagonal frame velocities are $O(|x|^2/\log t)$.
+Gronwall's estimate, stopped at the first exit from the tube,
+therefore puts the solution in an arbitrarily small final box
+at $\bar t=\e^W t_e$ by choosing $W$, then $v_e$, then $h$.
+
+The symmetry defect still satisfies
+\begin{equation}\label{eq:wall-final}
+                |V(\bar t,-h)|\le\exp(-\nu t_*+o(t_*)).
+\end{equation}
+Indeed, throughout this tube the $p$ row contracts in $p$ and
+has bounded derivatives in the other variables. The $x,Y$ rows
+have derivatives $O(1/\log t)$. For the difference from the
+$g$-image, use the maximum of a small fixed multiple of the
+$p$ difference and the two other norms. When the first term
+dominates its derivative is negative; otherwise the growth rate
+is at most $C/\log t$. The tube can be taken about the same
+$g$-fixed matrix $Y^0(w)$ for both states at each time. Since
+$\bar t=O_W(t_*)$, the integrated growth is $o(t_*)$.
+
+\paragraph{Time needed to recover the angle.}
+The symmetry $g$ negates the final skew coordinate $z$. It maps
+the trapping graph to itself by uniqueness, so the scalar error
+of Proposition~\ref{prop:angular-fit} changes sign as well. Its
+uniform Lipschitz bound and \eqref{eq:wall-final} give
+\[
+ 2|e_{\bar t}|\le C |V(\bar t,-h)|
+           \le\exp(-\nu t_*+o(t_*)).
+\]
+Thus $\log(1+\tau_D(R(-h)))\ge(\nu/\alpha)t_*+o(t_*)$ by
+\eqref{eq:angular-fit}. Use \eqref{eq:wall-entry} and let
+$\nu$ increase to $\mu$. This proves \eqref{eq:wall-delay}.
+\end{proof}
+
+\subsection{A test using only successful runs}
+
+Write $\mathbb P$ for Haar probability on the relative rotations.
+The following test ignores the fitting time on every failed run.
+In particular its hypothesis does not by itself assume almost-sure
+success.
+
+\begin{corollary}[A necessary tail on the successful side]
+\label{cor:wall-moments}
+Fix $D$ as in Theorem~\ref{thm:wall-delay}. Let $\mathcal U$ be a
+connected open set containing a successful rotation and on which
+the only possible lost sets are $\{1,2\}$ and $\{1,3\}$.
+If failures have positive probability in $\mathcal U$, there is
+a compact $K\subset\mathcal U$ such that
+\begin{equation}\label{eq:wall-tail}
+ \limsup_{t\to\infty}
+ \frac{-\log\mathbb P\{R\in K:\ t<\tau_D(R)<\infty\}}
+      {\log t/\log\log t}
+ \le \frac{\lambda\alpha}{\mu}.
+\end{equation}
+Consequently, almost every rotation in $\mathcal U$ succeeds if,
+for each compact $K\subset\mathcal U$, some $p>0$ satisfies
+\[
+           \int_{K\cap\{\tau_D<\infty\}}\tau_D^p\,\dd\mathbb P<\infty .
+\]
+\end{corollary}
+
+For instance one can take
+\[
+ \mathcal U=\{R:F_D(R)>\tr D-2\min(\beta_1+\beta_4,\beta_2+\beta_3)\}.
+\]
+Indeed the minimum is the third smallest distinct nonempty even
+sum. Apply Proposition~\ref{prop:gain} and Lemma~\ref{lem:superlevel};
+the identity succeeds. The test would thus extend
+Theorem~\ref{thm:cap} by one failure level. A polynomial upper bound
+on the successful tail even along a sequence of times would suffice.
+Corollary~\ref{cor:bottom-moment} supplies it locally at every
+rotation losing $\{1,2\}$, and the time is locally bounded at
+every success. Thus the only points at which the moment test
+remains to be established are those losing $\{1,3\}$.
+
+\begin{proof}
+\textit{Finding a separating patch.}
+Write $C_{ij}$ for the rotations in $\mathcal U$ losing $\{i,j\}$.
+The set $C_{13}$ is relatively closed: it is the sublevel
+$\sup_t m(t)\le\tr D-2(a+c)$. By Lemma~\ref{lem:local} it is
+locally analytic, hence null since $\mathcal U$ is connected and
+contains a success. On each component of $\mathcal U\setminus C_{13}$
+the same reasoning applies to $C_{12}$, which there is either
+the whole component or null. There are only countably many
+components. Positive probability of failure therefore gives a
+nonempty open union $V$ of components entirely in $C_{12}$.
+The open set of successes is disjoint from $\overline V$.
+
+Take the relative boundary $B=\partial\overline V$, nonempty by
+connectedness and contained in $C_{13}$. In a small connected
+coordinate ball meeting $B$ write $C_{13}=\{f=0\}$, with $f$
+analytic and not identically zero. Let $k$ be its minimum order of
+vanishing on $B$ in this ball. A derivative of order $k-1$ vanishes
+on $B$ and has nonzero gradient at a point attaining the minimum.
+Thus locally $B$ lies in a smooth analytic hypersurface. Its two
+connected sides avoid $B$, and both $V$ and the exterior of
+$\overline V$ accumulate at this point. One side must therefore lie
+in $\overline V$ and the other outside it; the whole intervening
+surface belongs to $B$. In coordinates $(y,h)$ flattening the
+surface, factor out the first nonzero power of $h$ in $f$ and
+shrink about a point where its coefficient is nonzero. On this
+patch $C_{13}$ is precisely $h=0$. Choose the sign so that $h>0$
+lies in $V$. On $h<0$ almost every rotation succeeds.
+
+\textit{Integrating across the patch.}
+Every boundary point now satisfies the open cone hypothesis.
+Apply Theorem~\ref{thm:wall-delay} to the normal coordinate lines
+$h\mapsto R(y,h)$. For any $c_0<\mu/(\lambda\alpha)$ positive,
+\[
+   \log(1+\tau_D(R(y,-h)))\ge c_0\log(1/h)\log\log(1/h)
+\]
+for all sufficiently small $h>0$ depending on $y$. In a compact
+coordinate box we may impose a common cutoff on a set of $y$ of
+positive measure. Indeed take countably many cutoffs tending to
+zero and test rational $h$; the inequality is closed by upper
+semicontinuity of the first hitting time of an open set.
+
+For $C>1/c_0$ put $h_t=\exp(-C\log t/\log\log t)$. The right side
+at $h_t$ is $(c_0 C+o(1))\log t$. Hence for large $t$ the strip
+$0<h<h_t$ over this set of $y$ has $\tau_D>t$ and almost all of
+it has finite $\tau_D$. The Haar density is bounded below on the
+box, so the probability is at least a positive constant times
+$h_t$. Let $C\downarrow\lambda\alpha/\mu$ with $c_0$ chosen
+accordingly. This proves \eqref{eq:wall-tail}; the moment test
+follows by Markov's inequality restricted to successful rotations.
+\end{proof}

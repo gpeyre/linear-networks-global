@@ -1,0 +1,793 @@
+\section{Conditioning on arbitrarily late exits without a compression gap}
+\label{sec:measured}
+
+A small gap of the initial compression need not mean that
+the two radii return together. In fact, the motion of the
+plane itself can determine which radius returns first.
+We measure their separation directly, using the traceless
+part of the reciprocal block. This lets us keep the time
+between the returns fixed to leading order when varying the
+plane. The main geometric question is whether enough
+variations remain after imposing this extra constraint.
+
+\begin{theorem}[Uniform estimate within the late sample]
+\label{thm:measured}
+In dimension four let $X_0=kR$, $k\ge1/c_+$ and
+$D=I+\delta S$, with $\|S\|_{\op}\le1$ and successive
+eigenvalue gaps of $S$ at least $a_*>0$. Use the Haar
+exit law of Proposition~\ref{prop:lock-volume}. There is
+$\nu>0$ such that, for sufficiently small $\delta>0$,
+for almost every exit time scale $T\ge\delta^{-2}$ and
+smaller signed frequency $w$,
+\begin{equation}\label{eq:measured}
+ \Pr\{\text{failure}\mid T,w\}
+       \le \exp\big(-\min\{\nu\log T,\delta^{-\nu}\}\big).
+\end{equation}
+The constants depend only on $a_*,c_+$ and the fixed exit
+radius. In particular for every $p>0$,
+\begin{equation}\label{eq:measured-flat}
+ \sup_E\Pr\{\text{failure}\mid E\}=o(\delta^p),
+\end{equation}
+where $E$ ranges over all positive-probability events
+determined by $(T,w)$ under this exit law, with no delay
+restriction.
+\end{theorem}
+
+For the last assertion, $T\le\delta^{-M}$ has no failures
+up to a Haar-null set for each fixed $M>2$. Indeed before
+exit the angular graph field is bounded by $C|W|$ in the
+clock of Section~\ref{sec:locking}. Since the terminal
+norm is $\rho$ and the clock length is at most $\log(1+T)$,
+$s_4(I+R)\ge c\rho(1+T)^{-C}$. Apply
+Theorem~\ref{thm:pinning} with exponent larger than $CM+2$.
+On the remaining range choose $M$ with $\nu M>p$ and
+integrate \eqref{eq:measured}. Thus the small probability
+of observing a long delay plays no role in
+\eqref{eq:measured-flat}. The bound still allows a set of
+positive conditional measure at a fixed spread.
+Theorem~\ref{thm:companion} retains a stronger dependence on $T$
+on planes with separated compression.
+
+\paragraph{Scales used in the proof.}
+Suppose \eqref{eq:measured} fails for every choice of $\nu$.
+Take $\nu=1/n$ and a countersequence with $\delta\to0$.
+Write $\ell=\log(1/\delta)$ and $H_T=\log T$.
+For each $n$ we can require $H_T\ge n^2\ell$ on the
+violating slices, by the same polynomial-range nullity,
+and also $\delta^{-1/n}\ge n\ell$. The spread can be taken
+arbitrarily small for each $n$. Define
+\[
+ J_0=\min\{H_T/n,\delta^{-1/n}\},\qquad
+ q_0=\delta T\e^{-J_0},\qquad B_0=1+\ell+J_0.
+\]
+Then $J_0/\ell\to\infty$, $B_0/H_T\to0$ and
+$\log B_0=o(\ell)$. In particular
+\begin{equation}\label{eq:measured-scales}
+ q_0=T^{1-o(1)},\qquad
+ \delta B_0^C\longrightarrow0\quad\text{for every fixed }C.
+\end{equation}
+We use $O_B$ to allow factors $C B_0^C$, with powers
+depending on a fixed derivative order. This sequential
+choice avoids having to bound that order in advance.
+
+It suffices to study $d_B\le1/\ell$. For the other planes,
+Theorem~\ref{thm:companion} gives the bound
+\[
+                C\exp(-c\delta^2 T/(\ell H_T))=o(\e^{-J_0}).
+\]
+By Proposition~\ref{prop:lock-width} restrict to
+$|w|\le C\delta^{3/2}$. The plane density at fixed $(T,w)$
+is bounded uniformly. We prove that, up to a Haar-null
+set before conditioning, failure requires one of two events:
+\begin{enumerate}
+\item the radii stay comparable until their mean reciprocal
+is $q_0$, at plane cost $O(\e^{-2J_0})$;
+\item selection of the top axis after separation is slow,
+at cost $O_B(1)\exp(-c\delta q_0/H_T)$.
+\end{enumerate}
+Both bounds are $o(\e^{-J_0})$. The first is a two-dimensional
+volume estimate; the second uses a single expanding coordinate.
+
+\subsection{Changing plane coordinates at a fixed radius}
+
+Use the exit graph of Lemma~\ref{lem:lock-exit} with the larger
+frequency $\omega$ fixed, including in variations of $w$.
+In integrations on an exit sphere its value is
+$\sqrt{\rho^2/2-w^2}$. As in Section~\ref{sec:companion},
+we vary $w$ off that sphere only when testing an interior
+failure. Put $\omega_0=\rho/\sqrt2$ and $v_*=\pi/\omega_0$.
+
+Use the notation of \eqref{eq:pin-rec}:
+$H^{-1}=\tau I-Z$, $N=Z/\tau$ and $x=\log(\tau_0/\tau)$,
+where $\tau_0$ is a small fixed multiple of $T$.
+At fixed $\tau=q$ the ratio of radii is
+$(1+\|N\|_{\op})/(1-\|N\|_{\op})$.
+Take $K$ large and fixed. We stop at $a/b=K$ or at $\tau=q_0$,
+whichever comes first. The estimates also apply with a
+slightly larger ratio as long as it is fixed.
+
+In a local oriented basis of $B$ let $A=S_B^{\rm tf}$ be the
+two traceless compression coordinates, and write $\xi$ for
+two complementary coordinates on the plane chart. These
+are regular near $A=0$, by the calculation in
+Section~\ref{sec:power-planes}. All charts can be taken in
+a finite collection, also as the shape varies by compactness.
+
+\begin{lemma}[Measured separation and plane area]\label{lem:measured-area}
+Fix $q\ge q_0$ reached in the comparable region and put
+$h_q=q/(\delta T)$. On a sequence with $h_q\to0$, use
+\[
+              (\xi,A)\longmapsto(\xi,N(q))
+\]
+at fixed $(T,w)$. In sufficiently small plane charts this
+map is one-to-one, with inverse volume density at most
+$C h_q^2$. The inverse is smooth, with bounded derivatives
+of every fixed order in $(\xi,N(q),w)$. In these coordinates
+its plane component converges in each such order to the
+scalar compression chart $(\xi,0)$, independently of
+$N(q),w$. These assertions are local in the limiting
+shape and uniform on compact subsets with
+$\|N(q)\|_{\op}<1$ bounded away from one.
+\end{lemma}
+
+\begin{proof}
+The argument of Lemma~\ref{lem:pin-in} applies to the exit
+data, with comparable clock length at most $C B_0$ and
+$q\ge q_0\to\infty$. We give the bounds for differences
+as well, since pointwise nonsingularity would not bound the
+number of inverse branches.
+
+At fixed scaled entry, the exit contraction has bounded
+derivatives of each fixed order. Indeed after differentiating
+the two integral equations, the highest row uses the same
+contraction, with bounded sources from lower derivatives;
+the only unbounded coefficient $-2z$ is already in the
+radial propagator. Thus the block comparison and the
+first traceless variation in Lemma~\ref{lem:comp-clock}
+hold in these orders, including derivatives in the plane
+and the smaller frequency. In the initial plane bases a
+cross-block interaction still costs two factors of $\delta$
+in each diagonal block. Consequently at $\tau_0$,
+\[
+ \frac{Z(0)}{\delta T}
+     =\frac{t(0)}{T} A+o(1)
+\]
+in fixed jets, with $t(0)/T$ tending to a positive constant
+independent of the plane and smaller frequency. Here the
+argument $0$ denotes the start of the comparable clock.
+The limiting scalar time is independent of the smaller
+frequency because the larger frequency is kept fixed.
+
+On the comparable interval the frame coefficient
+$C/(1+x)$ costs at most $C B_0^C$ by Gronwall. Thus
+\eqref{eq:pin-small} and the simultaneous angular and
+last-block bounds there hold with $O_B$ in place of
+$O_\ell$. The products used for absorption are still small
+by \eqref{eq:measured-scales}. In particular $|\theta|
+\le O_B(\e^{-x}+\delta^2)$ for the polar angle, and
+$|Z|\le C\delta T$ by forward integration. The clocks and
+frames continue until the indicated stop: the reciprocal
+speed is bounded away from zero, the last radius remains
+of order $1/T$ and the leading radii are $O(1/q_0)$.
+With $X=\log(\tau_0/q)$ we obtain
+\begin{equation}\label{eq:measured-residue}
+                 h_q N(q)=v_* A+o(1).
+\end{equation}
+Indeed the damping integral is $O(1/q)$; after division
+by $\delta T$ the source in \eqref{eq:pin-rec} has the
+integrable majorant $C\e^{-x}$. On fixed initial intervals
+$N\to0$, and the scalar time increments integrate up to
+$v_*$, as in \eqref{eq:pin-residue}. At a ratio stop this
+also shows $h_q=o(1)$ if $d_B\to0$, since $\|N(q)\|_{\op}$
+is then fixed and nonzero. To see the time limit here
+without first assuming $h_q\to0$, use $q\le C\delta T$
+at a ratio stop, so $X\to\infty$ in either case.
+
+\paragraph{A weighted inverse estimate.}
+For two solutions with the same $q,\xi,w$, denote differences
+by $\Delta$ in their respective initial bases. Use
+\[
+  \|F\|_*=\sup_{0\le x\le X}\e^{-x}|F(x)|,\qquad
+  D_*=\|\Delta N\|_* .
+\]
+This particular weight cancels the growth of the homogeneous
+$N$ equation. A prescribed terminal difference thus costs
+$q/\tau_0$, even when $q/(\delta T)$ is much smaller than
+the error in \eqref{eq:measured-residue}. We claim
+\begin{align}
+ D_*&\le (q/\tau_0)|\Delta N(q)|
+          +O_B(\delta)(|\Delta A|+D_*),\label{eq:measured-back}\\
+ h_q\Delta N(q)&= (v_*+o(1))\Delta A+
+           O_B(1)D_*+O_B(\delta)|\Delta A| .
+                                      \label{eq:measured-diff}
+\end{align}
+All bounds also hold on the tangent equations. To check
+them, put $R_*=|\Delta A|+D_*$ and use the same weight on
+the differences of the remaining rows. Their bounds are
+\[
+ \begin{aligned}
+ \|\Delta(U,V)\|_* &\le O_B(\delta) R_*,\\
+ \|\Delta(\theta,t/T,Y,d_0)\|_* &\le
+                     O_B(1)D_*+O_B(\delta)|\Delta A|,\\
+ \|\Delta S_0-\delta\Delta A\|_* &\le O_B(\delta^2)R_*.
+ \end{aligned}
+\]
+Here the frame difference measures motion relative to the
+initial bases. Indeed the weight decreases along forward
+integrals. The mixed equations cost Gronwall with coefficient
+$C/(1+x)$, and their coefficient variations multiply
+$O_B(\delta)$ cross inputs. Diagonal overlaps cost a second
+such factor. The angle row has a damped kernel for small
+angles and bounded forcing from the normalized radius
+difference. The scaled time and last block use the integrable
+factor $C\e^{-x}$. The initial differences of these rows are
+$O(\delta)|\Delta A|$ since at the scalar target the initial
+plane does not enter. This proves the three bounds by first
+estimating the frame row and absorbing its small feedback.
+These are secant estimates: take coefficient differences
+on the convex traceless matrix ball and in local frame
+boxes, without requiring the intermediate initial data to
+reach $q$.
+
+Now subtract
+\[
+ N_x=N-\frac{N}{\tau d_0\det(I-N)}
+                         +\mathcal A(N)S_0/d_0 .
+\]
+Integrate backwards after multiplying by $\e^{-x}$.
+The weighted integrand apart from the first term is at
+most $O_B(\delta+q^{-1})R_*$, proving
+\eqref{eq:measured-back} since $X\le C B_0$.
+Next integrate the $Z$ row forward and divide by $\delta T$.
+The difference of the damping terms in this equation costs
+at most $O_B(1)R_*/(\delta q)$, which is $O_B(\delta)R_*$
+by \eqref{eq:measured-scales}. In the source the weight
+$\tau/T$ is a fixed multiple of $\e^{-x}$.
+The term containing $\Delta A$ has coefficient tending to
+$v_* I$ after inclusion of the initial term, exactly as in
+\eqref{eq:measured-residue}. All coefficient differences
+cost at most $O_B(1)D_*+O_B(\delta)|\Delta A|$, since the
+integral of a weighted difference costs at most $X$ times
+its weighted supremum. This proves \eqref{eq:measured-diff}
+with the $o(1)$ interpreted as an operator error.
+
+Absorbing first in \eqref{eq:measured-back} and then in
+\eqref{eq:measured-diff} yields
+\begin{equation}\label{eq:measured-jac}
+ |\Delta A|\le C h_q |\Delta N(q)| .
+\end{equation}
+This proves injectivity and, on tangent rows, invertibility
+and the two-dimensional Jacobian bound. In fact the inverse
+differential in the two transverse coordinates is
+$h_q(v_*^{-1}I+o(1))$.
+
+\paragraph{Derivatives and chart size.}
+For the unweighted bounds on all fixed derivatives use the
+terminal argument of Lemma~\ref{lem:pin-in}. More explicitly,
+given bounded lower orders, divide an unbounded highest row
+by the sum of its plane norm and its supremum $N$ norm.
+The normalized terminal value tends to zero, and unweighted
+backward integration gives a vanishing normalized supremum
+for $N$: the backward kernel is $\e^{x-y}$ and the other
+coefficients cost $O_B(\delta+1/q)$. The normalized residue
+equation then gives vanishing transverse plane derivative
+as well. The remaining input coordinates were prescribed,
+a contradiction. With bounded derivatives,
+\eqref{eq:measured-residue} holds in fixed jets by dominated
+convergence as in \eqref{eq:pin-residue}. For this last step
+the frame errors are $O_B(\delta)$, the remaining rows and
+their jets are bounded by the damped and integrable kernels,
+and $N$ tends to zero in jets on fixed initial intervals.
+Since $h_q\to0$, all the transverse plane derivatives tend
+to zero.
+
+One may work on fixed smaller product boxes in the new
+coordinates. To see the continuation explicitly, take a
+slightly larger compact disk for the terminal $N$ inside
+the unit ball. The backward equation gives
+\[
+ |N(x)|_{\op}\le \e^{x-X}|N(q)|_{\op}
+                        +C(\delta+q^{-1}).
+\]
+Thus no earlier radius approaches the boundary of the
+enlarged comparable region. The residue keeps $A=o(1)$,
+and $\xi$ stays in its chosen chart. Local inversion can
+therefore be continued along segments in the smaller boxes
+by compactness for each fixed problem; uniqueness makes
+the charts agree. This proves the lemma.
+\end{proof}
+
+\paragraph{Covering the stops.}
+For no separation by $q_0$, apply Lemma~\ref{lem:measured-area}
+at $q_0$ to the entire bounded disk of $N(q_0)$. Integration
+in $\xi$ gives plane volume $O(\e^{-2J_0})$.
+For the remaining stops use a geometric grid
+$q_j=q_0(1+\varepsilon_K)^j$ up to $C\delta T$.
+If separation occurs at $\tau=q_s$, take the first grid point
+$q_j\ge q_s$, thus observing just \emph{before} separation.
+Since $N_x=N+O(\delta+1/q_0)$, choosing $\varepsilon_K$
+small puts the ratio at $q_j$ in $[K/2,K]$. For every used
+grid point $h_{q_j}=o(1)$ by \eqref{eq:measured-residue}
+and $d_B\le1/\ell$. There are $O(B_0)$ choices.
+On the resulting compact annulus write $N(q_j)$ in polar
+coordinates with basis angle $\psi$ and eigenvalues $\pm r$.
+For fixed $r$ the three remaining plane parameters $(\xi,\psi)$
+give, in the limit, a full chart of the frame surface
+\begin{equation}\label{eq:measured-scalar}
+               v^\top Su=0,\qquad f(u)=f(v),
+               \qquad (u,v)\ \text{orthonormal}.
+\end{equation}
+Indeed the two scalar-plane coordinates are free and the
+angle chooses the ordered eigenbasis of the measured block.
+The intervening frame motions and the half-angle correction
+are $o(1)$ in jets. At fixed $q_j,r$ both radii are
+prescribed, regardless of the initial compression gap.
+The limiting chart is independent of $w$.
+In particular its dimension is three rather than the four
+of \eqref{eq:comp-ritz}; the next step checks this loss
+of a parameter.
+
+\subsection{Parallel transport from a scalar compression}
+
+Use the successive arcs of \eqref{eq:comp-transport}, with the
+restrictions and free departure components of
+Lemma~\ref{lem:comp-rank}. We now impose both equations in
+\eqref{eq:measured-scalar} on the initial variations.
+The distinction is important at the second eigenvector,
+where only a curve of initial companions remains.
+
+\begin{lemma}[The three available parameters]\label{lem:measured-geometry}
+On the scalar frame surface, every restriction on the first
+column at an intermediate arrival is regular. In particular
+$u_4$ is regular on its zero set. If the first column
+ultimately reaches the top, its terminal companion
+$V\in e_4^\perp$ satisfies the following:
+\begin{enumerate}
+\item $V\ne\pm e_1$.
+\item With an intermediate arrival, $V_3=0$ implies
+$\dd V_3\ne0$ on the remaining parameters.
+\item For direct arrival, $V_3$ is analytic and does not
+vanish identically on any relatively open part of the
+incoming family. In particular at every zero some
+finite-order derivative is nonzero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $u_4=0$. If $v_4\ne0$, rotation of the basis in
+its plane changes $u_4$ at speed $v_4$. If $v_4=0$ the
+variation $(\dd u,\dd v)=(e_4,0)$ is tangent to both
+constraints. At $u=\pm e_2$ one needs both $u_3$ and
+$u_4$. The differential of $v^\top Su=0$ gives
+$v^\top(S-\lambda_2 I)\dd u=0$ with $v_1\ne0$, and the
+second constraint can be solved in the companion sphere
+since $\lambda_2$ is not an eigenvalue on $e_2^\perp$.
+Subsequent restrictions concern free departure components.
+These arguments also verify the initial regularity at
+endpoint values of the scalar compression.
+
+\paragraph{First arrival at the second axis.}
+The initial column is stationary since $f(u)\ge\lambda_2$.
+All the subsequent arcs are in $\operatorname{span}(e_2,e_3,e_4)$.
+Transport fixes $e_1$ and acts by a fixed isometry from
+the initial $(3,4)$ plane to the final $(2,3)$ plane,
+when departure parameters are held fixed. The remaining
+companions satisfy
+\[
+ (\lambda_2-\lambda_1)v_1^2
+       =(\lambda_3-\lambda_2)v_3^2+(\lambda_4-\lambda_2)v_4^2.
+\]
+Thus $(v_3,v_4)$ is nonzero and its angle is a free
+coordinate, its length being a smooth positive function
+of that angle. This proves both conclusions for these arcs.
+
+\paragraph{First arrival at the third or fourth axis.}
+Let $j$ be the arrival index and $W=P_j(u)v$. If $j=3$,
+the last arc is a quarter circle, so $V_3=\pm W_4=\pm v_4$.
+At a zero, $(0,e_4)$ is a free variation of $(u,v)$
+preserving both scalar constraints and the restriction
+$u_4=0$. For either $j$, the equality $V=\pm e_1$ would
+give $W=\pm e_1$. Orthogonality to the transported initial
+tangent and Lemma~\ref{lem:comp-lowest} force $u_1=0$.
+Transport then fixes $e_1$, so $v=\pm e_1$, contradicting
+$f(v)=f(u)\ge\lambda_2$.
+
+\paragraph{Direct arrival and finite order.}
+It remains to consider $u_4\ne0$. Transport is analytic on
+each hemisphere by the argument of
+Lemma~\ref{lem:lock-planes}. Suppose an open patch gave
+$V_3=0$. Choose a plane in this patch with scalar compression
+$\lambda_2<f<\lambda_3$: the two endpoint sets have dimension
+at most two in the three-dimensional frame surface, as
+shown in Section~\ref{sec:power-planes}. Projection of this
+plane onto the last two axes is an isomorphism, since no
+unit vector in the first two axes can have quotient $f$.
+Rotate the frame in its fixed plane. By analyticity, $V_3$
+would be zero on the whole open semicircle with prescribed
+sign of $u_4$. At either end $u_4\to0$, $u_3$ tends to a
+nonzero value, and $v_4$ also tends to a nonzero value.
+
+In this limit the transport is first to the signed third
+axis and then along the quarter circle to the fourth.
+Indeed the time when the last two absolute components
+coincide is
+$\log|u_3(0)/u_4(0)|/(\lambda_4-\lambda_3)$, tending to
+infinity. On bounded intervals from the start and about
+this time the exponential formula gives the two arcs.
+Between the intervals the ratios of the lower components
+to the third decay exponentially from the left, while
+the fourth-to-third ratio decays exponentially from the
+right. Their derivatives have the same bounds. The omitted
+length tends to zero as the intervals are enlarged, also
+on the final tail by the ratios to the fourth component.
+The transport equation therefore gives $|V_3|\to|v_4|>0$,
+a contradiction. This proves the finite-order assertion.
+\end{proof}
+
+\begin{proposition}[The transported component can change sign]
+\label{prop:measured-sign}
+For every simple shape in dimension four there is a plane
+with scalar compression strictly between $\lambda_2$ and
+$\lambda_3$ on which $V_3$ takes both signs as the ordered
+frame rotates with $u_4>0$. Thus the last assertion of
+Lemma~\ref{lem:measured-geometry} cannot be replaced by
+nonvanishing, even when projection onto the last two axes
+is invertible.
+\end{proposition}
+\begin{proof}
+Choose $z=a e_1+b e_3+c e_4$ of unit length with $a,b,c>0$
+and $f(z)=\lambda_2$. Start on the plane spanned by $e_2,z$,
+with $u=\cos\alpha\, e_2+\sin\alpha\,z$ and
+$v=-\sin\alpha\,e_2+\cos\alpha\,z$. As $\alpha\downarrow0$
+the limiting transport is along the quarter circle from
+$e_2$ to $e_4$, so $V_3\to b>0$.
+Indeed, translate to the time when the second and fourth
+coordinates coincide. This time tends to infinity; on
+bounded translated intervals the first and third coordinates
+vanish in the limit since both eigenvalues are below
+$\lambda_4$. The tails have uniformly small length:
+before the transition the first coordinate is $O(\alpha)$
+and decreasing, and the third-to-second and fourth-to-second
+ratios grow exponentially up to the transition. Afterwards
+all ratios to the fourth component decay exponentially.
+Fix a small $\alpha>0$ with $V_3>0$.
+
+Perturb the frame within the scalar surface so that
+$D_{34}=u_3v_4-u_4v_3>0$. To verify the freedom of sign,
+work before rotation by $\alpha$. A variation $(l,0)$ of
+$(e_2,z)$ is tangent if $l$ is perpendicular to
+$e_2,z,(S-\lambda_2 I)z$. Choose a nonzero such $l$.
+Then $l_3c-l_4b\ne0$: otherwise $(l_3,l_4)$ would be
+proportional to $(b,c)$, and orthogonality to
+$(S-\lambda_2 I)z$ would give the same proportionality
+on the first coordinate. This contradicts $l\perp z$.
+The scalar surface is smooth and the frame rotation preserves
+the determinant. The perturbed plane has compression strictly
+above $\lambda_2$ by injectivity of its upper projection,
+and still below $\lambda_3$ by continuity.
+
+Now rotate in this perturbed plane towards an endpoint
+of $u_4>0$. The signed quarter-circle formula in the
+preceding proof gives $V_3\to-\operatorname{sign}(u_3)v_4$
+at that endpoint, strictly negative since $D_{34}>0$.
+At the starting angle $V_3$ is still positive.
+\end{proof}
+
+\subsection{Time available to select the first direction}
+
+For a grid section fix $q=q_j$ and the eigenvalue $r$ of
+$N(q)$, varying only $(\xi,\psi,w)$. The crucial difference
+from the exit plane chart is that no derivative of
+$\log d_B$ enters the estimates. We give the changes to
+the two selection arguments, including the derivative
+orders needed at a tangency of $V_3$.
+
+\begin{lemma}[Observation at a measured split]\label{lem:measured-clock}
+Starting on the grid annulus, take the clocks of
+\eqref{eq:comp-clock} with preliminary cutoff and observation
+length
+\[
+ h_0=\min\{B_0^2,\sqrt{B_0 H_T}\},\qquad
+ a_i=\e^{h_0}/T,\qquad L=c_0\,\delta q/H_T .
+\]
+Here $c_0>0$ is fixed sufficiently small. The conclusions of
+Lemmas~\ref{lem:comp-clock} and~\ref{lem:comp-passage} hold
+with the scalar frame chart \eqref{eq:measured-scalar} and
+$b\asymp1/q$ on the first interval. In particular:
+\begin{enumerate}
+\item The volume of parameters $(\xi,\psi)$ not entering a
+fixed sufficiently small top neighborhood by $x_a+L$
+is at most $C\e^{-cL}$ at fixed $r,T,w$.
+\item After entrance by that time, the second direction can
+be studied on $e_4^\perp$ with the two-end estimates of
+Lemma~\ref{lem:pin-middle}. If the first limiting arc goes
+directly to the top, all these estimates hold for each
+fixed derivative order, and the incoming second column
+converges in jets to $V=P_4(u)v$. Its limiting family is
+independent of $w$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We record the uniformity issues because a duration comparable
+to $q$ cannot be absorbed even by arbitrarily high powers
+of $\delta$.
+
+\paragraph{Before the first selection.}
+At the grid section $1/a=q(1-r)$ and $1/b=q(1+r)$
+are fixed. The ratio is at least $K/2$.
+Up to $a_i$, $b\asymp1/q$ by the reciprocal equations.
+As $\log(T/q)\le\ell+J_0$ and $h_0/B_0\to\infty$,
+the cut is reached before $a_0$. The integral of the three
+rates is $O(\log B_0)$ by integration in $\log(a/b)$
+as in Lemma~\ref{lem:comp-clock}. The short-piece estimates
+of Lemma~\ref{lem:pin-middle} therefore cost only powers of
+$B_0$. The common frame changes by $O_B(\delta)$, and
+$Q-I=O_B(\delta)$, in every fixed jet. In particular the
+input pair still converges to the scalar chart.
+
+On the first clock and up to $x_a+2L$ on the next,
+\[
+ \frac{\log(ta)}{\log(a/b)}=1+O(B_0/h_0),\qquad
+ \int p_2\,\dd t\le C/\log(T/q),\qquad
+ \Delta t=O(q).
+\]
+Indeed $\log(tb)=\log(T/q)+O(1)\ge\ell-O(1)$ and the
+second clock subtracts at most $4c_0q$ from $1/b_a$.
+Here $\Delta t$ denotes elapsed physical time.
+The total change of $Y$ and $t/T$ is $O(q/T)$, also in
+bounded variations. The free reciprocal $1/b$ starts
+with zero variation at the grid section, and acquires
+at most $O_B(\delta)q$ in each controlled positive-order
+variation: its source after fixing the $a$ clock comes
+from $E_{ii}-1=O_B(\delta)$ with the same bound on
+derivatives and the free reciprocal equation has damping.
+This applies as well on the preliminary piece by prescribing
+$a$, which has fixed endpoints. The subsequent subtraction
+from $1/b_a$ is parameter independent. In particular
+$\partial\log b=O_B(\delta)$, in contrast to the
+$O(1/d_B)$ bound in Section~\ref{sec:companion}.
+
+The proof of \eqref{eq:comp-main}--\eqref{eq:comp-small2}
+now applies with $O_B$ replacing $O_\ell$. The small errors
+in the mobility are $O(B_0/h_0+1/\ell)+O_B(\delta)$.
+No power of $B_0$ multiplies the first two errors on the
+common row: the initial relative transient has kernel
+mass $O(\delta)$, and the other polynomial bounds are on
+the relative frame divided by $\delta$. In particular the
+integral of $|g|+|m|$ stays bounded by the energy and
+axis-ball argument of Lemma~\ref{lem:comp-clock}. On the
+scalar chart the initial vertical coordinate is regular
+at zero by Lemma~\ref{lem:measured-geometry}. Apply the
+strip estimate of Lemma~\ref{lem:comp-thin} in its fixed
+product charts, which are available by the continuation
+in Lemma~\ref{lem:measured-area}. This gives assertion one.
+The first-order passage argument then uses exactly the
+regular restrictions of Lemma~\ref{lem:measured-geometry}.
+
+\paragraph{Higher derivatives on a direct arc.}
+Here the top is reached in bounded clock time along the
+sequence; no replacement has yet been made.
+On bounded intervals differentiate \eqref{eq:comp-main}
+at a fixed order. The common equations have bounded
+coefficients, the fast row has kernel
+$C\exp(-c(x-y)/\delta)$ and the internal rate has bounded
+integral. As in Lemma~\ref{lem:pin-middle}, on the initial
+layer of length $\sqrt\delta$ all products involving a
+polynomial transient cost $O_B(\sqrt\delta)$ in the common
+equations. After it the fast variable and its bounded-input
+derivatives are $o(1)$ on compact intervals by induction.
+The multiplier $\theta$ has vanishing positive-order
+derivatives by the prescribed clocks and the free radial
+estimates. Thus the convergence to \eqref{eq:comp-transport}
+holds in each fixed jet.
+
+On the top stay apply \eqref{eq:pin-jets-m}--\eqref{eq:pin-jets-c}
+with empty positive projection, $\theta I$ as principal
+mobility, and with polynomial losses in $B_0$ on the
+relative row. In these inequalities the highest radial
+derivatives cost the incoming data plus $O_B(\delta)$ times
+the highest frame norms (using the scaled relative row);
+the same holds for $Y$ since $q/T\le C\delta$. All
+coefficients multiplying that relative row on the common
+and fast rows cost $O_B(\delta)$. The remaining lower
+products in the first-column equations have an integrable
+factor, since both equations vanish at the signed axis
+and zero fast variable for every complementary state.
+This gives bounded common jets without a duration factor.
+They also give exponential decay of the first column error
+and its jets: at order zero use \eqref{eq:lock-decay};
+at each successive order the weighted sum of the top
+distance variation and a large constant times $\delta$
+times the fast variation satisfies
+\[
+  Z_j'\le -c Z_j+C_j B_0^{C_j}\e^{-c_{j-1}(x-x_{\rm in})}.
+\]
+Indeed derivatives falling on coefficients multiply lower
+first-column errors, while the highest first-column rows
+have the same damping as at order one. Use the fast kernel
+again for the unscaled fast variable, decreasing the decay
+exponent at each fixed order. Integrating the horizontal
+equation for the companion gives convergence in jets to
+$P_4(u)v$: its internal velocity and derivatives have
+integral $O_B(\delta)$ and the tails of the transport
+integrals are uniformly small. For the latter assertion
+the polynomial prefactor above can be omitted on starting
+a fixed unit inside the top stay: the fast transient has
+then died out, all common jets are bounded, and the
+relative coefficient derivatives are $O_B(\delta)$.
+The error at the final cut is $O(\e^{-c_j L})$.
+
+\paragraph{Second selection.}
+Use the affine reciprocal clock in $1/b$ from the cut to
+$b_f$. Its relative length derivatives and all log-radius
+derivatives of $b$ are $O_B(\delta)$ by the preceding
+radial bound. For the leading column the decoupling in
+Section~\ref{sec:locking} still holds: up to $b=T^{-1/4}$
+the top contraction is pointwise, and afterwards the cost
+in any fixed variational row is at most
+$\exp(C_j\delta^{-C_j}T^{1/4})$, negligible against
+$\exp(c_j L)$ since $L=T^{1-o(1)}$. At higher orders,
+differentiating a coefficient in the first-column equation
+again leaves a first-column error of lower order. Thus by
+induction the integrated error on the complementary rows
+is exponentially small also in jets. On an uncontrolled
+highest row one includes the factor one plus its supremum
+in this estimate and absorbs it after the two-end bound.
+
+In the complement the single-column calculation has $P=0$.
+The relative speed multiplier in its base clock
+$\delta b\,\dd t/(2\log(tb))$ has vanishing positive-order
+derivatives: use the affine clock, $E_{22}-1=O_B(\delta)$
+and the bounded log-radius derivatives just proved.
+The interval $b\ge\sqrt\delta$ has vanishing clock length.
+On the rest, the same fast kernel, bounded-interval
+estimates and stay inequalities apply, now with both
+endpoint projections if necessary. In particular a
+prescribed highest outgoing row and bounded incoming jets
+give bounded variations through a long stay, as in
+Lemma~\ref{lem:pin-middle}. These proofs also apply after
+dividing the first unbounded row by its size, since the
+highest variational operator is unchanged. This proves
+the lemma.
+\end{proof}
+
+\subsection{Excluding interior failures after timely selection}
+
+\begin{proof}[Proof of Theorem~\ref{thm:measured}]
+Consider the grid points and parameters in the proof above.
+We first rule out a sequence of interior failures on the
+grid annuli at which the first direction reaches the top
+neighborhood by $x_a+L$. All chart changes will be made
+at fixed $q_j,r$; the signed smaller frequency is still
+free. The limits are taken along subsequences with
+convergent shapes and frames.
+
+We use the following terminal implication. If variations
+through order $j$ are bounded by the two selection estimates,
+including any specified outgoing components, then
+\begin{equation}\label{eq:measured-terminal}
+                       \partial^i w=o(1),\qquad 1\le i\le j .
+\end{equation}
+This holds also for a divided highest row. Indeed the
+total log-time change after the measured section is
+$O(q_j/T)$ in values and bounded jets. Thus $t/T$ still
+tends to $v_*$ with vanishing derivatives, and the skew
+part of $Y$ has the limiting jets of $\pm v_* w J_2$,
+by the scalar exit formula. At $b_f$ the relative tilt
+jets vanish. The fixed wait and midpoint construction
+of Lemma~\ref{lem:pin-terminal} now give
+\eqref{eq:measured-terminal}, with $v_*$ replacing $\pi$.
+The underlying parameter neighborhood consists of failures
+because the base point is interior; it need not have a
+uniform radius.
+
+After the first selection let $V$ denote the limiting
+initial direction in the three-dimensional complement.
+It is never a signed first axis by
+Lemma~\ref{lem:measured-geometry}. If the second clock has
+bounded duration, or if $V_3\ne0$, one can vary $w$ at unit
+speed. In the latter case the limiting direction enters the
+top neighborhood of the complement in bounded time, with
+no outgoing condition afterwards. Both cases contradict
+\eqref{eq:measured-terminal}. Thus the second clock tends
+to infinity and the limiting motion approaches a signed
+second axis. It stays there for a diverging time after
+first entering a small ball. Freeze the end of this stay
+at the base exit or the end of the clock. Write $z$ for
+the third component of the second column at that frozen
+time. After exit, if there is one, the remaining estimates
+need no further outgoing data: the limiting outgoing arc
+has nonzero third component and reaches the top in bounded
+time, or the remaining duration is bounded.
+
+With an intermediate arrival of the first column we have
+$\dd V_3\ne0$ in the remaining parameters. The replacement
+argument of Lemma~\ref{lem:comp-passage} therefore permits
+us to prescribe $z$ while varying $w$ at unit speed.
+This again contradicts \eqref{eq:measured-terminal}.
+
+\paragraph{Tangencies on a direct arc.}
+It remains to consider a direct first arc with $V_3=0$.
+In the scalar chart choose an analytic parameter line $s$
+through the limiting point along which $V_3$ has finite
+order $j\ge1$, using Lemma~\ref{lem:measured-geometry}.
+Use the same direction in charts centered at the
+approximating points. The incoming second column converges
+in jets to $V(s)$, independently of $w$.
+If $\partial_w z=0$ on a subsequence, unit variation in
+$w$ gives bounded first variations by the two-end estimate,
+which is impossible. Otherwise solve for $w=w(s)$ at
+fixed $z$ by the implicit function theorem.
+
+All derivatives of this implicit function through order $j$
+tend to zero. At each order, if the derivative were unbounded,
+divide the highest variational row by its absolute value.
+The incoming normalized data are bounded and the terminal
+projection is fixed. Lemma~\ref{lem:measured-clock} gives
+bounded normalized rows and \eqref{eq:measured-terminal}
+forces the normalized derivative to vanish, a contradiction.
+For bounded derivatives the same implication applies directly.
+This proves the assertion by induction.
+
+In these parameters the limiting second column on every
+bounded interval has precisely the jets of normalized
+exponential ascent starting from $V(s)$. They remain bounded
+on the entire half-line by the uniform stay estimate.
+But the order-$j$ derivative of its third component at
+$s=0$ and clock time $x$ is
+\[
+             \frac{\e^{\lambda_3 x} V_3^{(j)}(0)}
+                 {|\e^{x S|_{e_4^\perp}} V(0)|}.
+\]
+It is unbounded since $V_3(0)=0$ and $\lambda_3>\lambda_2$.
+This contradiction uses only the first nonzero derivative;
+there is no uniform-order assumption.
+
+\paragraph{Area and conditioning.}
+The timely entrance condition is open, using slightly enlarged
+annuli and an entrance deadline $x_a+3L/2$ if needed.
+All the preceding estimates have this slack. In particular
+one can vary the exit time and frequency in a neighborhood
+of each base point; the frozen observations are only for
+computing variations. If the failures on these timely
+entrances had positive Haar measure along a subsequence,
+the local argument of Corollary~\ref{cor:density} would
+give interior failures in these neighborhoods. We can
+choose them arbitrarily close to the positive-measure
+support, retaining $d_B\to0$, $\log T/\ell\to\infty$ and
+the grid bounds with fixed slack. This was just excluded.
+Thus these failures may be discarded before disintegration
+over $(T,w)$.
+
+For the other entrances, at each grid point integrate the
+first assertion of Lemma~\ref{lem:measured-clock} in $r$.
+The annulus has bounded width and the inverse density is
+at most $C h_{q_j}^2\le C$ by
+Lemma~\ref{lem:measured-area}. The charts have a uniform
+finite cover by compactness, including at the limiting
+scalar planes. Summing and adding the no-separation event
+gives, for almost every slice under consideration,
+\[
+ \Pr\{\text{failure}\mid T,w\}
+ \le C\exp\!\left(-c\,\frac{\delta^2 T}{\ell H_T}\right)
+   +C\e^{-2J_0}
+   +C B_0\exp\!\left(-c\,\frac{\delta q_0}{H_T}\right).
+\]
+Here the first term accounts for the original separated
+compressions. All three are $o(\e^{-J_0})$ by
+\eqref{eq:measured-scales}. This contradicts the choice of
+positive-measure sets of violating slices and proves the
+theorem.
+\end{proof}
+
+\paragraph{The remaining scale.}
+The proof measures the two radii while their ratio is
+bounded. The discarded region contains initial planes whose
+measured split is still unresolved at $\tau=q_0$, regardless
+of the value of the initial compression. On the other
+planes the exception is exponentially small in the available
+time for first-column selection, but an exponentially narrow
+interval can still contain an open set. To prove nullity at
+fixed spread, one must replace these two volume estimates
+by an exclusion of interior, or find a way to continue the
+angular constraint through both exceptional regimes.

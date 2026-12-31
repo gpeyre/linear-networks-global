@@ -1,0 +1,531 @@
+\section{Detecting collapse at a singular rotation}
+\label{sec:singular}
+
+The last argument used independent first derivatives to prescribe
+all the unstable coordinates. The missing angle plays a different
+role from the other coordinates: it grows only as a power of
+training time. This allows us to test it at \emph{any finite order},
+including a tangency at which the angle has the same sign on both
+sides. We first give the result for a single tangency, then a test
+which also permits singularities in the mixed coordinates.
+
+Fix $d\ge4$, a simple positive spectrum and a rotation losing
+$J_*=\{i_0,j_0\}$, $i_0<j_0$. Write $k=k_{J_*}=i_0+j_0-2$
+and $b=d(d-1)/2$. Use local rotation coordinates $z\in\R^b$
+centered at this start. At a fixed late $t_0$ let
+\[
+ a=(p,x_-,\sym Z),\qquad y=(x_+,\skw Z),\qquad
+ G(z)=y(z)-\psi_{t_0}(a(z))\in\R^k .
+\]
+We identify planar skew matrices with their coefficient of $J_2$.
+The equation $G=0$ describes persistence of this particular pair
+by Lemmas~\ref{lem:graph} and~\ref{lem:local}. Define
+\[
+ \alpha=\beta_{i_0}\beta_{j_0}
+          \Lmean(\beta_{i_0}^{-2},\beta_{j_0}^{-2}),\qquad
+ q(t)=(t/t_0)^\alpha .
+\]
+There is a distinguished normal vector $v$: with stable entry
+variation zero and unstable entry variation $v$, the linearized
+solution has $\delta x$ exponentially small in $u$ and
+$\skw\delta Z/q\to J_2$. Lemma~\ref{lem:singular-shot} constructs
+it. Project along this line, writing
+\[
+ F=\pi G,\qquad h=\lambda G,\qquad
+ \ker\pi=\R v,\quad \pi:\R^k\longrightarrow\R^{k-1},
+ \qquad \lambda v=1 .
+\]
+In general $v$ need not be the bare skew coordinate at finite
+entry: varying that coordinate alone can excite a mixed mode.
+
+When $D$ also varies, use the same local splitting of the axes,
+the trapping graph for that $D$, and the \emph{fixed} maps
+$\pi,\lambda$ at the reference. Write $G(z,D),F(z,D),h(z,D)$
+for these joint germs and $D_*$ for the reference spectrum.
+
+\begin{theorem}[Angular contact of arbitrary order]
+\label{thm:singular-contact}
+Suppose $\dd_z F(0,D_*)$ has rank $k-1$ and $h$ does not vanish
+identically on the local manifold $F(z,D)=0$.
+Almost every target in a full neighborhood is learned if
+\begin{equation}\label{eq:singular-budget}
+ B(J_*,J)\le k_J-2 \qquad (J\preceq J_*,\ k_J\ge4).
+\end{equation}
+In particular this holds if $i_0\le4$ or $j_0\le8$.
+Independently of \eqref{eq:singular-budget}, if the nonvanishing
+test holds already with $D=D_*$, successful rotations at that
+spectrum accumulate at the reference.
+\end{theorem}
+
+In suitable coordinates preserving $D$ the test asks only that
+$G$ have the form $(x,h(x,w,D))$ with $h(0,w,D)$ a nonzero
+analytic germ. Theorem~\ref{thm:budget-regular} corresponds to
+a nonzero linear term in $h(0,w,D_*)$. The new test allows
+$h(0,w,D)=w_1^{2m}$ or even $h(0,w,D)=(\beta_1-\beta_1^*)^2$.
+In the second case the whole reference slice misses the angular
+constraint after solving the mixed equations. These are model
+germs, not claims about occurrence at a particular spectrum.
+
+\paragraph{A first-order test using the target.}
+One can first check just two matrix ranks:
+\[
+ \operatorname{rank}(\pi\dd_z G)=k-1,\qquad
+ \operatorname{rank}\,[\dd_zG\ \ \dd_D G]=k .
+\]
+Indeed the second equality then means that $h$ has nonzero
+differential on $F=0$. In particular the rotation derivative
+can miss one direction if varying the singular values supplies
+it. The first test matters: a missing mixed direction cannot
+simply be exchanged for the angular one in our proof.
+
+\subsection{A perturbation with a prescribed late angle}
+
+We choose the terminal data by differentiating along the
+polynomially growing mode itself. This avoids an exponentially
+large error from evolving an approximate initial condition
+for a long time. As before $u(t)=\int_{t_0}^t\dd s/\log s$.
+
+\begin{lemma}[Angular shooting]\label{lem:singular-shot}
+On a fixed neighborhood of $a(0)$ there is an analytic vector
+$v(a)$, with $v(a(0))=v$ as above. For each large $T$ there
+is a finite-interval entry graph $y=\Psi_T(a,r)$ satisfying
+\begin{equation}\label{eq:singular-expand}
+ \Psi_T(a,r)=\psi_{t_0}(a)+r v(a)+O(q(T)^2|r|^2)
+                  \qquad (|r|q(T)\le c).
+\end{equation}
+The estimate holds on a common complex neighborhood in $a$.
+For either sign $\sigma=\pm1$ put $r=\sigma q(T)^{-3}$.
+For all large $T$, every real solution near zero of
+$y(z)=\Psi_T(a(z),r)$ succeeds.
+\end{lemma}
+
+\begin{proof}
+\textit{The linear mode.}
+Work along the infinite graph with entry $a$. The bounds used in
+\eqref{eq:response-linear} hold uniformly on a smaller complex
+entry ball. Here are details of the decay needed for this assertion.
+The graph norm gives $x=O(\delta\e^{-\omega u})$ for small
+entry size $\delta$, and forward integration gives the same
+estimate for $p$ with a possibly smaller $\omega>0$.
+At $x=0$ the missing equation preserves symmetry by transposition.
+Consequently the nonlinear skew remainder in $\dot Z$ is bounded by
+\[
+ C(|Z|+t^{-1})|\skw Z|/t+C|x|^2/\log t .
+\]
+The bounded backward skew integral is a contraction also with
+weight $\e^{\omega u}$, since this weight decreases from the
+integration point back to the observation point. Thus
+$\skw Z=O(\delta^2\e^{-\omega u})$. The forward symmetric kernel
+is bounded by $s/t$ for $t\ge s$. Using $|Z|^2\le C\delta|Z|$
+in the small box and absorbing in the norm with weight
+$(t/t_0)^{1/2}$ gives
+$|Z|\le C(\delta+t_0^{-1})(t_0/t)^{1/2}$.
+For the mixed forcing one uses
+$\int_0^\infty(t/t_0)^{1/2}\e^{-2\omega u}\dd u=O(1)$,
+since $\dd\log t/\dd u=(\log t)/t$ is uniformly small.
+These estimates apply first on finite intervals for the
+forward bound.
+
+Divide $(\delta p,\delta x,\delta Z)$ by $q(t)$ and call the
+result $(P,V,H)$. With $L=\log t$ the diagonal principal
+operators in physical time are
+\[
+ -M-\alpha I/t,\qquad -N/L-\alpha I/t,\qquad
+                         (\mathcal A-\alpha I)/t .
+\]
+The first two diagonal errors are small in their own clocks
+$t,u$. In the third row the diagonal error has small $L^1(\dd t)$
+norm, bounded by the integral of
+$C((|Z|+t^{-1})/t+|x|^2/L)$. All off-diagonal blocks are
+$O(|x|)$ or smaller, with an extra $1/L$ in the second and
+third rows. These bounds follow by differentiating
+\eqref{eq:split} as in \eqref{eq:response-linear}; here the
+third variable uses $\delta Z$, not $t^{-1}\delta Z$.
+
+Use zero stable entry data, the backward mixed integral from
+infinity and the terminal condition $\skw H(\infty)=J_2$.
+The last backward kernel is now the identity. Its error has
+small integral by the preceding bounds, including
+$\int|x|\dd u=O(\delta)$. The other kernels decay exponentially
+in their respective clocks $t,u,\log t$; for the unstable mixed
+kernel use $\alpha L/t=o(1)$. Thus variation of constants is a
+contraction in the bounded norm with an additional weight
+$\e^{\omega' u}$ on $P,V$ for sufficiently small $0<\omega'<\omega$.
+Indeed the couplings from $H$ gain the factor $|x|$, and the
+weight changes the forward decay rates by at most
+$\omega'/L$ in physical time and $\omega'$ in $u$.
+This constructs the mode analytically in $a$. Its entry
+$v(a)=(V_+(t_0),\skw H(t_0))$ has skew component close to $J_2$,
+and $\skw H(T)\to J_2$ uniformly by the integrable tail.
+At the reference the fixed missing block of its predictor
+variation therefore satisfies
+\begin{equation}\label{eq:singular-growth}
+ t\,\skw(\delta X_t)_{cc}=q(t)(J_2+o(1)).
+\end{equation}
+Indeed the differentiated frame contributions in
+\eqref{eq:chart} are exponentially small in $u$ after division
+by $q(t)$, even with a factor $t$.
+
+\paragraph{A finite boundary problem.}
+Keep $a$ at entry. At $T$ prescribe the unstable coordinates
+of the infinite graph solution plus
+$r q(T)(V_+(T),\skw H(T))$. The truncated contraction in the
+proof of Theorem~\ref{thm:budget-regular} applies on a uniform
+disk $|r|q(T)\le 2c$, using a mixed weight smaller than
+$\omega'$. At $r=0$ it returns the exact graph solution.
+Its derivative there is precisely the mode just constructed:
+this mode solves the differentiated boundary problem, whose
+solution is unique by contraction. Cauchy's estimate gives
+\eqref{eq:singular-expand}.
+
+For the specified real $r$, the terminal skew size is bounded
+below by $c' q(T)^{-2}$, since the unperturbed skew is
+exponentially small in $u(T)$. But if the rotation failed,
+\eqref{eq:switch-decay} would give an exponentially small
+midpoint angle uniformly over all nearby failures. The
+fixed-chart tilts at $T$ are $O(\e^{-c''u(T)})$. Changing from
+the midpoint to these two frames costs at most this order
+in the bounded rescaled small block, up to simultaneous
+orthogonal conjugation: the two frames differ from a common
+one by $O(|x(T)|)$. Thus $\skw Z(T)$ would also be exponentially
+small in $u(T)$, a contradiction.
+\end{proof}
+
+All constants here are uniform for nearby real spectra, with
+$q=q_D$ using the two current singular values. The proof uses
+only strict spectral gaps and compact bounds. The normalized
+mode $v(a,D)$ depends continuously on $D$ by the same uniform
+contraction and integrable tails. The success conclusion also
+holds for $r=\theta q_D(T)^{-3}$ whenever
+$1/2\le|\theta|\le 2$, by the same lower bound.
+
+\subsection{What a fast symmetry forces on the equations}
+
+At a boundary where the symmetry test applies, the first-order
+rank must drop. More is true: the equations that change sign
+under the symmetry are redundant at \emph{every} Taylor order.
+We need the symmetry at the reference even if it is only a limit
+of boundary points losing other pairs.
+
+\begin{lemma}[Closure at every fixed order]\label{lem:singular-closed}
+In Proposition~\ref{prop:successive-closed}, if the hypothesis
+holds through order $m$, exponential agreement at the limit
+holds through order $m$. If the hypothesis holds at every
+order, the same symmetry works at every order at the limit.
+This also holds for joint derivatives in $(R,D)$ if their
+decay rates on the sequence have a common positive lower bound.
+\end{lemma}
+\begin{proof}
+Use the ambient slow and fast variables $(S,F)$ in that proof,
+writing $(s,f)$ for their differences under $g$.
+For any fixed $m$ the coefficient bounds used there hold through
+$m+1$ derivatives. In local frames the cross terms have their
+scalar $1/\log t$ extracted before differentiating; matrix powers
+of the remaining blocks range over compact positive definite
+sets. The polar coordinates and the bundle projections have
+bounded derivatives on smaller charts. Thus one may differentiate
+on a fixed finite atlas without differentiating any individual
+singular vector.
+
+Use the $\gamma$ of that proof. Fix
+$0<\epsilon<\gamma/(m+1)$, take a common sufficiently late entry
+$t_1$ and put $w=t-t_1$. Ordinary rotation derivatives of order
+$j=1,\ldots,m$ are bounded by $C_j\e^{j\epsilon w}$, uniformly
+in the sequence. Indeed the homogeneous evolution has norm at
+most $C\e^{\epsilon(t-s)/2}$ for $t\ge s\ge t_1$ by
+\eqref{eq:successive-back} for the linearization. At higher
+orders the inhomogeneous products have total order $j$ and
+are bounded by $C_j\e^{j\epsilon w}$ by induction. Forward
+integration gives the claim.
+
+We now bound the order-$j$ differences by
+$C_j\e^{-(3\gamma-j\epsilon)w}$. Order zero follows from
+Proposition~\ref{prop:successive-closed} and its proof.
+For positive $j$ the top-order pair satisfies
+\eqref{eq:successive-back} with an added forcing of this size,
+and with an extra $1/\log t$ in the slow row. Indeed each
+subtracted product contains a lower-order difference, possibly
+in the coefficient, and the orders of the remaining factors
+sum to at most $j$ minus that order. For each member of the
+sequence the desired weighted norm is already finite, without
+a uniform bound: the inverse coordinates cost at most powers
+of $t$ at any fixed derivative order, by separation of the two
+clusters and rescaling of the small block. Apply the chain rule
+to \eqref{eq:successive-sym} using the ordinary growth bounds.
+For uniformity integrate the slow row backwards and the fast
+row forwards at weight $3\gamma-j\epsilon$. The norm is then
+at most a constant times one plus the entry jet norm, plus
+$C_m/\log t_1$ times itself. Absorb the last term and use
+finite-time dependence at $t_1$. Reconstruction has the same
+product bounds. Passing to the limit at each finite $t$ gives
+the assertion, with the sign on the limiting pair already
+proved in Proposition~\ref{prop:successive-closed}.
+For the joint assertion append $D$ to the slow variables,
+with zero velocity and trivial action of $g$. Derivatives
+of the coefficients with respect to $D$ obey the same bounds
+on compact spectral boxes; in the fast equation a differentiated
+leading operator still multiplies the $O(1/\log t)$ fast error.
+Choose $6\gamma$ also below the common rate bound.
+\end{proof}
+
+For a symmetry $g$ negating the angle, split the \emph{original}
+entry equations $G$ into even and odd components $G_e,G_o$ for
+its action on $y$. This splitting differs from the projection
+along $v$ above. The angle is odd. Each unstable common tilt
+between a retained axis $a$ and a lost axis $c$ acquires the
+sign $J_{aa}J_{cc}$, also for transposed conjugation. Thus the
+number of odd equations is
+\begin{equation}\label{eq:singular-odd}
+ l_g=1+\#\{(a,c):a\notin J_*,\ c\in J_*,\
+                          a<c,\ J_{aa}\ne J_{cc}\}.
+\end{equation}
+
+\begin{proposition}[Redundancy of all odd equations]
+\label{prop:singular-odd}
+Suppose $(1-g)\dd_R^j X_t$ decays exponentially in physical
+time for $0\le j\le m$ at the reference. For sufficiently late
+entry, in the truncated rotation algebra $\mathcal P_m(b)$,
+\begin{equation}\label{eq:singular-ideal}
+              j^mG_o\ \in\ (j^mG_e)
+                 \qquad\text{componentwise}.
+\end{equation}
+The entry time need only be late enough for the order-zero
+bound and the variational estimates, independently of $m$.
+If agreement holds at all orders then
+\begin{equation}\label{eq:singular-count}
+ H_G(m)\ \ge\
+ \binom{m+b}{b}\bigg/\binom{m+k-l_g}{k-l_g}
+                 \qquad(m\ge0).
+\end{equation}
+Here $H_G$ counts jets in the rotation variables alone.
+If the agreement holds for joint derivatives, the conclusions
+also hold in the joint algebra with $b$ replaced by $b+d$.
+\end{proposition}
+
+\begin{proof}
+\textit{Odd unstable inputs stay visible.}
+Consider the variational coordinates $Y=(P,V,W)$ of
+\eqref{eq:response-linear}, with $W=t^{-1}\delta Z$.
+The involution preserves the stable and unstable subspaces.
+For a solution starting entirely in the odd unstable subspace
+at $t_0$, let $Y_o$ be its odd projection. We claim
+\begin{equation}\label{eq:singular-odd-growth}
+             |Y_o(t)|\ge c(t/t_0)^{\alpha-1}|Y(t_0)| .
+\end{equation}
+The diagonal principal operators commute with $g$. More
+precisely the even-to-odd block of the full variational
+operator has norm $O(\e^{-\rho t})$ for some $\rho>0$.
+Indeed the chart action is linear (transposition exchanges
+the tilts and transposes the blocks), and equivariance
+identifies this coupling with half a difference of
+linearizations at the reference state and its image.
+These states agree exponentially by order zero. Coordinate
+changes and derivatives cost at most powers of $t$.
+
+Apply \eqref{eq:response-signed} with $\theta=2$ to $Y_o$.
+The compression to the odd subspace satisfies the same
+estimate since the quadratic form preserves parity. With
+$B=B_2(Y_o)$ and $\nu=\alpha-1$ it gives
+\[
+ \dot B\ge (2\nu/t-Ct^{-3/2})B-C\e^{-\rho t}|Y|^2 .
+\]
+The full evolution satisfies
+$|Y(t)|\le \e^{\rho(t-t_0)/4}|Y(t_0)|$ for late entry by
+\eqref{eq:response-linear}. After the integrating factor,
+the total negative contribution is at most
+$C\e^{-\rho t_0}|Y(t_0)|^2$, whereas
+$B(t_0)=2|Y(t_0)|^2$. This proves \eqref{eq:singular-odd-growth}.
+
+\paragraph{Reduction to a single variation.}
+Work in $\mathcal P_m(b)/(j^m G_e)$ and denote its maximal
+ideal by $\mathfrak m$. If the image of $G_o$ is nonzero,
+let $j$ be the largest exponent such that all its components
+belong to $\mathfrak m^j$. Reduce further modulo
+$\mathfrak m^{j+1}$. The entry data now differ from
+$(a(z),\psi_{t_0}(a(z)))$ by a nonzero odd unstable increment
+annihilated by $\mathfrak m$. Since $j\ge1$, its square vanishes.
+At each finite time, Taylor expansion in this quotient gives
+exactly the solution on the graph plus the linearized solution
+along the reference applied to that increment. Indeed every
+variation of the linear coefficient from its value at $z=0$
+also multiplies the increment by $\mathfrak m$.
+
+Apply a fixed real linear functional on the quotient detecting
+one nonzero entry of the increment. In the coordinates
+$(p,x,t^{-1}Z)$ the graph term stays bounded by the uniform
+holomorphic graph estimates and Cauchy's formula. The odd
+part of the actual solution jet tends to zero: pass from
+predictors to these equivariant coordinates using exponential
+agreement through order $m$ and the subexponential ordinary
+jet bounds in Lemma~\ref{lem:singular-closed}. But the odd
+part of the resulting nonzero linear variation diverges by
+\eqref{eq:singular-odd-growth}, since the spectrum is simple.
+This contradiction proves \eqref{eq:singular-ideal}. In the
+joint algebra compare to the graph at the same varying $D$.
+The increment still has zero spectral component, and its
+product with $D-D_*$ vanishes. The graph estimates are
+uniform on a smaller complex spectral box as in the proof
+of Corollary~\ref{cor:density}.
+
+Finally, if only $k-l_g$ generators are needed, multiplying
+lifts of a basis of the quotient by monomials of degree at
+most $m$ in those generators spans $\mathcal P_m(b)$.
+Indeed one can reduce the coefficients of the remainder
+successively, and products of $m+1$ generators vanish.
+Counting gives \eqref{eq:singular-count}.
+\end{proof}
+
+For example, under plain sign conjugation each of the $i_0-1$
+axes below both lost indices contributes exactly one odd tilt.
+Such a symmetry costs at least $i_0$ equations, including the
+angle. Under transposed conjugation the two lost signs agree
+and the unconditional lower bound is only one.
+
+
+\subsection{From the angle test to local convergence}
+
+We separate the real question of producing a nearby success
+from the dimension count needed to rule out a separating set.
+
+\begin{corollary}[Full joint jet codimension]\label{cor:singular-count}
+Suppose \eqref{eq:singular-budget} holds and the joint count
+in \eqref{eq:jets-defect} has $p=0$. Suppose also that for
+each sufficiently small rotation ball about the reference,
+there is a success in the ball for almost every sufficiently
+nearby spectrum. Then almost every target in a full neighborhood
+is learned. In particular successes accumulating at the
+reference on its own spectral slice suffice.
+\end{corollary}
+\begin{proof}
+As in Proposition~\ref{prop:budget-local}, remove the relatively
+closed union of failures of cost at least four. By
+Theorem~\ref{thm:budget} this leaves a connected open domain
+in the rotation ball on almost every slice. Choose $\rho>0$
+strictly below $\inf\beta_1^2$ on the spectral box. On almost
+every slice the joint conclusion of Theorem~\ref{thm:component}
+applies at every rotation, and the cone conclusions of
+Theorems~\ref{thm:fast-symmetry} and~\ref{thm:connected} hold.
+
+If the conclusion fails, take shrinking product neighborhoods,
+small enough in spectrum that the success hypothesis holds.
+In each choose such a slice with positive measure of failures.
+In the remaining domain one split has nonempty interior by
+analyticity, and the interior is proper since there is a
+success. Choose a center in this interior closer to its
+relative boundary than to the exterior of the domain. The largest interior ball about it touches a rotation of
+strictly worse type, by semicontinuity and the local analytic
+description of a fixed split. In particular the contact has
+cost two or three. The ball gives the required cone of rays.
+Consequently all rotation jets have a fast symmetry there.
+Theorem~\ref{thm:component} and the rate choice in its proof
+give \emph{joint} agreement at rate $\rho$.
+
+Pass to fixed signs along the sequence of contacts and use
+Lemma~\ref{lem:singular-closed} at each order. At the reference,
+\eqref{eq:singular-count} in $b+d$ variables contradicts $p=0$
+since $l_g\ge1$. The count is unchanged by taking a later
+entry: the finite flow identifies the ambient graph germs
+and the two defining submersions generate the same ideal.
+Indeed, solutions on the earlier graph stay small, and solutions
+on the later graph sufficiently near the reference stay small
+on the intervening compact interval by continuity.
+\end{proof}
+
+\paragraph{When the count has a defect.}
+The same argument works under \eqref{eq:budget-local} with
+$p>0$ if, for each symmetry negating the angle with $l_g\le p$,
+the joint inclusion \eqref{eq:singular-ideal} fails at some
+finite order at arbitrarily late entries. Indeed the count
+\eqref{eq:singular-count} already excludes every $l_g>p$.
+For instance a defect of one with $i_0\ge2$ leaves only
+transposed conjugations with every unstable common tilt even.
+
+\begin{proof}[Proof of Theorem~\ref{thm:singular-contact}]
+Use analytic coordinates $(x,w,D)$ with $x=F$. In the free
+variables $(w,D)$ choose a line through the reference on
+which $h(0,w,D)$ has finite order $m$. On the resulting
+$k$-disk with coordinates $(x,\xi)$, the ideal is
+$(x_1,\ldots,x_{k-1},\xi^m)$. Thus \eqref{eq:jets-plane} gives
+the joint count with $p=0$.
+
+For any $(w,D)$ near the reference with $h(0,w,D)\ne0$, set
+\[
+ s=|h(0,w,D)|,\quad \sigma=\operatorname{sign}h(0,w,D),\quad
+ q_D(T)^{-3}=s .
+\]
+Keep $w,D$ fixed and solve for $x=sX$ and $r=s\theta$.
+In the output coordinates $(\pi,\lambda)$, the equation
+$(y-\Psi_T(a,r))/s=0$ has left side
+\[
+       (X,\ \sigma+\partial_x h(0,0,D_*)X-\theta)+o(1)
+\]
+as $(w,D)\to(0,D_*)$, uniformly with first derivatives on
+bounded sets of $(X,\theta)$. Indeed $q_D(T)^2s\to0$ in
+\eqref{eq:singular-expand}, $v(a,D)\to v$, and Cauchy's
+estimate applies in $X,\theta$. For either sign the limiting
+zero $(0,\sigma)$ is regular. Contraction with the fixed inverse
+derivative gives a real solution near it, hence a successful
+rotation by Lemma~\ref{lem:singular-shot}. The free sign of
+the terminal angle is what permits even contact.
+
+The zero set of the nonzero analytic function $h(0,w,D)$
+is null. Thus every small rotation ball contains such successes
+for almost every sufficiently nearby spectrum by Fubini.
+If there are no free rotation variables, the same statement
+holds directly in $D$. If the germ is already nonzero with
+$D=D_*$, the construction also gives successes approaching
+the reference on that slice. Apply
+Corollary~\ref{cor:singular-count} and \eqref{eq:budget-small}.
+\end{proof}
+
+The scaling in this proof need not be linear in the mixed
+coordinates. The following criterion uses finitely many
+Taylor coefficients once a disk and weights have been chosen.
+
+\begin{proposition}[Several singular equations]\label{prop:singular-weight}
+Let $z=\chi(\xi)$ be an analytic $k$-disk in the rotation
+variables through the reference. For positive weights $w_i$
+put $D_s\xi=(s^{w_i}\xi_i)_{i=1}^k$. Suppose
+\[
+              s^{-1}G(\chi(D_s\xi))\longrightarrow P(\xi)
+\]
+locally uniformly as $s\downarrow0$. If $P(\xi)=\sigma v$
+for either sign has a zero of nonzero local degree, then
+successful rotations accumulate at this spectrum.
+In particular a regular real preimage suffices.
+Under \eqref{eq:singular-budget} and the joint count
+\eqref{eq:jets-defect} with $p=0$, the full neighborhood
+conclusion follows.
+\end{proposition}
+\begin{proof}
+The limit consists of the monomials of weight one; the
+hypothesis simply requires that those of smaller weight
+vanish. With $s=q(T)^{-3}$, the scaled shooting equation
+$s^{-1}(y-\Psi_T(a,\sigma s))=0$ on this disk converges to
+$P-\sigma v$ by \eqref{eq:singular-expand}. On a small
+sphere isolating the zero the straight-line homotopy avoids
+zero for large $T$. Invariance of Brouwer degree gives a
+real root inside. Lemma~\ref{lem:singular-shot} and
+Corollary~\ref{cor:singular-count} give the claims.
+\end{proof}
+
+For instance, in output coordinates with $v$ the last unit
+vector, the model germ
+$(\xi_1^3,\ldots,\xi_{k-1}^3,\xi_k^{2m})$ has zero differential
+but passes the test with reciprocal powers as weights.
+At $(0,\ldots,0,1)$ its local degree is one by coordinatewise
+monotonicity there. The restricted jet quotient has dimension
+at most $3^{k-1}2m$, so \eqref{eq:jets-plane} gives the
+joint count with $p=0$ as well.
+
+\paragraph{The remaining obstruction.}
+The count alone does not provide a real perturbation in the
+angular direction. For example $(x^2+w^2,w^2)$ has finite
+jet quotient dimension on the plane but misses both nonzero
+vertical rays. Conversely the symmetry argument rules out
+a separating boundary at full jet codimension, but cannot
+exclude an entire neighborhood consisting of failures without
+an independent source of successes. Proving that the actual
+rotation equations always admit a suitable perturbation, or
+ruling out the redundancy \eqref{eq:singular-ideal} at the
+possible boundaries, remains open.

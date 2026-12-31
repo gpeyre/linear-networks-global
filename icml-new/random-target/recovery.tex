@@ -1,0 +1,518 @@
+\section{Following a pair through recovery of another plane}\label{sec:recovery}
+
+Theorem~\ref{thm:tube} leaves open what happens when two planes
+start close to reversal. We now follow the training dynamics through
+the recovery of one of them. The other plane still supplies a
+transverse variation, even though its size in the predictor at the
+time of recovery tends to zero. A comparison from the same
+initial angle loses accuracy twice: a small phase error grows
+near the negative state and then shifts the time of recovery.
+Instead we match the entire skew block at one intermediate time.
+The symmetric error contracts up to that time and the growing
+skew error is estimated backwards.
+
+Use the normalization of Section~\ref{sec:tube}:
+$\|D-I\|_{\op}=\delta$, $X_0=kR$, $k\ge1/c_+$.
+Write $s_j=s_j(I+R)$ in \emph{increasing} order, with
+$s_j=+\infty$ for $j>d$, and $b=\min(1,s_6)$. All constants
+below may depend on $d,c_+$. Let $\mathcal B$ be the set of
+failing rotations at the given spectrum and scale.
+
+\begin{theorem}[Four directions down to two]\label{thm:recovery}
+For $d\ge4$ and all sufficiently small $\delta>0$, up to a
+Haar-null set, every $R\in\mathcal B$ satisfies
+\begin{equation}\label{eq:recovery-test}
+ s_4\le C\delta^{2/5},\qquad
+ \min\{b^{5/2},\ b s_4\}\le C\delta .
+\end{equation}
+In particular
+\begin{equation}\label{eq:recovery-vol}
+                         \mu(\mathcal B)\le C\delta^6 .
+\end{equation}
+\end{theorem}
+
+For example, in any dimension, away from a third nearly reversing
+plane ($s_6\ge b_0>0$), an open basin requires $s_4=O_{b_0}(\delta)$.
+The exponent six has two sources. Reversing four directions imposes
+six angular conditions at scale $\delta$. Reversing six imposes
+fifteen at scale $\delta^{2/5}$. The joint estimate below accounts
+for all intermediate scales. Neither count gives a lower bound:
+the conjecture predicts zero failure probability at every spread.
+
+\subsection{Separating the two recovery times}
+
+\begin{proof}[Reduction of Theorem~\ref{thm:recovery}]
+We may work with interior failures: outside their union, failures are
+null by the local analytic description for the finitely many splits,
+as in Corollary~\ref{cor:density}. The first inequality holds on
+the interior by Theorem~\ref{thm:tube} and continuity. If the second
+failed with unbounded ratio to $\delta$, there would be a sequence
+of interior failures with $\delta\to0$, $s_4>0$, and
+\[
+ T=1/s_4\longrightarrow\infty,\quad
+ \delta T^{5/2}\ge c,\quad
+ \delta/b^{5/2}\longrightarrow0,\quad
+ \delta T/b\longrightarrow0 .
+\]
+Thus $Tb\to\infty$. Choose $S\to\infty$ slightly larger than
+$1/b$, so slowly that
+\begin{equation}\label{eq:two-times}
+ Sb\to\infty,\qquad S/T\to0,\qquad
+ \delta S^{5/2}+\delta ST\to0 .
+\end{equation}
+For example multiply $1/b$ by a factor tending to infinity
+sufficiently slowly in the preceding three strict asymptotic bounds.
+We will contradict interior at these starts.
+
+For the volume bound, in dimensions four and five $b=1$ and
+the four-direction tube of Section~\ref{sec:tube} suffices.
+For $d\ge6$ the region $b\le C_0\delta^{2/5}$ has volume
+$O(\delta^6)$ by the six-direction tube. Elsewhere
+$s_4\le C\delta/b$ for large enough $C_0$. For $0<u\le v\le1$,
+\begin{equation}\label{eq:nested-tubes}
+             \mu\{s_4\le u,\ b\le v\}\le C u^6 v^9 .
+\end{equation}
+Indeed take a six-plane supporting the six nearest eigenvalues
+to $-1$ and choose a four-plane within it supporting the nearest
+four. A net of mesh $u$ for the six-plane and the complementary
+rotation costs $O(u^{15-\dim\SO(d)})$ points. Within each such
+chart use an $O(u/v)$ net of four-planes in the six-plane and
+an $O(u)$ net of complementary planar rotations within $O(v)$
+of $-I_2$.
+The four-plane costs $(v/u)^8$ points: changing its basis by
+$O(u/v)$ changes a rotation within $O(v)$ of $-I_6$ by $O(u)$
+under conjugation. The planar rotation costs $O(v/u)$ points.
+Rounding the nearest four eigenvalues to $-1$ now gives an
+$O(u)$ cover of the set. Multiplication by the ball volume
+$O(u^{\dim\SO(d)})$ gives \eqref{eq:nested-tubes}; for $v=1$
+use the four-direction tube directly. On each dyadic shell
+$v/2<b\le v$ the second region thus costs at most
+$C\delta^6 v^3$. Summation proves \eqref{eq:recovery-vol}.
+\end{proof}
+
+In coordinates depending on the sequence, the conformal solution
+is block diagonal. Denote by $P$ the first $d-4$ directions,
+by $B$ the faster of the two remaining rotation planes and by $C$
+the slower one. These letters label blocks, not limiting sets.
+Omit $P$ if $d=4$. Reflect within planes if needed so their initial
+angles are $\pi-\epsilon_i$, $i=B,C$, where
+\[
+ T\epsilon_B\to1,\qquad T\epsilon_C\to r\in[0,1],\qquad
+ 1+k^{-1}\to\kappa\in[1,1+c_+]
+\]
+after taking a subsequence. Write the initial rotation on these
+four directions as $-\exp(-Z/T)$, with $Z$ skew and bounded.
+We allow arbitrary unit variations of $Z$. Later we select one
+such direction, up to a bounded factor. We write $z$ for the
+perturbation parameter, keeping $S,T$ and all observation times
+fixed. Use $|M|_1=|M(0)|+|\partial_z M(0)|$.
+This is a norm on values and first derivatives, with the product
+inequality. We use a bar for the conformal solution.
+
+On $P$ the reference predictor tends uniformly to $I$ for $t\ge S$
+by $Sb\to\infty$ and the scalar entry estimate in
+Section~\ref{sec:tube}. On the other planes, identify a rotation
+block with a complex number. For $0<v<\pi\kappa$,
+\begin{equation}\label{eq:recovery-profile}
+ T\bar X_i(Tv)\longrightarrow
+       -\omega_i\cot(\omega_i v)+\mathrm i\omega_i,\qquad
+ \omega_B=1/\kappa,\quad \omega_C=r/\kappa .
+\end{equation}
+At $\omega_i=0$ the expression is $-1/v$. The convergence holds
+on compact subintervals. When varying just the $C$ offset by
+$z/T$, it holds also for the first derivative with $r$ replaced
+by $r+z$. In particular at $r=0$ the derivative on $C$ is
+$\mathrm i/\kappa$.
+
+Here are details including uniformity at a vanishing initial offset.
+For offset $\epsilon$, let $\phi=\pi-\arg\bar X_i$, interpreted
+continuously, and put $p=\sin\epsilon/(k^{-1}+\cos\epsilon)$.
+The scalar equations used in Section~\ref{sec:tube} give
+\[
+ t=(\phi-\epsilon)/p+\log(\sin\epsilon/\sin\phi),\qquad
+ \bar X_i=\frac{p(-\cos\phi+\mathrm i\sin\phi)}
+                       {\sin\phi-p\cos\phi}.
+\]
+Set $u=(\phi-\epsilon)/(pt)$, $q=\epsilon/p$ and
+$\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Then
+\[
+ u=1+t^{-1}\log\left[
+ \frac{(q+tu)\operatorname{sinc}(\epsilon+ptu)}
+      {q\operatorname{sinc}(\epsilon)}\right].
+\]
+For $S\le t\le v_0 T$, $v_0<\pi\kappa$ fixed, this is a contraction
+near one for large $S$, with $u=1+O(\log t/t)$ and bounded first
+derivatives in $t\epsilon$ of the logarithm on the right.
+The solution is the scalar trajectory by strict increase of
+$\phi/p-\log|\sin\phi|$ along the positive-offset branch;
+use reflection or continuity at zero. Substitution, cancelling $p$,
+gives \eqref{eq:recovery-profile} and
+\begin{equation}\label{eq:early-reference}
+ |t\bar X_i+I|_1\le K_{v_0}\big(t/T+\log t/t\big),\qquad
+ \|(t\bar X_i)^{-1}\|\le K_{v_0} .
+\end{equation}
+The same bounds hold for the combined block under all the above
+variations: in a unitary basis the scalar formula acts on the
+eigenvalues of $\mathrm i Z$ and its first divided differences
+are bounded by the supremum of its scalar derivative over their
+convex hull. More precisely $t\bar X_{B,C}$, denoting the full
+four-dimensional block, has first and second $Z$ derivatives
+bounded by $K_{v_0}t/T$. This follows by differentiating the
+contraction twice in $t\epsilon$ (the sinc factor stays away
+from zero) and using second divided differences. These statements
+hold also on a small fixed neighborhood of the bounded parameters
+for $v_0<\pi\kappa$ fixed.
+
+\subsection{Comparison up to the first recovery}
+
+\begin{lemma}\label{lem:pre-recovery}
+For fixed $v_0<\pi\kappa$, $v_0>0$, on $[S,v_0T]$ separate $P$
+from $B,C$ together by left and right orthogonal frames with
+zero within-block velocities. Put
+\[
+ e=\delta S+\delta S^{5/2}/T,\qquad f=e/S,\qquad
+ eT=o(1),\quad f S^2=o(1).
+\]
+In these frames the large block differs from its reference by
+$O(eS)$ in $|\cdot|_1$, and the small block multiplied by $t$
+differs by $O(ft)$. The frames differ from the identity by $O(et)$
+and their relative rotation differs from identity by $O(e)$,
+also in $|\cdot|_1$.
+\end{lemma}
+
+Before proving the estimates, note their consequence for failure.
+Since the polar factors at $v_0T$ have the reference limits, the
+ceiling $m\le\tr D-4\beta_1$ implies
+\[
+        \cos(v_0/\kappa)+\cos(rv_0/\kappa)\ge0
+                  \quad (0<v_0<\pi\kappa).
+\]
+Letting $v_0\uparrow\pi\kappa$ gives $r=0$. Thus the second plane
+must still be at the negative pole in the rescaled limit. No
+separation of the two initial offsets had to be assumed.
+
+\paragraph{Cross equations used in both comparisons.}
+Write $X=U\diag(X_i)V^\top$, $Q=U^\top V$, $E=U^\top D V$,
+$\Omega=U^\top\dot U$ and $\Xi=V^\top\dot V$, in physical time.
+We use horizontal transport, $\Omega_{ii}=\Xi_{ii}=0$.
+The equations for separated blocks are
+\begin{align}
+ \dot X_i&=\K_{X_i}(E_{ii}-X_i),\qquad \dot Q=-\Omega Q+Q\Xi,
+                                                        \label{eq:rec-frame}\\
+ \Omega_{ji}X_i-X_j\Xi_{ji}
+ &=\int_0^1(X_jX_j^\top)^s E_{ji}(X_i^\top X_i)^{1-s}\,\dd s .
+                                                        \label{eq:rec-cross}
+\end{align}
+There is a second equation interchanging the velocities and
+transposing all blocks of $X,E$. Suppose $X_i=a_i H_i$,
+$X_j=a_j H_j$, with $a_j/a_i$ small, the normalized blocks in
+compact invertible sets with bounded first derivatives, and $H_i$
+close to $I$. With $L_{ji}=\log(a_i/a_j)$ and
+$p_{ji}=a_i/(2L_{ji})$,
+\begin{equation}\label{eq:rec-vel}
+ \Omega_{ji}=p_{ji}(E_{ji}+R_{ji}),\quad
+ \Xi_{ji}=p_{ji}(E_{ij}^{\top}+\widetilde R_{ji}),\qquad
+ |R_{ji},\widetilde R_{ji}|_1
+ \le K(|H_i-I|_1+L_{ji}^{-1})\,|E_{ji},E_{ij}|_1 .
+\end{equation}
+Here norms of lists are sums. Indeed after removing $a_i^2$ the
+integral has weight $\exp(-2sL_{ji})$; replacing its remaining
+integrand by its value at zero costs $O(L_{ji}^{-2})$ also after
+one differentiation, by bounded mixed derivatives on the compact
+sets. Inverting the two equations costs a relative $O(a_j/a_i)$
+error beyond the two uncoupled inverses. This proves
+\eqref{eq:rec-vel}. In particular the small block need not be close
+to positive identity.
+
+\begin{proof}[Proof of Lemma~\ref{lem:pre-recovery}]
+At time $S$ the four small conformal radii are $O(1/S)$ and
+stayed below $K/t$ on $[1,S]$, by the angle and inverse-radius
+equations. The initial rotation variations have size $O(1/T)$.
+Lemma~\ref{lem:finite}, in particular \eqref{eq:finite-variation},
+therefore gives the following errors in $|\cdot|_1$ in the
+original splitting, with index 2 denoting the four directions:
+\[
+                \begin{pmatrix}O(f S^2)&O(f S)\\
+                                O(f S)&O(f)\end{pmatrix}.
+\]
+The leading spaces are separated by a fixed gap. In direct
+rotation frames their tilts are $O(e)$ with their derivatives:
+they vanish on every block diagonal matrix in the neighborhood.
+In these frames the change in either diagonal block is quadratic
+in the mixed entries, by simultaneous sign reversal of the second
+block. Since $e^2=o(f)$, the diagonal estimates persist.
+
+Use a continuation argument while the normalized blocks are close
+to the reference in $|\cdot|_1$ and the frames close to identity.
+For the off-diagonal block $Q_{21}$ (grouping $B,C$) orthogonality
+gives $Q_{12}^\top=-Q_{21}$ up to an arbitrarily small multiple
+of $|Q_{21}|_1$ in this norm. Also $|E-Q|_1\le K\delta$.
+Equations \eqref{eq:rec-frame}--\eqref{eq:rec-vel} therefore give
+\[
+ (|Q_{21}|_1)^{\displaystyle\cdot}
+       \le p_{21}(-|Q_{21}|_1+K\delta),\qquad
+ p_{21}=1/(2\log t).
+\]
+Indeed the principal term is $-2p_{21}Q_{21}$, also for the
+derivative since the scales are independent of $z$. Hence the
+off-diagonal blocks are $O(e)$, velocities $O(e)$, and
+$|\dot Q_{ii}|_1=O(e^2)$. This gives the asserted frame bounds
+and $|E_{ii}-I|_1\le Ke$ since $eT=o(1)$. The large-block
+equation contracts near $I$ (linearization $-\mathrm{Id}$),
+so its error stays $O(e)$.
+
+For the small block put $Y=t X_2$. In $\log t$ time its equation
+is $Y'=Y+\K_Y(E_{22}-Y/t)$. At $Y=-I$, $E_{22}=I$, $1/t=0$
+the linearization is minus transposition, with largest eigenvalue
+one. Thus the error $h=|Y-\bar Y|_1$ satisfies
+\[
+ \frac{\dd h}{\dd\log t}
+   \le \big[1+K(t/T+\log t/t)\big]h+K h^2+K e .
+\]
+For the derivative component the additional off-diagonal coefficient
+is bounded by $K|\partial_z\bar Y|$ by smoothness, so
+\eqref{eq:early-reference} suffices. The linear kernel costs at
+most $Kt/s$ from $s$ to $t$. Since $h(S)\le KfS$, division by
+$t$ and integration give $h\le K'ft$ by continuity: the constant
+forcing costs $O(e/S)=O(f)$ after division, and the quadratic
+term is absorbed using $fT=o(1)$. All estimates improve the continuation
+bounds. When $P$ is absent only this last equation is needed.
+\end{proof}
+
+\subsection{Matching all six angular coordinates}
+
+The estimate $O(fT)$ on the normalized small block suffices to
+identify the two planes in the limit. To transfer a derivative
+through recovery we need $o(1/T)$ instead. Rather than propagate
+the initial skew error forward, we absorb it into a small change
+of the initial angles of the comparison solution.
+
+\begin{lemma}[Matching before recovery]\label{lem:rec-match}
+For fixed $0<v_0<\pi\kappa$ there is a conformal reference with
+initial angular parameter $\widehat Z=Z+O(fT)$,
+$\dd_Z\widehat Z=\mathrm{Id}+O(fT)$, such that at $t_0=v_0T$
+the two normalized small blocks differ by $O(e)$ in $|\cdot|_1$.
+The large blocks and relative frame rotations also differ by
+$O(e)$, while the individual frame errors are $o(1)$.
+\end{lemma}
+\begin{proof}
+Fix $t_m=\rho T$ with $0<\rho<v_0$ small. The map
+$Z\mapsto\skw\bar Y(t_m;Z)$ converges in $C^1$ to
+$Z\mapsto(\rho/\kappa)Z$ on a neighborhood of the parameters.
+Indeed the imaginary part in \eqref{eq:recovery-profile} is
+linear in the signed offset, and the same divided-difference
+argument applies at repeated eigenvalues. The second derivatives
+are bounded. Lemma~\ref{lem:pre-recovery} and the inverse function
+theorem give the asserted bounds on $\widehat Z$ when defined by
+\[
+                \skw\bar Y(t_m;\widehat Z)=\skw Y(t_m;Z).
+\]
+The equation holds for a neighborhood of each base point, hence
+also after differentiation. In particular no choice of individual
+rotation planes is made when matching.
+
+Put $H(t)=Y(t;Z)-\bar Y(t;\widehat Z)$, including its variation
+in the estimates. On $[S,t_m]$ we have $|H(S)|_1\le K f S$
+by the $Z$ derivative bounds and
+$|\bar Y+I|_1+|Y+I|_1\le K(t/T+\log t/t)$ by
+\eqref{eq:early-reference} and $fT=o(1)$. In logarithmic time,
+\[
+ H'=-H^\top+G,\qquad
+ |G|_1\le K(t/T+\log t/t)|H|_1+Ke .
+\]
+Here $|E_{22}-I|_1\le Ke$ by the frame estimates. The constants
+in the coefficient of $|H|_1$ can be chosen independently of
+small fixed $\rho$ by first using \eqref{eq:early-reference}
+up to $v_0 T$ and then taking the sequence sufficiently far out.
+
+Integrate the symmetric part forward from $S$ and the skew part
+backwards from its zero terminal value. The kernels in $\dd s/s$
+are $s/t$ for $s\le t$ and $t/s$ for $s\ge t$. In the norm
+$\sup |H(t)|_1/m(t)$ with $m(t)=e+fS^2/t$, either kernel
+multiplied by $m(s)/m(t)$ is at most one. Thus the variable
+coefficient costs at most $K(\rho+(1+\log S)/S)$ and is absorbed.
+The initial term costs $K f S^2/t$ and the constant forcing $Ke$
+by integration of the original kernels. This proves
+\[
+        |H(t_m)|_1\le K_\rho(e+fS^2/T)=O(e).
+\]
+From $t_m$ to $t_0$ use smooth dependence over a bounded
+logarithmic interval in a compact invertible set. The large
+block contracts near $I$, so its $O(eS)$ initial error also
+falls to $O(e)$ by $t_0$ since $S=o(T)$. The frame estimates
+are unchanged.
+\end{proof}
+
+\subsection{The interval of changing rank in the limit}
+
+Use the matched reference from now on, again denoted by a bar.
+Since $r=0$, the skew matrix $\widehat Z$ has two separated
+planar blocks of frequencies tending to one and zero. By a common
+orthogonal change on the four-dimensional space put them in
+standard form at the base point. The change can be made $o(1)$
+from the identity since the limiting planes are separated.
+Keep this basis fixed for variations. By invertibility of
+$\dd_Z\widehat Z$ choose a bounded initial variation so that
+only the $C$ offset of the matched reference varies, with
+derivative $1/T$. This remains possible at a zero offset. The
+choice changes neither $S,T$ nor any of the observation times.
+
+Choose $v_0$ just below $\pi\kappa$ so that
+$M=|\omega_B/\sin(\omega_B v_0)|$ is large, and put $t_0=v_0T$.
+From now on $r=0$. The reference plane $B$ has radius
+$a(t_0)=(M+o(1))/T$ and angle $O(1/M)$, while the two singular
+values on $C$ are $(1/v_0+o(1))/T$. Let $t_1$ be the first time
+that $a= a_*$, with $a_*>0$ a sufficiently small fixed constant.
+On this interval the reference angle $\theta$ and radius solve
+\[
+ \dot a=a^2(\cos\theta-a),\qquad \dot\theta=-a\sin\theta .
+\]
+In particular $t_1-t_0\le K T/M$, and with
+$\dd \xi=a\,\dd t$, $\xi(t_0)=0$,
+\begin{equation}\label{eq:rec-clock}
+ \xi(t_1)\le\log T+K,\quad
+ \int_0^{\xi(t_1)} (a+|\theta|+(Ta)^{-1})\,\dd\xi\le K,\qquad
+ \exp\xi\le K a(t)/a(t_0).
+\end{equation}
+Indeed $\dd\log a/\dd\xi=\cos\theta-a\ge1/2$ and $\theta$
+decays exponentially in $\xi$. Integrating
+$1-\dd\log a/\dd\xi$ gives the last bound. The scalar formula
+for $C$ alone extends uniformly to $t/T$ in a neighborhood of
+$\pi\kappa$ since $T\epsilon_C\to0$. In particular $T\bar X_C$
+and its inverse remain bounded, also with their first derivatives.
+
+\begin{lemma}[Passing the recovery]\label{lem:pass-recovery}
+In horizontal frames separating $P,B,C$ on $[t_0,t_1]$,
+\begin{equation}\label{eq:rec-transfer}
+ |X_P-\bar X_P|_1+|X_B/a-\bar X_B/a|_1+
+       |T X_C-T\bar X_C|_1+|U-I,V-I|_1=o(1)
+\end{equation}
+uniformly along the sequence.
+\end{lemma}
+\begin{proof}
+At $t_0$ split the four-dimensional block using its two separated
+singular clusters after multiplication by $T$. By
+Lemma~\ref{lem:rec-match} and smooth projection the extra changes
+of basis and errors in the normalized blocks are $O(e)$, and
+$|Q-I|_1=O(e)$. The individual frames need only be $o(1)$ from
+identity. Use \eqref{eq:rec-vel} with scales $1,a,1/T$.
+Its relative errors can be made uniformly small: first take $M$
+large and $a_*$ small, then work while the errors in
+\eqref{eq:rec-transfer} are smaller than a fixed small tolerance.
+The normalized blocks and their inverses range over fixed compact
+sets, with bounded first derivatives, independently of these choices
+for large $M$ and small $a_*$. In particular $T\bar X_C$ is close
+in value to $-I/(t/T)$, not to the evolving block $B$.
+
+\paragraph{Control of the three relative rotations.}
+We claim, with the old group omitted if absent,
+\[
+       \max_{i\ne j}|Q_{ij}|_1\le K_1 e .
+\]
+Here is a first-exit verification. For each ordered pair with
+$i$ larger in scale than $j$, let $k$ be the third group and set
+$r_{ji}=|Q_{ji}|_1$. Orthogonality gives
+\[
+ |Q_{ij}^\top+Q_{ji}|_1
+ \le c_0(r_{ji}+r_{ij})+r_{ki}r_{kj},
+\]
+where $c_0$ is arbitrarily small with the continuation tolerance.
+Using this in \eqref{eq:rec-frame} and \eqref{eq:rec-vel}, and
+absorbing the small errors in the principal term $-2p_{ji}Q_{ji}$,
+gives
+\begin{align*}
+ \dot r_{ji}\le{}&p_{ji}(-r_{ji}+K\delta+K r_{ki}r_{kj})\\
+ &+K p_{jk}(r_{jk}+r_{kj}+\delta)r_{ki}
+   +K p_{ik}(r_{ik}+r_{ki}+\delta)r_{jk},
+\end{align*}
+where $p_{ij}=p_{ji}$ and terms involving an absent group vanish.
+The same estimate holds for the reverse entry by interchanging
+left and right frames, with transposed $Q$. The product errors
+are $O(K_1^2e^2)$ since all $p$'s are bounded above. Each damping
+coefficient is at least $c/T$, including $p_{CB}=a/(2\log(Ta))$.
+Since $eT\to0$, choose $K_1$
+large to dominate the initial errors and direct forcing, then take
+the sequence sufficiently far out. Each individual entry stays
+inside its bound by the displayed inequality, proving the claim
+after adjusting the constant for the sum.
+
+All velocities are now $O(e)$ in the same norm. Thus transport
+changes the frames by $O(eT)=o(1)$. For the diagonal blocks of
+$Q$ every velocity in \eqref{eq:rec-frame} multiplies another
+off-diagonal block. Hence
+\[
+ |E_{ii}-I|_1\le K(e+e^2 T)\le K' e .
+\]
+It is important here to bound the diagonal blocks separately:
+using the full frame error could lose an unbounded factor at
+the next step.
+
+\paragraph{The recovering radius.}
+On $P$ use contraction near identity as before. On $C$ the equation
+for $T X_C$ in physical time has coefficient $1/T$ in front of
+the smooth field $\K_{T X_C}(E_{CC}-X_C)$, so both errors are
+$O(e)$. On $B$ put $H=X_B/a$. Its equation is
+\[
+ \partial_\xi H=\K_H(E_{BB}-aH)-(\cos\theta-a)H .
+\]
+At $H=I$, $E_{BB}=I$, $\theta=a=0$, the linearization in $H$
+is transposition, of largest eigenvalue one. The reference
+$\bar H$ is independent of the perturbation on $C$. Thus
+$h=|H-\bar H|_1$ satisfies
+\[
+ \partial_\xi h\le[1+K(a+|\theta|)]h+K h^2+K e .
+\]
+By \eqref{eq:rec-clock} the linear kernel is at most
+$K\exp(\xi-\xi')$. The initial error is $O(e)$ and
+$e\exp(\xi(t_1))\le K eT=o(1)$, so variation of constants
+gives $h\le K' e\exp\xi$ by continuity. Explicitly, under this
+bound the integral of $\exp(-\xi)h^2$ is at most
+$(K'e)^2\exp(\xi(t_1))=o(e)$ for fixed $K'$.
+All continuation bounds have improved, proving the lemma.
+\end{proof}
+
+\subsection{The remaining angle is transverse}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:recovery}]
+At $t_1$ combine $P,B$ into a single leading block. Its reference
+value tends to $\diag(I,a_* I_2)$, since $\xi(t_1)\to\infty$.
+Wait a fixed further time $L_*$ so that the conformal leading
+block is as close to identity as desired. On this fixed interval
+the two-block equations with the smaller block multiplied by $T$
+have bounded first and second derivatives uniformly in $T$:
+the leading block is bounded away from singularity and
+\eqref{eq:rec-cross} has the same weighted integral estimate
+as before. Finite-time dependence therefore preserves the $o(1)$
+comparison of Lemma~\ref{lem:pass-recovery}, including the derivative.
+
+After extraction $(t_1+L_*)/T\to v_*>0$. At this entry,
+by \eqref{eq:recovery-profile} for $C$,
+\[
+ (t_1+L_*)X_C\longrightarrow-I_2,\qquad
+ \partial_z\big((t_1+L_*)X_C\big)\longrightarrow
+                 (v_*/\kappa)J_2 ,
+ \qquad J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+All frame and leading-block derivatives tend to zero. Passing
+to the midpoint frames of \eqref{eq:pair} preserves these limits:
+it uses only the leading subspaces and bounded within-block
+rotations tending to identity with vanishing derivatives, without
+mixing the two radial scales.
+
+Take $L_*$ large enough for strict entry in Lemma~\ref{lem:decays}
+with $q=2$. If the given start were an interior failure, for that
+fixed member of the sequence all sufficiently small variations of
+the selected initial direction would fail and would meet the same strict entry
+conditions. Each loses at least two directions and so is trapped.
+Divide \eqref{eq:skewgraph} by the parameter increment and pass to
+zero. The left side tends along the sequence to a positive constant
+while the right side tends to zero, a contradiction. No uniform
+lower bound on the radii of the alleged open basins is needed.
+\end{proof}
+
+\paragraph{Remaining scales.}
+The proof uses $eT\to0$ when the first returning plane grows
+from order $1/T$ to order one. It also needs the other directions
+to be separated before this transition. In particular it does not
+rule out an open basin arbitrarily close to a simultaneous reversal
+of two planes at a fixed nonzero spectral spread.

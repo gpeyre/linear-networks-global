@@ -1,0 +1,144 @@
+\subsection{Intervals with a common limiting outcome}
+
+There is a more specific obstruction than a rank defect at an
+individual target. If failure has positive probability, a whole
+family of rotation rays must pass from one prescribed limit to
+another. The assertion below concerns every radius in an interval;
+its exceptional set is in the choice of the ray, not in the radius.
+
+For a simple spectrum use $C$ for the indices of the lost directions
+and put $w_D(C)=\sum_{j\in C}\beta_j$. Outside the rotations with
+eigenvalue $-1$ and the identity we use the principal logarithm:
+\[
+ R=\exp(s\Omega),\qquad \Omega^\top=-\Omega,\quad
+ \|\Omega\|_F=1,\quad 0<s\|\Omega\|_{\op}<\pi .
+\]
+Here $s$ parametrizes rotations, not depth. Write $y=(\Omega,D)$.
+These are analytic coordinates, and volume on $y$ means surface
+measure on the unit sphere times Lebesgue measure on the ordered
+singular values.
+
+\begin{theorem}[A necessary transition on an open family of rays]
+\label{thm:interval-wall}
+If Conjecture~\ref{conj} is false, there exist two nonempty lost
+sets $C_*,C$, an open box of parameters $y$, an analytic function
+$\rho(y)>0$ and $\delta>0$ such that $w_D(C_*)>w_D(C)$ and
+\begin{equation}\label{eq:wall-interval}
+ \begin{aligned}
+ s=\rho(y)&:\quad \text{lose exactly } C_* &&\text{for every }y,\\
+ \rho(y)<s<\rho(y)+\delta&:\quad \text{lose exactly } C
+                         &&\text{for almost every }y .
+ \end{aligned}
+\end{equation}
+The second line holds simultaneously for all the indicated radii.
+Every point in that open region fails, including on exceptional rays.
+Near the graph the analytic equations $G=0$ for losing $C_*$ factor as
+\begin{equation}\label{eq:wall-divisor}
+             G(s,y)=(s-\rho(y))^m H(s,y),\qquad m\ge1,\quad H\ne0 ,
+\end{equation}
+with $H$ analytic. In particular at least two equations have a common
+factor: their joint differential on the graph has rank at most one.
+
+The same conclusion holds at \emph{any fixed simple spectrum}
+with a positive Haar measure of failures, with $y=\Omega$ alone.
+\end{theorem}
+
+\begin{proof}
+\textit{The first exit.}
+By Corollary~\ref{cor:density}, some nonempty $C$ occurs on an
+open set in $(s,y)$. Rotations with eigenvalue $-1$ have empty
+interior. When varying $D$, shrink the open set away from the
+finitely many hyperplanes of equal subset sums. For fixed $D$
+we allow ties in these sums. In both cases their weak order
+is constant. Let $U$ be the interior of the set losing exactly
+$C$ in these coordinates. Choose a parameter
+box and radii $s_0<s_1$ with success at $s_0$ and membership in
+$U$ at $s_1$ throughout the box. This is possible by openness
+and success near the identity.
+
+Following the ray downwards from $s_1$, define
+\[
+           r(y)=\max\{s\in[s_0,s_1]:(s,y)\notin U\}.
+\]
+It is upper semicontinuous by compactness, and $s_0<r(y)<s_1$.
+At this first exit the outcome has strictly larger lost sum.
+Indeed $m_\infty=\sup_t m(t)$ is lower semicontinuous, so the sum
+cannot decrease. At equality the sublevel in Lemma~\ref{lem:local}
+identifies all nearby points of $U$ with the exit split, even
+if subset sums tie. Its equations would vanish on an open set,
+hence on the whole connected chart, contradicting exit.
+
+\paragraph{Finding an analytic piece.}
+Among the exit labels occurring on a set of $y$ of positive
+measure, choose $C_*$ of \emph{smallest} lost sum. Thus exits
+with smaller sum occur only on a null set. All these events are
+measurable: $r$ is measurable and $X_\infty$ is a pointwise
+limit of continuous maps. The matrix limit distinguishes the
+labels even when their sums tie.
+
+Cover the exits with label $C_*$ by countably many product charts
+of Lemma~\ref{lem:local}, using joint analyticity as in
+Corollary~\ref{cor:density}. In one chart the set of such parameters
+has positive measure. Some component $g$ of $G$ is nontrivial
+there, since the chart meets $U$. The radii of its zeros have
+finite multiplicity for almost every $y$: evaluate $g$ at one
+fixed radius where it is nontrivial as a function of $y$.
+On a positive-measure subset the order at $r(y)$ is a fixed $l$.
+Applying the implicit function theorem to $\partial_s^{l-1}g=0$
+and taking a countable subcover gives an analytic graph $\rho$
+agreeing with $r$ on a positive-measure subset of its base.
+Consequently $G(\rho(y),y)=0$ throughout a connected open box
+by analyticity. Expanding in $s-\rho(y)$ and shrinking around a
+point of agreement where the first nontrivial coefficient does
+not vanish proves \eqref{eq:wall-divisor}. Such a point exists
+since the zero set of that coefficient is null.
+
+\paragraph{Keeping the entire interval.}
+The graph itself is disjoint from $U$, so $r(y)\ge\rho(y)$.
+At the point of agreement, upper semicontinuity of $r$ now keeps
+all nearby exits in the same chart. Shrink it so that no outcome
+of larger lost sum than $C_*$ can occur there: this follows from
+lower semicontinuity of $m_\infty$ and the strict gaps between
+distinct sums. Equal sums in the fixed-spectrum case give the
+same split locally by Lemma~\ref{lem:local}. By the minimal choice
+of $C_*$, almost every nearby exit must therefore lose exactly $C_*$. The only
+such radius in the chart is $\rho(y)$. Thus $r=\rho$ almost
+everywhere. Take $\delta$ smaller than the uniform gap to $s_1$.
+The definition of $r$ gives the whole interval in $U$ on these
+rays. Closedness of failure gives the assertion on every ray.
+Finally $C_*$ cannot be the two smallest indices; use
+\eqref{eq:count} for the number of equations.
+\end{proof}
+
+\begin{proposition}[A rank-two criterion]\label{prop:two}
+Let $d\ge3$ and fix a simple spectrum. Suppose that at every partial failure other
+than loss of the two smallest directions, the local defining map
+restricted to initial rotations has differential of rank at least two.
+Then Haar-almost every rotation succeeds.
+\end{proposition}
+\begin{proof}
+Otherwise the fixed-spectrum conclusion gives a graph with
+$C_*\ne\{1,2\}$. Total collapse requires $R=-I$, outside the ray
+chart. But \eqref{eq:wall-divisor} gives rank at most one in the
+rotation coordinates, a contradiction.
+\end{proof}
+
+\paragraph{The first two loss levels.}
+For $C_*=\{1,3\}$, necessarily $C=\{1,2\}$ and the interval
+conclusion holds on \emph{every} ray of a smaller box. Indeed
+these are the two smallest nonzero lost sums. Near the graph
+no larger sum is possible, the graph itself contains all nearby
+occurrences of $C_*$ by \eqref{eq:wall-divisor}, and the entire
+upper side fails. Thus at each graph point every sufficiently
+short displacement into that side loses $\{1,2\}$, even when
+the displacement changes the axis.
+
+\paragraph{What it suffices to exclude.}
+A single failed trajectory, even one at which all the first
+derivatives of $G$ vanish, says little about the conjecture.
+At a candidate graph it suffices to show, for a positive-measure
+set of $y$, that some arbitrarily small positive displacement in
+$s$ has an outcome different from $C$. The displacement may depend
+on the ray, and the new outcome need not be success. In dimension
+three we can exclude the entire transition by studying one ray
+at a time.

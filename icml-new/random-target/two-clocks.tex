@@ -1,0 +1,774 @@
+\section{Timing two successive exchanges}\label{sec:two-clocks}
+
+Order singular values increasingly. A pair of cost three
+is either $\{2,3\}$ or $\{1,4\}$ in index notation, since
+$k_{\{i,j\}}=i+j-2$. In either case there are just two
+strictly better nonempty pairs, $\{1,3\}$ and $\{1,2\}$.
+The first inequality in \eqref{eq:successive-test} can fail
+already when the only intermediate pair is $\{1,3\}$. In that
+case a small error left over from the first exchange can grow
+during the wait for the second. Instead of requiring every
+error to decrease, we compare the duration of this wait as
+measured by two different coordinates. The result is a
+necessary degeneracy of the \emph{unperturbed} trajectory.
+
+Write $a=\beta_1$, $b=\beta_2$, $c=\beta_3$, $d_4=\beta_4$,
+and put
+\[
+   \nu_a=a(a+b)/2,\qquad \nu=b(a+b)/2,\qquad \alpha=b(b-a)/2 .
+\]
+Use the adapted frame of Section~\ref{sec:selection-coupling}
+for the indicated first exchange. We use indices for pairs
+in braces and values for the axes of a frame. The notation
+$y=K_{12}/L$ refers to the off-diagonal logarithmic shape in
+that frame. The rates below use $u=\int_T^t\dd s/\log s$.
+We say that a scalar $f$ has rate $k$ if
+$|f(u)|=\exp(-ku+o(u))$.
+
+\begin{theorem}[A test on the incoming trajectory]\label{thm:two-clocks}
+In any dimension at least four, for almost every simple spectrum,
+suppose a rotation loses a pair of cost three. Under either
+condition below there is no analytic curve of rotations along
+which all sufficiently small positive perturbations fail but
+lose a different pair from the reference, as in
+\eqref{eq:selection-curve}. The new pair need not be constant.
+\begin{enumerate}
+\item Loss of $\{2,3\}$. In the frame for the exchange
+$b\to a$, the shape $y$ has rate zero and the difference
+tilt $w_2$ between $a,b$ has rate $\nu_a$.
+\item Loss of $\{1,4\}$. In the frame for the exchange
+$d_4\to c$, the shape $y$ has rate zero. In the extra
+column of value $b$, the common tilt $p_b$ towards $a$ has
+rate $\alpha$ and the difference tilt $u_b$ towards $a$
+has rate $\nu$.
+\end{enumerate}
+There is no upper bound on $c/b$ or $d_4/c$.
+\end{theorem}
+
+Here $b\to a$ means that the missing value $b$ is replaced
+by $a$. Write $\nu_{\rm in}=\nu_a$ in case 1 and
+$\nu_{\rm in}=\nu$ in case 2. The prefactor of the tilt
+rate is the active value, which changes from $a$ to $b$
+in case 1. Any shape of order $t^{-\chi}/\log t$, with
+fixed $\chi>0$, has rate zero in $u$. These are sufficient
+tests for excluding a boundary,
+not assertions that the indicated components always occur.
+Their advantage is that they concern one solution and require
+no derivatives in the target. For instance, on a putative
+analytic wall of Theorem~\ref{thm:transport-wall} with a
+cost-three boundary, at least
+one of the indicated rates must be missing at every point
+with generic spectrum.
+
+\paragraph{The two measurements.}
+If the first exchange leaves $\{1,3\}$ and the last leaves
+$\{1,2\}$, the only unstable common tilt between the passages
+has rate $\lambda=b(c-b)/2$. The slowest difference tilt has
+decay rate $\nu$. For a first exchange centered at $u=n$,
+let $\theta_0$ be the exponential cost, per unit $n$, of the
+seed of that common tilt, and let $\rho$ be the corresponding
+cost of the products carrying the angle. In the second case
+of the theorem we will obtain
+\begin{equation}\label{eq:two-balance}
+ \frac{\text{waiting time}}{n}\longrightarrow
+        \frac{\theta_0}{\lambda}
+        =\frac{\rho-\nu}{\nu}.
+\end{equation}
+The first equality comes from growth of the common tilt.
+The second comes from the boundary value of the angle at
+the last exchange. Analyticity at the first exchange restricts
+the possible costs so that the equality fails at almost every
+spectrum.
+
+\subsection{Synchronizing the incoming rates}
+
+We record why different groups of products can be measured at
+the \emph{same} times. Separate upper exponential rates would
+not suffice. Use the shrinking disks $h=r(u)\xi$ of
+Theorem~\ref{thm:selection}, with $(\log r)'\to-\sigma<0$.
+Here $h$ is the parameter along the ray.
+
+\begin{lemma}[A common sequence for several observations]
+\label{lem:two-jets}
+Let $Z$ be the vector of minimal products of any one
+nontrivial sign character for the first arc, as in
+Lemma~\ref{lem:interaction-lift}. One may also take the odd
+variables $w,\Phi,\skw P$, with $P$ the active error.
+Suppose $|Z(u,0)|\ge\exp(-Bu)$ for some finite $B$ and all
+late $u$. On a sufficiently small fixed disk in $\xi$, the
+supremum norm has an exponential rate $\theta_0\le B$ of the form
+\begin{equation}\label{eq:two-rates}
+                 \theta_0=k+j\sigma,\qquad j\ge0
+                 \ \text{an integer},
+\end{equation}
+where $k$ is a signed decay rate of the limiting slow matrix
+at the initial split. If the selected eigenvalue in the
+weighted Taylor system below is simple, along any sequence
+$n\to\infty$ one can divide by positive constants
+$\exp(-\theta_0 n+o(n))$ and extract a nonzero first-arc profile.
+It is the incoming column selected by $(k,j)$, with the
+two-sided Taylor bounds used in Section~\ref{sec:interactions}.
+\end{lemma}
+
+\begin{proof}
+The product proof of Lemma~\ref{lem:interaction-lift} uses only
+the character rule, so it applies to any character. For the odd
+variables use transposition alone. The linear equation has
+bounded slow rows and fast rows with a factor $L$, and after
+that division the fast forcing from slow variables tends to zero.
+Use a small disk where these estimates hold uniformly.
+For $Z=\sum Z_j(u)h^j$ take the finite array
+$(r(u)^j Z_j(u))_{0\le j\le N}$. Denote its slow and fast
+parts by $S,F$. Its equations have the form
+\[
+ S'=(H+o(1))S+O(1)F,\qquad
+ F'=L\big(o(1)S-D(u)F\big).
+\]
+Indeed the scaled coefficient matrices converge on smaller
+disks by the first-arc limit, Cauchy's formula and the product
+lemma. The constant $H$ is block triangular with diagonal
+$A_s^0(0)-j\sigma I$. The fast diagonal blocks divided by $L$
+are strictly stable. Rescaling successive degrees by fixed
+constants makes the off-diagonal blocks small, so the symmetric
+part of $D(u)$ is uniformly positive in a fixed norm.
+
+For each $\epsilon>0$ the cone $|F|\le\epsilon|S|$ is eventually
+forward invariant, and outside it $|F|$ decreases at rate at
+least $cL$. The lower bound at $h=0$ forces entry. Hence
+$F=o(|S|)$, and $S'=(H+o(1))S$. We recall the elementary
+spectral argument for this last equation. Between any two
+successive distinct real eigenvalues put the generalized
+eigenspaces below and above the gap in separate blocks.
+Rescale Jordan chains so that the largest upper logarithmic
+growth bound in the lower block is strictly smaller than the
+smallest lower bound in the upper block. For the ratio of
+upper to lower norms the lower derivative on any compact
+subinterval of $(0,\infty)$ is then strictly positive at late
+times, bounded away from zero there. Thus the ratio tends to
+zero or infinity. Applying this at all gaps selects one
+eigenvalue, say $-\theta_0$. In the selected generalized
+eigenspace the nilpotent part can be made arbitrarily small
+in a fixed equivalent norm. Integration gives the rate
+$\theta_0$; for a simple eigenvalue the selected scalar has
+logarithmic derivative tending to $-\theta_0$ and all other
+spectral components are little-oh of it. All eigenvalues here
+are real by triangularity.
+
+For clarity, the truncation can be made before the rate is
+known. The propagator of the unscaled product equation at
+fixed $h$ on the small disks is bounded by $C\exp(C(u-s))$,
+also for an input bounded by $f$ in the slow rows and $Lf$
+in the fast rows, with the latter integrated using the stable
+fast kernel. More precisely on a unit interval the solution
+norm is bounded by $C$ times its initial norm plus $C\sup f$:
+integrate the fast block with its exponentially decaying
+kernel of bounded mass against $L\,\dd u$, then use Gronwall
+in the slow block. Iterate over unit intervals.
+Choose $N$ with $(N+1)\sigma>C+B+2$, increasing the growth
+constant $C$ first if necessary. After subtracting the Taylor
+polynomial of degree $N$ from $Z$, the forcing at time $s$
+in these same row norms is bounded by
+\[
+ C_N (|S(s)|+|F(s)|)\,|h/r(s)|^{N+1}.
+\]
+This follows by multiplying the truncated polynomial by the
+analytic coefficient matrix and keeping degrees above $N$.
+For $h=r(u)\xi$, $s\le u$, the radius ratio is bounded by
+$\exp(-(\sigma-\epsilon)(u-s))$ on a late tail. Also
+$|S(s)|\le C_\epsilon |S(u)|\exp((\theta_0+\epsilon)(u-s))$
+by the same spectral argument in a rescaled norm.
+The unit-interval bounds sum geometrically, including the
+remainder at the fixed initial time. Thus the remainder is
+$O_N(|S(u)|\,|\xi|^{N+1})$ on a smaller disk. Cauchy's bound
+in the reverse direction proves the asserted norm rate.
+
+For a simple selected eigenvalue divide by $|S(n)|$.
+For fixed $v$ the ratio $|S(n+v)|/|S(n)|$ tends to
+$\exp(-\theta_0 v)$. The preceding disk bound gives the
+two-sided estimate on $|\xi|\le c_0\exp(-\sigma v)$,
+with $c_0>0$ fixed. The compactness and Taylor argument of
+\eqref{eq:selection-twosided} gives a nonzero analytic limit
+on the arc, with its first nonzero coefficient at order $j$.
+Indeed a lower triangular eigenvector first occurs in its
+selected diagonal block, and an additional homogeneous solution
+at any other order would violate one of the two bounds.
+The limiting column extends over every bounded forward interval
+by the fast convolution and finite-time dependence.
+\end{proof}
+
+\subsection{The wait between two passages}
+
+We prove Theorem~\ref{thm:two-clocks} by contradiction. Assume
+there is an analytic curve as in \eqref{eq:selection-curve}.
+Use
+generic spectra as in Sections~\ref{sec:selection}--\ref{sec:successive},
+excluding also the proper polynomial coincidences below.
+Suppose first that the first exchange already reaches the final
+pair. The single-ray part of the proof of Theorem~\ref{thm:successive}
+then excludes any finite rate of the angular products. In case 2
+the product $y p_b u_b$ has the character of the missing angle
+under the full signs of the initial split. In either adapted
+chart for a first exchange it is bounded by the angular product
+norm, up to a polynomial in $t$, by the parity factorization
+of Lemma~\ref{lem:successive-pass}. Indeed at the split the two
+charts are related by a smooth equivariant change, and undoing
+the weight on the shape costs at most $L$. This contradicts
+its finite rate. In case 1 the product $y w_2$ itself belongs
+to the arc list for $b\to a$. For the other first exchange,
+$c\to a$, the slowest difference tilt between $a,b$ is the
+excluded tilt of Theorem~\ref{thm:selection}. Its rate $\nu_a$
+on the reference is impossible by \eqref{eq:selection-jets},
+since all the other difference rates are strictly larger.
+Here changing the adapted frame keeps the slowest tilt to
+leading order: the frame change tends to the identity up to
+permutation and signs and the whole difference vector satisfies
+the faster bound in the excluded case.
+
+By the order theorem the only remaining two-step possibility is
+\[
+  \{2,3\}\ \text{or}\ \{1,4\}
+       \ \longrightarrow\ \{1,3\}
+       \ \longrightarrow\ \{1,2\}.
+\]
+It suffices to treat $c>a+2b$. Indeed for $c<a+2b$ the
+intermediate test holds, and the same single-ray argument
+applies. Write
+\[
+         \lambda=b(c-b)/2,\qquad \lambda>\nu .
+\]
+In this subsection the two cases have the same second exchange.
+
+\paragraph{The incoming odd mode.}
+On the first scale the odd variables have rate $\nu_{\rm in}$.
+The upper bound on their norm on the shrinking disks follows from
+\eqref{eq:selection-frequencies} and the opposite bound from
+the assumed tilt at $h=0$. Replacing $\skw B$ by $\skw P$
+does not change these bounds because the difference of the
+two skew parts is $O(|w|)$. In Lemma~\ref{lem:two-jets}
+this selects a simple eigenvalue at order zero: $\nu_{\rm in}$ is the
+unique smallest difference rate, and equality with $j\sigma$
+for the angle is nongeneric. On the first arc the limiting
+tilt is just the difference between $a,b$. In case 1 it is
+$w_2$ in \eqref{eq:ray-xy}, with logarithmic derivative
+$-(a+b)(a\cos^2\theta+b\sin^2\theta)/2$ in translated
+time $v$. In case 2 it is $u_b$ in \eqref{eq:interaction-diag},
+with logarithmic derivative $-\nu$ throughout. Thus in both
+cases it stays nonzero and has terminal rate $\nu$. The other tilts
+and the angle vanish in this normalization, by the diagonal
+tilt equations and forward decay \eqref{eq:switch-decay}.
+These statements concern any extracted sequence, taking a
+further subsequence when necessary.
+
+\paragraph{The incoming angular products.}
+Take the first-arc vector $\mathcal M$ for the angle character.
+It has finite disk rate $\rho$, since at $h=0$ it includes
+$y w_2$ or $y p_b u_b$. Every product has an odd factor, so
+\begin{equation}\label{eq:two-costs}
+ \nu_{\rm in}\le\rho\le
+ \begin{cases}
+ \nu_a &\text{in case 1},\\
+ \alpha+\nu=b^2 &\text{in case 2}.
+ \end{cases}
+\end{equation}
+Use the two-sided record times $n$ and normalizations of
+Section~\ref{sec:successive}, including the repeated-column
+argument of Proposition~\ref{prop:fast-all}. Thus
+$\rho=k+j\sigma$ for a rate from \eqref{eq:interaction-low}
+or \eqref{eq:fast-list}, with the first-exchange values
+substituted, or the pure angle rate zero in place of $k$.
+Along $h=r(n)\xi$ for a small fixed positive $\xi$, the
+limiting incoming column has nonzero pairing with
+\eqref{eq:successive-row}. The normalizing constants are
+$\exp(-\rho n+o(n))$. We will not assume that this column
+has a finite terminal angle.
+
+Fix this real $\xi$ and pass to a subsequence on which the
+eventual pair is constant. If it is $\{1,3\}$, the argument
+for an exchange reaching its terminal pair already gives a
+contradiction. More explicitly, Proposition~\ref{prop:successive-tail}
+applies to this sequence with $I_f=I_1$, so there is no
+intermediate test. The pairing argument following
+\eqref{eq:successive-row} gives zero for the same nonzero
+column. All normalization up to this point used the whole
+analytic curve, on which the no-exit estimates for two lost
+directions are uniform irrespective of the eventual pair.
+Thus it remains to consider a subsequence ending at $\{1,2\}$.
+
+\paragraph{Entering and leaving the intermediate box.}
+Measure time from $n$. Enter a small box about the common
+plane for $\{1,3\}$ at a sufficiently large fixed $v_0$ on
+the first arc. Take the first subsequent exit from a fixed
+small ball about that plane, using only the common space for
+the exit. The residence time $D_n$ tends to infinity since
+the first limiting arc stays in the interior for $v\ge v_0$.
+Exit occurs because the final pair is different.
+The translated exit limit is the planar exchange $c\to b$.
+Indeed the limiting common equation \eqref{eq:transport-common}
+has just one unstable direction at the intermediate plane.
+A solution staying in this small ball for all negative times
+lies on its local unstable curve, which is exactly the invariant
+planar arc \eqref{eq:selection-arc}. To see uniqueness directly,
+in graph coordinates the complementary coordinates vanish
+on the arc, and their equation has a strictly contracting
+linearization transverse to it throughout a small box. A bounded
+backward solution must have those coordinates zero.
+The exit point is nonconstant by the choice of ball.
+
+Write $W$ for the difference tilt between $a,b$ in the middle
+box. At its entrance the other difference tilts and the fast
+odd error are small compared with $|W|$ for large $v_0$.
+In this assertion and below use the active error $P$, rather
+than the active matrix itself. In the box one has
+\begin{equation}\label{eq:two-odd-wait}
+       \log |W_{\rm out}|=-\nu_{\rm in} n+o(n)
+                              +(-\nu+O(\epsilon))D_n .
+\end{equation}
+Here and in the following estimates $\epsilon$ is arbitrarily
+small by taking the box small, then $v_0$ large and $n$ large.
+Indeed the odd system has simple upper tilt rate $-\nu$,
+all other tilt rates strictly below it, and strict damping
+after division by $L$ in the fast row. Its angle can be
+bounded by a constant times the other odd variables throughout
+by \eqref{eq:switch-decay}. After this substitution the errors
+in the tilt and divided fast rows have arbitrarily small
+operator norm by \eqref{eq:selection-linear}. On the boundary
+where the maximum of the other tilt norm and a large fixed
+multiple of the fast norm equals $|W|$, its upper logarithmic
+derivative is strictly less than that of $|W|$. This preserves
+the cone and gives \eqref{eq:two-odd-wait}.
+
+\paragraph{The cost at the second exit.}
+Write $\mathcal N$ for the products of the \emph{full} angle
+character at $\{1,3\}$, including $\Phi$. At the outgoing end
+of the wait they satisfy
+\begin{equation}\label{eq:two-center-out}
+       |\mathcal N_{\rm out}|\asymp |W_{\rm out}|,\qquad
+       |N_{\rm out}|=o_{\rm box}(1)|\Phi_{\rm out}|,
+\end{equation}
+where $N$ omits the angle. Comparability is for a fixed box;
+the little-oh is in the limit of shrinking boxes after $n\to\infty$.
+
+To check this, divide the odd variables by $W_{\rm out}$
+and translate to the exit. On compact backwards intervals use
+the cone just proved. On forward intervals use
+\eqref{eq:switch-decay}. The fast skew error vanishes in the
+limit by divided fast damping. In the adapted frame of the
+second arc the other difference tilts vanish as well: their
+limiting equations are diagonal and their backward growth at
+the incoming end would strictly exceed that of $W$, violating
+the cone. This argument uses a common fixed small box on
+the backwards half-line, where the adapted and coordinate
+norms are uniformly equivalent. With $l=|\tan\theta|$ on
+the second arc, let $l_0$ be its exit value. By
+\eqref{eq:ray-xy}, the normalized tilt has constant sign and
+its ratio to its value at $l_0$ is
+\[
+       (l/l_0)^{-\nu/\lambda}
+       \sqrt{(1+l_0^2)/(1+l^2)} .
+\]
+The forward-decaying angle is the negative integral of the
+tilt against $\dd\theta$ up to the end of the arc, up to a
+choice of signs. Thus
+\[
+ \left|\frac{\Phi_{\rm out}}{W_{\rm out}}\right|
+   \longrightarrow
+ l_0^{\nu/\lambda}\sqrt{1+l_0^2}
+       \int_{l_0}^\infty \frac{l^{-\nu/\lambda}}{(1+l^2)^{3/2}}\,\dd l
+ \asymp l_0^{\nu/\lambda}.
+\]
+Here we use the adapted frame at the exit; it can also be
+used throughout the middle box. In the limiting full products
+the only nonangular term is the common turning coordinate
+times this tilt, of size $O(l_0)$ after normalization:
+all other common entries vanish and $K_{12}/L\to0$.
+Since $\nu/\lambda<1$, this proves \eqref{eq:two-center-out}.
+
+\paragraph{Why the angular cost cannot change exponentially during the wait.}
+The full product list \eqref{eq:successive-table} at $\{1,3\}$
+has one growing row, the product of the turning common tilt
+with $W$, of rate $\lambda-\nu$. The angle has rate zero
+and every other slow rate is strictly negative. In particular
+the potentially dangerous fourth-degree term with active
+value $b$ has a second active value larger than $c$, making
+its decay rate positive. For any other first active value
+$r>c$, $r^2>r(a+c)/2$ already suffices.
+
+Consider the normalized first-arc column at large fixed
+translated times $v$. Convert it to the full products
+at the middle split, as in the parity argument following
+\eqref{eq:successive-row}. The limit exists on compact
+intervals: every full product contains an arc product,
+the other factors converge, and changes of frame are smooth
+with the same parity bounds. The limiting fast entries vanish.
+The full vector cannot tend to zero as $v\to\infty$ because
+its norm bounds the nonzero constant pairing with the terminal
+row. The factor $z^{e_\alpha}$ there, with $z$ the inverse
+first-arc coordinate, is what allows this conclusion for the
+full products. The limiting full slow equation tends
+exponentially to its split matrix, since the arc tends
+exponentially to its endpoint. Thus the vector either aligns
+with the growing eigenline or tends to a nonzero pure angle.
+Indeed, in stable, central and growing coordinates, dominance
+of the growing component persists once strict on a sufficiently
+late tail. Otherwise the stable and central components obey
+a bounded forward semigroup estimate with an integrable
+perturbation, hence remain bounded. Backward integration then
+gives decay of the growing component, forward convolution gives
+decay of the stable ones, and the central component has a limit.
+The zero eigenspace is precisely the pure angle since the
+limiting angle column vanishes.
+
+Here are details on uniformity over the long finite waits.
+Use a constant change of slow coordinates separating the
+three spectral groups, leaving the pure angle as the center
+axis. Write $U,C_0,S$ for the norms of the growing, central
+and stable components, including in $S$ a large fixed multiple
+of the fast norm by a maximum. In the slow stable block choose
+a norm with strict contraction. For a small enough box at late
+times, Lemma~\ref{lem:successive-box} and its proof give, for
+some $\kappa>0$,
+\begin{align*}
+ U'&\ge\kappa U-\epsilon(S+C_0),&
+ |C_0'|&\le\epsilon(U+C_0+S),\\
+ S'&\le-\kappa S+\epsilon(U+C_0)
+                 &&\text{when the slow stable norm dominates}.
+\end{align*}
+For a dominant fast norm the last right side is multiplied
+by $L$. These are one-sided estimates, using the lower derivative
+for $U$. First choose the fast weight large enough to reduce
+the feedback to the slow rows, then make the divided fast
+forcing small by shrinking the box and entering late.
+The same splitting works in either adapted chart: the angle
+is unchanged up to sign, and the nonangular norms are comparable
+by parity factorization in both directions. In changing frames
+one can use the same midpoint subspaces; the change of bases
+depends only on the common plane, the shape is conjugated and
+no nonangular coordinate uses the angle.
+
+The cone $U\ge\max(C_0,S)$ is forward invariant. It cannot
+hold at exit by \eqref{eq:two-center-out}, for small enough
+boxes, so the growing alternative on the first arc is
+impossible. At a sufficiently late fixed $v_0$ the initial
+vector of the wait is therefore center dominated. The cone
+$S\ge\max(C_0,U)$ is backward invariant by the same inequalities,
+so throughout the wait $C_0$ dominates both other groups.
+In particular its absolute logarithmic derivative is at most
+$3\epsilon$. Using \eqref{eq:two-odd-wait} and
+\eqref{eq:two-center-out} gives
+\begin{equation}\label{eq:two-clock-angle}
+ (\rho-\nu_{\rm in})n=\nu D_n+O(\epsilon D_n)+o(n).
+\end{equation}
+Constants for a fixed box contribute only $O(1)$ in the
+logarithms. This first shows $D_n=O(n)$. Changing between two
+fixed small exit radii or two fixed entrance translates changes
+$D_n$ by a bounded amount, by the nonstationary limiting exit
+arc and the first-arc convergence. We may thus let $\epsilon$
+tend to zero after taking limits in $n$. This proves the
+second equality in \eqref{eq:two-balance} for case 2, and also the
+exclusion of a growing first column used next.
+
+\subsection{The two possible initial pairs}
+
+\paragraph{Case 1: the lost indices are $2,3$.}
+By \eqref{eq:two-costs}, $\rho=\nu_a$. In the first-arc tables
+replace the old $(a,b,c)$ there by $(c,a,b)$ here.
+The only incoming column with rate $\nu_a$ modulo a nonnegative
+integer multiple of $\sigma$ is $Y=yw_2$: the other rates
+involve $c$ or an extra value, except the pure angle, and
+$\nu_a/\sigma$ is generically irrational. The $X=xw_2$ row
+of this column grows at the far end. In fact put
+$l=|\tan\theta|$, $\ell=(a-c)/(b-a)$ and
+$p=(a+b)/(b-a)$ for this first exchange. Equations
+\eqref{eq:ray-system} give, up to a nonzero constant,
+\[
+ X(l)=\frac{l^{-p-\ell}}{\sqrt{1+l^2}}
+       \int_0^l\frac{z^\ell}{\sqrt{1+z^2}}\,\dd z .
+\]
+The lower endpoint denotes the primitive with zero constant
+term, as in Lemma~\ref{lem:ray-powers}. At infinity the
+integral has a finite nonzero limit for generic $\ell<0$:
+on $-1<\ell<0$ it is positive, and subtraction of finitely
+many Taylor terms at zero continues it meromorphically to
+$\ell<0$. Since $-p-\ell-1>0$ precisely for $c>a+2b$,
+this is unbounded. It is also a full angle product at the
+terminal split: $x$ and $w_2$ now connect the new active
+axis of value $b$ to the two missing axes. Equivalently its
+terminal parity exponent is zero. This contradicts the
+center alternative just proved.
+
+\paragraph{Case 2: the lost indices are $1,4$.}
+Use the first arc with values $(a,c,d_4)$ and extra value $b$.
+Put
+\[
+          \lambda_1=c(d_4-c)/2,\qquad
+          \lambda_0=b(d_4-b)/2,\qquad
+          \sigma=\lambda_1/m .
+\]
+Under the first-arc sign group the second turning coordinate
+$z_b$ has character $J_{bb}J_{d_4d_4}$, writing diagonal
+signs with value labels. Denote its minimal products by
+$\mathcal A$. They include $y p_b$, which has rate $\alpha$
+at the unperturbed start. Lemma~\ref{lem:two-jets} gives
+a rate $\theta_0\le\alpha$. The only possibilities are
+\begin{equation}\label{eq:two-seed}
+     \theta_0=\alpha\quad\text{or}\quad
+     \theta_0=j\sigma-\lambda_0,\qquad j\ge1 .
+\end{equation}
+Indeed, every slow product needs a factor from column $b$.
+The factor $z_b$ alone has the required character and
+signed decay rate $-\lambda_0$. The other three column
+rates are $\alpha,\nu,b(b+d_4)/2$. Outside this column
+all rates are positive except for $y$ and the angle, of
+rate zero. Only $y$ completes the character of $p_b$
+at zero additional cost. Thus the selected eigenvalue is
+simple generically. In particular $\theta_0>0$.
+
+\paragraph{Transmission to the second common tilt.}
+We verify that each of the two incoming columns in
+\eqref{eq:two-seed} has nonzero growing coefficient in $z_b$
+at the middle split. For the direct $z_b$ column this is the
+scalar homogeneous equation \eqref{eq:interaction-diag}.
+For $y p_b$ the three nonzero slow rows needed are
+$y p_b,x p_b,z_b$. This follows either by degree and parity
+or by the substitutions in \eqref{eq:interaction-z}. Divide
+the last two by $y p_b$, obtaining $j_1,k_1$, respectively.
+With $g=d_4-c$, $A=c+g\sin^2\theta$, $C=c+d_4-A$ and
+$d_\theta=g\sin\theta\cos\theta$ one gets
+\[
+ \begin{aligned}
+ j_1'&=\tfrac12 A((a-A)j_1+d_\theta),\\
+ k_1'&=\tfrac12[d_\theta^2+b(C-a)]k_1+
+                      \tfrac12(a-b)(b+j_1d_\theta).
+ \end{aligned}
+\]
+These are exactly the quotient equations in the proof of
+Lemma~\ref{lem:interaction-poles}, since the common extra
+factor $u_b$ there cancels. At the outgoing end $j_1$ is
+bounded and the homogeneous rate of $k_1$ tends to
+$b(c-a)/2=\lambda+\alpha>0$. Hence the growing coefficient,
+defined by dividing $k_1$ by its homogeneous solution and
+taking the terminal limit, is meromorphic in the ordered
+parameters. This follows by the incoming series recursion and
+a locally exponentially convergent variation-of-constants
+integral at the other end.
+
+For completeness the order-two pole of that recursion occurs at
+$b(d_4-a)=2c(d_4-c)$. Its numerator is
+$-bg(b-a)/(2(d_4-a))\ne0$, as computed in
+\eqref{eq:interaction-res} and the lines following it.
+The pole lies in the ordered chamber: take
+$d_4=(2c^2-ab)/(2c-b)>c$. The $j_1$ series is regular
+there since its homogeneous rate at entry is negative.
+The residue is a nonzero homogeneous $k_1$ solution and thus
+has nonzero growing coefficient. This proves generic
+transmission also for the second column.
+
+\paragraph{Reading the wait from the common motion.}
+At the intermediate split the same product vector $\mathcal A$
+has a unique growing coordinate $z_b$, now of rate $\lambda$.
+All other slow rates are strictly negative: the only neutral
+factors are $y,\Phi$, neither carrying the sign of axis $b$.
+Use the first adapted chart also near its terminal split,
+where the first-arc direction is now stable and uncharged.
+The product bounds hold uniformly in this box. The two
+transmission calculations therefore put the normalized vector
+in a cone about the growing eigenline at a sufficiently large
+fixed $v_0$. Here the eigenline is the $z_b$ axis, since
+a single common tilt towards the value $c$ leaves all other
+charged rows zero in the limiting linearization. This cone
+persists by the spectral gap, using a fixed norm on the
+stable rows and the same fast weight argument as above.
+The logarithmic derivative of the growing projection is
+$\lambda+O(\epsilon)$ throughout the wait. The exit norm is
+bounded above and bounded away from zero at a fixed small
+exit radius, because the limiting second arc turns precisely
+this coordinate. Thus
+\[
+           \theta_0 n=(\lambda+O(\epsilon))D_n+o(n).
+\]
+Shrinking the box proves the first equality of
+\eqref{eq:two-balance} along the same sequence.
+
+\paragraph{The arithmetic contradiction.}
+The resulting identity reads
+\begin{equation}\label{eq:two-impossible}
+              \rho=\nu+\frac{a+b}{c-b}\theta_0 .
+\end{equation}
+The left side is a quadratic polynomial with rational
+coefficients in the singular values, taken from a countable
+list. No such polynomial on this list contains the monomial
+$a d_4$: at the initial split both are missing, so every
+rate is a sum of products with at least one active value.
+For $\theta_0=\alpha$ the right side has a pole at $c=b$.
+For $\theta_0=j\sigma-\lambda_0$ it also has that pole unless
+$j=m$. In this last case the right side reduces to
+$(a+b)(d_4-c)/2$, which contains $a d_4$. Thus none of the
+equalities is an identity. Removing the countable union of
+proper polynomial zero sets gives the contradiction and
+proves Theorem~\ref{thm:two-clocks}.\hfill$\square$
+
+\subsection{The exceptional conditions are additional equations}
+
+The distinction between initial predictors and initial rotations
+matters also for this test. We give a local description of what
+must vanish, without taking a limit of a rescaled numerical
+trajectory.
+
+\begin{proposition}[One extra equation on the ambient graph]
+\label{prop:two-extra}
+At a simple spectrum let $I_*=\{2,3\}$ or $\{1,4\}$ in index
+notation. Locally on the ambient trapping manifold
+$\mathcal W_{I_*}$ of Section~\ref{sec:jets}, the exceptions to
+the incoming rates of Theorem~\ref{thm:two-clocks} lie in the
+union of two, respectively three, analytic hypersurfaces.
+The defining functions have independent differentials on the
+graph. In particular at generic spectra any boundary point
+as in that theorem must satisfy one of three or fewer systems
+of \emph{four} independent ambient equations.
+\end{proposition}
+
+\begin{proof}
+Use a sufficiently late fixed entry as time zero for $u$.
+All the coordinates used below are on the ambient graph;
+the initial predictor is not required to be orthogonal.
+The chart of Lemma~\ref{lem:graph} can equally be taken in
+adapted frames: the change is analytic, tangent at the split
+to the common and difference decomposition up to permutations
+and fixed factors. In particular the stable common and difference
+tilts and the symmetric logarithmic shape are free coordinates.
+Work on a small complex neighborhood of the free data, including
+the diagonal spectrum. The mixed coordinates decay uniformly
+like $O(\epsilon\exp(-\gamma u))$ there by the contraction in
+Lemma~\ref{lem:graph}; the initial box has radius $\epsilon$.
+The active error and odd variables satisfy the same estimate
+after decreasing $\gamma$, as in the proof of
+Theorem~\ref{thm:jets-transfer}. Here and below the size of
+the box is fixed small before taking the entry late.
+
+\paragraph{The shape.}
+Write $k=K_{12}$ and let $i,j$ now denote the two missing
+values. In the $u$ clock its scalar equation takes the form
+\[
+ k'=-(\chi+e(u))\frac{L}{t}k+f(u),\qquad
+ \chi=ij\,\Lmean(i^{-2},j^{-2})>0,\quad
+ |f(u)|\le C\epsilon^2\e^{-2\gamma u}.
+\]
+Indeed at zero mixed tilts and zero angle the diagonal shape
+is invariant. Its off-diagonal linearization is given by
+$\mathcal A$ of Lemma~\ref{lem:chart}; changing from the
+symmetric matrix to its logarithm conjugates this scalar row
+by a nonzero scalar. The remaining terms independent of $k$
+are at least quadratic in the mixed tilts and the angle:
+reflection of the active block excludes a single mixed entry,
+and transposition excludes a single angle. The frame terms
+are quadratic in the mixed entries by the graph chart.
+Thus $e$ is uniformly small, and only boundedness of $e$
+is needed. Factor the scalar row along the given solution,
+let $E$ solve its homogeneous equation with $E(0)=1$, and put
+\[
+              F_H=k(0)+\int_0^\infty E(v)^{-1}f(v)\,\dd v .
+\]
+Both $E$ and its inverse grow at most polynomially in $t/t_0$,
+hence at most $C_\gamma\exp(\gamma u)$ uniformly for late
+$t_0$. The integral is analytic and $O(\epsilon^2)$. Unless
+$F_H=0$, $k/E\to F_H$, which gives rate zero for $y=k/L$.
+If $F_H=0$ the future integral gives exponential decay in $u$.
+
+\paragraph{The two tilt tests.}
+We describe a common construction. For the difference tilt use
+all the odd coordinates under transposition. For $p_b$ in
+case 2 use all the odd coordinates under reflection of axis $b$.
+An odd vector $V$ in either case satisfies a homogeneous linear
+system obtained by factoring the odd field along the trajectory.
+At the split its slow rates in the two cases are, respectively,
+\[
+ \{0\}\cup\{-\nu_{ji}:j\text{ missing},\ i\text{ active}\},
+ \qquad
+ \{\lambda_0,-\alpha,-\nu,-b(b+d_4)/2\}.
+\]
+The remaining rows are fast active errors. The desired rate
+$-k_0$ is the simple largest strictly negative slow rate,
+with $k_0=\nu_{\rm in}$ or $\alpha$. The limiting matrix in the slow
+rows is diagonal, the fast block divided by $L$ is strictly
+stable, and the off-diagonal errors in these row norms are
+uniformly small by \eqref{eq:selection-linear}. On a fixed
+small complex box these estimates follow by the same factoring
+as in Lemma~\ref{lem:interaction-lift}.
+
+For each trajectory use its factored coefficients. Choose
+$\delta>0$ smaller than half the neighboring gaps and smaller
+than $k_0/2$. The solutions which are
+$O(\exp(-(k_0+\delta)u))$ form a linear graph over the
+faster slow rows and fast rows at entry. Indeed multiply by
+$\exp((k_0+\delta)u)$, integrate the faster rows forwards and
+the others backwards. The shifted slow kernels have bounded
+mass and the fast kernel has bounded mass against $L\,\dd u$.
+Smallness of the remaining coefficients gives a contraction
+as in Proposition~\ref{prop:below-one}. The graph is analytic
+in the free data and its slope can be made arbitrarily small
+by shrinking the box and taking entry late. Call $F_{k_0}$
+the discrepancy in the distinguished row of this graph,
+evaluated on $V(0)$.
+
+To verify the test, the actual $V$ already decays exponentially
+in $u$. By the spectral argument in Lemma~\ref{lem:two-jets}
+at order zero, it either decays faster than $k_0+\delta$ or
+aligns with the distinguished row and has rate $k_0$. Indeed
+the nonnegative limiting rates are excluded by decay, and the
+case of fast dominance gives decay faster than every finite
+rate. Thus $F_{k_0}\ne0$ suffices for the stated component to
+have the required rate.
+
+Finally each discrepancy differs from the corresponding free
+coordinate at entry by $o(\epsilon)$ uniformly on the complex
+box, with the ratio arbitrarily small by the choices above.
+Cauchy's estimate makes their differentials as close as desired
+to the distinct coordinate rows on half the box. Take entry
+late enough to put the reference there and pull back by the
+invertible finite-time flow. This proves independence. Since
+$k_{I_*}=3$, each extra scalar gives the asserted count.
+\end{proof}
+
+\begin{corollary}[Three invisible normals]\label{cor:two-wall}
+Suppose the boundary in Theorem~\ref{thm:transport-wall}
+loses $\{2,3\}$ or $\{1,4\}$. On each connected local patch
+one of the additional equations of Proposition~\ref{prop:two-extra}
+vanishes identically. Thus the patch lies in an analytic
+manifold of joint ambient codimension four whose conormal
+space contains at least three independent covectors vanishing
+on the entire joint rotation and spectrum tangent space.
+\end{corollary}
+\begin{proof}
+At each point move radially into the closed failure region.
+By \eqref{eq:transport-factor} the boundary pair is absent
+for all sufficiently small positive displacements, so the
+curve qualifies even if the pair changes along it. The
+projection of the boundary onto the spectrum is submersive.
+Thus generic spectra lift to a full-measure subset of the
+patch. The product of the extra analytic functions vanishes
+there by Theorem~\ref{thm:two-clocks}, hence identically.
+By the analytic identity principle one factor vanishes
+identically. The three split equations together with that
+factor have independent ambient differentials, but on the
+joint slice all four vanish on the tangent to the same
+hypersurface. Restriction therefore has rank at most one.
+\end{proof}
+
+These are covectors in $(X_0,D)$, not necessarily normals of
+the original trapping graph: the fourth equation concerns a
+faster decay rate within that graph. To exclude a proposed
+patch it suffices to find, for each extra function, one
+point of the patch where it is nonzero. The points need
+not be the same.
+
+\paragraph{Scope.}
+The comparison does not require the two waiting scales to be
+comparable in advance. It uses the slow difference tilt to
+read the cost at the second exit and, in case 2, the product
+$yp_b$ to control the common motion independently. If one of
+these incoming signals is absent, a different product may
+determine the scale. In particular a diagonal trajectory has
+no such signals. The argument does not show that the exceptional
+conditions have high codimension on the rotation slice.
+It also leaves longer sequences of exchanges and changes in
+the number of lost directions open.

@@ -1,0 +1,471 @@
+\section{Successive returns on an arbitrarily late time scale}
+\label{sec:return-clock}
+
+When several directions nearly collapse, their recovery times
+can differ greatly. We compute those times from the angular
+displacement on the small block. The recovered directions can
+still rotate, but the remaining increase in their partial
+alignment bounds how much they can change the target seen by
+the other directions. This allows us to remove a whole group
+of simultaneous returns in one step.
+
+Work in fixed dimension and let $R\to\infty$ denote a time
+scale in this section. Suppose the positive targets $D$ converge
+to a matrix with minimum eigenvalue one of multiplicity at least
+$m$. The larger eigenvalues need not tend to one. Write $S_k(D)$
+for the sum of the $k$ largest eigenvalues of $D$, and $m_k$ for
+the partial alignment of Lemma~\ref{lem:partialalign}. Empty leading groups impose no conditions; take $S_0=0$. We allow the
+positive initial multiplier of the rotation to range over a
+compact subset of $(0,\infty)$. We order the predictor singular
+values decreasingly and the target values increasingly.
+
+\begin{theorem}[Recovery times from a small block]\label{thm:return-clock}
+Let $k=d-m$. Suppose that at each sufficiently small fixed
+$s>0$ the first $k$ singular values of $X(Rs)$ are bounded
+away from zero and $S_k(D)-m_k(Rs)\to0$. In paired frames for the
+remaining $m$ directions write $Y(t)$ for $t$ times the small
+predictor block, and $C(t)$ for the corresponding target block.
+Suppose $C(Rs)\to I$ and, for a fixed skew matrix $K$,
+\begin{equation}\label{eq:return-germ}
+ \limsup_{R\to\infty}|Y(Rs)+I-sK|\le C_0 s^2 .
+\end{equation}
+These assumptions include $m=d$ with no leading directions.
+Let $b_1,\ldots,b_m$ be the singular values of $K$, with
+multiplicities, and put $p_i=\pi/b_i$ with $\pi/0=\infty$.
+At each fixed $s>0$ different from all finite $p_i$,
+\begin{equation}\label{eq:return-staircase}
+ \|X(Rs)-D\|_F^2\ \longrightarrow\ \#\{i:p_i>s\}.
+\end{equation}
+In particular, eventually $q(T)\le\dim\ker K$. If $K$ is
+invertible, the first time to reach any fixed Frobenius error
+in $(0,1)$, divided by $R$, tends to $\pi/s_1(K)$.
+\end{theorem}
+
+\subsection{The cost of moving the small frames}
+
+On an interval with a gap after the first $k$ singular values
+in decreasing order, take separate horizontal left and right
+frames $U_c,V_c$ for the small spaces:
+$U_c^*\dot U_c=V_c^*\dot V_c=0$. Set $C=U_c^*D V_c$.
+The following estimate is independent of the gaps within the
+leading group.
+
+\begin{lemma}[Remaining alignment budget]\label{lem:return-budget}
+Suppose on an interval $[t_0,t_1]$ that
+$\sigma_k\ge 2\sigma_{k+1}$ and
+$\sigma_{k+1}/\sigma_d\le B$. Then
+\begin{equation}\label{eq:return-budget}
+ \int_{t_0}^{t_1}|\dot C|\,\dd t
+ \le C_B\,[m_k(t_1)-m_k(t_0)]\le C_B[S_k(D)-m_k(t_0)] .
+\end{equation}
+For $k=0$ the target is constant in the fixed frames.
+\end{lemma}
+\begin{proof}
+Compute instantaneously in singular frames and put $E=U^*D V$.
+For $i\le k<j$ set $a_{ij}=\Lmean(\sigma_i^2,\sigma_j^2)/\sigma_i$.
+For each fixed $i$, these numbers are comparable over $j>k$
+with ratio at most $B^2$, by the integral defining the mean.
+The two external frame velocities in the proof of
+Lemma~\ref{lem:gap-compression} have magnitude at most
+$C a_{ij}(|E_{ij}|+|E_{ji}|)$. Multiplying by the opposite
+mixed target blocks to differentiate $C$, and applying
+Cauchy--Schwarz separately for each $i$, gives
+\[
+ |\dot C|\le C_B\sum_{i\le k<j}a_{ij}(E_{ij}^2+E_{ji}^2)
+        \le C'_B\,\dot m_k .
+\]
+The last inequality is the pair formula in
+Lemma~\ref{lem:partialalign}; internal contributions are nonnegative.
+Internal basis changes used to compute this norm at one time do not
+enter the derivative in horizontal frames. Integration proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:return-clock}]
+We solve the small-block equation up to its first pole and
+then remove the whole group returning at that pole.
+
+\paragraph{Before the first return.}
+In horizontal frames the rescaled predictor $Z(s)=R U_c^*X(Rs)V_c$
+satisfies exactly
+\begin{equation}\label{eq:return-slow}
+ \frac{\dd Z}{\dd s}=\K_Z(C(Rs)-Z/R),\qquad Y(Rs)=sZ(s)
+\end{equation}
+in the same frames. On a compact interval with $Z,Z^{-1}$
+bounded and a separated leading group, the alignment deficit
+$S_k-m_k=o(1)$ makes $C$ constant up to $o(1)$ by
+Lemma~\ref{lem:return-budget}. It also bounds every leading
+pairing $l_i^*D r_i$ from below by
+\[
+ m_k-S_{k-1}(D)\ge \lambda_{\min}(D)-(S_k(D)-m_k).
+\]
+Indeed, after removing that pair the other $k-1$ contribute
+at most $S_{k-1}(D)$ by the singular-value trace inequality.
+By monotonicity of $m_k$ this lower bound persists. Thus
+$\dot\sigma_i=\sigma_i^2(l_i^*D r_i-\sigma_i)$ keeps the
+leading radii bounded away from zero. It also keeps a radius
+initially above $A/R$ above $A/R$ for fixed $A$ and large $R$.
+
+Here is the limiting initial condition at $s=0$. Start at a
+small fixed $s_0$ in the frames of the hypothesis, and transport
+them horizontally. The limiting equation for $Y=sZ$ is
+\[
+       \frac{\dd Y}{\dd\log s}=Y+\K_Y(I).
+\]
+It has an explicit solution $Y_K$ equal to $-I$ on $\ker K$,
+and on each plane where $K=bJ_2$, $b>0$, equal to
+\begin{equation}\label{eq:return-cot}
+             Y_K(s)=-bs\cot(bs)\,I_2+bs J_2 ,
+             \qquad 0<s<\pi/b .
+\end{equation}
+Indeed $Z$ is normal on the plane, so $\K_Z(I)=ZZ^*$,
+and the real part solves $x'=x^2+b^2$ with constant imaginary
+part $b$. On the kernel $Z=-I/s$.
+
+At $s_0$ the discrepancy from $Y_K$ is $O(s_0^2)+o(1)$.
+Near $-I$ the limiting field has derivative $H\mapsto-H^*$,
+so its Lipschitz constant is at most $3/2$ in a small ball.
+Up to a fixed small $s_*>s_0$ the discrepancy is therefore
+at most $C s_0^2(s_*/s_0)^{3/2}+o_{s_0}(1)$.
+Indeed while in this ball the small radii are comparable, the
+initial leading gap persists, and \eqref{eq:return-budget}
+makes the perturbation of the field $o_{s_0}(1)$ on this fixed
+interval. The bound closes the ball by continuation.
+After $s_*$ ordinary continuous dependence applies on every
+compact interval before the first pole: stop in a small tube
+of the invertible limiting solution and use the same gap and
+budget there. Sending first $R\to\infty$, then $s_0\downarrow0$,
+gives convergence up to a choice of frames. In particular at
+any fixed pre-pole time we may choose frames with both
+$sZ\to Y_K(s)$ and $C\to I$, by a diagonal choice of $s_0$.
+
+\paragraph{At a pole.}
+Suppose the next pole is $p$ and $j$ directions have this pole.
+Stop at $s_-=p-h$ with $h>0$ small and fixed. In the limit
+the $j$ corresponding singular values of $Z$ are
+$b/\sin(bs_-)=h^{-1}+O(h)$; their polar factors tend to the
+identity as $h\downarrow0$. All later blocks stay bounded and
+invertible. Including the escaping group in the leading block
+thus gives
+\[
+       S_{k+j}(D)-m_{k+j}(Rs_-)\le C h^2+o_h(1).
+\]
+Indeed $S_{k+j}(D)-S_k(D)\to j$, the returning directions
+have limiting pairing $-\cos(bs_-)$, and their singular
+subspace is separated from the later blocks.
+No split inside this group is used. If a smaller block remains,
+its frames at $s_-$ can be chosen by projecting the corresponding
+limiting frames, giving the restriction of \eqref{eq:return-cot}
+and target $I$ in the limit.
+
+Fix a compact interval ending strictly before the next distinct
+pole, or at any finite later time if there is none. For the
+remaining block, the limiting solution and its inverse are
+uniformly bounded there starting from $s_-$, independently of
+small $h$. The enlarged leading group stays above $1/(2hR)$
+by the scalar comparison. On a fixed tube about the remaining
+solution the gap thus persists for small $h$. By
+\eqref{eq:return-budget} the target varies by at most
+$C h^2+o_h(1)$ on that tube, with $C$ independent of $h$.
+Equation~\eqref{eq:return-slow} and Gronwall give the same
+error for the solution and close the tube. This step is omitted
+if there is no remaining block.
+
+The new leading pairings stay above $1-Ch^2-o_h(1)$. While a
+new radius is below $1/2$, its reciprocal decreases at speed at
+least $1/3$, starting below $2hR$. Thus by $s_-+6h$ the enlarged
+group is bounded away from zero. Taking first $R\to\infty$ and
+then $h\downarrow0$ restores the vanishing alignment deficit
+after the pole. Iterate over the finitely many distinct poles.
+
+\paragraph{Reading off the loss.}
+On a compact interval between poles let $i$ be the number of
+leading directions. The remaining predictor block is $O(R^{-1})$
+and its target tends to $I$ in the transported frames. Moreover
+the mixed target blocks tend to zero: by compactness, any limit
+of the leading frames attains $S_i$ and hence consists of matched
+top singular spaces, including at a tie. Indeed equality in
+$2l^*Dr\le l^*Dl+r^*Dr$ forces the left and right frames to
+agree, and equality of the trace with $S_i$ makes their space
+invariant under $D$.
+
+For the leading block, use dissipation rather than comparing
+individual singular values. Let $E_{aa}$ be the target in its
+paired singular frames and $\Sigma_a$ the leading diagonal
+block of singular values. On an interval $[s_0,s_1]$ as above
+the leading radii are bounded below by some $c>0$. Thus
+\[
+  \int_{s_0}^{s_1}\|\Sigma_a-E_{aa}\|_F^2\,\dd s
+    \le \frac{\Delta(Rs_0)-\Delta(Rs_1)}{c^2R}=O(R^{-1}),
+\]
+since every logarithmic mean in this block is at least $c^2$
+and $\Delta=\|X-D\|_F^2/2$ is bounded by the initial loss.
+The average of $2\Delta$ on every such interval therefore tends
+to $d-i$. Monotonicity, applied on both
+sides of each fixed non-pole time, proves \eqref{eq:return-staircase}.
+Once all nonzero frequencies have returned, the limiting squared error is
+$\dim\ker K$; losing more directions would cost at least
+$(\dim\ker K+1)\beta_1^2$ in normalized units. Loss monotonicity
+excludes this. For invertible $K$, times just before and just
+after the last pole bracket the hitting time, giving the claim.
+\end{proof}
+
+\subsection{Prescribing a partial recovery}
+
+A zero frequency in \eqref{eq:return-staircase} could indicate
+either permanent loss or recovery on a later scale. To force a
+prescribed kernel to remain lost, vary the rotation on that
+kernel and follow a whole disk of parameters until the other
+directions have returned. We write $M$ for the time scale $R$
+in the next lemma.
+
+\begin{lemma}[Prescribing the number of losses]
+\label{lem:weak-degree}
+Suppose the hypotheses of Theorem~\ref{thm:return-clock}
+hold uniformly on a small closed ball of skew matrices $N$
+of even size $q\ge2$, with $K=K_1\oplus N$ and $K_1$ fixed
+and invertible. Assume the data and the starting frames at
+each fixed small $s>0$ depend continuously on $N$. Then for
+all sufficiently large $M$ one can choose $N_M\to0$ so that
+exactly $q$ directions are lost.
+\end{lemma}
+
+\begin{proof}
+We follow the returns of $K_1$ on the entire parameter ball.
+Only continuity of the resulting small block is needed.
+
+\paragraph{A continuous disk after the last prescribed return.}
+Choose $s_f$ strictly after the last pole of $K_1$, and shrink
+the ball so that $s_f\|N\|_{\op}<\pi/2$. Only the poles of
+$K_1$ occur up to $s_f$. Uniformly on the disk, at $t_f=Ms_f$
+the leading $d-q$ radii are bounded below, their alignment
+deficit is $o(1)$ and the last $q$ directions admit continuous
+frames with
+\begin{equation}\label{eq:weak-disk}
+       C(t_f)=I+o(1),\quad
+       \sym Y(t_f)=-I+O(|N|^2)+o(1),\quad
+       \skw Y(t_f)=s_f N+o(1).
+\end{equation}
+The comparison in Theorem~\ref{thm:return-clock} is uniform
+here: the initial Lipschitz bound $3/2$ applies on the whole
+disk. At each cut the limiting
+remaining coordinate space is fixed on the disk and separated
+from the returning group. Project its basis into the two actual
+spaces and orthonormalize by the positive inverse square root,
+then transport horizontally. These are continuous operations
+also at internal ties. The pre-pole comparison and each cut
+can be made to arbitrary accuracy in succession, using a common
+diagonal choice of starting time and cut distances for the
+whole disk. Formula~\eqref{eq:return-cot} on the last block
+gives \eqref{eq:weak-disk}, including the sign of its skew part.
+
+\paragraph{A trapped point on the disk.}
+Continue in these horizontal frames. While $|Y+I|$ is small,
+the gap persists and the budget gives $C=I+o(1)$ uniformly
+for \emph{all} future times up to exit. In logarithmic time
+$v=\log(t/t_f)$, write $Y=-I+P+Z$ with $P$ symmetric and $Z$
+skew. The exact small equation gives
+\[
+         \partial_v(P+Z)=-P+Z+O((|P|+|Z|)^2)+o(1).
+\]
+Fix a small $a>0$ and take $|N|\le 2a/s_f$. Initially
+$|P|<a/2$, and on the parameter sphere $|Z|>a$.
+On the box $|P|,|Z|\le a$ the field points strictly inward
+at $|P|=a$ and strictly outward at $|Z|=a$. If every start
+inside left the box, send it to the direction of $Z$ at first
+exit, and every start already at $|Z|\ge a$ to its initial
+direction. Strict crossing makes this map continuous, including
+across the initial exit face. On the parameter sphere it is
+homotopic to the identity by \eqref{eq:weak-disk}. Such a map
+cannot extend to the ball (for one parameter use the intermediate
+value theorem). A trapped point therefore exists. Its last $q$
+radii are $O(1/t)$ and the others persist, giving exactly $q$
+losses. Sending $a$ slowly to zero proves the assertion.
+\end{proof}
+
+\subsection{Recoveries near the exact graph}
+
+Use the complementary angle bound of \eqref{eq:fixed-cluster}
+and the compact range of scales in Proposition~\ref{prop:fixed-graph}.
+Allow $m=d$ with no complementary block and $\mathcal Z=0$.
+In original units set
+\[
+  \omega=\beta_d-\beta_1,\qquad
+  E=\Gamma-\mathcal Z(D,Q_+),\qquad \epsilon=\|E\|_F .
+\]
+We evaluate the graph in these units. For the evolution divide
+$X,D$ by $M=\beta_d$ and multiply time by $M^2$, so the normalized
+target satisfies $\|D-I\|_{\op}=\delta=\omega/M$.
+
+\begin{theorem}[Recovery times from an angular displacement]
+\label{thm:return-subcritical}
+Suppose $M\to a>0$, $R\to\infty$,
+$\delta^2\log R\to0$ and $RE\to J$. Then the hypotheses of
+Theorem~\ref{thm:return-clock} hold with
+\[
+                     K=-c_a^0 J,\qquad c_a^0=\frac1{1+a}.
+\]
+In particular, eventually $q(T)\le\dim\ker J$. For invertible
+$J$ and fixed original error tolerance $0<e<a$, the first
+hitting time divided by $R$ tends in original units to
+$\pi(1+a)/(a^2s_1(J))$.
+\end{theorem}
+
+\begin{proof}
+Use the midpoint coordinates of Section~\ref{sec:recentered}.
+Pass to a subsequence on which the complementary rotations
+converge. At a fixed late time $t_0$ choose smooth entry frames
+agreeing with the block bases on the scalar trajectory and
+transport them horizontally thereafter. Since $\zeta$ vanishes
+on the graph, integration of its angular derivative from
+$\mathcal Z$ to $\Gamma$ gives
+\begin{equation}\label{eq:relative-entry}
+ \lim_{R\to\infty} (R/t_0)\zeta(t_0)
+       =-\sigma(t_0)\exp\left(\int_0^{t_0}\sigma(v)\,\dd v\right)J
+       =-\frac{1+\sigma(t_0)}{1+a}J .
+\end{equation}
+Indeed the derivative is the scalar variation in the proof
+of Proposition~\ref{prop:fixed-graph}, where the reversed
+radius satisfies $\dot\sigma=-\sigma^2(1+\sigma)$,
+$\sigma(0)=1/a$. In particular the coefficient tends to
+$-c_a^0$ as $t_0\to\infty$.
+
+Up to $t=Rs$ for small fixed $s$, assume
+$|\zeta(t)|\le C_1 t/R$ with $C_1>2(1+c_a^0|J|)$ and stop
+at the first violation or exit from the entry box. Throughout
+this interval,
+\[
+ \int A^2\,\dd u+\sup A+|P(t_0)|\le e_0,\qquad
+ \lim_{t_0\to\infty}\limsup_{R\to\infty}e_0=0 .
+\]
+To see this, the small radii are at most $2/t$, so the loss
+is at least $m(1-\delta-2/t_0)^2/2$. The limiting entry loss
+tends to $m/2$. Hence \eqref{eq:pdiss} controls the integral
+of $|b|^2+|w|^2$. Multiplying the retained skew estimate in
+\eqref{eq:pz} by $|a_{\rm sk}|/L$ and integrating controls the
+remaining term since $L$ increases. The supremum estimate
+follows from $|b|\le C\delta$ and the stable inequalities
+\eqref{eq:pw}--\eqref{eq:pz}. When $m=d$ these variables are
+absent and $A=0$.
+The retained symmetric error also tends uniformly to zero in
+these limits: in \eqref{eq:pairp} the perturbation at $p=0$
+after division by $L$ is $O(\delta+A)$, and the derivative in
+$p$ is strictly dissipative. From \eqref{eq:return-symmetric},
+\[
+        \sup|P|+\int h|P|\,\dd u\le C(e_0+t_0^{-1}+C_1^2s^2).
+\]
+Thus \eqref{eq:return-rate-bound} bounds the change of
+$(R/t)\zeta(t)$ by
+$C_{C_1}(e_0+t_0^{-1}+\delta^2\log R+s)$.
+This closes the bootstrap and keeps the trajectory inside the
+entry box. Since $|\psi_t|\le C A^2$, at $Rs$ the small block
+is $-I-c_a^0sJ+O(s^2)$ in the successive limits. The frames
+can be selected by a diagonal choice of $t_0$ for each fixed $s$;
+their target block tends to the identity and the retained block
+is aligned. This is \eqref{eq:return-germ}.
+The comparison is uniform for $RE$ in compact sets, with
+$J$ replaced by $RE$. Finally the time factor $a^{-2}$
+undoes the normalization.
+\end{proof}
+
+\paragraph{Consequences at the displacement scale.}
+For a nonzero displacement choose $R=1/\epsilon$. The condition
+on the spread then becomes
+\begin{equation}\label{eq:recentered-scales}
+       \epsilon\downarrow0,\qquad
+       \omega^2\log(\e/\epsilon)\longrightarrow0 .
+\end{equation}
+It allows every power $\epsilon=\omega^p$ with $p>0$, and even
+$\epsilon=\exp(-1/\omega)$. Under \eqref{eq:recentered-scales}
+loss of at least $q>0$ directions requires
+\begin{equation}\label{eq:recentered-test}
+                       s_q(E)=o(\epsilon).
+\end{equation}
+Otherwise take a subsequence on which $M$ and $E/\epsilon$
+converge and the limiting matrix has nullity less than $q$.
+
+\begin{corollary}[Sampling around the true exceptional angle]
+\label{cor:recentered-density}
+For any spectra and radii satisfying \eqref{eq:recentered-scales},
+sample $\Gamma$ uniformly in the Frobenius ball of radius
+$\epsilon$ centered at $\mathcal Z(D,Q_+)$. The probability of
+failure tends to zero. The same holds on the boundary sphere.
+\end{corollary}
+\begin{proof}
+Use one draw $J$ from the unit ball or sphere for the entire
+sequence, putting $\Gamma=\mathcal Z+\epsilon J$. Almost surely
+$J$ is invertible, since the determinant on even skew matrices
+is a nonzero homogeneous polynomial. For this draw the actual
+distance $\epsilon\|J\|_F$ still satisfies
+\eqref{eq:recentered-scales}. Apply Theorem~\ref{thm:return-subcritical}
+and dominated convergence.
+\end{proof}
+
+\begin{corollary}[The limiting cone for each number of losses]
+\label{cor:recentered-cone}
+Fix a sequence of positive factors, complementary rotations
+and scales $r\downarrow0$ with $\omega^2\log(1/r)\to0$ under
+the preceding compactness and angle bounds. For each even
+$2\le q\le m$, the finite limits of $(\Gamma-\mathcal Z)/r$
+along starts losing exactly $q$ directions are precisely the
+skew matrices of nullity at least $q$.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:return-subcritical}
+with $R=1/r$. Conversely suppose $J$ has nullity $q<m$.
+Along a subsequence with $M\to a$, keep the block of $J$ on
+$(\ker J)^\perp$ fixed and vary its kernel block by $-N/c_a^0$.
+The preceding uniform comparison gives the disk in
+Lemma~\ref{lem:weak-degree}, which realizes exactly $q$ losses
+with $N\to0$. This works on the prescribed sequence: otherwise
+one could extract a subsequence on which the distance to the
+required set stays bounded below and $M$ converges. For
+$q=m$ take the graph itself. Approximate higher nullities by
+nullity $q$ and use a diagonal sequence.
+\end{proof}
+
+\subsection{An application near symmetric initial rotations}
+
+When $Q_+=I$, all $m$ reversed directions are lost. We can
+approach this obstruction while the spectral spread also vanishes.
+
+\begin{corollary}[A vanishing complementary rotation]
+\label{cor:recentered-rotation}
+Let $K$ be skew on $W^\perp$ with $\operatorname{rank} K\ge m$.
+Fix $a>0$, a real diagonal $S$ with largest multiplicity $l$,
+and draw $V$ once from Haar measure. Put
+\[
+ U_\xi^*=(-I)_W\oplus\exp(\xi K),\qquad
+ D_\tau=aI+\tau VSV^* .
+\]
+Almost surely along every sequence $\tau,\xi\downarrow0$ with
+$\tau^2\log(1/\xi)\to0$, eventually
+\[
+ q(U_\xi D_\tau)=2\left\lceil (m+l-d)_+/2\right\rceil .
+\]
+In particular, for simple $S$, the choice
+$\xi=\exp(-1/\tau)$ suffices for eventual learning.
+\end{corollary}
+\begin{proof}
+Put $B=VSV^*$ and $L=B_{W,W^\perp}$. By \eqref{eq:fixed-jet}
+the coefficient $c_a$ is differentiable at zero: in the
+four-axis example of Lemma~\ref{lem:opening-coefficient} it is,
+up to sign, an entry of a second derivative of the graph.
+The lower bound used in Theorem~\ref{thm:fixed-shift} gives
+$c_a'(0)>0$. Taylor expansion in $\tau$ with the remainder
+differentiated once in $\xi$, using vanishing at $\xi=0$, gives
+\[
+ -\mathcal Z(D_\tau,\exp(\xi K))
+   =\tau^2\xi\big(c_a'(0)LKL^*+O(\tau+\xi)\big).
+\]
+Let $k=2\lfloor\min(m,d-l)/2\rfloor$. Almost surely
+$\operatorname{rank}(LKL^*)=k$: the upper bound follows by
+subtracting the most repeated eigenvalue from $S$, and the
+matched pairs in the proof of Corollary~\ref{cor:opening-spectrum}
+give a nonzero $k$-minor using $k/2$ rotation planes of $K$.
+For $k>0$ the distance to the graph is therefore comparable to
+$\tau^2\xi$ and satisfies \eqref{eq:recentered-scales}.
+Equation~\eqref{eq:recentered-test} gives $q\le m-k$, also true for $k=0$
+by Proposition~\ref{prop:fixed-graph}. The intersection of $W$
+with the most repeated eigenspace and parity give $q\ge m-k$.
+The full-measure rank condition is independent of both scales.
+\end{proof}

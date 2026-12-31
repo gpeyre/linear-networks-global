@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\e}{\mathrm e}
+\title{What the inverse predictor remembers\\[3pt]
+\large A logarithmic barrier and the random-target conjecture}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\begin{abstract}
+A failed predictor forgets part of its target. Its inverse, divided by
+training time, recovers exactly the missing part. We give a global
+estimate behind this observation: the reconstruction error has bounded
+squared integral in logarithmic time, uniformly even at singular-value
+ties. This yields a short classification for simple spectra and a bound
+on the number of changes between candidate limits. The possible limits
+are branches of an explicit logarithmic barrier. Except for exact fitting,
+every admissible branch is a strict saddle. We relate the outstanding
+probability question to cancellation at crossings of these branches and
+explain why the ordinary strict-saddle argument does not settle it.
+\end{abstract}
+
+\section{Reconstructing the target}
+
+For a real matrix $T\in\GL^+(d)$ we study
+\begin{equation}\label{flow}
+ \dot P=\K_P(T-P),\qquad P_0=I,\qquad
+ \K_P(Z)=\int_0^1 (PP^\top)^{1-s} Z(P^\top P)^s\,\dd s.
+\end{equation}
+This is the predictor equation for squared-error training of a linear
+neural ODE from zero. The derivation is recalled in the
+\href{rank-one-work.pdf}{note on rank-one perturbations}. We use
+Frobenius pairings and norms unless indicated otherwise.
+The conjecture is that $P_t\to T$ for Lebesgue-almost every $T$
+of positive determinant. Our question here is what one can recover
+\emph{without} knowing that the predictor succeeds.
+
+\begin{theorem}[Uniform reconstruction]\label{reconstruction}
+Put $Y_t=P_t-t^{-1}P_t^{-\top}$ and $R_t=T-Y_t$. Then
+\begin{equation}\label{budget}
+ R_t\longrightarrow0,\qquad
+ \int_1^\infty \norm{R_t}_F^2\,\frac{\dd t}{t}
+   +\TV_{[1,\infty)}\!\left(\norm{R_t}_F^2\right)\le C(d,M)
+ \quad\text{if }\norm T_{\rm op}\le M .
+\end{equation}
+Neither a lower bound on the singular values nor their separation is
+needed. For every fixed $T$ one also has
+$\int_1^\infty\norm{R_t}_F\,\dd t/t<\infty$.
+\end{theorem}
+
+Pointwise reconstruction also follows from the collapse profiles in
+the \href{zero-init.pdf}{longer analysis}. Here we prove it directly,
+with a uniform integral estimate. The error need not be uniformly small
+at a given late time. For example, when a singular value of $P_t$ equals
+$t^{-1/2}$, $Y_t$ is singular and $\norm{R_t}_F\ge\sigma_{\min}(T)$.
+
+\subsection{The angular and scalar estimates}
+
+Write $P=U\diag(p_i)V^\top$ with $p_1\ge\cdots\ge p_d>0$,
+$B=U^\top T V$, $c_i=B_{ii}$ and $r_i=1/p_i$.
+The two parts of the error admit the exact decomposition
+\begin{equation}\label{split}
+ \norm{R_t}_F^2
+  = \underbrace{\norm T_F^2-\sum_i c_i^2}_{\norm{\off B}_F^2}
+   +\sum_i\left(\frac{r_i(t)}t-r_i'(t)\right)^2 .
+\end{equation}
+Indeed, $\dot p_i=p_i^2(c_i-p_i)$ and $r_i'=p_i-c_i$ at
+differentiability times. These equations bound $p_i$ above by
+$\max(1,M)$ and $r_i$ above by $1+C_Mt$. In particular the solution
+exists globally and stays invertible at finite times.
+
+\begin{lemma}[Variation of the diagonal]\label{diag}
+With the right-hand choice of singular frames at crossings, the
+functions $c_i$, $p_i$ and $r_i'=p_i-c_i$ have bounded total variation
+on $[0,\infty)$, uniformly for $\norm T_{\rm op}\le M$. Moreover
+\begin{equation}\label{angular}
+ \int_1^\infty \norm{\off B}_F^2\,\frac{\dd t}t\le C(d,M).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the partial alignment argument from the longer note.
+Put $m_k=\sum_{i\le k}c_i$, $m_0=0$ and $A=\sum_{k=1}^d m_k$.
+Each $m_k$ is nondecreasing. To see this, write
+$L(a,b)=\int_0^1a^{1-s}b^s\,\dd s$. For $p_i>p_j$, solving the two
+off-diagonal equations from the differentiated SVD gives the contribution
+of $j$ to $\dot c_i$:
+\[
+ \frac{L(p_i^2,p_j^2)}2
+ \left(\frac{(B_{ji}+B_{ij})^2}{p_i-p_j}
+             +\frac{(B_{ji}-B_{ij})^2}{p_i+p_j}\right).
+\]
+For $\dot c_j$ only the first sign changes. Thus partial sums keep
+nonnegative terms, and each pair is separated by at least one cut.
+At persistent ties the symmetric off-diagonal part vanishes and
+the difference term is unchanged. At isolated crossings the
+right-hand ordering selects the largest derivatives of $p_i$ first
+within each tie, hence maximizes the partial sums of $c_i$. Jumps
+are upwards. These calculations can be made on locally analytic
+singular branches: diagonalize $P^\top P$ in one time variable and
+recover left vectors by $Pv_i/p_i$. At a tie, the symmetric part
+of the compressed $B$ has diagonal entries $p_i+\dot p_i/p_i^2$
+in these branches and zero off-diagonal entries.
+
+Since $L(p_i^2,p_j^2)\ge p_i p_j$, it follows almost everywhere that
+\begin{equation}\label{a}
+ \dot A\ge \tfrac12 p_d\norm{\off B}_F^2
+        \ge \frac{c_M}{1+t}\norm{\off B}_F^2 .
+\end{equation}
+This proves \eqref{angular}. The variation of $c_i=m_i-m_{i-1}$ is
+bounded by the variations of its two bounded monotone terms.
+The scalar dynamics give
+$\partial_t|p_i-c_i|\le-|\dot p_i|+|\dot c_i|$
+between crossings, and jumps of the left-hand quantity cost at most
+the jumps of $c_i$ in absolute value. Integrating gives the other
+variation bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{reconstruction}: uniform bound and limit]
+For $v=r_i'$ and $r_i(0)=1$, integration by parts in the sense of
+bounded variation gives
+\[
+ e_i(t):=\frac{r_i(t)}t-v(t)
+ =\frac1t-\frac1t\int_{(0,t]}s\,\dd v(s).
+\]
+Consequently $\int_1^\infty |e_i(t)|\,\dd t/t\le1+\TV(v)$
+by Fubini, since $s\int_{\max(1,s)}^\infty \dd t/t^2\le1$.
+Also $(r_i/t)'=-e_i/t$, so $e_i$ has uniformly bounded variation
+on $[1,\infty)$. All these functions are uniformly bounded there.
+Apply \eqref{split} and Lemma~\ref{diag}: the squared error has finite
+variation and finite integral in logarithmic time. Its limit must be
+zero. At crossings use the right-hand values in \eqref{split}; the
+left side is continuous.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{reconstruction}: absolute integrability]
+Write $b=\norm{\off B}_F$. By \eqref{split}, $b\to0$, and $c_i$
+converges by bounded variation. Its limit $\gamma_i$ is a signed singular
+value of $T$, since $B$ approaches $\diag(\gamma_i)$. For all sufficiently
+late times
+\begin{equation}\label{quad}
+  |c_i-\gamma_i|\le C_T b^2 .
+\end{equation}
+Indeed, for $G=BB^\top$ one has
+$G_{ii}=c_i^2+O(b^2)$ and $\norm{(G-G_{ii}I)e_i}\le C_T b$.
+The spectral projection of $e_i$ onto all eigenvalues different from
+$\gamma_i^2$ therefore has norm $O_T(b)$, by the fixed gap to those
+distinct eigenvalues. Expanding the Rayleigh quotient gives
+$|G_{ii}-\gamma_i^2|\le C_T b^2$. This works at ties as well;
+$\gamma_i\ne0$ gives \eqref{quad}.
+
+In particular $0\le A_\infty-A\le C_T b^2$. By \eqref{a},
+$b/t\le C_T\dot A/\sqrt{A_\infty-A}$ whenever the denominator is
+positive, at almost every sufficiently late time. The right side
+is integrable by monotonicity, allowing upward jumps. After equality
+$A=A_\infty$, \eqref{a} gives $b=0$ almost everywhere.
+Now use \eqref{split} and the absolute integrability of $e_i$.
+\end{proof}
+
+\subsection{Which part of the target does training learn?}
+
+Let $T=U_*\diag(\beta_i)V_*^\top$ with $\beta_1>\cdots>\beta_d>0$.
+Here and below $\Pi_J$ denotes the right singular projector on the
+indices in $J$.
+
+\begin{corollary}[The two complementary predictors]\label{limits}
+For simple singular values there is an even set $J$ (possibly empty)
+such that
+\begin{equation}\label{predictions}
+   P_t\longrightarrow T(I-\Pi_J),\qquad
+   -t^{-1}P_t^{-\top}\longrightarrow T\Pi_J .
+\end{equation}
+For $j\in J$ the corresponding vanishing singular value is
+$(1+o(1))/(t\beta_j)$. For a nonsimple spectrum the same statement
+holds along subsequences with a commuting projector, without claiming
+uniqueness of that projector from this argument.
+\end{corollary}
+\begin{proof}
+Put $y_i=p_i-1/(tp_i)$. The function $p\mapsto p-1/(tp)$ is
+strictly increasing, so $y_1\ge\cdots\ge y_d$.
+By \eqref{split}, $y_i\to\gamma_i$ and $U^\top T V\to\diag(\gamma_i)$.
+These limits are a signed permutation of the target singular values,
+with an even number of minus signs by the positive determinant.
+Invert the scalar equation:
+\[
+    p_i=\frac{y_i+\sqrt{y_i^2+4/t}}2 .
+\]
+Positive limits are retained; negative limits give the stated inverse
+scale. Along any convergent subsequence of frames the right columns
+are eigenvectors of $T^\top T$ with eigenvalues $\gamma_i^2$.
+Thus for a simple spectrum the projector on the negative indices
+is independent of the subsequence. Theorem~\ref{reconstruction}
+gives the second limit.
+\end{proof}
+
+\paragraph{A bound on changes of candidate limit.}
+Let $\mathcal B$ be a compact subset of simple positive-determinant
+targets, and let $g>0$ be a common lower bound for their least singular
+value and all consecutive gaps. At a time with
+$\norm{R_t}_F\le g/8$, the absolute values $|y_i|$ match the
+$\beta_j$ uniquely to within $g/8$ by singular value perturbation.
+The signs thus give a candidate set $J$. On any increasing list
+of such times, the number of changes of $J$ is bounded independently
+of the target in $\mathcal B$. Indeed, if the intervening error
+stayed below $g/3$, continuity would preserve the matching and signs.
+Each change therefore costs at least
+$(g/3)^2-(g/8)^2$ of the variation in \eqref{budget}.
+This does not bound the time of the last change.
+
+\section{An explicit family of saddles}
+
+The inverse term is the gradient of a logarithmic barrier. This
+identifies the alternatives in \eqref{predictions} with stationary
+points of an ordinary finite-dimensional function. Define
+\[
+  F_\lambda(X;T)=\tfrac12\norm{X-T}_F^2-\lambda\log\det X,
+  \qquad X\in\GL^+(d),\quad\lambda>0.
+\]
+Then $R_t=-\nabla_X F_{1/t}(P_t;T)$. Since $\K_P(P^{-\top})=P$,
+the actual training equation reads
+$\dot P_t=-\K_{P_t}\nabla F_{1/t}(P_t;T)-P_t/t$.
+Rescaling $W=tP_t$ and $\tau=\log t$ absorbs the extra drift:
+\begin{equation}\label{scale}
+ \frac{\dd W}{\dd\tau}
+   =-\K_W\nabla_W\left(\tfrac12\e^{-\tau}\norm W_F^2
+                         -\ip TW-\log\det W\right).
+\end{equation}
+Indeed $\K_{tP}=t^2\K_P$. The critical points of this time-dependent
+potential at fixed $t$ are exactly $t$ times those of $F_{1/t}$.
+
+\begin{proposition}[Branches and their exact Morse indices]\label{index}
+For a simple spectrum and any $\lambda>0$, $F_\lambda$ has exactly
+$2^{d-1}$ critical points, indexed by even sets $J$. In the target bases
+they are diagonal with entries
+\[
+ x_i=\frac{\beta_i+\sqrt{\beta_i^2+4\lambda}}2\quad(i\notin J),
+ \qquad
+ x_i=\frac{\beta_i-\sqrt{\beta_i^2+4\lambda}}2\quad(i\in J).
+\]
+The Hessian is nonsingular and the number of negative eigenvalues is
+\begin{equation}\label{morse}
+ k(J)=\binom{|J|}{2}
+     +\#\{(i,j):i\notin J,\ j\in J,\ \beta_i<\beta_j\}.
+\end{equation}
+Thus only the branch with $J=\varnothing$ is a local minimum.
+\end{proposition}
+\begin{proof}
+The equation $X-\lambda X^{-\top}=T$ puts $X$ and $T$ in the same
+singular bases up to signs, since $T$ has distinct nonzero singular
+values. Solve $x_i-\lambda/x_i=\beta_i$ and impose $\det X>0$.
+The Hessian sends $Z$ to $Z+\lambda X^{-\top}Z^\top X^{-\top}$.
+In the target bases its diagonal eigenvalues are $1+\lambda/x_i^2$,
+and on each off-diagonal pair they are $1\pm\lambda/(x_i x_j)$.
+There is one negative eigenvalue precisely when $|x_i x_j|<\lambda$.
+This holds for two negative roots and never for two positive ones.
+The magnitude of a negative root is $\lambda$ divided by the positive
+root of the same coordinate, giving exactly the mixed pairs in
+\eqref{morse}. Equality is impossible.
+\end{proof}
+
+\paragraph{What a strict-saddle theorem would have to prove.}
+The index in \eqref{morse} agrees with the number of unstable
+coordinates found by the dynamical analysis in the longer note.
+Here it follows from a two-by-two Hessian calculation. At any fixed
+$\lambda$ the barrier is a different optimization problem.
+In \eqref{scale} the coefficient changes, and for each target the
+initial predictor is prescribed. A zero-volume stable set in the
+space of predictors can contain the prescribed point for a positive
+volume of targets. The missing step concerns the dependence on the
+target, even though all limiting branches are now explicit.
+
+\section{Two tests of how a branch is selected}
+
+\subsection{The spectrum of the full response}
+
+The barrier calculation suggests looking at the target Jacobian
+$J_t=D_T P_t$, a real $d^2$ by $d^2$ matrix. It need not be symmetric.
+Counting only its determinant sign would overlook an even number
+of unstable directions. The small eigenvalues give a more specific
+test, which works regardless of the parity of the index.
+
+\begin{proposition}[A necessary spectral signature]\label{jac}
+Suppose an open set of simple targets fails with the same discarded
+indices $J$. At each target in this open set, for all sufficiently late
+times, $J_t$ has exactly $k(J)$ eigenvalues in the open left half-plane,
+counted with algebraic multiplicity. Exactly $|J|^2$ eigenvalues tend
+to zero; multiplied by $t$, their limiting multiset is
+\begin{equation}\label{signature}
+ \left\{\frac1{\beta_i^2}:i\in J\right\}
+ \ \cup\
+ \left\{\frac1{\beta_i\beta_j},-\frac1{\beta_i\beta_j}:
+                                 i<j,\ i,j\in J\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here we use one input beyond the preceding sections. The
+\emph{Target-response dichotomy} in
+\href{research-notes.pdf}{the extended notes} gives, on an open fixed split,
+\begin{equation}\label{jet}
+ J_t=D_T\big[T(I-\Pi_J)-t^{-1}T^{-\top}\Pi_J\big]+o(t^{-1})
+\end{equation}
+in operator norm. Indeed the trapping equations vanish identically on
+this open set, so every target direction is tangent. Differentiating
+a pointwise asymptotic without this input would be unjustified.
+
+Set $f_i=\beta_i$ on retained axes and $f_i=-1/(t\beta_i)$ on lost
+ones. In the fixed target bases the leading operator in \eqref{jet}
+is symmetric. Its eigenvalues on diagonal entries are $f_i'(\beta_i)$.
+On the symmetric and skew parts of an off-diagonal pair they are
+respectively
+\[
+  \frac{f_i-f_j}{\beta_i-\beta_j},\qquad
+  \frac{f_i+f_j}{\beta_i+\beta_j}.
+\]
+To see this, vary the two singular frames by opposite infinitesimal
+rotations to produce symmetric entries and by equal infinitesimal
+rotations to produce skew entries, acting on the matrix from left
+and right. On two lost axes the displayed quotients are exactly
+$\pm 1/(t\beta_i\beta_j)$. On a mixed pair the skew quotient has
+positive limit and the symmetric quotient has negative limit precisely
+when the retained singular value is smaller. On two retained axes
+both equal one.
+
+Each cluster of the symmetric leading operator therefore stays at
+distance at least $c_T/t$ from the imaginary axis. An $o(1/t)$
+perturbation preserves these counts: on circles separating the distinct
+scaled limits the resolvent of the leading operator is $O_T(t)$,
+so the straight-line perturbation cannot cross the circles.
+This proves \eqref{signature} and the index assertion.
+\end{proof}
+
+\begin{corollary}[A test at the scale $1/t$]\label{spectral-test}
+The conjecture is equivalent to the following property on a dense
+set of simple positive-determinant targets:
+\[
+ \limsup_{t\to\infty}
+ \min_{i<j}\operatorname{dist}
+ \left(-\frac1{\beta_i\beta_j},\,\operatorname{spec}(tJ_t)\right)>0 .
+\]
+\end{corollary}
+\begin{proof}
+Every learned target satisfies $J_t\to I$ (the identity operator).
+Indeed $P_t\to T$ exponentially, and differentiating \eqref{flow}
+gives $\dot J_t=\K_{P_t}(I-J_t)+(D\K_{P_t}[J_t])(T-P_t)$.
+Uniform coercivity on the tail absorbs the exponentially small linear
+perturbation and gives the claim. Conversely, by the \emph{Null or
+nonempty interior} result in the longer note, failure of the conjecture
+would give an open fixed split. Such a split misses at least two axes,
+contradicting density by Proposition~\ref{jac}.
+\end{proof}
+
+\paragraph{A numerical check against pointwise positivity.}
+The time scale and the order of quantifiers matter. For example, take
+\[
+ T=\begin{pmatrix}-.50846064&.14780469\\
+                    .21452595&-.28697381\end{pmatrix}.
+\]
+This planar target is learned: it has positive determinant and is
+nonsymmetric. Integrating the variational equation above gives the
+following values (rounded; see \href{inverse_response.py}{\texttt{inverse\_response.py}}).
+\[
+ \begin{array}{c|rrrrr}
+ t&150&180&200&240&600\\\hline
+ \det J_t &0.03091&-0.41121&-0.38671&0.02834&3.11402
+ \end{array}
+\]
+The two singular directions recover at different times. This diagnostic
+suggests that the finite-time target map can reverse orientation
+during recovery. No proof uses the numerical signs.
+
+\subsection{Signed crossings on a rotation path}
+
+There is a second test that needs no target derivatives of asymptotic
+expansions. Fix a positive diagonal $D$ with simple entries and
+$A^\top=-A$. In fixed target bases let $X_t(r)$ solve \eqref{flow}
+with target $D$ and initial matrix $\exp(rA)$, $0\le r\le1$.
+This is equivalent by left rotation to starting at $I$ and varying
+the target along $\exp(-rA)D$. Write
+\[
+  Z_t(r)=X_t(r)-t^{-1}X_t(r)^{-\top},
+  \qquad
+  b_t(r)=\#\{i:p_i(X_t(r))<t^{-1/2}\}.
+\]
+As $t\to\infty$ the count at each endpoint stabilizes. At $r=0$
+it is zero; at $r=1$ it is the number of lost axes $q$. For each
+sufficiently large fixed $t$, the crossings
+$\det Z_t(r)=0$ are finite: analyticity in $r$ and the nonzero endpoint
+values suffice. Give each crossing its jump in $b_t$ from left to right,
+including zero for a contact without a change. Then
+\begin{equation}\label{flux}
+ \sum_{0<r<1:\ \det Z_t(r)=0}
+    \big(b_t(r+)-b_t(r-)\big)=q .
+\end{equation}
+The determinant sign alone sees only the parity, always even.
+In particular, an open failure region would force an excess of at
+least two downward singular-value crossings on every such path
+ending in the region, at every sufficiently late time for each path.
+
+\paragraph{The crossings occupy little space.}
+Put $m=\sigma_{\min}(D)>0$ and let
+$V_t=\{r:\norm{Z_t(r)-D}_F\ge m/2\}$. This set contains a neighborhood
+of every crossing. Nevertheless \eqref{budget} and Fubini give
+\begin{equation}\label{thin}
+  \int_1^\infty |V_t|\,\frac{\dd t}t\le 4C(d,\norm D_{\rm op})/m^2 .
+\end{equation}
+One can also avoid counting roots at all. The fundamental theorem of
+calculus applied to $F_{1/t}(X_t(r);D)$ gives
+\[
+ \int_0^1\ip{Z_t(r)-D}{\partial_r X_t(r)}\,\dd r
+ \ \longrightarrow\ \frac12\sum_{j\in J}\beta_j^2,
+\]
+where $J$ is the split at $r=1$. Indeed the logarithmic terms at both
+endpoints are $O(\log(2+t)/t)$ by the reciprocal bounds. This identity
+compares a vanishing residual with a potentially large derivative.
+
+\paragraph{A one-dimensional cancellation problem.}
+It would suffice to pair the crossings with opposite jumps along a
+sequence of arbitrarily late times, for almost every simple $D$ and
+almost every endpoint rotation. For example one can take $A$ to be
+the principal skew logarithm of a Haar rotation outside the null set
+with eigenvalue $-1$. The equivalence with the target formulation
+follows by the SVD change of variables, or by averaging over left
+rotations. The observation \eqref{thin} alone does not achieve the
+pairing. A narrow interval can carry two jumps of the same sign.
+More precisely, if $q>0$ the displayed work identity and
+Cauchy--Schwarz give, for all sufficiently large $L$,
+\begin{equation}\label{stretch}
+ \int_L^{2L}\!\int_0^1
+       \norm{\partial_r X_{\e^u}(r)}_F^2\,\dd r\,\dd u
+ \ \ge\
+ \frac{c_D L^2}{
+  \displaystyle\int_L^{2L}\!\int_0^1
+       \norm{Z_{\e^u}(r)-D}_F^2\,\dd r\,\dd u}.
+\end{equation}
+The denominator tends to zero by \eqref{budget}. Thus failure forces
+more than quadratic growth in the logarithmic window length of this
+integrated sensitivity. Controlling it in absolute value may be too
+strong, since even thin excursions that return to the same branch
+can have large derivatives. The signed count \eqref{flux} discards
+such excursions exactly.
+\end{document}

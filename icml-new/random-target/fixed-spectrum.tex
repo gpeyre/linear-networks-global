@@ -1,0 +1,387 @@
+\section{Fixed singular values and fixed rotation angles}
+\label{sec:fixed-axes}
+
+The order of the quantifiers matters in
+Corollary~\ref{cor:opening-spectrum}. A noise threshold depending
+on the axes could leave a small exceptional set of positive measure
+at \emph{every} nonzero spread. We now fix the spread before drawing
+the axes. The result is sharp when only one plane is close to a
+half-turn. It allows all other angles to be prescribed, including
+angles arbitrarily close to zero.
+
+\begin{theorem}[One nearly reversed plane, random singular axes]
+\label{thm:fixed-axes}
+Fix $d\ge4$, $0<a_-<a_+<\infty$ and $\gamma>0$. There is an
+$\omega_0>0$ with the following property. Prescribe
+\[
+ U\in\SO(d),\qquad s_4(I+U)\ge\gamma,\qquad
+ a_-\le\beta_1\le\cdots\le\beta_d\le a_+,\qquad
+ \beta_d-\beta_1<\omega_0 .
+\]
+Draw $V$ from Haar measure on $\SO(d)$ and set
+$T=UV\diag(\beta_i)V^*$. Then $T$ is learned almost surely
+unless both of the following hold:
+\begin{enumerate}
+\item $-1$ is an eigenvalue of $U$;
+\item $U=U^*$ or some singular value has multiplicity at least $d-1$.
+\end{enumerate}
+In the exceptional cases exactly two directions are lost for
+\emph{every} $V$.
+\end{theorem}
+
+For example, fix $U^*=(-I_2)\oplus\exp(\theta J_2)$ in dimension
+four. A spectrum with two close but distinct double eigenvalues
+suffices for almost-sure learning, uniformly for $0<\theta\le\pi/2$.
+A triple eigenvalue forces failure. Theorem~\ref{thm:tube}
+cannot distinguish these cases: the entire conjugacy class with
+the prescribed angles has ambient Haar measure zero.
+
+The proof has two parts. We first solve exactly for the initial
+rotation that loses a whole cluster. We then vary the singular axes
+on this graph. Both arguments work for any even cluster size $m$.
+For $m=2$, losing the whole cluster is the only possible failure.
+
+\subsection{Solving for the exceptional angle}
+
+Use the polar frame of Section~\ref{sec:quadratic-opening} and write
+\begin{equation}\label{eq:fixed-cluster}
+ Q_0=U^*=(-\exp\Gamma)_W\oplus Q_+,\qquad
+ \Gamma^*=-\Gamma,\quad \dim W=m,\quad s_1(I+Q_+)\ge\gamma .
+\end{equation}
+Here $2\le m<d$ is even. The block $W$ is fixed in these coordinates.
+All smoothness statements on the indicated compact parameter sets
+mean smoothness on a neighborhood.
+
+\begin{proposition}[Exact graph for loss of the whole cluster]
+\label{prop:fixed-graph}
+For any prescribed finite integer $k\ge2$, take $\|\Gamma\|$ and
+$\|D-aI\|$ sufficiently small, uniformly for
+$a\in[a_-,a_+]$ and the above $Q_+$. Then $q(UD)\le m$, and
+\begin{equation}\label{eq:fixed-graph}
+ q(UD)=m \quad\Longleftrightarrow\quad
+ \Gamma=\mathcal Z(D,Q_+)
+\end{equation}
+for a $C^k$ skew-matrix-valued function. Its Taylor expansion is
+\begin{equation}\label{eq:fixed-jet}
+ \mathcal Z(aI+B,Q_+)=-C_\infty(B)+o(\|B\|^2)
+\end{equation}
+with the coefficient of \eqref{eq:opening-form}. The graph is
+identically zero if $Q_+=I$ or if $D$ is scalar plus a matrix
+of rank at most one.
+\end{proposition}
+
+The differentiability order is chosen \emph{before} the size of the
+neighborhood. In particular we need no analytic dependence of the
+limiting surviving subspace on the spectrum. This is important at
+ties, where the subspace selected at infinite time can change.
+
+\begin{proof}
+Normalize the target by $a$, so the initial multiplier in
+Section~\ref{sec:tube} is $1/a$. In the proof of the graph property
+write $D$ for the normalized target and put $\delta=\|D-I\|$.
+At the scalar reversal the complementary block converges to $I$
+and the reversed block is $-\sigma(t)I$ with $t\sigma(t)\to1$.
+Choose a large finite entry time $T_0$ in \eqref{eq:pair}, with
+the retained block first. We may use local choices of entry bases.
+The alignment there is arbitrarily close to $d-2m$ at the base
+point. By continuity, monotonicity and \eqref{eq:limit}, at most
+$m$ directions can be lost throughout a neighborhood.
+
+\paragraph{A boundary condition at infinity.}
+Use $u,L,h$ and the variables of Lemma~\ref{lem:pair}, now with
+small block size $m$. Put $e=(F,p,y)$, $o=(w,a_{\rm sk},z)$, writing
+$a_{\rm sk}$ for the skew part of the retained block. Prescribe
+$e(0),w(0),a_{\rm sk}(0)$ at entry. We solve for $z(0)$ by requiring
+exponential decay of $o$. The equations have the form
+\[
+\begin{array}{lll}
+ F'=P_F, & p'=L(-p+P_p), & y'=P_y,\\
+ w'=-w+P_w, & a_{\rm sk}'=L(-a_{\rm sk}+P_a), & z'=P_z .
+\end{array}
+\]
+Write $P_e,P_o$ for the two rows of remainders. On the box of
+radius $2\rho$, with $\delta,1/\log T_0\le\rho$, they satisfy
+\begin{equation}\label{eq:fixed-rem}
+ \|\partial_{e,o}P\|\le C\rho,\qquad
+ P_o(e,0)=0,\qquad
+ \|\partial_{e,D}^{\,j}P_o(e,o)\|\le C_j |o|
+ \quad(1\le j\le k+1).
+\end{equation}
+Indeed the first estimate is the linearization in the proof of
+Lemma~\ref{lem:lip}, retaining the $O(h)$ term in $P_z$.
+Transposition gives the second. The last follows by differentiation
+and uniform smoothness of the cross equations in
+Lemma~\ref{lem:pair}. The derivatives here are spatial; none
+differentiate $L$ in time.
+
+For the construction only, smoothly truncate $p,y$ in the
+remainders outside radius $\rho$ to radius $2\rho$, leaving the
+displayed linear terms unchanged. Extend $F$ to matrix space using
+a bounded smooth truncation equal to $F$ near $\SO(d)$ in
+$G=F^*(D-I)F$ and in $FJ(v)$. The formulas use $I+G$ for the
+target in the midpoint frame even off the group. Thus
+\eqref{eq:fixed-rem} still holds: the first derivatives of the
+truncations are bounded independently of $\rho$, and higher
+derivative bounds may depend on $\rho$.
+
+\paragraph{The smooth graph at entry.}
+Integrate the first five equations forward with their linear
+propagators and the sixth by
+$z(u)=-\int_u^\infty P_z(v)\,\dd v$. Choose
+$0<b<\min(1/2,\kappa)$ with $\kappa$ from Lemma~\ref{lem:decays},
+and $0<(k+1)\alpha<b/2$. For $1\le j\le k+1$ put
+\[
+ \|(E,O)\|_j=
+ \sup_{u\ge0}\e^{-j\alpha u}|E(u)|
+ +\sup_{u\ge0}\e^{(b-j\alpha)u}|O(u)|.
+\]
+In the space of continuous curves of finite first norm impose
+the stronger closed constraint $|o(u)|\le\rho\e^{-bu}$.
+The integral map preserves this constraint for sufficiently small
+entry $w,a_{\rm sk}$: the odd inhomogeneous terms have size at most
+$C\rho^2\e^{-bu}$. The even terms are bounded before integration.
+
+For differences, the even remainders are bounded by
+$C\rho(|E|+|O|)$ and the odd ones by
+$C\rho(|O|+\e^{-bu}|E|)$, with the latter constant independent of
+$\rho$ by the bounded second derivatives before truncation and the
+bounded first derivatives of the truncations. Thus the map contracts
+in the first norm, and its state linearization has norm at most
+$1/2$ in \emph{each} of the displayed norms for small enough $\rho$.
+Indeed the undamped forward integral costs at most $1/(j\alpha)$
+in the even rows and the backward integral at most $1/(b-j\alpha)$
+in the odd row. The fast convolutions cost at most two, since
+\[
+ \int_0^u L(v)\exp\left(-\int_v^u L(s)\,\dd s+b(u-v)\right)
+     \dd v\le 2\qquad(L\ge1).
+\]
+The same estimate holds with $L$ replaced by one.
+
+For clarity, differentiate the Picard iterates starting from zero,
+rather than assuming smooth dependence in a single weighted space.
+Their derivatives of order $j$ in the entry data and $D$ are
+uniformly bounded in norm $j$. For the induction, the term containing
+the order-$j$ state derivative of the preceding iterate has operator
+norm at most $1/2$. Products of lower derivatives of total order
+at most $j$ grow at most as $\e^{j\alpha u}$. In an odd row they
+gain $\e^{-bu}$, either from an odd factor or from
+\eqref{eq:fixed-rem} if all differentiations are in even variables
+and parameters. This also justifies differentiation under the
+backward integral. The remaining terms, including the entry terms,
+therefore have bounded norm $j$. This proves the induction through
+$k+1$. At $u=0$ compactness in $C^k$ on smaller parameter sets
+and uniqueness of the pointwise limit yield a $C^k$ function
+$z(0)=\psi(e(0),w(0),a_{\rm sk}(0),D)$.
+
+\paragraph{Removing the truncation.}
+Until a first exit, $F$ stays orthogonal. The estimates for $p,y$
+in Lemma~\ref{lem:decays} apply. To use them without assuming
+collapse in advance, observe that on this entire interval the
+last $m$ singular values of $X$ are at most $2/t$. Testing $X-D$
+on the corresponding right subspace gives
+\[
+ \tfrac12\|X-D\|_F^2\ge \tfrac m2(1-\delta-2/T_0)^2 .
+\]
+Consequently \eqref{eq:pdiss} bounds the accumulated forcing
+$\int (|G_{ca}|^2+|w|^2)\,\dd u$ up to exit by
+$C(|p(0)|^2+|a_{\rm sk}(0)|^2+|w(0)|^2+\delta+1/T_0)$,
+using the entry loss estimate of Lemma~\ref{lem:decays}.
+The integral construction bounds $|o|$ by
+$C(|w(0)|+|a_{\rm sk}(0)|+\rho^2)\e^{-bu}$.
+First taking $\rho$ small, then $T_0$ large and the entry errors
+and $\delta$ small, keeps all five block variables strictly inside
+the box. Thus this solution is physical and loses exactly $m$
+directions. Conversely, every solution losing $m$ directions is
+trapped by Lemma~\ref{lem:decays}; Lemma~\ref{lem:lip} gives the
+same $z(0)$ for the prescribed remaining data.
+
+\paragraph{Returning to the initial rotation.}
+Pull back $z(0)-\psi=0$ through the finite-time entry map.
+At the scalar base point the derivative in $\Gamma$ changes only
+$z(0)$, by the nonzero multiplier
+$-T_0\sigma(T_0)\exp(\int_0^{T_0}\sigma(t)\,\dd t)$ computed
+after Lemma~\ref{lem:lip}. The implicit function theorem gives
+\eqref{eq:fixed-graph}. Compactness gives uniform neighborhoods;
+the local graphs agree by uniqueness after shrinking them.
+Undo the normalization. Apply Theorem~\ref{thm:opening-mixed}
+on the graph with $q=m$ and $D=aI+\epsilon B$. The $m$th
+smallest singular value is now the operator norm, proving
+\eqref{eq:fixed-jet}.
+
+Finally set $\Gamma=0$. If $Q_+=I$, symmetry and inertia force
+at least $m$ losses. If $D$ is scalar plus rank at most one,
+at least $m-1$ independent directions in $W$ are eigenvectors
+of $D$ and remain scalar reversals. Even parity again forces
+$m$ losses. Uniqueness proves both vanishing statements.
+\end{proof}
+
+\subsection{How far the exceptional angle moves}
+
+Fix the complementary rotation $Q_+$ and the singular values as
+in Theorem~\ref{thm:fixed-axes}. Let $D_V=V\diag(\beta_i)V^*$ and
+let $\theta$ be the largest absolute principal angle of $Q_+$,
+zero for the identity. Define
+\begin{equation}\label{eq:fixed-scale}
+ \omega=\beta_d-\beta_1,\qquad
+ \nu=\min(\beta_{d-1}-\beta_1,\beta_d-\beta_2),\qquad
+ r=\theta\,\omega\,\nu.
+\end{equation}
+The second gap measures the distance to the spectra with a
+$(d-1)$-fold tie. Both gaps are needed. For example, splitting
+a triple eigenvalue in dimension four by much less than the
+overall spread produces a correspondingly smaller angular shift.
+
+\begin{theorem}[Size and distribution of the shift]\label{thm:fixed-shift}
+In \eqref{eq:fixed-cluster} let $d\ge4$ and let $V$ be Haar.
+For any fixed orthonormal pair in $W$ write $Z(V)$ for the
+corresponding $12$ entry of $\mathcal Z(D_V,Q_+)$. For sufficiently
+small $\omega$, if $r>0$, then
+\begin{align}
+ [-cr,cr]&\subset Z(\SO(d))\subset[-Cr,Cr],
+ \label{eq:fixed-range}\\
+ \sup_{x\in\R}\Pr\{|Z(V)-x|\le h\}
+    &\le C\min\{1,(h/r)^{1/8}\},\qquad h>0 .
+ \label{eq:fixed-small}
+\end{align}
+The constants and spread threshold depend only on
+$d,a_-,a_+,\gamma$. If $r=0$ the graph is identically zero.
+In particular when $r>0$ no prescribed $\Gamma$ near zero loses
+all $m$ directions with positive probability.
+\end{theorem}
+
+\begin{proof}
+The case $r=0$ follows from Proposition~\ref{prop:fixed-graph}.
+Suppose $r>0$, so at least one nontrivial complementary plane
+exists. Denote the quadratic approximation to $Z(V)$ by
+\[
+ p(V)=-[C_\infty(D_V-aI)]_{12}.
+\]
+In this formula the coefficient $c_a$ depends on $a$, which we
+choose below. We show uniformly that
+\begin{equation}\label{eq:fixed-cnine}
+ \|p\|_{C^9}\le Cr,\qquad
+ \|Z-p\|_{C^9}\le C\omega r
+\end{equation}
+on $\SO(d)$. It would not suffice to bound the error by
+$O(\omega^3)$: both $\nu/\omega$ and $\theta$ may tend to zero.
+
+\paragraph{Factoring out all three small quantities.}
+If $\nu=\beta_{d-1}-\beta_1$, take $a=\beta_1$ and
+$B_1=(\beta_d-a)e_de_d^*$. Otherwise take $a=\beta_d$ and
+$B_1=(\beta_1-a)e_1e_1^*$. Write
+$\diag(\beta_i)=aI+B_1+B_2$, so $\|B_2\|=\nu$ in operator norm.
+Use Proposition~\ref{prop:fixed-graph} with $k=13$ and Taylor's
+formula in $B$ for
+\[
+ (B,H,V)\longmapsto
+ [\mathcal Z(aI+VBV^*,\exp H)]_{12},\qquad H=\log Q_+ .
+\]
+The constant and linear terms vanish. The quadratic part and
+the remainder both vanish identically at $B=B_1$ for every $H$,
+and at $H=0$ for every $B$. For the quadratic part these facts
+also follow directly from \eqref{eq:opening-form}. After one
+$B$ derivative and one $H$ derivative the quadratic part is
+$O(\omega)$ and the remainder is $O(\omega^2)$ for
+$\|B\|\le2\omega$, also after up to nine $V$ derivatives.
+Indeed the latter estimate uses three derivatives in $B$ in all.
+Integrate on $B_1+s B_2$ and $tH$, $0\le s,t\le1$;
+$\|H\|=\theta$ and the angle gap is maintained. This proves
+\eqref{eq:fixed-cnine}.
+
+\paragraph{Two disjoint spectral gaps.}
+Uniformly on the allowed angle and scale ranges,
+$c_a(\theta)\ge c\theta$. Away from zero this follows from
+Lemma~\ref{lem:opening-coefficient} and compactness. Near zero
+integrate \eqref{eq:opening-sign} just on $1\le t\le2$.
+There $s=\sin(\vartheta/2)\ge c\theta$ by the scalar equation,
+$-z\ge c\theta$ by its forced linear equation, and $w=O(\theta^2)$.
+The other positive factors are bounded below uniformly.
+
+Choose axes $e_1,e_2$ of the tested entry and an oriented
+orthonormal basis $f_1,f_2$ of a plane of angle $\theta$.
+Use the two pairs of singular values with indices
+$(1,d-1)$ and $(2,d)$. Their gaps $g_1,g_2$ satisfy
+\[
+ \min(g_1,g_2)=\nu,\qquad g_1+g_2\ge\omega,\qquad
+ g_1g_2\ge\omega\nu/2 .
+\]
+Assign the two eigenvectors in pair $i$ to
+$(e_i\pm f_i)/\sqrt2$. Then the only mixed entries on these two
+rows have magnitudes $g_i/2$. Interchanging the assignments in
+one pair reverses the sign of $p$; column signs can always enforce
+determinant one. Formula~\eqref{eq:opening-form} therefore gives
+both values $\pm c_a(\theta)g_1g_2/4$. The range claim follows
+by \eqref{eq:fixed-cnine} and connectedness.
+
+\paragraph{A derivative of order at most eight.}
+At every $V_0$ one of the two assignments above changes $p/r$ by
+at least a fixed constant. It can be reached from $V_0$ by at
+most two plane rotations on the left. Indeed send the four
+designated columns successively to the required lines by four
+hyperplane reflections. At each step choose the sign so the new
+vector differs from the old one; the normal is their difference,
+orthogonal to the previously assigned columns. Each consecutive
+pair of reflections is a plane rotation or the identity.
+
+Let $R_1(x),R_2(y)$ be the resulting two planar one-parameter
+rotations. As a function of $x,y$,
+\[
+      r^{-1}p(R_1(x)R_2(y)V_0)
+\]
+is a trigonometric polynomial of degree at most two in each
+variable. In fact, \eqref{eq:opening-form} is a linear combination
+of two-by-two minors of $D_V$, hence entries of
+$\bigwedge^2 D_V$. A plane rotation acts on the exterior square
+with frequencies only $0,\pm1$, and occurs twice, on the left
+and right. Subtract the value at $(0,0)$. The derivatives there
+of orders $0\le i,j\le4$ determine this difference by the two
+Vandermonde matrices on frequencies $-2,\ldots,2$. Hence some
+derivative with $1\le i+j\le8$ has magnitude bounded below by
+a uniform positive constant. By \eqref{eq:fixed-cnine} the same
+holds for $Z/r$ after decreasing the spread threshold.
+
+In a fixed finite collection of coordinate charts the planar
+paths have uniformly bounded derivatives through order eight.
+The chain rule and polarization thus give at every point some
+unit coordinate direction and order $1\le j\le8$ in which the
+pure directional derivative of $Z/r$ has absolute value at least
+$c>0$. By the uniform ninth derivative bound this persists on
+a ball of fixed radius with $c$ halved. A bounded number of
+such balls covers the group. On a line in the chosen direction
+the length where $|Z/r-x/r|\le h/r$ is at most
+$C(h/r)^{1/j}$: from a set of length $l$ choose $j+1$ points
+separated by at least $l/(2j+2)$ and apply the divided difference
+formula. Integrating across these lines, with bounded chart
+densities, gives \eqref{eq:fixed-small} for $h\le r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-axes}]
+If $s_1(I+U)$ is bounded below by any fixed positive threshold,
+all axes succeed for sufficiently small spread by the scalar
+classification and openness of success on this compact family.
+Choose the threshold small enough that otherwise the two
+eigenvalues nearest $-1$ give \eqref{eq:fixed-cluster} with
+$m=2$ in the neighborhood of Proposition~\ref{prop:fixed-graph}.
+The remaining angles have the required gap. Conjugating into
+these coordinates preserves the random-axis law.
+By parity the only possibilities are $q=0,2$. The latter is
+exactly the scalar equality $\Gamma_{12}=Z(V)$, a null event
+if $r>0$ by \eqref{eq:fixed-small}. For $r=0$ the equality
+holds precisely when $\Gamma=0$, giving the stated exceptions.
+\end{proof}
+
+\begin{corollary}[Exactly one pair returns]\label{cor:fixed-return}
+Suppose $\Gamma=0$, $Q_+\ne I$ and the largest multiplicity is
+$d-2$ or $d-3$. At every sufficiently small positive spread,
+almost surely $q=m-2$, for every even $m$ in \eqref{eq:fixed-cluster}.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:fixed-shift} and parity give $q\le m-2$.
+The intersection of $W$ with the largest eigenspace has dimension
+at least $m-3$. All these scalar reversals are lost, so parity
+gives the reverse bound.
+\end{proof}
+
+For general spectra and $m\ge4$, a pair may recover while another
+pair stays small. The next section uses the graph as a moving
+origin to study these partial losses.

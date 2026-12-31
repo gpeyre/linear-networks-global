@@ -1,0 +1,538 @@
+\section{Detecting collapse with one perturbation}\label{sec:response}
+
+The determinant in Section~\ref{sec:angular-map} mixes the effects of
+moving the surviving subspace, changing the sizes of singular values
+and rotating inside the missing space. To rule out an open basin it
+suffices that \emph{one} variation of the predictor grows. We prove
+that this gives a sharp dichotomy, with a gap in the possible rates.
+In particular no angular projection or determinant is needed.
+
+Fix a positive spectrum $D$. Suppose $R$ fails, with missing
+indices $C$ of even cardinality $q\ge2$ and retained indices $I$.
+For the response estimate assume only that no singular value occurs
+on both sides of this split. This is automatic for simple spectra.
+Let $Y_A(t)=\partial_\epsilon X_t(R\exp(\epsilon A))|_{\epsilon=0}$
+for $A^\top=-A$; it solves \eqref{eq:polar-variation}. Write
+$\mathcal N_R$ for the kernel of the differential of the defining
+map in Lemma~\ref{lem:local}, restricted to $RA$, in the coordinates
+$A$ (set $\mathcal N_{-I}=\{0\}$ at total collapse).
+Here the map is the vector of deviations from the graph, before
+taking a squared norm. At a singular zero this linearized kernel may
+be larger than the tangent space to the actual basin.
+Define
+\begin{equation}\label{eq:response-exponent}
+ \nu_C=\min_{i<j,\ i,j\in C}
+ \left\{\frac{\sinh(\log(\beta_i/\beta_j))}
+                   {\log(\beta_i/\beta_j)}-1\right\}\ge0 ,
+\end{equation}
+with the quotient set to one at equality.
+
+\begin{theorem}[Response of the unscaled predictor]\label{thm:response}
+There are positive constants $c,K$ and a time $T$, depending on the trajectory, such
+that for $t\ge T$
+\begin{align}
+ \|Y_A(t)\|_F&\le K t^{-2}\|A\|_F
+             &&(A\in\mathcal N_R),\label{eq:response-decay}\\
+ \|Y_A(t)\|_F&\ge c t^{\nu_C}\|A\|_F
+             &&(A\in\mathcal N_R^\perp).\label{eq:response-growth}
+\end{align}
+Exactly $\operatorname{codim}\mathcal N_R$ singular values of
+$A\mapsto Y_A(t)$ stay bounded away from zero and all others tend to
+zero. For simple spectra every fixed $A\notin\mathcal N_R$ gives a
+diverging response.
+\end{theorem}
+
+The subtraction of one in \eqref{eq:response-exponent} is important:
+the expanding equation for the missing block is written for $tX_{cc}$,
+whereas we differentiate $X$ itself. At a tie the lower exponent can
+vanish. For a nearly repeated pair it is asymptotic to
+$\log^2(\beta_i/\beta_j)/6$ if this pair realizes the minimum.
+Thus very slow growth is compatible with instability.
+
+\subsection{A signed energy for the three time scales}
+
+\begin{proof}
+Work first with arbitrary predictor variations at a fixed late time,
+without restricting the initial data to rotations. With disjoint spectra
+the common frame in \eqref{eq:chart} is fixed. Along the base trajectory
+write $L=\log t$, and set
+\[
+ P=\delta p,\qquad V=\delta x,\qquad W=t^{-1}\delta Z .
+\]
+The norm of the predictor variation is uniformly equivalent to
+$|(P,V,W)|$ at late times. Indeed the diagonal variations are $P,W$
+in the instantaneous frames up to the rotation terms, and the two
+off-diagonal variations at the limiting center are
+$\delta l\,D_a$ and $D_a\,\delta k^\top$ up to signs.
+This limiting differential is invertible. No factor $t$ is lost
+in this comparison.
+
+First we need an integrable bound on the error in the slow block.
+By Lemma~\ref{lem:graph}, $|x|=O(\exp(-ct/\log t))$; the stable
+equation gives the same bound on $p$, reducing $c$ if necessary.
+By \eqref{eq:ceiling-local} this also bounds $\skw Z$.
+The symmetric part of $\mathcal A$ on symmetric matrices has
+eigenvalues at most $-1$ by the entry formula below. Since $Z\to0$,
+\eqref{eq:rest} gives, at sufficiently late times,
+\[
+ t\partial_t|\sym Z|\le-\tfrac12|\sym Z|+O(t^{-1}).
+\]
+Hence $|Z|=O(t^{-1/2})$. The linearized system in physical training
+time now reads
+\begin{equation}\label{eq:response-linear}
+ \begin{pmatrix}\dot P\\\dot V\\\dot W\end{pmatrix}
+ =
+ \left[
+ \begin{pmatrix}
+ -M+o(1)&0&0\\
+ 0&(-N+o(1))/L&0\\
+ 0&0&(\mathcal A-\mathrm{Id})/t
+ \end{pmatrix}
+ +E(t)\right]\begin{pmatrix}P\\V\\W\end{pmatrix},
+\end{equation}
+Here $\|E(t)\|=O(t^{-3/2})$. Indeed, at $x=0$ the two
+diagonal blocks evolve independently and the cross field vanishes.
+In particular $f$ is independent of $Z$ there, and $h$ is independent
+of $p$. Their derivatives in $x$ vanish there by the block expansion
+in Lemma~\ref{lem:chart}. The derivatives of $g$ in $p,Z$ are
+$O(|x|)$, and $j$ vanishes quadratically in $x$. These derivative
+bounds follow by the uniform analytic expansions on a smaller box.
+Every coupling between displayed blocks therefore contains at least
+one factor $|x|=O(\exp(-ct/\log t))$, absorbing even the factor $t$
+from $\delta Z=tW$. The remaining slow diagonal error is bounded by
+$O((|Z|+|x|+t^{-1})/t)$ plus an exponentially small term,
+by differentiating the analytic expansion of $h,j$.
+Differentiating $t^{-1}\delta Z$
+gives the extra $-\mathrm{Id}$.
+
+On an entry pair $i,j$ of the missing block, $\mathcal A$ is minus
+transposition times
+\[
+ \beta_i\beta_j\Lmean(\beta_i^{-2},\beta_j^{-2})
+ =\frac{\sinh(\log(\beta_i/\beta_j))}{\log(\beta_i/\beta_j)}
+\]
+with value one on the diagonal. Thus $\mathcal A-\mathrm{Id}$ is
+at most $-2$ on symmetric matrices and at least $\nu_C$ on skew
+matrices. Split the norm into
+\[
+ S^2=|P|^2+|V_-|^2+|\sym W|^2,\qquad
+ U^2=|V_+|^2+|\skw W|^2 ,
+\]
+where $V_\pm$ are the stable and unstable projections as in
+Lemma~\ref{lem:graph}, with $V_+$ unstable. For each $\theta=1,2$,
+at all sufficiently late times the signed energy
+$B_\theta=\theta U^2-S^2$ satisfies, with $b(t)=O(t^{-3/2})$ nonnegative,
+\begin{equation}\label{eq:response-signed}
+ \tfrac12\dot B_\theta
+ \ge \frac{2S^2+\theta\nu_C U^2}{t}-b(t)(S^2+\theta U^2)
+ =\left(\frac{\nu_C}{t}-b(t)\right)B_\theta+
+   \left(\frac{2+\nu_C}{t}-2b(t)\right)S^2 .
+\end{equation}
+Indeed the leading terms in the first two blocks give positive
+multiples of $|P|^2$ and $|V|^2/L$, respectively. Absorb the
+diagonal errors at each of their own scales, then $E(t)$ by
+$b(t)(S^2+\theta U^2)$. This order avoids comparing an $o(1/L)$
+error in the cross block directly with the slow skew expansion.
+
+If $B_2$ ever becomes positive on this tail, \eqref{eq:response-signed}
+and integrability of $b$ give $B_2\ge c t^{2\nu_C}$ thereafter
+for some $c>0$. Otherwise $-B_1\ge(S^2+U^2)/3$ throughout and
+\[
+ \partial_t(-B_1)\le(-4/t+6b(t))(-B_1) .
+\]
+This proves the two alternatives, including the case $\nu_C=0$.
+
+The vanishing variations form exactly the tangent space of the late
+graph. They include this space by differentiating the analytic
+contraction in Lemma~\ref{lem:graph}, which gives bounded
+$(\delta p,\delta x,\delta Z)$ with $\delta x$ exponentially small
+in $u$. The stable $P$ equation in \eqref{eq:response-linear}
+then gives $\delta p\to0$, and $W=t^{-1}\delta Z\to0$.
+They cannot have larger dimension,
+since a subspace of larger dimension would contain a nonzero vector
+with $S=0$ at the late entry time. Restricting to variations from
+$R$ identifies decay with membership in $\mathcal N_R$.
+If the entire predictor collapses, $R=-I$ and the same proof simply
+omits the $P,V$ blocks: $Y=tX$ satisfies
+$t\dot Y=Y+\K_Y(D-Y/t)$. At this start the angular variations are
+skew by transposition symmetry and $\mathcal N_R=\{0\}$, using the
+linearized equation directly.
+
+The decay bound is uniform on the unit sphere of vanishing variations.
+On the unit sphere of $\mathcal N_R^\perp$, positivity of $B_2$
+at some tail time is open and persists. Compactness gives a single
+time and a positive lower bound there. This yields
+\eqref{eq:response-growth}; splitting any other direction into its
+two components and applying the singular value min--max principle
+proves the remaining assertions.
+\end{proof}
+
+\subsection{What has to be proved on the rotation slice}
+
+\begin{corollary}[One direction suffices]\label{cor:one-response}
+For fixed simple $D$, almost-sure convergence is equivalent to the
+following condition: there is no nonempty open set of rotations on
+which every trajectory fails and all its angular responses stay
+bounded. Equivalently, on a dense set of rotations, either the target
+is learned or some $A$ has $\limsup_t\,t\|Y_A(t)\|_F>0$.
+In the latter test it suffices to use a basis of skew matrices.
+\end{corollary}
+\begin{proof}
+If failure has positive measure, Theorem~\ref{thm:components} gives
+an open set with the same split. The graph equation is identically
+zero there, hence its differential vanishes in every direction.
+Apply Theorem~\ref{thm:response}. Conversely an open set of failures
+has positive measure. At a fixed failure the theorem leaves no
+intermediate response, and linearity gives the basis test.
+\end{proof}
+
+\paragraph{Finite-time meaning.}
+One expanding variation excludes an entire open basin through that
+point, even if the remaining angular directions are contracting or the
+angular determinant has changed sign. For a proof by this method one
+still needs to find a variation with $U>S$ at some sufficiently late
+time, or to preclude an open set on which they all satisfy $U\le S$.
+The signed estimate concerns the full predictor; a reversal of the
+projected angular map is not such a test.
+
+\subsection{An exact test even at singular zeros}
+
+When the first-order test is inconclusive, higher variations distinguish
+contact of finite order from an open basin. This removes any need to
+assume regularity of the zero set on the initial rotation slice.
+
+\begin{theorem}[Finite order of escape]\label{thm:jet-response}
+At each failed rotation of a fixed simple spectrum exactly one of
+the following holds.
+\begin{enumerate}
+\item A neighborhood fails with the same split. All positive-order
+derivatives in initial rotation coordinates of $X_t$ are bounded
+as $t\to\infty$.
+\item There is an integer $k\ge1$ such that all lower positive-order
+derivatives are bounded and, for almost every skew direction $A$,
+\[
+ \left\|\left.\partial_s^k X_t(R\exp(sA))\right|_{s=0}\right\|_F
+ \ge c(A)t^{\nu_C}\qquad(t\ \text{sufficiently large}).
+\]
+Here $c(A)>0$.
+\end{enumerate}
+In particular almost-sure convergence for this spectrum is equivalent
+to the second alternative at \emph{every} failure. The integer $k$
+can depend on the rotation.
+\end{theorem}
+\begin{proof}
+Total collapse is covered by Theorem~\ref{thm:response} with $k=1$.
+Otherwise take a late entry time and write the analytic entry data in
+stable and unstable coordinates as $(a(s),b(s))$ along the given
+curve. Compare with the graph trajectory from
+$(a(s),\psi(a(s)))$ at the same time. All derivatives of the graph
+trajectory at zero are bounded in physical matrix coordinates.
+Indeed the contraction in Lemma~\ref{lem:graph} is uniformly bounded
+on a fixed complex neighborhood of the stable inputs, and the coordinate
+map back to $X$ is uniformly bounded there, so Cauchy's estimates apply.
+
+In the full rotation chart the analytic difference $b-\psi(a)$
+either vanishes identically near the point or has a first nonzero
+homogeneous term of some degree $k$. The former case is the first
+alternative by Lemma~\ref{lem:local}. In the latter case the leading
+polynomial is nonzero on almost every direction. Along such a direction
+the families have equal jets through order $k-1$ at entry, hence also
+at every later finite time. Subtract their order-$k$ equations: all
+lower-order terms cancel, leaving the homogeneous first variation along
+the base solution. Its initial vector has zero stable coordinates and
+nonzero unstable coordinates. It is not tangent to the late graph, so
+the signed energy estimate gives the stated growth, which the bounded
+graph derivative cannot cancel. The equivalence now follows from
+Corollary~\ref{cor:density}.
+\end{proof}
+
+\paragraph{What remains.}
+This theorem identifies precisely what a counterexample would require:
+a failed trajectory along which \emph{every} finite rotation derivative
+stays bounded. It does not show that the unstable predictor directions
+can always be reached by varying the initial rotation, even to higher
+order. The following construction gives direct access to them in a
+family below, after quantifying how those directions affect volume.
+
+\subsection{Volume of trajectories that remain near collapse}
+
+The linear response has a nonlinear consequence. A rotation may
+eventually succeed but spend a long time close to a failed predictor.
+We estimate the volume of such rotations in the original rotation
+coordinates. The extra power of time below comes from asking the
+missing block to remain of order $1/t$.
+
+\begin{theorem}[A finite-time volume bound]\label{thm:residence}
+At a partial failure with disjoint retained and missing spectra, take a
+sufficiently late entry time $t_0$ and a small fixed box in the scaled
+coordinates $(p,x,Z)$ of \eqref{eq:chart}. For a neighborhood $B$ of
+the initial rotation let $B(T)$ denote the rotations in $B$ whose
+trajectories stay in this box for $t_0\le t\le T$. Write $\mathcal G(R)$
+for their vector of graph discrepancies at $t_0$.
+With suitable choices of the box and $B$, for $T\ge t_0$,
+\begin{equation}\label{eq:residence}
+ R\in B(T)\quad\Longrightarrow\quad
+ |\mathcal G(R)|\le K(T/t_0)^{-(1+\nu_C)} .
+\end{equation}
+If the differential of $\mathcal G$ has rank $r\ge1$ at the base
+point, then $\mu(B(T))\le K'(T/t_0)^{-r(1+\nu_C)}$.
+More generally, if the first nonzero Taylor term has degree $k$,
+then $\mu(B(T))\le K'(T/t_0)^{-(1+\nu_C)/k}$.
+The constants are local; there is no assertion of a uniform entry
+time over all failed rotations.
+\end{theorem}
+
+\begin{proof}
+Use the clock $u=\int_{t_0}^t\dd s/\log s$, a prime for its derivative,
+$L=\log t$ and $a=L/t$. Write $u_T=u(T)$ and $\alpha=1+\nu_C$.
+We first record uniform integral bounds on any segment in a box of
+radius $\rho$, with $t_0$ sufficiently large. By \eqref{eq:split}
+and \eqref{eq:rest},
+\begin{equation}\label{eq:residence-integrals}
+ \int_0^{u_T}|x|\,\dd u\le K\rho,\qquad
+ \int_0^{u_T}a|Z|\,\dd u\le K(\rho+t_0^{-1}).
+\end{equation}
+Indeed the derivative of $|x_+|-|x_-|$ is at least $c|x|$,
+absorbing $O((\rho+1/L)|x|)$ by the spectral gap. Similarly the
+derivative of $|\skw Z|-|\sym Z|$ is at least
+$ca|Z|-K(|x|^2+a/t)$. Integrate and use $a\,\dd u=\dd t/t$.
+The inequalities hold almost everywhere, including almost every
+zero of a component norm.
+
+Compare the actual orbit with the orbit obtained by projecting its
+entry onto the graph with identical stable inputs. By
+Lemma~\ref{lem:graph} the second orbit stays in the box after the
+entry neighborhood is made small enough. Put
+$P=\Delta p$, $V=\Delta x$ and now $W=\Delta Z$ \emph{without}
+dividing by $t$. Write $e=|x_1|+|x_2|$ and
+$b=|Z_1|+|Z_2|+e+t^{-1}$ for the two orbits. Set
+\[
+ S^2=|P|^2/L+|V_-|^2+|\sym W|^2,\qquad
+ U^2=|V_+|^2+|\skw W|^2,\qquad J_\theta=\theta U^2-S^2 .
+\]
+The weight $1/L$ compensates for the fast retained equation.
+For $1/4\le\theta\le1$ uniformly, the difference satisfies
+\begin{equation}\label{eq:residence-cone}
+ \tfrac12 J_\theta'\ge
+ c(|P|^2+|V|^2)+a(\theta\alpha|\skw W|^2+c|\sym W|^2)
+                  -K(e+ab)|W|^2 .
+\end{equation}
+For detail, the mean value bounds on the remainders in
+\eqref{eq:split}, using the same block cancellations as for
+\eqref{eq:response-linear}, are
+\begin{align*}
+ |\Delta f|&\le K(\rho |P|+e(|V|+|W|)),\\
+ |\Delta g|&\le K((\rho+1/L)|V|+e(|P|+|W|)),\\
+ |\Delta h|&\le K(b|W|+e(|P|+|V|)),\\
+ |\Delta j|&\le Ke(|P|+|V|+|W|).
+\end{align*}
+In the $u$ clock the respective factors are $L,1,a,1$.
+Differentiate $J_\theta$ and absorb small terms in $P,V$ in their
+strict linear bounds. Products involving $W$ cost at most
+$K(e+ab)|W|^2$ after absorption. The derivative of $-1/L$ is
+nonnegative. This proves \eqref{eq:residence-cone}.
+
+At entry $S=0$, $U=|\mathcal G(R)|$. We may assume $U>0$ there,
+since otherwise the result holds. The difference cannot vanish at
+a finite time by uniqueness. On an excursion where
+$1/4\le S^2/U^2\le1$, evaluate \eqref{eq:residence-cone} with the
+constant $\theta$ chosen equal to the ratio at the instant in question.
+Then $(S^2/U^2)'=-J_\theta'/U^2\le K'(e+ab)$.
+By \eqref{eq:residence-integrals} the integral of the right side is
+less than $1/4$ if $\rho$ is small and $t_0$ large. Thus
+$S^2\le U^2/2$ throughout. Since $a\to0$, \eqref{eq:residence-cone}
+with $\theta=1$ now yields
+\[
+ J_1'\ge(2\alpha a-K''(e+ab))J_1 .
+\]
+Integration gives $J_1(u_T)\ge c(T/t_0)^{2\alpha}|\mathcal G(R)|^2$.
+Boundedness at the endpoint proves \eqref{eq:residence}.
+
+For the volume estimate, $r$ independent components can be used as
+local coordinates. Restricting them to an interval of size
+$O((T/t_0)^{-\alpha})$ costs the stated $r$th power. In the
+finite-order case choose a scalar component and a coordinate direction
+with $k$th derivative bounded away from zero throughout a smaller
+box. On each parallel line the set where that component is at most
+$\delta$ in absolute value has length at most $K\delta^{1/k}$:
+from a set of length $s$ choose $k+1$ points separated by at least
+$s/(3k)$ and compare their $k$th divided difference with the
+derivative lower bound. Integrate over lines, using boundedness
+of the local Haar density.
+\end{proof}
+
+\begin{corollary}[Sharp residence exponent at the bottom pair]\label{cor:residence-pair}
+Suppose only the two smallest target values are lost,
+$\beta_2<\beta_3$, and the scalar discrepancy has nonzero differential
+on the rotation slice. For a sufficiently small fixed neighborhood $B$
+as above there are $0<c<K<\infty$ such that
+\[
+ c(T/t_0)^{-\alpha}\le\mu(B(T))\le K(T/t_0)^{-\alpha},\qquad
+ \alpha=\frac{\sinh(\log(\beta_2/\beta_1))}{\log(\beta_2/\beta_1)} ,
+\]
+with $\alpha=1$ at equality of the two smallest values.
+\end{corollary}
+\begin{proof}
+There are no unstable cross modes. Hence $U=|\skw W|$ is scalar in
+the sense that the skew space is one-dimensional and the slow
+generator on it is exactly $\alpha$. Repeat the comparison up to the
+first exit, choosing the graph orbit in a strictly smaller box.
+Both cross variables decay exponentially in $u$ before exit, since
+$N$ is positive definite and the remainder is small relative to $x$.
+Thus $e\le K\rho\exp(-cu)$ and $\int e\sqrt L\,\dd u$ is bounded
+independently of the exit time: $L'=L/t\le1$.
+Using $S\le U$ and the difference bounds in
+Theorem~\ref{thm:residence} gives
+\[
+ U'\le\big(\alpha a+K(ab+e\sqrt L)\big)U,\qquad
+ U(t)\le K(t/t_0)^\alpha|\mathcal G(R)|.
+\]
+To remove the factor $\sqrt L$ in the bound on $P$ use
+$(|P|)'\le L(-c|P|+KeU)$ and $P(0)=0$ in the $u$ clock;
+hence $|P|$ is bounded by a constant times the preceding supremum
+of $U$. All differences therefore stay inside the entry margin
+until $T$ if $|\mathcal G(R)|\le c_0(T/t_0)^{-\alpha}$ with $c_0$
+sufficiently small. In local coordinates with $\mathcal G$ as one
+coordinate this strip has volume bounded below by the claimed power.
+The upper bound is Theorem~\ref{thm:residence}.
+\end{proof}
+
+\subsection{A family where the expanding directions can be constructed}
+
+We can allow an arbitrary learned block, even one whose initial rotation
+mixes all its singular directions. This gives a local result without a
+bound on the condition number or on the initial loss in that block.
+
+\begin{proposition}[A learned block and a reversing block]\label{prop:block-response}
+Reorder the target as $D=\diag(D_a,D_c)$ with disjoint spectra and $q=\dim D_c$ even,
+$2\le q<d$. Let $R_*=\diag(R_a,-I_q)$, where the flow for $D_a$
+from $R_a$ succeeds. For each pair $i<j$ in the missing block
+the initial angular perturbation supported on this pair has
+\[
+ \|Y_{ij}(t)\|_F=(c_{ij}+o(1))t^{\nu_{ij}},\qquad
+ \nu_{ij}=\frac{\sinh(\log(\beta_i/\beta_j))}
+                   {\log(\beta_i/\beta_j)}-1,\qquad c_{ij}>0 .
+\]
+In a neighborhood of $R_*$, the rotations with limiting alignment
+at most $\tr D_a-\tr D_c$ lie in an analytic submanifold of
+codimension $q(q-1)/2$. If the missing indices are the $q$ smallest,
+the set losing at least $q$ directions is locally exactly such a
+submanifold. In particular for the bottom pair all other nearby
+rotations succeed.
+For this bottom pair Corollary~\ref{cor:residence-pair} gives the
+sharp local residence exponent.
+\end{proposition}
+\begin{proof}
+The two blocks decouple. On the negative block write the predictor
+as $-\diag(s_i)$, so $\dot s_i=-s_i^2(\beta_i+s_i)$.
+The inverse equation gives $s_i=1/(\beta_i t)+O(\log t/t^2)$.
+An angular variation within a missing pair stays on its skew
+matrix line by transposition and diagonal sign symmetry. In
+$Y=tX_{cc}$ its coefficient thus solves the scalar variational
+equation with logarithmic-time multiplier
+$1+\nu_{ij}+O(\log t/t)$ by smoothness at $-D_c^{-1}$.
+The error is integrable against $\dd t/t$ and the coefficient never
+vanishes by uniqueness. Dividing by $t$ proves the formula.
+
+At a fixed late time these variations change exactly the independent
+entries of $\skw Z$ with all graph inputs unchanged. Thus the skew
+equations alone have full rank under restriction to the rotation
+slice. Apply the implicit function theorem and Lemma~\ref{lem:local}.
+For the bottom $q$ indices there are no unstable cross equations;
+moreover losing at least $q$ values costs at least their sum, so
+the ceiling and the local split are equivalent to this rank loss.
+\end{proof}
+
+\subsection{Passing the second failure level along a learned path}
+
+When the reversing pair is $\{1,3\}$, excluding that pair alone
+still leaves possible failures losing $\{1,2\}$. To rule out an open
+basin of the latter type we show that the former cannot disconnect
+a neighborhood. We only need independence of two equations at
+\emph{one} point of the path below.
+
+\begin{theorem}[A neighborhood of the second failure level]\label{thm:second-path}
+Let $d\ge3$, $0<\beta_1<\cdots<\beta_d$, and take
+$C=\{1,3\}$, $I=C^{\mathrm c}$. Suppose $R_a$ can be joined to
+the identity in $\SO(d-2)$ through rotations learned by $D_a$.
+Then $R_*=\diag(R_a,-I_2)$ in the reordered coordinates has a
+neighborhood in $\SO(d)$ in which Haar-almost every rotation
+succeeds. The neighborhood can be chosen to work for every spectrum
+in a neighborhood of $D$. No restriction to block diagonal
+perturbations is made.
+\end{theorem}
+\begin{proof}
+Put $m_*=\tr D-2(\beta_1+\beta_3)$. This is the second highest
+failure level. Take a continuous path $R_a(s)$ as in the statement,
+starting at the identity, and let $\Gamma(s)=\diag(R_a(s),-I_2)$.
+The whole path fails at level $m_*$. There is one late entry time
+for the whole path in the same chart \eqref{eq:chart}. Indeed the
+active error decreases to zero uniformly by compactness, continuity
+and monotonicity, the negative block is independent of $s$, and
+the cross coordinates vanish. For the active error one can cover
+the path by finitely many neighborhoods meeting a prescribed
+tolerance and take the largest of the corresponding times.
+
+Use the analytic graph at this common entry time. In a neighborhood
+of the path, the set $E_*=\{m_\infty\le m_*\}$ is given by two
+analytic equations
+\[
+                 h(R)=0,\qquad g(R)=0.
+\]
+Here $h$ is the scalar skew equation in the missing plane and $g$
+the sole unstable cross equation, mixing index $2$ with index $3$.
+This follows from Lemma~\ref{lem:local}: choose the entry uniformly
+inside its no-exit box. By Proposition~\ref{prop:block-response},
+$\dd h\ne0$ along the entire path, hence throughout a smaller
+neighborhood. At $\Gamma(0)$ the two differentials are independent
+by Lemma~\ref{lem:signs}.
+
+Consider the connected component of the smooth analytic hypersurface
+$h=0$ containing the path. On it $g$ cannot vanish identically, since
+its tangential derivative is nonzero at $\Gamma(0)$. By analytic
+continuation it cannot vanish on any open subset of this component,
+including near $\Gamma(1)$. Choose a small coordinate ball $B$ at
+$R_*$ where the slice $h=0$ is connected and belongs to this
+component. Then $E_*\cap B$ lies in countably many smooth patches
+of ambient codimension two. Indeed at any zero of $g$ on the slice,
+some derivative of $g$ along the slice has minimal nonzero order.
+A derivative one order lower vanishes with nonzero differential.
+Use its regular zero set, taking all such derivatives in countably
+many charts. This argument allows rank loss at the endpoint.
+
+The complement $B\setminus E_*$ is open and connected by the
+codimension-two argument of Proposition~\ref{prop:two}. It contains
+successful points: rotate the negative pair slightly away from
+$-I_2$ while leaving the active rotation unchanged, and apply
+Theorem~\ref{thm:plane}. On this complement the only possible failure
+loses $\{1,2\}$. Its basin is relatively closed and locally analytic
+by Lemma~\ref{lem:local}, so it is null by the argument of
+Theorem~\ref{thm:cap}. This proves the assertion at the given spectrum.
+
+Finally the compact active path remains successful for nearby spectra
+by the strict finite-time loss test, uniformly along the path. The
+spectral gaps stay positive. The graph and no-exit box can therefore
+be chosen uniformly as in Corollary~\ref{cor:density}. The nonvanishing
+of $\dd h$ persists on a common tube by compactness, and both equations
+still vanish on the path. At the endpoint choose a common product
+box with one coordinate in the direction of the negative-plane
+rotation. By the implicit function theorem the slice $h=0$ is a
+connected graph there for all these spectra, after shrinking the
+base and the spectral neighborhood. The proof thus applies on the
+same box for each spectrum.
+\end{proof}
+
+\paragraph{Examples and limitation.}
+One may take any product of rotations in disjoint coordinate planes
+of the retained block, with angles strictly between $-\pi$ and $\pi$.
+Shrinking each angle to zero keeps all those blocks successful by
+the planar theorem. For instance, for $D=\diag(1,2,\ldots,d)$
+and angles approaching $\pi$, the initial deficit can approach
+$\tr D$ in even dimension, while the initial alignment test stops
+at a deficit of $4$ (the skew correction tends to zero).
+The result gives an open region of full conditional success near
+each such anchor, not a dimension-uniform radius. The obstruction
+to extending the argument to all rotations is that a different
+component of the skew equation could support an identically
+vanishing cross equation, or the skew equation itself could become
+singular before reaching an anchor.

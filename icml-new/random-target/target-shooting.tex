@@ -1,0 +1,1020 @@
+\section{Controlling two returns at different times}
+\label{sec:target-shooting}
+
+When four directions almost collapse, two of them can recover
+after a very long delay. The derivative estimate in
+Section~\ref{sec:quadratic-return} limits this delay in terms
+of the spectral spread. Here we allow an arbitrary delay
+before the first recovery and test what happens between the
+two recoveries. We vary the target in the full matrix space;
+the argument does not give nullity on every fixed spectral slice.
+
+We use two angular perturbations and two symmetric changes
+of the target. They give four degrees of freedom for three
+scalar constraints. The choice of \emph{when} to impose
+each constraint matters. The first radius is most sensitive
+when it first becomes macroscopic, and the second one may
+reach that size much later. Inside their plane the common
+orientation can also be unstable, before the larger radius
+turns towards the better aligned direction. We prescribe the
+variations of the two radii at their respective returns and
+the variation of the orientation at the change of stability.
+Any remaining direction must approach a pure perturbation of
+the last angle, incompatible with collapse. All observation
+times are frozen during differentiation.
+
+\subsection{A test using two observed times}
+
+Suppose that at a reference target precisely the bottom four
+directions are lost and the four corresponding singular values
+are equal to $\beta>0$, separated from all the others.
+Use the polar coordinates $T=\beta R^\top D$, with
+$R\in\SO(d)$ and $D=D^\top\succ0$. These are global coordinates
+on $\GL^+(d)$ with $\beta$ held fixed. Work with the predictor
+$X=RP/\beta$ and time multiplied by $\beta^2$: homogeneity of
+$\K$ gives \eqref{eq:flow} with $X_0=R/\beta$ and target $D$.
+In an orthogonal basis the reference has
+\[
+                D^\circ=\diag(D_P^\circ,I_4),\qquad
+                D_P^\circ\succ I .
+\]
+The old block $P$ may be empty. Assume that the six skew
+equations for this loss have independent differentials on the
+rotation slice, as in Section~\ref{sec:cluster}. In dimension
+four the reference is simply $R^\circ=-I_4$ and the rank
+condition is automatic. In higher dimensions examples are
+$\diag(R_P,-I_4)$ with $R_P$ learned, by
+Proposition~\ref{prop:block-response}.
+Near the reference choose a common orthogonal basis that
+separates the two spectral clusters; no basis of individual
+eigenvectors within the cluster of four is needed.
+
+Here are the observations on the trajectory. Write
+$x_1\ge x_2\ge x_3\ge x_4$ for the four \emph{smallest}
+singular values of $X$ in decreasing order. Start observing
+at a sufficiently late fixed time $t_*$ at which they are
+all small. For a small fixed $a_0>0$ put
+\[
+ t_1=\inf\{t\ge t_*:x_1(t)=a_0\},\qquad
+ t_2=\inf\{t\ge t_1:x_2(t)\ge a_0/4\}.
+\]
+An empty hitting set gives infinite time. Choose $t_*$ so
+that $x_1(t_*)<a_0/2$ throughout the neighborhood.
+
+Write $a=x_1,b=x_2$ and let $\delta$ be the difference
+between the largest and smallest eigenvalues of $D_4$,
+the bottom spectral block of the normalized target.
+When both times are finite, write $q=t_2-t_1$.
+
+\begin{theorem}[Two returns after an arbitrary delay]\label{thm:target-shooting}
+Fix $0<\varepsilon<1/2$. For suitable $a_0,t_*$, a neighborhood
+of the reference and $c_\varepsilon>0$, almost every target
+in this neighborhood with two finite returns satisfying
+\begin{equation}\label{eq:shoot-lag}
+ q\le(\log t_1)^{1-\varepsilon},\qquad
+ \delta q\le c_\varepsilon\sqrt{\log t_1\,\log\log t_1}
+\end{equation}
+is learned. Near each failure satisfying \eqref{eq:shoot-lag},
+all failures lie on a Lipschitz graph of codimension one in
+joint target space. Every interior point of the failure set
+in the reference neighborhood has two finite returns and
+violates at least one of the inequalities.
+\end{theorem}
+
+In particular one can allow $q\le\sqrt{\log t_1\,\log\log t_1}$
+by shrinking the neighborhood. If the spread is smaller,
+the allowable gap can approach a full power of $\log t_1$.
+There is no bound on $t_1$ and one need not track singular
+vectors during the gap. A long stage with just one direction
+already learned remains open. Even in that regime we will
+show $q=o(t_1)$ on approach to the reference through failures
+off the four-direction graph.
+
+\begin{corollary}[Using the plane at the first return]\label{cor:shoot-plane}
+At $t_1$ let $\Pi$ project onto the two left singular
+directions of $a,b$ together. Define
+\[
+ \chi=\|(I-\Pi)D\Pi\|_{\op},\qquad
+ g_B=\lambda_{\max}(D_B)-\lambda_{\min}(D_B),\qquad
+ D_B=\Pi D\Pi\big|_{\operatorname{ran}\Pi}.
+\]
+If the plane is separated from the other directions, the
+conclusions of Theorem~\ref{thm:target-shooting} still hold
+with the second condition in \eqref{eq:shoot-lag} replaced by
+\begin{equation}\label{eq:shoot-refine}
+ \frac{(2+q)\chi^2}{\log t_1}
+     \le c_\varepsilon\left(g_B+\frac{\log(2+q)}{2+q}\right).
+\end{equation}
+The neighborhood and constant can be decreased.
+\end{corollary}
+
+For example, if $g_B\ge c_0\chi^2$ for a fixed $c_0>0$,
+the first test alone suffices locally since
+$(2+q)/\log t_1\to0$. This includes an invariant plane
+($\chi=0$). The hard case for the orientation estimate
+is a nearly scalar compression coupled to its complement.
+No independence between the observed plane and the target
+is assumed.
+
+\paragraph{A family with an increasing gap.}
+In dimension four take $\beta=1$, $0<g<h_0$ sufficiently
+small and
+\[
+ D=\diag(1+h,1-h,1-g,1+g),\qquad
+ R=\diag(-\exp(-\gamma J_2),-I_2),\qquad 0\le h\le h_0.
+\]
+For $\gamma>0$ small the first plane is learned and the last
+pair collapses. As $\gamma\downarrow0$, $t_1\to\infty$ uniformly
+in $h$ by compactness and finite-time continuity at total reversal.
+At $h=0$ the two returns coincide. At $h=h_0$ the first
+plane contains the two extreme target values. The first
+passage calculation following \eqref{eq:first-pole} gives
+$1/b(t_1)\sim 2h_0t_1$: here the only nonzero skew entry
+at the start is the fastest one. Thus $q\ge c t_1$ at this
+endpoint, since the reciprocal decreases at bounded speed.
+
+For clarity, let $a_+,a_-$ denote the two radii on the first
+plane, with $a_+\ge a_-$, and $\theta$ its decreasing polar
+angle. The reciprocal difference $z=a_-^{-1}-a_+^{-1}$ satisfies
+$\dot z=2h-a_+a_- z$, so $0\le z\le 2ht$. At the first
+return $1/a_-\le 1/a_0+2h_0t_1$, whereas the other two
+reciprocals are at least $(1-g)t_1$. Thus $\Pi$ projects
+onto the first plane, and $\chi=0$. The return times are
+continuous in $h$: each ascending crossing is transverse
+since the radial pairings $\cos\theta\pm h$ increase strictly;
+$t_2$ is the maximum of $t_1$ and the ascending crossing for
+$a_-$. Consequently one can choose $h$ so that
+$q=\tfrac12(\log t_1)^{1-\varepsilon}$. The full spread stays
+at least $2g$, so the second test of \eqref{eq:shoot-lag}
+eventually fails, while Corollary~\ref{cor:shoot-plane}
+gives a neighborhood of almost-sure success about each of
+these failures, allowing fully coupled targets.
+
+\paragraph{Reduction to a sequence.}
+For finite return times suppose the graph conclusion fails
+along failures tending to the reference, satisfying either
+version of the test with $c_\varepsilon$ tending to zero.
+Such a sequence would exist if no neighborhood and positive
+constant worked. At each of these failures, \emph{every} unit direction
+in a local target chart is a limit of normalized secants
+between failures tending to that point. Indeed, excluding a
+double cone about one direction makes projection along it
+injective with Lipschitz inverse on the failure set in a
+small ball. The scalar graph function extends from the
+projection by the Lipschitz extension formula. We will use
+this observation with a direction chosen separately at each
+failure. First we show that both return times are finite
+at interior failures.
+
+\subsection{Four variations at exit}
+
+Use the four-direction chart of \eqref{eq:chart}, with the
+normalized small block denoted by $Y_4$. For an empty old
+block use $Y_4=tX$. Choose a small fixed $r>0$ and use the exit
+time $\tau$ of Section~\ref{sec:cluster}, when the skew part of
+$Y_4$ differs from that on the nearby collapsing reference by
+norm $r$. The comparison reference has the same target and
+the same tangential coordinates. The rank assumption and the
+implicit function theorem supply this reference. The graph
+construction works smoothly in the entries of $D_4$: all
+mixed rates across the old split are strictly stable, and the
+symmetric and skew subspaces of the slow linearization stay
+separated. Thus the contraction defining the graph in
+Lemma~\ref{lem:graph} uses the same splitting for nearby
+symmetric matrices, including ties. A start on
+the six-equation graph will be treated separately below.
+
+\begin{lemma}[The limiting controls]\label{lem:shoot-controls}
+Along a sequence of failures approaching the reference off
+the graph, $\tau\to\infty$. In suitable orthogonal coordinates
+$B,C$ on the four directions, with $v=t/\tau$, the predictor
+on these directions multiplied by $\tau$ tends to
+\begin{equation}\label{eq:shoot-model}
+   \diag\big(-\omega\cot(\omega v) I_2+\omega J_2,-I_2/v\big),
+       \qquad 0<v< v_*:=\pi/\omega,\qquad \omega=r/\sqrt2 ,
+\end{equation}
+on compact subintervals. There are four simultaneous
+variation parameters
+\[
+ (\xi,\zeta,S),\qquad
+ \partial(\skw Y_4(\tau))=\diag(\xi J_2,\zeta J_2),\qquad
+ \partial D=\diag(0_P,S,0_C),\quad S=S^\top,\quad\tr S=0.
+\]
+They can be realized linearly by varying the initial rotation
+and the target, at fixed $\tau$. For convergent bounded
+parameters the variations converge on the same compact
+intervals. On $C$ the limit is $\zeta J_2$. On $B$ let $h$
+denote the logarithm of the positive radius in the half-angle
+frames of \eqref{eq:quadratic-polar}, and
+$a^\circ(v)=\omega/\sin(\omega v)$. The limiting variation is
+\begin{equation}\label{eq:shoot-residue}
+ \partial h^\circ(v)=
+    \xi\big(1/\omega-v\cot(\omega v)\big)I_2+v a^\circ(v)S .
+\end{equation}
+In particular its ratio to $a^\circ(v)$ tends to
+$v_*[(\xi/\omega)I_2+S]$ as $v\uparrow v_*$.
+\end{lemma}
+\begin{proof}
+The exit cone argument giving \eqref{eq:cluster-integrable}
+uses only the gap to $P$ and the separation between symmetric
+and skew rates, so applies at the fourfold tie. In particular
+the six initial normal variations map isomorphically to the
+six terminal skew entries. The old errors and tilts decay
+exponentially in $t/\log t$. The limiting equation for
+$Y_4$ on $0<v\le1$ is
+$vY_4'=Y_4+\K_{Y_4}(I)$. As in
+Proposition~\ref{prop:cluster-exit}, the small bounded solution
+is unique given its terminal skew part: integrate the symmetric
+part forward from $-\infty$ in $\log v$ and the skew part
+backwards from zero. The two kernels have bounded integrals
+and the remainder is a contraction for small $r$. Diagonalize
+the terminal skew part into two planes with frequencies
+$\omega_1\ge\omega_2\ge0$. The solution divided by $v$ on each
+is the scalar formula in \eqref{eq:shoot-model}, interpreted
+by continuity at zero. Continue on compact intervals before
+the first pole. The alignment ceiling for failure gives
+$\cos(\omega_1 v)+\cos(\omega_2 v)\ge0$ there, since the old
+block contributes its full alignment. Letting
+$v\uparrow\pi/\omega_1$ forces $\omega_2=0$.
+
+For a prescribed $S$ add a normal rotation variation to give
+the specified terminal skew data. We justify boundedness
+before taking limits, since shooting against a long growing
+mode can otherwise give large intermediate derivatives.
+At a fixed late entry the stable variation is bounded by
+$C|\partial\skw Y_4|+C_*|S|$, with the first constant bounded
+by the entry cone. In log time the linearized slow rows have
+principal parts $-I,+I$, with coefficient errors as small as
+desired on the exit box. Target forcing is $O(|S|)$.
+The stable old rows have damping of orders $t,t/\log t$
+and their couplings to the slow rows are exponentially small,
+as in \eqref{eq:delayed-fast}--\eqref{eq:delayed-local}.
+More explicitly, if $N_-,N_+$ are the suprema of the stable
+and skew variations, forward and backward integration give
+\[
+ N_-\le C N_+ + C_*|S|+\epsilon(N_-+N_+),\qquad
+ N_+\le C(|\xi|+|\zeta|+|S|)+\epsilon(N_-+N_+).
+\]
+Here $C_*$ can depend on the fixed entry time; the term
+$C N_+$ only uses the cone for homogeneous rotation variations.
+Taking $\epsilon$ small gives a uniform bound. The old rows
+and their variations are exponentially small on compact
+positive $v$ intervals: their forcing contains the old
+errors, since varying only the small target block preserves
+the decoupled equations. Compactness and the same two
+integrals give the unique bounded limiting variation.
+
+For $\xi,\zeta$ differentiate the two scalar solutions.
+For $S$ the angular variation on $B$ vanishes: the target
+variation is traceless symmetric, and the unperturbed radius
+is scalar. Also $S_\theta S S_\theta=S$ since $S$ anticommutes
+with $J_2$. Thus a traceless radius variation produces no
+terminal skew variation. By \eqref{eq:quadratic-polar}
+without the quadratic term in the limiting equation, the
+traceless log-radius variation $L$ solves
+$L'=a^\circ\cos\theta\, L+a^\circ S$ in $v$, where
+$(a^\circ)'=(a^\circ)^2\cos\theta$. Hence $(L/a^\circ)'=S$,
+and boundedness at zero fixes the integration constant.
+This proves \eqref{eq:shoot-residue}. The scalar and traceless
+residues are independent.
+\end{proof}
+
+\paragraph{Starts on the four-direction graph.}
+Every such start sufficiently near the reference is a limit
+of successes. Otherwise take a sequence of interior failures
+on the graph approaching the reference. At each one, for a
+prescribed arbitrarily late $\tau$, realize a terminal skew
+difference of norm $r$ with two equal positive frequencies.
+Indeed, on the six normal coordinates the map to the skew
+difference at $\tau$ is locally invertible as long as the cone
+estimates hold. Lift the straight segment from zero to the
+prescribed difference. The cone and \eqref{eq:cluster-integrable}
+keep all earlier differences in the box (use a box of radius
+several times $r$) and the initial perturbation is
+$O((t_*/\tau)^{1/2})$. Thus the lift continues by compactness
+and local invertibility. Take $\tau$ so large that these starts
+are still interior failures. The two-frequency calculation in
+Lemma~\ref{lem:shoot-controls} contradicts the alignment ceiling.
+
+\subsection{The interval of comparable radii}
+
+Fix $0<\alpha<\varepsilon/10$ and
+$1<\kappa<1+\alpha/10$. For large fixed $M$ choose
+$v_0<v_*$ on the increasing branch
+with $a^\circ(v_0)=M$ and put $t_0=v_0\tau$. On the four
+directions split off the returning pair by the rescaled gap
+at $t_0$. With $a=x_1,b=x_2$, stop at $t_s$ when $a=\kappa b$
+or $a=a_0$, whichever occurs first. Use the midpoint frames
+of \eqref{eq:pair} within these four directions, in the form
+\[
+ X_4=F\exp J(w)
+   \diag(S_\theta\exp(h)S_\theta,-t^{-1}S_\phi H S_\phi)
+      \exp J(w)F^\top,\qquad S_\theta=\exp(\theta J_2/2).
+\]
+Here $H$ is positive definite, $h$ symmetric and the common
+frame $F$ is horizontal. Choose its initial section at the
+limiting splitting. The small variables under transposition
+are $w,\theta,\phi$; we call these odd, the remaining ones even.
+All variations, including those at the stopping times, use
+the \emph{fixed times of the base trajectory}.
+
+\begin{lemma}[Length of the last interval]\label{lem:shoot-time}
+For failures off the four-direction graph, both times are
+finite near the reference and $t_1/\tau,t_2/\tau\to v_*$
+as the reference is approached. Along the proposed sequence,
+\[
+              1/a(t_s)+t_2-t_s\le C(1+q),\qquad
+              q=O((\log\tau)^{1-\varepsilon}).
+\]
+On $[t_0,t_2]$ one has $H=I+O(1/M)+o(1)$ and the odd
+variables stay small. The old block and its variations can be dropped
+from the four-dimensional equations at an exponentially
+small cost.
+\end{lemma}
+\begin{proof}
+The polar alignment of the leading $d-2$ directions is
+nondecreasing by Lemma~\ref{lem:partialalign}. At $t_0$ it
+is within $O(M^{-2})+o(1)$ of its maximum, since both
+returning angles are $O(1/M)$. To see what this enforces
+without any bound on $q$, let $(u_i,v_i)$ be the paired
+left and right singular vectors and put
+$d_i=(u_i^\top D u_i+v_i^\top D v_i)/2$ for every singular
+pair, using the index sets $+$ for the leading $d-2$ and
+$-$ for the last two. The sum of the $d_i$ on $+$ cannot
+exceed the sum of the leading $d-2$ eigenvalues of $D$.
+Since $d_i-u_i^\top Dv_i=\|D^{1/2}(u_i-v_i)\|^2/2$, we get
+\[
+ \sum_+\|u_i-v_i\|^2=O(M^{-2})+o(1),\qquad
+ \sum_-d_i=2+O(M^{-2})+o(1).
+\]
+The full alignment ceiling $\tr D-4\lambda_{\min}(D)$
+then gives $\sum_-\|u_i+v_i\|^2=O(M^{-2})+o(1)$.
+These estimates hold as long as the two groups are separated.
+They keep the gap open: the last two radii decrease while
+every leading radius below $a_0$ has reciprocal derivative
+bounded between two strictly negative constants. Before
+$t_0$ neither returning radius has hit $a_0$, by the exit
+box and compact continuation. Since $b(t_0)\sim M/\tau$,
+\[
+           v_0\tau\le t_1\le t_2\le v_0\tau+C\tau/M .
+\]
+Letting $M$ increase proves the two limits. In particular
+$q=o(t_1)$, even before imposing the proposed test.
+The last two reciprocal equations give $H=I+O(1/M)+o(1)$
+over this short interval in $v$. The singular-vector bounds
+give small $w,\theta,\phi$ while the old block stays close
+to its limit.
+
+Here and below the old coordinates are controlled as in
+Lemma~\ref{lem:inverse-pass}. At $t_0$ they are exponentially
+small in $\tau/\log\tau$, with exponent independent of
+large fixed $M$ by the negative cross rates for $P$ before
+the pole. Up to $t_1$ the physical cross coefficient costs
+$C/\log(1/a)$, whose integral is at most
+$C\sqrt\tau+C\tau/(M\log\tau)$ by splitting at
+$a=\tau^{-1/2}$ and using $\dot a\ge c a^2$.
+Choose $M$ large. From here on use the proposed sequence,
+so $q=O((\log\tau)^{1-\varepsilon})$. After $t_1$, $a$ stays below $1+o(1)$
+by the scalar equation in the four-block, leaving the
+fixed gap to $P$. The coefficient is bounded there.
+Stable convolution for the old active error and Gronwall
+for the old tilts therefore close the continuation, with
+both errors $O(\exp(-c\tau/\log\tau))$.
+
+If $a_s=a(t_s)=\kappa b(t_s)$, then
+$1/b-1/a=(\kappa-1)/a_s$ there.
+Up to $t_1$ its derivative is bounded below by
+$-a-O(M^{-2})-o(1)$, since the two diagonal target pairings
+are close to one. The elapsed time is at most $C/a_s$ and
+$\int a\,\dd t\le C\log(a_0/a_s)$. For large $M$ this gives
+$1/b(t_1)\ge c/a_s-C$. After $t_1$ the inverse radius of
+$b$ decreases at most at bounded speed, so
+$1/b(t_1)\le C(1+t_2-t_1)$. This proves the assertion about
+times. If $t_s=t_1$ it is immediate.
+
+For the differentiated old equations the same proof works:
+derivatives of their coefficients cost at most powers of
+$\tau$ and multiply exponentially small old variables,
+as in Lemma~\ref{lem:inverse-pass}. For clarity, before
+$t_s$ the other linearized rows below have coefficients
+$O(a)$ in physical time with $\int a=O(\log\tau)$; after
+$t_s$ they are bounded in physical time over an interval of
+length $o(\log\tau)$, as checked below.
+Thus even forward integration costs at most a fixed power of
+$\tau$. One may first bootstrap a larger polynomial bound
+and then absorb the exponentially small errors. We denote
+such errors, in values and one variation, by $\epsilon_\tau$,
+allowing a decrease of the exponent.
+\end{proof}
+
+We will need three size estimates. Set $\chi_0=\delta$, $g_0=0$
+for the theorem, and $\chi_0=\chi$, $g_0=g_B$ for the corollary.
+Write
+\begin{equation}\label{eq:shoot-sizes}
+ \Lambda=\log\tau,\qquad K=2+q,\qquad Q=K/\log K,
+ \qquad Q_0=(Q^{-1}+g_0)^{-1}.
+\end{equation}
+Then $K=O(\Lambda^{1-\varepsilon})$,
+$\chi_0^2 KQ_0/\Lambda=o(1)$ and $Q\Lambda^{-1+4\alpha}=o(1)$.
+The middle bound follows directly from \eqref{eq:shoot-refine}
+for the corollary. For the theorem, if $K>\Lambda^{1/3}$
+use the second test in \eqref{eq:shoot-lag} with
+$c_\varepsilon\to0$; otherwise it is immediate.
+Constants below may depend on
+$\alpha,\kappa$. Use the base clock and weights
+\[
+        L=\log(\tau a),\qquad \dd u=a\,\dd t/L,\qquad
+        u(t_0)=0,\quad U=u(t_s),\quad \omega_0=L/(\tau a).
+\]
+The clock is not varied. We have $L'/L=\dot a/a^2=1+O(\rho)$
+almost everywhere, with $\rho$ arbitrarily small for small
+$a_0$, large $M$ and late enough terms in the sequence.
+Since $L(0)\to\log M$ and
+$L(U)=\log\tau+O(\log(2+q))$ by Lemma~\ref{lem:shoot-time},
+we obtain $U\asymp\log\log\tau$,
+$\int_0^U\omega_0\,\dd u\le C/M$ and $1/L$ decreases at
+least exponentially in $u$. Put $W=|w|+|\theta|$,
+$s=W+|\phi|$, and for variations set
+\[
+ E=|\partial F|+|\partial H|,\quad N=E+|\partial h|+|\partial D|,
+ \qquad W_1=|\partial w|+|\partial\theta|,\quad
+ O=W_1+|\partial\phi|.
+\]
+With primes in $u$, $c_w=1/\kappa-C\rho$, and up to
+additive $\epsilon_\tau$,
+\begin{align}
+ |w|'&\le-c_w|w|+C\rho(|\theta|+|\phi|/L),&
+ |\theta|'&\le L(-c|\theta|+C\rho|w|),\label{eq:shoot-odd}\\
+ |\phi'|&\le C(\omega_0|\phi|+\rho |w|),&
+ E'&\le C\big(|\partial D|+\rho(N+O)\big),\label{eq:shoot-even}\\
+ |\partial h|'&\ge c L|\partial h|
+    -CL\big(|\partial D|+\rho(E+O)\big),\label{eq:shoot-growth}\\
+ |\partial w|'&\le-c_w|\partial w|
+     +C(\rho|\partial\theta|+|\partial\phi|/L+sN),\nonumber\\
+ |\partial\theta|'&\le L(-c|\partial\theta|+C\rho|\partial w|
++C|\partial\phi|/L+CsN),\nonumber\\
+ |(\partial\phi)'|&\le C\big((\omega_0+|w|)|\partial\phi|
+                      +\rho W_1+sN\big).\label{eq:shoot-linear}
+\end{align}
+The norm bounds are used almost everywhere, and a lower
+bound on a norm is integrated backwards.
+
+\paragraph{Verification of the estimates.}
+Write $B=S_\theta\exp(h)S_\theta/a$ with singular values in
+$[1/\kappa,1]$. In differentiating at each time freeze the denominator
+$a$. The cross equations in the $u$ clock have first terms
+$E_{CB} B^\top/2$ and $E_{BC}^\top B/2$ in the notation
+of \eqref{eq:rec-cross}, with remainders of relative size
+$O(1/L)$ through two derivatives. In this paragraph the
+subscripted $E_{ij}$ denotes the target in the two frames.
+These estimates follow by the power integral as in
+Lemma~\ref{lem:switch-comparison}. At the identity target,
+$w=\theta=\phi=0$, the first variations of
+$E_{CB},E_{BC}^{\top}$ are $-2\partial w,+2\partial w$.
+Taking half the difference of the frame velocities gives
+$-(\partial w)\exp(h)/a$ up to the $O(1/L)$ error.
+This yields the rate $c_w$ also for the value equation.
+At $w=0$ the difference vanishes for symmetric blocks,
+and dependence on $\phi$ occurs only in the remainder.
+The common velocity and its even derivatives are small,
+except for a bounded derivative in $D$; its odd derivatives
+are small by transposition. The diagonal frame velocities
+are $O((\|D_4-I\|+|w|)|w|)$, where $D_4$ denotes the
+four-dimensional target compression. These statements follow
+by expanding the midpoint exponentials as in \eqref{eq:pw}.
+
+In the angular equations the small block has intrinsic
+coefficient $O(\omega_0)$ and the returning one has damping
+at least $cL$ by \eqref{eq:quadratic-polar}. The skew target
+compressions have size $O(\rho|w|)$. The last radius has
+intrinsic coefficient $O(\omega_0)$ and bounded frame terms
+of the same quadratic form as above. This gives
+\eqref{eq:shoot-odd}--\eqref{eq:shoot-even}. For
+\eqref{eq:shoot-growth} the principal derivative in $h$ is
+$L\,\dd\exp_h/a$, with eigenvalues in $[L/2,L]$ on
+symmetric matrices by divided differences. The quadratic
+radius term costs $O(a_0 L)$ and the target and frame
+corrections cost $O(\rho L)$. In the log radius a diagonal
+frame rotation acts by a commutator with $h$, so only the
+bounded difference of its eigenvalues enters. Finally each
+even derivative of an odd equation carries a factor $s$
+by transposition. Differentiating the preceding formulas
+gives the last three rows.
+
+\subsection{Prescribing the orientation between returns}
+
+The fast derivative in the returning plane can be very
+large even if both radii are held fixed at the start of
+the lag. We deal with it by solving a scalar equation
+backwards while it expands and forwards while it contracts.
+
+\paragraph{Decay up to separation.}
+For a scalar or vector $f$ on $[0,U]$ use
+$[f]_p=\sup L^p|f|$ and put $p_*=1-\alpha$. Then
+\begin{equation}\label{eq:shoot-first-decay}
+ [W]_{p_*}\le C,\qquad W(U)\le C\Lambda^{-p_*}.
+\end{equation}
+Indeed, by the choice of $\kappa$ we can take $\rho$ small
+enough that $c_w-p_* L'/L\ge\alpha/2$. Multiply
+\eqref{eq:shoot-odd} by $L^{p_*}$, use bounded $\phi$,
+and integrate forwards. The two damped rows absorb their
+$O(\rho)$ couplings, since the $\theta$ kernel integrates
+$L$ with bounded norm. The initial term is bounded uniformly
+for large fixed $M$, as $W(0)=O(1/M)+o(1)$.
+Also $L(U)\sim\Lambda$ by Lemma~\ref{lem:shoot-time}.
+
+\paragraph{Coordinates during the lag.}
+For now suppose $q>0$. Then $b(t_1)<a_0/4$, so $t_s<t_1$.
+On $[t_s,t_2]$ we have $a/b\ge\kappa$. Up to $t_1$,
+$\dot a/a-\dot b/b>0$ at the ratio $\kappa$: indeed the
+two target pairings are close to one and $a_0$ is small
+compared with $\kappa-1$. Thereafter $a\ge a_0$ and $b\le a_0/4$.
+Use coordinates
+\[
+ r=(\log a,\log b,\psi),\qquad y=(F,H),\qquad z=(w,\theta,\phi),
+\]
+where the columns of $\exp(\psi J_2)$ diagonalize $h$ in
+decreasing order. Choose a continuous lift of $\psi$.
+Write the target in the returning frames as
+$E_{BB}=pI+jJ_2+Z_0$ with $Z_0$ symmetric traceless.
+Set
+\[
+ Z=(p\cos\theta+j\sin\theta)I+Z_0,\quad
+ g=j\cos\theta-p\sin\theta,\quad
+ m=\Lmean(a,b),\quad k=\frac{a+b}{2\log(a/b)} .
+\]
+For entries $Z_{ij}$ use the rotating eigenbasis, but keep
+$Z_0$ in the original returning frames. In physical time,
+\eqref{eq:quadratic-polar} gives, up to old errors,
+\begin{equation}\label{eq:shoot-polar}
+ \begin{aligned}
+ (\log a)^{\displaystyle\cdot}&=a(Z_{11}-a),&
+ (\log b)^{\displaystyle\cdot}&=b(Z_{22}-b),\\
+ \dot\psi&= k Z_{12}+f_\psi,&
+ \dot\theta&=m g+f_\theta .
+ \end{aligned}
+\end{equation}
+Indeed the off-diagonal entry of $\dot h$ in the eigenbasis
+is $(a+b)Z_{12}/2$ before the frame rotation. The terms
+$f_\psi,f_\theta$ are the negative half-sum and the signed
+difference of the two frame rotation speeds on the block:
+left and right singular angles are $\psi+\theta/2$ and
+$\psi-\theta/2$. In particular no power of $a/b$ multiplies
+a frame error.
+
+Two different integrals govern the long interval:
+\begin{equation}\label{eq:shoot-integrals}
+  \int_{t_s}^{t_2}(k+m)\,\dd t\le C Q,\qquad
+  \int_{t_s}^{t_2}\frac{\dd t}{\Lambda}\le C K/\Lambda .
+\end{equation}
+Here $k\asymp m$ since $a/b\ge\kappa$. Up to $t_1$ use
+$\int a\,\dd t\le C\log K$, and afterwards use
+$b\asymp (1+t_2-t)^{-1}$ and $m\le C/\log(2+t_2-t)$.
+Logarithmic derivatives of $k,m$ in the log radii are bounded.
+
+\paragraph{Slow terms.}
+The rows $\dot y,\dot w,\dot\phi,f_\psi,f_\theta$ are
+$O(1/\Lambda)$ through two derivatives in $(r,y,z,D)$.
+To check uniformity even for large $a/b$, resolve the
+two cross equations \eqref{eq:rec-cross} against the last
+block \emph{one column at a time} in the singular frames.
+For each $x=a,b$ the normalized integral has weight
+$(tx)^{-2s}$, hence the velocity and its first two
+derivatives cost $Cx/\log(tx)\le C/\Lambda$. Here
+$x\ge c/K$ by Lemma~\ref{lem:shoot-time}; inversion uses
+only the gap to the last block. Changing back to midpoint
+variables uses bounded trigonometric matrices and smooth
+maps of the small tilt. The intrinsic last-block term is
+$O(1/\tau)$. We use three refinements:
+\begin{enumerate}
+\item $\dot F$ and the $r$ derivatives of
+$(\dot y,f_\psi)$ cost at most $C(\delta+|w|)/\Lambda$.
+Indeed the cross target entries are $O(\delta+|w|)$,
+also after rotating the two returning columns. At $w=0$
+and a scalar target all cross motion vanishes for every $r$.
+\item The odd slow rows $\dot w,\dot\phi,f_\theta$ and
+their even derivatives cost $Cs/\Lambda$, by transposition.
+In the remaining angular term $g$ vanishes for $\theta=w=0$,
+has $\partial_\theta g\le-c$ and is independent of $\phi$.
+\item In the returning frames
+\[
+ Z_0=(F^\top D_4 F)_{BB}^{\rm tf}+O(|w|^2),
+\]
+where $\mathrm{tf}$ removes the trace. The first tilt
+derivative is skew, and differentiation in $F$ costs
+$C\delta$ since its scalar part is independent of $F$.
+The same estimates apply to the symmetric trace, and the
+derivatives of $Z$ in the odd variables are $O(s)$.
+\end{enumerate}
+
+We write subscripts $s$ for evaluation at $t_s$ (equivalently
+$u=U$). Since the time interval has length $O(K)$ and
+$K/\Lambda=o(1)$, the slow estimates and angular damping give
+\begin{equation}\label{eq:shoot-value-lag}
+ \sup s\le C s_s,\quad
+ \sup W\le C(W_s+(K/\Lambda)s_s),\quad
+ \sup|\phi-\phi_s|\le C(K/\Lambda)s_s ,
+\end{equation}
+up to $\epsilon_\tau$. Indeed the changes in $w,\phi$ are
+bounded by $C(K/\Lambda)\sup s$; for $\theta$ use damping
+$cm$ and forcing $Cm|w|+Cs/\Lambda$, then absorb.
+
+\paragraph{The constraint from the final pair.}
+Wait a fixed further time past $t_2$ to bring both returning
+radii close to one, and call this time $t_e$. Both radii are
+bounded below at $t_2$ and their pairings are close to one.
+Use $h,\theta$ again for this fixed wait, allowing a tie.
+Combine $P$ with the returning pair. As in the proof of
+Lemma~\ref{lem:cluster-last}, the last compression has
+spectrum near $(1,1)$, and the retained one is bounded below
+by $1-o(1)$ in the limit of vanishing entry errors. Thus
+\eqref{eq:switch-gap} holds uniformly: the missing compression
+can only decrease up to small errors by the proof of that
+estimate. Apply \eqref{eq:switch-decay} at $t_e$. The new
+tilt agrees with the old one padded by zero up to old errors,
+and the active skew component is $O(|\theta|)$.
+Consequently $|\phi(t_e)|\le C W(t_e)+\epsilon_\tau$.
+Over the fixed wait \eqref{eq:shoot-value-lag} still holds,
+since the cross derivatives are $O(1/\Lambda)$ and the
+intrinsic active equation preserves symmetry. Absorbing gives
+\begin{equation}\label{eq:shoot-value-end}
+ |\phi_s|\le C W_s+\epsilon_\tau,\qquad
+ s_*:=\sup_{[t_s,t_e]}s\le C\Lambda^{-p_*}.
+\end{equation}
+For $q=0$ the interval from $t_s$ to $t_e$ is bounded with
+both radii bounded away from zero. The same argument applies
+in $h,\theta$ throughout.
+
+\paragraph{Motion of the compression.}
+Write $A_c(t)=(F^\top D_4 F)_{BB}$ and $B_c(t)=(F^\top D_4 F)_{CB}$.
+Set $l=K/\Lambda$ and $\sigma=\chi_0+s_*$. Up to old errors,
+\begin{equation}\label{eq:shoot-frame}
+ \sup|B_c|\le C\sigma,\qquad
+ \sup|\dot F|\le C\sigma/\Lambda,\qquad
+ \int_{t_s}^{t_2}|\dot A_c|\,\dd t\le C l\sigma^2 .
+\end{equation}
+Indeed, at $t_1$ the left plane differs from the common plane by
+$O(s_*)$ up to the old errors. So $|B_c(t_1)|\le C\sigma$ in
+both versions of the test; for the corollary the gap of
+$A_c(t_1)$ also differs from $g_B$ by $O(s_*)$.
+In the first slow estimate above one can replace $\delta$
+by $|B_c|$: the cross terms at $w=0$ involve just $B_c$.
+Thus $|\dot F|\le C(|B_c|+s_*)/\Lambda$.
+Since $|\dot B_c|\le C|\dot F|$, integration on both sides
+of $t_1$ gives the first two bounds. Horizontality gives
+$|\dot A_c|\le C'|B_c||\dot F|$, proving the last one.
+In particular $\sigma=o(1)$ and $Q_0 l\sigma^2=o(1)$.
+
+\begin{lemma}[One time for the common angle]\label{lem:shoot-turn}
+For $q>0$ there is $t_p\in[t_s,t_2]$ such that, writing
+$\lambda=k(Z_{22}-Z_{11})$,
+\begin{equation}\label{eq:shoot-turn}
+ \int_{t_s}^{t_2} k|Z_{12}|\,\dd t+
+ \int_{t_s}^{t_p}(-\lambda)_+\,\dd t+
+ \int_{t_p}^{t_2}\lambda_+\,\dd t\le C .
+\end{equation}
+In particular the solution of $\dot x=\lambda x+k f+e$
+with $x(t_p)=0$ satisfies
+\[
+             \sup |x|\le C\big(Q_0\sup|f|+\int |e|\big).
+\]
+\end{lemma}
+\begin{proof}
+Use first the off-diagonal entry of $A_c(t)$ in the rotating
+basis in place of $Z_{12}$. Its angle derivative is the
+second diagonal entry minus the first. The error in both
+the velocity and the angular coefficient has integral
+$O(Qs_*^2+l)+\epsilon_\tau=o(1)$, including $f_\psi$ in
+the velocity. We discuss two cases.
+
+If $g_0 Q\le1$, then $Q_0\asymp Q$ and freezing $A_c$ at
+$t_1$ costs only $O(Ql\sigma^2)=o(1)$ more in these integrals.
+Its off-diagonal entry has the form $A\sin(2(\psi-\psi_0))$
+for a constant $A\ge0$. If $A=0$ the conclusions follow
+directly by integration, so take $A>0$.
+
+If $g_0 Q>1$, then $Q_0\asymp1/g_0$. Keep $A_c$ moving.
+Since $Q s_*=o(1)$ and $l\sigma^2=o(g_0)$,
+\eqref{eq:shoot-frame} keeps its eigenvalue gap comparable
+to $g_0$ throughout. Write the same sinusoid with
+$A(t)\asymp g_0$ and choose a continuous lift of its axis
+$\psi_0(t)$. Differentiating the eigenvector equation yields
+$\int|\dot\psi_0|\le C' l\sigma^2/g_0=o(1)$.
+
+In both cases the relative angle $y=\psi-\psi_0$ satisfies
+\[
+ \dot y=k A\sin(2y)+e_1,\qquad
+ \lambda=2k A\cos(2y)+e_2,\qquad
+ \int(|e_1|+|e_2|)=o(1).
+\]
+Let $z_0$ be the distance from $y$ to $\pi\mathbb Z$.
+Then $0\le z_0\le\pi/2$ and almost everywhere
+$|\dot z_0-k A\sin(2z_0)|\le |e_1|$. This holds also on
+the level sets of the corners, where $\dot z_0=0$ almost
+everywhere. Thus $\int k A|\sin(2y)|\le\pi/2+o(1)$,
+and $z_0$ can decrease by at most $o(1)$ on any subinterval.
+Take the first time $z_0\ge\pi/4$, or $t_2$ if none.
+Before it $\cos(2y)\ge0$; afterwards its positive part is
+bounded by $C|\sin(2y)|$, since $z_0\ge\pi/4-o(1)$ whenever
+this second interval is nonempty. This proves \eqref{eq:shoot-turn}.
+
+The propagator from $t_p$ is now bounded backwards on
+the first interval and forwards on the second, also between
+intermediate times in these directions. This suffices when
+$Q_0\asymp Q$ by \eqref{eq:shoot-integrals}. In the moving
+case it is bounded by $C\exp(-\int|\lambda|)$, with the
+integral over the intervening interval in increasing order.
+Use
+$g_0 k\le C(|\lambda|+k A|\sin(2y)|+|e_2|)$.
+The kernel integrates $|\lambda|$ with bounded norm, and
+the two other terms have bounded integrals. This gives
+the stated gain of $1/g_0$ on forcing proportional to $k$.
+\end{proof}
+
+\subsection{Three constraints at three times}
+
+For $q>0$ impose on the four parameters of
+Lemma~\ref{lem:shoot-controls} the homogeneous conditions
+\begin{equation}\label{eq:shoot-end}
+  \partial\log a(t_1)=0,\qquad
+  \partial\log b(t_2)=0,\qquad
+  \partial\psi(t_p)=0.
+\end{equation}
+All are at fixed physical times. For $q=0$ impose instead
+$\partial h(t_s)=0$, also three scalar conditions. Write
+$Y=E+|\partial D|$, so $N=Y+|\partial h|$.
+
+\begin{lemma}[Pullback through the two returns]\label{lem:shoot-pull}
+For any unit choice of parameters subject to these conditions,
+up to additive $\epsilon_\tau$,
+\begin{align}
+ |\partial h(t_s)|&\le C Q(Y_s+O_s),\label{eq:shoot-h-end}\\
+ |\partial\phi_s|&\le C\big((W_1)_s+s_* Q Y_s\big).
+                                                    \label{eq:shoot-pull}
+\end{align}
+\end{lemma}
+\begin{proof}
+Suppose $q>0$. On $[t_s,t_2]$ let $Y_*,O_*$ be the
+suprema of $Y,O$, and set $R_*=\sup|\partial r|$.
+The slow estimates, with the refinement in
+\eqref{eq:shoot-frame}, give
+\begin{align}
+ Y_*&\le C\big(Y_s+l(O_*+\sigma R_*)\big),\label{eq:shoot-y}\\
+ O_*&\le C\big(O_s+s_*(Y_*+R_*)\big),\label{eq:shoot-o}\\
+ \sup W_1&\le C\big((W_1)_s+l O_*+s_*(Y_*+R_*)\big),\nonumber\\
+ \sup|\partial\phi-\partial\phi_s|
+       &\le C l\big(O_*+s_*(Y_*+R_*)\big).\nonumber
+\end{align}
+Indeed, integrate the slow estimates, absorbing $ClY_*$.
+For $\partial\theta$ the coefficient is at most $-cm$
+up to slow terms, and the other intrinsic terms cost
+$Cm(|\partial w|+s_*(Y_*+R_*))$. Here
+$|\partial m|\le Cm|\partial r|$ and $|g|\le Cs_*$.
+Use the kernel with damping $cm$ and then absorb $ClO_*$.
+
+\paragraph{Differentiating a moving compression.}
+Only the normal part of the frame derivative is multiplied
+by the cross block $B_c$. To control rotation inside the plane,
+write $V=F^\top\partial F$, $\Omega=F^\top\dot F$.
+Then $\dot V=[V,\Omega]+\partial\Omega$ and $\Omega$ is
+block off-diagonal for every perturbation. Consequently
+\[
+ \sup|V_{BB}|\le C(Y_s+l\sigma Y_*),\qquad
+ \sup|\partial A_c|\le C(Y_s+\sigma Y_*).
+\]
+The second bound follows by differentiating $F^\top D_4 F$:
+the off-diagonal part of $V$ acts through $B_c$, and the
+diagonal part is bounded by the first estimate. Replacing
+$A_c$ by the symmetric part of $E_{BB}$ adds at most
+$C'(s_*^2Y_*+s_* O_*)$ by the tilt expansion.
+
+\paragraph{The radial equations.}
+Put $B_*=Y_s+\sigma Y_*+s_* O_*$ and
+$R_d=\sup(|\partial\log a|+|\partial\log b|)$.
+The diagonal variation of the compression in the rotating
+basis is bounded by $C(B_*+(\delta+s_*)|\partial\psi|)$.
+Here the internal rotation still costs the full spread.
+For the first radius the homogeneous coefficient is
+$a(Z_{11}-2a)$. Up to $t_1$ this is at least $ca$.
+After $t_1$ it is bounded and becomes strictly negative
+in bounded time, since $Z_{11}$ stays close to one and
+$a(t_1)=a_0$. Thus integrating from zero at $t_1$ in
+both directions has bounded cost on a forcing of size $a$.
+For the second radius integrate backwards from $t_2$,
+using $b(Z_{22}-2b)\ge cb$. We obtain
+\begin{equation}\label{eq:shoot-rad}
+ R_d\le C(B_*+(\delta+s_*)\sup|\partial\psi|).
+\end{equation}
+
+\paragraph{The common angle.}
+The homogeneous angular coefficient is exactly $\lambda$
+in Lemma~\ref{lem:shoot-turn}, since the scalar part of $Z$
+drops out. The term from varying $k$ costs
+$C k |Z_{12}| R_d$ and hence has integral at most $C R_d$.
+At fixed angle the variation of $Z_{12}$ costs $CB_*$.
+The variation of $f_\psi$ costs
+$C(Y_*+O_*+\sigma R_*)/\Lambda$.
+Using the forcing estimate of Lemma~\ref{lem:shoot-turn} gives
+\[
+ \sup|\partial\psi|\le C\big(R_d+Q_0 B_*+
+                   l(Y_*+O_*+\sigma R_*)\big).
+\]
+Substitute \eqref{eq:shoot-rad} and absorb the small
+multiple of $R_*$, since $\delta+s_*=o(1)$:
+\begin{equation}\label{eq:shoot-r}
+ R_*\le C\big(Q_0 B_*+l(Y_*+O_*)\big).
+\end{equation}
+
+\paragraph{Closing the feedback estimate.}
+First \eqref{eq:shoot-y}--\eqref{eq:shoot-o} give
+\[
+ Y_*\le C(Y_s+l O_s+l\sigma R_*),\qquad
+ O_*\le C(O_s+s_*Y_s+s_* R_*).
+\]
+Substitution in \eqref{eq:shoot-r} costs at most
+\[
+ C Q_0(Y_s+O_s)+
+ C\big(Q_0 l\sigma^2+Q_0 s_*^2+l\big)R_* .
+\]
+The coefficient of $R_*$ tends to zero by
+\eqref{eq:shoot-sizes} and \eqref{eq:shoot-value-end}.
+In particular the two factors of $\chi_0$ in
+$Q_0 l\chi_0^2$ have different origins. One bounds the change
+of frame caused by a change of orientation; the other bounds
+the resulting change of the target compression.
+We conclude
+\[
+ R_*+Y_*+O_*\le C Q_0(Y_s+O_s)\le C Q(Y_s+O_s).
+\]
+At $t_s$ the eigenvalue gap of $h$ is the fixed $\log\kappa$,
+so this implies \eqref{eq:shoot-h-end}. At $t_2$ the gap
+is also bounded above since $b(t_2)=a_0/4$. For the fixed
+wait to $t_e$ we can therefore return to $h,\theta$ with
+bounded derivative. The even derivatives remain bounded by
+$C Q(Y_s+O_s)$. By \eqref{eq:shoot-o} and the two rows
+following it, and by the same odd estimates on the fixed wait,
+\begin{equation}\label{eq:shoot-odd-end}
+ W_1(t_e)+|\partial\phi(t_e)-\partial\phi_s|
+ \le C\big((W_1)_s+l O_s+s_* Q(Y_s+O_s)\big).
+\end{equation}
+For $q=0$ the condition $\partial h(t_s)=0$ directly gives
+these bounds by bounded-time integration, using the same
+even and odd splitting with $h$ in place of $r$.
+In particular $\phi$ enters the other odd equations only
+through frame terms of order $1/\Lambda$.
+
+\paragraph{Using the secants.}
+At the final time \eqref{eq:switch-weighted} gives
+\[
+ |\partial\phi(t_e)|\le C\big(W_1(t_e)+W(t_e)N(t_e)\big)
+                                      +\epsilon_\tau .
+\]
+Indeed, fix the base trajectory and $t_e$ and take two
+failures tending to it along secants approaching the chosen
+variation. Their entry data satisfy the same strict bounds
+by continuity. Divide the two-point estimate by the secant
+length and use the smooth finite-time map. Changes of target
+are allowed in that estimate. The skew component of the
+enlarged active block and its even derivatives are of order
+$|\theta|$ up to old errors. No derivative of the trapping
+graph is needed. Now use \eqref{eq:shoot-odd-end} and absorb
+$C(l+s_* Q)O_s$ on the angular component, since
+$l+s_*Q=o(1)$. This proves \eqref{eq:shoot-pull}.
+\end{proof}
+
+\subsection{The cost of a late radial perturbation}
+
+Equation~\eqref{eq:shoot-h-end} allows a factor $Q$ at
+separation. The reason it is affordable is that the
+log-radius equation grows at rate $L$ in the $u$ clock:
+a terminal perturbation matters for only $O(1/\Lambda)$
+units of this clock when propagated backwards.
+
+\begin{lemma}[Uniform estimate before separation]\label{lem:shoot-bounded}
+For unit parameters satisfying the three constraints,
+\begin{align}
+ [s]_{p_*}&\le C,\label{eq:shoot-decline}\\
+ [Y]_{-\alpha}+[W_1]_{2\alpha}+[\partial\phi]_\alpha
+ &\le C_M\big(Y(0)+W_1(0)+\epsilon_\tau\big).
+                                                    \label{eq:shoot-bound}
+\end{align}
+Writing $A=[Y]_{-\alpha}$, $B=[W_1]_{2\alpha}+[\partial\phi]_\alpha$,
+we also have
+\begin{equation}\label{eq:shoot-layer}
+ |\partial h(u)|\le C L(u)^\alpha (A+B)
+  + C Q\Lambda^\alpha (A+B)\exp\left(-c\int_u^U L\right)
+  +\epsilon_\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrate the $\phi$ row of \eqref{eq:shoot-even} backwards
+from \eqref{eq:shoot-value-end}. Since $\int\omega_0$ is bounded
+and $L'/L$ is bounded below, \eqref{eq:shoot-first-decay}
+gives \eqref{eq:shoot-decline}. In particular $\int|w|$ is
+bounded uniformly in $M$. The bound on $[s]_{p_*}$ can be
+taken independent of small $a_0$: in transferring values up
+to $t_e$ the angular forcing $Cm|w|$ is integrated against
+the kernel with damping $cm$, including on the fixed wait.
+The slow errors on that wait tend to zero for each fixed
+$a_0$, and the terminal estimate is used in the same fixed
+box. Suppress old errors in what follows;
+all the weights and losses below are at most powers of $\Lambda$.
+
+Integrating \eqref{eq:shoot-growth} backwards, with
+$J(u)=\exp(-c\int_u^U L)$, gives
+\[
+ |\partial h(u)|\le C L(u)^\alpha
+       \big(A+\rho B\big)+C Q\Lambda^\alpha(A+B)J(u).
+\]
+Indeed, $|\partial D|$ in that equation is bounded pointwise
+by $Y$, and the terminal value is bounded by
+\eqref{eq:shoot-h-end}. The kernel with damping $cL$
+integrates the forcing weight $L$ with bounded norm also
+after inserting $(L(v)/L(u))^\alpha$, since $L'/L$ is bounded
+and $L(0)$ large. Moreover, for bounded fixed $p$,
+\[
+ \int_0^U J(u)\,\dd u\le C/\Lambda,\qquad
+ \sup_{0\le u\le U}L(u)^p J(u)\le C_p\Lambda^p .
+\]
+Indeed $\int_u^U L\ge c'(L(U)-L(u))$ and
+$\dd u\le C\,\dd L/L$.
+
+Apply these estimates to the even row of \eqref{eq:shoot-even}
+integrated forwards with weight $L^{-\alpha}$. The term
+$|\partial D|$ is constant, and convolution with
+$(L(v)/L(u))^\alpha$ for $v\le u$ costs $C/\alpha$.
+The contribution of the terminal term costs at most
+$C Q\Lambda^{\alpha-1}(A+B)=o(1)(A+B)$. Thus
+\begin{equation}\label{eq:shoot-a}
+ A\le C_\alpha\big(Y(0)+\rho(A+B)\big)+o(1)(A+B).
+\end{equation}
+For the odd rows it is the product $sN$ that occurs.
+By \eqref{eq:shoot-decline},
+\[
+ [sN]_{2\alpha}
+ \le C_\alpha\big(A+\rho B+
+             Q\Lambda^{-1+4\alpha}(A+B)\big).
+\]
+This is the second use of the small lag relative to $\Lambda$.
+
+Integrate the $\partial w,\partial\theta$ rows of
+\eqref{eq:shoot-linear} forwards as in \eqref{eq:shoot-first-decay}.
+Integrate the $\partial\phi$ row backwards, using the bounded
+integral of $\omega_0+|w|$. This yields
+\begin{align*}
+ [W_1]_{2\alpha}&\le C_\alpha\big(L(0)^{2\alpha}W_1(0)
+        +\rho B+[sN]_{2\alpha}\big),\\
+ [\partial\phi]_\alpha&\le C_\alpha\big(
+       L(U)^\alpha|\partial\phi_s|+\rho B+[sN]_{2\alpha}\big).
+\end{align*}
+Here $L^{\alpha-1}\le\rho$ for large $M$, and the backward
+integral of $L^{-2\alpha}$ from $u$ is at most
+$C_\alpha L(u)^{-2\alpha}$. The terminal cost by
+\eqref{eq:shoot-pull} is at most
+$C(\Lambda^{-\alpha} B+Q\Lambda^{-1+3\alpha} A)$.
+We obtain
+\[
+ B\le C_\alpha\big(L(0)^{2\alpha}W_1(0)+A+\rho B\big)
+                                          +o(1)(A+B).
+\]
+Choose $\rho$ sufficiently small after $\alpha$, then take
+the sequence sufficiently far out. Combining with
+\eqref{eq:shoot-a} and absorbing proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:target-shooting} and Corollary~\ref{cor:shoot-plane}]
+The three constraints in \eqref{eq:shoot-end} (or the three
+entries of $\partial h(t_s)$ if $q=0$) are linear functions
+of $(\xi,\zeta,S)$ at fixed times. Choose a unit vector in
+their kernel and pass to a convergent subsequence. There is
+no requirement to choose this vector smoothly from one
+trajectory to another.
+
+The right hand side of \eqref{eq:shoot-bound} is bounded by
+Lemma~\ref{lem:shoot-controls}. For each fixed $v_0<v<v_*$
+the observation $t=\tau v$ eventually precedes $t_s$,
+since the limiting radii there agree and are finite after
+scaling. At this $v$ the clock weight tends to
+$\log a^\circ(v)$, while $L(U)\sim\Lambda$. The terminal
+term in \eqref{eq:shoot-layer} therefore vanishes exponentially
+in $\Lambda$. Passing to the limit gives
+\[
+   |\partial h^\circ(v)|\le
+          C_M\big(1+\log a^\circ(v)\big)^\alpha .
+\]
+Divide by $a^\circ(v)$ and let $v\uparrow v_*$. By
+\eqref{eq:shoot-residue} the limiting parameters satisfy
+$(\xi/\omega)I_2+S=0$. Taking the trace gives $\xi=0$,
+then $S=0$. Thus $|\zeta|=1$.
+
+But at $v_0$ this remaining variation is purely skew on $C$.
+It changes neither subspace, neither positive radius nor the
+active angle. In particular $E(0)+|\partial D|+W_1(0)\to0$.
+Equation~\eqref{eq:shoot-bound} forces $\partial\phi(0)\to0$,
+whereas the limiting variation $\zeta J_2$ of the scaled
+block $-I_2/v_0$ gives $|\partial\phi(0)|\to v_0$.
+This contradicts the secant property and proves the local
+graph assertion. A countable subcover suffices; each graph
+is null in the full target space. Together with the
+four-direction graph argument this proves the theorem.
+\end{proof}

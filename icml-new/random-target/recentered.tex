@@ -1,0 +1,243 @@
+\section{Angular estimates near the collapse graph}
+\label{sec:recentered}
+
+If the initial angle cancels the quadratic shift, the remaining
+displacement can be much smaller than the spectral spread. Two
+estimates will be useful. In the small block we measure growth
+relative to the exact graph of complete loss. Once a displacement
+is visible, a polar estimate bounds the number of directions
+that can still be lost without tracking individual returns.
+
+\subsection{Following a displacement from the graph}
+
+The graph of Proposition~\ref{prop:fixed-graph} moves with
+the flow. Subtracting its value at the current time eliminates
+the additive forcing from the angular equation. Divide the
+predictor and target by $\beta_d$ and multiply time by
+$\beta_d^2$, so $\delta=\|D-I\|_{\op}$ is the relative spread.
+Use $L,u,h$ and the block variables of \eqref{eq:pair};
+write $a_{\rm sk}$ as in Proposition~\ref{prop:fixed-graph}.
+For $m=d$ omit the retained and cross blocks, take $F=I$,
+$Y=tX$ and use the same small-block equation. Total collapse
+is equivalent to $Q_0=-I$ by \eqref{eq:limit} and monotonicity.
+
+\begin{lemma}[Displacement from the moving graph]\label{lem:relative-block}
+Write $x=(F,p,y,w,a_{\rm sk})$, $b=G_{ca}$ and
+$A=|b|+|w|+|a_{\rm sk}|$. In a sufficiently small fixed entry box
+at every sufficiently large time $t$ let
+\[
+        \zeta=z-\psi_t(x,D),
+\]
+where $\psi_t$ is the entry graph constructed in
+Proposition~\ref{prop:fixed-graph} starting at $t$
+($\psi_t=0$ if $m=d$). Then
+\begin{equation}\label{eq:relative-psi}
+ |\psi_t|\le C A^2,\qquad \|\partial_x\psi_t\|\le C A .
+\end{equation}
+For the vector field $(x',z')=(f,g)$,
+\begin{equation}\label{eq:relative-block}
+ \zeta'=g(x,z)-g(x,\psi_t)
+     -\partial_x\psi_t\,[f(x,z)-f(x,\psi_t)] .
+\end{equation}
+The prime is the derivative in $u$, so $h\,\dd u=\dd t/t$.
+\end{lemma}
+\begin{proof}
+The construction gives uniform $C^2$ bounds in entry data and $D$
+for all later starting times. For $w=a_{\rm sk}=0$ the graph is
+zero by symmetry, so its derivatives in $F,p,y$ vanish there.
+If also $b=0$, the derivative in $a_{\rm sk}$ vanishes by block
+decoupling, and the derivative in $w$ vanishes by reflection of
+the whole small block, sending $w$ to $-w$ and preserving $z$.
+These symmetries apply by uniqueness of the trapped orbit; for
+example in the decoupled case the skew part of the small block
+stays zero and the two diagonal blocks stay close to their centers
+by their stable symmetric equations. Removing $b$ changes $D$
+by $O(|b|)$ at fixed $F$. The derivative estimate and then the
+value estimate follow by the mean value formula.
+
+The flow maps the graph locally into the later graph by
+uniqueness of the trapped solutions. Its projection onto $x$
+is locally invertible for short times. Thus $\psi_t$ is
+differentiable in time and the chain rule gives
+\eqref{eq:relative-block}.
+\end{proof}
+
+\paragraph{Frame errors.}
+The cross equations in Lemma~\ref{lem:pair} are linear in the
+mixed target entries with uniformly smooth coefficients. Hence
+$|\partial_z v|+|\partial_z w'|\le C(|b|+|w|)$.
+The diagonal frame terms and their $z$ derivatives are
+$O(|w|(|b|+|w|))$. In particular the factor $L$ in the
+retained equation creates no loss: the entire term multiplied
+by $L$ in \eqref{eq:pairp} is independent of $z$.
+
+\paragraph{The moving symmetric center.}
+Keep the notation $A,b,\zeta$ of Lemma~\ref{lem:relative-block}.
+In the midpoint frame set
+\[
+ C_0=I+G_{cc},\qquad P=\sym Y+C_0^{-1}.
+\]
+Use $\mathcal A_C$ for the operator on skew matrices multiplying
+entry $ij$ in an orthonormal eigenbasis of $C\succ0$ by
+\begin{equation}\label{eq:return-rate}
+ \alpha_{ij}(C)=\frac{\sinh(\log(\lambda_i/\lambda_j))}
+                      {\log(\lambda_i/\lambda_j)}
+    \quad(\lambda_i=\lambda_i(C)),
+\end{equation}
+with quotient one at equality. This is intrinsic and smooth,
+by the power series in the commutator with $\log C$. In particular
+$\|\mathcal A_{C_0}-I\|\le C\delta^2$. The quadratic dependence
+would be lost by linearizing at $-I$ instead of $-C_0^{-1}$.
+
+\begin{lemma}[Quadratic error in the expansion rate]\label{lem:return-rate}
+In the entry box of Lemma~\ref{lem:relative-block},
+\begin{align}
+ (|P|)'&\le -c h|P|+C h(t^{-1}+|\zeta|^2)+C A^2 ,
+ \label{eq:return-symmetric}\\
+ |\zeta'-h\mathcal A_{C_0}\zeta|
+   &\le C\big[h(t^{-1}+|P|+|\zeta|)+A^2\big]|\zeta| .
+ \label{eq:return-rate-bound}
+\end{align}
+\end{lemma}
+\begin{proof}
+The equation for $G$ gives $|C_0'|\le 2|b||v|\le C A^2$,
+and $E_{cc}=C_0+O(A^2)$ in \eqref{eq:pairy}.
+At $-C_0^{-1}$ the bracket $Y+\K_Y(C_0)$ vanishes. Its
+derivative is the multiplier \eqref{eq:return-rate} on skew
+matrices and its negative on symmetric matrices, by the
+calculation after \eqref{eq:rest}. Taylor expansion gives the
+first estimate. In \eqref{eq:relative-block} expand the skew derivative at
+the same center. Its error in the bracket is
+$O(t^{-1}+|P|+|\zeta|+A^2)$. The extra derivative of the
+symmetric row in the skew variable vanishes at the center
+and has the same bound. The cross velocities change by
+$O(A)|\zeta|$ and are multiplied by $\partial_x\psi_t=O(A)$
+in \eqref{eq:relative-block}. The diagonal frame terms already
+cost $O(A^2)|\zeta|$. This proves the second estimate, also
+when the retained group is empty.
+\end{proof}
+
+\subsection{Restarting the angular test at late times}
+
+For a late observation time, the power of time in
+\eqref{eq:radial-tail-cost} is too costly. At fixed dimension,
+the finite set of possible limiting losses gives a logarithmic
+bound instead. Here we again work in the original units.
+
+\begin{lemma}[Length estimated from the candidate loss levels]
+\label{lem:levels-length}
+At fixed dimension and $a_-\le\beta_i\le a_+$ write
+$X=QH$ in the polar frame, $L=\tfrac12\|X-D\|_F^2$,
+$g=\sqrt{-\dot L}$ and $\ell(t)=\log(\e+t)$. Then
+\begin{equation}\label{eq:levels-length}
+ \int_0^t g\,\dd v\le C\ell(t)^{3/2},\qquad
+ \int_0^t\|(I-Q)H\|_F\,\dd v\le C\ell(t)^2 .
+\end{equation}
+The constants need no separation of the $\beta_i$.
+\end{lemma}
+\begin{proof}
+In singular frames $X=L_x\diag(\sigma_i)R_x^*$ put
+$B=L_x^*D R_x$ and $N=B-\diag(\sigma_i)$. Then
+\[
+ g^2=\sum_{ij}\Lmean(\sigma_i^2,\sigma_j^2)|N_{ij}|^2,\qquad
+ \Lmean(\sigma_i^2,\sigma_j^2)\ge
+ c\,\frac{\max(\sigma_i^2,\sigma_j^2)}{\ell(t)} .
+\]
+Indeed $c/(1+t)\le\sigma_i\le C$ by scalar comparison.
+For corresponding singular vectors $l_i,r_i$,
+\[
+ (D+\sigma_i I)(r_i-l_i)
+    =(Dr_i-\sigma_i l_i)-(Dl_i-\sigma_i r_i).
+\]
+Multiply by $\sigma_i$, square and sum. The two residuals are
+the column and row errors in the singular frames, giving
+$\|(I-Q)H\|_F\le C\sqrt{\ell(t)}\,g$.
+
+Consider the at most $2^d$ levels
+$\mathcal C=\{\tfrac12\sum_{i\in J}\beta_i^2:J\subset\{1,\ldots,d\}\}$.
+We claim
+\begin{equation}\label{eq:level-slope}
+      \operatorname{dist}(L,\mathcal C)\le C\sqrt{\ell(t)}\,g .
+\end{equation}
+Write $b=\sqrt{\ell(t)}\,g$ and assume $b$ small, the other case
+following from bounded loss. Split at $\sigma_i=a_-/2$ into
+large and small blocks. Every row or column of $N$ with large
+index has norm at most $Cb$. Thus $B$ is within $Cb$ of the
+block diagonal matrix with blocks $\diag(\sigma_{\rm large})$
+and $B_{\rm small,small}$. In particular the latter block has
+least singular value at least $3a_-/4$ when nonempty. Every
+small column of $N$ therefore has norm at least $a_-/4$,
+so each small $\sigma_i$ is $O(b)$ by the weighted bound.
+Consequently $L$ differs from
+$\tfrac12\|B_{\rm small,small}\|_F^2$ by $O(b)$.
+The singular values of this block match a subset of the $\beta_i$
+up to $O(b)$ by the same block approximation. This proves
+\eqref{eq:level-slope}, including the empty-block cases.
+
+On $[0,t]$ the portion with loss within $(1+t)^{-1}$ of a level
+contributes at most $C_d$ to $\int g$ by Cauchy--Schwarz:
+the total loss drop on that portion is at most $2^{d+1}/(1+t)$.
+On the complement integrate $\dd(-L)/g$ using
+\eqref{eq:level-slope}; the integral of the reciprocal distance
+outside these intervals is at most $C_d\ell(t)$. This proves
+both assertions.
+\end{proof}
+
+\begin{lemma}[Late angular test]\label{lem:levels-restart}
+Under the preceding spectral bounds, put
+$\omega=\beta_d-\beta_1$. For any $u\ge0$ and $0<r\le1$,
+\begin{equation}\label{eq:levels-restart}
+ \frac{q(T)}d\le F_r(Q_u)
+        +\frac{C\omega}{r}\log^4\!\left(\frac{\e+u}{r}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We record the differential bound also for a target of the
+form $D=MI+B+G$, where $B,G$ are symmetric and $M>0$.
+This will allow us to treat the larger eigenvalues separately
+in Corollary~\ref{cor:weak-volume}. Put
+$\mathcal R=\log H-Q(\log H)Q^*$ for $X=QH$.
+
+\paragraph{The cost of a narrow test.}
+Let $\rho$ grow from $r$ to one with
+$\dot\rho/\rho\le M\lambda_{\min}(H)$. For the test matrix
+$G_\rho$ in \eqref{eq:turn-der},
+\[
+ \frac{|f'_\rho(\theta)|}{|1-\e^{\mathrm i\theta}|}
+   =\frac{\rho^2|\cos(\theta/2)|}
+       {2(\cos^2(\theta/2)+\rho^2\sin^2(\theta/2))^2}
+   \le C/\rho ,
+\]
+using the continuous extension at zero. Thus
+\[
+ \|[H,G_\rho]\|_F+\|\Lambda_H G_\rho\|_F
+ \le C\|G_\rho H\|_F
+ \le (C/r)\|(I-Q)H\|_F .
+\]
+The first inequality uses the arithmetic upper bound on the
+logarithmic mean in an eigenbasis of $H$, the second the
+spectral calculus in a basis of $Q$. In \eqref{eq:turn-der}
+the arithmetic mean term absorbs the width derivative. Using
+the commutator estimate of Proposition~\ref{prop:turn-transfer}
+and $\|\Lambda_H G_\rho\|_F\le C/r$ for bounded radii yields
+\begin{equation}\label{eq:late-width}
+ \frac{\dd}{\dd t} F_{\rho(t)}(Q_t)
+ \le \frac C r\Big((\|\mathcal R\|_F+\|B\|_F)\|(I-Q)H\|_F
+                   +\|\skw(Q^*G)\|_F\Big).
+\end{equation}
+
+\paragraph{Integration.}
+Take $M=\beta_d$, $G=0$, so $\|B\|_{\op}=\omega$.
+By Lemma~\ref{lem:radial-lag} and \eqref{eq:levels-length},
+\[
+ \|\mathcal R(t)\|_F\le C\omega\int_0^t\|\skw X\|_F\,\dd v
+          \le C\omega\ell(t)^2 .
+\]
+Choose $\dot\rho/\rho=Mp(t)$ with $p'=-p^2(M+p)$, $p(0)=1$.
+Then $\lambda_{\min}(H)\ge p$, and $\rho$ reaches one at a time
+$v$ with $1+v\le C(1+u)/r$ by the scalar estimate following
+\eqref{eq:radial-tail-cost}. Integrate \eqref{eq:late-width}
+using \eqref{eq:levels-length} once more. Finally
+$(1-\omega/M)q(T)/d\le F_1(Q_v)$ by alignment, so the
+additional $O(\omega)$ is absorbed in \eqref{eq:levels-restart}.
+\end{proof}

@@ -1,0 +1,564 @@
+\subsection{Uniform entry away from higher multiplicities}
+
+We make the preceding local statement quantitative. For an even integer
+$2\le q<d$, write $\mathcal B_{D,q}$ for the rotations losing at least
+$q$ directions. We prove the stronger bound
+\begin{equation}\label{eq:qtube}
+ \mu\{R\in\mathcal B_{D,q}:s_{q+2}(I+R)\ge\gamma\}=0
+ \qquad\text{if}\qquad
+ 0<\gamma\le 1,\quad \delta\le c_0\gamma^{5/2}.
+\end{equation}
+When $q+2>d$ the singular value condition is void. Constants can
+be chosen simultaneously for the finitely many $q$.
+
+The useful norm depends on which directions have recovered.
+Use a fixed unitary eigenbasis of the initial rotation. The
+conformal solution $X^I$ from $kR$ with target $I$ stays diagonal
+in this basis; write $x_i(t)$ for its entries and $a_i=|x_i|$.
+For $t\ge1$ put
+\[
+ q_i(t)=t a_i(t),\qquad
+ |H|_{[t]}=\max_{ij}\frac{|H_{ij}|}{q_i(t)q_j(t)} .
+\]
+An entry involving two small radii has weight of order one.
+Only entries involving two recovered radii can cost the full
+factor $t^2$ on returning to the ordinary norm.
+
+\begin{lemma}[Comparison in moving weights]\label{lem:finite}
+Let $X^D$ start from the same $kR$, $k\ge1/c_+$.
+If $\delta T_0^{5/2}$ is sufficiently small, then on $1\le t\le T_0$,
+\[
+ |X^D-X^I|_{[t]}\le C\delta,\qquad
+ |V_D-V_I|_{[t]}\le C\delta t^{5/2}|\delta R| ,
+\]
+where $V_D,V_I$ are variations under the same change $\delta R$
+of the rotation. If $\delta R$ is supported on a square block
+whose conformal radii stay below $K/t$ throughout this interval,
+then
+\begin{equation}\label{eq:finite-variation}
+             |V_D-V_I|_{[t]}\le C_K\delta t^{3/2}|\delta R|.
+\end{equation}
+All bases and weights in the variation estimates are evaluated
+on the unperturbed conformal solution.
+\end{lemma}
+\begin{proof}
+There are two distinct sources of growth. The scalar radii can
+increase by a large factor when a plane recovers; the weights
+absorb this growth in \eqref{eq:weighted-prop}. Once a direction
+has recovered, its subspace can still rotate. The mixed equations
+damp differences of the two frames, while equivariance handles
+their common motion. The cancellations in \eqref{eq:weighted-second}
+and \eqref{eq:rotation-derivative} are what allow the same comparison
+to control a derivative on the remaining small block.
+
+\emph{Removing the initial radial transient.}
+The maps $(D,R)\mapsto X^D(1)$ have uniformly bounded first and second
+derivatives and their values lie in a fixed compact subset of the
+invertible matrices. For bounded $k$ this follows from $k\ge1/c_+$;
+for $k\to\infty$ use the radial change of variables in the proof of
+Theorem~\ref{thm:axis}. That short-time argument uses only a bounded
+target and an initial orthogonal matrix, in any dimension. Thus at
+time one both differences are $O(\delta)$, uniformly in $k$.
+All the following estimates start at time one.
+
+\emph{The cost of a long transient.}
+Along the conformal solution a fixed unitary basis diagonalizes
+$X^I$ at all times. Each diagonal entry $x=a\e^{i\theta}$ satisfies
+$\dot x=a^2(1-x)$, so $a$ stays bounded above and is at least
+$c/(1+t)$. Define
+\[
+ g(x)=a\,\mathbf 1_{\{a<1/4\}},\qquad
+ e(x)=a^2\mathbf 1_{\{a<1/4\}}+|1-x|\mathbf 1_{\{a\ge1/4\}} .
+\]
+Uniformly in the initial angle,
+\begin{equation}\label{eq:scalar-clock}
+ \int_1^{T_0} g(x(t))\,\dd t\le 2\log T_0+C,\qquad
+ \int_1^{T_0} e(x(t))\,\dd t\le C .
+\end{equation}
+Indeed $|1-x|$ decays at instantaneous rate $a^2$, which controls
+its integral where $a\ge1/4$. Reflect so $0\le\theta\le\pi$.
+In the middle third of this range $\int a\,\dd t$ is bounded by
+the angle equation. For $\theta\ge2\pi/3$, $\dot a\le-a^2/2$;
+for $\theta\le\pi/3$ and $a<1/4$, $\dot a\ge a^2/4$.
+These give the bound for $a^2$ on the small-radius pieces.
+On the former piece integrate
+$a=-\partial_t\log a+a(1+\cos\theta)-a^2$; on the latter use
+$a=\partial_t\log a+a(1-\cos\theta)+a^2$.
+The angular error integrals are bounded by integrating
+$(1\pm\cos\theta)/\sin\theta$ at the corresponding endpoint.
+Constant angles are immediate. Each piece contributes at most
+$\log T_0+C$ since the radius is monotone there.
+
+\emph{The variational equation.}
+Consider two diagonal entries $x,y$ of moduli $a,b$. The linearization
+at $X^I$ couples only the variation $v$ of entry $ij$ and the
+conjugate $w$ of the variation of entry $ji$. Write
+\[
+ m=\Lmean(a^2,b^2),\qquad A=\frac{m-b^2}{a^2-b^2},\qquad
+ B=1-A ,
+\]
+with $A=B=1/2$ at equality. Differentiating the powers in $\K$
+by first divided differences gives
+\[
+ \dot v=-mv+A(v\bar y+xw)(1-y)+B(\bar x v+wy)(1-x).
+\]
+The equation for $w$ is obtained by exchange and conjugation.
+These identities hold for real perturbations in complex coordinates
+since transposes become adjoints. The upper logarithmic growth
+rate of $\max(|v|,|w|)$ is bounded by the common row bound
+\[
+ -m+A\Re y+B\Re x-Ab^2-Ba^2+|Ax+By-xy|.
+\]
+Suppose $a\ge b$, so $A\le B$ by the arithmetic mean bound.
+When both radii are small, $m=Aa^2+Bb^2$ gives the upper bounds
+\[
+ A\Re y+B\Re x+Aa+Bb
+ \ \le\ \min\{a+b,\ (a+\Re x)+(b+\Re y)\}.
+\]
+For the second inequality use $(A-B)(a-b)\le0$.
+Thus two negative-real-part modes cost only a bounded integral
+by the angular estimate above. While at least one mode has
+positive real part, use $a+b$. Each small positive-real-part
+piece costs $\log T_0+C$, and a negative-real-part partner costs
+$O(1)$. Indeed the latter radius is at most $C/t$ by the decay
+for $\theta\ge2\pi/3$ and the middle-third estimate. The times
+with small radius and positive real part lie in an interval
+$[s,Cs]$, $s\ge1$: the middle third takes bounded logarithmic
+time since $a\ge c/(1+t)$, and for $\theta\le\pi/3$ a small
+radius reaches $1/4$ within $4/a$ units of time and cannot cross
+back. The same proof covers entry at time one.
+
+In the mixed case $a\ge1/4>b$, replace $x$ by $1$ in the row
+bound, keeping $A,B$ fixed and writing $m=Aa^2+Bb^2$.
+The error is $O(|1-x|)$ and the remainder is at most
+$A(|1-y|-1+\Re y)\le C b^2$.
+For two large radii use $-m+(a+b)(A|1-y|+B|1-x|)$.
+Consequently the homogeneous propagator $\mathcal P(t,s)$ of
+the conformal linearization satisfies
+\begin{equation}\label{eq:weighted-prop}
+     |\mathcal P(t,s)H|_{[t]}\le C|H|_{[s]},\qquad 1\le s\le t .
+\end{equation}
+Indeed, for each index the integral of $a_i$ on its small,
+positive-real-part pieces in $[s,t]$ is bounded by
+$\log(q_i(t)/q_i(s))+C$. On those pieces integrate
+$\partial_t\log q_i=1/t+a_i\cos\theta_i-a_i^2$ and use the
+bounded angular and square errors in \eqref{eq:scalar-clock}.
+On every other piece the log weight can drop by at most a constant:
+when the real part is negative, $c\le q_i\le C$ by the negative
+and middle-third bounds above; when the radius is large, $q_i$
+is comparable to $t$. There are boundedly many pieces since
+$\cos\theta_i$ is nondecreasing and $a_i$ can turn from decreasing
+to increasing only once. The pair estimates give
+\eqref{eq:weighted-prop}.
+
+The linear response to $D-I$ is $O(\delta)$ in these weights,
+including the time-one discrepancy. Indeed, while both radii are
+small, the weighted forcing is at most
+\[
+ C\delta\,\frac{\Lmean(a^2,b^2)}{t^2ab}
+               \le C'\delta\,(a+b)/t ,
+\]
+using $a,b\ge c/t$. Its integral is bounded by Cauchy--Schwarz
+and \eqref{eq:scalar-clock}. While one radius is large the
+unweighted forcing is $O(\delta)$ and the unweighted propagator
+is bounded on that piece. At its end $t'$ the product of the
+weights is at least $ct'$, cancelling the possible length $t'$.
+Apply \eqref{eq:weighted-prop} from each such end to the
+observation time, truncating the last piece there if necessary.
+
+\paragraph{Nonlinear terms in the same weights.}
+We give details because a bound using only the least singular
+value loses several powers of $T_0$. At a fixed time define
+$\|H\|_a=t^2|H|_{[t]}=\max_{ij}|H_{ij}|/(a_i a_j)$, and
+$\mathcal F_D(X)=\K_X(D)-XX^\top X$. In the Taylor expansion at $X^I$,
+the degree-$n$ terms evaluated on $H_1,\ldots,H_n$ satisfy
+\begin{equation}\label{eq:weighted-series}
+ \begin{aligned}
+ \left\|\frac{\dd^n \mathcal F_I}{n!}[H_1,\ldots,H_n]\right\|_a
+     &\le C^n\prod_j\|H_j\|_a &&(n\ge2),\\
+ \left\|\frac{\dd^n(\mathcal F_D-\mathcal F_I)}{n!}[H_1,\ldots,H_n]\right\|_a
+     &\le C^n\delta t\prod_j\|H_j\|_a &&(n\ge1).
+ \end{aligned}
+\end{equation}
+The first bound gains a factor $C_K/t$ if one argument is supported
+where both radii are at most $K/t$.
+
+To prove this, use the symmetric dilation of $X$ with off-diagonal
+blocks $X,X^\top$. Its absolute $p$ power has diagonal blocks
+$(XX^\top)^{p/2},(X^\top X)^{p/2}$. At $X^I$ it diagonalizes
+within each doubled index, with eigenvalues $\pm a_i$. For
+$g_p(x)=|x|^p$, $0\le p\le2$, and a path of $n+1$ nonzero
+nodes of bounded moduli $r_0,\ldots,r_n$, we use
+\begin{equation}\label{eq:weighted-dd}
+ |g_p^{[n]}|\le
+  C^n \max(r_0,r_n)^{-(1-p)_+}\prod_{j=1}^{n-1}r_j^{-1},
+ \qquad n\ge1 .
+\end{equation}
+In fact, sorting the moduli as $b_1\ge\cdots\ge b_{n+1}$,
+an upper bound is $C^n(b_1\cdots b_{n-1})^{-1}b_n^{-(1-p)_+}$.
+For nodes in one sign interval of length below $b_1/2$ this
+follows from the derivative bound $|g_p^{(n)}|/n!\le C^n b_1^{p-n}$
+there (Cauchy's formula). Otherwise use the divided-difference
+recursion at the two extreme real nodes, separated by at least
+$b_1/2$. For $n=1$ the numerator is at most $2b_1^p$; for
+$n\ge2$ the remaining ordered moduli in either sublist dominate
+$b_2,\ldots,b_{n+1}$. This proves the bound by induction, including
+repeated nodes by continuity. Keeping the internal moduli and
+the larger endpoint instead of the largest $n$ moduli, and
+placing the fractional exponent at that endpoint, only enlarges
+the bound.
+
+For clarity, the degree-$n$ matrix coefficient is a sum over
+paths of products of the $n$ perturbation entries times this
+divided difference, averaged over orders of the arguments.
+This follows by expanding the resolvent in the Cauchy formula
+on contours around the positive and negative spectra; partial
+fractions give the divided difference, with repeated nodes by
+continuity. Each perturbation contributes the two adjacent radii.
+After cancelling the two endpoint weights, one factor of each
+internal radius therefore remains in \eqref{eq:weighted-dd}.
+The bounded changes within doubled indices and the number of paths
+cost at most $C^n$.
+
+In $\K_X(I)$ the two powers have exponents $p,2-p$. If only
+one is differentiated, the other supplies the endpoint power
+$r^{2-p}$, absorbing $\max(r_0,r_n)^{-(1-p)_+}$ for the first
+power, and likewise on interchange. If both are differentiated,
+the shared index supplies $r^2$ and the two fractional losses
+sum to at most one, leaving at least one factor $r$ up to constants.
+Thus every internal index of the combined path still supplies
+a radius. For $n\ge2$ a perturbation supported on the indicated
+small block forces at least one internal radius to be $O(1/t)$.
+The cubic term has the same bounds directly. For $\K_X(D-I)$
+a nondiagonal insertion can separate the two paths. When both
+powers vary, their two inner endpoints absorb their respective
+fractional losses. When only one varies, its inner endpoint
+absorbs its loss and division by the unmatched outer radius
+costs at most $Ct$. This proves \eqref{eq:weighted-series}.
+The series represents the field for $\|H\|_a$ sufficiently small:
+the estimates give convergence, and the segment stays invertible
+since $\|(X^I)^{-1}H\|\le C\|H\|_a$. Analytic continuation on
+that segment identifies the sum.
+
+\paragraph{Large radii and simultaneous rotations.}
+The pointwise bound on the quadratic term would cost $T_0^3$
+after integration. We improve it by separating the perturbations
+that move the two singular frames together. Throughout the argument
+take $2\le T\le T_0$, $\Lambda=1+\log T$, and write
+$\mathcal L(t)=\dd \mathcal F_I(X^I(t))$. Call an index large if
+$a_i\ge1/4$ and small otherwise. Use the fixed unitary basis,
+so the adjoint represents transposition. For a path $H$ put
+\[
+ h=|H|_{[t]},\qquad
+ b_H=\max_{i,j\ {\rm large}}\frac{|H_{ij}|}{q_i q_j}
+ +\max_{\substack{i\ {\rm small}\\j\ {\rm large}}}
+       \frac{|H_{ij}-\overline{H_{ji}}|}{q_i q_j},
+ \qquad
+ \mathcal D(H)=\sup_{[1,T]}h+\Lambda^{-2}\int_1^T b_H\,\dd t ,
+\]
+using zero for empty maxima. For $\dot H=\mathcal L H+G$,
+\begin{equation}\label{eq:mixed-damping}
+ \int_1^T b_H\,\dd t
+ \le C\Lambda\left(\Lambda\sup h+\int_1^T|G|_{[t]}\,\dd t\right).
+\end{equation}
+Indeed, on a large-large pair the row bound is at most
+$-c+C(|1-x|+|1-y|)$ and the two log weights have derivatives
+bounded below by $-C(|1-x|+|1-y|)$. Integrate the resulting
+norm inequality with the errors multiplied by $\sup h$.
+On a mixed pair, with $x$ large and $y$ small, the linear system
+for $(v,w)$ above is
+\[
+ \frac{\dd}{\dd t}\binom vw=
+ A\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\binom vw+
+ O(|1-x|+b)(|v|+|w|)+\text{forcing}.
+\]
+This follows by replacing $x$ by one and $y$ by zero in the
+coefficients while keeping $A,B$ fixed and $m=Aa^2+Bb^2$.
+Here $A\ge c/\Lambda$: for $r=b^2/a^2$ this follows from
+$A=1/\log(1/r)-r/(1-r)$ and continuity at one. Thus the
+weighted difference is damped at rate $2A$, with errors at most
+$C(|1-x|+b)\sup h$ since the log weights have the same lower
+derivative bound with $b$ replacing $|1-y|$. Integrate and use
+\eqref{eq:scalar-clock}. There are boundedly many intervals per
+pair. This proves \eqref{eq:mixed-damping}. In conjunction with
+\eqref{eq:weighted-prop} it implies
+\[
+ \mathcal D(H)\le C\left(|H(1)|_{[1]}+\int_1^T|G|_{[t]}\,\dd t\right).
+\]
+For the linear response to $D-I$ the sharper bound is $C\delta$:
+we already proved this for the supremum, and the weighted forcing
+is at most $C\delta/t$ since $c/t\le a_i\le C$.
+
+Put $m_s=\max_{\rm small} a_i$, $m_l=\max_{\rm large}|1-x_i|$
+and $B_t=\dd^2 \mathcal F_I(X^I(t))$. We claim
+\begin{equation}\label{eq:weighted-second}
+ |B_t[H,J]|_{[t]}\le C t^2\big[(m_s+m_l)h j+
+                         b_H j+h b_J\big],\qquad j=|J|_{[t]} .
+\end{equation}
+Terms with a small internal index have the factor $m_s$ by
+\eqref{eq:weighted-series}. With a large internal index, either
+an input has two large indices, or both inputs are mixed.
+In the latter case split each mixed input into its Hermitian
+and skew-Hermitian parts. Only the two Hermitian parts require
+an argument. Each such $H$ is
+\[
+ H=[\Omega,X^I]+H_0,\qquad
+ \Omega_{ij}=H_{ij}\quad(i\ {\rm small},\ j\ {\rm large}),
+ \qquad \Omega^*=-\Omega ,
+\]
+with zero diagonal blocks and $|H_0|_{[t]}\le C(m_s+m_l)h$,
+since the two desired coefficients are $x_j-x_i$ instead of one.
+These matrices represent real maps in the original basis, since
+the splitting is invariant under complex conjugation there.
+For the commutator use conjugation equivariance:
+\[
+ B_t[[\Omega,X^I],[\Omega,X^I]]
+   =[\Omega,[\Omega,\mathcal F_I(X^I)]]
+                  -\mathcal L[\Omega,[\Omega,X^I]] .
+\]
+On a small-small output the first term gains $m_s+m_l$ since
+$\mathcal F_I(X^I)_{ii}=a_i^2(1-x_i)$. The second gains $m_s$ by the
+pair equation for $\mathcal L$. After division by $q_i q_j$
+the two mixed factors cost at most $Ct^2h^2$. Polarization
+gives the mixed estimate; all other paths were already bounded.
+This proves \eqref{eq:weighted-second}. In particular
+\begin{equation}\label{eq:integrated-second}
+ \int_1^T |B_t[H,J]|_{[t]}\,\dd t
+       \le C T^2\Lambda^2\mathcal D(H)\mathcal D(J).
+\end{equation}
+
+\paragraph{The predictor and its first variation.}
+For $H=X^D-X^I$, the preceding linear estimate for the target
+forcing, \eqref{eq:integrated-second} and the series from degree
+three on give, with $M=\mathcal D(H)$,
+\[
+ M\le C\delta+C\big(T^2\Lambda^2 M^2+T^5 M^3+\delta T^2 M\big).
+\]
+Indeed the higher terms cost $Ct^4 h^3$ while $t^2 h$ is small,
+and the change of target costs $C\delta t h$ in the nonlinear
+remainder. As $T^2\Lambda^2\le C T^{5/2}$, continuity gives
+$M\le 2C\delta$ for $\delta T_0^{5/2}$ small. In particular
+\begin{equation}\label{eq:weighted-source}
+ \int_1^T|\dot H-\mathcal L H|_{[t]}\,\dd t\le C\delta\Lambda .
+\end{equation}
+For $W=V_D-V_I$ apply the same estimates to
+$\dot W=\mathcal L W+\mathcal E(W+V_I)$, with
+$\mathcal E=\dd \mathcal F_D(X^D)-\mathcal L$. For any path $J$,
+\[
+ \int_1^T|\mathcal E J|_{[t]}\,\dd t
+ \le C(\delta T^2\Lambda^2+\delta^2 T^5)\mathcal D(J).
+\]
+Thus the $W$ contribution is absorbed, and
+$\mathcal D(V_I)\le C|\delta R|$ proves the general variation bound.
+
+\paragraph{Variations supported on the small block.}
+Normalize $|\delta R|=1$ and write $V=V_I$. The pair equations
+preserve its support and $|V|_{[t]}\le C$. We improve the forcing
+estimate for $\mathcal E V$. The terms of degree at least three
+in $\mathcal F_I$ give an integral at most $C_K\delta^2 T^4$ by the extra
+internal radius in \eqref{eq:weighted-series}. For the linear
+term of $\mathcal F_D-\mathcal F_I$ on $V$ the bound is $C_K\delta$ pointwise:
+when the first power varies, its inner endpoint $r\le K/t$
+and the unmatched outer endpoint $s\ge c/t$ give the factor
+$r^{1-(1-p)_+}s^{1-p}\le C_K$, and similarly for the other
+power. Higher terms from the target cost $C\delta^2 t^3$
+by the second estimate of \eqref{eq:weighted-series}.
+All these integrals are $O_K(\delta T^{3/2})$ if $\delta T^{5/2}$
+is small.
+
+It remains to estimate $B_t[H,V]$. Omit a bounded initial interval
+depending on $K$, so the supported indices are small. Every path
+has internal radius at most $K/t$. When the other endpoint is
+also small, the bound is $C_K t m_s h$: there is an extra
+factor $m_s$ by rescaling all three radii by their maximum in
+the degree-two calculation. Indeed $\K_X(I)$ is homogeneous
+of degree two, the two weights on the internal node contribute
+its radius squared, and the cubic term only improves the bound.
+The skew-Hermitian mixed part of $H$ costs $C_K t b_H$.
+For its Hermitian mixed part use the same commutator as above.
+The error $H_0$ costs $C_K t(m_s+m_l)h$. All these terms have
+integral at most $C_K\delta T\Lambda^2$.
+
+For the commutator itself the derivative of equivariance gives
+the exact identity, between changes of the large set,
+\begin{equation}\label{eq:rotation-derivative}
+ B_t[[\Omega,X^I],V]
+ =[\Omega,\mathcal L V]-\mathcal L[\Omega,V]
+ =(\partial_t-\mathcal L)[\Omega,V]-[\dot\Omega,V].
+\end{equation}
+Here $\Omega$ is formed from the Hermitian mixed part of $H$.
+Only its columns or rows meeting the supported block matter.
+The path $Z=[\Omega,V]$ has $|Z|_{[t]}\le C_K h$, since its
+internal weight $q_i^2$ is bounded on that block. Moreover
+\[
+ |[\dot\Omega,V]|_{[t]}\le
+ C_K\big(b_H+(m_s+m_l)h+|\dot H-\mathcal L H|_{[t]}\big)
+\]
+by the mixed pair equation. Its integral is $O_K(\delta\Lambda^2)$
+by \eqref{eq:weighted-source}. The solution forced by
+$(\partial_t-\mathcal L)Z$ on each such interval is just $Z$
+minus the homogeneous propagation of its entry value. Its
+$\mathcal D$ norm is at most $C_K\delta(1+T)$, including
+propagation beyond the interval by \eqref{eq:weighted-prop} and
+\eqref{eq:mixed-damping}. Summing the bounded number of intervals
+and absorbing the $W$ contribution as before gives
+$\mathcal D(W)\le C_K\delta T^{3/2}$, as asserted.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:qtube}]
+\emph{Which planes are still far from the target?}
+Choose a small tolerance $\epsilon$ and put $T_0=C_\epsilon/\gamma$
+with sufficiently large $C_\epsilon$. At time $T_0$ every rotation
+plane in the conformal model with $|1+\e^{i\theta_0}|\ge\gamma$
+is within $\epsilon$ of the identity. To check the time scale, take
+$0\le\theta_0<\pi$ by reflection. On $[0,\pi/2]$ entry is uniform
+by convergence, compactness of the states at time one and decreasing
+loss in the block.
+For $\theta_0>\pi/2$, the planar equations with target $I$ give
+\[
+ a^{-1}=\cos\theta+B\sin\theta,\quad
+ B=\frac{k^{-1}-\cos\theta_0}{\sin\theta_0}\le C/\gamma,\qquad
+ t=B(\theta_0-\theta)+\log\frac{\sin\theta_0}{\sin\theta}.
+\]
+Taking $\theta=c_\epsilon/(1+B)$ with $c_\epsilon$ small proves
+the claim. Scalar $+1$ directions obey the same uniform entry bound.
+
+Suppose now that $R\in\mathcal B_{D,q}$ and $s_{q+2}(I+R)\ge\gamma$.
+Since both the negative real eigenvalues and the nonreal pairs
+contribute in twos, at most $q$ directions can violate the preceding
+separation. By Lemma~\ref{lem:finite} the two predictors at $T_0$ are
+arbitrarily close if $c_0$ in \eqref{eq:qtube} is small.
+The same holds for the polar factors. Indeed the weights give
+$\|(X^I)^{-1}(X^D-X^I)\|\le C\delta T_0^2$. Along the segment
+$X$ from $X^I$ to $X^D$ write $\partial_s X=XH$, with
+$|H|\le C\delta T_0^2$ by inversion of a perturbation of identity.
+In singular frames the polar angular velocity has entries
+$(\sigma_i H_{ij}-\sigma_j H_{ji})/(\sigma_i+\sigma_j)$,
+where $H$ is expressed in the right frame. This gives the
+same bound without division by the smallest radius. Hence
+\[
+ \tr\pol X^I(T_0)\le d-2q+C\delta+\epsilon
+\]
+by monotonicity of alignment for $X^D$ and \eqref{eq:limit}.
+The separated directions contribute their dimension up to $O(d\epsilon)$.
+For small $\epsilon$ there must therefore be exactly $q$ remaining
+directions, each with angle within $O(\sqrt\epsilon)$ of $\pi$.
+The $q$ directions have initial $|1+\e^{i\theta_0}|<\gamma$ and
+the others have $|1+\e^{i\theta_0}|\ge\gamma$. This strict gap
+gives a smooth local choice of the initial cluster subspace.
+We only require a local spectral section at each fixed $R$, not
+a uniform derivative of that section.
+
+\emph{Magnitude and angular sensitivity.}
+On each of the $q/2$ exceptional planes write the conformal solution
+as $-a\e^{\phi J}$ with small signed $\phi$. Then
+\[
+ \dot a=-a^2(\cos\phi+a),\qquad \dot\phi=a\sin\phi .
+\]
+Since $|\phi|$ is nondecreasing, it stays small on $[0,T_0]$.
+Integrating $\partial_t(1/a)=\cos\phi+a$ in physical time gives
+$T_0a(T_0)=1+O(\epsilon+\log(1+T_0)/T_0)$, using
+$a(t)\le(2t)^{-1/2}$ up to time one and $a(t)\le C/t$ afterwards.
+The conformal orbit thus meets the small
+entry conditions of Lemma~\ref{lem:decays} with $w=0$.
+Choose $\epsilon$ small and $C_\epsilon$ large enough to leave
+a strict margin.
+
+In the initial rotation chart of the preceding subsection vary
+only $Z_0$, keeping the initial cluster subspace and its complement
+fixed. For the conformal equation at entry, only $y,z$ depend on this
+variable. At the scalar level write
+\[
+ f(\phi_0)=T_0a(T_0)\sin\phi(T_0),\qquad
+ g(\phi_0)=1-T_0a(T_0)\cos\phi(T_0).
+\]
+On the interval up to the largest absolute initial angle offset,
+\begin{equation}\label{eq:scalar-diff}
+ f'\ge c T_0,\qquad |g'|\le C\sqrt\epsilon\, f'.
+\end{equation}
+In fact, for nonnegative offsets, $A=\partial_{\phi_0}\log a$ and
+$B_1=\partial_{\phi_0}\phi$ start at $0,1$ and solve
+\[
+ \dot A=-a(\cos\phi+2a)A+a\sin\phi\,B_1,\qquad
+ \dot B_1=a\cos\phi\,B_1+a\sin\phi\,A .
+\]
+Thus $A\ge0$, $B_1\ge1$, and $A/B_1\le C\sqrt\epsilon$ by scalar
+comparison. This also ensures that every smaller offset stays small:
+the two scalar equations preserve order in $(a,\phi)$ up to $\pi/2$.
+Reflection covers negative offsets. Moreover
+$B_1(T_0)\ge\exp(\int_1^{T_0}a\cos\phi\,\dd t)\ge c T_0$,
+by integrating $-\partial_t\log a=a\cos\phi+a^2$ and using
+$\int_1^{T_0}a^2\le C$. Differentiating $f,g$ proves
+\eqref{eq:scalar-diff}.
+
+For the whole cluster these scalar inequalities imply, in Frobenius norm,
+\[
+ |D_{Z_0}z[H]|\ge c T_0|H|,\qquad
+ |D_{Z_0}y[H]|\le C\sqrt\epsilon\,|D_{Z_0}z[H]|.
+\]
+Indeed $i z=-f(iZ_0)$ and $y=g(iZ_0)$ by Hermitian functional
+calculus. The entrywise multipliers for their derivatives are the
+first divided differences, which satisfy the same inequalities by
+integration. This includes coinciding angles.
+
+\emph{Transfer back to the original target.}
+The conformal radii of the negative cluster are at most $K/t$
+throughout $[1,T_0]$, by the inverse-radius equation. A unit
+$Z_0$ variation is supported on that block and has bounded initial
+rotation norm. Its conformal predictor variation is thus bounded
+there by \eqref{eq:weighted-prop}. In the initial large-small
+splitting the blockwise errors in value and variation are bounded by
+\[
+ C\delta\begin{pmatrix}T_0^2&T_0\\T_0&1\end{pmatrix},
+ \qquad
+ C\delta T_0^{3/2}\begin{pmatrix}T_0^2&T_0\\T_0&1\end{pmatrix}
+\]
+by \eqref{eq:finite-variation}. Use the direct rotation from the
+reference subspace to the midpoint to select the frames. All
+unscaled coordinate derivatives are bounded by the fixed gap.
+The correction to the small diagonal block is quadratic in the
+mixed entries by simultaneous sign reversal of the second block,
+with smooth coefficients. Its derivative costs at most
+$C[\delta T_0\cdot\delta T_0^{5/2}
++(\delta T_0)^2(1+\delta T_0^{7/2})]\le C'\delta T_0^{3/2}$.
+Thus even after scaling the small block by $T_0$ the chart errors
+are at most $C\delta T_0^2$ in value and $C\delta T_0^{7/2}$ in
+derivative.
+Choose $c_0$ in \eqref{eq:qtube} last. Then the perturbed
+orbit is trapped, and the above differential estimates persist with
+$cT_0/2$ and $2C\sqrt\epsilon$, including all other entry coordinates
+in the second bound.
+
+On a sufficiently small convex neighborhood of this initial rotation
+the differential in $Z_0$ differs from its value at the center by
+an arbitrarily small absolute amount. Integrating on each parallel
+slice gives $|\Delta z|\ge (cT_0/4)|\Delta Z_0|$ and
+$|\Delta(w,a,e)|\le C'\sqrt\epsilon\,|\Delta z|$ at entry.
+All nearby rotations losing at least $q$ directions stay trapped
+by the strict entry margin, regardless of the initial separation
+test. By \eqref{eq:skewgraph} each slice therefore contains at most one
+such rotation. The set is measurable, since the limiting predictor
+is the pointwise limit of its finite-time values. Fubini in these
+smooth rotation coordinates and a countable subcover prove
+\eqref{eq:qtube}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tube}]
+Set $\gamma=C_0\delta^{2/5}$ in \eqref{eq:qtube} with
+$C_0$ large enough. This gives \eqref{eq:tube} for $q=2$.
+More generally, for even $p=q+2\le d$ the set $s_p(I+R)<\gamma$
+is within $C_d\gamma$ of rotations equal to $-I$ on a $p$-plane:
+round the $p$ nearest eigenvalues in real rotation blocks.
+This compact family is parametrized by the Grassmannian of $p$-planes
+and a rotation on the complement, of total dimension
+\[
+ p(d-p)+(d-p)(d-p-1)/2=\dim\SO(d)-p(p-1)/2 .
+\]
+Finite smooth charts cover its parameter bundle, so a net of mesh
+$\gamma$ and Haar ball volumes bound the tube measure by
+$C_d\gamma^{p(p-1)/2}$. For $p=4$ the exponent is six,
+giving \eqref{eq:haar}. The same proof gives
+$\mu(\mathcal B_{D,q})\le C\delta^{(q+2)(q+1)/5}$
+whenever $q+2\le d$. If $q+2>d$, \eqref{eq:qtube} already
+gives nullity. Total collapse requires $R=-I$.
+\end{proof}

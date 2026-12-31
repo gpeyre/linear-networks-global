@@ -1,0 +1,513 @@
+\subsection{Successive learning of separated singular directions}
+\label{sec:successive-scales}
+
+When consecutive singular values are far apart, the larger
+directions are learned first. This regime allows a different
+use of the estimates of Section~\ref{sec:scales}: the rotation
+of the directions still to be learned can be large. We identify
+the rotation passed from one scale to the next. In particular,
+the fraction of rotations covered now tends to one.
+
+Here and in Sections~\ref{sec:grouped-scales}--\ref{sec:last-circle}
+order the axes from largest to smallest,
+writing $b_i=\beta_{d+1-i}$ and permuting $R$ in the same basis.
+For $1\le k<d$ set
+\[
+ \rho_k=\max_{1\le i\le k}\frac{b_{i+1}}{b_i},
+ \qquad \gamma(R)=\sigma_{\min}(I+R).
+\]
+The number $\gamma(R)$ is positive exactly when the relative
+rotation has no eigenvalue $-1$.
+
+\begin{theorem}[Separated leading directions]\label{thm:successive-scales}
+Fix $k\ge1$, $0<M<\infty$ and $\eta>0$. There are constants
+$\varepsilon,c,C>0$ depending only on $k,M,\eta$ with the following
+property. Suppose $b_1\le M$, $\gamma(R)\ge\eta$ and
+$\rho_k\le\varepsilon$. The target is learned from zero if
+either
+\begin{enumerate}
+\item $d=k+2$, with no further condition on $b_d/b_{d-1}$; or
+\item $b_d/b_{k+1}\ge1-\varepsilon$, with no restriction
+on the number of remaining axes.
+\end{enumerate}
+In both cases, writing $m=b_d$, for all $t\ge0$,
+\begin{equation}\label{eq:successive-scales-rate}
+ \begin{aligned}
+ \|X_t-D\|&\le C(1+2t)^{-1/2}\e^{-cm^2t},\\
+ \sigma_{\min}(X_t)&\ge c\max\{m,(1+2t)^{-1/2}\}.
+ \end{aligned}
+\end{equation}
+In the second case the constants are independent of the number
+of remaining axes.
+\end{theorem}
+
+For example, the first case in dimension four requires
+$\beta_3/\beta_4$ and $\beta_2/\beta_3$ sufficiently small.
+The second case includes a single large singular value above
+a nearly scalar block. Neither case requires the initial rotation
+to preserve any of these subspaces.
+
+\begin{corollary}[Conditional probability tending to one]
+\label{cor:successive-scales}
+For fixed $d\ge3$ and $0<M<\infty$,
+\begin{equation}\label{eq:successive-scales-haar}
+ \lim_{\epsilon\downarrow0}\ 
+ \sup_{\substack{0<b_d\le\cdots\le b_1\le M\\
+                  \rho_{d-2}\le\epsilon}}
+ \Pr_{R\sim{\rm Haar}(\SO(d))}\{\text{failure at }(D,R)\}=0 .
+\end{equation}
+The same holds for fixed $1\le k<d$ with
+$\max(\rho_k,1-b_d/b_{k+1})\le\epsilon$.
+In fact, almost every single draw of $R$ works simultaneously
+for all spectra sufficiently far into either regime.
+\end{corollary}
+\begin{proof}
+The set $\det(I+R)=0$ is Haar-null. For any $\eta>0$ the theorem
+bounds the displayed supremum by $\Pr\{\gamma(R)<\eta\}$
+for all sufficiently small $\epsilon$. Let $\eta\downarrow0$.
+For the simultaneous conclusion take $\eta=\gamma(R)>0$.
+\end{proof}
+
+As a random-target example, sample two independent Haar frames in $\SO(d)$
+and independent exponents with a density on $[0,1]$, and take
+singular values $\exp(-s a_i)$ for the sampled exponents $a_i$.
+With probability one the same draw is learned for every
+sufficiently large $s$: the exponents are distinct and the
+relative rotation after ordering is Haar. The conclusion also
+holds after normalizing the largest singular value to one.
+Here $s$ varies the spectrum; $t$ remains the training time.
+The statement does not give almost-sure convergence at a
+fixed finite $s$.
+
+\begin{corollary}[Zero conditional cost on the $d^2$ scale]
+\label{cor:successive-scales-cost}
+Fix $k,M$ and let $d\to\infty$ with $b_1\le M$,
+$\rho_k\to0$ and $b_d/b_{k+1}\to1$. For any such sequence,
+\[
+ \lim_{d\to\infty}-\frac1{d^2}
+     \log\Pr_{R\sim{\rm Haar}(\SO(d))}
+          \{\text{success at }(D,R)\}=0 .
+\]
+\end{corollary}
+\begin{proof}
+For each fixed $0<\eta<2$ the theorem eventually covers every
+rotation with $\gamma(R)\ge\eta$, since its threshold is
+independent of the size of the nearly scalar block. This event
+is exactly $\sym R\succeq(-1+\eta^2/2)I$. By the angular part
+of Theorem~\ref{thm:sector-volume} the limsup of the cost is
+at most $-\frac14\log(1-\eta^2/4)$. Let $\eta\downarrow0$.
+\end{proof}
+
+Zero cost permits a subexponentially small probability on this
+scale. The probability-one limit in
+Corollary~\ref{cor:successive-scales} is for fixed dimension.
+Neither conclusion changes the unconditional volume bound for
+Gaussian targets, whose spectra need not have this form.
+
+\paragraph{What passes to the next scale.}
+Consider a rotation $V\in\SO(n)$ with $\gamma(V)>0$ and let
+$e$ denote its first coordinate vector. Let $G$ be the plane
+rotation taking $e$ to $Ve$ through angle less than $\pi$,
+acting as identity on the orthogonal complement. Take $G=I$
+when $Ve=e$. Write
+\begin{equation}\label{eq:scale-elimination}
+ V=G(1\oplus V_+),\qquad
+ V=\begin{pmatrix}a&u^\top\\ v&B_0\end{pmatrix},\qquad
+ V_+=B_0-\frac{vu^\top}{1+a}.
+\end{equation}
+The formula follows by using $I-vv^\top/(1+a)$ for the
+lower right block of $G$. In particular $V_+\in\SO(n-1)$.
+The Schur complement of $1+a$ in $I+V$ is $I+V_+$, so that
+\begin{equation}\label{eq:scale-gap}
+       (I+V_+)^{-1}=\big[(I+V)^{-1}\big]_{e^\perp,e^\perp},
+       \qquad \gamma(V_+)\ge\gamma(V).
+\end{equation}
+We show that this algebraic elimination is the actual limiting
+transition. The proof has two parts. A rank-one target produces
+the rotation $V_+$ on its null space. A stability estimate then
+allows the earlier directions to remain coupled to the system,
+even though their rescaled singular values tend to infinity.
+
+\paragraph{Rescaled dynamics.}
+Use $\tau=\frac12\log(1+2t)$ from the start, and put
+\[
+ B=\e^\tau D,\qquad x_i=\e^\tau b_i,\qquad
+ \e^\tau X=Qh,\qquad C=\log h .
+\]
+In these coordinates \eqref{eq:scales-log} reads
+\begin{equation}\label{eq:stage-ode}
+ Q'=Q\Lambda_h\skw(Q^*B),\qquad
+ C'=I+\sym(hQ^*B)-h^2 .
+\end{equation}
+Primes denote $\tau$ derivatives. In a separate block starting
+at $h=I$ with $\|B\|\le x$, $x'=x$, we have
+\begin{equation}\label{eq:stage-compact}
+              (1+x)^{-1}I\preceq h\preceq(1+x)I .
+\end{equation}
+Indeed at an extremal eigenvalue $p$ of $h$ the derivative
+of $\log p$ lies between $1-p^2-xp$ and $1-p^2+xp$.
+The two stated barriers point inward, also at ties.
+
+\begin{lemma}[One rank-one stage]\label{lem:scale-one}
+In \eqref{eq:stage-ode} let $B=xee^\top$, $x'=x$, and start
+at $0<x_0\le M$ with $h=I$, $Q=V$, $\gamma(V)\ge\eta>0$.
+As $x\to\infty$,
+\[
+ Q\longrightarrow 1\oplus V_+,\qquad
+ C-(\log x)\,ee^\top\longrightarrow0 .
+\]
+The limits are uniform in $x_0,V$ and the block dimension.
+The error in $Q$ and in the first row and column of $C$
+is $O_{M,\eta}(\e^{-c_{M,\eta}x})$. Moreover,
+\begin{equation}\label{eq:scale-one-uniform}
+ \sup_{x\ge x_0}\big(\|Qh-xee^\top\|+\|h^{-1}\|\big)\le C_{M,\eta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Right multiplication by $(1\oplus V_+)^\top$ preserves the
+target. In this frame the start is $G$, so only the plane of
+$e,Ve$ evolves; the orthogonal complement stays at the identity
+in rescaled coordinates. The case $Ve=e$ uses the same calculation
+with zero angle. In the plane write $Q$ as rotation through
+$\theta$ and $p_-\le p_+$ for the eigenvalues of $h$.
+The angular equation is
+\[
+ \theta'=-\tfrac12 x\Lmean(p_-,p_+)\sin\theta .
+\]
+Indeed on planar skew matrices $\Lambda_h$ acts by
+$\Lmean(p_-,p_+)$ and the lower left entry of $\skw(Q^*B)$
+is $-x\sin\theta/2$.
+Since this mean is at least $p_-$, \eqref{eq:stage-compact}
+gives
+\[
+ |\tan(\theta/2)|\le |\tan(\theta_0/2)|
+                       \sqrt{\frac{1+x_0}{1+x}}\le \frac{C_{M,\eta}}{\sqrt{1+x}}.
+\]
+Here $\|e+Ve\|\ge\eta$. The least eigenvalue of
+$\sym(Q^*B)$ is $-x\sin^2(\theta/2)$. Consequently
+$(\log p_-)'\ge1-p_-^2-C_{M,\eta}p_-$.
+Since $p_-(x_0)=1$, comparison at a sufficiently small positive
+constant gives a uniform lower bound on $p_-$. Integrating the
+angular equation again gives
+$|\theta|\le C\e^{-cx}$. Below, constants in this proof may
+depend on $M,\eta$.
+
+It remains to show that the large singular direction aligns
+with $e$. Put $q=p_+/x$. Where $q\ge1$ we have
+$q'\le -p_+^2(q-1)$, so $(q-1)_+\le C\e^{-x^2/2}$ at large
+$x$. Put $s=C_{11}-\log x$. The first diagonal equation gives
+\[
+ s'=x h_{11}-(h^2)_{11}+O(x^2\e^{-cx})
+    \ge x h_{11}(1-q)_+-C x^2\e^{-cx}.
+\]
+The negative error is integrable in $\dd\tau=\dd x/x$.
+Thus $s$ stays bounded below, and it is bounded above by
+$\log q$. By Jensen, $h_{11}\ge\exp(C_{11})\ge c x$.
+Integrating once more yields, from a fixed sufficiently
+large $x$ onward,
+\begin{equation}\label{eq:scale-defect}
+                     \int x^2(1-q)_+\,\dd\tau\le C .
+\end{equation}
+
+For the off-diagonal entry $l=C_{12}$, we have
+$h_{12}=\Lmean(p_-,p_+)l$ by the two-point spectral calculus.
+Hence
+\[
+ l'=(\tfrac12 x\cos\theta-\tr h)\Lmean(p_-,p_+)\,l+O(x^2\e^{-cx}).
+\]
+The coefficient is bounded above by
+$-c x+C x^2(1-q)_+$, using $c\le p_-\le p_+\le1+x$.
+Variation of constants and \eqref{eq:scale-defect} imply
+$|l|\le C\e^{-cx}$, decreasing $c$ if necessary.
+After replacing $C$ by its diagonal in the right hand side,
+the error is still exponentially small by
+\eqref{eq:scales-simplex}. Thus
+\[
+ s'=x^2\e^s(1-\e^s)+O(\e^{-cx}),\qquad
+ C_{22}'=1-\e^{2C_{22}}+O(\e^{-cx}).
+\]
+Both scalar unknowns stay bounded: for $C_{22}$ use
+$\log p_-\le C_{22}$ and $C_{22}'=1-(h^2)_{22}\le1-\e^{2C_{22}}$.
+The first equation contracts $|s|$ at rate at least $c x^2$
+up to the forcing, and the second contracts $|C_{22}|$ at a
+positive constant rate. This proves the claimed limits.
+Conjugating $C$ back preserves the first-row and first-column
+estimates. Since $\|h\|\le1+x$, the exponentially small errors
+remain bounded after multiplication by $h$ or differentiation
+of the exponential. The remaining block of $C$ is bounded.
+This proves \eqref{eq:scale-one-uniform} at large $x$; at bounded
+$x$ use \eqref{eq:stage-compact}.
+\end{proof}
+
+\paragraph{Passing through a long interval between scales.}
+Group the first $j$ axes into $j$ singleton blocks, called fast,
+and the rest into one slow block $S$. Use the operator norm on
+each block. A block entry touching a fast axis receives weight
+$f^4$, where $f$ is the largest $x_i$ among its fast endpoints.
+The slow--slow block receives weight one. Write $|A|_w$ for
+the largest weighted block norm at the current time. These
+weights are equivalent to those in Section~\ref{sec:scales}
+when the slow scale is bounded and the fast scales are large.
+
+\begin{lemma}[Stability of a stage]\label{lem:scale-stage}
+Fix $j$ and $K<\infty$. Consider a sequence of intervals
+$[\tau_a,\tau_b]$ on which $x=x_{j+1}\le K$, and suppose
+$x_j(\tau_a)\to\infty$ when $j>0$. Use as reference solution
+of \eqref{eq:stage-ode}
+\[
+ \bar Q=I_j\oplus Q_S,\qquad
+ \bar C=\diag(\log x_1,\ldots,\log x_j)\oplus C_S ,
+\]
+where the slow solution uses the actual slow target and starts
+at $Q_S=V$, $C_S=0$ at $\tau_a$. If
+$|Q-\bar Q|_w+|C-\bar C|_w=o(1)$ at $\tau_a$, it is $o(1)$
+uniformly throughout the interval, and
+$\|Qh-\bar Q\exp\bar C\|=o(1)$ there. This holds for arbitrary
+slow rotations and slow block sizes.
+
+Moreover replacing the slow target $B_S=xD_S$, $\|D_S\|=1$,
+in the reference by $x\widetilde D_S$, $0\preceq\widetilde D_S
+\preceq I$, changes the slow solution in operator norm by
+at most $C_K\|D_S-\widetilde D_S\|$.
+\end{lemma}
+\begin{proof}
+Constants in the proof may depend on $j,K$. Put
+$h_*=\exp\bar C$, $T_*=\bar Q^* B$,
+$\Omega_*=\Lambda_{h_*}\skw T_*$,
+$Y=\bar Q^*Q-I$, $L=C-\bar C$. The weights of $Y$ and
+$Q-\bar Q$ agree. By \eqref{eq:stage-compact},
+\[
+ \|\bar C_S\|+\|(T_*)_S\|+\|\Omega_*\|\le C_K x,\qquad
+ \|(h_*)_S^{\pm1}\|\le1+K .
+\]
+On fast axes $h_*=T_*=\diag(x_i)$ and $\Omega_*=0$.
+Subtracting \eqref{eq:stage-ode} gives, with $h=\exp(\bar C+L)$,
+\begin{align}
+ Y'={}&[Y,\Omega_*]+(I+Y)(\Lambda_h-\Lambda_{h_*})\skw T_*
+ \notag\\[-2pt]
+ &-\tfrac12(I+Y)\Lambda_h(YT_*+T_*^*Y+Y^*YT_*),\label{eq:stage-Y}\\
+ L'={}&\sym\big((h(I+Y)^*-h_*)T_*\big)-h^2+h_*^2 .
+ \label{eq:stage-L}
+\end{align}
+Here $[Y,\Omega_*]=Y\Omega_*-\Omega_*Y$. Let $a$ be the running
+supremum of $|Y|_w+|L|_w$, working while it is sufficiently
+small. We give bounds on the nonlinear terms first.
+
+\emph{Nonlinear terms.}
+For an entry touching a fast axis, the weighted sum of terms
+of degree at least two is at most
+\begin{equation}\label{eq:stage-nonlinear}
+                  C\,\frac{f^2}{1+\log f}\,a^2 .
+\end{equation}
+Indeed expand by \eqref{eq:scales-simplex}. On a path whose
+largest fast scale is $u\ge f$, the proof of
+Lemma~\ref{lem:scales-path} gives $C^n u^{-4}u^2/(1+\log u)$
+times $a^n$ at degree $n$: the diagonal factors are now block
+diagonal, with slow powers bounded by $(1+K)^2$.
+The additional term containing $\skw T_*$ has a bounded
+middle factor, so costs only $C^n u$ before the weights,
+which suffices without a logarithmic saving. Multiply by $f^4$
+and sum, absorbing the at most $(j+1)^{n-1}$ paths into $C^n$.
+For slow--slow entries, any path visiting a fast axis has
+two distinct edges incident to a maximum, so contributes
+at most $C^n u^{-8}u^2a^n$. The sum of such terms is bounded
+by $C x_j^{-6}a^2$, interpreted as zero if $j=0$.
+
+\emph{Fast entries.}
+The first variation of $h$ is $P=\Lambda_{h_*}L$. For two fast
+axes $i,l$, the linear part in \eqref{eq:stage-Y}--\eqref{eq:stage-L}
+is
+\[
+ Y_{il}'=-\lambda Y_{il},\qquad
+ L_{il}'=-\lambda L_{il}+\tfrac12 x_i x_l(Y_{li}+Y_{il}),
+ \qquad
+ \lambda=\tfrac12(x_i+x_l)\Lmean(x_i,x_l).
+\]
+Thus $\lambda\ge x_i x_l$ and
+$\lambda\ge c f^2/(1+\log f)$ for $f=\max(x_i,x_l)$,
+since the smaller scale is at least one.
+
+For a fast axis of scale $f$ paired with $S$, the leading
+linear operator in both equations, written on rows, is
+\[
+             Z\longmapsto -\tfrac12 f Z\Lmean(f,(h_*)_S).
+\]
+Its symmetric damping matrix is bounded below by
+$c_K f^2/(1+\log f)$ times the identity, by spectral calculus.
+All other linear terms on the pair, including its transpose,
+have operator norm at most $C_K f$. To check this for $L$,
+the linear part is
+$\sym((P+h_*Y^*)T_*)-h_*P-Ph_*$;
+the terms proportional to $fP_{iS}$ combine to $-fP_{iS}/2$.
+For $Y$ the derivative of $\Lambda_h$ acting on $\skw T_*$
+costs at most $C_K f$ by the degree-one simplex formula,
+and the remaining slow coefficients are bounded.
+
+The derivative of the weight adds only $4$ to each diagonal
+coefficient. On the mixed pairs the $O_K(f)$ terms can therefore
+be absorbed into the damping once $x_j(\tau_a)$ is large;
+use the Euclidean norm of the tuple of rows and transposed
+columns, equivalent to their maximum. By
+\eqref{eq:stage-nonlinear}, scalar comparison bounds their
+weighted norms by $C(a_{\rm in}+a^2)$, where $a_{\rm in}$ is
+the initial error. Indeed a forcing bounded by a constant
+times the damping times $a^2$ contributes at most that constant
+times $a^2$. The same argument applies first to $Y$ and then
+to $L$ on the fast--fast entries, using $x_i x_l\le\lambda$.
+
+\emph{Slow entries.}
+Let $v=\|Y_{SS}\|+\|L_{SS}\|$. In paths entirely inside $S$
+all terms of the angular equation contain a factor $O_K(x)$.
+The radial equation there has the form
+$-2L_{SS}+O_K(xv)+O_K(\|L_{SS}\|^2)$, by expanding the last
+two exponentials at $\bar C_S=O_K(x)$. The quadratic term
+is absorbed by the radial damping for small $a$. Taking
+upper right derivatives gives
+\[
+                   D^+v\le C_K x v+C x_j^{-6}a^2.
+\]
+Now $\int_{\tau_a}^{\tau_b} x\,\dd\tau\le K$ and
+$\int_{\tau_a}^{\tau_b}x_j^{-6}\,\dd\tau\le x_j(\tau_a)^{-6}/6$
+when fast axes are present. Gronwall's inequality gives
+$a\le C(a_{\rm in}+a^2)$ after including the fast estimates.
+Continuity proves the weighted estimate. In $Qh-\bar Qh_*$
+each term in the expansion contains at least one perturbation
+factor. On paths visiting a fast axis the weight $u^4$ absorbs
+the cost $O_K(u)$ of the exponential. Thus the predictor error
+is also $o(1)$. For the last statement of
+the lemma, compare two slow equations without fast axes.
+Changing the target adds at most
+$C_K x\|D_S-\widetilde D_S\|$ to the derivative bound.
+The same integration proves the estimate for small changes;
+the uniform bounds \eqref{eq:stage-compact} cover larger ones.
+\end{proof}
+
+\paragraph{Completing the argument.}
+We record one consequence of the proof of Theorem~\ref{thm:scales}.
+At any time $\tau_*$ with $\min_i x_i\ge1$, take a partition
+into bands of relative width at most two. If the matrices of
+block norms of $Q-I$ and $C-\log B$, weighted on each block
+by $(1+\max x_i)^4$ over its two endpoint bands, have sufficiently
+small operator norm, then the target is learned. Indeed, restart
+\eqref{eq:scales-triangular} at $\tau_*$ using the exact reference
+$Q_*=I$, $h_*=B$ instead of the scalar path from the identity.
+The estimates of Lemma~\ref{lem:scales-propagator} hold unchanged
+since $B_i\ge1$ and $\partial_{\log b_i}\log B_i=1$.
+Lemmas~\ref{lem:scales-integral} and \ref{lem:scales-path}
+then apply from $\tau_*$, with $E=\exp(\alpha m^2(t-t_*))$
+for a universal $\alpha>0$. The same bootstrap gives
+\begin{equation}\label{eq:stage-restart}
+ \|Qh-B\|\le \tfrac12\exp(-\alpha m^2(t-t_*)),\qquad
+ \|h^{-1}\|\le2 \qquad(t\ge t_*),
+\end{equation}
+on reducing the allowed initial size.
+In particular the required smallness is independent of the
+current ratio of fastest to slowest scales.
+
+\begin{proof}[Proof of Theorem~\ref{thm:successive-scales}]
+It suffices to bound, for the $\alpha$ in \eqref{eq:stage-restart},
+\[
+     \sup_{t\ge0}\big(\|h^{-1}\|+\e^{\alpha m^2t}\|Qh-B\|\big).
+\]
+Indeed a bound $C_0$ gives $\sigma_{\min}(h)\ge1/C_0$ and,
+when $\e^\tau m\ge2C_0$, also $\sigma_{\min}(h)\ge\e^\tau m/2$.
+Suppose the displayed supremum diverges along a sequence with
+$\rho_k\to0$ and, in the second case, $b_d/b_{k+1}\to1$.
+Take the same case along the sequence. In the first case pass
+to a subsequence on which $b_d/b_{d-1}$ has a limit. If this
+limit is zero, increase $k$ by one: we are in the second case
+with a scalar last axis. Otherwise the final two values have
+ratio bounded below by some $q_0>0$. All limits below are along
+this sequence, and the number of axes in the second case may vary.
+
+\emph{Eliminating the leading axes.}
+Set $V_0=R$ and $V_{j+1}=(V_j)_+$ by \eqref{eq:scale-elimination}.
+By \eqref{eq:scale-gap}, $\gamma(V_j)\ge\eta$ at every step.
+For each $1\le j\le k$ there exist times $\tau_j$ such that
+\begin{equation}\label{eq:separated-stops}
+ \begin{gathered}
+ x_j(\tau_j)\to\infty,\qquad x_{j+1}(\tau_j)\to0,\\
+ |Q-(I_j\oplus V_j)|_w+
+ |C-(\diag(\log x_1,\ldots,\log x_j)\oplus0)|_w\to0 .
+ \end{gathered}
+\end{equation}
+Here the weights count exactly the first $j$ axes as fast.
+To prove this by induction start with $\tau_0=0$ and exact
+data $Q=R$, $C=0$. Given the preceding stop, run up to
+$x_j=K$, first with $K>M+1$ fixed. This time is later than
+the preceding stop for all sufficiently late members of the
+sequence. Lemma~\ref{lem:scale-stage} with $j-1$ fast axes
+replaces the remaining block by its reference from $V_{j-1}$.
+Its target, divided by $x_j$, differs from $ee^\top$ by at
+most $b_{j+1}/b_j\to0$, so we may use the rank-one reference.
+For fixed $K$ these errors are still $o(1)$ after adding
+the new weight $K^4$ to entries touching axis $j$. Throughout
+this stage the rescaled predictor is also within $o(1)$ of
+the fast diagonal and the rank-one reference in operator norm,
+and the discarded slow target has norm at most $K b_{j+1}/b_j$.
+On the reference itself Lemma~\ref{lem:scale-one} gives
+an error tending to zero as $K\to\infty$, even with that
+weight. Choose $K$ tending to infinity sufficiently slowly
+so both errors vanish and $K b_{j+1}/b_j\to0$.
+More precisely, for each integer $K>M+1$ choose a sequence
+index $n_K$ after which the comparison errors at this fixed
+$K$ and $K b_{j+1}/b_j$ are at most $1/K$. Take the $n_K$
+strictly increasing and use that $K$ on $[n_K,n_{K+1})$.
+This proves \eqref{eq:separated-stops}.
+By \eqref{eq:scale-one-uniform}, both $\|h^{-1}\|$ and
+$\|Qh-B\|$ are bounded throughout these stages, uniformly
+in the sequence. Also $m\e^\tau\le x_{k+1}(\tau_k)\to0$ there,
+so the exponential weight stays bounded.
+
+\emph{The final block.}
+Run from $\tau_k$ to $x=x_{k+1}=K$ for a large fixed $K$.
+In the first case keep the actual planar slow target
+$B_S=x\diag(1,q)$, $q\ge q_0$. In the second case set $q_0=1$;
+Lemma~\ref{lem:scale-stage} allows us to replace $B_S$ by
+$xI$ with $o(1)$ error. In an orthogonal basis reducing $V_k$
+to rotations and fixed axes, this reference splits into
+planar problems with $q=1$ and scalar problems with positive
+initial sign. A fixed axis is the restriction of the planar
+problem at angle zero. Thus it suffices to estimate a single
+plane, taking the maximum over planes in operator norm.
+
+On each plane the angle equation of Lemma~\ref{lem:scale-one}
+gains the factor $1+q$. Since $\gamma(V_k)\ge\eta$ and
+$x_{k+1}(\tau_k)\to0$, we have $|\tan(\theta/2)|\le C_\eta/\sqrt{1+x}$
+for $x\ge1$, and eventually $\sym(Q_S^* B_S)\succeq q_0 x I/2$,
+uniformly in the sequence. For $p=\sigma_{\min}(h_S)$ we get
+\[
+                 (p/x)'\ge p^2(q_0/2-p/x).
+\]
+By \eqref{eq:stage-compact} at the fixed entry value of $x$,
+this keeps $p/x$ uniformly positive thereafter. The rescaled
+error $E_S=Q_S h_S-B_S$ satisfies
+$E_S'=E_S-\K_{Q_Sh_S}E_S$ by \eqref{eq:flow}. Therefore
+$\partial_\tau\|E_S\|_F\le(1-p^2)\|E_S\|_F$ away from zero,
+and $\|E_S\|\le C\e^{-cK^2}$ at $x=K$, with constants here
+allowed to depend on $q_0$. Dividing the predictor by $K$,
+the polar factor and log modulus are uniformly Lipschitz
+near $\diag(1,q)$ for $q\in[q_0,1]$. Thus
+$\|Q_S-I\|+\|C_S-\log B_S\|\le C\e^{-cK^2}$ there.
+
+\emph{Restart.}
+In either case Lemma~\ref{lem:scale-stage} gives bounded
+$\|h^{-1}\|+\|Qh-B\|$ over the final interval for fixed $K$,
+by \eqref{eq:stage-compact}, with $m\e^\tau\le K$.
+At its end the fast errors tend to zero in the weighted norm.
+On the slow block the differences from $Q=I$ and $C=\log B$
+are bounded by $C\e^{-cK^2}+o(1)$, using $b_d/b_{k+1}\to1$
+in the second case. Take the fast singletons and either the
+two final singletons or the nearly scalar last block as bands.
+There are at most $k+2$ bands. The slow weights cost at most
+$(1+K)^4$, and the fast weights are comparable to those already
+used. Choose $K$ large, then the sequence index large.
+Now $\min_i x_i\ge1$ and \eqref{eq:stage-restart} applies,
+with $m^2t_*\le K^2/2$. This bounds the supremum along the
+subsequence, a contradiction.
+\end{proof}
+
+This proof fixes the number of eliminations. Section~\ref{sec:many-scales}
+removes that restriction for Haar rotations by conditioning anew
+at every stage. Neither argument gives a null exceptional set at
+one fixed nonzero gap ratio in general dimension.

@@ -1,0 +1,318 @@
+\subsection{Local density from a group of fast tilts}
+\label{sec:fastest-exit}
+
+The budget $B(J_*,J)$ allows every route between two pairs.
+Near a regular loss, some routes require several rapidly growing
+coordinates to remain small at the same time. We quantify the
+volume of these initial data directly. In particular we need
+neither a unique fastest direction nor a nonresonance hypothesis.
+
+\paragraph{Selecting a group of rates.}
+Fix a reference failure with missing pair $J_*=\{i,j\}$,
+$i<j$, and simple spectrum. Use either the rotation slice or
+the joint slice of rotations and spectra. Regularity means that
+the $k_{J_*}$ equations of this split have full rank on that slice.
+Choose a cutoff $\mu\ge0$ and keep the nonempty set
+\begin{equation}\label{eq:first-rate}
+ F=\{(m,b):m\in J_*,\ b\notin J_*,\
+        \lambda_{mb}:=\tfrac12\beta_b(\beta_m-\beta_b)>\mu\}.
+\end{equation}
+These are common tilts, with $m$ the missing and $b$ the active
+index. Put $p=|F|$, $\lambda_-=\min_F\lambda_{mb}$ and
+$\Lambda_F=\sum_F\lambda_{mb}$. One may take $\mu$ to be
+the next largest positive rate, or zero if none remains.
+
+A useful case is when only the two smallest indices can enter
+through these fast coordinates. Here is the direct conclusion,
+before giving the more general test.
+\begin{corollary}[Fast tilts from the two lowest axes]\label{cor:first-low}
+Suppose the loss of $J_*$ is regular and every $(m,b)\in F$
+has $b\in\{1,2\}$. In local balls of radius $r$ the relative
+volume of failures is
+\begin{equation}\label{eq:first-power}
+       O(r^\tau)\qquad
+       \text{for every }0<\tau<\Lambda_F/\mu-p .
+\end{equation}
+At $\mu=0$ the upper endpoint is interpreted as $+\infty$.
+The conclusion holds on the chosen slice, hence also for
+Lebesgue volume in target space in the joint case.
+\end{corollary}
+
+For example, let $\beta_1=1,\ \beta_2=2$, and place all the
+remaining distinct values in $(M-h,M]$, with $M>300$ and
+$0<h\le1/2$. Take \emph{any} regular loss of two upper axes.
+With $\mu=Mh/2$ precisely four tilts are fast: the ones from
+the two low axes to the two missing axes. Indeed every upper
+active axis gives a rate at most $Mh/2$, and the smallest of
+the four rates is greater than $(M-h-1)/2$. Here
+\[
+  \Lambda_F=\tfrac32(\beta_i+\beta_j)-5,\qquad
+  \Lambda_F/\mu-p>
+       \frac{6(M-h)-10}{Mh}-4 .
+\]
+Thus the exponent can be arbitrarily large as $h$ decreases,
+with no restriction on dimension. For instance the pair
+$\{d-2,d\}$ in dimension $d\ge9$ admits a positive-cost step
+to $\{1,3\}$ in the unrestricted budget, followed by a step
+to $\{1,2\}$ where even one lost equation exhausts the rank.
+The estimate excludes this scenario outside a set of small
+relative volume. The constants need not be uniform as $h\to0$.
+This is a density assertion at a given failure, not a nullity
+assertion in a whole neighborhood.
+
+\paragraph{The general test.}
+Let $S_F$ consist of $J_*$ and the active indices occurring
+in $F$. Form a list of possible first destinations
+\[
+ \mathcal K_F=\{K\subset S_F:|K|=2,\ K\prec J_*,\
+       m\in K\text{ if }m\in J_*\text{ has no tilt in }F\}.
+\]
+For $K=\{r',s'\}$ in increasing order define
+\[
+ h_F(K)=\min\{b(J_*,K),\
+       \#(S_F\cap(i,j)),\ \#(S_F\cap(r',s'))\},
+\]
+using \eqref{eq:budget-cost}. Set $h_F(K)=0$ if $|S_F|\le4$
+or a missing index has no tilt in $F$. Only the first
+passage is charged this reduced cost.
+
+\begin{theorem}[Volume and rank after a fast first passage]\label{thm:first-slab}
+At a regular loss of $J_*$, fix $F$ as in \eqref{eq:first-rate}.
+For every $\tau$ in \eqref{eq:first-power}, outside a subset
+of relative volume $O(r^\tau)$ of a sufficiently small ball
+of radius $r$, each failure has a destination $J\preceq K$
+for some $K\in\mathcal K_F$, with rank on the chosen slice
+at least
+\begin{equation}\label{eq:first-rank}
+                      k_J-h_F(K)-B(K,J).
+\end{equation}
+In particular \eqref{eq:first-power} holds for the fraction of
+all failures if this lower bound is positive for every such
+$K,J$.
+\end{theorem}
+
+\begin{proof}[Deduction of Corollary~\ref{cor:first-low}]
+Here $|S_F|\le4$, hence $h_F=0$. Each $K$ differs from
+$J_*$ and therefore contains index $1$ or $2$. Every subsequent
+step has zero cost by \eqref{eq:budget-cost}. This gives the
+positive lower bound $k_J\ge1$. On the joint slice the other
+singular-frame coordinates are free. The local singular
+coordinate map has bounded positive volume density, so the
+fraction estimate passes to ordinary target balls.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first-slab}]
+We first bound the volume that can stay near the initial split
+up to a logarithmic time. Every earlier departure has a
+limiting common orbit supported on $S_F$. The rank estimate
+then uses the correction argument only on this restricted
+first passage and on the subsequent ones.
+
+\emph{A cone of differences.}
+Use the chart of \eqref{eq:selection-linear} on the reference,
+resetting the clock $u$ at a sufficiently late fixed entry.
+For the joint assertion append the constant spectrum coordinates,
+centering the chart at the split for the corresponding spectrum.
+Their rates are zero. The coupling from these coordinates in
+the slow linearization tends to zero since the limiting split
+is stationary for each spectrum. In the fast error equation
+the coupling is $o(L)$, absorbable by its $-L M$ term.
+Here $L=\log t$ and $t$ is physical training time.
+
+For a difference of two states in a small convex box, write
+$f$ for the $p$ selected coordinates, $z$ for the other slow
+coordinates and $a$ for the strongly damped active error.
+Use the maximum norm $D_0=\max(|f|,|z|,|a|)$, with Euclidean
+block norms. Put $D_F=\diag(\lambda_{mb}:(m,b)\in F)$.
+For arbitrarily small $\epsilon>0$, taking the entry late
+and the box small gives
+\begin{equation}\label{eq:first-cones}
+ \begin{aligned}
+  |f'-D_F f|&\le\epsilon D_0,\\
+  (|z|)'&\le\mu |z|+\epsilon D_0,\\
+  (|a|)'&\le -cL|a|+\epsilon L D_0 .
+ \end{aligned}
+\end{equation}
+These are upper Dini inequalities in the last two rows. They
+follow by averaging the derivative along the segment, using
+the bounded second derivatives in the slow rows and $O(L)$
+bounds in the damped row of \eqref{eq:selection-linear}.
+The same estimates apply to tangent vectors.
+The cone $|f|\ge\max(|z|,|a|)$ is forward invariant:
+on its boundary the leading lower rate $\lambda_--\epsilon$
+strictly exceeds both competing rates. Outside the cone
+$D_0$ grows at most at rate $\mu+\epsilon$.
+
+\emph{Transverse coordinates at entry.}
+There is a $p$-dimensional parameter plane on the slice whose
+derivatives at entry are strictly inside this cone, with
+invertible projection onto $f$. To see this, choose
+$\gamma\in(\mu,\lambda_-)$ and consider linear responses
+of size $O(\e^{\gamma u})$ on the reference. These form a
+subspace of codimension $p$. Indeed weight the linear equation
+by $\e^{-\gamma u}$, integrate $f$ backwards from infinity
+and the other rows forwards with free initial data. The
+slow kernels have bounds $1/(\lambda_--\gamma)$ and
+$1/(\gamma-\mu)$ in integral norm. The damped kernel
+$\exp(-c\int_s^u L)$ integrates uniformly against $L(s)\dd s$.
+Thus the small errors give a contraction, producing a graph
+over the other rows. Take $\epsilon$ small relative to both
+gaps. Every solution outside the subspace eventually enters
+the strict cone, since otherwise \eqref{eq:first-cones} gives
+growth at most $\mu+\epsilon$; inside it grows at least at
+rate $\lambda_--\epsilon$.
+
+The ambient trapping tangent $\mathcal T_{J_*}$ lies in the
+subspace by the bounded first variations on that graph
+(Section~\ref{sec:jets}). Regularity says that this tangent
+plus the tangent of the slice fills the ambient space.
+Choose a $p$-plane in the slice complementary to the
+subspace. By compactness of its unit sphere and strict cone
+invariance we may move the fixed entry later so that all
+its nonzero vectors are strictly inside the cone at entry.
+Use local parameters $(y,w)$ with $y$ along this plane.
+On a small parameter box, differences at fixed $w$ also
+start in the cone with $|f(0)|\ge c_1|\Delta y|$: their
+entry map differs in derivative by arbitrarily little from
+its linearization at the center.
+
+\emph{Volume of the late departures.}
+Fix $\tau$ as in the statement. Choose $\sigma>0$ and then
+$\epsilon$ small enough that
+\[
+  \sigma(\mu+\epsilon)<1,\qquad
+  \sigma(\Lambda_F-2p\epsilon)>p+\tau .
+\]
+Compare each trajectory with the reference and stop when
+$D_0$ first reaches a small fixed $\delta$, keeping both
+in the box up to that time. The initial difference is $O(r)$.
+Put $T_r=\sigma\log(1/r)$ in the $u$ clock. At fixed $w$
+consider the open set of parameters which have not stopped
+by $T_r$. The map $y\mapsto f(T_r)$ is injective there by
+the difference cone. Its derivative $F_y(u)=\partial_y f(u)$
+is invertible along each such trajectory. The tangent cone
+gives
+\[
+  F_y'=(D_F+E)F_y,\qquad \|E\|_{\op}\le 2\epsilon .
+\]
+Indeed apply the first row of \eqref{eq:first-cones} to
+the variation with initial parameter $F_y(u)^{-1}\xi$.
+The determinant formula now gives
+\[
+ |\det F_y(T_r)|\ge c_2\exp((\Lambda_F-2p\epsilon)T_r).
+\]
+Since the image is in a fixed ball, change of variables
+bounds the $y$-volume by $C\exp(-(\Lambda_F-2p\epsilon)T_r)$.
+Integration in $w$ and division by the ball volume cost a
+factor $O(r^{-p})$. This proves the claimed exceptional
+volume bound. Counting trajectories stopping exactly at
+$T_r$ among the early departures avoids any assertion about
+the boundary of this open set.
+
+\emph{The first translated orbit.}
+Consider a sequence of failures stopping at $u_n\le T_{r_n}$
+with $r_n\to0$. Necessarily $u_n\to\infty$ by finite-time
+continuity. Until cone entry the difference is bounded by
+$Cr_n\exp((\mu+\epsilon)T_{r_n})=o(1)$. Thus it must enter
+the cone. From then until stopping it satisfies
+\[
+ D_0(u)\le\delta\exp((\lambda_--\epsilon)(u-u_n)).
+\]
+The duration in the cone tends to infinity since the growth
+rate there is also bounded above. Hence earlier translates
+receding from $u_n$ have only the constant reference split
+as limit.
+
+Center at $u_n$. A subsequence converges on compact intervals
+to a common orbit by \eqref{eq:transport-common}. Its selected
+coordinates have norm $\delta$ at zero, and it approaches
+the initial split backwards as $O(\delta\e^{\gamma v})$ in
+translated time $v\le0$. This orbit remains supported on
+$S_F$ and contains any missing axis having no tilt in $F$.
+For detail, in local Grassmann coordinates prescribe the
+selected components at zero and integrate these rows backwards,
+the remaining rows forwards from $-\infty$. In the norm
+$\sup_{v\le0}\e^{-\gamma v}|\cdot|$ the integral bounds are
+$1/(\lambda_--\gamma)$ and $1/(\gamma-\mu)$. The nonlinear
+Lipschitz constant is $O(\delta)$, giving uniqueness in a
+small ball. The subspace of planes with the stated restrictions
+is invariant under \eqref{eq:transport-common} and includes all
+the selected coordinate directions. In graph coordinates it
+is given by setting the excluded entries to zero. Solving
+the same contraction there gives the full solution by uniqueness;
+the restrictions persist for positive times as well.
+Thus the nonconstant passage ends at some $K\in\mathcal K_F$.
+Equation~\eqref{eq:transport-C} gives $J\preceq K$ after taking
+a subsequence of fixed destination $J$.
+
+\emph{The remaining rank.}
+In Lemma~\ref{lem:budget-correct} take this first translated
+orbit as the first passage in the extraction. Its adjoint
+space has dimension at most $h_F(K)$ by
+Lemma~\ref{lem:budget-adjoint}, Lemma~\ref{lem:transport-fixed}
+and Proposition~\ref{prop:transport-excursion}. Thus this
+many pulses suffice there. All later passages lie between
+$K$ and $J$, costing at most $B(K,J)$ in total. Apply the
+linear argument of Corollary~\ref{cor:budget-rank} with
+reference defect zero. Any sequence violating the stated
+rank bound for every allowed $K$ would contradict this
+argument after taking subsequences. When every bound is
+positive, failures outside the exceptional set are null by
+the local graph equations, the implicit function theorem and
+a countable cover. This proves the theorem.
+\end{proof}
+
+\paragraph{One fastest tilt and the shape of the exception.}
+When $p=1$ the unique fastest exchange replaces $j$ by
+its maximizing active index $b$ in
+$\lambda=\max_{b<j,\,b\notin J_*}\beta_b(\beta_j-\beta_b)/2$.
+Indeed a tilt towards $i$ grows more slowly than the one
+from the same active axis towards $j$. Thus $K=\{i,b\}$
+is forced and $h_F(K)=0$. In particular the density estimate
+holds if $\min K\le2$ or $\max K\le4$. Its exponent can
+approach $\lambda/\mu-1$ even when this number exceeds one.
+
+There is also a first-order description of the exceptional
+set for any $p$. In smooth coordinates $x$ centered at the
+reference point there is a surjective linear map
+$\ell$ to $\R^p$ such that, for every
+\[
+          0<\theta<\min\{1,\lambda_-/\mu-1\},
+\]
+all late departures in the proof satisfy
+$|\ell(x)|\le C r^{1+\theta}$ if $\sigma$ is chosen sufficiently
+close to $1/\mu$ from below (sufficiently large if $\mu=0$).
+Indeed fix $\gamma$ just below $\lambda_-$ in the
+splitting above. Let $\ell$ be the initial linearization on
+the slice followed by projection along the slow subspace,
+using the $f$ coordinates on the complementary space
+$\{z=a=0\}$. This is surjective by regularity.
+
+For a late departure, before cone entry use
+$D_0(u)\le Cr\e^{(\mu+\epsilon)u}$; after entry use the
+backward bound from $T_r$ with terminal norm at most $\delta$.
+Hence throughout the interval
+\[
+ D_0(u)\le Cr\e^{(\mu+\epsilon)u}
+                 +\delta\e^{-(\lambda_--\epsilon)(T_r-u)} .
+\]
+Subtract the linear solution on the slow subspace matching
+the actual initial $(z,a)$. It stays outside the cone and
+has size at most $Cr\e^{(\mu+\epsilon)u}$. The difference
+solves the linear system with zero initial $(z,a)$, bounded
+terminal $f$ and nonlinear remainder $O(D_0^2)$ in the slow
+rows and $O(LD_0^2)$ in the damped row. The same weighted
+contraction as above on $[0,T_r]$, now integrating $f$
+backwards from $T_r$, bounds its initial norm by
+\[
+ C\left(\e^{-\gamma T_r}
+       +\sup_{0\le u\le T_r}\e^{-\gamma u}D_0(u)^2\right)
+ \le C'\left(\e^{-\gamma T_r}
+       +r^2\e^{(2\mu+2\epsilon-\gamma)_+T_r}\right).
+\]
+The initial projection equals $\ell(x)+O(r^2)$ by Taylor's
+formula. Choosing $\gamma$ close to $\lambda_-$, then
+$\sigma$ as indicated and $\epsilon$ sufficiently small
+gives the claimed bound. The restriction $\theta<1$ comes
+from the linear approximation to the initial projection;
+the volume argument uses the full nonlinear map.

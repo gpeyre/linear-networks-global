@@ -1,0 +1,228 @@
+\section{Learning the large value and losing a smaller pair}
+\label{sec:large-spike}
+
+Theorem~\ref{thm:all-time-polar} alone says nothing about a loss
+of smaller values when the largest one is learned. We now use
+the differential at reversal to study this second problem.
+Write
+\[
+ e=e_d,\qquad \mathcal A_e=\{R\in\SO(d):Re=-e\}.
+\]
+We take $\beta_{d-1}<\epsilon_d\beta_d$, with $\epsilon_d$ as in
+Proposition~\ref{prop:group-differential}. The strict inequality
+allows perturbations of the spectrum.
+
+\begin{theorem}[Four dimensions near reversal of the leading axis]
+\label{thm:spike-tube}
+Let $d=4$. Fix any spectrum as above, including ties among
+the first three values. For every compact
+$K\subset\mathcal A_e\setminus\{-I\}$ there are neighborhoods
+$\mathcal V$ of the spectrum and $\mathcal U$ of $K$ such that
+for almost every ordered spectrum in $\mathcal V$, Haar-almost
+every $R\in\mathcal U$ succeeds.
+\end{theorem}
+
+\begin{theorem}[One large value and three equal values]\label{thm:large-spike}
+Let $D_*=\diag(b,b,b,r)$ with $0<b<\epsilon_4 r$.
+\begin{enumerate}
+\item At this fixed spectrum Haar-almost every rotation succeeds.
+\item For every $\delta>0$ there is a neighborhood of $D_*$ such
+that for almost every ordered spectrum in it, Haar-almost every
+rotation with $\|R+I\|_F\ge\delta$ succeeds.
+\end{enumerate}
+\end{theorem}
+
+In particular the neighborhood in the second assertion contains
+simple spectra. For Haar rotations the probability of failure
+there is at most $C\delta^6$, by the dimension of $\SO(4)$.
+The important distinction is between two different exceptional
+sets. The entire set $\mathcal A_e$ has codimension three; the
+only point at which open sets of failures at generic spectra can
+accumulate as $D\to D_*$ is now $-I$. We have no estimate for the
+spectral neighborhood as a function of $\delta$.
+
+\subsection{Excluding an exchange near a reversed axis}
+
+We first give an obstruction valid in every dimension. Recall that
+a symmetry $g$ acts by $gX=JXJ$ or $gX=JX^\top J$, where $J$ is
+a diagonal sign matrix. Write $\tau=1$ or $-1$ respectively.
+A symmetry preserving a lost plane $L$ reverses its angular
+coordinate if $\tau\det(J|_L)=-1$.
+
+\begin{lemma}[The polar response forbids a fast symmetry]
+\label{lem:spike-odd}
+In any dimension, suppose $R\in\mathcal A_e$ loses exactly a
+plane $L$. No symmetry reversing its angular coordinate can
+satisfy
+\begin{equation}\label{eq:spike-fast}
+ \|(1-g)X_t\|_F+\|(1-g)\dd_R X_t\|
+                         =O(\exp(-ct))\qquad(c>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $Q_t=\pol X_t$. The same exponential agreement, with a
+possibly smaller exponent, holds for $Q_t$ and its differential.
+Indeed the inverse least singular value is $O(1+t)$, so the first
+two derivatives of the polar map cost at most powers of $1+t$
+on the segment between $X_t$ and $gX_t$ for late $t$.
+This also follows by differentiating the inverse square root
+in $X(X^\top X)^{-1/2}$ under its resolvent integral.
+The first variations grow subexponentially by the late
+linearization in the proof of Proposition~\ref{prop:successive-closed}.
+Equivariance of the polar map gives the claim.
+
+Write $L=\operatorname{span}(e,u)$ with $u\perp e$ a unit vector.
+The base motion satisfies $Q_t e=-e$ identically and
+$Q_t^\top u\to-u$ by the signed limiting profile.
+For each large $t$, Proposition~\ref{prop:group-differential}
+with $p=1$ gives a mixing variation of bounded norm such that
+\[
+                  (\delta Q_t)e=u .
+\]
+Indeed the map onto $e^\perp$ is square, with a uniformly bounded
+inverse. The variation can depend on $t$ since \eqref{eq:spike-fast}
+uses operator norms. Orthogonality gives
+$(\delta Q_t)^\top e=Q_t^\top u$. Write $Je=j_e e$, $Ju=j_u u$.
+In the conjugation case $(g\delta Q_t)e=j_e j_u u$; in the
+transposed case it tends to $-j_e j_u u$. Both limits are $-u$
+by the angular sign condition, contradicting exponential agreement.
+\end{proof}
+
+\begin{lemma}[Passage to a repeated spectrum]\label{lem:spike-limit}
+In Proposition~\ref{prop:successive-closed} the reference spectrum
+may have repetitions, provided the reference loses exactly two
+directions. The limiting symmetry preserves the actual lost plane
+and reverses its angular coordinate.
+\end{lemma}
+\begin{proof}
+We detail why no gap between target values enters this passage.
+Use the lost plane of the reference trajectory, which is unique
+by Lemma~\ref{lem:local}. The gap used to enter the moving chart
+is the gap between the retained and vanishing \emph{predictor}
+radii at a fixed late time. Proposition~\ref{prop:pair-decay}
+then gives the common late regime for the nearby failures, with
+constants depending on positive spectral bounds. In particular
+the compression of the target to the active space remains
+positive definite. No individual target eigenvector is tracked.
+
+In the basis-independent variables of
+Proposition~\ref{prop:successive-closed}, the slow derivative
+bounds are $O(1/\log t)$ and the fast operator is uniformly
+coercive. The differences therefore satisfy
+\eqref{eq:successive-back} with common constants, including the
+first-variation estimates following it. The exponents in
+\eqref{eq:successive-sym} are bounded below by the squared
+least target value before the arbitrarily small loss in rate.
+The same backward and forward integrations give uniform
+exponential estimates from the common entry, hence
+\eqref{eq:spike-fast} in the limit. In particular the moving
+missing projector $NN^\top$ is uniformly close to $JNN^\top J$
+on a late tail and the discrepancy tends to zero. Thus $J$
+preserves the limiting plane. Since $(N^\top JN)^2$ is uniformly
+close to $I$, the determinant sign is unchanged along the tail,
+passes to the reference at a fixed time by continuity, and then
+to its limiting plane. This proves the angle assertion without
+choosing coordinates inside a repeated eigenspace.
+\end{proof}
+
+\subsection{From exchanges to measure zero}
+
+\begin{proposition}[A local alternative in any dimension]
+\label{prop:spike-alternative}
+Let $d\ge4$ and let $R\in\mathcal A_e$ lose exactly two directions.
+Assume $d=4$ or $\beta_{d-1}<2\beta_1$. There are a small rotation
+ball about $R$ and a spectral neighborhood such that, for almost
+every spectrum in the neighborhood, either the ball contains no
+success or almost every rotation in the ball succeeds.
+In particular the latter holds locally if successes at the
+reference spectrum accumulate at $R$.
+\end{proposition}
+
+\begin{proof}
+Take the full-measure set of simple spectra in
+Theorems~\ref{thm:fast-symmetry}, \ref{thm:connected}
+and~\ref{thm:successive}. Work in a product neighborhood
+where every failure loses a pair, by
+Proposition~\ref{prop:pair-decay}. Outside $\mathcal A_e$ both
+lost indices lie below $d$ by Theorem~\ref{thm:group-loss}.
+
+At these generic spectra, consider contacts outside $\mathcal A_e$
+where a pair is lost and an open cone of rays loses a fixed
+strictly lower pair. In dimension four the contact pair must
+be $\{1,3\}$ or $\{2,3\}$ by Theorem~\ref{thm:ordered}.
+The first two symmetry theorems apply. In larger dimensions
+all possible intermediate pairs satisfy
+\eqref{eq:successive-test}, since their larger value is at
+most $\beta_{d-1}<2\beta_1$, an open condition. Thus
+Theorem~\ref{thm:successive} applies. In either case we obtain
+\eqref{eq:successive-sym} at orders zero and one.
+Such contacts cannot approach the reference: select a subsequence
+with fixed signs and transpose choice, apply Lemma~\ref{lem:spike-limit}
+and contradict Lemma~\ref{lem:spike-odd}.
+
+Shrink the product neighborhood to exclude these contacts.
+Take the rotation ball so that deletion of $\mathcal A_e$
+leaves it connected, which is possible in local coordinates
+since the codimension is $d-1$. Any success lies in the
+complement. If failures also have positive measure,
+Lemma~\ref{lem:local} gives a nonempty open set with a single
+lost pair there. Its interior has a relative boundary in the
+complement. In an analytic coordinate chart take a ball inside
+the interior tangent to this boundary, with closure in the
+complement. This can be done by taking the radius equal to
+the distance from a sufficiently close interior point to the
+relative boundary. The contact is a failure by openness of
+success. It loses a weakly larger pair by Theorem~\ref{thm:ordered};
+equality would extend the interior across it by the local
+analytic equations and the identity principle. The inward
+directions of the ball now give the excluded cone.
+This proves the alternative. A success in the ball persists
+for all sufficiently close spectra.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spike-tube}]
+At fixed spectrum $\mathcal A_e\setminus\{-I\}$ is connected:
+it is the improper component of $O(3)$ minus one point.
+Every point in it loses a pair. Indeed $e$ is lost, the
+number lost is even and only $-I$ loses all four directions.
+At the point reversing just $e_1,e_4$, perturbing the angle
+in that plane gives successes by Theorem~\ref{thm:plane}.
+
+Apply Proposition~\ref{prop:spike-alternative} along a path in
+this punctured set from that point to any prescribed point.
+Use a finite chain of overlapping rotation balls and intersect
+their spectral neighborhoods. At almost every spectrum there,
+the first ball has almost-sure success after shrinking the
+neighborhood to preserve one success. Its open overlap with the
+next ball therefore contains a success at that spectrum. Continue
+along the chain. A finite cover of $K$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large-spike}]
+Corollary~\ref{cor:group-sum} gives rank four almost surely
+at $D_*$, proving the first assertion. Outside $\mathcal A_e$
+the value $r$ is learned, so any failure there loses precisely
+two copies of $b$.
+
+For the second assertion, Theorem~\ref{thm:spike-tube} treats
+every point of $\mathcal A_e$ other than $-I$. At a point off
+$\mathcal A_e$ success is open, so consider a reference failure.
+Nearby failures can lose only a pair from the first three indices.
+Their limiting alignments tend to $r-b$, the alignment at the
+reference. Its lost pair consists of the two smallest values
+and its split has empty interior by the first part. Thus
+Lemma~\ref{lem:jets} rules out a sequence of interior failures
+approaching this point, even when the nearby spectra have ties.
+Local analyticity for each of the finitely many splits gives
+local nullity on each such slice. Cover the compact region
+$\|R+I\|_F\ge\delta$ by finitely many neighborhoods.
+\end{proof}
+
+\paragraph{The remaining difficulty.}
+At $-I$ the mixing estimate still holds, but all four directions
+collapse. There is no common late entry with two radii bounded
+away from zero for nearby failed starts. This is precisely where
+Lemma~\ref{lem:spike-limit} ceases to apply. A shrinking region
+around $-I$ cannot be discarded at a \emph{fixed} perturbed
+spectrum, since the permissible spectral neighborhood may shrink
+as well.

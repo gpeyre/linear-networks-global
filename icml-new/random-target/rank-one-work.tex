@@ -1,0 +1,685 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\av}{\overline P}
+\newcommand{\eps}{\varepsilon}
+\title{Detecting failure by a single rank-one perturbation\\[3pt]
+\large A global approach to the random-target conjecture}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Does a linear neural ODE initialized at zero learn almost every target
+of positive determinant? In every dimension $d\ge3$, we reduce this
+question to a two-run experiment. Perturb two entries of the target
+together by order $h$ and record just their sum in the trained predictor.
+If a positive volume of targets fails, the mean square change is at least
+of order $h$ at all small scales, compared with $h^2$ under exact fitting.
+We prove a finite-time volume bound by Fourier analysis and orthogonal
+symmetry. A second criterion uses signed response and permits cancellation.
+Neither argument requires a classification of collapse trajectories.
+The required small-scale estimate remains open.
+\end{abstract}
+
+\section{One fixed perturbation detects failure}\label{sec:one}
+
+Let $d\ge2$ and $T\in\GL^+(d)$, the real matrices of positive determinant.
+We study the predictor $P_t=P_t(T)$ defined by
+\begin{equation}\label{flow}
+ \dot P_t=\K_{P_t}(T-P_t),\quad P_0=I,\qquad
+ \K_P(Z)=\int_0^1(PP^\top)^{1-s}Z(P^\top P)^s\,\dd s .
+\end{equation}
+This is the endpoint equation for gradient flow of the squared error
+$\frac12\norm{\Phi(A)-T}_F^2$ in $L^2([0,1];\R^{d\times d})$,
+where $F'=AF$, $F(0)=I$, $\Phi(A)=F(1)$ and $A_0=0$.
+We take \eqref{flow} as the starting point; Appendix~\ref{app:closure}
+recalls its derivation. The conjecture is that $P_t(T)\to T$ for
+Lebesgue-almost every $T\in\GL^+(d)$. Denote the set of failures by
+$\mathcal F$. All pairings are Frobenius pairings and $|B|$ denotes volume.
+
+\paragraph{The experiment.}
+Fix once and for all
+\[
+  H=e_1(e_1+e_2)^\top/\sqrt2,\qquad
+  f_t(T)=\ip{P_t(T)}{H}=\frac{(P_t(T))_{11}+(P_t(T))_{12}}{\sqrt2}.
+\]
+Change the target to $T+rhH$ for $0\le r\le1$ and train again from
+the same initial predictor. For $R>2d$ put
+$B_R=\{T\in\GL^+(d):\norm T_F^2+\norm{T^{-1}}_F^2\le R\}$. Measure
+the mean square change of just this scalar:
+\begin{equation}\label{probe}
+ \mathcal I_R(t,h)=\frac2t\int_{t/2}^t\int_{B_R}\int_0^1
+       |f_s(T+rhH)-f_s(T)|^2\,\dd r\,\dd T\,\dd s .
+\end{equation}
+The normalization in target volume is immaterial. Take $h>0$ small
+enough that all perturbed targets stay in $\GL^+(d)$.
+
+\begin{theorem}[A single finite-difference test]\label{single}
+Let $d\ge3$. For every $R>2d$ there are $C_R,h_R>0$ such that
+for $t\ge1$ and $0<h<h_R$,
+\begin{equation}\label{volume}
+ \boxed{\quad
+ |\mathcal F\cap B_R|
+ \le C_R\left(h+\frac1{th}+\frac{\mathcal I_{R+1}(t,h)}h\right).
+ \quad}
+\end{equation}
+Consequently the conjecture is equivalent to
+\begin{equation}\label{condition}
+  \liminf_{h\downarrow0}\ \liminf_{t\to\infty}
+       \frac{\mathcal I_R(t,h)}h=0\qquad\text{for every }R>2d .
+\end{equation}
+If it holds then, for each fixed sufficiently small $h$,
+$\lim_{t\to\infty}\mathcal I_R(t,h)=|B_R|h^2/3$.
+\end{theorem}
+
+A positive failure volume would therefore force a mean square response
+at least of order $h$ at \emph{every} sufficiently small scale, instead
+of the fitted value of order $h^2$. The bound also allows a diagonal
+test: it suffices to find, for each $R$, sequences $h\downarrow0$ and
+$t\to\infty$ with $th\to\infty$ and $\mathcal I_R(t,h)=o(h)$.
+The constant in \eqref{volume} is independent of the sensitivity of the
+ODE to the target. In particular there is no assumption on singular
+value gaps or on the rank of a limiting predictor.
+
+\subsection{The dynamical input}
+Put $E_t=T-P_t$. Besides conjugation symmetry we will use only
+dissipation, a gap between limiting errors, and one open set of
+successful targets.
+
+\begin{lemma}[The loss gap]\label{gap}
+Equation~\eqref{flow} has a global solution, smooth in the target at
+each finite time. Uniformly on compact target sets,
+$\norm{P_t}_F\le C$ and $\sigma_{\min}(P_t)\ge(1+Ct)^{-1}$.
+The squared error has a limit $L_\infty(T)$, also the limit of its time averages. Either
+the target is learned exponentially or $L_\infty(T)\ge\beta_1(T)^2$.
+Every symmetric positive definite target has a neighborhood on which
+the error decays uniformly exponentially.
+\end{lemma}
+\begin{proof}
+In singular coordinates of $P$, with singular values $p_i$, the operator
+$\K_P$ multiplies entry $ij$ by the logarithmic mean
+$m(p_i^2,p_j^2)$, where $m(a,b)=\int_0^1a^{1-s}b^s\,\dd s$. Thus
+\begin{equation}\label{energy}
+ -\tfrac12\partial_t\norm{E_t}_F^2
+       =\ip{E_t}{\K_{P_t}E_t}\ge\sigma_{\min}(P_t)^2\norm{E_t}_F^2.
+\end{equation}
+This bounds $P_t$. At differentiability times,
+$|\dot p_i|\le p_i^2\norm{E_t}_F$: on a repeated singular space the
+compressed velocity is $p_i^2$ times the compressed residual, and the
+derivatives are eigenvalues of its symmetric part. Integrating the
+reciprocal bound gives the claim, hence continuation and smooth
+dependence by smoothness of the vector field on $\GL^+(d)$.
+
+If ever $\norm{E_t}_F<\beta_1(T)$, monotonicity and the singular value
+perturbation bound give a permanent positive lower bound on
+$\sigma_{\min}(P_t)$. Now use \eqref{energy}. Otherwise the asserted
+gap follows, also for the time average. For a positive definite target
+the common eigenbasis reduces \eqref{flow} to $\dot p=p^2(\beta-p)$
+from $p=1$. The strict test therefore holds at some finite time and,
+with a uniform margin, throughout a neighborhood.
+\end{proof}
+
+\subsection{From one scalar to every entry}
+
+For a matrix field $Z$ on $\R^{d\times d}$ write
+$\Delta_v Z(T)=Z(T+v)-Z(T)$. The following estimate is independent of
+the training equation. The choice of an oblique direction matters:
+a symmetric probe would miss skew matrices and a traceless probe
+would miss the identity.
+
+\begin{lemma}[One scalar probe under conjugation]\label{fourier}
+Suppose $d\ge3$ and $Z$ is square integrable with
+$Z(QTQ^\top)=QZ(T)Q^\top$ for $Q\in\SO(d)$. Then
+\begin{equation}\label{Fourier}
+ \sup_{\norm v_F\le h}\int\norm{\Delta_v Z}_F^2
+ \le C_d\int_0^1\int |\ip{\Delta_{rhH}Z}{H}|^2\,\dd T\,\dd r .
+\end{equation}
+All target integrals here are over the entire matrix space.
+\end{lemma}
+\begin{proof}
+Write $H_Q=QHQ^\top$. Its orbit spans matrix space: it contains
+$e_i(e_i\pm e_j)^\top/\sqrt2$ for all $i\ne j$, since we may
+complete any orthonormal pair to a positively oriented basis.
+For any two real unit matrices $a,b$, some $Q$ satisfies
+$\ip a{H_Q}\ip b{H_Q}\ne0$. Indeed each factor is a nonzero
+real-analytic function on the connected rotation group, so its
+nonzero set is open and dense. Compactness of the product of two
+unit spheres now gives finitely many $H_j=H_{Q_j}$ and $c_d>0$ with
+\[
+  \sum_j|\ip a{H_j}|^2|\ip b{H_j}|^2\ge c_d\norm a_F^2\norm b_F^2 .
+\]
+This holds also for complex $b$ by separating real and imaginary parts.
+
+At frequency $\xi\ne0$, set $a=\xi/\norm\xi_F$ and $b=\widehat Z(\xi)$.
+Since $\int_0^1|e^{iru}-1|^2\,\dd r\ge c\min(1,u^2)$,
+\[
+ \sum_j\int_0^1|e^{irh\ip\xi{H_j}}-1|^2
+                       |\ip b{H_j}|^2\,\dd r
+ \ge c c_d\min(1,h^2\norm\xi_F^2)\norm b_F^2 .
+\]
+Up to a constant this dominates
+$|e^{i\ip\xi v}-1|^2\norm b_F^2$ for $\norm v_F\le h$.
+Apply Plancherel. Each term on the left integrates to the same
+quantity by changing variables $T=Q_j YQ_j^\top$ and using equivariance.
+This gives \eqref{Fourier}.
+\end{proof}
+
+\subsection{A finite-time bound on the exceptional volume}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+The interior $U$ of $B_R$ is a bounded connected smooth domain.
+Indeed, moving each singular value linearly to one decreases
+$\sum_i(\beta_i^2+\beta_i^{-2})$ strictly off $\SO(d)$, which is
+connected. The defining function has nonzero derivative off that
+group, as one also sees by this same motion.
+Set $m=R^{-1/2}$ so $\sigma_{\min}(T)\ge m$ on $B_R$.
+
+\emph{Step 1: a large change of fit costs a large change of predictor.}
+At training time $s$ define on $B_{R+1}$
+\[
+ b_s(T)=\mathbf 1_{\{\norm{E_s(T)}_F\ge m/2\}},\qquad
+ D_s=\{T\in B_{R+1}:m/4\le\norm{E_s(T)}_F\le3m/4\}.
+\]
+On $D_s$ one has
+$\sigma_{\min}(P_s)\ge (R+1)^{-1/2}-3m/4>0$.
+Equation~\eqref{energy} thus gives a uniform bound on the total
+time any such target spends in the intermediate band:
+\begin{equation}\label{band}
+ \int_0^\infty |D_s|\,\dd s\le C_R .
+\end{equation}
+For $T\in U$, $\norm v_F\le h<m/4$ and $h$ small enough, $T+v\in B_{R+1}$.
+If $b_s$ changes and neither endpoint is in $D_s$, the two error norms
+differ by at least $m/2$. Thus $\norm{\Delta_v P_s}_F\ge m/4$.
+
+\emph{Step 2: measure all such changes using $H$.}
+Choose a smooth conjugation-invariant cutoff $\chi$ equal to one
+near $B_R$ and supported in the interior of $B_{R+1}$, using the
+defining function. Extend $Z=\chi P_s$ by zero. It is equivariant
+by uniqueness in \eqref{flow}. For small $h$ it equals $P_s$ at both
+endpoints in Step 1. Lemma~\ref{fourier} and the preceding dichotomy give
+\begin{align}
+ \sup_{\norm v_F\le h}\int_U|\Delta_v b_s|\,\dd T
+ &\le C_R\left(|D_s|+h^2+J_s(h)\right), \label{translations}\\
+ J_s(h)&=\int_{B_{R+1}}\int_0^1|\Delta_{rhH} f_s(T)|^2\,\dd r\,\dd T .
+ \nonumber
+\end{align}
+Indeed, the term from differencing $\chi$ costs $O_R(h^2)$ by the
+uniform predictor bound. Both points lie in $B_{R+1}$ whenever
+either cutoff is nonzero, after reducing $h_R$.
+
+\emph{Step 3: a successful ball fixes the constant in Poincar\'e's inequality.}
+By Lemma~\ref{gap}, on a fixed ball around $I$ in $U$, $b_s=0$ for
+all $s\ge s_R$. Smooth $b_s$ by a probability mollifier of radius $h$,
+obtaining $w_s$ which vanishes on a smaller fixed ball. If $A_s$ denotes
+the left side of \eqref{translations}, then
+\[
+ \norm{b_s-w_s}_{L^1(U)}\le A_s,\qquad
+ \norm{\nabla w_s}_{L^1(U)}\le C_d A_s/h .
+\]
+The second inequality follows by subtracting $b_s(T)$ under the
+derivative of the mollifier, whose integral is zero.
+The $L^1$ Poincar\'e inequality on $U$ controls $\norm{w_s}_{L^1(U)}$
+by $C_R\norm{\nabla w_s}_{L^1(U)}$, since $w_s$ vanishes on that ball.
+Every failure in $U$ has $b_s=1$ by Lemma~\ref{gap}. Hence
+\[
+ |\mathcal F\cap B_R|\le\int_U b_s\,\dd T\le C_R A_s/h
+ \quad(s\ge s_R).
+\]
+Average on $[t/2,t]$ and use \eqref{band} and \eqref{translations}.
+This proves \eqref{volume} for $t\ge2s_R$; increasing $C_R$ handles
+bounded times. Finally, under the conjecture, for each fixed $r,h$
+both targets are learned for almost every $T$ by translation invariance
+of null sets. Dominated convergence gives the stated fitted value.
+The converse follows from \eqref{volume} and exhaustion by $B_R$.
+\end{proof}
+
+\subsection{The critical regularity in the target variable}
+
+The same obstruction can be read from the Fourier spectrum of the scalar
+response across targets. Use the cutoff $\chi$ from Step 2
+and put $g_s(T)=\chi(T) f_s(T)$, extended by zero. Define
+\[
+ S_R(t,M)=\frac2t\int_{t/2}^t\int_{\R^{d\times d}}
+      \min\{M,|\ip{\xi}{H}|\}\,|\widehat g_s(\xi)|^2\,\dd\xi\,\dd s .
+\]
+This is the time-averaged squared norm of a half derivative in direction $H$, with
+the frequency weight capped at $M$. Slicing along parallel lines
+and taking the one-dimensional Fourier transform on each line gives
+the same quantity by Plancherel.
+
+\begin{corollary}[Logarithmic cost of failure]\label{half}
+For $2\le M\le t$ one has
+\[
+ |\mathcal F\cap B_R|\log M\le C_R\big(1+S_R(t,M)\big).
+\]
+Thus it suffices to show sublogarithmic growth along some
+$M\to\infty$, $t\ge M$, for each $R$. Conversely, if the conjecture
+holds, $\lim_{t\to\infty} S_R(t,M)$ is bounded independently of $M$.
+\end{corollary}
+\begin{proof}
+In Step 2 apply \eqref{Fourier} directly to $Z=\chi P_s$, keeping
+$g_s$ inside the differences. This replaces $\mathcal I_{R+1}$ in
+\eqref{volume} by the analogous integral of $g_s$ over all targets.
+Integrate the resulting bound against $\dd h/h$ from $1/M$ to a fixed
+small $h_R$. The terms $h$ and $1/(th)$ cost $O_R(1+M/t)$.
+The remaining term is at most $C S_R(t,M)$ by Plancherel and
+\[
+ \int_{1/M}^{h_R}\int_0^1 |e^{irhu}-1|^2\,\dd r\,\frac{\dd h}{h^2}
+ \le C\min(M,|u|),
+\]
+using $|e^{iv}-1|\le\min(2,|v|)$. Bounded $M$ is absorbed in the
+constant. Under the conjecture $g_s\to\chi(T)\ip TH$ in $L^2$.
+For fixed $M$ the multiplier is bounded, and the smooth compactly
+supported limit has a finite uncapped half derivative.
+\end{proof}
+
+The exponent $1/2$ distinguishes a jump from a smooth response.
+For example, on a line a unit jump contributes $h$ to the integrated
+squared difference at distance $h$, because exactly a length $h$ of
+starting points crosses the jump. Integrating against $\dd h/h^2$
+then costs $\log M$ over $[1/M,1]$. A smooth compactly supported
+function instead contributes $O(h^2)$ and has bounded cost.
+The cap avoids probing arbitrarily thin transition regions at finite
+training time. Even with $M=t$, an $o(\log t)$ bound would suffice.
+We do not know this estimate in general.
+
+\section{A one-sided alternative using the work of the residual}
+
+The first test uses squared differences; it cannot exploit cancellation.
+We next give a complementary test in which only a lower bound is
+needed. It uses signed slopes and allows the direction to vary between
+experiments. Define
+\[
+ \av_t(T)=\frac1t\int_0^t P_s(T)\,\dd s,\qquad
+ L_t(T)=\frac1t\int_0^t\norm{E_s}_F^2\,\dd s,\qquad
+ \eps_t=\sqrt{\frac{\log(2+t)}{t}}\quad(t\ge1).
+\]
+
+Write $\Omega$ for the open full-measure subset of $\GL^+(d)$ with
+simple singular values $0<\beta_1<\cdots<\beta_d$. For
+$T=\sum_i\beta_i u_i v_i^\top$ and a possibly different unit Frobenius direction
+$H=xy^\top$ with $x,y$ unit vectors, define
+\[
+  \Omega_H=\{T\in\Omega:\ D\beta_i(T)[H]=u_i^\top H v_i>0
+                    \text{ for all }i\}.
+\]
+Thus $T\mapsto T+hH$ varies one entry in fixed orthonormal output and
+input bases. On $\Omega_H$ this change increases every singular value
+for sufficiently small $h>0$. Measure the response in the same entry:
+\begin{equation}\label{response}
+ q_t(T,H)=\ip{H}{D_T\av_t(T)[H]} .
+\end{equation}
+If training returned the target exactly, the slope would be one.
+
+\begin{theorem}[A one-sided response criterion]\label{main}
+The random-target conjecture is equivalent to the following assertion.
+For each fixed unit rank-one $H$ and each $K\Subset\Omega_H$ there exists
+$M<\infty$ such that
+\begin{equation}\label{weak}
+ \liminf_{t\to\infty}\int \psi(T) q_t(T,H)\,\dd T\ \ge -M
+ \qquad
+ \left(\psi\in C_c^\infty(\Omega_H),\
+   \psi\ge0,\ \int\psi=1,\ \operatorname{supp}\psi\subset K\right).
+\end{equation}
+In fact, if the conjecture fails, some fixed $H,K$ admit such tests
+$\psi_n$ with
+$\limsup_{t\to\infty}\int\psi_n q_t(\cdot,H)\to-\infty$ as $n\to\infty$.
+For any prescribed $\delta>0$ the test can be restricted to
+$K$ where all $D\beta_i[H]<\delta$.
+\end{theorem}
+
+Even a very negative lower bound suffices. What matters is that it is independent of the width of the
+test. Time goes to infinity \emph{for each fixed smooth test}.
+Section~\ref{sec:plane} shows that reversing these quantifiers would
+exclude even the two-dimensional case.
+
+The proof has two ingredients. First, the work done by the residual
+in an increasing direction measures the entire training error up to a
+uniform remainder. Second, one can approach any target from an open
+set of learned targets along finitely many such rank-one segments.
+If failures have positive volume, at least one segment crosses from
+success to failure on a positive fraction of nearby parallel lines.
+The loss gap makes the associated drop in response independent of
+the length of the crossing.
+
+\subsection{What the residual measures}
+
+\begin{proposition}[Work identity]\label{work}
+On every compact subset of $\Omega$, uniformly for $t\ge1$,
+\begin{equation}\label{decomp}
+ T-\av_t=\sum_{i=1}^d\frac{w_i(t,T)}{\beta_i}u_i v_i^\top+O(\eps_t),
+ \qquad
+ w_i(t,T)=\frac1t\int_0^t\norm{E_s^\top u_i}^2\,\dd s.
+\end{equation}
+The remainder is in Frobenius norm. In particular $\sum_i w_i=L_t$,
+and on $K\Subset\Omega_H$ there are $0<a\le b<\infty$ such that
+\begin{equation}\label{sandwich}
+ aL_t-C\eps_t\ \le\ r_t(T,H):=\ip{T-\av_t}{H}\
+                   \le\ bL_t+C\eps_t .
+\end{equation}
+One can take the extrema of $D\beta_i[H]/\beta_i$ on $K$ over all $i$.
+\end{proposition}
+\begin{proof}
+We first prove, without spectral separation, that both
+$\overline{EP^\top}$ and $\overline{P^\top E}$ are $O(\eps_t)$, where
+the bar averages the product over $[0,t]$. The symmetric parts satisfy
+\begin{equation}\label{log}
+ 2\sym(EP^\top)=\partial_t\log(PP^\top),\qquad
+ 2\sym(P^\top E)=\partial_t\log(P^\top P).
+\end{equation}
+Indeed, writing $B=PP^\top$, the flow gives
+$\dot B=\int_0^1 B^{1-s}(EP^\top+PE^\top)B^s\,\dd s$.
+This is the differential of the exponential at $\log B$ applied to
+$EP^\top+PE^\top$. Transposing the flow gives the second identity.
+Lemma~\ref{gap} bounds both averages by $O(\log(2+t)/t)$.
+
+For the skew part, let $A$ be skew-symmetric, $\norm A_F=1$.
+In singular coordinates,
+\[
+ \norm{\K_P^{-1/2}(AP)}_F^2
+ \le\max_{i,j}\frac{p_j^2}{m(p_i^2,p_j^2)}
+ \le 1+2\log\frac{p_{\max}}{p_{\min}} .
+\]
+The last step uses $z\log z/(z-1)\le1+\log z$ for $z\ge1$.
+The same bound holds for $PA$. By \eqref{energy},
+\[
+ \left|\int_0^t\ip{E_s}{AP_s}\,\dd s\right|
+ \le\left(\int_0^t\ip{E_s}{\K_{P_s}E_s}\,\dd s\right)^{1/2}
+     \left(\int_0^t\norm{\K_{P_s}^{-1/2}(AP_s)}_F^2\,\dd s\right)^{1/2}
+ \le C\sqrt{t\log(2+t)} .
+\]
+This proves the two product bounds by duality.
+
+Write $Z=T-\av_t$. Expanding $T=P_s+E_s$ now gives
+\[
+ ZT^\top=\overline{EE^\top}+O(\eps_t),\qquad
+ T^\top Z=\overline{E^\top E}+O(\eps_t).
+\]
+In the target bases, $z_{ij}=u_i^\top Z v_j$ therefore satisfies
+$\beta_j z_{ij}-\beta_i z_{ji}=O(\eps_t)$ and
+$\beta_i z_{ij}-\beta_j z_{ji}=O(\eps_t)$. For $i\ne j$ the determinant
+has magnitude $|\beta_i^2-\beta_j^2|$, bounded away from zero.
+On the diagonal $\beta_i z_{ii}=w_i+O(\eps_t)$. This proves
+\eqref{decomp}; pairing with $H$ gives \eqref{sandwich}.
+\end{proof}
+
+\paragraph{A closed-loop measurement.}
+The radial and angular components have an interpretation that also
+works at repeated singular values. Put $T=QS$ in right polar form,
+$Q\in\SO(d)$, $S\succ0$. For fixed $0<a<b$, follow the loop
+\[
+ aS\ \longrightarrow\ bS\ \longrightarrow\ bT\
+      \longrightarrow\ aT\ \longrightarrow\ aS
+\]
+using radial segments and the same smooth rotation path from $I$ to
+$Q$ in opposite directions. Then
+\begin{equation}\label{loop}
+ \oint\ip{\av_t(Y)}{\dd Y}=
+ \int_a^b L_t(rT)\,\frac{\dd r}{r}+O(\eps_t).
+\end{equation}
+Indeed $\ip{Y}{\dd Y}$ is exact and the rotational sides have tangent
+$AY$ with $A$ skew. Their residual work is $O(\eps_t)$ by the preceding
+product bounds. Taking the trace in \eqref{log} gives the exact formula
+$\ip{Y-\av_t(Y)}{Y}=L_t(Y)+t^{-1}\log\det P_t(Y)$.
+On the positive definite ray $L_t(rS)=O(1/t)$ uniformly by
+Lemma~\ref{gap}. Subtracting the two radial integrals gives \eqref{loop}.
+Thus the limiting circulation is nonnegative. It vanishes for almost
+every $T$ if and only if the conjecture holds, by Fubini and the
+invertible change of variables $T\mapsto rT$. Exceptional rays cannot
+be discarded in a pointwise version: for $T=-I$ in even dimension,
+$P_t(rT)\to0$ and the limit is $d(b^2-a^2)/2$.
+
+\section{Moving across target space}
+
+The work estimate controls the loss along any one increasing segment.
+To reach an arbitrary target it suffices to approximate motions that
+preserve the singular values, with a small drift of the right sign.
+
+\begin{lemma}[Rank-one paths]\label{paths}
+For every $T_*\in\Omega$ and $\delta>0$ there is a polygon
+$X_0,\ldots,X_m=T_*$ with $X_0$ in a uniformly learned open set as in
+Lemma~\ref{gap}. Each edge $X_{j+1}-X_j=\ell_j H_j$ has length
+$\ell_j>0$, unit rank-one direction $H_j$, and satisfies
+$0<D\beta_i[H_j]<\delta$ for every $i$ along the entire closed edge.
+These conclusions hold under all sufficiently small translations
+of the polygon.
+\end{lemma}
+\begin{proof}
+Construct the path backwards. Write $T_*=\exp(A)S$ with $A$ real
+skew-symmetric and $S\succ0$, using the decomposition of a rotation
+into planar rotations. Follow $\dot X=-AX$ for unit time, from $T_*$
+to $S$. On a compact tube in $\Omega$ around this path,
+$-AX$ has zero diagonal in singular coordinates of $X$ and bounded
+off-diagonal entries. We approximate it by successive steps in
+\emph{decreasing} rank-one directions.
+
+For any $i\ne j$ and sign $\xi=\pm1$, approximate $\xi e_i e_j^\top$
+by a unit rank-one matrix with strictly positive small diagonal.
+Use $xy^\top/(\norm x\norm y)$ where
+\[
+ x_i=1,\quad x_j=\xi\rho,\quad y_i=\rho,\quad y_j=\xi,\qquad
+ x_k=y_k=\rho\quad(k\ne i,j).
+\]
+Its error is $O_d(\rho)$, and for fixed sufficiently small $\rho>0$
+the diagonal lies uniformly inside $(0,\delta)$. Taking negatives
+and allowing both signs approximates either signed coordinate matrix
+with diagonal inside $(-\delta,0)$.
+
+At the start of each time step $h=1/n$, freeze the singular bases
+of the current $X$. For each nonzero coefficient of $-AX$ in those
+bases, take a substep of length $h$ times its absolute value along
+the corresponding decreasing approximation. The total displacement
+within the step is $O(h)$. For fixed $\rho$, uniform continuity of
+$D\beta_i$ on the tube preserves the strict bounds throughout each
+substep for small $h$. The endpoint is $X-hAX+O(h\rho)$.
+Thus the error after one step is at most $(1+h\norm A_F)$ times the
+previous error plus $C(h\rho+h^2)$. Iteration gives $O(\rho+h)$,
+also justifying that the path stays inside the tube by stopping
+at the first exit. Choose $\rho$ and then $h$ small enough to finish
+inside the learned neighborhood of $S$. Reverse the polygon.
+Compactness of its finitely many edges and openness at the start
+give the translation assertion.
+\end{proof}
+
+\begin{proposition}[A finite collection of measurements]\label{finite}
+For every compact $B\subset\Omega$ and $\delta>0$ there are finitely
+many fixed directions $H_j$ and nonnegative smooth tests $\psi_j$
+of integral one supported compactly where $0<D\beta_i[H_j]<\delta$
+for all $i$, such that
+\begin{equation}\label{eq:finite}
+ \int_B L_t(T)\,\dd T
+ \le C_B\left(\eps_t+\sum_j
+  \left[1-\int\psi_j(T)q_t(T,H_j)\,\dd T\right]_+\right),\qquad t\ge1 .
+\end{equation}
+Here $[x]_+=\max(x,0)$ and $C_B$ may also depend on $\delta$ and
+the chosen paths.
+\end{proposition}
+\begin{proof}
+For one edge $X\to X+\ell H$ choose a smooth probability density
+$\varphi$ on permitted translations $z$, with compact support.
+The density obtained by averaging along the edge is
+\[
+  \psi(Y)=\frac1\ell\int_0^\ell\varphi(Y-X-sH)\,\dd s .
+\]
+The fundamental theorem of calculus gives
+\begin{equation}\label{sweep}
+ \int\varphi(z)\big[r_t(X+\ell H+z,H)-r_t(X+z,H)\big]\,\dd z
+  =\ell\left(1-\int\psi(Y)q_t(Y,H)\,\dd Y\right).
+\end{equation}
+With $J_t(X)=\int\varphi(z)L_t(X+z)\,\dd z$, \eqref{sandwich} yields
+\[
+ a J_t(X+\ell H)
+ \le b J_t(X)+2C\eps_t+\ell\left[1-\int\psi q_t(\cdot,H)\right]_+ .
+\]
+Use the same $\varphi$ on every edge of a polygon from
+Lemma~\ref{paths}. Its first vertex has $J_t(X_0)=O(1/t)$.
+Iterate, choosing $\varphi$ bounded below on a ball about zero.
+This bounds the integral on a neighborhood of the last vertex.
+A finite subcover of $B$ gives \eqref{finite}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If almost every target is learned, then $\av_t\to T$ in
+$L^1_{\mathrm{loc}}$ by Lemma~\ref{gap}. Integration by parts gives
+\[
+ \int\psi q_t(\cdot,H)=-\int\ip{\av_t}{H}D\psi[H]\ \longrightarrow\ 1
+\]
+for each test in \eqref{weak}.
+
+Conversely, suppose the failure set $\mathcal F=\{L_\infty>0\}$
+has positive volume. It is measurable by Lemma~\ref{gap}.
+Choose a density point $T_*\in\mathcal F\cap\Omega$ and a polygon
+as in Lemma~\ref{paths}. On a fixed small closed translation ball,
+the final vertex fails for a positive measure of translations,
+whereas the first always succeeds. Select the first vertex where the
+failure set has positive measure in this ball. Denote the incoming
+edge by $X\to X+\ell H$ and fix $K$ equal to the closed translated
+tube of this edge. Shrink the original translation radius if necessary
+\emph{before} selecting the vertex to ensure the strict inequalities
+on all tubes.
+
+Divide this one edge into $n$ equal parts of length $h=\ell/n$.
+For at least one subedge $Y\to Y+hH$ a positive measure of
+translations satisfy
+\begin{equation}\label{cross}
+ Y+z\notin\mathcal F,\qquad Y+hH+z\in\mathcal F .
+\end{equation}
+Indeed, for each translation switching from success to failure
+some consecutive pair does so, and the union is finite.
+No interval of failures along an individual line is needed.
+
+On \eqref{cross}, the lower endpoint residual tends to zero and the
+upper endpoint has
+\[
+ \liminf_{t\to\infty} r_t(Y+hH+z,H)
+   \ge a\min_{K}\beta_1^2=:c>0
+\]
+by Lemma~\ref{gap} and \eqref{sandwich}. Crucially, $c$ is independent
+of $n$. On the rest of the ball the residual difference is uniformly
+bounded. Choose a smooth probability bump $\varphi_n$ inside the ball,
+concentrated at a density point of \eqref{cross} so that its mass
+outside \eqref{cross} is sufficiently small. Fatou's lemma gives
+a lower limit at least $c/2$ for the left side of \eqref{sweep} on
+this subedge. Its averaged test $\psi_n$ therefore satisfies
+\[
+ \limsup_{t\to\infty}\int\psi_n q_t(\cdot,H)
+       \le 1-\frac{c}{2h}=1-\frac{cn}{2\ell}.
+\]
+The direction and compact tube are fixed throughout, proving the claim.
+\end{proof}
+
+\section{Why signed averaging matters}\label{sec:plane}
+
+One might try to bound the negative part of the sensitivity of the
+flow. Already in dimension two, nearby targets that recover at very
+different times make this strategy fail. There is cancellation between
+the two sides of the exceptional set.
+
+\begin{proposition}[Opposite concentrations in the plane]\label{plane}
+Let $S_0=\diag(-1,-2)$ and
+$H=-(1,1)^\top(1,2)/\sqrt{10}$. There is a compact patch $B$ of
+symmetric negative definite matrices around $S_0$, of positive
+three-dimensional volume, and $h_0>0$ such that $S+sH\in\Omega_H$
+for $S\in B$, $|s|\le h_0$. For every fixed $0<h<h_0$,
+\begin{align*}
+ \lim_{t\to\infty}\int_0^h q_t(S+sH,H)\,\dd s
+      &=h+\ip SH,\\
+ \lim_{t\to\infty}\int_{-h}^0 q_t(S+sH,H)\,\dd s
+      &=h-\ip SH .
+\end{align*}
+In particular the negative parts $[{-q_t}]_+$ are not uniformly
+integrable on this compact tube, even though \eqref{weak} holds there.
+\end{proposition}
+\begin{proof}
+At $S_0$ the two singular derivatives are $1/\sqrt{10}$ and
+$2/\sqrt{10}$, and $\ip{S_0}H=-5/\sqrt{10}$. Take the patch and
+$h_0$ small enough to preserve strict positivity of the derivatives
+and $\ip SH<-2h_0$. For $T=S$ the scalar equations in the eigenbasis
+give $P_t\to0$. For $s\ne0$, $S+sH$ is nonsymmetric and is learned,
+as we verify next.
+
+Write a planar predictor as $P=QB$ in right polar form and the target
+as $T=Q_*B_*$. If $\theta$ is the angle of $Q_*^\top Q$, the skew
+part of $Q^\top\dot P$ gives
+\[
+ \dot\theta=-\frac{m(p_1^2,p_2^2)}{p_1+p_2}\tr(B_*)\sin\theta .
+\]
+Indeed in an oriented eigenbasis of $B$ the off-diagonal difference
+of $Q^\top\dot P$ is that of $Q^\top T$ multiplied by
+$m(p_1^2,p_2^2)$, whereas the polar derivative multiplies
+$\dot\theta$ by $p_1+p_2$. The positive coefficient has divergent
+integral since $m(p_1^2,p_2^2)\ge p_1p_2$ and Lemma~\ref{gap} applies.
+Unless $Q_*=-I$, equivalently the target is symmetric negative
+definite, we obtain $\theta\to0$. Eventually
+$\sym(Q^\top T)\succeq c I$ for some $c>0$. Hence
+$\dot p_i\ge p_i^2(c-p_i)$ almost everywhere, and the singular values
+stay bounded below. Equation~\eqref{energy} proves learning.
+
+Integrating the derivative of $\ip{\av_t(S+sH)}H$ gives the two
+limits. The parametrization $(S,s)\mapsto S+sH$ has constant
+nonzero Jacobian since $H$ is nonsymmetric. Integrate over $B$
+and use Fatou's lemma on the negative part on $0<s<h$.
+Its limiting lower mass is bounded below independently of $h$,
+on sets of volume tending to zero. Yet the two signed integrals
+sum to $2h$ in the limit.
+\end{proof}
+
+\paragraph{The remaining estimate.}
+For a fixed direction, the sensitivity $Z_t=D_T P_t[H]$ solves
+\[
+ \dot Z_t=\K_{P_t}(H-Z_t)
+          +(D\K_{P_t}[Z_t])E_t,\qquad Z_0=0.
+\]
+Only the signed projection $\ip{H}{Z_t}$ enters \eqref{weak}.
+The planar example rules out controlling it by discarding large
+negative values. A possible next step is to pair the two sides of
+regions of slow recovery directly in this linear equation. The
+unresolved issue is whether an uncompensated negative contribution
+can survive integration against a fixed smooth density. Neither
+\eqref{decomp} nor the dissipation bound controls that contribution.
+
+\appendix
+\section{From the depth profile to the predictor}\label{app:closure}
+
+For completeness, write $F(s)$ for the fundamental matrix at training
+time $t$, and $G(s)=P F(s)^{-1}$. Variation of constants gives
+$D\Phi(A)[B]=\int_0^1 G(s)B(s)F(s)\,\dd s$, hence
+$\partial_t A=G^\top E F^\top$. Local existence follows from smooth
+dependence of the integral equation on the profile. Dissipation bounds
+$\int_0^t\norm{\partial_r A_r}_{L^2}^2\,\dd r$ by the initial loss;
+Cauchy--Schwarz makes the profile Cauchy at any finite maximal time,
+so the flow continues. Starting at zero one can differentiate in
+depth, since the right side is continuous in depth and then $C^1$.
+
+Writing $B=\partial_t A$, one has
+$\partial_s B=-A^\top B+B A^\top$. Thus
+$\partial_s(A+A^\top)=AA^\top-A^\top A$:
+the two sides agree initially and have equal training derivatives.
+Put $C=F^\top F$. Differentiation gives
+\[
+ C'=F^\top(A+A^\top)F,\qquad
+ C''=F^\top(A+A^\top)^2F=C'C^{-1}C'.
+\]
+Consequently $C^{-1}C'$ is constant in depth, so
+$C(s)=(P^\top P)^s$ by the two endpoint values and symmetry at $s=0$.
+Also $GG^\top=P C^{-1}P^\top=(PP^\top)^{1-s}$.
+Substituting the profile velocity in $D\Phi$ gives \eqref{flow}.
+\end{document}

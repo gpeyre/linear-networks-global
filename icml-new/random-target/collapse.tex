@@ -1,0 +1,507 @@
+\section{The analytic equations for a fixed limit}\label{sec:cap}
+
+We first isolate the most aligned failure level. It can consist of
+a continuum of possible limiting subspaces. Instability in predictor
+space need not imply instability on the rotation group where our
+initial data lie. We address this restriction by analyticity.
+
+Put $\mathcal J(R)=\norm{\skw(R^\top D)}_F^2$ and
+$F_D(R)=\ip RD+\mathcal J(R)/(4\beta_d)$. To allow ties, denote by $\ell_1<\ell_2$
+the two smallest \emph{distinct} sums of an even, nonempty subset of
+the singular values. Thus $\ell_1=\beta_1+\beta_2$, and $\ell_2=+\infty$
+if there is no second sum. Set $m_*=\tr D-2\ell_2$.
+
+\begin{theorem}[One admissible loss of rank]\label{thm:cap}
+Let $d\ge3$. For fixed $D$, Haar-almost every $R\in\SO(d)$ satisfying
+\begin{equation}\label{eq:cap}
+ F_D(R)>m_*\qquad\text{or equivalently}\qquad b_{\rm eff}(T)<\ell_2
+\end{equation}
+gives convergence in \eqref{eq:flow}. If $\beta_2<\beta_3$, then
+$\ell_2=\beta_1+\beta_3$. In particular \eqref{eq:transfer} holds almost
+surely on $b_{\rm eff}(T)<\beta_1+\beta_3$ for any target law with a density.
+\end{theorem}
+
+\begin{corollary}[Every repeated spectrum in dimension three]\label{cor:ties}
+If $d=3$ and $D$ has at most two distinct entries, almost every
+relative rotation succeeds, at any scale and condition number.
+\end{corollary}
+\begin{proof}
+For a scalar $D$ the result follows from Section~\ref{sec:polar}.
+Otherwise $\ell_2=\beta_2+\beta_3$ is the largest possible lost sum.
+Every rotation fixes a unit vector $n$, hence
+$\ip RD\ge 2n^\top Dn-\tr D\ge m_*$ by compressing to $n^\perp$.
+Equality requires a half-turn, a Haar-null family. Apply
+Theorem~\ref{thm:cap}.
+\end{proof}
+
+For simple spectra Theorem~\ref{thm:cap} strictly enlarges the region
+$b(T)<\beta_1+\beta_3$. Indeed rotate just in the second and third
+coordinates, choosing $\theta\in(0,\pi)$ so that
+$(\beta_2+\beta_3)(1-\cos\theta)/2=\beta_1+\beta_3$.
+Here $b(T)=\beta_1+\beta_3$ but $\mathcal J(R)>0$, so a whole neighborhood
+passes the test, including rotations with strictly larger deficit.
+
+\begin{lemma}[Connected superlevels]\label{lem:superlevel}
+Every nonempty strict superlevel of $F_D$ is connected.
+\end{lemma}
+\begin{proof}
+For the metric induced by the Frobenius norm let $f(R)=\ip RD$.
+Then $\nabla f=R\,\skw(R^\top D)$ and $\mathcal J=|\nabla f|^2$.
+Differentiating $\mathcal J$ along this gradient gives
+$|\dd \mathcal J[\nabla f]|\le 2\beta_d \mathcal J$, so
+$\dd F_D[\nabla f]\ge \mathcal J/2$. Thus at a local maximum of $F_D$,
+$R^\top D$ is symmetric. Its square is $D^2$, hence it commutes
+with $D$ and $R$ is a symmetric involution commuting with $D$.
+If $R\ne I$, rotate a pair of its negative eigenvectors in a common
+eigenbasis. The pairing $f$ strictly increases, and the correction
+can only increase from zero. Thus $I$ is the only local maximum.
+On the compact group the maximum over the closure of any component
+of a strict superlevel is attained inside it, since the boundary is
+at the threshold. Every component therefore contains $I$.
+\end{proof}
+
+\paragraph{From rotations to targets.}
+The change of variables can be justified without an SVD density formula.
+For a fixed $T=UDV^\top$, let $O$ be independent Haar on $\SO(d)$.
+The target $OT$ has the same singular values and relative rotation
+$U^\top O^\top V$, which is Haar. Left multiplication preserves
+Lebesgue measure and Frobenius balls. Integrating the indicator of
+failure in the stated region over each ball, then averaging in $O$,
+therefore gives zero by Fubini. The failure set is measurable by
+the finite-time test, using rational times. Repeated singular values
+are Lebesgue-null by the discriminant of $T^\top T$.
+
+
+\subsection{The only possible loss of rank}
+
+Let $\mathcal U$ be the open subset of $\SO(d)$ in \eqref{eq:cap}.
+If a rotation in $\mathcal U$ fails, \eqref{eq:gain} and \eqref{eq:limit}
+force the discarded sum to equal $\ell_1$. Thus exactly the values
+$\beta_1,\beta_2$ are lost. Write $D_a=\diag(\beta_3,\ldots,\beta_d)$
+and $D_c=\diag(\beta_1,\beta_2)$. Every such failure satisfies
+\begin{equation}\label{eq:ceiling}
+ X_{t_j}\longrightarrow F_\infty\diag(D_a,0)F_\infty^\top,\qquad
+ m(t)\le m_{\rm bad}:=\tr D_a-\tr D_c ,
+\end{equation}
+along a subsequence $t_j\to\infty$. Here we put the retained axes first and
+$F_\infty$ is orthogonal and commutes with the reordered $D$.
+If $\beta_2=\beta_3$ the missing plane need not be unique. We will
+show that the union over these planes is still locally an analytic
+zero set on $\mathcal U$.
+
+\subsection{An analytic graph at large finite time}
+
+We treat a general split into $r$ retained and $q=d-r$ discarded
+directions, $r>0$ and $q>0$ even. A \emph{split} specifies how many directions are
+retained in each eigenspace of $D$, without prescribing the directions
+themselves. Reorder a common orthonormal basis so that $D_a,D_c$ are
+its retained and discarded blocks. The corresponding limiting projectors
+form one orbit of the orthogonal matrices commuting with $D$.
+
+\paragraph{Separating changes of frame from changes of shape.}
+For $l\in\R^{q\times r}$ put
+$J(l)=\left(\begin{smallmatrix}0&-l^\top\\ l&0\end{smallmatrix}\right)$,
+$U(l)=\exp J(l)$, and define
+\[
+ \mathcal V=\{v:D_c v=vD_a\},\qquad
+ \mathcal N=\{(v,v):v\in\mathcal V\}.
+\]
+An equal-value pair across the split allows the two subspaces to
+rotate together without changing the target. We put precisely these
+rotations into a common frame $F$, and use
+\begin{equation}\label{eq:chart}
+ \begin{aligned}
+ X&=F U(l)\diag(B,t^{-1}Y) U(k)^\top F^\top,\qquad
+       FD=DF,\quad F^\top F=I,\\
+ B&=D_a+p,\qquad Y=Y_*+Z,\qquad Y_*=-D_c^{-1},
+ \qquad x=(l,k)\in\mathcal N^\perp .
+ \end{aligned}
+\end{equation}
+For a spectral gap across the split, $\mathcal N=0$ and $F$ can
+be fixed. In general choose the frame at entry near a given limiting
+frame $F_*$ by $F=F_* U(v)$, $v\in\mathcal V$. This gives an analytic
+chart at any sufficiently late fixed time. Indeed the pair of leading
+singular subspaces is separated from the small ones, and the differential
+in Grassmann coordinates is the isomorphism
+$(v,l,k)\mapsto(v+l,v+k)$ on the indicated spaces. The diagonal
+blocks then determine $p,Z$. In particular a trajectory with this
+split admits arbitrarily late entries with $p,x,Z$ arbitrarily small
+by \eqref{eq:profile}. No individual singular vectors are chosen.
+
+After entry transport the frame by $F^\top\dot F=J(\xi)$,
+$\xi\in\mathcal V$, keeping $x\perp\mathcal N$.
+This transport can leave the initial local section; it always commutes
+with $D$. The equations in $p,x,Z$ below are independent of $F$.
+
+\begin{lemma}[Equations in the chart]\label{lem:chart}
+Write $L=\log t$. In a fixed small neighborhood of zero the equations
+take the form
+\begin{equation}\label{eq:split}
+ \begin{aligned}
+ \dot p&=-M p+f,\qquad
+ \dot x=L^{-1}(-N x+g),\\
+ \dot Z&=t^{-1}(\mathcal A Z+h)+L^{-1}j .
+ \end{aligned}
+\end{equation}
+Here $M$ is positive definite, $N$ is invertible, both are self-adjoint, and
+$\mathcal A Z=-\K_{Y_*}(D_c Z^\top D_c)$ is self-adjoint, negative
+definite on symmetric matrices and positive definite on skew matrices.
+Uniformly for large $t$, the remainders extend holomorphically to
+a fixed complex neighborhood and satisfy
+\begin{equation}\label{eq:rest}
+ \begin{aligned}
+ |f|&\le C(|p|^2+|x|^2),&
+ |g|&\le C(|p|+|x|+L^{-1})|x|,\\
+ |h|&\le C(|Z|^2+|x|^2+t^{-1}),&
+ |j|&\le C|x|^2 .
+ \end{aligned}
+\end{equation}
+All norms in these coordinates are Euclidean.
+\end{lemma}
+
+\begin{proof}
+Put $E=U(l)^\top D U(k)$ and let $\Omega,\Xi$ be the body
+velocities of $F U(l),F U(k)$, respectively, so for example
+$\Omega=U(l)^\top(J(\xi)U(l)+\dot U(l))$. Then
+\[
+ E_{ca}=-lD_a+D_c k+O(|x|^2),\qquad
+ E_{ac}^\top=-kD_a+D_c l+O(|x|^2),
+\]
+and the diagonal target blocks differ from $D_a,D_c$ by $O(|x|^2)$.
+The lower left block of the velocity in these frames satisfies
+\[
+ \Omega_{ca}B-t^{-1}Y\Xi_{ca}
+ =\int_0^1(t^{-2}YY^\top)^s E_{ca}(B^\top B)^{1-s}\,\dd s
+ =\frac{E_{ca}B^\top B}{2L}+O(|x|/L^2).
+\]
+The remainder follows from factoring out $\e^{-2Ls}$ and expanding
+the remaining factors to order zero at $s=0$, with error $O(s|x|)$.
+For the transposed upper right block, interchange $l,k$, transpose
+$B,Y,E$ and swap $\Omega,\Xi$. The linear system for the two cross
+velocities is uniformly invertible. Writing
+$b=|\dot x|+|\xi|$, the diagonal frame velocities are $O(|x|b)$ and
+\[
+ (\Omega_{ca},\Xi_{ca})=\dot x+(\xi,\xi)+O(|x|b).
+\]
+The two leading terms belong to complementary orthogonal spaces.
+Thus $b\le C|x|/L$ and projection onto $\mathcal N^\perp$ gives
+the second equation of \eqref{eq:split}, with $N$ the restriction
+of the following symmetric operator on each pair of retained and
+missing values $\alpha,\beta$:
+\[
+ \tfrac12\begin{pmatrix}\alpha^2&-\alpha\beta\\
+                    -\alpha\beta&\alpha^2\end{pmatrix}.
+\]
+Its kernel is exactly $\mathcal N$ before restriction. Only the
+common modes $l_{ji}=k_{ji}$ for $\alpha<\beta$ are unstable.
+The inverse in the frame equations is analytic on a fixed
+neighborhood, by the isomorphism at $x=0$.
+
+The retained block evolves by
+$\dot B=\K_B(E_{aa}-B)-\Omega_{aa}B+B\Xi_{aa}$, giving
+$M=\K_{D_a}$. The scaled missing block satisfies
+\[
+ \dot Y=t^{-1}\big[Y+\K_Y(E_{cc}-t^{-1}Y)\big]
+            -\Omega_{cc}Y+Y\Xi_{cc}.
+\]
+Since $\K_Y(Y^{-\top})=Y$, the expression $Y+\K_Y(D_c)$ vanishes
+at $Y_*$ and has derivative $\mathcal A$ there. Its action on each
+entry is minus transposition times the positive, symmetric coefficient
+$\beta_i\beta_j\Lmean(\beta_i^{-2},\beta_j^{-2})$.
+This proves the asserted splitting. All expansions use ordinary
+transposes and matrix powers near fixed positive definite matrices,
+with the scalar powers of $t$ factored out. Principal logarithms on
+these neighborhoods give the uniform holomorphic extensions.
+\end{proof}
+
+\begin{lemma}[Trapping graph]\label{lem:graph}
+Write $x_-,x_+$ for the projections onto the positive and negative
+spectral spaces of $N$, respectively (the signs refer to $-N$).
+For every sufficiently late $t_0$ and small $(p_0,x_{-,0},\sym Z_0)$,
+there is an analytic choice
+$(x_{+,0},\skw Z_0)=\psi_{t_0}(p_0,x_{-,0},\sym Z_0)$ giving a trajectory
+that stays small forever. Conversely, every trajectory staying in
+a sufficiently small fixed box from $t_0$ onward lies on this graph.
+Here the subscript $0$ denotes evaluation at $t_0$.
+\end{lemma}
+
+\begin{proof}
+We give the analytic argument since smooth dependence would not
+suffice for restriction to the rotation group. Let
+$u(t)=\int_{t_0}^t(\log s)^{-1}\,\dd s$. Choose
+$0<\gamma<\min_{\nu\in\operatorname{spec}(N)}|\nu|/2$ and use the norm
+\[
+ \sup_{t\ge t_0}|p(t)|+
+ \sup_{t\ge t_0}\e^{\gamma u(t)}|x(t)|+
+ \sup_{t\ge t_0}|Z(t)|
+\]
+on continuous complex paths. Use variation of constants forward
+from $t_0$ for $p,x_-,Z_-:=\sym Z$; the kernels are respectively
+$\e^{-M(t-s)}$, $\e^{-N_-(u(t)-u(s))}$ and
+$\e^{\mathcal A_-\log(t/s)}$, where $\mathcal A_\pm$ denote
+the restrictions to the stable and unstable spaces, and likewise
+for $N_\pm$. For $x_+$ and $Z_+:=\skw Z$ use the backward integrals
+\begin{align*}
+ x_+(t)&=-\int_t^\infty \e^{N_+(u(s)-u(t))}
+                      g_+(s)\,\dd u(s),\\
+ Z_+(t)&=-\int_t^\infty \e^{-\mathcal A_+\log(s/t)}
+ \left(\frac{h_+(s)}s+\frac{j_+(s)}{\log s}\right)\dd s .
+\end{align*}
+The stable and unstable log-time kernels have bounded integral in
+$\dd s/s$ on their respective half intervals. The possibly larger
+$j$ term is controlled separately by
+$\int_{t_0}^\infty \e^{-2\gamma u(s)}\,\dd u(s)=1/(2\gamma)$.
+
+On a ball of radius $\epsilon$, the nonlinear part of this map has
+norm at most $C(\epsilon^2+\epsilon/\log t_0+1/t_0)$ and Lipschitz
+constant at most $C(\epsilon+1/\log t_0)$. To see the weighted
+estimates explicitly, factor $g$ as a bounded analytic matrix times
+$x$, with matrix norm $O(\epsilon+1/\log t_0)$, and $j$ as a
+bounded bilinear form in $x$ with analytic coefficients. Thus the
+difference bounds for $g,j$ gain respectively
+$\e^{-\gamma u}$ and $\e^{-2\gamma u}$. The $t^{-1}$ term in $h$
+has derivative $O(t^{-1})$ in the state variables. These derivative
+bounds follow from the expansions in Lemma~\ref{lem:chart}, or Cauchy
+estimates on a smaller fixed neighborhood. Both $x$ kernels
+still decay after insertion of the weight by the choice of $\gamma$.
+Taking $\epsilon$ small, then $t_0$ large and the initial data smaller
+than a fixed multiple of $\epsilon$, gives a contraction into the ball.
+The iterates are holomorphic in the finite-dimensional initial data
+and converge uniformly there, so evaluating the unstable components
+at $t_0$ gives an analytic graph.
+
+Conversely, for a solution staying in a sufficiently small unweighted
+box, boundedness forces the two backward integrals. Freeze the coefficient
+matrix in $g=G(t)x$ along that solution. The integral equations for
+$x$ alone are contractions in both the unweighted and weighted sup
+norms because $\sup_t\norm{G(t)}$ is small and the two kernels
+decay exponentially in $|u(t)-u(s)|$. The weighted solution is also
+bounded, hence is the given one. Thus
+$\sup_t\e^{\gamma u(t)}|x(t)|\le C|x_{-,0}|$. Taking the unweighted
+box sufficiently small places the entire solution in the contraction
+ball, proving the converse. On either description of the graph,
+$\int_{t_0}^\infty|\xi|\,\dd t\le C\int_0^\infty |x|\,\dd u<\infty$.
+Consequently the frame converges, though its limit need not be the
+initial frame.
+\end{proof}
+
+\subsection{Identifying the graph with a limiting outcome}
+
+A local graph by itself does not preclude a later exit and return.
+The alignment ceiling supplies the needed no-exit estimate.
+
+\begin{lemma}[Local equality]\label{lem:local}
+Fix a split as above and let $m_I=\tr D_a-\tr D_c$.
+Each such trajectory converges to a single limiting predictor.
+Near any rotation failing with this split the following sets agree:
+the rotations failing with this split, the rotations with
+$\sup_t m(t)\le m_I$, and the zero set of a real analytic function.
+\end{lemma}
+\begin{proof}
+In the common frame, $F^\top(\pol X)F=U(l)\diag(\pol B,\pol Y)U(k)^\top$.
+The frame cancels out of the pairing with $D$.
+We claim that
+\begin{equation}\label{eq:ceiling-local}
+ m\ge m_I+c(|\skw Z|^2+|x_+|^2)-C(|p|^2+|x_-|^2).
+\end{equation}
+With $x=0$, the retained pairing loses at most $C|p|^2$ since it is
+maximal at $B=D_a$. The missing pairing gains at least
+$\frac12\lambda_{\min}(D_c)\norm{\pol Y+I}_F^2\ge c|\skw Z|^2$,
+using $Y=(\pol Y)(Y^\top Y)^{1/2}$ and boundedness of the second factor.
+The terms linear in $x$ vanish for every $p,Z$ since only diagonal
+target blocks enter. At $p=Z=0$ the quadratic term in $x$ is
+\[
+ \tfrac12\sum_{i,j}(\beta_j^{c}-\beta_i^{a})(l_{ji}+k_{ji})^2 ,
+\]
+where $\beta_i^a,\beta_j^c$ denote retained and missing entries.
+Indeed, relative to $Q_*=\diag(I_r,-I_q)$ the first angular variation
+has cross block $l+k$ up to sign, and the alignment is stationary at
+$Q_*$. The positive terms are precisely the $x_+$ modes. The error
+$O((|p|+|Z|+|x|)|x|^2)$ is absorbed in a small box. This proves
+\eqref{eq:ceiling-local}. In particular the ceiling implies
+$|x_+|+|\skw Z|\le C(|p|+|x_-|)$.
+
+Fix a small box of radius $\rho$ inside the domain of the converse
+in Lemma~\ref{lem:graph}. Under the ceiling, set
+$v(t)=\max\{|p(t)|,|x_-(t)|\}$. Then $|x|\le Cv$.
+Before exit, Lemma~\ref{lem:chart} gives the upper derivative bounds
+\[
+ \partial_t|p|\le -c|p|+C\rho v,\qquad
+ L\partial_t|x_-|\le -c|x_-|+C(\rho+1/L)v .
+\]
+Whichever term realizes the maximum, $\partial_t v\le -cv/(2L)$
+for small $\rho$ and late entry. Consequently
+$\int |x|^2\,\dd u\le Cv_0^2$ before exit. The forward
+log-time kernel for the symmetric block gives
+\[
+ \sup|\sym Z|\le C(|\sym Z_0|+\rho^2+1/t_0+v_0^2).
+\]
+Together with the skew estimate these prevent exit for orbits
+under the ceiling starting sufficiently close to zero, by choosing
+$\rho$ small, then $t_0$ large and the entry data small.
+
+For a given failure choose such an entry on a subsequence from
+Proposition~\ref{prop:profile} using \eqref{eq:profile}. Its limiting
+alignment is $m_I$, hence the ceiling holds. The trajectory therefore
+stays on the graph. The common frame converges by Lemma~\ref{lem:graph},
+$x\to0$, and $p\to0$ by stable convolution in \eqref{eq:split}.
+Since $Y$ stays bounded, this proves convergence of $X_t$, even at ties.
+The map from $R$ to its chart coordinates at this fixed time is
+real analytic by finite-time analytic dependence in \eqref{eq:flow}.
+Nearby failing rotations must lie on the graph by the no-exit
+estimate whenever their limiting alignment is at most $m_I$.
+Conversely any nearby rotation on the graph stays in the
+chart and has the stated multiplicities by the same convergence
+argument. The squared norm of the deviation from the graph gives
+the required analytic function.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+By Lemma~\ref{lem:superlevel}, $\mathcal U$ is connected.
+The identity belongs to it and succeeds. The failing set is relatively closed by the finite-time
+test. Here every failure has the same split by \eqref{eq:ceiling}.
+By Lemma~\ref{lem:local}, its interior is also relatively closed:
+at an accumulation point of the interior, the defining analytic
+function vanishes on an open subset of a connected chart and hence
+throughout that chart. Connectedness and success at the identity
+imply that the interior is empty. The local defining functions are
+therefore nontrivial, and their zero sets are Haar-null by the
+real analytic zero-set theorem in coordinates. A countable cover
+proves the result.
+\end{proof}
+
+\section{What a counterexample would require}\label{sec:obstruction}
+
+The analytic argument also limits the possible ways the conjecture
+could fail. In particular a positive-measure exception would have to
+persist on an open set of rotations.
+
+\begin{corollary}[Null or nonempty interior]\label{cor:density}
+Fix any positive spectrum $D$. Either almost every rotation
+succeeds, or an open set of rotations collapses with the same retained
+multiplicities in the eigenspaces of $D$. Equivalently, for this $D$, density of
+success suffices for almost-sure success.
+Moreover, Conjecture~\ref{conj} is equivalent to density of the learned
+targets in $\GL^+(d)$.
+\end{corollary}
+\begin{proof}
+Total collapse requires $\ip RD=-\tr D$ and thus $R=-I$.
+There are finitely many remaining splits. For each, the corresponding
+failures are locally analytic by Lemma~\ref{lem:local}. If none contains
+an open set, countably many charts and the analytic zero-set theorem
+give the first alternative. Conversely, every nonempty open set has
+positive Haar measure.
+
+For the assertion in target space, work locally near a simple-spectrum
+target. Its singular values and oriented singular frames can be chosen
+real analytically: project fixed vectors onto the simple eigenspaces of
+$T^\top T$ and normalize, then obtain the left frame using $T$.
+The graph of Lemma~\ref{lem:graph} is analytic jointly in the data and
+the diagonal entries of $D$. Indeed, keep the same split and complexify
+these entries in a small polydisc. The stable and unstable spaces in
+Lemma~\ref{lem:chart} are fixed: coordinate entries for $p$, sums and
+differences for $x$, symmetric and skew parts for $Z$. The real parts
+of the corresponding eigenvalues stay uniformly separated from zero.
+All the kernel estimates and the contraction therefore hold uniformly
+on this polydisc, choosing $\gamma$ smaller if needed. The iterates are
+jointly holomorphic, and the real no-exit estimates remain uniform
+after shrinking the neighborhood. Thus each nonempty partial-collapse
+split is locally an analytic zero set also in target coordinates.
+Total collapse requires a symmetric negative definite target, and
+repeated singular values are null. Density precludes interior for
+every remaining split, so the countable-chart argument gives
+Conjecture~\ref{conj}. The converse follows because every open ball
+in $\GL^+(d)$ has positive Lebesgue measure.
+\end{proof}
+
+\subsection{The two lowest alignment levels are exceptional}
+
+Order the possible alignments by the sum of the \emph{retained}
+singular values. This goes in the opposite direction to
+Theorem~\ref{thm:cap}: we start at the least aligned limit and
+impose no restriction on the initial rotation.
+
+\begin{theorem}[Two excluded patterns in every dimension]\label{thm:middle}
+Let $d\ge3$ and $0<\beta_1<\cdots<\beta_d$. The rotations failing
+with either of the following two retained index sets form a closed
+Haar-null subset $\mathcal E$ of $\SO(d)$:
+\[
+\begin{array}{c|cc}
+ &\text{least aligned}&\text{second least aligned}\\ \hline
+ d\ \text{odd}&\{1\}&\{2\}\\
+ d\ \text{even}&\varnothing&\{1,2\}.
+\end{array}
+\]
+The first pattern occurs at exactly one rotation.
+\end{theorem}
+\begin{proof}
+The limiting alignment associated with a retained set $I$ equals
+$m_I=2\sum_{i\in I}\beta_i-\tr D$ by \eqref{eq:limit}.
+Since $|I|\equiv d\bmod 2$, the two smallest sums are precisely
+the ones in the table. Write their alignments as $m_1<m_2$.
+For even $d$, the minimum of $\ip RD$ on $\SO(d)$ is $-\tr D$,
+uniquely attained by $-I$. For odd $d$, every rotation has a fixed
+unit vector $n$. On its complement the pairing with the compression
+of $D$ is at least minus the trace of the compression, so
+\[
+ \ip RD\ge 2n^\top Dn-\tr D\ge 2\beta_1-\tr D .
+\]
+Equality forces $n=\pm e_1$ and minus the identity on the complement.
+Thus in either parity the minimum is $m_1$ and the minimizer is
+unique. By monotonicity only that rotation can reach the first
+pattern, and it does so by the scalar diagonal equations.
+
+Removing this point leaves a connected open manifold $\mathcal V$
+containing the identity. On $\mathcal V$ the rotations with the
+second pattern are exactly $\{R:\sup_t m(t)\le m_2\}$, relatively
+closed by continuity at finite times.
+Near any such rotation this set is analytic by Lemma~\ref{lem:local},
+since the second split has a nonempty retained block. The same
+open-and-closed argument as in Theorem~\ref{thm:cap} excludes interior,
+hence gives Haar-nullity. Adding the minimizing rotation back gives
+the closed set $\mathcal E$.
+\end{proof}
+
+\subsection{How many equations survive on the rotation group?}
+
+For a simple spectrum and split $I$ with $q=d-|I|>0$ even, its local defining map in
+Lemma~\ref{lem:local} has
+\begin{equation}\label{eq:count}
+ k_I=\frac{q(q-1)}{2}+
+ \#\{(i,j): i\in I,\ j\notin I,\ \beta_i<\beta_j\}
+\end{equation}
+components, from the skew coordinates and the unstable cross
+coordinates respectively. Exactly one pattern has $k_I=1$: the one
+losing the two smallest singular values. It has the highest alignment
+among failures. The count alone concerns predictor space. The relevant
+derivatives are those after restricting the initial predictor to
+$\SO(d)$.
+
+\begin{lemma}[Full rank at signed diagonal starts]\label{lem:signs}
+For any proper nonempty retained set $I$ with $q$ even, let $R_I$
+be diagonal with signs $+1$ on $I$ and $-1$ elsewhere.
+At $R_I$ the defining map for this split has rank $k_I$ on the
+rotation slice. The same holds for all nearby starts with this split.
+\end{lemma}
+\begin{proof}
+The trajectory is diagonal, with entries solving
+$\dot x_i=x_i^2(\beta_i-x_i)$; it has exactly the specified limit.
+Take a fixed late entry time as in Lemma~\ref{lem:local}.
+The differential of the finite-time flow along this trajectory
+commutes with transposition and with conjugation by every diagonal
+sign matrix, since the base trajectory and the target are fixed by
+these symmetries. Each off-diagonal symmetric or skew pair is therefore
+an invariant line, and its multiplier is nonzero by uniqueness for the
+linearized equation.
+
+An initial rotation within two missing directions produces a skew
+pair, hence changes only $\skw Z$ at entry. A rotation coupling a
+retained $i$ to a missing $j$ produces a symmetric pair because their
+initial signs differ. At entry its common off-diagonal value is
+$(x_i-x_j)l_{ji}$ with $l_{ji}=k_{ji}$, by differentiating
+\eqref{eq:chart}. For $\beta_i<\beta_j$ this changes only an
+unstable cross coordinate by Lemma~\ref{lem:chart}. The $k_I$
+variations thus give a basis of the unstable coordinates with zero
+variation of every graph input. Subtracting the graph does not
+alter these columns. The rank persists by continuity.
+\end{proof}

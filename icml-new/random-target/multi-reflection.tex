@@ -1,0 +1,477 @@
+\section{Rank loss for simultaneous rotations}
+\label{sec:multi-reflection}
+
+A rotation in one plane can lose at most two directions under
+the reflection hypothesis of Section~\ref{sec:reflection}.
+With $r$ planes the analogous upper bound is $2r$. We determine
+when equality is possible. The planes may interact throughout
+training. The proof follows the projection of a single fixed
+vector onto a moving subspace, without selecting eigenvectors
+inside that subspace.
+
+\subsection{The maximal loss of rank}
+
+Fix a $D$-invariant subspace $E$ of dimension $r\le d/2$ and
+write $J=I-2P_E$, where $P_E$ is orthogonal projection. Consider
+\begin{equation}\label{eq:multi-start}
+ R=J(I-2P_F),\qquad \dim F=r .
+\end{equation}
+There is no invariance assumption on $F$. For instance, take
+$r$ mutually orthogonal rotation planes, each with one axis
+a singular direction, and let $E$ span these axes. Reflecting
+one axis in each plane turns the rotation into a symmetric
+involution with $r$ negative directions, as in
+\eqref{eq:multi-start}. The other axes may mix the whole
+complement. The case $F\perp E$ is simultaneous reversal:
+$R=I-2P_{E\oplus F}$.
+
+Let $\gamma_1\le\cdots\le\gamma_m$ be the eigenvalues on
+$E^\perp$, $m=d-r$. Define the spread of the possible sums
+of $r$ such values by
+\[
+ L=\sum_{i=m-r+1}^m\gamma_i,\qquad
+ l=\sum_{i=1}^r\gamma_i,\qquad \omega=L-l .
+\]
+We use the following sufficient spectral bounds, for every
+eigenvalue $c$ on $E$:
+\begin{equation}\label{eq:multi-range}
+ \omega\le\tfrac34 c,\qquad
+ \gamma_{m-r+1}-\omega\ge\tfrac14 c,\qquad
+ \gamma_m\le\tfrac74 c .
+\end{equation}
+
+\begin{theorem}[Simultaneous reversal]\label{thm:multi-reflection}
+Every start \eqref{eq:multi-start} loses at most $2r$ directions.
+Under \eqref{eq:multi-range},
+\[
+ \dim\ker X_\infty=2r\quad\Longleftrightarrow\quad F\perp E .
+\]
+If $F\not\perp E$, at least $d-2r+2$ directions survive. In particular,
+on the product of the $r$ rotation circles, losing all $2r$
+directions requires every angle to be $\pi$ modulo $2\pi$.
+\end{theorem}
+
+For two planes the first new rank question occurs at $d=5$:
+in dimension four total collapse already requires $R=-I$.
+For example, take $D=\diag(4,5,6,7,8)$ and $E$ spanned by
+axes four and five. Then $\omega=2$ and $\gamma_{m-r+1}-\omega=3$.
+For arbitrary two other orthonormal axes in the first three
+coordinates, at least three directions survive unless both
+angles are half-turns. One pair can still be lost: reverse one
+coordinate plane and leave the other fixed.
+In contrast, for $r=1$ the result rules out every failure except
+the half-turn. It also covers some axes weaker than their partners,
+for instance any prescribed singular axis if $\beta_d/\beta_1\le7/4$.
+Indeed then $\omega=\gamma_m-\gamma_1$ and
+$\gamma_{m-r+1}-\omega=\gamma_1$.
+
+\begin{corollary}[One exceptional singular value]
+\label{cor:multi-spike}
+Let $D=\diag(a,b,\ldots,b)$ with $b/4\le a\le b$.
+For every rotation $R$ with $\operatorname{rank}(I-R)=2r>0$,
+\[
+ \dim\ker X_\infty\le 2r,\qquad
+ \dim\ker X_\infty=2r\quad\Longleftrightarrow\quad R=R^\top .
+\]
+\end{corollary}
+\begin{proof}
+Choose the $r$ nontrivial rotation planes, pairing the $-1$
+directions. Each plane meets the $b$-eigenspace. Use one such
+axis per plane. Then $\omega\le b-a$ and
+$\gamma_{m-r+1}-\omega\ge a$, including when $m=r$.
+The only symmetric choice on the nontrivial planes is reversal.
+\end{proof}
+
+\subsection{A scalar comparison for a moving subspace}
+
+As before, $Y=JX$ is symmetric with target $B=JD$.
+Its negative space has dimension $r$ for all finite times.
+If $P$ is projection onto the lost space, the limiting sign of
+$Y$ is $J(I-2P)$ by \eqref{eq:profile}. Symmetry forces $P$ to
+commute with $P_E$. Counting negative signs gives
+\[
+ \dim(E\cap\operatorname{ran}P)
+ =\dim(E^\perp\cap\operatorname{ran}P)=\tfrac12\operatorname{rank}P.
+\]
+This proves the upper bound. At equality the limiting negative
+space lies wholly in $E^\perp$. Conversely if $F\perp E$ the
+original $X$ is symmetric with $2r$ negative eigenvalues, so
+the limiting polar sign has $2r$ negative directions.
+
+Use horizontal orthonormal frames $U,N$ and write
+\[
+ Y=UHU^\top-NSN^\top,\qquad H,S\succ0,\qquad
+ C=U^\top BU,\quad A=N^\top BN,\quad G=U^\top BN .
+\]
+In instantaneous eigenbases of $H,S$ with eigenvalues $h_i,s_j$,
+put $W_{ij}=\Lmean(h_i,s_j)$ and $M_{ij}=W_{ij}G_{ij}$.
+The same divided differences as in \eqref{eq:reflection-kin} give
+\begin{align}
+ 2\dot N&=-UM,\qquad 2\dot U=NM^\top,\qquad
+ \dot H=\K_H(C-H),\qquad \dot S=-\K_S(A+S),\label{eq:multi-frames}\\
+ -(\tr A)'&=\sum_{ij}W_{ij}G_{ij}^2=:\mathcal P .\label{eq:multi-P}
+\end{align}
+Here the matrix equations use horizontal frames; eigenbases are
+only used to evaluate a formula at one time. At maximal loss
+$\lim\tr A\ge l$, while $\tr A\le L$ by the variational principle.
+In particular, at every time,
+\begin{equation}\label{eq:multi-A}
+ \int_0^t\mathcal P\,\dd u\le\omega,\qquad
+ (\gamma_{m-r+1}-\omega)I\preceq A\preceq\gamma_m I .
+\end{equation}
+For the lower bound subtract the largest possible sum of
+$r-1$ eigenvalues from $l$. Only these trace estimates use the
+putative final loss.
+
+\begin{lemma}[One projected direction]\label{lem:multi-column}
+Suppose $Be=-ce$, $|e|=1$, and $B\succeq-cI$. Normalize by
+dividing $B,Y$ by $c$ and using time $\tau=c^2t$, so the
+eigenvalue is now $-1$ and the common initial radius is $1/c$.
+In these units assume, up to some time $\tau_*$,
+\begin{equation}\label{eq:multi-budget}
+ \tfrac14I\preceq A\preceq\tfrac74I,\qquad
+ \int_0^{\tau_*}\mathcal P\,\dd\tau\le\tfrac34 .
+\end{equation}
+Then, in original time, for $0\le c^2t\le\tau_*$,
+\begin{equation}\label{eq:multi-growth}
+ |N(t)^\top e|\ \ge\ |N(0)^\top e|\,
+ \e^{-13}\big(1+(1+c)t\big)^{c/(4(1+c))}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work in normalized units throughout the proof. A scalar lower
+comparison for all the radii is more convenient here than
+following the least positive eigenvalue. Set
+\[
+ z'=-z^2(1+z),\qquad z(0)=1/c .
+\]
+Then $h_i\ge z$ and $4z/7\le s_j\le4z$. Indeed
+$h_i'\ge-h_i^2(1+h_i)$ and $s_j'=-s_j^2(A_{jj}+s_j)$
+almost everywhere, using a basis diagonalizing the derivative
+at a tie. For $p=1/z$, $q=1/s_j$ one has
+$p'=1+z$, $q'=A_{jj}+s_j$; compare $q$ with $p/4$ and $7p/4$.
+
+Write $x=N^\top e$, $v=U^\top e$, $f=|x|$, and $\Theta=I+A$.
+The eigenvector equation yields
+\[
+ G^\top v=-\Theta x,\qquad (C+I)v=-Gx,\qquad
+ 2x'=-M^\top v,\qquad 2v'=Mx .
+\]
+We may assume $f(0)>0$ and work up to a first zero.
+Set $u=x/f$, $w=v/f$, $W_j^0=\Lmean(z,s_j)$,
+$D_0=\diag(W_j^0)$ and
+\[
+ \mathcal F=\sum_i(h_i-z)w_i^2,\qquad
+ b=u^\top D_0\Theta u .
+\]
+The lower bound $b\ge 15z/16$ needs care since the two matrices
+need not commute. The geometric and arithmetic mean bounds give
+$3I/4\preceq D_0/z\preceq5I/2$. For $p=u^\top(D_0/z)u$,
+\[
+ b/z\ge 2p-\tfrac34\sqrt{(13/4)p-15/8}\ge15/16 .
+\]
+Indeed $\|\Theta-2I\|_{\op}\le3/4$, and the chord of the square
+function on $[3/4,5/2]$ bounds $|D_0u/z|^2$. The middle expression
+is increasing on this interval of $p$.
+
+\paragraph{The angular error.}
+For each $i,j$,
+\begin{equation}\label{eq:multi-V}
+ 0\le W_{ij}-W_j^0\le\sqrt{(h_i-z)W_{ij}} .
+\end{equation}
+The difference is at most $W_{ij}$ and at most $h_i-z$:
+by concavity the slope in the first variable is bounded by
+$\int_0^1 a\,4^{1-a}\,\dd a\le\int_0^1 a(4-3a)\,\dd a=1$.
+Thus the exact formula
+\[
+ (\log f^2)'=b-\sum_{ij}(W_{ij}-W_j^0)w_iG_{ij}u_j
+\]
+has error bounded by $\sqrt{\mathcal F\mathcal P}$ by
+Cauchy--Schwarz. The bound is independent of the number of
+columns since $\sum_j u_j^2=1$.
+
+\paragraph{Controlling the moving projection.}
+The quantity
+\[
+ Z=w^\top(\log H-(\log z)I)w
+\]
+starts at zero even if $f(0)$ is arbitrarily small. As in
+Section~\ref{sec:reflection}, $(\log H)'=(HC+CH)/2-H^2$.
+Differentiating $f^2Z$ and using $(C+I)v=-Gx$ gives
+\begin{align*}
+ \frac{(f^2 Z)'}{f^2}
+ &=-\sum_i(h_i-z)(1+h_i+z)w_i^2\\
+ &\quad+\sum_{ij}\big(\log(h_i/z)W_{ij}-h_i\big)w_iG_{ij}u_j .
+\end{align*}
+Here the logarithmic mean gives the cancellation
+\[
+ \log(h_i/z)W_{ij}-h_i
+ =-z+\log(s_j/z)(W_{ij}-W_j^0).
+\]
+The $-z$ term contributes exactly $z u^\top\Theta u$. Hence,
+using $|\log(s_j/z)|\le\log 4<3/2$ and \eqref{eq:multi-V},
+\begin{equation}\label{eq:multi-Z}
+ Z'\le-\mathcal F+\tfrac{11}4z-\tfrac{15}{16}zZ
+                  +(\tfrac32+Z)\sqrt{\mathcal F\mathcal P}.
+\end{equation}
+On any excursion above $3$ the two terms in $z$ have nonpositive
+sum. Completing the square and integrating from the last crossing
+of $3$ gives
+\[
+ \frac1{3/2+Z}\ge\frac2{9}-\frac14\int_0^{\tau_*}
+ \mathcal P\,\dd\tau\ge\frac5{144}.
+\]
+Thus $Z\le28$. Retaining half of $\mathcal F$ in
+\eqref{eq:multi-Z}, with $I(\tau)=\int_0^\tau z\,\dd u$, gives
+\[
+ \int_0^\tau\mathcal F\,\dd u\le\tfrac{11}2 I(\tau)+675 .
+\]
+Finally,
+\[
+ \log\frac{f(\tau)^2}{f(0)^2}
+ \ge\tfrac{15}{16}I(\tau)-\sqrt{\tfrac{33}8 I(\tau)+\tfrac{2025}4}
+ \ge\tfrac12 I(\tau)-26 .
+\]
+This prevents a first zero. Since $(1/z)'=1+z\le1+1/c$,
+$I(c^2t)\ge c\log(1+(1+c)t)/(1+c)$. This proves
+\eqref{eq:multi-growth}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi-reflection}]
+Only necessity at maximal loss remains. If $F$ is not orthogonal
+to $E$, choose a unit eigenvector $e\in E$ of largest eigenvalue
+$c$ among those with $P_F e\ne0$. All strictly stronger
+eigendirections in $E$ are orthogonal to $F$ and hence are
+positive scalar blocks of $Y_0$ with negative scalar targets.
+They stay decoupled and positive for every finite time.
+Delete them. The negative frame, $A$ and $\mathcal P$ are
+unchanged, and the remaining $B$ is bounded below by $-cI$.
+In the units of Lemma~\ref{lem:multi-column} the trace drop in
+\eqref{eq:multi-A} is divided by $c$. Thus
+\eqref{eq:multi-range} gives \eqref{eq:multi-budget} on every
+finite interval. Since $|N(0)^\top e|=|P_F e|>0$,
+\eqref{eq:multi-growth} contradicts $|N(t)^\top e|\le1$.
+\end{proof}
+
+\subsection{Independent perturbations in the full rotation group}
+
+The same argument detects distinct angular instabilities at a
+simultaneous reversal, even if the second half of the reversed
+space is moving. In the next result we impose strict spectral
+bounds to apply the finite-time estimate before differentiating.
+
+\begin{corollary}[Rank of the angular response]\label{cor:multi-response}
+Suppose $F\perp E$ and \eqref{eq:multi-range} holds strictly.
+If the lost and retained spectra are disjoint, then
+\[
+ \operatorname{codim}\mathcal N_R\ \ge\ r^2+\binom r2 .
+\]
+For a simple spectrum the nearby rotations losing the same
+indices lie in a submanifold of at least this codimension.
+\end{corollary}
+\begin{proof}
+Choose an orthonormal eigenbasis $e_1,\ldots,e_r$ of $E$.
+First fix $i$ and vary $F$ as the graph over $F$ of
+$v\mapsto\epsilon\langle w,v\rangle e_i$ for nonzero $w\in F$,
+keeping $J$ fixed. All other $E$ axes remain decoupled, so
+we can delete them. At $\epsilon=0$ the negative projector
+$P_N=NN^\top$ satisfies $P_N(t)e_i=0$ for all $t$.
+For any fixed finite end time the strict bounds
+\eqref{eq:multi-budget} at the reference persist on the whole
+interval for sufficiently small $\epsilon$, by smooth dependence
+and \eqref{eq:multi-P}. Since $\pol X=J(I-2P_N)$ and
+$|P_{F(\epsilon)}e_i|/|\epsilon|\to|w|$, dividing
+\eqref{eq:multi-growth} by $|\epsilon|$ gives
+\[
+ |(\partial_\epsilon\pol X_t)_{\epsilon=0}e_i|
+ \ge 2\e^{-13}|w|\big(1+(1+c_i)t\big)^{c_i/(4(1+c_i))},
+ \qquad c_i=e_i^\top D e_i .
+\]
+The perturbations for other rows leave this column fixed.
+Thus every nontrivial combination of these $r^2$ directions
+has unbounded polar response. A tangent perturbation has polar
+response $O(t^{-1})$ by \eqref{eq:response-decay}, since
+$\sigma_{\min}(X_t)^{-1}=O(t)$ by \eqref{eq:profile} and the
+polar differential has norm at most $\sigma_{\min}(X_t)^{-1}$.
+
+Finally the $\binom r2$ rotations inside $E$ couple pairs of
+decoupled reversed scalars. Each gives a nondecaying predictor
+variation by the scalar calculation in
+Proposition~\ref{prop:block-response}. These variations are
+supported in the $E,E$ block, whereas the first $r^2$ have only
+mixed blocks, by conjugation with $J$. They therefore add
+independent directions modulo $\mathcal N_R$. The last assertion
+follows by selecting independent equations of the local graph
+in Lemma~\ref{lem:local} and applying the implicit function theorem.
+\end{proof}
+
+This count concerns the specified loss of $2r$ directions.
+It does not control nearby trajectories that recover some of
+them and ultimately lose a different, smaller set. In particular,
+for two interacting planes the remaining case is the loss of
+a single pair. Section~\ref{sec:two-plane} resolves it for
+a family of spectra in dimension four.
+
+\subsection{A finite-time bound for random targets}
+
+In odd dimension the preceding projection estimate has a
+consequence on the \emph{whole} rotation group. We estimate the
+time needed to rule out the loss of all but one direction.
+Here one can allow a fixed tolerance in the alignment test.
+
+\begin{proposition}[Time to exclude a rank-one limit]
+\label{prop:multi-time}
+Let $d=2r+1\ge3$, $D=\diag(a,b,\ldots,b)$, $b/4<a\le b$,
+and let $R$ be Haar on $\SO(d)$. For $0<\epsilon\le a/b-1/4$,
+let $\mathcal T$ be the first time that
+\[
+ m(t)=\ip{\pol X_t}D>2b-\tr D+2\epsilon b ,
+\]
+using the infimum and setting $\mathcal T=\infty$ if there is
+no such time. Then for $t\ge2$,
+\begin{equation}\label{eq:multi-time}
+ \Pr\{\mathcal T>t\}\le
+ C t^{-r(2r-1)},
+\end{equation}
+where $C$ depends only on $d,a,b$. When $a=b$ there is a matching
+lower bound $c_{d,b,\epsilon}t^{-r(2r-1)}$. In particular
+$\mathbb E[\mathcal T^p]<\infty$ for $0<p<r(2r-1)$.
+\end{proposition}
+
+Indeed, a rank-one limit has final alignment at most $2b-\tr D$
+by \eqref{eq:limit}. Thus for $d=3$ this is a time to certify
+success. For $d\ge5$ it only certifies that at least three
+directions survive. The exponent in \eqref{eq:multi-time}
+is the codimension of the rotations reversing a hyperplane.
+
+\begin{proof}
+Choose $r$ rotation planes, allowing zero angles, and take one
+$b$-axis per plane as in Corollary~\ref{cor:multi-spike}.
+Since $m=\tr B-2\tr A=a-2\tr A$, on $\{\mathcal T>t\}$
+monotonicity gives
+\[
+ \tr A\ge (r-1)b+a-\epsilon b
+ \qquad\text{throughout }[0,t].
+\]
+Since $A\preceq bI$, the hypotheses \eqref{eq:multi-budget}
+hold in the units $c=b$ for every unit vector $e\in E$.
+We first sharpen \eqref{eq:multi-growth} to
+$f(\tau)\ge C^{-1}(1+\tau)f(0)$ in normalized units. Unlike
+the explicit bound of Lemma~\ref{lem:multi-column}, the constant
+here can depend on the gaps between distinct eigenvalues.
+
+\paragraph{Tracking the negative radii.}
+Use normalized time $\tau=b^2t$, with primes in these units.
+Write $K=zS^{-1}$, so $I/4\preceq K\preceq7I/4$.
+We claim that uniformly up to the end of the interval,
+\begin{equation}\label{eq:multi-track}
+ \int_0^\tau z\norm{A-K}_F\,\dd u\le C .
+\end{equation}
+First, $A'=-(M^\top G+G^\top M)/2$ in the horizontal frame.
+For fixed $i$ the $W_{ij}$ differ by a factor at most seven
+by homogeneity and monotonicity. Hence
+$\norm{A'}_F\le\sum_i |M_{i,:}|\,|G_{i,:}|\le\sqrt7\,\mathcal P$.
+Second, in an instantaneous eigenbasis of $S$,
+\[
+ K'=z\,\Lambda\odot(A-K)+z(S-zK),\qquad
+ \Lambda_{ij}=\frac{\Lmean(s_i^2,s_j^2)}{s_i s_j}\ge1 .
+\]
+Here $\odot$ is entrywise multiplication. This follows by
+differentiating $S^{-1}$ in \eqref{eq:multi-frames}, with
+$\Lambda_{ii}=1$. Pairing with $K-A$ yields
+\[
+ (\norm{K-A}_F)'\le-z\norm{K-A}_F+C z^2+\norm{A'}_F
+\]
+almost everywhere. Now $\int z^2\,\dd\tau\le z(0)$,
+so integration proves \eqref{eq:multi-track}.
+
+The advantage of $K$ is that $D_0$ in the projection lemma
+commutes with it. For each eigenvalue $k>0$ of $K$,
+\[
+ \Lmean(1,1/k)(1+k)\ge(1+k)/\sqrt{k}\ge2 .
+\]
+Thus $u^\top D_0\Theta u\ge2z-\tfrac52 z\norm{A-K}_F$.
+
+\paragraph{A bounded angular error.}
+A single Cauchy--Schwarz estimate over the whole trajectory
+would lose a factor $\exp(O(\sqrt{\log t}))$ in the tube radius.
+Instead use the clock $\xi=I(\tau)$ and the decreasing function
+$y=\tr A$. There is a finite set $\mathcal C$ and a constant
+$\kappa>0$, depending only on the normalized spectrum of $B$,
+such that
+\begin{equation}\label{eq:multi-sums}
+ -\frac{\dd y}{\dd\xi}=\mathcal P/z
+ \ge \tfrac47\norm G_F^2
+ \ge\kappa\,\operatorname{dist}(y,\mathcal C).
+\end{equation}
+The first inequality uses $h_i\ge z$, $s_j\ge4z/7$.
+For the second, write $P_N=NN^\top$ in the distinct eigenspaces
+of $B$, of eigenvalues $\lambda_i$. The sum of the squared
+off-diagonal block norms is bounded by a constant times
+$\norm{[B,P_N]}_F^2=2\norm G_F^2$, by the minimum gap between
+distinct values. Since $P_N$ is a projection, the same sum is
+$\sum_i\tr(P_{ii}-P_{ii}^2)$. Rounding each eigenvalue of
+$P_{ii}$ to $0$ or $1$ thus changes $y=\sum_i\lambda_i\tr P_{ii}$
+by at most $C\norm G_F^2$. Take for $\mathcal C$ the finite
+set of possible rounded sums. This argument allows multiplicities.
+
+Split the time interval where $y$ crosses a member of $\mathcal C$
+or a midpoint of two consecutive values. On each resulting
+piece the nearest value $y_*$ and the sign of $y-y_*$ are fixed.
+Above $y_*$ the distance decreases at least exponentially in
+$\xi$ by \eqref{eq:multi-sums}; below $y_*$ it does so backwards.
+Divide the piece into intervals $J$ of unit $\xi$-length and
+a possible remainder, starting from the end of larger distance.
+The drop of $y$ on the $j$th interval, numbered from zero,
+is at most $C\exp(-\kappa j)$. Constant pieces cost nothing.
+On each such interval \eqref{eq:multi-Z} and $0\le Z\le28$ give
+\[
+ \int_J\mathcal F\,\dd\tau
+ \le 56+\tfrac{11}2+900\int_J\mathcal P\,\dd\tau\le C .
+\]
+Here $J$ denotes the corresponding interval in normalized time.
+Cauchy--Schwarz on each interval and the
+geometric series now give $\int_0^\tau\sqrt{\mathcal F\mathcal P}
+\,\dd u\le C$.
+
+For $f(0)>0$, combining this estimate with \eqref{eq:multi-track} in the
+formula for $(\log f^2)'$ gives
+\[
+ \log\frac{f(\tau)^2}{f(0)^2}\ge 2 I(\tau)-C .
+\]
+Since $(1/z)'=1+z$, one has $1/z=b+\tau+I(\tau)$,
+so $I(\tau)=\log(1+\tau)+O_b(1)$: first use
+$z\le(b+\tau)^{-1}$ and then integrate the resulting
+$O_b(\log(2+\tau)/(1+\tau)^2)$ difference.
+Consequently $\norm{P_F P_E}_{\op}\le C/t$ by taking the
+supremum of $f(0)$ over unit $e\in E$.
+
+\paragraph{Volume on the rotation group.}
+On each rotation plane the initial overlap is
+$|\cos(\theta_j/2)|$. Replacing all the angles by $\pi$
+therefore moves $R$ by at most
+$2\sqrt{2r}\norm{P_F P_E}_{\op}$ in Frobenius norm.
+The resulting rotations $2nn^\top-I$, $|n|=1$, form a
+compact smooth copy of real projective space of dimension
+$d-1$ in $\SO(d)$. A tube of radius $\rho$ about it has
+Haar measure $O_d(\rho^{d(d-1)/2-(d-1)})$ by local smooth
+coordinates and compactness. This proves \eqref{eq:multi-time};
+integrating the tail gives the moment statement.
+
+\paragraph{Sharpness for equal singular values.}
+When $a=b$ each plane evolves independently as a complex
+scalar $x$ with $x(0)=\exp(\mathrm i\theta)$ and
+$\dot x=|x|^2(b-x)$. Thus $x=b+\rho(\exp(\mathrm i\theta)-b)$
+with $0<\rho\le1$. For the continuous argument $\psi$,
+$|\dot\psi|=b|\Im x|\le b|\sin\theta|$. Hence if at time
+zero all angles are within $\delta/(1+bt)$ of $\pi$, they
+remain within $\delta$ of $\pi$ up to $t$. Taking
+$r\delta^2<2\epsilon$ keeps
+$m-(2b-\tr D)=2b\sum_j(1+\cos\psi_j)<2\epsilon b$.
+These starts contain a tube of radius $c/(1+bt)$ about the
+same projective space: closeness to $2nn^\top-I$ bounds the
+second largest singular value of $R+I$ by the perturbation norm, and
+that singular value is $2\max_j|\cos(\theta_j/2)|$.
+The corresponding lower volume bound proves sharpness.
+\end{proof}

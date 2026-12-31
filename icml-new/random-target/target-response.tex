@@ -1,0 +1,655 @@
+\section{Differentiating with respect to the target}\label{sec:target-response}
+
+In the random-target problem we may perturb the singular values as
+well as the two singular frames. We first identify which of these
+perturbations give new tests for collapse. We then examine a tempting
+sign argument. Increasing the target in a direction initially increases
+the predictor in that direction. An open collapse basin would require
+the opposite response at late times in every lost skew direction.
+We show that this sign reversal really can occur, even for targets
+arbitrarily close to conformal. The size of the full response, and the
+choice of perturbation, matter.
+
+\subsection{Which target directions detect a failure?}
+
+Use the singular coordinates of the \emph{base} target throughout
+differentiation. Thus the initial predictor stays equal to $R$,
+the target changes from $D$ to $D+\epsilon H$, and the perturbation
+in the original problem is $UHV^\top$. Assume $D$ has simple
+spectrum. Write $X_t(R,D)$ for the solution, $f_D(X)=\K_X(D-X)$,
+$L_t=\dd_X f_D(X_t)$ and $\Psi(t,s)$ for the propagator of $L_t$.
+The target response $Y^H_t$ and the initial response satisfy
+\begin{equation}\label{eq:forced-response}
+ \dot Y^H_t=L_tY^H_t+\K_{X_t}H,\qquad Y^H_0=0,
+ \qquad \dd_R X_t[B]=\Psi(t,0)B .
+\end{equation}
+In particular $\dot Y^H_0=H$ because $R$ is orthogonal.
+
+\paragraph{Rotations and changes of scale.}
+For skew $A,B$ and $H=AD+DB$, equivariance under the two
+orthogonal actions gives the exact identity
+\begin{equation}\label{eq:frame-response}
+ Y^H_t=AX_t+X_t B-\Psi(t,0)(AR+RB).
+\end{equation}
+Indeed use the target $\e^{\epsilon A}D\e^{\epsilon B}$, undo both
+rotations on the initial matrix, and differentiate. All off-diagonal
+perturbations have this form, since the two-by-two systems for
+$A_{ij},B_{ij}$ have determinants $\pm(\beta_i^2-\beta_j^2)$.
+Thus off-diagonal forcing tests precisely the old rotation directions
+up to a bounded term. For scale, cubic homogeneity gives
+$X_t(R,cD)=c X_{c^2t}(R/c,D)$, allowing general initial predictors
+on the right. Consequently
+\begin{equation}\label{eq:radial-response}
+                Y^D_t=X_t+2t\dot X_t-\Psi(t,0)R .
+\end{equation}
+Scale tests one new initial direction, normal to the rotation group.
+The other $d-1$ independent diagonal perturbations change the shape
+of the spectrum.
+
+\paragraph{The response on a fixed split.}
+Let $I$ be the retained indices, $C$ their complement, and let
+$\Pi_I(M)$ be the spectral projector of $M^\top M$ onto the right
+singular spaces indexed by $I$, for $M$ near $D$. Define
+\[
+ S_I(M)=M\Pi_I(M),\qquad
+ B_C(M)=M^{-\top}(I_d-\Pi_I(M)).
+\]
+For total collapse put $\Pi_I=0$. Let $\mathcal G$ be the local
+vector of deviations from the trapping graph for this split, pulled
+back to the target $M$ at fixed $R$. In taking this pullback one
+must change the initial rotation to the singular coordinates of $M$.
+
+\begin{theorem}[Target-response dichotomy]\label{thm:target-response}
+At a failure with simple spectrum, exactly one of the following
+alternatives holds for each $H$:
+\begin{align}
+ \dd\mathcal G[H]=0:\quad&
+ Y_t^H=\dd S_I(D)[H]-t^{-1}\dd B_C(D)[H]+o(t^{-1});
+                                               \label{eq:target-small}\\
+ \dd\mathcal G[H]\ne0:\quad&
+ \|Y_t^H\|_F\ge c(H)t^{\nu_C}\quad\text{for all large }t .
+                                               \label{eq:target-large}
+\end{align}
+Here $\nu_C>0$ is given by \eqref{eq:response-exponent}.
+In particular the number of diverging singular values of
+$H\mapsto Y_t^H$ equals the rank of $\dd\mathcal G$.
+\end{theorem}
+\begin{proof}
+At a fixed late time use the analytic singular frames of $M$ and the
+chart of Lemma~\ref{lem:graph}. Keep the stable entry coordinates of
+the actual perturbed trajectory and replace its unstable coordinates
+by their graph values. Denote the resulting trajectory in the original
+fixed frames by $\widetilde X_t(M)$. At $D$ the two trajectories
+agree. The difference of their derivatives is a homogeneous variation
+starting in the vertical space of the graph, with initial coordinates
+$\dd\mathcal G[H]$. This space is complementary to the tangent space.
+The proof of Theorem~\ref{thm:response} applies to arbitrary variations
+at late entry, so a nonzero such difference grows at least as
+$t^{\nu_C}$, uniformly on the unit sphere of this vertical space.
+
+On the graph,
+$\widetilde X_t(M)=S_I(M)-t^{-1}B_C(M)+o(t^{-1})$
+also in first derivatives at $D$. To justify the derivative, the
+joint contraction in Corollary~\ref{cor:density} gives uniform bounds
+on two parameter derivatives of the normalized small-block error
+$Z$ and exponential decay in $u$ for the mixed variables and their
+derivatives. The active error $p$ has the same decay by stable
+convolution, since its forcing at $p=0$ is quadratic in the mixed
+variables. These estimates hold on a smaller complex neighborhood
+by the same convolution bounds and Cauchy estimates. For real
+parameters $Z(t)\to0$ by the graph equations: in log time the
+linear part is hyperbolic, the inhomogeneous terms tend to zero
+and the nonlinear remainder has arbitrarily small Lipschitz constant
+in the box. Taking the limsup in the forward and backward integrals
+gives zero. Bounded second derivatives and a fixed difference
+quotient followed by a vanishing mesh give $\dd_M Z(t)\to0$.
+This argument also works with no active variables at total collapse.
+Combining the two derivatives gives the alternatives. The singular
+value assertion follows by taking a complement to the kernel and
+using the min--max principle.
+\end{proof}
+
+\subsection{A dual test for the full conjecture}
+
+One can test all $d^2$ perturbations by a single adjoint integration
+for each independent collapse equation. This is especially simple
+when only the two smallest target values are lost: then there is
+just one equation.
+
+\begin{proposition}[A target normal from the adjoint]\label{prop:target-dual}
+At a failure as above let $\mathcal S$ be the space of arbitrary
+initial predictor variations whose homogeneous responses decay.
+For $Z_0\in\mathcal S^\perp$ solve
+\[
+           \dot Z_t=-L_t^*Z_t,\qquad
+           M(Z_0)=\lim_{t\to\infty}\int_0^t\K_{X_s} Z_s\,\dd s .
+\]
+The limit exists with truncation error $O(t^{-\nu_C})$.
+The range of $M$ is $(\ker\dd\mathcal G)^\perp$. Moreover
+\begin{align}
+ \ip{M(Z_0)}{AD+DB}&=-\ip{Z_0}{AR+RB},\label{eq:normal-rotation}\\
+ \ip{M(Z_0)}D&=-\ip{Z_0}R .\label{eq:normal-scale}
+\end{align}
+Thus an open set of failures with the same split would force,
+at every point and for \emph{every} such $Z_0$,
+\begin{equation}\label{eq:target-obstruction}
+ R^\top Z_0\ \text{ symmetric and traceless},\qquad
+                 \diag M(Z_0)=0 .
+\end{equation}
+Here $\diag$ extracts the diagonal. Conversely, to prove
+Conjecture~\ref{conj} it suffices to rule out these simultaneous
+identities on any open patch of a fixed split.
+\end{proposition}
+\begin{proof}
+We first check $\|Z_t\|_F=O(t^{-\nu_C})$. It annihilates the
+transported stable space, on which $U\le S/\sqrt2$ in the notation
+of \eqref{eq:response-signed}. On a fixed initial complement,
+eventually $U>S$ uniformly: indeed $B_2$ becomes positive and
+grows at least as $c t^{2\nu_C}$ on the unit sphere. While
+$B_1\le0$, the first inequality in \eqref{eq:response-signed}
+gives $\dot B_1\ge c' t^{2\nu_C-1}$ for large $t$, and positivity
+persists. Compactness makes the time uniform. The two images
+therefore make a uniformly positive angle in the predictor norm,
+and the complement expands at least as $ct^{\nu_C}$. Constancy
+of the adjoint pairing proves the bound.
+
+By self-adjointness of $\K_X$,
+$\ip{Z_t}{Y_t^H}=\int_0^t\ip{\K_{X_s}Z_s}H\,\dd s$.
+Use the decomposition in the previous proof. The homogeneous
+part has constant pairing and the graph part is bounded, giving
+the asserted remainder. The constant pairing vanishes for all
+$Z_0$ exactly when the vertical component is zero, proving the
+range assertion. Equations \eqref{eq:frame-response} and
+\eqref{eq:radial-response} give the two identities, since
+$t\dot X_t$ stays bounded by the late chart estimates.
+The off-diagonal directions span all frame changes and the
+scale identity tests the trace. Finally, a positive-measure
+failure set in target space contains an open fixed-split patch by
+Corollary~\ref{cor:density}; there $\mathcal G$ vanishes identically.
+\end{proof}
+
+The value of the diagonal test is that it remains available if all
+the rotational tests vanish. One can take the $d-1$ independent
+diagonal directions orthogonal to $D$ once scale has been tested.
+This is a first-order obstruction. A zero differential at one
+exceptional target does not by itself give an open basin.
+
+\subsection{Computing the normal at a finite time}
+
+When two lost values almost coincide, $t^{\nu_C}$ can grow too
+slowly for a useful test based on the magnitude of the response.
+Instead we compare the target derivative with an initial derivative
+at the same time. Removing the motion of the singular frames
+makes the error exponentially small in $t/\log t$.
+
+For a proposed split use the following fixed linear observation
+of a matrix $W$ in base singular coordinates:
+\[
+ \mathcal P W=\left(\skw W_{CC},\
+     \left(\frac{W_{ji}+W_{ij}}{\sqrt2\,\beta_i}\right)_{
+         i\in I,\ j\in C,\ \beta_i<\beta_j}\right).
+\]
+Its range has dimension $k_I$ from \eqref{eq:count}. Write
+$H=A_HD+\dot D_H+DB_H$ with $A_H,B_H$ skew and $\dot D_H$
+diagonal. At a terminal time $t$ form the two maps
+\[
+ U_t W=\mathcal P\Psi(t,0)W,\qquad
+ V_t H=\mathcal P(Y_t^H-A_H X_t-X_t B_H).
+\]
+In particular $U_t$ uses unrestricted initial predictor variations.
+
+\begin{proposition}[A normalized finite-time test]\label{prop:target-finite}
+At a failure of this split $U_t$ is surjective for all sufficiently
+large $t$. With the adjoint moment map $M:\mathcal S^\perp\to
+\R^{d\times d}$ of Proposition~\ref{prop:target-dual}, one has
+\begin{equation}\label{eq:target-quotient}
+ \big\|U_t^\dagger V_t-M^*\big\|_{\op}
+       \le K\exp(-ct/\log t),\qquad
+ U_t^\dagger=U_t^*(U_tU_t^*)^{-1}.
+\end{equation}
+We view $M^*$ as taking values in the initial matrix space.
+The constants and the starting time may depend on the trajectory.
+\end{proposition}
+\begin{proof}
+Put $\mathcal N=\mathcal S^\perp$, of dimension $k_I$. In the
+coordinates of \eqref{eq:response-linear}, $\mathcal P$ extracts
+$(\skw W,V_+)$ up to an operator of norm $o(1)$ on the full
+variation tuple. Indeed the cross entries at the limiting chart
+center are $\beta_i\delta l_{ji}$ and $\beta_i\delta k_{ji}$;
+the missing block is the unscaled variation. On $\mathcal N$
+the transported variations eventually satisfy $U>S$ as in the
+adjoint proof. Thus $U_t|_{\mathcal N}$ is invertible, with
+inverse norm at most $Kt^{-\nu_C}$.
+
+For any joint variation tangent to the extended graph (varying
+both initial predictor and target), the corrected observation
+$U_t W+V_t H$ is $O(\exp(-ct/\log t))$ on unit inputs.
+Indeed choose a smooth graph curve with this tangent, by inverting
+the flow from the fixed entry time. In its own target frames $x,p$
+are exponentially small in $u$ uniformly on the curve, and so is
+$\skw Z$ by \eqref{eq:ceiling-local}. The ceiling holds also for
+these nonorthogonal starts: their graph trajectories tend to the
+same signed polar factor and alignment is nondecreasing. Hence the
+observation of the predictor itself is exponentially small. Its
+first derivative has the same bound with a smaller exponent by
+uniformly bounded second derivatives and a difference quotient
+of exponentially small mesh. Undoing the frame derivative gives
+exactly the correction in $V_t$. One can apply this argument to
+a fixed basis of tangent directions.
+
+In particular $U_t|_{\mathcal S}$ is exponentially small. Also
+$(-M^*H,H)$ is a graph tangent: its pairing with every transported
+normal has limit zero by the adjoint formula, which characterizes
+tangency by the vertical decomposition. Thus $V_t-U_tM^*$ is
+exponentially small. Finally $\ker U_t$ is the graph over
+$\mathcal S$ of $-(U_t|_{\mathcal N})^{-1}U_t|_{\mathcal S}$,
+of exponentially small norm. Hence $U_t^\dagger U_t$ differs
+from the orthogonal projection onto $\mathcal N$ by the same
+order. These estimates give \eqref{eq:target-quotient}.
+\end{proof}
+
+For the bottom pair take the scalar observation
+$\mathcal P W=\ip{F_{12}}W/\sqrt2$. Start a single adjoint
+$Z^{[t]}$ at terminal value $F_{12}/\sqrt2$ and integrate backwards.
+Then $U_t^*1=Z^{[t]}_0$ and
+\[
+ V_t H=\int_0^t\ip{\K_{X_s} Z^{[t]}_s}H\,\dd s
+       -\mathcal P(A_H X_t+X_t B_H).
+\]
+The ratio $\|V_t\|/\|Z^{[t]}_0\|_F$ therefore approximates
+$\|M\|$ with the error in \eqref{eq:target-quotient}.
+This is an asymptotic test at a known collapse, not a way to
+certify collapse from a finite trajectory.
+
+\subsection{Which plane should one perturb?}
+
+For a pair $i,j$ write $F_{ij}=e_i e_j^\top-e_j e_i^\top$.
+If both indices are lost, set $H=F_{ij}$. On an open patch of
+failures with the same split, \eqref{eq:target-small} gives
+\begin{equation}\label{eq:target-negative}
+ tY_t^H\longrightarrow-\frac{H}{\beta_i\beta_j},\qquad
+ \int_0^t\ip H{Y_s^H}\,\dd s
+       =-\frac{2\log t}{\beta_i\beta_j}+o(\log t).
+\end{equation}
+Indeed this perturbation is internal to the missing block.
+The derivative of the negative inverse transpose on that block
+is $D_C^{-1}H^\top D_C^{-1}$. Alternatively use
+\eqref{eq:frame-response} with $A=B=H/(\beta_i+\beta_j)$
+and the decay in Theorem~\ref{thm:response}. The pairing starts
+positive, since $Y_t^H=tH+O(t^2)$. Is its long-time integral
+bounded below? We give a negative answer below. First we give a
+positive result for perturbations chosen using the \emph{initial}
+negative space.
+
+\begin{theorem}[Perturbing the initial negative space]\label{thm:initial-plane}
+Fix $d$ and let $D$ have simple spectrum sufficiently close to $I_d$.
+Suppose $R$ is any symmetric rotation with negative eigenspace
+of dimension $q\ge2$, and write $N_0$ for an orthonormal basis
+matrix of that space. Then exactly $q$ directions are lost. For
+every nonzero skew $q\times q$ matrix $J$, set
+\[
+        A=N_0 J N_0^\top,\qquad H=AD+DA .
+\]
+Then \eqref{eq:target-large} holds. In particular
+$\operatorname{rank}\dd\mathcal G\ge q(q-1)/2$ on the target
+slice. The required closeness to $I_d$ is independent of the gaps
+between consecutive singular values and of $R$.
+\end{theorem}
+
+\begin{proof}
+Symmetry persists, and inertia cannot change at finite time.
+In the limiting polar factor the negative signs are exactly the
+lost indices. This proves the count. At $R=-I_d$ the skew
+directions already expand by Theorem~\ref{thm:response};
+suppose $q<d$.
+
+\paragraph{The symmetric trajectory.}
+Write
+\[
+ X=U_+ B U_+^\top-N S N^\top,\qquad B,S\succ0 ,
+\]
+using horizontally transported positive and negative frames,
+with $N(0)=N_0$. Write $\delta=\|D-I_d\|_{\op}$ and let
+$\sigma$ solve $\dot\sigma=-\sigma^2(1+\sigma)$, $\sigma(0)=1$.
+Uniformly for $t\ge0$,
+\begin{equation}\label{eq:target-radii}
+         B=I+O(\delta),\qquad S=\sigma(t)(I+O(\delta)).
+\end{equation}
+Indeed the extremal positive eigenvalues are trapped between
+$1-\delta$ and $1+\delta$ by their scalar equations. An eigenvalue
+$r$ of $S$ satisfies $(1/r)'=d_r+r$ in physical time with
+$|d_r-1|\le\delta$, using the corresponding target compression.
+The difference of the two reciprocal equations has a dissipative
+term $r-\sigma$, so $|1/r-1/\sigma|\le\delta t$.
+The same estimates hold at multiple eigenvalues by one-sided
+comparison. Thus the base stays in the box of Lemma~\ref{lem:pair}
+after a fixed late time $t_0$ for all sufficiently small $\delta$.
+There $w=a=z=0$, $b=N^\top D U_+$, $|b|\le K\delta$ and
+$\int |b|^2\,\dd u<\infty$ by \eqref{eq:pdiss}.
+
+\paragraph{Skew variations.}
+By \eqref{eq:frame-response} we need the homogeneous variation
+starting at $-AR-RA=2A$. It stays skew by transposition.
+In the notation of \eqref{eq:pair} let $W=|\delta w|$,
+$P=|\delta a|$, $Z=|\delta z|$ denote its linearized odd
+coordinates (here $\delta w,\delta a,\delta z$ denote variations).
+In particular $\delta z=tN^\top(\delta X)N$.
+Use $u=\int_{t_0}^t\dd s/\log s$, $L=\log t$, $h=L/t$.
+Linearizing \eqref{eq:pw}--\eqref{eq:pz} along the symmetric
+solution gives
+\begin{align}
+ W'&\le-cW+K|b|(P+Z),\qquad
+ P'\le L(-cP+K W),\nonumber\\
+ Z'&\ge chZ-K|b|W\qquad(Z>0).
+                                      \label{eq:target-odd}
+\end{align}
+Indeed divide the odd bounds by the perturbation size, or use
+the linearizations in the proof of Lemma~\ref{lem:pair}.
+The even coordinates have zero first variation by symmetry.
+
+We record a form allowing a large initial $P$. Set
+$m=\max(W,K_0\delta P)$ for a sufficiently large fixed $K_0$.
+Then $m'\le-c_1m+K|b|Z$ by taking the dominant component.
+For any fixed $C_0$, the entry condition
+\begin{equation}\label{eq:target-cone}
+                 Z(0)>0,\qquad m(0)\le C_0 Z(0)
+\end{equation}
+implies that $Z$ never vanishes for sufficiently small $\delta$
+depending on $C_0$. Indeed $r=m/Z$ satisfies
+$r'\le-c_1r+K|b|(1+r^2)$. On $r\le C_0+1$ absorb the quadratic
+term into $c_1r/2$. This proves continuation and $r\in L^2(\dd u)$
+by convolution. Thus $(\log Z)'\ge ch-K|b|r$ has divergent
+integral, so $Z\to\infty$. The homogeneous response cannot
+decay as $O(t^{-2})$ and \eqref{eq:response-growth} applies.
+Also $r\to0$, since the convolution of $|b|$ with an exponentially
+decaying kernel tends to zero.
+
+For $|J|=1$ the entry condition holds uniformly. At $D=I_d$
+the variation stays entirely in the negative block and there
+is a positive multiplier at the fixed time $t_0$ by the scalar
+linear equation. Finite-time continuity and compactness give
+the assertion. The bounded term $AX_t+X_tA$ cannot cancel the
+growth. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Size of the full normal]\label{cor:target-size}
+At a symmetric rotation let $\mathcal N_{\rm sk}$ be the skew
+part of $\mathcal S^\perp$. For any simple spectrum it has dimension
+$q(q-1)/2$ and for $Z_0\in\mathcal N_{\rm sk}$,
+\begin{equation}\label{eq:target-sylv}
+       D M(Z_0)+M(Z_0)D=-(Z_0R+RZ_0),\qquad M(Z_0)^\top=-M(Z_0).
+\end{equation}
+For $\delta=\|D-I_d\|_{\op}$ sufficiently small,
+\[
+ \frac{\sqrt{1-K\delta^2}}{1+\delta}\|Z_0\|_F
+ \ \le\ \|M(Z_0)\|_F
+ \ \le\ \frac{1}{1-\delta}\|Z_0\|_F .
+\]
+Thus at least $q(q-1)/2$ singular values of the full normal map
+are bounded below uniformly, even if the response growth exponent
+$\nu_C$ tends to zero.
+\end{corollary}
+\begin{proof}
+Transposition commutes with the linearized evolution and its
+adjoint. In the late graph the skew unstable coordinates are
+exactly $\skw Z$; the growing mixed coordinates involve the
+\emph{sum} of the two frame tilts and are symmetric variations.
+This gives the dimension by equivariance of the graph and invertibility
+of finite-time transport. The adjoint starting at $Z_0$ stays skew,
+so the moment is skew. Take $B=A$ in \eqref{eq:normal-rotation}
+and use self-adjointness of $A\mapsto AD+DA$ to obtain
+\eqref{eq:target-sylv}. Its kernel on the skew normals consists
+precisely of matrices supported on the cross blocks of the two
+initial eigenspaces of $R$.
+
+Let $\mathcal E$ be the skew matrices supported on the initial
+negative space. We claim that all skew stable initial variations
+$V\in\mathcal S$ satisfy
+$\|\operatorname{proj}_{\mathcal E}V\|_F\le K\delta\|V\|_F$.
+Indeed $Z\le m$ throughout \eqref{eq:target-odd} for such a
+variation: strict reversal would give growth by the cone argument
+restarted at that time. Hence $m$ decays exponentially in $u$.
+Integrating the lower bound on $Z'$ backwards gives
+$Z(0)\le K\delta m(0)$ since $|b|\le K\delta$. At the fixed
+entry time the negative skew component is a positive scalar
+multiple of $N_0^\top V N_0$ plus $O(\delta\|V\|_F)$ by smooth
+dependence at the scalar target. Also $m(0)\le K\|V\|_F$.
+This proves the claim. At total collapse there are no stable
+skew directions and the claim is automatic.
+
+The spaces $\mathcal E,\mathcal N_{\rm sk}$ have equal dimension.
+Taking adjoints of the projection estimate shows that the projection
+from $\mathcal E$ onto $\mathcal N_{\rm sk}$ has smallest singular
+value at least $\sqrt{1-K\delta^2}$. Its adjoint has the same
+bound. Thus the negative diagonal block of $Z_0$ has at least
+this fraction of its norm. The anticommutator on the right of
+\eqref{eq:target-sylv} doubles both diagonal blocks in norm and
+removes the cross blocks. The displayed bounds follow by diagonalizing
+the Sylvester operator on the left.
+\end{proof}
+
+For arbitrary spectral spread, \eqref{eq:target-sylv} still gives
+the lower rank bound $q(q-1)/2-q(d-q)$ whenever positive, since
+the cross blocks of a skew matrix have dimension $q(d-q)$.
+The identity isolates the remaining difficulty at a symmetric
+start: controlling the projection of the transported normals
+onto the initial diagonal blocks.
+
+For the bottom pair the graph has just one equation. Thus at a
+symmetric start losing $\{1,2\}$ with $D$ close to $I_d$, the failure set
+in target space is locally a smooth hypersurface: no worse split
+can enter by Theorem~\ref{thm:ordered}, and the equation is regular.
+The next example takes place on this very hypersurface.
+
+\subsection{Failure of the integrated sign test in dimension four}
+
+The following example distinguishes two effects. The negative
+eigenspace moves slowly as the target spectrum separates. The
+direction of a skew perturbation that produces growth is already
+largely determined before this motion takes place. We follow one
+oriented minor of the moving plane. Its initial value sets the
+sign of the growing variation, whereas its final value sets the
+sign with which this variation is observed.
+
+\begin{theorem}[Reversed and vanishing responses on the final plane]
+\label{thm:target-counter}
+For all sufficiently small $\epsilon>0$ put
+$D=I_4+\epsilon\operatorname{diag}(0,1,2,3)$, $H=F_{12}$.
+There is a continuous arc of symmetric initial rotations, all
+losing precisely $\{1,2\}$, on which the following occur:
+\begin{enumerate}
+\item At the two ends $\ip H{Y_t^H}$ tends to opposite signed
+infinities. At one end the integrated pairing divided by $\log t$
+therefore tends to $-\infty$.
+\item At some intermediate point the full asymptotics
+\eqref{eq:target-negative} hold, even though
+$\operatorname{rank}\dd\mathcal G=1$ there.
+\end{enumerate}
+Equivalently these are targets $T=R^\top D$ with zero initialization
+and target perturbation $R^\top H$ in the original coordinates.
+\end{theorem}
+
+\begin{proof}
+\textit{The moving plane.}
+Write $\Lambda=\diag(0,1,2,3)$, with entries $\lambda_i$. Use the
+frames and radii of \eqref{eq:target-radii}. In the order of row
+sets $P=(2,4)$, $Q=(1,3)$ let the positive plane initially be the
+graph of
+\[
+             G_0=\begin{pmatrix}1&1\\ \epsilon\eta&1\end{pmatrix}.
+\]
+Thus $U_+(0)=\binom{I_2}{G_0}(I_2+G_0^\top G_0)^{-1/2}$,
+$N(0)=\binom{-G_0^\top}{I_2}(I_2+G_0G_0^\top)^{-1/2}$ in this order,
+and $R=2U_+(0)U_+(0)^\top-I_4$. For an oriented two-frame $U$
+write $p_{ij}(U)$ for the minor in the original rows $i,j$.
+The construction gives
+\[
+ p_{34}(U_+(0))=\frac{\epsilon\eta}
+                   {\sqrt{\det(I_2+G_0^\top G_0)}},\qquad
+ p_{12}(N(t))=-p_{34}(U_+(t)).
+\]
+The minus sign follows from the odd row permutation and continuity
+of the orientation of $(U_+,N)$.
+
+We show that $p_{34}(U_+(t))\to1$ for an interval of $\eta$
+containing zero in its interior. In instantaneous eigenbases of
+$S,B$ the horizontal velocity has entries
+\[
+ (N^\top\dot U_+)_{ji}
+       =\tfrac12\Lmean(s_j,b_i)\,\epsilon(N^\top\Lambda U_+)_{ji}.
+\]
+Indeed the cross equation divides $\Lmean(s_j^2,b_i^2)$ by
+$s_j+b_i$. No differentiation within the two eigenspaces is needed.
+Change to the slow clock $\tau$ with
+$\dot\tau=\epsilon\Lmean(\sigma(t),1)/2$, $\tau(0)=0$.
+This clock is unbounded, since $\sigma(t)$ is comparable to
+$(1+t)^{-1}$. In horizontal frames put
+$K=N^\top\Lambda U_+$ and $A=U_+^\top\Lambda U_+$.
+With a prime denoting differentiation in $\tau$ we have
+\begin{equation}\label{eq:target-plane}
+       U_+'=N(K+\epsilon K A+\epsilon E_\epsilon),
+ \qquad |E_\epsilon|\le C,\qquad
+ E_\epsilon\longrightarrow0\quad\text{for each fixed }\tau>0 .
+\end{equation}
+All bounds and limits are uniform for bounded $\eta$.
+
+Here are details on the first-order correction, which decides the
+sign. The ratio $\Lmean(s_j,b_i)/\Lmean(\sigma,1)$ is $1+O(\epsilon)$
+uniformly by monotonicity, homogeneity and \eqref{eq:target-radii}.
+For fixed positive $\tau$, $t\to\infty$ as $\epsilon\to0$.
+Then the ratio is $b_i+o(\epsilon)$: in
+$(b_i-s_j)/\log(b_i/s_j)$ the change of the logarithm from
+$\log(1/\sigma)$ is $O(\epsilon)$, and
+$s_j-b_i\sigma=O(\epsilon\sigma)$. In the horizontal basis
+$\dot B=\K_B(I_2+\epsilon A-B)$ and $|\dot A|\le C\epsilon$.
+Uniform coercivity gives
+$|B-I_2-\epsilon A|\le C(\epsilon\e^{-ct}+\epsilon^2)$.
+Together these facts give \eqref{eq:target-plane}.
+
+\paragraph{A displacement of the separating surface.}
+While the positive plane is a graph, put
+$G=(U_+)_Q((U_+)_P)^{-1}$. Its equation on compact graph sets is
+\begin{equation}\label{eq:target-grass}
+ G'=(\Lambda_Q G-G\Lambda_P)
+ \big[I_2+\epsilon (I_2+G^\top G)^{-1}
+                  (\Lambda_P+G^\top\Lambda_Q G)\big]
+        +\epsilon\widetilde E_\epsilon ,
+\end{equation}
+with the same boundedness and pointwise vanishing of the remainder.
+To see this, apply the row operator $(-G,I_2)$ to
+$(I_4-U_+U_+^\top)\Lambda U_+(I_2+\epsilon A)$ and multiply
+by $((U_+)_P)^{-1}$ on the right. At order zero the solution is
+\[
+           \bar G(\tau)=\begin{pmatrix}
+                  \e^{-\tau}&\e^{-3\tau}\\0&\e^{-\tau}
+                         \end{pmatrix}.
+\]
+On every fixed compact time interval the perturbed graph is
+$O(\epsilon)$ from $\bar G$ by continuation and Gronwall.
+For $y=G_{21}$ (physical indices $3,2$), the leading equation is
+$y'=y$. At $\bar G$ the correction in \eqref{eq:target-grass}
+has $21$ entry $\e^{-5\tau}/\det(I_2+\bar G^\top\bar G)$:
+the second row of $\Lambda_Q\bar G-\bar G\Lambda_P$ is
+$(0,-\e^{-\tau})$ and the $21$ entry of the multiplying correction
+is $-\e^{-4\tau}/\det(I_2+\bar G^\top\bar G)$.
+By variation of constants and dominated convergence,
+\begin{equation}\label{eq:target-drift}
+ \frac{\e^{-\tau}y(\tau)}{\epsilon}
+       \longrightarrow \eta+J(\tau),\qquad
+ J(\tau)=\int_0^\tau
+ \frac{\e^{-6v}}{(1+\e^{-2v})^2+\e^{-6v}}\,\dd v .
+\end{equation}
+Take $|\eta|\le J(\infty)/2$. The positive displacement is thus
+large enough to reverse the sign for negative $\eta$ in this interval.
+
+For completeness the expansion need not be followed until the
+graph becomes large. Put $p=p_{34}(U_+)$. The leading equation
+in \eqref{eq:target-plane} gives, globally,
+\[
+ p'=(\lambda_3+\lambda_4-\tr A)p+O(\epsilon),\qquad
+ \lambda_3+\lambda_4-\tr A\ge 1-p^2 .
+\]
+Indeed the squared minors sum to one and their weighted average
+of $\lambda_i+\lambda_j$ equals $\tr A$ by Cauchy--Binet.
+At a sufficiently large \emph{fixed} $\tau$, \eqref{eq:target-drift}
+makes $p=y/\sqrt{\det(I_2+G^\top G)}$ larger than any prescribed
+multiple of $\epsilon$ for all sufficiently small $\epsilon$.
+Choose the multiple to dominate the uniform error. Then $p$
+reaches $1/2$ and cannot cross it downwards. By the limiting
+polar classification the positive space converges to a coordinate
+plane. It must be the $34$ plane and $p\to1$.
+Thus $p_{12}(N(t))\to-1$ on the whole arc.
+
+\paragraph{The signed response.}
+Use \eqref{eq:frame-response} with $A=B=H/(\beta_1+\beta_2)$
+in that formula. The homogeneous part has initial value
+$W^{\rm hom}_0=-AR-RA$. It is skew, with zero cross block and
+\[
+ N(0)^\top W^{\rm hom}_0N(0)=\frac{2p_{12}(N(0))}{\beta_1+\beta_2}\,J_0,
+ \qquad J_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Denote its evolution by $W^{\rm hom}_t$. At the fixed late entry $t_0$
+of \eqref{eq:target-odd} write $\delta z=\zeta J_0$. Then
+\begin{equation}\label{eq:target-entry}
+ \zeta(0)=c_0\,p_{12}(N(0))+O(\epsilon^2),\qquad
+        W(0)=O(\epsilon),\qquad P(0)=O(1),\qquad c_0>0 .
+\end{equation}
+Here zero refers to the clock $u$ starting at $t_0$.
+To verify the quadratic error, work in the initial positive and
+negative frames, in which $R=\diag(I_2,-I_2)$. The linear map
+from the initial positive skew block to the negative skew block
+at $t_0$ is smooth in the target. It vanishes for block diagonal
+targets. It is even in the target cross block, by conjugation by
+$\diag(I_2,-I_2)$ and equivariance of horizontal transport.
+Hence it costs $O(\epsilon^2)$. The multiplier on the negative
+skew line is positive at the scalar target by uniqueness of the
+scalar variation, and changes by $O(\epsilon)$ on a term already
+$O(\epsilon)$. The cross variation vanishes at the scalar target.
+These observations prove \eqref{eq:target-entry}.
+
+At the endpoints $\eta=\pm J(\infty)/2$, the two entry coefficients
+therefore have opposite signs and magnitude at least $c\epsilon$.
+The cone \eqref{eq:target-cone}, with $\delta=3\epsilon$, applies
+at both ends. The signs persist and $Z=|\delta z|$ diverges.
+For each fixed $\epsilon$ the base has exponentially decaying
+$b$ in the $u$ clock on a late tail, by Lemma~\ref{lem:graph}
+at the final split. Hence $m/Z$ decays exponentially by the
+ratio inequality in the proof of Theorem~\ref{thm:initial-plane}.
+In particular the mixed and positive components of $W^{\rm hom}_t$ are
+$o(Z/t)$, since their norms are at most $K(W+P)$.
+Theorem~\ref{thm:response} gives $Z/t\to\infty$. Thus
+\[
+ \ip H{Y_t^H}=\frac{2\zeta}{t}\,p_{12}(N(t))+o(Z/t).
+\]
+Since $p_{12}(N(t))\to-1$, the pairing tends to $-\infty$
+at the negative endpoint and $+\infty$ at the positive one.
+
+Finally, the sets of parameters ever entering $Z>m$ with either
+sign of $\zeta$ are relatively open by finite-time dependence.
+They are disjoint by the cone estimate and both nonempty by the
+endpoint argument. At a parameter outside their union $Z\le m$
+at all times, so $m$ decays exponentially by \eqref{eq:target-odd}.
+Consequently $W^{\rm hom}_t=o(t^{-1})$. Substituting into
+\eqref{eq:frame-response} gives \eqref{eq:target-negative}.
+Theorem~\ref{thm:initial-plane} gives rank at least one, and the
+bottom pair has only one equation.
+\end{proof}
+
+\paragraph{Numerical check.}
+The script \texttt{target\_response.py} integrates \eqref{eq:forced-response}
+directly and checks the frame identity against homogeneous variations.
+For $\epsilon=0.06$ and $t=2800$, the negative and positive endpoints
+give pairings $-1.317\cdot10^{-3}$ and $7.226\cdot10^{-5}$.
+The full ratios $\|V_t\|/\|U_t\|$ of
+Proposition~\ref{prop:target-finite} are $0.908416$ and $0.908435$.
+Here forward variations suffice to compute both rows: symmetric
+inputs give zero skew observation by transposition. The finite-time
+values illustrate the distinction; the proof uses the small-$\epsilon$
+limit and does not rely on an estimate of its range.
+
+The example disproves an integrated positivity test restricted to
+the final lost plane. It also shows why observing the exact negative
+coefficient in \eqref{eq:target-negative} does not identify an open
+basin. A remaining route is to exclude simultaneous cancellation
+in \eqref{eq:target-obstruction}, allowing the perturbation to
+depend on the whole trajectory rather than on the final indices.

@@ -1,0 +1,725 @@
+\section{Four lost directions at a fixed spectrum}\label{sec:delayed}
+
+In Section~\ref{sec:recovery} the spectral spread has to tend to
+zero as the recovery time increases. We now fix a simple spectrum
+and allow an arbitrarily long delay. The two directions that first
+escape from zero generally recover at \emph{different} times. The
+key is to compare orbits at the same inverse singular value, then
+restart the autonomous equation. A derivative at a fixed physical
+time would include the large displacement of the recovery time.
+
+Throughout this section $d\ge4$ and $0<\beta_1<\cdots<\beta_d$.
+Let $R_*$ lose precisely $J=\{1,2,3,4\}$ and assume the six skew
+equations for this split have independent differentials on the
+rotation slice. In dimension four take $R_*=-I$ with ordinary
+skew coordinates. In higher dimensions examples include every
+$\diag(R_a,-I_4)$ with the other directions learned, in reordered
+coordinates, by Proposition~\ref{prop:block-response}. Put
+\[
+ \alpha_{ij}=\frac{\sinh(\log(\beta_j/\beta_i))}
+                      {\log(\beta_j/\beta_i)},\quad
+ \alpha=\alpha_{14},\qquad
+ \alpha'=\max_{\substack{i<j,\ i,j\in J\\(i,j)\ne(1,4)}}\alpha_{ij}.
+\]
+Then $\alpha>\alpha'>1$. The strict gap is essential in this
+argument; constants below need not be uniform as it closes.
+
+\begin{theorem}[Four directions at a fixed spectrum]\label{thm:delayed}
+Suppose $\beta_3<2\beta_1+\beta_2$. For every
+\begin{equation}\label{eq:delayed-power}
+      0<\nu<\frac{\alpha}{\alpha'}-1
+         =\frac{\alpha_{14}}{\max(\alpha_{13},\alpha_{24})}-1
+\end{equation}
+the fraction of failures in a radius-$h$ ball about $R_*$ is
+$O(h^\nu)$ as $h\downarrow0$, for Haar measure at this fixed spectrum.
+
+More precisely, there are smooth rotation coordinates $(s,z)$
+centered at $R_*$, with $z=(z_1,z')\in\R^6$ and $z=0$ describing
+the loss of $J$, and a Lipschitz function $\psi$ with $\psi(s,0)=0$.
+Outside the thin region
+\begin{equation}\label{eq:delayed-sector}
+             |z_1-\psi(s,z')|\le K |z|^{1+\nu},
+\end{equation}
+the failures locally form Lipschitz hypersurfaces. In dimension
+four one can take $z$ to be the entries of $\log(-R)$, with
+$z_1$ the $14$ entry.
+\end{theorem}
+
+The hypothesis is precisely \eqref{eq:switch-test} for $\{2,3\}$.
+For this pair the only possible expanding common tilt involves
+index $1$, so $\mu=\beta_1(\beta_3-\beta_1)/2$ and
+$\lambda=\beta_1(\beta_1+\beta_2)/2$. The pair $\{1,3\}$ only
+requires $\beta_3<2\beta_2+\beta_1$ and $\{1,2\}$ has $\mu=0$.
+There is no bound on $\beta_4,\ldots,\beta_d$.
+
+For example, for the four values $(1,2,3,B)$ the conclusion holds
+for every $B>3$. As $B\to\infty$ the upper endpoint in
+\eqref{eq:delayed-power} tends to one. The constants and the size of
+the neighborhood can depend on $B$. Even at a fixed spectrum the
+theorem leaves room for open sets of failures inside
+\eqref{eq:delayed-sector}. Outside this region some failures must
+also be expected: a rotation of the $14$ plane alone leaves the
+$23$ plane exactly reversed at the fully negative start.
+
+\paragraph{Strategy.}
+Compare with a collapsing orbit up to the first exit of its four
+small directions. The fastest skew component grows like $t^\alpha$;
+all other components grow at most like $t^{\alpha'}$ to leading
+order. We prescribe the first component at exit and the others at
+entry. If exit is early enough, this determines the shape at exit
+up to a polynomially small error, even when the delay diverges.
+The two scalar recoveries can then be followed separately. A slow
+exit requires tuning one initial coordinate, giving the power in
+\eqref{eq:delayed-power}.
+
+\subsection{Which perturbations can delay exit?}
+
+Use the fixed chart \eqref{eq:chart} at a late time $t_0$, with
+active indices $P=J^{\rm c}$. Empty active blocks are omitted.
+Write $Y$ for the small predictor block multiplied by $t$ and
+$Y_*=-D_J^{-1}$. On matrices supported on $J$, let $F_{ij}$ have
+entries $+1,-1$ at $ij,ji$ respectively and zero elsewhere.
+Let $\pi$ denote orthogonal projection onto $\R F_{14}$.
+Fix numbers
+\begin{equation}\label{eq:delayed-rates}
+ \alpha'<b_0<b<a<\alpha,\qquad a/b>1+\nu .
+\end{equation}
+All boxes and $t_0$ below can be chosen depending on these gaps.
+
+Use local coordinates $(s,z)$ with $z=0$ the collapsing starts,
+by the rank assumption and Lemma~\ref{lem:local}. There are no
+unstable cross coordinates since every active value exceeds every
+missing value. For total collapse the only such start is $-I$.
+Indicate the trajectory from $(s,0)$ by a superscript $0$.
+Uniformly on a smaller patch,
+\[
+ |p^0|+|x^0|\le K\exp(-ct/\log t),\qquad |Y^0-Y_*|\le Kt^{-1/2}
+\]
+by the proof of Theorem~\ref{thm:response}. Take the exit time
+\[
+  T=\inf\{t\ge t_0:|Y(t)-Y^0(t)|=r\}
+\]
+for a sufficiently small fixed $r>0$, with $\inf\varnothing=\infty$.
+While in the box, $x,p$ have the same exponential bound as at
+the reference: use $N\succ0$ in \eqref{eq:split} and then integrate
+the stable $p$ equation. The constants are uniform: one can start
+this estimate at an earlier fixed entry, then take $t_0$ as late
+as necessary and shrink the initial patch. Hence the chart persists
+until exit. In particular $T\to\infty$ as $z\to0$.
+By Lemma~\ref{lem:graph}, infinite exit time requires $z=0$.
+
+\paragraph{Difference equations.}
+Use $\tau=\log t$, and set $e=(p-p^0,x-x^0)$, $y=Y-Y^0$. Write
+$f(Y)=Y+\K_Y(D_J)$ and
+$Q(y)=f(Y_*+y)-\mathcal A y$, where $\mathcal A=f'(Y_*)$.
+Then $Q(0)=Q'(0)=0$. Up to exit,
+\begin{align}
+  \partial_\tau e &= B(t)e+C(t)y,\qquad \sym B(t)\preceq0,
+                                                   \label{eq:delayed-fast}\\
+  \partial_\tau y &=\mathcal A y+Q(y)+E(t),\qquad
+  |E(t)|\le K t^{-1/2}(|y|+|e|),\qquad |C(t)|\le Kt^{-1/2}.
+                                                   \label{eq:delayed-local}
+\end{align}
+Indeed the exact slow equation is
+$\partial_\tau Y=f(Y)-\K_Y(Y)/t+O(t|x|^2)$.
+The error is quadratic in $x$ with bounded smooth coefficients
+after extracting $t$. Subtract at $Y^0$ using the bounds above.
+In the fast equations the negative diagonal parts are of order
+$t$ and $t/\log t$; all couplings between the two fast blocks
+or from $Y$ contain $x$, absorbing any factor $t$.
+The same estimates hold for differences between two orbits
+before either exit, or for variations, replacing $Q(y)$ by a
+linear term of norm at most $K r$ times the slow difference
+(up to the $O(t^{-1/2})$ error). This follows by integration
+on segments in the chart, using Lemma~\ref{lem:chart}.
+
+\begin{lemma}[Late exits occupy a thin region]\label{lem:delayed-width}
+The starts with $T\ge |z|^{-1/b}$, including $z=0$, are contained
+in \eqref{eq:delayed-sector} for a Lipschitz $\psi$.
+\end{lemma}
+\begin{proof}
+First choose the axes in $z$ at $R_*$. On the six normal
+variations the projection to $\skw\delta Y(t_0)$ is invertible
+and the other components are bounded by twice its norm for
+$t_0$ large. Indeed $B_2>0$ in \eqref{eq:response-signed}
+eventually holds on any fixed linear complement to the decaying
+kernel, by compactness of its unit sphere as in the proof of
+Theorem~\ref{thm:response}. Here all cross modes are stable.
+Choose the first axis to project onto the $F_{14}$ line.
+At total collapse the skew lines are preserved by diagonal sign
+symmetries, so no change of the logarithm coordinates is needed.
+
+Write $w=(s,z')$. For two starts with $|\Delta z_1|>K_0|\Delta w|$,
+taking $K_0$ large and shrinking the patch, the entry differences
+satisfy
+\[
+ U=|\pi\Delta Y|\ge c_0|\Delta z_1|,\qquad
+ S=|(\Delta p,\Delta x,(1-\pi)\Delta Y)|\le 3U .
+\]
+This follows by continuity from the strict derivative bounds
+at $R_*$. Until the earlier exit the difference equations give
+\[
+ \partial_\tau U\ge\alpha U-\epsilon(U+S),\qquad
+ \partial_\tau S\le\alpha' S+\epsilon(U+S)
+\]
+where $\epsilon$ is arbitrarily small for small $r$ and large $t_0$.
+They preserve $S\le3U$ and give growth at least $a$ for $U$.
+The terminal differences are bounded. Hence any two late exits
+satisfy
+\[
+ |\Delta z_1|\le K_0|\Delta w|+K(|z|^{a/b}+|\tilde z|^{a/b}),
+\]
+where the second start has normal coordinates $\tilde z$. If both
+times are infinite, use arbitrarily late terminal times.
+Take the infimum of
+$\tilde z_1+K|\tilde z|^{a/b}+K_0|w-\tilde w|$
+over all late exits $(\tilde w,\tilde z_1)$ in the patch. This
+defines a $K_0$-Lipschitz function lying within $K|z|^{a/b}$
+of $z_1$ at each such start. This is the claimed $\psi$, by
+\eqref{eq:delayed-rates}.
+\end{proof}
+
+\subsection{The profile at an earlier exit}
+
+Consider a sequence with $z\to0$ and $T<|z|^{-1/b}$, so that
+$|z|\le T^{-b}$. We write $O(T^{-c})$ for polynomial errors with
+a positive exponent that can decrease a finite number of times.
+The limit uses $v=t/T$; in particular exit occurs at $v=1$.
+
+\begin{lemma}[Exit and a transverse variation]\label{lem:delayed-exit}
+After a possible coordinate reflection, at time $t=T$ we have
+\[
+ Y=\mathcal Y(1)+O(T^{-c}),\qquad
+ v\partial_v\mathcal Y=f(\mathcal Y),\qquad
+ \mathcal Y(v)=Y_*+q v^\alpha F_{14}+O(v^{2\alpha})\quad(v\downarrow0),
+\]
+where $q>0$ is fixed by $|\mathcal Y(1)-Y_*|=r$ on the small
+branch. The profile is block diagonal for the planes $B=\{1,4\}$
+and $C=\{2,3\}$, with $\mathcal Y_C=-D_C^{-1}$. An initial
+rotation variation can be chosen so that $\delta Y(T)=F_{23}+O(T^{-c})$.
+Here and below the variation is computed at a fixed time $T$
+before changing to the passage sections. The active error and mixed
+coordinates $p,x$ and their variations are $O(\exp(-cT/\log T))$.
+The comparison continues on every fixed compact interval starting
+at $v=1$ on which the profile stays finite and invertible,
+propagating $F_{23}$ by the limiting variational equation. It
+remains a nonzero skew variation on $C$.
+\end{lemma}
+
+\begin{proof}
+\textit{Matching at opposite ends of the interval.}
+The fastest component $\pi y$ is bounded at $T$ by $r$. Integrate
+it backwards and all other coordinates forwards in
+\eqref{eq:delayed-fast}--\eqref{eq:delayed-local}. In the norm
+$\sup_{t_0\le t\le T}(T/t)^b |(e,y)|$, the forward kernels have
+integral at most $1/(b-\alpha')$ and the backward kernel at most
+$1/(\alpha-b)$ in $\dd\tau$. The initial forward data are
+$O(|z|)=O(T^{-b})$. Absorb the perturbations of size
+$K(r+t_0^{-1/2})$ to obtain
+\begin{equation}\label{eq:delayed-weight}
+                 |e|+|y|\le K(t/T)^b .
+\end{equation}
+This bound does not require the fastest component to dominate at
+every intermediate time.
+
+For small real $q$, solve the homogeneous equation with
+$\mathcal Y_q-Y_*=qv^\alpha F_{14}+O(q^2v^{2\alpha})$ on $0<v\le1$.
+Indeed integrate the nonlinear term $Q$ from $-\infty$ in $\log v$
+with kernel bounded by $(v/w)^\alpha$ at $w\le v$. This is a
+contraction for the correction in the norm
+$\sup_{v\le1}v^{-2\alpha}|\cdot|$ on a ball of radius $K q^2$.
+The solution is analytic in $q$ by the same contraction on a
+complex ball. Block invariance gives the assertion about $C$.
+Choose $q_T$ by $\pi(\mathcal Y_{q_T}(1)-Y_*)=\pi y(T)$;
+this equation has derivative $F_{14}$ at zero.
+
+Subtract $\mathcal Y_{q_T}(t/T)-Y_*$ from $y(t)$ and use the same
+two integrals, now with weight $(T/t)^{b_0}$. The terminal fastest
+difference vanishes. The weighted initial error is
+$O(T^{b_0-b}+T^{b_0-\alpha})$. By \eqref{eq:delayed-weight} the
+weighted forcing from $E$ is at most
+\[
+ K\sup_{t_0\le t\le T}t^{-1/2}(t/T)^{b-b_0}
+       =O(T^{-\min(1/2,b-b_0)}).
+\]
+Absorbing the Lipschitz error from $Q$ gives polynomial accuracy
+at exit. Since $|y(T)|=r$, the norm of the homogeneous displacement
+at $v=1$ is $r+O(T^{-c})$. This norm is strictly increasing with
+$|q|$ near zero, with nonzero one-sided derivative; the two signs
+are related by reflection. Thus we can replace $q_T$ by the stated
+fixed positive $q$ after reflecting if necessary. Finally
+$Y^0(T)-Y_*=O(T^{-1/2})$.
+
+\paragraph{Selecting the variation at exit.}
+On the six normal variations use the cone with
+$U=|\skw\delta Y|$, $S=|(\delta p,\delta x,\sym\delta Y)|$.
+At entry $S\le 2U$ as in Lemma~\ref{lem:delayed-width}, with
+a strict margin after shrinking the patch. The skew rates are
+at least one, the other rates nonpositive. The same cone calculation
+therefore preserves $S\le 2U$ and gives growth at least $1/2$
+for $U$ in $\tau$. In particular the projection to the skew block
+is still invertible. Prescribe $\skw\delta Y(T)=F_{23}$. The
+variation is bounded backwards throughout the interval. On
+$[T^{1/2},T]$ its fast coordinates are exponentially small in
+$t/\log t$: integrate their stable equations, whose forcing from
+$\delta Y$ has the exponentially small factor $x$.
+
+On this last interval the slow linearization differs from the
+linearization about $\mathcal Y(t/T)$ by $O(T^{-c})$ by the
+weighted comparison just proved. The homogeneous variation is
+$(t/T)^{\alpha_{23}}F_{23}$ by block diagonality. Prescribe the
+symmetric difference at $T^{1/2}$ (bounded) and the skew difference
+at $T$ (zero). The difference solves the constant system
+$\mathcal A$ plus an arbitrarily small linear perturbation and a
+forcing $O(T^{-c})$. Integrating the symmetric part forward and the
+skew part backward gives at $T$ an error $O(T^{-1/4}+T^{-c})$:
+divide the integral equations by $(T^{1/2}/t)^{1/2}+T^{-c}$,
+for which both kernel norms are bounded, and absorb. This proves
+the claim. Extension over compact $v$ intervals follows by ordinary
+continuous dependence in the exact slow equation. The fast
+coordinates still contract there since the leading cross operator
+$N$ is independent of the normalized small block on compact
+invertible sets, by \eqref{eq:rec-cross}.
+\end{proof}
+
+\subsection{Two scalar recovery times}
+
+Write $\mathcal X(v)=\mathcal Y(v)/v$. The equation on $B$, in
+the order $(4,1)$, is $\mathcal X_B'=\K_{\mathcal X_B}(D_B)$.
+The cubic term of the original equation has disappeared at this
+scale. Put $c_0=(\beta_4+\beta_1)/2$ and $g=(\beta_4-\beta_1)/2$.
+There is a finite $v_*>0$ at which
+\begin{equation}\label{eq:first-pole}
+ \mathcal X_B=R_{\theta/2}\diag(r_+,r_-)R_{\theta/2},\qquad
+ \theta\downarrow0,\quad r_+\to\infty,\quad
+ r_-\to[(\beta_4-\beta_1)v_*]^{-1}.
+\end{equation}
+Here $R_\theta$ is planar rotation. To see the form of the solution,
+combine transposition with conjugation by $\diag(1,-1)$. This fixes
+the prescribed fastest mode and hence the unique profile. The two
+off-diagonal entries are opposite, giving the displayed form by
+polar decomposition. The planar equations in
+Section~\ref{sec:angular-map}, without the cubic term, give
+\[
+ (1/r_\pm)'=-c_0\cos\theta\mp g,\qquad
+ \theta'=-c_0\Lmean(r_+,r_-)\sin\theta,\qquad
+ 1/r_--1/r_+=2gv .
+\]
+The last identity uses that both reciprocals vanish at $v=0$.
+Initially $\theta$ is just below $\pi$. If both radii remained
+finite at every positive time, the bounds $1/r_\pm\le\beta_4 v$
+would imply $\theta\to0$, and $1/r_+$ would cross zero in finite
+time. Thus the first reciprocal vanishes at a finite $v_*$.
+There $r_-$ stays bounded above and below, while
+$r_+\ge1/(\beta_4(v_*-v))$. The integral of the logarithmic mean
+diverges, by comparison with $1/(s|\log s|)$ for $s=v_*-v$.
+This proves \eqref{eq:first-pole}.
+
+In the original equation the first scalar reaches ordinary size
+near $v_*$; the second reaches it near
+\begin{equation}\label{eq:second-pole}
+ v_{**}=v_*+(\beta_4-\beta_1)v_*/\beta_1
+        =v_*\beta_4/\beta_1.
+\end{equation}
+We justify this and the transfer of the variation together.
+All comparisons below include values and one derivative, as in
+the norm $|\cdot|_1$ of Section~\ref{sec:recovery}. The initial
+variation chosen in Lemma~\ref{lem:delayed-exit} can depend on the
+base point. During differentiation $T$ is a fixed number: we
+differentiate the solution for that chosen direction, not the
+formula selecting $T$.
+
+\paragraph{Coordinates for one passage.}
+Denote the already learned indices by $P$, the returning index
+by $i$, and the remaining indices by $L$. In the first passage
+these are $J^{\rm c},4,\{1,2,3\}$, in the second they are
+$J^{\rm c}\cup\{4\},1,\{2,3\}$. In fixed graph frames as in
+\eqref{eq:chart}, first split off $P$ with large block $D_P+p$
+and mixed coordinates $x$. In its complement split off a simple
+singular value $a$ whose left and right directions are close to
+$e_i$. Write their two graph coordinates as $h=(l,k)$, in
+exponential frames as in \eqref{eq:chart}, and denote by $Y/T$
+the block on $L$. Here $Y$ uses the fixed scale $T$, not $t$.
+Compare at equal values of
+\[
+             \xi=\frac1{Ta},\qquad
+       -\frac{\dd\xi}{\dd v}=E_{ii}-a,\qquad v=t/T ,
+\]
+where $E$ denotes the target in the full moving frames. The scalar
+identity is exact, since diagonal skew frame velocities do not
+affect a singular value. We follow $\xi$ from $1/M$ to
+$1/(Ta_0)$, with $M$ large fixed and $a_0>0$ small fixed. Take
+$E_{ii}-a\ge\beta_i/2$ by keeping all tilts small. Thus observation
+times defined by the two sections are smooth, and the interval
+has length at most $2/(\beta_i M)$ in $v$. In what follows a dot
+in the passage equations means differentiation in $-\xi$.
+
+\begin{lemma}[Passage at equal inverse radius]\label{lem:inverse-pass}
+Suppose the old coordinates $p,x$ at entry, with their variations,
+are $O(\exp(-cT/\log T))$. On $L$ suppose the normalized blocks
+range in a fixed compact invertible neighborhood. Compare with a
+block solution with $x=p=0$.
+\begin{enumerate}
+\item If $\beta_i>\max_{j\in L}\beta_j$, the reference may have
+small $h$ with zero variation in $h$, and bounded first variation
+on $Y$. Entry errors $O(T^{-c'})$ in $(h,Y,v)$ remain polynomially
+small throughout the passage.
+\item For arbitrary ordering the same conclusion holds when the
+reference has $h=0$ and zero variation in $h$.
+\end{enumerate}
+In both cases $M$ can be taken sufficiently large given the old
+decay exponent and the compact sets. The old coordinates remain
+exponentially small, possibly with a smaller exponent.
+\end{lemma}
+
+\begin{proof}
+First justify neglecting the old coordinates. The physical-time
+cross system between $P$ and its complement has operator norm
+at most $K/\log(1/a)$ on the target cross entries: the smaller
+block has norm at most $Ka$, so integrate its power as in
+\eqref{eq:rec-cross}, and invert across the fixed gap. The target
+cross entries vanish at $x=0$. Consequently the $x$ equation in
+the new clock is linear in $x$ with a state-dependent coefficient
+of norm at most $KT/\log(1/a)$. The $p$ equation has a uniformly
+stable principal part of order $T$ and forcing $O(T|x|^2)$.
+All first and second derivatives of the coefficient maps cost at
+most a fixed power of $T$, by the spectral gap from zero of order
+$1/T$, the power estimates of Lemma~\ref{lem:finite}, and inversion
+of the separated cross systems. Importantly,
+\[
+ \int_{1/(Ta_0)}^{1/M}\frac{T\,\dd\xi}{\log(T\xi)}
+ \le O(\sqrt T)+\frac{2T}{M\log T}\, .
+\]
+Split at $T^{-1/2}$. Choose $M$ large enough to spend less than
+one quarter of the entry exponent, including the coefficient $K$.
+Gronwall for $x$ and stable convolution for $p$ give exponential
+smallness. In the differentiated $x$ equation the derivative of
+the coefficient multiplies the exponentially small $x$; the same
+holds for the nonprincipal terms of the differentiated $p$ equation
+with factors $x$ or $p$. Bootstrap bounded derivatives of the
+other variables and $|\delta p|+|\delta x|\le1$; a second application
+of the bounds proves exponential smallness of both derivatives.
+All resulting errors below, even multiplied by powers of $T$,
+are $O(\exp(-c_1 T/\log T))$ in $|\cdot|_1$.
+
+In the reduced system set
+\[
+  w(\xi)=1/(\xi\log(1/\xi)),\quad
+  N_i=\tfrac12\begin{pmatrix}
+        \beta_i I&-D_L\\-D_L&\beta_i I
+       \end{pmatrix}.
+\]
+For $M$ large, dropping the exponentially small terms, the equations
+are of the form
+\begin{align}
+ \dot h&=w(\xi)\frac{-N_i h+G}{E_{ii}-a},
+ & |G|&\le K(|h|+1/\log(1/\xi))|h|, \label{eq:pass-h}\\
+ \dot Y&=\frac{\K_Y(E_{LL}-Y/T)}{E_{ii}-a}
+                   +w(\xi) H,\qquad
+ \dot v=\frac1{E_{ii}-a},&
+ |H|&\le K|h|^2 .\label{eq:pass-y}
+\end{align}
+Indeed the two target cross entries are
+$-\beta_i l+D_L k$ and $-\beta_i k+D_L l$ up to quadratic
+errors. The physical angular velocities have coefficient
+$a/(2\log(Ta))$ by \eqref{eq:rec-vel} with normalized large block
+one. The change to $-\xi$ multiplies by $T/(E_{ii}-a)$.
+The diagonal frame velocities are quadratic, and
+$E_{ii}=\beta_i+O(|h|^2)$, $E_{LL}=D_L+O(|h|^2)$.
+These expansions hold with bounded smooth coefficients in $Y,h$
+through two derivatives, keeping each displayed vanishing factor
+before differentiation. In particular $G$ is a sum of a quadratic
+term and a linear term with coefficients $O(1/\log(1/\xi))$.
+
+In the first case $N_i$ is positive definite. The reference tilt
+obeys $|\bar h|\le K\exp(-c_2 u)$ with
+$u=\int_\xi^{1/M} w(s)\,\dd s$. In the second case the reference
+tilt is identically zero. In either case, on a bounded neighborhood
+of the reference and its first variation the Lipschitz constant of
+the combined system is at most $K(1+w)$. Gronwall costs at most
+a power of $\log T$, since
+$u=\log(\log(1/\xi)/\log M)$.
+Thus an initial error $O(T^{-c'})$ and the exponentially small
+forcing give an error $o(T^{-c'/2})$. This justifies the continuation
+whenever the reference stays strictly inside the indicated neighborhoods.
+\end{proof}
+
+\paragraph{Relaxation between passages.}
+Once a new scalar is near its target, suppose all active entries
+exceed the remaining target entries. In fixed frames write $Y=T X_L$
+and consider a bounded interval of $v=t/T$ on which the normalized
+residual stays in a compact invertible set. In this paragraph the
+active variables $p,x$ refer to the enlarged active set. With
+$u=(t-t_{\rm in})/\log T$ and $l=\log T$ the estimates of
+Lemma~\ref{lem:chart} become
+\begin{align*}
+ x'&=(-N+O(|p|+|x|+1/l))x,\\
+ p'&=l[-\K_{D_P}p+O(|p|^2+|x|^2)],\\
+ Y'&=(l/T)\K_Y(D_L-Y/T)+O(|x|^2),
+\end{align*}
+with primes in $u$ and $P$ now denoting the enlarged set.
+Here $N\succ0$; using the fixed rather than evolving scale just
+changes the weight in \eqref{eq:rec-cross} to $\exp(-2s\log T)$.
+The $O(|x|^2)$ terms are smooth quadratic expressions with uniformly
+bounded coefficients and derivatives. Hence $x,p$ decay like
+$K(|p(0)|+|x(0)|)\exp(-c u)$. Their first variations have the
+same decay with a smaller exponent for bounded initial variations,
+and the solution map has uniformly bounded first two derivatives
+on the interval. To verify the last estimates, use the norm
+\[
+ \sup e^{\gamma u}(|\delta p|+|\delta x|)
+                         +\sup|\delta Y|
+\]
+with small $\gamma>0$. The fast kernels integrate the multipliers
+$l$ and $1$, respectively, with bounded norm. The slow kernel
+costs at most $\exp(K\int l/T\,\dd u)$, bounded on the given
+interval. Its remaining inputs contain a factor $x$ and hence
+have small integral. Conversely the fast inputs from $\delta Y$
+also carry the decaying $x$. Absorbing the small terms gives the
+first estimate. Differentiating again adds bounded products under
+the same integrals, since the fast equations vanish on $p=x=0$
+for every $Y$, and the unscaled slow remainder is quadratic in
+$x$. This gives the second estimate, reducing $\gamma$ if needed.
+In particular two close initial values and variations stay close
+at the same elapsed time. The difference in the starting values
+of $v$ is carried along as a separate scalar.
+
+\subsection{Finishing the delayed comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delayed}]
+Consider failures approaching $R_*$ with $T<|z|^{-1/b}$.
+By Lemma~\ref{lem:delayed-width} this includes every sequence
+outside \eqref{eq:delayed-sector}. Use the variation and
+the clock $T$ of Lemma~\ref{lem:delayed-exit}. In the next comparisons
+\emph{polynomially close} means an error $O(T^{-c})$ in value and
+first derivative, including the observation time in units of $T$.
+The exponent may be reduced at each step.
+
+\paragraph{First passage, index $4$.}
+Fix $M$ large. In \eqref{eq:first-pole} let $v_M$ be the ascending
+crossing $r_+=M$, close to $v_*$. The slope is strictly positive.
+Lemma~\ref{lem:delayed-exit} puts the actual orbit at the section
+$a=M/T$ polynomially close in the rescaled variables to the
+profile at $v_M$. The implicit time change preserves the comparison:
+on a compact interval about $v_M$ the derivative of the rescaled
+radius in $v$ stays bounded below, and its reference variation
+is zero. Frame changes are smooth because of the fixed rescaled
+singular gap. The old coordinates and their variations are still
+exponentially small; the time change costs at most a polynomial
+factor. Their decay exponent can be fixed independently of large
+$M$ before taking $T$ large: the active cross operator $N$ in
+the compact continuation is the same for every fixed $M$.
+
+Start a reference solution of the \emph{original} equation at this
+section with old block $D_P$, four-dimensional block
+$\mathcal X(v_M)/T$ and only the prescribed skew variation on $C$.
+Apply the first case of Lemma~\ref{lem:inverse-pass} for $i=4$.
+We verify the reference bounds. The plane $B$ stays in the polar
+form of \eqref{eq:first-pole}, now with physical radii $a,b$
+and the cubic term restored. Its angle decreases and starts small.
+The other radius satisfies
+\[
+ \frac{\dd}{\dd v}\frac1{Tb}=b-c_0\cos\theta+g .
+\]
+At entry $1/(Tb)\to(\beta_4-\beta_1)v_*$ as $M\to\infty$.
+Over the short interval of length $O(1/M)$ this reciprocal stays
+bounded above and away from zero, uniformly in large $M$. The
+same is true for the radii scaled by $T$ on $C$, by their negative
+scalar equations. Thus the complement has the required compact bounds.
+On $C$ the reference variation solves a scalar skew equation in
+the rescaled block with bounded coefficients. It remains bounded
+above and away from zero in norm. The reference tilt is confined
+to $B$ and has zero variation. This verifies the hypotheses and
+gives polynomial comparison up to $a=a_0$.
+
+At this section $v\to v_*$ and $1/(Tb)\to(\beta_4-\beta_1)v_*$.
+Indeed on any fixed subinterval $\xi\ge\epsilon>0$ the reference
+rescaled equation converges to the homogeneous equation, by
+continuous dependence. The remaining lengths in $v$ and changes
+of $1/(Tb)$ are $O(\epsilon)$ by the preceding bounds. Finally
+$\theta\to0$: the reference tilt is bounded by
+$K\exp(-c\int_{1/(Ta_0)}^{1/M} w)$, which tends to zero.
+This last convergence need not be polynomial; only the
+\emph{difference} from the block reference needs that precision.
+
+\paragraph{Learning index $4$ while index $1$ grows.}
+Combine the old block and the first scalar. Wait a sufficiently
+large fixed physical time to bring the new scalar close to $\beta_4$.
+The other three directions are still of order $1/T$. Uniform
+continuous dependence on this fixed interval follows from
+\eqref{eq:rec-cross} with the smaller block multiplied by $T$,
+as at the end of Section~\ref{sec:recovery}. The active tilts now
+start at $o(1)$ and the new active spectrum strictly dominates the
+remaining spectrum. The preceding relaxation estimates apply.
+The slow equation differs in integral from the homogeneous equation
+in $v$ by $O(1/T)+O(|x(0)|^2)=o(1)$ on compact intervals.
+Consequently the rescaled reference on the three remaining
+directions tends on compact intervals before $v_{**}$ to
+\begin{equation}\label{eq:delayed-three}
+ \diag\left(\frac{1}{(\beta_4-\beta_1)v_*-\beta_1(v-v_*)},
+                       -\frac{D_C^{-1}}{v}\right).
+\end{equation}
+This follows by integrating the scalar equations from the limits
+at the first section; the reference frames can be chosen to act
+within $B$ only. Compactness of the rescaled blocks up to any
+such time follows by continuation about this limiting solution.
+The actual orbit and its variation remain polynomially close to
+the finite-$T$ reference by the relaxation estimates.
+
+\paragraph{Second passage, index $1$.}
+Choose a new large fixed $M'$ and stop at $b=M'/T$ on the increasing
+branch of \eqref{eq:delayed-three}. The elapsed time from the first
+recovery is bounded below by a positive multiple of $T$, uniformly
+for large $M'$. Thus the enlarged old coordinates have regained
+exponential smallness in $T/\log T$, with a rate that can be chosen
+before $M'$ by using the first half of this elapsed interval.
+The crossing is transverse in rescaled time: in the reference
+scalar equation the paired target entry tends to $\beta_1$.
+The reference variation does not affect this scalar. At the
+section the actual rescaled variation of $b$ therefore costs only
+a polynomially small time correction in $v$; the derivatives in
+$v$ of the other rescaled variables are bounded there since the
+fast errors are exponentially small.
+
+For the next comparison set the old block exactly equal to its
+target and the old tilts to zero, changing the reference by an
+exponentially small amount. The remaining block is a positive
+scalar and the two negative directions, with variation only on
+the latter. The second case of Lemma~\ref{lem:inverse-pass} now
+applies with $i=1$ and $L=C$. The scalar is the smallest target
+direction, so the common tilt can expand. The integrated coefficient
+is only $O(\log\log T)$ in the inverse-radius clock. The polynomial
+comparison therefore holds until the scalar reaches a small fixed
+size. The reference scalar equation gives $v\to v_{**}$ by
+integrating $\dd v/\dd(-\xi)=1/(\beta_1-b)$; the missing block
+still tends to $-D_C^{-1}/v_{**}$ on the $T$ scale. Along both
+passages and the intervening segment, the rescaled skew variation
+on $C$ has remained nonzero with a uniform lower bound: its
+reference equation is scalar homogeneous with bounded coefficient
+over bounded rescaled time, and all reference section times have
+zero variation.
+
+\paragraph{Restarting at a common time.}
+Wait one more fixed physical interval to bring the active block
+as close as needed to its target. The variation in all leading and
+mixed variables tends to zero, and $T X_C$ has a nonzero skew
+variation up to $o(1)$. For each member of the sequence fix its
+unperturbed terminal time $t_f$ and assign this \emph{same} time
+to all the perturbed terminal states on their individual sections.
+This is legitimate because \eqref{eq:flow} is autonomous and
+failure is unchanged by deleting an initial time interval.
+In particular the small block is now multiplied by the constant
+$t_f$, with $t_f/T\to v_{**}$; no derivative of a section time
+enters this multiplication.
+
+In the midpoint coordinates of Section~\ref{sec:switch},
+$Y\to-D_C^{-1}$ and the angular variation is bounded away from
+zero, whereas those of $H,w,a,p,A,C,b$ in the notation of
+\eqref{eq:switch-lip} all tend to zero. This uses precisely the
+midpoint radius: at a negative symmetric matrix its derivative
+annihilates skew variations. The estimates of
+Lemma~\ref{lem:switch-comparison} apply uniformly here. Indeed the
+entry is in its strict box with compression close to $D_C$; the
+active error can be made arbitrarily small by the fixed wait.
+The proof of \eqref{eq:switch-gap} needs only this initial compression
+and the rate test for $C$, independently of the eventual lost pair.
+
+\paragraph{The exceptional graph at restart.}
+We detail why the comparison gives a full graph. At fixed large
+$t_f$ consider arbitrary endpoint data in the same strict box.
+The classification and alignment apply to these data as well:
+any $X=OH\in\GL^+(d)$ in polar coordinates can be realized by the
+balanced depth path $F(s)=O(s)H^s$ with a smooth rotation path
+from $I$ to $O$. Indeed $F^\top F=H^{2s}$, and for
+$A=F'F^{-1}$ the derivative of $\sym A=O(s)(\log H)O(s)^\top$
+is its commutator with the frame velocity, giving zero depth law.
+Thus \eqref{eq:flow} started there is the balanced training equation.
+
+Write $\xi$ for the midpoint subspace in a smooth local section
+and let $u=(\xi,p,a,w,H)$ denote all entry coordinates except $\phi$.
+The blocks $(A,C,b)$ are smooth functions of $\xi$.
+By \eqref{eq:switch-lip} there is at most one failing angle for
+each $u$ near its central value, with a uniform Lipschitz bound.
+To see existence, fix small angles $\pm\phi_0$ and take $|a|,|w|$
+so small that \eqref{eq:switch-decay} rules out failure at both
+ends. Join the ends by varying $\phi$ and close the arc by their
+two training paths as in Section~\ref{sec:switch}. Deform $u$ to
+the coordinate splitting with $p=a=w=0$ and $H=D_C^{-1}$,
+keeping the ends successful. At these central data the small block
+is planar, with polar angle $\pi+\phi$. Its two endpoint flows
+approach $2\pi$ and $0$ respectively by the planar angle equation.
+The polar loop therefore winds once and is noncontractible in
+$\SO(d)$. If the whole arc succeeded the loop would contract,
+by continuity of the compactified successful paths. Hence the
+failures in this box are exactly $\phi=g(u)$ with a uniform
+Lipschitz constant $K$.
+
+\paragraph{Returning to the initial rotation.}
+The map from the start to the terminal section is smooth locally
+for each member of the sequence: freeze $T$ and use the transverse
+scalar crossings and fixed waits described above. For this argument
+the variation of $\xi$ also tends to zero, since the variations of
+the mixed coordinates do. Along the selected initial direction
+we thus have $|\delta\phi|>2K|\delta u|$ and $|\delta\phi|$
+bounded below, eventually. Take this direction as one coordinate,
+orienting it so that $\delta\phi>0$. On a small box the strict
+inequality $\partial_1\phi-K|\partial_1u|>c>0$ persists.
+Consequently $\phi-g(u)$ is strictly increasing with lower slope
+$c$ on each such line, and is Lipschitz in the other coordinates.
+At the given failure it vanishes. The intermediate value theorem
+and the lower slope bound give a local Lipschitz graph of zeros
+over the other coordinates. No differentiation of $g$ is required.
+
+This holds eventually on every such sequence, so it holds throughout
+a sufficiently small neighborhood outside \eqref{eq:delayed-sector}.
+A countable subcover of the graph patches has Haar measure zero.
+In a radius-$h$ ball the remaining region has thickness
+$O(h^{1+\nu})$ in $z_1$ for each fixed $(s,z')$. Bounded coordinate
+Jacobians give the claimed relative volume.
+\end{proof}
+
+\begin{corollary}[An explicit test near $-I$ in dimension four]
+\label{cor:delayed-four}
+Under the spectral hypotheses of Theorem~\ref{thm:delayed}, let
+$0<\nu<\min(2,\alpha/\alpha'-1)$ and write $R=-\exp Z$
+for a small skew matrix $Z$. Almost every such rotation with
+\[
+                    |Z_{14}|>\|Z\|_F^{1+\nu}
+\]
+succeeds. The exceptional graph inside this open set need not be
+empty.
+\end{corollary}
+\begin{proof}
+It suffices to locate the late exits. Choose the rates in
+\eqref{eq:delayed-rates} with $3b\ne\alpha$, put $h=\|Z\|_F$,
+and assume the orbit stays in the box until $S=h^{-1/b}$.
+The proof of \eqref{eq:delayed-weight} with terminal time $S$
+uses only boundedness of the terminal projection. It gives
+$|y(t)|\le K h t^b$ for $t_0\le t\le S$.
+
+Here there are no active variables. The reference $Y^0$ is
+diagonal, and $Y(t;-Z)=Y(t;Z)^\top$ in logarithm coordinates.
+The symmetric variation therefore starts at $O(h^2)$ at $t_0$.
+The linearization about $Y^0$ preserves symmetric and skew
+matrices, contracting the former in $\log t$ time for large $t_0$.
+Integrating its quadratic remainder gives
+$|\sym y(t)|\le K h^2 t^{2b}$. By transposition the skew
+nonlinearity beyond first order is bounded by
+$K(|\sym y|\,|\skw y|+|\skw y|^3)$, hence by $K h^3t^{3b}$.
+
+Diagonal sign symmetries decouple the linear skew entries.
+The $14$ multiplier from $t_0$ to $t$ is comparable to $t^\alpha$,
+since its log-time rate is $\alpha+O(t^{-1/2})$. At $t_0$ the
+corresponding entry is a nonzero constant times $Z_{14}$ up to
+$O(h^3)$, by the scalar variational equation and oddness.
+Divide by the multiplier and integrate to $S$. Boundedness at $S$
+implies
+\[
+ |Z_{14}|\le K\left(S^{-\alpha}+h^3+
+                 h^3\int_{t_0}^S t^{3b-\alpha}\,\frac{\dd t}{t}\right)
+            \le K(h^{\alpha/b}+h^3)=o(h^{1+\nu}).
+\]
+Thus the indicated rotations exit earlier for small $h$. The
+graph argument in Theorem~\ref{thm:delayed} applies to every
+such early exit, proving the assertion.
+\end{proof}

@@ -1,0 +1,760 @@
+\section{The smaller of the two remaining angular offsets}
+\label{sec:last-offset}
+
+In the estimate \eqref{eq:recovery-vol} the two nearly reversed
+planes cost six small coordinates. We now show that one of these
+coordinates has to be smaller still. The key observation is that
+the last plane can be followed without resolving the recovery
+times of the other directions. The partial alignment of
+Lemma~\ref{lem:partialalign} controls the errors caused by the
+motion of their singular spaces.
+
+Use the normalization and the increasing offsets $s_j$ of
+Section~\ref{sec:recovery}, including $b=\min(1,s_6)$. All
+constants in this section may depend on $d,c_+$.
+
+\begin{theorem}[A thinner exceptional set]\label{thm:last-offset}
+For $d\ge4$, $k\ge 1/c_+$ and $\|D-I\|_{\op}\le\delta$ with
+$\delta>0$ sufficiently small, every failure from $kR$ satisfies
+\begin{equation}\label{eq:last-offset}
+ b\ge C\sqrt{\delta}\log(\e/\delta)
+ \quad\Longrightarrow\quad
+ s_2\le C\delta^2 b^{-2}\log^2(\e/b).
+\end{equation}
+The Haar probability of failure is at most $C\delta^7$.
+\end{theorem}
+
+In dimensions four and five $b=1$. Thus \emph{every} failure
+has a rotation plane within $O(\delta^2)$ of reversal, and
+an interior failure must also have a second plane within
+$O(\delta)$ by Theorem~\ref{thm:recovery}. The two assertions
+concern different sets: one exactly reversed plane can already
+prevent learning. Theorem~\ref{thm:crossed} also shows why
+one cannot in general replace proximity by exact reversal.
+
+\paragraph{Plan.}
+First we improve the time interval of the conformal comparison
+just enough to separate the four relevant directions from those
+already learned. Then we compare their skew entries up to a time
+of order $1/s_4$. In this comparison a symmetric change of target
+produces no direct skew forcing on a normal predictor. Finally
+we follow the two smallest directions across the interval in
+which the other singular values return to order one.
+
+\subsection{Longer comparison at a conformal target}
+
+We use the weights, path norm $\mathcal D$ and linearization
+$\mathcal L$ in the proof of Lemma~\ref{lem:finite}. The time
+horizon in this subsection is $S\ge2$ and $\Lambda=1+\log S$.
+
+\begin{lemma}[A second-order remainder]\label{lem:last-weight}
+Suppose $\delta S^2\Lambda^2$ is sufficiently small. Put
+$H=X^D-X^I$, and let $H_1$ be the first variation at $I$ in
+the target direction $D-I$. Then
+\begin{equation}\label{eq:last-weight}
+ \mathcal D(H)\le C\delta,\qquad
+ \mathcal D(H-H_1)\le C\delta^2 S^2\Lambda^2 .
+\end{equation}
+For a unit initial rotation variation supported on a block
+whose conformal radii are at most $K/t$ on $[1,S]$,
+$\mathcal D(V_D-V_I)\le C_K\delta S^2$.
+\end{lemma}
+\begin{proof}
+In the bound for degrees $j\ge3$ in \eqref{eq:weighted-series}
+there are at least two consecutive internal indices. Either
+one internal radius is small, contributing the factor $m_s$,
+or two adjacent internal indices are large, so their common
+edge is bounded by $b_H$ instead of $h$. This applies also
+at the junction of the two powers, where the target is $I$.
+Thus, for $t^2 h$ sufficiently small, the sum of these degrees
+in $|\cdot|_{[t]}$ is bounded by
+\[
+                  C t^4(m_s h^3+b_H h^2).
+\]
+The integrated bound is $C S^4\Lambda^2\mathcal D(H)^3$ by
+\eqref{eq:scalar-clock}. With one marked edge $J$ it is
+$C S^4\Lambda^2\mathcal D(H)^2\mathcal D(J)$, since the
+large--large edge may itself be marked. Together with
+\eqref{eq:integrated-second} and the second estimate of
+\eqref{eq:weighted-series}, the linear propagator bound in
+Lemma~\ref{lem:finite} now gives, writing $M=\mathcal D(H)$,
+\[
+ \mathcal D(H-H_1)\le C\big(\delta^2+
+        S^2\Lambda^2 M^2+S^4\Lambda^2 M^3+\delta S^2 M\big).
+\]
+Here the first term is the time-one remainder. As
+$\mathcal D(H_1)\le C\delta$, continuation gives
+\eqref{eq:last-weight}. The marked bound absorbs the terms
+linear in $V_D-V_I$ in exactly the same norm. For the source
+with marked edge $V_I$, every degree $j\ge2$ of the conformal
+field gains $C_K/t$ from its supported edge in
+\eqref{eq:weighted-series}. Summing costs $C_K\delta t$
+pointwise in $|\cdot|_{[t]}$, since $t^2 h$ is small and
+$|V_I|_{[t]}\le C$. The target terms cost the same by the
+second bound there. Integration proves the variation estimate.
+\end{proof}
+
+\begin{lemma}[A smaller neighborhood of multiple reversals]
+\label{lem:last-tube}
+Up to a null set, every failure has $s_4\le\delta^{48/100}$
+for sufficiently small $\delta$.
+\end{lemma}
+\begin{proof}
+Repeat the argument for \eqref{eq:qtube} with $q=2$,
+$\gamma=\delta^{48/100}$ and $S=C_\epsilon/\gamma$.
+Now $m=\delta S^2=o(1)$ and $m\Lambda^2=o(1)$.
+The value estimate of Lemma~\ref{lem:last-weight} gives
+the same polar comparison and strict entry into the box of
+Lemma~\ref{lem:decays}. The only point requiring care is the
+derivative of the large block. We allow it a short relaxation
+before applying \eqref{eq:skewgraph}.
+
+Vary $Z_0$ by a unit skew matrix divided by $S$. At time $S$
+the errors in the predictor and its variation, in the original
+large--small splitting, are bounded respectively by
+\[
+ C\delta\begin{pmatrix}S^2&S\\S&1\end{pmatrix},\qquad
+ C(m/S)\begin{pmatrix}S^2&S\\S&1\end{pmatrix}.
+\]
+The smooth midpoint section of \eqref{eq:pair} thus gives
+$|w|\le C m/S$ and variation bounds
+\[
+ |\delta B|\le C mS,\quad
+ |\delta F|+|\delta w|\le C m,\quad
+ |\delta Y-\delta\bar Y|\le C m .
+\]
+Here bars mean conformal values and $\delta B,\delta F,\ldots$
+denote directional derivatives. Indeed the variation of a
+tilt costs $O(m+(m/S)mS)$, and the small block correction,
+quadratic in the mixed entries, costs
+$O(S[(m/S)m+(m/S)^2(1+mS)])$ after scaling. The conformal
+large and mixed variations vanish. By \eqref{eq:scalar-diff}
+the conformal skew derivative is bounded below in norm by a
+positive constant and the symmetric derivative is
+$O(\sqrt\epsilon)$; both are bounded above by \eqref{eq:weighted-prop}.
+
+Use $u=\int_S^t\dd s/\log s$ for a fixed interval $0\le u\le U$.
+By \eqref{eq:pw}, $|w|+|b_{\rm mix}|\le C m/S$, where
+$b_{\rm mix}$ denotes the target cross block of \eqref{eq:pw}.
+Put $J=|\delta B|$ and $N=|\delta F|+|\delta w|+|\delta Y|$.
+The equations of Lemma~\ref{lem:pair} give
+\[
+ J'\le L(-cJ+C N),\qquad
+ |(\delta F,\delta w,\delta Y)'|
+       \le C\big(|\delta w|+(m/S+h)N+(m/S)J\big).
+\]
+Indeed the frame velocities vanish when $w=b_{\rm mix}=0$
+for every pair of diagonal blocks, and $\delta G$ costs at
+most $C\delta|\delta F|$. The slow radial field has coefficient
+$h=L/t$, and the derivative in $B$ of the large radial field
+is close to $-I$. In the first inequality one may sharpen
+$CN$ to $C(m/S)N$: the only dependence on the other variables
+is through the target compression and the diagonal frame
+velocities, quadratic in $w,b_{\rm mix}$ for the latter.
+Consequently $J\le C mS\exp(-cu\log S)+C(m/S)\sup_{[0,u]}N$.
+The second inequality and Gronwall on this fixed interval
+give $N=O_U(1)$ and
+$|\delta F|+|\delta w|+|\delta Y(u)-\delta Y(0)|=o(1)$.
+Choose $U>2/c$; then $J(U)=o(1)$ as well.
+The angular derivative still dominates all other derivatives
+at this later entry, taking $\epsilon$ small. The final slice
+argument of \eqref{eq:qtube} therefore applies unchanged,
+using the same transported frame section and the common new
+entry time. This proves the claim.
+\end{proof}
+
+\subsection{The four directions before the first return}
+
+Suppose \eqref{eq:last-offset} fails. We can then take a
+sequence of failures with $\delta\downarrow0$ and
+\begin{equation}\label{eq:last-contradiction}
+ \frac{b}{\sqrt{\delta}\log(\e/\delta)}\longrightarrow\infty,
+ \qquad
+ \frac{s_2 b^2}{\delta^2\log^2(\e/b)}\longrightarrow\infty .
+\end{equation}
+We first treat the case $s_4/b\to0$. The complementary case
+will require only the entry estimate. Set
+\begin{equation}\label{eq:last-scales}
+ S=K/b,\quad T=1/s_4,\quad
+ A=\delta^2 S^2(1+\log S)^2,\quad \varepsilon=\delta+AT ,
+\end{equation}
+where $K$ is a sufficiently large fixed constant. Then
+$S/T\to0$, $\delta S^2(1+\log S)^2\to0$ and
+$\varepsilon\to0$, since $s_4\ge s_2\gg A$.
+Use the initial planes $B,C$ and leading block $P$ of
+Section~\ref{sec:recovery}, writing $r_T=T\epsilon_C$ and
+extracting limits $r_T\to r$ and $1+k^{-1}\to\kappa$.
+A bar denotes
+the conformal reference with the \emph{original} angles.
+
+\begin{lemma}[Skew comparison before return]\label{lem:last-early}
+For fixed $0<v_0<\pi\kappa$, use horizontal frames separating
+$P$ from the four-dimensional block on $[S,v_0T]$ as in
+\eqref{eq:rec-frame}. Write $Q=U^\top V$, $Y=tX_{B,C}$,
+where $X_{B,C}$ denotes the entire four-dimensional block.
+With the initial frames at $S$ given by direct rotations,
+\[
+ |Y(v_0T)-\bar Y(v_0T)|+|Q(v_0T)-I|\le C_{v_0}\varepsilon .
+\]
+The leading predictor block tends to the identity there.
+In particular $r=0$. On the original plane $C$ we have the
+sharper bound
+\begin{equation}\label{eq:last-cc}
+ |\skw(Y-\bar Y)_{CC}(v_0T)|\le C_{v_0}(\delta r_T+AT).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $h=t/T$, $\Delta Y=Y-\bar Y$ and
+$y=|\sym\Delta Y|$, $z=|\skw\Delta Y|$. We first explain
+the gain in the skew estimate. In log time the equation is
+\[
+ \partial_{\log t}Y=Y+\K_Y(E_{22})-YY^\top Y/t ,
+\]
+where $2$ denotes the four-dimensional block. If $Y$ is normal,
+$\K_Y(G)$ is symmetric for every symmetric $G$, by changing
+the integration variable to $1-s$. More quantitatively, put
+$P_1=YY^\top$, $P_2=Y^\top Y$. In a fixed neighborhood of $-I$,
+for symmetric $G$,
+\begin{equation}\label{eq:last-comm}
+ |\skw\K_Y(G)|\le C|P_1-P_2|
+     \big(|G-I|+\inf_{\lambda\in\R}|P_2-\lambda I|\big).
+\end{equation}
+For $G-I$ subtract the value at $P_1=P_2$ inside the integrated
+formula. For $I$ use the commutator of $P_1^s$ and $P_2^{1-s}$,
+subtracting $P_2^s$ in the first factor and a scalar in the
+second. Smoothness is uniform for $0\le s\le1$.
+
+On $1\ll t\le\rho T$, with $\rho$ small, the conformal solution
+is normal, $|\skw\bar Y|\le Ch$, and $\sym\bar Y$ is within
+$Ch^2$ of a scalar matrix. These bounds follow from the scalar
+formula preceding \eqref{eq:early-reference}: its real part is
+even in the offset, with bounded second derivative in the scaled
+offset $t\epsilon_i$ on this interval. Hence for $z\le h$,
+\[
+ |P_1-P_2|\le C(h y+h^2 z),\qquad
+ \inf_\lambda |P_2-\lambda I|\le C(y+h^2).
+\]
+Indeed the first difference is twice the commutator of the
+skew and symmetric parts, and the conformal commutator vanishes.
+
+\emph{Entry at $S$.}
+The first target variation restricted to the four directions
+uses only the compression of $D-I$ to these directions, since
+the reference is block diagonal. In the scaled variable $Y$
+its symmetric and skew sizes on $[1,S]$ are respectively
+$O(\delta)$ and $O(\delta h)$. To see this, up to a fixed
+large time use smooth dependence as in Lemma~\ref{lem:finite}
+and transposition at zero offsets. Uniformity as $k\to\infty$
+uses the same time-one regularization. Subsequently the two
+sizes $y_1,z_1$ obey, in log time,
+\[
+ y_1'\le-\tfrac12 y_1+C h z_1+C\delta,\qquad
+ (z_1/h)'\le C(t^{-1}+h^2)(y_1+z_1/h).
+\]
+The first inequality uses the symmetric linearization $-I$
+at $-I$ and transposition. The second follows by linearizing
+\eqref{eq:last-comm} at the normal solution; the direct skew
+source is zero and the cubic variation costs
+$C(z_1+h y_1)/t$. Integrating the first inequality and using
+the integrability of $t^{-1}+h^2$ in the second gives the bounds.
+By Lemma~\ref{lem:last-weight} the unscaled remainder on the
+four directions at $S$ is $O(A)$. The mixed blocks are
+$O(\delta S)$; changing to the direct rotation frames costs
+their square on the diagonal blocks. Thus
+\begin{equation}\label{eq:last-entry}
+ y(S)\le C(\delta+SA),\qquad z(S)\le C(\delta S/T+SA).
+\end{equation}
+On $C$ alone this last estimate improves to
+$C(\delta S\epsilon_C+SA)$: apply the identical first-variation
+argument to this single block with $h=t\epsilon_C$. At a
+zero offset the first variation is symmetric by transposition.
+The leading block is close to identity by the choice of $K$
+and the conformal entry estimate. Initially the off-diagonal
+blocks of $Q$ have size $O(\delta S)$ and the diagonal blocks
+differ from identity by $O(\delta^2 S^2)$.
+
+\emph{Frame errors.}
+We record the sharper bound needed for the skew part of the
+compression. Omit these estimates when $P$ is absent. Write
+$w=|Q_{21}|=|Q_{12}|$, $l=\sum_i|Q_{ii}-I|$ and
+$a=|\skw X_P|$. Until $t=\rho T$ assume $z\le h$ and the
+blocks stay in their small neighborhoods. In the frame clock
+$\dd u=\dd t/\log t$ starting at $S$, the cross equations
+and the leading radial equation give
+\begin{align*}
+ \partial_u w&\le-cw+C\delta(h+a+l),&
+ \partial_u l&\le C(\delta+w)w,\\
+ \partial_t a&\le-ca+C(l+\delta w).
+\end{align*}
+Indeed the mixed damping is that in
+Lemma~\ref{lem:pre-recovery}. At $w=0,Q_{ii}=I$ the cross
+velocities agree when both blocks are symmetric. Their
+difference there costs $C\delta(a+|\skw Y|)$ by uniform
+smoothness of the rescaled cross operators in \eqref{eq:rec-vel}.
+Varying the diagonal frame discrepancies costs $C\delta l$
+at zero mixed entries. For the leading equation use
+$E=(I+U^\top(D-I)U)Q$ and contraction near identity.
+
+For clarity, writing $l^*(t)=\sup_{[S,t]}l$, convolution gives
+\[
+ w\le C\delta\big(S\e^{-c'u}+h+l^*(t)\big),\qquad
+ l^*(t)\le C(\delta^2 S^2+\delta^2 t^2/T).
+\]
+For the first inequality the physical-time kernel for $a$
+also preserves $\e^{-c'u}$ up to a constant for $c'$ small;
+the feedback through $\delta w$ is absorbed. Insert this
+bound in the second frame inequality, using $h\le1$,
+$\int h\,\dd u\le t^2/T$ and $\delta^2 T=o(1)$ to absorb
+the running supremum. In particular
+\begin{equation}\label{eq:last-forcing}
+ |\skw E_{22}|\le C(l+\delta w)\le C(A+\delta^2 t^2/T),
+ \qquad |E_{22}-I|\le C(\delta+A+\delta^2 t^2/T).
+\end{equation}
+The symmetric perturbation of size $\delta$ is absent from
+the first bound.
+
+\emph{Propagation.}
+Put $Z_*=\sup_{S\le s\le t}z(s)T/s$, initially small by
+\eqref{eq:last-entry}. While $Z_*\le1$, the same symmetric
+contraction as above, with source
+$C(hz+\delta+A+\delta^2 t^2/T)$, yields
+\[
+ y\le C\big[(S/t)^{1/2}(\delta+SA)+\delta+A+
+                    \delta^2 t^2/T+h^2 Z_*\big].
+\]
+Set $Z=z/h$. By \eqref{eq:last-comm}--\eqref{eq:last-forcing}
+and the cubic bound, in log time
+\[
+ Z'\le C\big[(t^{-1}+\varepsilon+y+h^2)(y+h^2 Z)
+             +Z/t + A/h+\delta^2 t\big].
+\]
+In particular, the terms independent of $Z_*$ integrate to
+$O(\varepsilon+\delta\varepsilon\log T+AT/S+\delta^2 T)
+=O(\varepsilon)$: the only nondecaying constant in the
+bound for $y$ is $O(\delta)$, and $T\le1/A$ eventually.
+Terms multiplying $Z_*$ cost
+at most $C(1/S+\rho^2)$, using $Z_*\le1$. Take $K$ large
+and $\rho$ small; absorption gives $Z_*\le C\varepsilon$.
+This closes the continuation, since the leading block stays
+close to identity by contraction and \eqref{eq:last-forcing}
+with the analogous bound for $E_{11}$.
+
+From $\rho T$ to $v_0T$ the logarithmic interval has fixed
+length. The same frame estimates with $h$ replaced by a
+constant give $w=O(\delta)$ and $l=O(A+\delta^2 T)$.
+The rescaled reference stays in a compact invertible set;
+ordinary continuous dependence gives the claimed comparison.
+The leading error tends to zero by contraction over an
+interval of diverging physical length. Finally, the alignment
+ceiling as in Lemma~\ref{lem:pre-recovery} gives
+$\cos(v_0/\kappa)+\cos(rv_0/\kappa)\ge0$ for every such $v_0$.
+Taking $v_0\uparrow\pi\kappa$ yields $r=0$.
+
+\emph{The compressed skew estimate.}
+It remains to distinguish an actual change in the last angle
+from an $O(\delta)$ deformation of the returning plane. On
+$[S,\rho T]$ put
+\[
+ m=y+z+\delta+A+\delta^2 t^2/T .
+\]
+The estimates just obtained give $\sup m\le C\varepsilon$ and
+\[
+ \int_S^{\rho T} m\,\dd\log t
+ \le C(\varepsilon+\delta\log T),\qquad
+ \varepsilon\int_S^{\rho T} m\,\dd\log t\le C AT .
+\]
+For the second inequality use $\delta^2\log T\le C AT$ and
+$\delta\log T=o(1)$.
+
+Write $z_c=|\skw(Y-\bar Y)_{CC}|$. In the equation for
+$Y_{CC}$ first discard the skew part of $E_{22}$, costing
+$C(A+\delta^2 t^2/T)$, and then suppress the off-diagonal
+blocks between $B$ and $C$ in $Y$ and $\sym E_{22}$.
+This second change in the skew equation costs at most
+$C(hm^2+m z)$. Indeed by changing sign on $B$ every Taylor
+term in the mixed blocks has degree at least two. Terms
+involving a mixed skew entry have one factor $O(z)$, since
+the reference has no mixed entries. For purely symmetric
+mixed entries the skew output vanishes when both diagonal
+blocks are symmetric, gaining a factor $O(h)$ by smoothness.
+These estimates also apply to the cubic divided by $t$.
+
+In the remaining two-dimensional block $\sym\bar Y_{CC}$ is
+scalar. The commutator in \eqref{eq:last-comm} thus costs
+$C y h$ and the squared radius is within $Cy$ of a scalar,
+since a planar skew matrix squares to a scalar. The skew
+output of the metric term is therefore at most $C h m^2$;
+for the conformal reference it is zero. The cubic difference
+costs $C(z_c+r_T h y)/t$ by transposition and the bound
+$|\skw\bar Y_{CC}|\le C r_T h$. Thus
+\[
+ (z_c/h)'\le C\big[(z_c/h+r_T y)/t+
+                  m^2+m Z+A/h+\delta^2 t\big]
+\]
+in log time. The entry bound on $C$ and the integral estimates
+give $z_c/h\le C(\delta r_T+AT)$. On $[\rho T,v_0T]$
+the mixed-block error is $O(\varepsilon^2)=O(AT)$ by the
+same sign change. The two-dimensional skew equation has
+bounded derivatives on this compact interval and vanishes on
+symmetric data. The reference skew has size $O(r_T)$, so the
+error derivative is bounded by $C(z_c+r_T\varepsilon+AT)$.
+Integration gives \eqref{eq:last-cc}.
+\end{proof}
+
+\subsection{Following the last plane without matching recovery times}
+
+Fix a large constant $M$ and choose $v_0$ just below
+$\pi\kappa$ so that $1/(\kappa\sin(v_0/\kappa))=M$.
+Set $t_0=v_0T$. At this time the conformal block on $B$
+has radius $(M+o(1))/T$ and angle $O(1/M)$, whereas the
+block on $C$ multiplied by $t_0$ tends to $-I_2$. We group
+$B$ with $P$ into the leading $d-2$ directions, indexed by
+$a$, and keep $C$ alone, indexed by $c$. The new small
+block is written $Y/t$ with $Y$ now of size two.
+
+\begin{lemma}[Motion of the last plane]\label{lem:last-motion}
+Use horizontal frames on $c$ starting from the split at $t_0$.
+There is a time $t_1=t_0+O(T/M)$ when the leading block is
+within $O(1/M)+o(1)$ of identity in its paired singular frames.
+On the entire interval, writing $Q=U^\top V$ and
+$E=U^\top D V$ in the new frames, one has
+\begin{equation}\label{eq:last-motion}
+ |Q_{cc}-I|+|\skw E_{cc}|+|Q_{ca}|^2\le C_M AT,
+ \qquad |Y+I|=o(1).
+\end{equation}
+In particular there is no condition on the time between the
+two returns to order one.
+\end{lemma}
+\begin{proof}
+At $t_0$ use direct rotations of the four-dimensional frames
+to separate $B,C$. They cost $O_M(\varepsilon)$ by
+Lemma~\ref{lem:last-early} and the fixed gap after scaling.
+Thus $Q_{ca}$ starts at $O_M(\varepsilon)$. The change
+in the small diagonal block of the scaled predictor is
+$O_M(\varepsilon^2)$ by simultaneous sign reversal on $B$.
+Likewise $Q_{cc}-I$ starts at $O_M(AT)$: before splitting,
+$Q_{22}-I=O(A+\delta^2 T)$, and the two direct rotations
+change its compression by $O_M(\varepsilon^2)$.
+Inside the leading group we may use singular frames, independent
+of the choice of horizontal frames on $c$. Write $a_i$ for the
+leading singular values. While the split persists,
+\begin{equation}\label{eq:last-leading}
+  m_{d-2}\ge d-2-O(M^{-2})-o(1),\qquad
+  \|Q_{aa}-I\|_F+|Q_{ca}|\le C/M+o(1).
+\end{equation}
+The first estimate follows from the initial polar angles and
+Lemma~\ref{lem:partialalign}; the second follows by summing
+$|u_i-v_i|^2=2-2u_i^\top v_i$ over the leading pairs.
+Thus $E_{ii}\ge1-O(M^{-2})-o(1)$. The equations
+$\dot a_i=a_i^2(E_{ii}-a_i)$ keep the leading radii above
+$M/(2T)$ and bring all of them within $O(1/M)+o(1)$ of one
+in time at most $C T/M$ for an absolute $C$ and large $T$.
+Indeed below $1/2$ the inverse radii decrease at a fixed
+rate, and the remaining relaxation costs $O(\log M)$.
+The gap persists as long as $Y$ stays close to $-I$.
+
+\emph{The cost of unequal radii.}
+Put $W=Q_{ca}$, $V_0=Q_{ac}^\top$, and write their columns as
+$w_i,v_i$. Let
+\[
+ p_i=\frac{a_i}{2\log(ta_i)},\qquad
+ J=\sum_i p_i(|w_i|^2+|v_i|^2).
+\]
+The two cross velocities in physical time have columns
+\[
+ \Omega_{ci}=p_i(w_i+e_i),\qquad
+ \Xi_{ci}=p_i(v_i+\tilde e_i),\qquad
+ |e_i|+|\tilde e_i|
+ \le C\delta+\frac{C}{\log M}(|w_i|+|v_i|).
+\]
+This is \eqref{eq:rec-vel} for each leading scalar separately:
+the normalized leading entry is one, and no division by a gap
+inside the leading group occurs. With $A_0=Q_{aa}$,
+orthogonality and \eqref{eq:rec-frame} give
+\[
+ \tfrac12\partial_t|W|^2
+ =-\ip{W A_0^\top}{\Omega_{ca}}
+  -\ip{V_0 A_0}{\Xi_{ca}} .
+\]
+The internal frame velocities drop out of this identity. The
+weights $p_i$ may differ by large factors, so a bound on
+$\|A_0-I\|$ alone would not justify dropping $A_0$.
+With $H=A_0-I$ one has
+$2\sym H=-H^\top H-W^\top W$. Hence for a coordinate vector
+$e_i^0$, absorbing the small $\|H\|$ in \eqref{eq:last-leading},
+\[
+ |H e_i^0|+|H^\top e_i^0|
+ \le C\big(|(\skw E_{aa})e_i^0|+\delta+|W|\,|w_i|\big).
+\]
+Apply this bound column by column and use $|V_0|=|W|$.
+Young's inequality gives
+\begin{equation}\label{eq:last-mix}
+ \partial_t |W|^2+cJ
+ \le C\delta^2+C|W|^2\sum_i p_i|(\skw E_{aa})e_i^0|^2,
+\end{equation}
+using $\sum_i p_i\le C$ and absorbing $O(|W|^4 J)$.
+
+The final sum is bounded by $C\dot m_{d-2}$. Indeed each
+internal pair contributes a constant times
+$\Lmean(a_i,a_j)|(E_{ij}-E_{ji})|^2$ to this derivative,
+and $\Lmean(a_i,a_j)\ge c\max(p_i,p_j)$ by monotonicity
+and $a_i,a_j\ge1/t$. This applies also at persistent ties;
+the calculation uses only paired frames inside the leading
+group, and is valid almost everywhere. The coefficient therefore
+has bounded integral, independently of $T$. Gronwall in
+\eqref{eq:last-mix} gives
+\[
+ \sup |W|^2+\int J\,\dd t\le C_M(\varepsilon^2+\delta^2 T).
+\]
+Since $\dot Q_{cc}=-\Omega_{ca}Q_{ac}-Q_{ca}\Xi_{ca}^\top$,
+the same right hand side bounds the change in $Q_{cc}$.
+Moreover $|\skw E_{cc}|\le C(|Q_{cc}-I|+\delta|W|)$
+as in \eqref{eq:last-forcing}. Since $\delta^2 T+
+\varepsilon^2=O(AT)$, this proves the frame estimates in
+\eqref{eq:last-motion}.
+Finally $\partial_{\log t}Y=Y+\K_Y(E_{cc}-Y/t)$ keeps $Y$
+within $o(1)$ of $-I$, an equilibrium of the limiting field,
+on this bounded log-time interval. This closes the continuation
+and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:last-offset}]
+We first work on the sequence in \eqref{eq:last-scales}.
+At $t_1$ change to the midpoint chart of \eqref{eq:pair}.
+Its initial $w$ has size $O_M(\sqrt{AT})$, and
+the skew part of the small block changes in norm by only
+$O_M(AT)$. Indeed one may first rotate the right
+small frame by the polar correction of $Q_{cc}$, which
+costs $O_M(AT)$. The two small bases are then
+paired by the direct rotation between their subspaces:
+in the midpoint representation their overlap is positive
+symmetric. The remaining change is a common orthogonal
+change of basis, preserving the skew norm. The leading block
+is close to identity in the midpoint frames by
+\eqref{eq:last-leading} and the radius estimate.
+Choose $M$ large enough for strict entry in
+Lemma~\ref{lem:decays}. Failure implies loss of at least two
+directions, so this orbit is trapped.
+
+We need the quadratic rather than linear consequence of trapping.
+By \eqref{eq:pw} and Lemma~\ref{lem:decays}, in the new frame
+clock $u$ starting at $t_1$,
+\[
+ |w(u)|\le C(|w(0)|+\delta)\e^{-c u}.
+\]
+Integrate \eqref{eq:pz} backwards from infinity, dropping the
+favorable term and using $|b_{\rm mix}|\le C\delta$. This yields
+$|z(0)|\le C(|w(0)|+\delta)^2=O_M(AT)$.
+Returning to the horizontal frames and using
+\eqref{eq:last-motion}, the skew part of $Y$ is therefore
+$O_M(AT)$ also at $t_0$: its log-time derivative
+is bounded by $C(|\skw Y|+AT)$ by transposition.
+Undoing the split costs $O_M(\varepsilon^2)$.
+The conformal skew magnitude on $C$ is bounded below by
+$c r_T$ at $t_0$, by the scalar formula and its offset
+derivative in \eqref{eq:recovery-profile}, since $r=0$.
+By \eqref{eq:last-cc},
+\[
+                 c r_T\le C_M(AT+\delta r_T).
+\]
+Absorption gives $s_2\le C_M A$, contradicting
+\eqref{eq:last-contradiction}.
+
+\emph{Comparable fourth and sixth offsets.}
+Otherwise pass to a subsequence with $s_4\ge c b$ for some
+$c>0$. Take $S=K/b$ with $K$ large depending on $c$ and
+$A$ as in \eqref{eq:last-scales}. Now all but at most one
+conformal plane are close to identity at $S$. As in the
+value part of \eqref{eq:qtube}, Lemma~\ref{lem:last-weight}
+and the failure ceiling force the remaining plane to be near
+the negative pole and give strict entry with $q=2$. In
+particular $S\epsilon_C$ is small by \eqref{eq:scalar-diff}
+and the scalar monotonicity used there. The tilt at entry
+is $O(\delta S)$; the same backward estimate just proved
+gives scaled skew size $O(\delta^2 S^2)$ in midpoint frames.
+Changing from direct to midpoint frames costs at most this
+order in the skew norm, since the overlap of the two direct
+small frames differs from identity by $O(\delta^2 S^2)$.
+The single-plane version of \eqref{eq:last-entry} bounds
+the skew discrepancy from the conformal plane by
+$C(\delta S\epsilon_C+SA)$. Its proof needs only that the
+conformal offset stay small up to $S$, which holds here.
+By \eqref{eq:scalar-diff} the conformal skew magnitude is
+at least $c' S\epsilon_C$. Again $s_2\le C A$, a contradiction.
+This proves the deterministic implication.
+
+\emph{Haar volume.}
+For $0<w\le u\le v\le1$ the nested tube argument
+\eqref{eq:nested-tubes} gives
+\begin{equation}\label{eq:last-nested}
+            \Pr\{s_2\le w,\ s_4\le u,\ b\le v\}
+                     \le C w u^5 v^9 .
+\end{equation}
+For $v<1$ and $d\ge6$, choose a six-plane and the rotation on
+its complement at mesh $w$, costing $O(w^{15-\dim\SO(d)})$
+points. Inside the six-plane choose a four-plane at mesh
+$w/v$ and the remaining angle at mesh $w$, costing
+$O((v/w)^9)$ points: the rotation on the six-plane differs
+from $-I$ by $O(v)$, so moving its basis costs only $O(w)$.
+Inside the four-plane choose a two-plane at mesh $w/u$ and
+one angle at mesh $w$, costing $O((u/w)^5)$ points. Round
+the last angle to exact reversal. These compact parameter
+spaces have finite smooth frame charts, so multiplying by
+the measure of a radius-$O(w)$ ball gives the claim, even
+at nonunique splittings. For $v=1$ start instead with the
+four-plane, costing $O(w^{6-\dim\SO(d)})$ points including
+the complementary rotation. For $d<6$ only this case occurs.
+
+For $b<\delta^{47/100}$ the six-plane tube costs
+$O(\delta^{15\cdot47/100})$. For larger $b$ sum on dyadic
+shells $v/2<b\le v$. Here \eqref{eq:last-offset} applies
+since $\delta^{47/100}\gg\sqrt\delta\log(\e/\delta)$.
+If $v>C_0\delta^{2/5}$ with $C_0$ large, Theorem~\ref{thm:recovery}
+gives $s_4\le C\delta/v$ off a null set. By \eqref{eq:last-offset}
+and \eqref{eq:last-nested} that shell costs at most
+\[
+      C(\delta^2 v^{-2}\log^2(\e/v))(\delta/v)^5 v^9
+                 = C\delta^7 v^2\log^2(\e/v).
+\]
+On the remaining shells use $s_4\le\delta^{48/100}$ instead.
+Their total cost is bounded by
+\[
+ C\delta^{5\cdot48/100}
+ \sum_{v\le C_0\delta^{2/5}}
+      \delta^2v^7\log^2(\e/v)
+ =o(\delta^7).
+\]
+This proves the probability bound. At fixed positive spread
+the argument still leaves possible failures on a set of
+positive volume.
+\end{proof}
+
+\subsection{The quadratic displacement is sharp}
+
+The estimate on $s_2$ cannot be replaced by $o(\delta^2)$ even
+when the other plane stays close to the identity. We obtain
+the coefficient at the scalar spectrum directly. Taking a limit
+in \eqref{eq:crossed-cubic} would require uniformity as the gap
+between learned and lost singular values closes.
+
+\begin{proposition}[Displacement at a scalar spectrum]
+\label{prop:last-sharp}
+Let $J$ be the planar generator in Section~\ref{sec:crossed}.
+In dimension four take, in a common orthonormal basis,
+\[
+ D_\delta=\begin{pmatrix}I_2&\delta I_2\\
+                          \delta I_2&I_2\end{pmatrix},
+ \qquad X_0=R_{\theta,\phi}
+       =\diag(\exp(\theta J),-\exp(\phi J)).
+\]
+For all sufficiently small $\delta,\theta$ there is exactly
+one failing angle $\phi$ modulo $2\pi$. On the branch near zero,
+for $\delta\theta\ne0$,
+\[
+        \frac{\phi}{\delta^2\theta}\ \longrightarrow\ -c_*<0
+                        \qquad ((\delta,\theta)\to(0,0)).
+\]
+In particular there are fixed nonzero $\theta$ for which
+$s_2$ at failure is comparable to $\delta^2$ for all sufficiently
+small $\delta>0$. One may append any number of learned identity
+axes. The assertion concerns individual failures, not their
+Haar probability.
+\end{proposition}
+\begin{proof}
+Conjugation diagonalizes the positive target and preserves
+the angular offsets. At $\delta=\theta=0$ only $\phi=0$
+fails. Success is open, so all failures are close to zero by
+compactness. Existence follows from the full turn argument
+of Section~\ref{sec:switch}: otherwise the polar loop would
+contract. For uniqueness take a fixed late entry $t_*$ in
+the midpoint chart at the scalar reversal. The $\phi$
+derivative changes only $z$ and is nonzero there. By continuity
+and \eqref{eq:skewgraph} there is at most one failing angle
+in the resulting interval, as in the slice argument of
+Lemma~\ref{lem:last-tube}.
+
+\emph{Uniform bound on a failing orbit.}
+Use the midpoint coordinates of \eqref{eq:pair} at $t_*$.
+The entry tilt satisfies $|w|\le C|\delta|(|\theta|+|\phi|)$:
+it vanishes for block diagonal targets and also at zero angles
+by symmetry. Similarly $|a|\le C(|\theta|+|\phi|)$. These
+are fixed-time smooth estimates. By Lemma~\ref{lem:decays}
+and \eqref{eq:pw}, the first bound on $w$ persists with a
+factor $C\exp(-cu)$ in the frame clock from $t_*$. Integrating
+\eqref{eq:pz} backwards therefore gives
+\begin{equation}\label{eq:last-sharp-tail}
+         |z(t)|\le C\delta^2(|\theta|+|\phi|)\exp(-cu)
+                              \qquad(t\ge t_*).
+\end{equation}
+Here $z$ is the skew part of the small block multiplied by
+$t$. For each fixed $t$ one can equivalently measure it using
+the direct midpoint section near the scalar reversal. The
+norm is unchanged by a common rotation of the small frames.
+At $\phi=0$ it is divisible as an analytic germ by
+$\theta\delta^2$: it vanishes at $\theta=0$ by symmetry and
+at $\delta=0$ by block separation, and is even in $\delta$
+by conjugating with $\diag(-I_2,I_2)$. At $t_*$ the nonzero
+$\phi$ derivative and \eqref{eq:last-sharp-tail} thus imply
+$|\phi|\le C\delta^2|\theta|$.
+
+\emph{Computing the coefficient.}
+Pass to a subsequence on which $\phi/(\delta^2\theta)\to r$.
+Differentiate at $\theta=\phi=0$ in the two groups of
+coordinates $(1,3)$ and $(2,4)$ as in \eqref{eq:crossed-chain}.
+Both groups now have the same symmetric target with diagonal
+entries one and mixed entry $\delta$. Their moving positive
+and negative eigenvectors start on the coordinate axes.
+At $\delta=0$ their radii are $x=1$ and $s$ given by
+$\dot s=-s^2(1+s)$, $s(0)=1$. The mixed target entry in
+either moving basis has first coefficient one, since
+$\dot B=h(C-A)$ there with $B(0)=\delta$ and $C-A=0$
+at $\delta=0$. Thus the coefficients of $\delta$ in the
+two transfers of \eqref{eq:crossed-chain} are
+\[
+ P(t)=-\tfrac12\Lmean(1,s),\qquad
+ Q(t)=s\,\frac{\Lmean(1,s)-s}{1-s}.
+\]
+In particular $P<0<Q$ for $t>0$. With $m=\Lmean(1,s^2)$ let
+\[
+ u_1(0)=0,\qquad
+ \dot u_1=-\left(m+(1+s)^2\frac{m-s^2}{1-s^2}\right)u_1
+                         +P\e^{-t}.
+\]
+The diagonal coefficient is $[d_u]_0$ in \eqref{eq:crossed-chain}:
+use the pair linearization in Lemma~\ref{lem:finite} with
+$x=1$, $y=-s$ and skew variation $w=-v$, taking continuous
+values at $s=1$. Both mixed responses have this first coefficient
+and $u_1<0$ at positive times. The angular response of the
+negative block is $g(t)=\exp(-\int_0^t s^2\,\dd v)
+=(1+s(t))/2$, whereas the positive block response is
+$\e^{-t}$.
+
+At each fixed $t\ge t_*$, divide the unscaled missing skew
+coefficient by $\theta\delta^2$ and take the subsequential
+limit. With the sign convention of \eqref{eq:crossed-chain}
+this gives
+\begin{equation}\label{eq:last-sharp-sign}
+            g(t)\left(-r+\int_0^t
+                  2Q(v)u_1(v)/g(v)\,\dd v\right).
+\end{equation}
+Indeed the analytic divisibility above leaves only the
+$\phi$ derivative and the coefficient of $\theta\delta^2$.
+At zero angles the midpoint tilts vanish and the small block
+is symmetric. Differentiating the midpoint bases contributes
+no skew entry there: within-block rotations are common and
+the tilt terms are off diagonal. The desired derivative is
+therefore precisely the projected predictor derivative used
+in \eqref{eq:crossed-sign}, with the two mixed contributions
+equal. This calculation takes derivatives only at finite time.
+
+By \eqref{eq:last-sharp-tail}, the absolute value of
+\eqref{eq:last-sharp-sign} is bounded by $C\e^{-cu}/t$ for
+every $t\ge t_*$. Since $g\ge1/2$, the integral converges
+to $r$. Its integrand is strictly negative. This identifies
+the same strictly negative limit on every subsequence,
+as claimed.
+\end{proof}
+
+Integrating the two scalar equations for $s,u_1$ and the
+integral in \eqref{eq:last-sharp-sign} up to $t=120$ gives
+$c_*\simeq 0.13620$. Only the strict sign is needed in the proof.

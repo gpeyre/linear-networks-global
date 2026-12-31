@@ -1,0 +1,610 @@
+\section{A test using only common-plane variations}\label{sec:anchor}
+
+We return to a boundary losing indices $\{2,3\}$. In the first
+case of Theorem~\ref{thm:two-clocks} we used a difference tilt
+whose leading coefficient could vanish. Here we recover the
+relevant difference tilt \emph{backwards}, from the last exchange.
+This removes the tilt hypothesis from the symmetry test. It also
+gives information on rotation derivatives when the logarithmic
+shape on the reference trajectory is diagonal to leading order.
+
+Use $a,b,c,\nu_a,\nu$ as in Section~\ref{sec:two-clocks}.
+For the first exchange $b\to a$ use the frame with the first
+three values in Sections~\ref{sec:ray}--\ref{sec:fast} replaced
+by $(c,a,b)$, in that order. Thus $a,b$ form the turning plane
+and $c$ is the unchanged missing axis. In
+\eqref{eq:interaction-charges} let $\mathcal A$ be the minimal
+products of character $(1,0,0)$ and let $\mathcal M$ still
+denote those of the angle character $(1,1,0)$. In particular
+$x,y$ are entries of $\mathcal A$. Here $x$ tilts the active
+line towards $c$ and $y=K_{12}/L$. Use the common shrinking
+radius $r(u)$ of Theorem~\ref{thm:selection}.
+
+\begin{theorem}[A necessary rate on the common variables]
+\label{thm:anchor}
+In every dimension $d\ge4$, for almost every simple spectrum,
+consider a curve \eqref{eq:selection-curve} whose reference
+trajectory loses indices $\{2,3\}$. If the first exchange is $c\to a$, all
+Taylor orders of its angle products decay faster than every
+exponential in $u$. If the first exchange is $b\to a$, either
+the same conclusion holds for $\mathcal M$, or
+$c>a+2b$ and the following bound holds. Put
+\[
+ \lambda=b(c-b)/2,\qquad
+ K_*=\min\left\{\frac{c(c-b)}2,\frac{2\nu_a\lambda}{\lambda-\nu}\right\}.
+\]
+On a sufficiently small fixed complex disk,
+\begin{equation}\label{eq:anchor-bound}
+ \sup_{|\xi|\le c_0}|\mathcal A(u,r(u)\xi)|
+       \le C_\epsilon\e^{-(K_*-\epsilon)u}
+                 \qquad(\epsilon>0).
+\end{equation}
+In the latter alternative, for $f=x,y$ and
+$\sigma=a(b-a)/(2m)$ given by the first exchange,
+\begin{equation}\label{eq:anchor-jets}
+ \limsup_{u\to\infty}\frac1u\log|\partial_h^j f(u,0)|
+             \le -K_*+j\sigma\qquad (j\ge0).
+\end{equation}
+Since $K_*>2\nu_a$, the first two derivatives decay at least
+at rate $2a^2$, even for an exchange excited at order one.
+\end{theorem}
+
+For example, near $(a,b,c)=(1,2,6)$ the two terms in the
+minimum are close to $12$ and $\sigma\le a(b-a)/2$ is at
+most $1/2+o(1)$. Thus for generic spectra sufficiently close
+to this triple, the estimate forces decay through order
+$23$. No assertion at the resonant triple itself is needed.
+
+\begin{corollary}[A test on the rotation slice]\label{cor:anchor}
+At a boundary as in Theorem~\ref{thm:transport-wall} losing
+$\{2,3\}$, for almost every spectrum, at least one of the
+following holds at each point:
+\begin{enumerate}
+\item The fast symmetry \eqref{eq:successive-sym} holds for
+all rotation derivatives. If $F_H\ne0$ in
+Proposition~\ref{prop:two-extra}, it is a transposed conjugation
+with equal signs on the first three axes.
+\item $F_H=0$ and both $x,y$ and their first two rotation derivatives
+decay at least at rate $2a^2$ in $u$, in the sense of the upper
+bounds in \eqref{eq:anchor-jets}.
+\end{enumerate}
+Thus, in the absence of the fast symmetry, vanishing of the
+shape coefficient alone is insufficient: there is also a test
+on the response to perturbations transverse to the boundary.
+\end{corollary}
+
+\begin{proof}[Deduction of the corollary]
+There is an open cone of rays into the failing side by
+\eqref{eq:transport-factor}. As in the last paragraph of the
+proof of Theorem~\ref{thm:successive}, take a subcone with
+the same first exchange and order. If the directions with
+superexponentially small angle jets are not contained in any
+proper polynomial zero set, then at every fixed order one can
+select finitely many of them determining the homogeneous Taylor
+polynomial. This gives the fast symmetry by
+Lemma~\ref{lem:fast-jet} and the sign argument of
+Theorem~\ref{thm:fast-symmetry}. Its signs agree on the turning
+axes. A shape of rate zero forces equal signs on the two
+original missing axes, since opposite signs would make
+$K_{12}$ fast as well. This test is independent of which axis
+turns: at the reference split the two adapted frames differ,
+up to signs and permutation, by exponentially small mixed
+entries in $u$. The sign negating the angle must then use
+transposition.
+
+If instead the directions with superexponentially small
+angle jets lie in a proper polynomial zero set, there is an
+open subcone on which \eqref{eq:anchor-bound} holds. Use a
+determining set for linear and quadratic forms there in
+\eqref{eq:anchor-jets} and $2\nu_a-2\sigma\ge 2a^2$.
+The order-zero estimate implies $F_H=0$.
+\end{proof}
+
+\subsection{The exit determines the odd signal}
+
+The proof compares two measurements of the same residence
+time. At the second exit we first determine the ratio of
+the angle to the difference tilt, using the final collapse
+as a boundary condition. We then trace this tilt to the first
+exchange and compute the cost of exciting it. Finally we use
+the common plane to measure the residence time independently.
+The two measurements disagree for every common cost below
+$K_*$, except on a null set of spectra.
+
+A direct exchange, or $c<a+2b$, is
+covered by the single-ray proof of Theorem~\ref{thm:successive}.
+Assume henceforth that the angle products have a finite
+exponential rate on the first scale and that
+\[
+  \{2,3\}\longrightarrow\{1,3\}\longrightarrow\{1,2\},
+  \qquad \lambda=b(c-b)/2>\nu .
+\]
+Indeed if some Taylor order is not superexponentially small,
+Cauchy's estimate gives a finite record rate. Take the two-sided
+records $n$ and a small positive $\xi$ as in the proof of
+Theorem~\ref{thm:successive}. The normalized first column has
+nonzero pairing with \eqref{eq:successive-row}. A subsequence
+ending at $\{1,3\}$ would contradict
+Proposition~\ref{prop:successive-tail}, so only the displayed
+chain remains. Denote the normalization by $m_n$; along the
+records $\log m_n=-\rho n+o(n)$ for some finite $\rho$.
+Keep $\xi$ fixed below, allowing extraction of subsequences.
+
+As in Section~\ref{sec:two-clocks}, enter the middle box at a
+large fixed first translate $v_0$ and leave after $D_n\to\infty$
+units of $u$. Use a common-plane exit radius corresponding to
+$l=l_0$ on the second limiting arc, where $l=|\tan\theta|$
+in the second frame. We use the first frame throughout the wait.
+Write $M_{\rm in},M_{\rm out}$ for the norms of $\mathcal M$
+at entrance and exit.
+
+\begin{lemma}[Backward determination at the second arc]
+\label{lem:anchor-exit}
+For arbitrarily small $\epsilon>0$, by taking the box small
+and $v_0$ large, one has
+\begin{align}
+ M_{\rm in}&\asymp m_n,\qquad
+ |\mathcal M(v)|\le C M_{\rm out}
+            \e^{\epsilon(v_{\rm out}-v)}
+              \quad(v_{\rm in}\le v\le v_{\rm out}),\label{eq:anchor-back}\\
+ |\log(M_{\rm out}/M_{\rm in})|&\le C+\epsilon D_n .
+ \label{eq:anchor-center}
+\end{align}
+The limiting first column is bounded at its far end. Moreover,
+with the first frame still used for $w_2$,
+\begin{equation}\label{eq:anchor-out}
+ \lim_{l_0\downarrow0}\liminf_{n\to\infty}
+                    \frac{|w_{2,\rm out}|}{M_{\rm out}}=+\infty .
+\end{equation}
+The constant in the backwards estimate can be kept fixed
+as the exit radius decreases.
+\end{lemma}
+
+\begin{proof}
+At the middle split the first subgroup list has a center
+$\Phi$ and one growing row $X=xw_2$, of rate $\lambda-\nu$.
+Indeed in \eqref{eq:interaction-list} the only growing factor
+is $x$; its other possible partners have decay $r^2>\lambda$
+for $r>c$. All remaining rows except $\Phi$ decay. The
+first column cannot tend to zero by its nonzero pairing.
+As in the proof of \eqref{eq:two-clock-angle}, it therefore
+approaches a nonzero pure angle or aligns with the growing
+eigenline. This gives $M_{\rm in}\asymp m_n$ for fixed late
+$v_0$.
+
+Use the three spectral norms $U,C_0,S$ of that proof, now for
+$\mathcal M$. Throughout the wait
+$S\le\delta\max(U,C_0)$ for any prescribed small fixed
+$\delta>0$: at entrance this follows from the limiting column,
+and on the boundary the stable component contracts strictly
+faster than the larger of the other two. Thus
+$\max(U,C_0)$ has lower logarithmic derivative at least
+$-\epsilon$. This proves \eqref{eq:anchor-back} before
+deciding which of $U,C_0$ dominates. Also
+\begin{equation}\label{eq:anchor-read}
+             |\mathcal M|\asymp |\Phi|+|xw_2|.
+\end{equation}
+Indeed these two entries separate the center and growing
+eigenvectors: the center is the angle axis and the growing
+vector has nonzero $X$ coordinate by triangularity. Choose
+$\delta$ small enough to absorb the stable projection.
+The fast weight and norm equivalences are fixed before
+shrinking the radius.
+
+Translate to the exit, now at $v=0$, and divide by $M_{\rm out}$.
+On compact negative intervals the full products at $\{1,3\}$
+are bounded by $C\e^{-\epsilon v}$ by \eqref{eq:anchor-back}.
+The products in the \emph{second} arc chart are consequently
+bounded in the limit by
+\[
+        C\e^{-\epsilon v}/l(v)
+             \le C_{l_0}\e^{-(\lambda+\epsilon)v}\quad(v\le0).
+\]
+In fact the full norm is bounded by the first subgroup norm.
+Conversely a second subgroup product needs at most one factor
+of the second turning coordinate to have the full character,
+as in the parity argument after \eqref{eq:successive-row}.
+Here $l(v)\asymp_{l_0}\e^{\lambda v}$ on the negative half-line.
+These bounds give compactness on every fixed interval: fast
+products vanish by the divided fast convolution starting a
+little earlier, and the slow equations converge by
+Lemma~\ref{lem:interaction-lift}. Continue forwards on compact
+intervals by the same lemma.
+
+At the incoming end of this second arc every slow row except
+$W,\Phi$ has decay strictly larger than $\lambda$, by
+\eqref{eq:interaction-low} and \eqref{eq:fast-list} with the
+original ordering $a<b<c<r$. For example the $Y$ rate is
+$b(b+c)/2$ and the $T_r$ rate is $r(2r+a-c)/2$.
+These other rows form a closed subsystem, since neither
+singleton feeds them. A nonzero solution would grow backwards
+faster than the preceding bound for sufficiently small
+$\epsilon$, by strict contraction in a fixed equivalent norm
+on a negative tail. Therefore only $W,\Phi$ remain.
+In the first chart $xw_2$ becomes, up to sign,
+$lW/\sqrt{1+l^2}$ in this limit and the angle is unchanged
+up to sign. Indeed on the second arc the first missing basis
+vector transverse to $c,b$ is the axis $a$; resolving the
+tilt on this axis gives the stated formula. Off the arc the
+other terms in the frame change are bounded combinations of
+the other second products or have coefficients tending to
+zero, by the same parity factorization. The change of tilt
+basis uses only the common space, hence no angle term.
+By \eqref{eq:anchor-read} the limiting pair is nonzero.
+
+The angle tends to zero at the far end of this last arc.
+To see this apply Proposition~\ref{prop:successive-tail}
+starting at a fixed late translate on that arc: the final
+pair is already reached and the normalized full norm there
+is bounded. It follows that $W\ne0$, and the integration
+in \eqref{eq:two-center-out} gives
+\[
+ \left|\frac{\Phi(0)}{W(0)}\right|
+ = l_0^{\nu/\lambda}\sqrt{1+l_0^2}
+       \int_{l_0}^\infty\frac{l^{-\nu/\lambda}}{(1+l^2)^{3/2}}\,\dd l
+ \asymp l_0^{\nu/\lambda}.
+\]
+Thus $|X|/|\Phi|=O(l_0^{1-\nu/\lambda})$ at exit, in the
+translated limit. This proves \eqref{eq:anchor-out} by
+\eqref{eq:anchor-read}. It excludes $U\ge C_0$ at exit
+for small enough $\delta,l_0$, since the growing eigenvector
+has nonzero $X$ coordinate. The cone $U\ge C_0$ within the
+preceding stable bound is forward invariant. Consequently
+the first column cannot grow and $C_0$ dominates throughout.
+Integrating its logarithmic derivative proves
+\eqref{eq:anchor-center}.
+\end{proof}
+
+\subsection{Odd variables coupled to the turning plane}
+
+A norm of all odd products would include $p_ru_r$, which
+can live entirely on the unchanged missing axis and an extra
+axis. It need not generate a difference tilt in the turning
+plane. We separate out this possibility using the fact that
+the matrix flow preserves direct sums.
+
+Represent the charges \eqref{eq:interaction-charges} by a
+graph with vertices $0$ (the turning plane), $1$ (axis $c$)
+and one vertex for each $r>c$. An edge has the signs of its
+two endpoints and is odd if transposition negates its entry.
+Between $0,1$ are $x,y$ (even) and $W,\Phi$ (odd);
+$w_2$ is an odd loop at $0$. Between $0,r$ are $z_r,v_r$
+and between $1,r$ are $p_r,u_r$, even and odd respectively.
+Include the fast symmetric and skew edges of $P$ between
+active vertices. Use a vector $\mathcal B$ of the products
+along odd closed walks from $0$ avoiding vertex $1$, minimal
+under deletion of factors. Repetitions are allowed in this
+definition. A minimal walk never repeats a vertex with the
+same accumulated parity, so the list is finite. Its slow
+part is exactly
+\[
+                        w_2,\qquad F_r=z_rv_r\quad(r>c),
+\]
+since the remaining slow graph is a star with one odd loop.
+
+\begin{lemma}[Odd products based at the turning plane]
+\label{lem:anchor-loop}
+The combined list $(\mathcal M,\mathcal B)$ satisfies a
+system of the form \eqref{eq:interaction-lift}, with the
+$\mathcal M$ system autonomous in the product variables.
+When the normalized $\mathcal M$ vanishes, the limiting
+slow equations for $\mathcal B$ along the first arc are
+\begin{equation}\label{eq:anchor-system}
+ \begin{aligned}
+ F_r'&=(-r^2+d_\theta^2)F_r,\\
+ w_2'&=-\tfrac12(a+b)A w_2-Cd_\theta\sum_{r>c} F_r,
+ \end{aligned}
+\end{equation}
+where $g=b-a$, $A=a+g\sin^2\theta$, $C=a+b-A$ and
+$d_\theta=g\sin\theta\cos\theta$.
+Each incoming column in this system has nonzero coefficient
+in $\lim_{v\to\infty}\e^{\nu v}w_2(v)$ at generic spectra.
+\end{lemma}
+
+\begin{proof}
+Differentiate a walk product one edge at a time. In the
+derivative of an edge, every contributing monomial connects
+its endpoints and has the prescribed parity in their component.
+Here are details on the connectivity assertion. Separate
+the dependence on the charged entries by exact support:
+for each entry take evaluation at zero or the difference
+from this evaluation, and then separate even and odd parts.
+On a disconnected support the adapted frames, the matrix
+field and the coordinate changes respect the direct sum of
+the components. Indeed the frame rotations and the positive
+matrix functions act blockwise, and the line in the turning
+chart lies in the block of vertex $0$. An entry between
+different components has zero velocity. An entry within
+one component has velocity independent of all other blocks,
+so a difference in any of them gives zero. Within the
+component, sign conjugation prescribes the degrees modulo
+two and transposition prescribes the total odd parity.
+
+Extract one copy of each odd-power entry and two of each
+even-power entry in the support. The resulting connected
+multigraph has an Euler walk between the endpoints (a closed
+walk for a loop) of the required parity. Substituting it
+in the original walk thus gives an odd closed walk at $0$.
+If it avoids $1$ it contains a product of $\mathcal B$.
+Otherwise split it at a visit to $1$. One of the two parts
+is odd, so it contains a product of $\mathcal M$. In this
+last case extract only the requisite square-free product.
+In particular even if the walk uses the shape edge twice,
+only one factor $y$ can be required: a dependence vanishing
+at $K_{12}=0$ supplies it by the $O(1/L)$ derivative bound
+of Lemma~\ref{lem:interaction-lift}. No product in
+$\mathcal B$ needs that edge. The other divisions use only
+bounded fixed-order derivatives. This proves the claimed
+bounded factorization also on the compact real shape range.
+The same proof as for the product equation gives triangularity
+and strict divided damping of rows with fast factors:
+in the principal fast term a fast factor remains, and
+discarding any extra charged factor leaves a vanishing
+coefficient on the arc. For the homogeneous $\mathcal B$
+block one can simply set all edges incident to $1$ to zero
+before factoring, assigning terms visiting $1$ to $\mathcal M$.
+
+The surviving slow coefficients now follow from
+\eqref{eq:interaction-diag}, the calculation before
+\eqref{eq:interaction-y} and \eqref{eq:ray-xy}. In particular
+the coefficient of $F_r$ in $w_2'$ is $-Cd_\theta$.
+For the $w_2$ column the transmission assertion is immediate.
+For an $F_r$ column write $l=\tan\theta$ and let $H$ solve the
+homogeneous $w_2$ equation. The incoming solution for $w_2/H$
+is the primitive, with zero free constant at zero, of
+\[
+             -\frac{2C}{A(1+l^2)}\frac{F_r}{H}\,\dd l .
+\]
+This primitive has a meromorphic terminal value for $r^2>\nu$:
+at infinity the integral converges locally uniformly, and
+at zero subtract finitely many Taylor terms as in
+Lemma~\ref{lem:ray-powers}. To see that it is not identically
+zero put $\lambda_a=ag/2$ and normalize
+$F_r/H\sim l^{(\nu_a-r^2)/\lambda_a}$ at zero. The integrand,
+apart from $-2b/a$ and this leading power, is
+\[
+          1+\left(\frac{r^2}{a^2}-1-\frac{g}{b}\right)l^2
+               +O(l^4).
+\]
+Indeed $\dd\log(F_r/H)/\dd\log l
+=2(-r^2+d_\theta^2)/(gA)+(a+b)/g$.
+Use the pole at $r^2=\nu_a+3\lambda_a=2ab-a^2$.
+For $a<b<2a$ this is strictly above $\nu$ and the coefficient
+of $l^2$ equals $(2b-a)(b-a)/(ab)>0$. Thus the primitive
+has a nonzero residue within the domain of terminal convergence.
+The computation uses only $a,b,r$ and continues on the
+connected region $0<a<b$, $r^2>\nu$, so nonvanishing is
+generic also for $r>c>a+2b$. Finally $H\e^{\nu v}$ tends
+to a nonzero constant.
+\end{proof}
+
+\paragraph{Consequences over the wait.}
+Write $B_{\rm in},B_{\rm out}$ for the norms of $\mathcal B$.
+The slow decay rates in its homogeneous block at the middle
+split are $\nu,r^2$. For any small fixed $\epsilon>0$ the
+stable convolution estimate of Lemma~\ref{lem:successive-box}
+and \eqref{eq:anchor-back} give
+\begin{equation}\label{eq:anchor-convolution}
+ B_{\rm out}\le C_\epsilon\e^{-(\nu-\epsilon)D_n} B_{\rm in}
+                          +C_\epsilon M_{\rm out}.
+\end{equation}
+Indeed, use the shifted rate $\nu-\epsilon$ for the homogeneous
+propagator. On each unit interval a forcing of size $f$ in the
+slow rows and $Lf$ in the fast rows contributes at most
+$C_\epsilon\sup f$, by the divided fast damping. Sum backwards
+from the exit, using $\epsilon<\nu/3$. The constants can be
+fixed on a whole small box and are independent of the smaller
+exit radius. By \eqref{eq:anchor-out} take that radius so small
+that the last term is at most $|w_{2,\rm out}|/2$. Consequently
+\begin{equation}\label{eq:anchor-dominates}
+      B_{\rm in}/M_{\rm in}\ \ge\
+                 c_{\epsilon,l_0}\e^{(\nu-2\epsilon)D_n}
+                  \ \longrightarrow\ \infty .
+\end{equation}
+
+\paragraph{The incoming odd column.}
+Apply the finite Taylor argument of Lemma~\ref{lem:two-jets}
+to $(\mathcal M,\mathcal B)$ along the same records. We
+detail two points about this use of the lemma. A finite
+record rate replaces its lower bound at $h=0$. In fact if
+a sufficiently long finite weighted array never enters the
+slow cone, it decays faster than every exponential. The
+Taylor remainder estimate in that lemma with any prescribed
+cutoff $B>\rho$ then gives $O(\e^{-Bu})$ on the small disk:
+use $O(\e^{-Bs})$ for the array at time $s$ and take
+$(N+1)\sigma>B+C+2$. This contradicts the records.
+Equivalently one can start with a nonfast Taylor order
+of $\mathcal M$. The array therefore selects a finite
+rate, denoted by $\zeta$.
+
+Next, the $\mathcal M$ part is negligible in the joint
+normalization. Indeed its disk norm is $O(m_n)$, whereas the
+joint disk norm is at least a constant times $B_{\rm in}$
+by bounded forward propagation to $v_0$ and
+\eqref{eq:anchor-dominates}. Use a smaller disk if necessary,
+choosing $\xi$ in its interior; the record limit is nonzero
+on every such disk. Any normalized jet limit thus lies in the
+selected generalized eigenspace and in the invariant subspace
+$\mathcal M=0$. On that subspace the eigenvalues are simple
+at generic spectra, by \eqref{eq:anchor-system}, including
+the Taylor shifts. Hence the limit is an eigenvector there,
+even if the full array has a repeated eigenvalue. Its fixed
+translates are the same vector multiplied by $\e^{-\zeta v}$,
+by the limiting constant jet equation. The two-sided disk
+argument in Lemma~\ref{lem:two-jets} now gives one incoming
+column of \eqref{eq:anchor-system}, with
+\begin{equation}\label{eq:anchor-odd-cost}
+           \zeta=\nu_a+j\sigma\quad\text{or}\quad
+           \zeta=r^2+j\sigma,\qquad j\ge0 .
+\end{equation}
+In particular $\zeta\le\rho$. Denote the joint normalization
+by $b_n=\exp(-\zeta n+o(n))$.
+
+\paragraph{Reading the wait from the odd column.}
+By Lemma~\ref{lem:anchor-loop} at a sufficiently late fixed
+$v_0$ the limiting column is dominated by $w_2$, with
+$|w_{2,\rm in}|\asymp b_n$. This remains true if we move
+$v_0$ later after extraction. The cone of dominance persists
+up to the exit. To justify this in the forced system, at every
+time in the wait \eqref{eq:anchor-convolution} applies on
+the remaining interval with the same forcing bound. Thus
+$|\mathcal M(v)|/|\mathcal B(v)|$ is uniformly arbitrarily
+small by \eqref{eq:anchor-back} and \eqref{eq:anchor-out},
+taking the exit radius small. The other slow rates are
+strictly faster than $\nu$; include a large fixed multiple
+of the fast norm as in \eqref{eq:two-odd-wait}. At the cone
+boundary the strict gap absorbs the small forcing. Hence
+$\log|w_{2,\rm out}/w_{2,\rm in}|=(-\nu+O(\epsilon))D_n$.
+For fixed $l_0$, the exit calculation gives
+$|w_{2,\rm out}|\asymp M_{\rm out}$. By \eqref{eq:anchor-center},
+\begin{equation}\label{eq:anchor-time}
+  (\rho-\zeta)n=\nu D_n+O(\epsilon D_n)+o(n),
+   \qquad \frac{D_n}{n}\longrightarrow\frac{\rho-\zeta}{\nu}.
+\end{equation}
+As before the first estimate gives $D_n=O(n)$, and changing
+fixed entrance and exit radii costs only bounded time, so that
+$\epsilon$ can tend to zero.
+
+\subsection{Comparing with the common motion}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:anchor}]
+Suppose \eqref{eq:anchor-bound} fails. Apply the finite-array
+argument above to $\mathcal A$, with cutoff $K_*$. Its disk
+rate $\theta_0$ is nonnegative by boundedness and strictly
+below $K_*$. First we show that
+\begin{equation}\label{eq:anchor-budget}
+       \theta_0\le \frac{\lambda}{\nu}(\rho-\zeta),
+       \qquad \theta_0<\rho+\nu_a .
+\end{equation}
+Indeed $x$ is the only growing row of $\mathcal A$ at the
+middle split: it is already a singleton and no other factor
+grows. In a sufficiently small box the propagator has norm
+at most $C_\epsilon\exp((\lambda+\epsilon)D_n)$, by the
+triangular slow matrix and divided fast damping. At entrance
+the norm is at most $\exp(-\theta_0 n+o(n))$ by propagation
+over the fixed first translate. At exit $|x|$ tends to a
+positive number for each fixed radius. Now use
+\eqref{eq:anchor-time} and let $\epsilon$ decrease to zero.
+This proves the first inequality. Since $\zeta\ge\nu_a$,
+it gives $\rho+\nu_a\ge 2\nu_a+(\nu/\lambda)\theta_0$,
+strictly larger than $\theta_0$ by the second term in $K_*$.
+
+\paragraph{Only two possible incoming columns.}
+The first inequality in \eqref{eq:anchor-budget} used only
+an upper growth bound. To get equality we identify the
+incoming common perturbation. First, $x,y$ cannot occur in
+any other minimal product of their character. Any slow
+product of this character containing $W$ or $\Phi$ has a
+remaining odd factor. A product containing $w_2$ leaves
+the angle character on deleting $w_2$. In all three cases
+the product is bounded by the angle-product norm times an
+odd entry, up to a fixed factor. On the record disks the
+resulting bound is $\exp(-(\rho+\nu_a)n+o(n))$ by
+\eqref{eq:selection-odd-rate}--\eqref{eq:selection-frequencies}.
+By \eqref{eq:anchor-budget} and Cauchy's estimate, all these
+entries vanish in the normalized Taylor array, also at each
+fixed translate by the record bounds. This leaves an invariant
+restriction along the limiting jet solution: the span of its
+translates is invariant under the constant jet matrix.
+
+Every remaining nonsingleton slow product uses an extra
+axis $r>c$ at least twice. At the initial split the two
+cheapest distinct entries of that column are $p_r,z_r$,
+with sum of decay rates $r(2r-c-b)/2>c(c-b)/2$. All other
+factors have nonnegative rates. These rows therefore cannot
+contribute either: in the limiting weighted array they form,
+after setting the preceding vanishing rows to zero, a
+triangular subsystem with all decay rates larger than
+$\theta_0$. By degree it receives no input from $x,y$.
+So the selected generalized eigenvector is supported on
+the two singletons. As in the joint array argument, their
+restricted system has simple spectrum generically. Thus,
+for some integer $j\ge0$,
+\begin{equation}\label{eq:anchor-common}
+     \theta_0=j\sigma\qquad\text{or}\qquad
+     \theta_0=j\sigma-a(c-a)/2 .
+\end{equation}
+Both columns have a nonzero growing $x$ coefficient at the
+middle split. For the $x$ column this is the homogeneous
+equation \eqref{eq:ray-xy}. For the $y$ column, normalize
+$y=1$ along the first arc and put $l=\tan\theta$,
+$\ell=(a-c)/(b-a)$. Then
+\[
+  x(l)=\frac{l^{-\ell}}{\sqrt{1+l^2}}
+             \int_0^l\frac{z^\ell}{\sqrt{1+z^2}}\,\dd z .
+\]
+The primitive has zero free constant and a nonzero value at
+infinity for generic $\ell<0$, exactly as in case 1 of
+Section~\ref{sec:two-clocks}. Thus $x$ grows like
+$\e^{\lambda v}$ in both cases. In the middle box $x$ is
+the only growing coordinate of $\mathcal A$, since it
+already carries the required character, and the remaining
+factors have nonpositive growth. Its growing eigenline is
+the $x$ axis. The forward cone estimate used for
+\eqref{eq:two-balance} now gives, on the same records,
+\[
+           \theta_0 n=(\lambda+O(\epsilon))D_n+o(n).
+\]
+Here the exit norm is bounded away from zero at each fixed
+exit radius, since the second exchange turns $x$ itself.
+
+\paragraph{Positive common cost.}
+Comparing with \eqref{eq:anchor-time} forces
+\[
+                 \rho-\zeta=\frac{a+b}{c-b}\theta_0 .
+\]
+The left side is a quadratic polynomial with rational
+coefficients from a countable list, by \eqref{eq:anchor-odd-cost}
+and the two angular tables. For a positive cost in
+\eqref{eq:anchor-common}, the right side has a pole at $c=b$
+unless the second formula holds with $j=m$, in which case
+$\theta_0=a(b-c)/2<0$. These equalities exclude only a null
+set of spectra.
+
+\paragraph{Zero common cost.}
+Now $\rho=\zeta$ and the common column is $y$ at order zero.
+Let $s_n$ denote its normalization, so $s_n\to0$ and
+$\log s_n=o(n)$. We must compare the leading coefficients,
+since the preceding polynomial identity is now possible.
+From the two angular tables with values $(c,a,b)$, the only
+columns at the costs \eqref{eq:anchor-odd-cost} are
+\[
+ \begin{array}{c|c|c}
+  \text{odd column}&\text{angular cost}&\text{angular column}\\ \hline
+   w_2&\nu_a+j\sigma&Y=yw_2\\
+   F_r&r^2+j\sigma&U_r=yp_ru_r\ \text{or}\ V_r=yF_r .
+ \end{array}
+\]
+Indeed all other differences from these costs involve an
+uncancelled extra value or $c$, or would require
+$\nu_a/\sigma$ rational. In the second line $U_r$ is
+impossible: if its limiting entry is nonzero at a fixed
+translate, the identity
+\[
+       U_r F_r=y\,T_r\widetilde T_r
+\]
+gives $b_n\le C s_n m_n$, since the $F_r$ column is nonzero
+there. This contradicts \eqref{eq:anchor-dominates} and
+$b_n\asymp B_{\rm in}$. In the other two cases the actual
+products $Y$ or $V_r$ give $m_n\asymp s_n b_n$ at a fixed
+translate. After extraction, therefore, the angular entry
+$X/m_n$ tends on compact intervals to a nonzero constant
+times the product of the limiting $x/s_n$ and $w_2/b_n$
+profiles. The first has nonzero growing coefficient at
+rate $\lambda$ and the second nonzero decaying coefficient
+at rate $\nu$ by Lemma~\ref{lem:anchor-loop}. Their product
+is unbounded since $\lambda>\nu$. This contradicts
+Lemma~\ref{lem:anchor-exit}. This proves \eqref{eq:anchor-bound};
+Cauchy's estimate gives \eqref{eq:anchor-jets}.
+\end{proof}
+
+\paragraph{The next order.}
+For a boundary losing $\{2,3\}$, the only alternative to the
+fast symmetry now requires the common motion towards $c$ to
+be small on an entire shrinking disk, even if the difference
+tilt on the reference path is identically zero. The first
+unresolved costs include products of two odd variables:
+their contribution to the common velocity cannot be read
+from the homogeneous $x,y$ equations. Section~\ref{sec:log-transfer}
+uses a different weighting to exclude such high-order departures
+in the absence of the fast symmetry.

@@ -1,0 +1,180 @@
+\subsection{Closing the argument in dimension three with a small lower gap}
+
+\begin{proof}[Proof of Corollary~\ref{thm:three}]
+Take $\epsilon_K=\epsilon(3,K)$ from Theorem~\ref{thm:axis}.
+Each failure retains just one direction. If $\beta_3\le(1+\epsilon_K)\beta_1$,
+every failure satisfies the alignment ceiling \eqref{eq:axis-ceiling}
+and is a half-turn. The converse follows by symmetry.
+
+Otherwise $\beta_2<\beta_3$. Remove the set of all half-turns, which
+has Haar measure zero since it is parametrized by the projective plane.
+Its complement is connected: shrink the angle of any remaining rotation
+to zero. By Theorem~\ref{thm:axis}, on this complement the only possible
+failure retains $\beta_3$, with a unique limiting projector. Such
+failures form a relatively closed set by the strict finite-time test.
+By Lemma~\ref{lem:local} they are locally exactly a real analytic zero
+set. The identity succeeds. The open-and-closed argument of
+Theorem~\ref{thm:cap} therefore proves Haar-nullity on the entire
+complement, even for rotations outside \eqref{eq:cap}.
+Averaging over left rotations gives the target-law assertion.
+\end{proof}
+
+\paragraph{Higher odd dimensions.}
+The same argument can also exclude a rank-one limit retaining a
+singular value outside the small cluster, provided the alignment
+levels for higher ranks lie above it.
+
+\begin{corollary}[Excluding rank one]\label{cor:odd}
+Let $d\ge3$ be odd. Assume $\beta_d/\beta_1\le K$,
+$\beta_{d-1}\le(1+\epsilon(d,K))\beta_1$ and
+$\beta_d<\beta_1+\beta_2+\beta_3$.
+Then for Haar-almost every initial rotation the limiting predictor
+has rank at least three.
+\end{corollary}
+\begin{proof}
+Unless $\beta_d$ is also in the small cluster, it is simple. Outside
+the set $\{J_n:|n|=1\}$, Theorem~\ref{thm:axis} leaves only $\beta_d$
+as a possible rank-one survivor. The last assumption puts its limiting
+alignment strictly below every alignment retaining three or more
+directions. Its basin is therefore relatively closed (use the sublevel
+of $\sup_t m(t)$). The discarded values are strictly below the retained
+one, so Lemma~\ref{lem:local} applies. The removed projective space is
+null and its complement is connected: for $d=3$ this was just proved,
+and for $d\ge5$ it has codimension $(d-1)(d-2)/2\ge2$ and paths can
+be perturbed off it in local submanifold charts. Analyticity and success
+at the identity give the conclusion. If $\beta_d$ is also in the
+cluster, Theorem~\ref{thm:axis} already suffices.
+\end{proof}
+
+\input{coalescence}
+\input{quaternion}
+\input{large-gap}
+\input{log-gap}
+\input{moving}
+\input{slices}
+\input{uniform}
+
+\section{Beyond the alignment test}\label{sec:remaining}
+
+\subsection{The alignment threshold is not a barrier}
+
+The explicit test of Theorem~\ref{thm:cap} stops at the alignment of
+the second highest failure. Even there the two unstable equations are
+independent near the signed rotation, which lets us go strictly below
+that level. The improvement is nonquantitative but uniform on separated
+spectra, including targets of arbitrarily small norm.
+
+\begin{theorem}[A uniform extension across the second level]\label{thm:buffer}
+Let $d\ge3$, $M_0<\infty$ and $\gamma>0$. There is
+$\theta=\theta(d,M_0,\gamma)>0$ with the following property.
+Suppose
+\[
+  \beta_d\le M_0,\qquad
+  \min(\beta_1,\beta_2-\beta_1,\ldots,\beta_d-\beta_{d-1})
+       \ge\gamma\beta_d.
+\]
+Then for fixed singular values Haar-almost every relative rotation
+succeeds on the enlarged region
+\[
+ b_{\rm eff}(T)<\beta_1+\beta_3+\theta\beta_d.
+\]
+The same conclusion holds on this region for target laws with a density.
+\end{theorem}
+
+\begin{proof}
+Normalize $\beta_d=1$ by rescaling as in Section~\ref{sec:three}.
+Thus $D$ ranges over a compact set of simple spectra and the initial
+predictor is $kR$ with $k\ge 1/M_0$. Continue to use $m_*$ for the
+normalized threshold. The only split at $m_*$ loses directions $1,3$.
+Every lower failure level is separated from $m_*$ by at least $2\gamma$:
+any other lost pair except $\{1,2\}$ has a larger sum by at least
+$\gamma$, and losing four or more also costs at least that much.
+The region to consider is the connected open set
+$\mathcal V_\theta=\{F_D>m_*-2\theta\}$.
+For $\theta<\gamma$, by \eqref{eq:gain}, its only possible failures
+lose $\{1,2\}$ or $\{1,3\}$.
+
+We claim that for sufficiently small uniform $\theta$ the defining
+map for the latter split has rank two on the initial rotation slice at
+every such failure in $\mathcal V_\theta$. Otherwise take a sequence of
+rank-deficient examples with $\theta\downarrow0$. By \eqref{eq:gain-slack},
+\[
+ 0\le (c_0-1/4)\mathcal J(R)\le m_*-F_D(R)<2\theta .
+\]
+Pass to a subsequence so that $D,R$ have limits. The limiting rotation
+is critical for the limiting pairing and has alignment $m_*$. Since
+the limiting spectrum is simple, the proof of Lemma~\ref{lem:superlevel}
+identifies it with the diagonal rotation reversing coordinates $1,3$.
+
+Here are the uniformity details needed to apply Lemma~\ref{lem:signs}.
+For this signed rotation the diagonal trajectories enter the strict
+no-exit box of Lemma~\ref{lem:local} at one fixed late time $t_0$
+uniformly for the spectra under consideration and $k\ge1/M_0$.
+This follows from the scalar equations: the positive entries approach
+their targets uniformly and for a negative entry $-\sigma$,
+\[
+ 1/\sigma(t)=1/k+\beta_i t+\int_0^t\sigma(s)\,\dd s,\qquad
+ \sigma(t)\le(2t)^{-1/2}.
+\]
+All constants of the graph and no-exit arguments can be chosen uniformly
+near the limiting spectrum by the fixed gaps. In particular the
+derivatives of the graph at $t_0$ are bounded, by the holomorphic
+construction on a common smaller box.
+
+For bounded $k$, ordinary smooth dependence suffices. For $k\to\infty$
+the radial change of variables in the last part of the proof of
+Theorem~\ref{thm:axis} gives uniform first and second rotation derivatives
+at this same fixed time, and a uniform lower bound on the state variation
+induced by a unit rotation. Indeed the proof up to $\tau_1$ uses only
+$Y(0)=R$ and bounded $D$, and gives $\dd_R Q(\tau_1)=\dd_R Q(0)+O(\tau_1)$
+in every direction. Varying the polar factor by a fixed amount requires
+a comparable variation of $Y$ there. The remaining finite-time flow has
+uniformly bounded inverse differential. None of these estimates uses
+the parity of $d$ or the rank of the eventual limit.
+
+At the signed rotation the two columns in Lemma~\ref{lem:signs} are
+therefore bounded below uniformly and have independent coordinate
+directions, while the graph inputs have zero variation in these columns.
+At the rotations of the sequence, the entry points are close to the
+signed ones and the same columns differ by $o(1)$ in chart coordinates.
+Subtracting the graph changes them by only $o(1)$, by the bounded
+derivative and the vanishing input variation at the signed starts.
+The no-exit statement applies because these failures have ceiling $m_*$.
+This contradicts rank deficiency.
+
+The $\{1,3\}$ failures are relatively closed in $\mathcal V_\theta$
+by their ceiling. By the rank just proved they lie in countably many
+codimension-two patches, so their removal leaves a connected open set
+as in Proposition~\ref{prop:two}. On it only the highest failure level
+remains. The analytic argument of Theorem~\ref{thm:cap} concludes.
+\end{proof}
+
+\subsection{Where the alignment argument stops}
+
+\paragraph{One surviving direction.}
+In dimension three, Theorem~\ref{thm:middle} leaves a single
+possible outcome on an open set of failures: for
+$D=\diag(a,b,c)$ with $a<b<c$, only the $c$-axis survives.
+The boundary of such a set may instead retain the $b$-axis.
+The two corresponding equations at the boundary could share
+a hypersurface of zeros, so analyticity alone does not give
+the rank condition of Proposition~\ref{prop:two}.
+
+The difficulty can be seen in \eqref{eq:openingG}. The mode
+mixing the retained $b$-axis with the lost $c$-axis grows at
+rate $b(c-b)/2$ in $u$-time. At a fixed gap we cannot make
+this rate small enough to pass derivatives of every order
+as in Lemma~\ref{lem:jets}. Section~\ref{sec:ray} instead
+rescales the perturbation at the time the surviving axis
+changes. This excludes the transition for almost every
+spectrum and completes the proof in dimension three.
+
+\paragraph{Several missing directions.}
+Near a scalar spectrum, \eqref{eq:qtube} confines any open
+basin losing $q$ directions, up to a null set, to rotations
+with at least $q+2$ eigenvalues close to $-1$. A plane can
+therefore return before the loss of the remaining directions
+becomes apparent. Section~\ref{sec:recovery} treats the first
+such return and Section~\ref{sec:successive-tilts} follows
+several of them. The estimates do not exclude an open basin
+at every fixed spread in dimension $d\ge4$.

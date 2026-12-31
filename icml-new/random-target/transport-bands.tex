@@ -1,0 +1,222 @@
+\subsection{Two narrow spectral bands at arbitrary separation}
+\label{sec:transport-bands}
+
+The ratio test in Lemma~\ref{lem:transport-energy} does not
+distinguish a spectrum filling an interval from one concentrated
+near its endpoints. Here we allow an arbitrary ratio between
+two groups, each of arbitrary multiplicity. We use the linear
+energy \eqref{eq:transport-linear-energy}, but ask for positivity
+only after integration along a putative localized adjoint.
+
+\begin{theorem}[Transport for two spectral bands]\label{thm:transport-bands}
+Let $D$ have simple spectrum in $[m,M]$, $0<m\le M$, and let
+$q$ be the number of missing directions in
+\eqref{eq:transport-common}. Suppose the spectrum is contained in
+two disjoint closed intervals of length at most $w$, where
+\begin{equation}\label{eq:transport-width}
+           w\le\frac{m^2}{4096\,q M(1+\log(M/m))}.
+\end{equation}
+For every complete common orbit, the only polynomially bounded
+solution of \eqref{eq:transport-adjoint} for sufficiently small
+$|\alpha|$ is zero. In particular for $q=2$ the width bound is
+independent of the ambient dimension.
+\end{theorem}
+
+For example, one can take distinct singular values near $1$
+and near any $M>256$, with at least two values in each group.
+The earlier ratio and single-outlier tests can both fail.
+The width in \eqref{eq:transport-width} is conservative.
+It concerns the width of a group, with no lower bound on
+the spacings inside it. The allowed shift, in contrast, can
+depend on the smallest spacing.
+
+\begin{proof}
+It suffices to exclude a nonzero unshifted adjoint decaying
+at both ends. Indeed the frames converge exponentially by
+hyperbolicity on the Grassmannian, and for shifts smaller in
+absolute value than half the smallest absolute endpoint rate,
+multiplying a polynomially bounded shifted solution by
+$\e^{-\alpha v}$ gives such an adjoint, by the two tail
+splittings. Work henceforth at $\alpha=0$. All unmarked
+matrix norms in this proof are Frobenius norms.
+
+\emph{The adjoint in fixed coordinates.}
+Let $G=UU^\top$, $H=I-G$, $V=Z^\top$, and define
+\[
+       W=UVN^\top,\qquad S=[D,W],\qquad Q_D=\ip W S .
+\]
+This is the linear energy: in the moving frame $(U,N)$,
+$S$ has blocks $-Vb,\ AV-VC,\ 0,\ bV$ in row order.
+For any symmetric $D$ with blocks $A,b,C$, define an operator
+on upper block triangular matrices $Y$ in this frame by
+\[
+ \mathcal L_D^{\rm amb}(Y)=
+ \begin{pmatrix}
+  Y_{11}A&A Y_{12}+(Y_{11}+Y_{11}^\top)b^\top\\
+  0&bY_{12}+Y_{22}C
+ \end{pmatrix}.
+\]
+It is linear in $D$ for fixed frames. The frame and adjoint
+equations give the identities
+\begin{equation}\label{eq:bands-ambient}
+ 2W'=\mathcal L_D^{\rm amb}(S),\qquad
+ Q_D'=\ip S{\mathcal L_D^{\rm amb}(S)} .
+\end{equation}
+Indeed differentiating $U,N$ gives the diagonal blocks
+$-VbA,bAV$, and the upper right block is $2V'$ as in the
+derivation of \eqref{eq:transport-polynomial}. The commutator
+map $[D,\cdot]$ is self-adjoint. In particular
+$|W'|\le M|S|$, since the three uncoupled terms have joint
+operator norm at most $M$, and the other terms at most
+$2\|b\|_{\op}\le M$ by subtracting $(M+m)I/2$ from $D$.
+
+\emph{Exactly two values.}
+First freeze the frame, replace $D$ by a matrix $D_0$ with
+two eigenvalues $x<y$ in $[m,M]$, and put $S_0=[D_0,W]$.
+We claim that
+\begin{equation}\label{eq:bands-exact}
+ \ip{S_0}{\mathcal L_{D_0}^{\rm amb}(S_0)}
+                         \ge \tfrac m2 |S_0|^2 .
+\end{equation}
+Use $A,b,C$ just in this paragraph for the blocks of $D_0$.
+Put $g(z)=(z-x)(y-z)$. The quadratic equation of $D_0$ gives
+\[
+ b^\top b=g(A),\qquad bb^\top=g(C),\qquad
+                    Cb+bA=(x+y)b .
+\]
+Thus one may diagonalize $A,C$ and pair their interior
+eigenvalues by the singular vectors of $b$. Each coupled
+pair satisfies $a_l+c_l=x+y$ and
+$b_{ll}=\sqrt{g_l}$, $g_l=g(a_l)=g(c_l)$. Pad unpaired
+axes by fictitious complementary eigenvalues, with zero
+coupling and zero entries of $Z$ on added axes. This does
+not change either quadratic form.
+
+Write $z_{ij}=Z_{ij}$, $\Delta_{ij}=a_j-c_i=a_i-c_j$.
+In \eqref{eq:transport-linear-energy} the coefficient of
+$z_{ij}^2$ before the transposed term is
+\[
+ a_j\Delta_{ij}^2+a_i g_i+c_i g_j
+       +\Delta_{ij}(g_j-g_i)
+          =a_i\Delta_{ij}^2+a_i g_i+c_i g_j .
+\]
+The remaining sum is
+$-\sum_{ij}\Delta_{ij}\sqrt{g_i g_j}\,z_{ij}z_{ji}$.
+The absolute coefficients are symmetric in $i,j$ and
+\[
+ |\Delta_{ij}|\sqrt{g_i g_j}
+ \le\tfrac12(a_i\Delta_{ij}^2+c_i g_j),
+\]
+since $g_i=a_i c_i-xy$. Apply
+$2|z_{ij}z_{ji}|\le z_{ij}^2+z_{ji}^2$. The remaining lower
+bound is at least $m/2$ times
+$\sum_{ij}(\Delta_{ij}^2+g_i+g_j)z_{ij}^2=|S_0|^2$,
+as claimed.
+
+\emph{Separating the two commutators.}
+Return to the given $D$. Take $x$ to be the largest value in
+the lower group and $y$ the smallest in the upper group.
+If there is just one group, split it anywhere between two
+successive values. In its eigenbasis write
+\[
+ D=D_0+B,\quad D_0=xI\oplus yI,\qquad
+ S=S_0+S_1,\quad S_1=[B,W],\qquad \|B\|_{\op}\le w .
+\]
+In each entry the differences for $D_0$ and $B$ have the same
+weak sign. Consequently
+\begin{equation}\label{eq:bands-norm}
+ |S_0|,|S_1|\le |S|,\quad
+ \ip{S_0}{S_1D_0}\ge0,\quad
+ [D_0,S_1]=[B,S_0] .
+\end{equation}
+The split into spectral groups here is fixed; it need not agree
+with the moving split $G,H$. All three commutators have lower
+left block zero in the moving frame.
+
+We next prove the pointwise estimate, with $b=N^\top D U$,
+\begin{equation}\label{eq:bands-point}
+ Q_D'\ge (m/4-12w)|S|^2
+                 -8\|b\|_{\op}|S|\,|S_1| .
+\end{equation}
+The factor $\|b\|_{\op}$ is essential: it has finite squared
+integral even when a passage takes arbitrarily long.
+In ambient coordinates write
+\[
+  \mathcal L_D^{\rm amb}(Y)
+      =YD+G[D,Y]H+\mathcal R_D(Y),\qquad
+       |\mathcal R_D(Y)|\le 3\|b\|_{\op}|Y|.
+\]
+Indeed the error in moving coordinates is
+\[
+ \begin{pmatrix}
+  -Y_{12}b&(Y_{11}+Y_{11}^\top)b^\top-b^\top Y_{22}\\
+  -Y_{22}b&bY_{12}
+ \end{pmatrix},
+\]
+giving the bound by Cauchy--Schwarz. Compare the three terms
+of \eqref{eq:bands-ambient} with their values at $(D_0,S_0)$.
+\begin{enumerate}
+\item By \eqref{eq:bands-norm} the right multiplication
+term gains at least $m|S_1|^2-w|S|^2$.
+\item In the projected commutator, replacing $[D,S]$ by
+$[D_0,S_0]$ costs at most $4w|S|^2$ by
+\eqref{eq:bands-norm}. For the remaining cross term use
+\[
+ \ip{S_1}{G[D_0,S_0]H}
+             =\ip{[D_0,GS_1H]}{S_0}.
+\]
+The product rule, $\|[D_0,G]\|_{\op}=\|N^\top D_0U\|_{\op}
+\le\|b\|_{\op}+w$, and
+$|[D_0,S_1]|\le2w|S_0|$ bound its absolute value by
+$2\|b\|_{\op}|S|\,|S_1|+4w|S|^2$.
+\item Replacing $S$ by $S_0$ in both slots of the error
+pairing costs at most $6\|b\|_{\op}|S|\,|S_1|$.
+Then replacing $D$ by $D_0$ costs at most $3w|S|^2$ by
+linearity.
+\end{enumerate}
+Combining these estimates with \eqref{eq:bands-exact}
+and $|S|^2\le2(|S_0|^2+|S_1|^2)$ proves \eqref{eq:bands-point}.
+
+\emph{Integration over the passage.}
+Since $B$ is fixed, $|S_1'|\le 2w M|S|$. Integrate the
+derivative of $|S_1|^2$ from both ends, where it vanishes:
+\[
+ \|S_1\|_\infty^2\le\int_{\R}|S_1|\,|S_1'|\,\dd v
+                       \le 2wM\|S\|_2^2 .
+\]
+There is an exact budget for the coupling. Taking the trace
+after multiplication of the first equation in
+\eqref{eq:transport-monotone} by $A^{-1}$ gives
+$(\log\det A)'=|b|^2$. At each end the active and missing
+determinants multiply to $\det D$. Thus
+\begin{equation}\label{eq:transport-log-budget}
+ \int_\R |b|^2\,\dd v
+ =\log\frac{\det A(+\infty)}{\det A(-\infty)}
+ =\log\frac{\det C(-\infty)}{\det C(+\infty)}
+ \le q\log(M/m).
+\end{equation}
+This replaces a linear dependence on $M/m$ from the trace
+of $C$ by a logarithmic one.
+By Cauchy--Schwarz in \eqref{eq:bands-point},
+\[
+ 0=\int_{\R}Q_D'\,\dd v\ge
+ \left(\frac m4-12w-8\sqrt{2qwM\log(M/m)}\right)\|S\|_2^2 .
+\]
+The bracket exceeds $m/16$ under \eqref{eq:transport-width}.
+Thus $[D,W]=0$. Since $D$ is simple, $W$ is diagonal in its
+eigenbasis, and $W^2=0$ forces $W=0$. This proof never divides
+by a spacing within a group.
+\end{proof}
+
+\paragraph{Consequences in the original target space.}
+For two missing directions we can first restrict to $[r,j]$
+as in Lemma~\ref{lem:transport-common}. The test survives every
+further restriction: the allowed width only increases, and if
+one band disappears, the remaining band can be subdivided.
+Thus the theorem supplies a third alternative in
+\eqref{eq:transport-spectrum}. In particular, whenever the
+full spectrum passes the two-band test, the rank estimate in
+Corollary~\ref{cor:transport} holds through every change of pair.
+At a regular loss of a pair, almost every target in a full
+neighborhood is then learned. The argument does not assert
+that all losses of pairs are regular.

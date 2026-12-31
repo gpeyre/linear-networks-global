@@ -1,0 +1,387 @@
+\begin{lemma}[Coercivity throughout a change of subspace]
+\label{lem:transport-energy}
+A nonzero polynomially bounded solution in
+Lemma~\ref{lem:transport-common} requires
+$\beta_j^*>256\beta_r^*$. More generally, suppose that the
+spectrum of $D$ is simple, of ratio at most $256$, with
+smallest gap $\delta$. For any dimensions of the two spaces
+in~\eqref{eq:transport-common} there is a moving quadratic form
+$Q$ such that along~\eqref{eq:transport-adjoint},
+\begin{equation}\label{eq:transport-positive}
+ |Q|\le\tfrac43\|Z\|_F^2,\qquad
+ Q'-2\alpha Q\ge \nu\|Z\|_F^2,\qquad
+ \nu=\frac{\delta^2}{128\cdot 10^8}.
+\end{equation}
+The same form works for all shifts $\alpha$.
+\end{lemma}
+
+The two compressions $A,C$ can have a common eigenvalue in
+the middle of a switch. Thus $\|ZA-CZ\|_F$ alone need not see
+every adjoint direction. We will also control the displacement
+of the frames, through $bZ^\top$ and $Z^\top b$. Together
+the three terms form a commutator with the \emph{fixed} target.
+
+\begin{proof}
+For the pair assertion, the cut argument above first removes
+all components outside $[r,j]$. We prove the estimate on the
+remaining space, or directly on the full space for the general
+assertion. Normalize the largest eigenvalue to one, multiplying
+time by its square and dividing the shift by the same factor.
+This leaves~\eqref{eq:transport-positive} unchanged after
+returning to the original variables, since $\nu$ scales as a
+squared gap. In the moving frame write
+\[
+  I/256\preceq
+  \mathcal D=\begin{pmatrix}A&b^\top\\ b&C\end{pmatrix}
+  \preceq I,\qquad V=Z^\top .
+\]
+
+\paragraph{Choice of energy.}
+At a coordinate splitting the adjoint entry between eigenvalues
+$a$ of $A$ and $c$ of $C$ should have a weight of sign $a-c$.
+We choose the bounded weight $(a-c)/(a+3c/4)$ and extend it
+to moving frames by the linear system
+\begin{equation}\label{eq:transport-aux}
+ AY+\tfrac34 YC+b^\top X=V,\qquad
+ bY+CX+2XC+\tfrac32 CX^\top=0 .
+\end{equation}
+Here $Y$ has the shape of $V$ and $X$ that of $C$.
+The transpose term lets the symmetric and skew parts of $XC$
+carry different weights. Specifically, set
+\[
+ \Phi(Y,X)=
+ \ip{\binom YX}{\mathcal D\binom YX C}
+ +\tfrac34\|YC\|_F^2+2\|XC\|_F^2+\tfrac32\tr((XC)^2).
+\]
+Since $|\tr((XC)^2)|\le\|XC\|_F^2$, this form is positive
+definite. Equations~\eqref{eq:transport-aux}, multiplied on the
+right by $C$, are the stationarity conditions for maximizing
+$2\ip{V}{YC}-\Phi$. Thus the solution is unique and smooth,
+and the maximum equals $\Phi=\ip{V}{YC}$ at that solution.
+In particular $\tfrac34\|YC\|_F^2\le\ip{V}{YC}\le
+\tfrac43\|V\|_F^2$, the last inequality by Cauchy--Schwarz.
+Define
+\begin{equation}\label{eq:transport-energy}
+ P=V-\tfrac74 YC,\qquad Q=\ip{V}{P}.
+\end{equation}
+This proves the size bound in~\eqref{eq:transport-positive}
+and gives the stated scalar weight when $b=0$.
+
+\paragraph{Derivative.}
+Use the abbreviations
+\[
+ E=b^\top X,\quad G=b^\top X^\top,\quad F=XC,\quad
+ J=CX,\quad W=Yb .
+\]
+By~\eqref{eq:transport-common}--\eqref{eq:transport-jacobi},
+the twice-speed derivatives of the blocks and the unshifted
+adjoint are
+\[
+ \begin{aligned}
+ A_1&=A b^\top b+b^\top b A,& C_1&=-2bA b^\top,\qquad
+ b_1=CbA-bA^2,\\
+ V_1&=2(V'-\alpha V)=A^2 V-AVC-(Vb+b^\top V^\top)b^\top .
+ \end{aligned}
+\]
+Differentiate the maximum above holding its maximizers fixed:
+their derivatives cancel by stationarity. Using the first
+equation of~\eqref{eq:transport-aux} to collect the $C_1$ terms gives
+\begin{align}
+ Q'-2\alpha Q
+   &=\ip{P}{V_1}+\tfrac78\big(
+       \ip{Y}{A_1YC}+2\ip{X}{b_1YC}+\ip{X}{C_1XC}
+       \nonumber\\[-2pt]
+   &\hspace{47mm}
+       -\ip{AY}{YC_1}+\ip{J+4F+3F^\top}{XC_1}\big).
+ \label{eq:transport-polynomial}
+\end{align}
+The exact sum of squares below bounds this expression from below by
+\begin{equation}\label{eq:transport-five}
+ 10^{-8}\big(\|P\|_F^2+\|E\|_F^2+\|F\|_F^2+
+               \|J\|_F^2+\|YCb\|_F^2\big).
+\end{equation}
+
+\paragraph{Uniform gap.}
+Put $M=UVN^\top$. In the moving frame,
+\[
+ [D,M]\ \longleftrightarrow\
+ \begin{pmatrix}-Vb&AV-VC\\0&bV\end{pmatrix}.
+\]
+Writing $V=P+7YC/4$ in each block gives
+\[
+ \begin{aligned}
+ AV-VC&=AP-PC+\tfrac74(P-E)C,\\
+ bV&=bP-\tfrac74(J+2F+\tfrac32 F^\top)C,\qquad
+ Vb=Pb+\tfrac74 YCb .
+ \end{aligned}
+\]
+Since $0\preceq A,C\preceq I$, diagonalizing the two blocks
+gives $\|AP-PC\|_F\le\|P\|_F$. Also $\|b\|_{\op}\le1$.
+By Cauchy--Schwarz the squared commutator norm is bounded
+by $64$ times the sum of the five squares
+in~\eqref{eq:transport-five}: the three row bounds cost at most
+$(11/4)^2+(7/4)^2$, $1+(7/4)^2(1+(7/2)^2)$ and $1+(7/4)^2$.
+On the other hand $M^2=0$. In the eigenbasis of $D$,
+$\sum_i M_{ii}^2=-\sum_{i\ne j}M_{ij}M_{ji}\le
+\sum_{i\ne j}M_{ij}^2$. Hence
+\[
+ \|[D,M]\|_F^2\ge\delta^2\sum_{i\ne j}M_{ij}^2
+       \ge\tfrac12\delta^2\|V\|_F^2 .
+\]
+This proves~\eqref{eq:transport-positive}. For
+$|\alpha|\le3\nu/16$ we have $Q'\ge(\nu/2)\|Z\|_F^2$.
+A positive value would force exponential growth forwards,
+a negative one exponential growth backwards. Polynomial growth
+therefore implies $Q\equiv0$ and then $Z\equiv0$.
+As in Lemma~\ref{lem:transport-common}, we may decrease the
+allowed shifts simultaneously for all the finitely many intervals.
+\end{proof}
+
+The estimate also bounds the effect of forcing, independently
+of how long a switch takes. For every compactly supported smooth
+field $Z$ and the same shifts,
+\begin{equation}\label{eq:transport-forced}
+ \|Z\|_{L^2}\le\frac{16}{3\nu}
+        \|Z'+\mathcal L^*Z-\alpha Z\|_{L^2}.
+\end{equation}
+Indeed, with this residual denoted by $f$, the extra term in
+$Q'$ is $\partial_Z Q[f]$, of magnitude at most
+$(8/3)\|Z\|_F\|f\|_F$ by the quadratic form bound.
+Integrating the derivative and applying Cauchy--Schwarz gives
+the claim.
+
+\paragraph{Exact verification of~\eqref{eq:transport-five}.}
+For a symmetric coefficient matrix $B$ and a list $S$ of
+matrices of the same size put
+\[
+ [S]_B^{L,R}=\sum_{i,j}B_{ij}\ip{S_i}{L S_j R},
+ \qquad [S]_B=[S]_B^{I,I}.
+\]
+This is nonnegative for $B,L,R\succeq0$, by taking the Gram
+matrix of the $L^{1/2}S_iR^{1/2}$. Form the lists
+\[
+ \begin{aligned}
+ S&=(P,E,G,AP,PC,b^\top F,b^\top J,b^\top F^\top,b^\top J^\top,
+           AE,AG,Wb^\top,b^\top Y^\top b^\top),\\
+ H&=(F,J,bP,bE,bG,CF,CJ,FC),\\
+ K&=(W,Pb,Eb,Gb,WA,AW,YCb).
+ \end{aligned}
+\]
+Denote the symmetric and skew parts of each entry of the
+last two lists by subscripts $+$ and $-$. Write $[B]_{ij}$
+for the full block matrix with $B$ in block $(i,j)$ and zero
+elsewhere, in the layout of $\mathcal D$. Let $\mathcal V$
+consist of the six matrices
+\[
+ [P]_{12},\ [E]_{12},\ [G]_{12},\ [F]_{22},\ [J]_{22},\ [W]_{11},
+\]
+followed by their transposes in the same order. With
+$L=\mathcal D-I/256$ and $R=I-\mathcal D$, the right side
+of~\eqref{eq:transport-polynomial} equals
+\begin{equation}\label{eq:transport-sos}
+ \begin{aligned}
+ &[S]_{B_1}+[H_+]_{B_2}+[H_-]_{B_3}
+ +[K_+]_{B_4}+[K_-]_{B_5}\\
+ &\qquad+[\mathcal V]_{B_6}^{L,L}
+ +[\mathcal V]_{B_7}^{L,R}+[\mathcal V]_{B_8}^{LR,I}.
+ \end{aligned}
+\end{equation}
+Here $LR\succeq0$ since $L,R$ commute. The first five $B_i$
+dominate $10^{-8}I$ and the remaining three are positive definite.
+Retaining just $P,E$ from $S$, $F,J$ from $H$ and $YCb$ from $K$
+gives~\eqref{eq:transport-five}, since symmetric and skew parts
+are orthogonal.
+
+The first integer below is a common denominator; the eight groups
+give the lower triangles in row order, of sizes $13,8,8,7,7,12,12,12$.
+The accompanying \texttt{python3 transport\_certificate.py} reads
+the table directly. It checks the bounds by positive rational
+Schur pivots, subtracting $10^{-8}I$ from the first five matrices
+before elimination. To check the identity, expand both expressions
+as traces of words. Up to cyclic rotation and transposition,
+replace each $bY$ by $-CX-2XC-\tfrac32 CX^\top$ using
+\eqref{eq:transport-aux}. This terminates since each replacement
+removes one $Y$. Collecting the remaining traces up to rotation
+and transposition gives zero difference. No identities particular
+to a fixed block size enter the check.
+\begin{scriptsize}
+\begin{verbatim}
+262144000000000 8228015396 -1532340708 1252993920 228565364 -1361169832 14506758704 -693409217024
+33432378368 674353836032 264197196218368 32253570048 10476410112 -18662131200 -3368532312064
+572342665216 171434049536 -173467150592 -579797474816 -284890052755456 -4052040482816 526697896148992
+251320320 -59863040 69376000 -2970091520 1784545280 -30870274048 107216896 -925048827904 -16424081408
+703664749568 232940385599488 -6736521592832 -77917888249856 -17101225984 379950573289472 790939303936
+148569325568 -276624617984 -19357330702336 9811862355968 -164158784929792 40377516032 -118027080040448
+340369201168384 4303093760 -1089446400 1467112448 -41281388544 16578510848 -335228502016 210763776
+-242413469696 490105339904 3254255616 7077888 879493120 -22238107648 -150202744832 -79878946816
+1187466706944 -386662400 1352051982336 -2494947917824 -3358588928 1389892468736 -23246580736 -6424100864
+5539627008 -670708269056 -486002130944 6738333925376 -1602486272 2049813512192 -7174939213824
+-16852844544 96991969280 1407454543872 784623730688 141437173760 -255111200768 -19728921264128
+9510038798336 -160190243799040 39498285056 -116617334489088 335575815553024 484371333120 -1921641349120
+-6866201214976 331708921282560
+
+382780607709 1042725190 114450464 755025838080 9758310400 3364735942656 -16666066944 -358350848
+-75484102656 4010016768 -140029198336 -276037632 -527330050048 1396703232 1383968800768 -16146644908672
+-192346614272 -66397910859776 1458380734464 12060468445184 1400963780313088 -387399680 -102511616
+-7077888000 283377664 68681728 143623159808 106692608 -20167640870912 -238661926912 -82706387435520
+1815230283776 15318612180992 1754304670990336 180030275584 2198224579592192
+
+15634949243 -1170723234 199229440 -54716006400 8002732032 741656494080 -483131392 -178520064 -7078674432
+2498494464 -17167810560 4354211840 226924560384 -8113881088 1395816136704 4024056769664 -465652154368
+-32621307363328 53909127168 -12621093797888 2182597230723072 13369344 -66846720 1137704960 138149888
+-842006528 -125755031552 107741184 -5000584232960 572994617344 39835577352192 -56016502784
+15413327429632 -2696585844359168 156045672448 3332945260314624
+
+3631271464 -249543262208 196228853006336 -43462164480 -8752206708736 135957347827712 -43462164480
+-8752206708736 -93723797225472 135957347827712 -5059107840 -452172972032 174924234752 174924234752
+1452859195392 -91379509248 -19237808373760 41152827359232 41152827359232 -634363576320 82313613148160
+114769788928 5350426673152 -43781674500096 -43781674500096 -6251610112 -86903121772544 93574696796160
+
+10494935040 -92048195584 131745334427648 -15559819264 -18802381160448 138587251146752 15559819264
+18802381160448 97271690559488 138587251146752 -20325072896 -9972219904 422008848384 -422008848384
+1362049892352 -51135381504 -39409866768384 40033915502592 -40033915502592 84389396480 79574802366464
+25392316416 45712350117888 -38365417439232 38365417439232 516110680064 -76699322548224 74937354682368
+
+101892871421952 -603461517312 225426276352 67760564994048 -310999252992 232202876485632 -324809764372480
+3476443103232 59269068357632 1917172482572288 811507908608 -9478340608 222607704064 -3213537312768
+10945298432 -111346198773760 -122355449856 -122815015813120 261476761206784 -760531386368
+229732001251328 -35017754148864 -323667623936 -112121800294400 -166282864885760 -117922594816
+67866087915520 101728421937152 -324554457088 20030947328 -437589377024 3166211407872 -2593390592
+-288997769216 -602117505024 225419460608 -112240241934336 -436491517952 -122325325316096 266299585069056
+-772896456704 230172602662912 67744957726720 -310199713792 232280150245376 -166791696089088
+3166597808128 265748839399424 1733008248274944 -2093682524160 55930149928960 -324109087801344
+3473455448064 59699737657344 1915761337565184 -117727035392 -2586836992 -771751411712 -2089754820608
+-244318208 226073509888 809971482624 -9467330560 222318559232 -3207589003264 10931142656 67882143449088
+-289790492672 230096734781440 55503681748992 226364489728 -123268679073792 -111229723213824
+-123440463872 -122815431835648 260933037326336 -759404691456 229657514868736
+
+120388845568 -709623808 219938816 5305008128 -1130102784 461522075648 -84836614144 -1518862336
+796127395840 14943093260288 91750400 1310720 -76283904 -1775763456 7077888 -471597056 -52953088
+26292781056 163100491776 -22282240 191225921536 2661810176 56098816 -9164554240 482968600576 -42729472
+58244988928 155839889408 -7389577216 -24641536 919339008 -276549337088 6291456 -52469432320 -74879336448
+115994263552 -2285109248 76808192 11812208640 290336538624 -33816576 209618206720 113152098304
+-69466324992 516922015744 108934463488 -1939341312 1087207636992 19421357932544 -1619787776 214534455296
+640251592704 -381613506560 378357678080 25818228064256 -11699486720 77856768 -41406955520 -190637408256
+-15466496 8883535872 23553376256 10596909056 24060624896 -281583288320 35865493504 -948961280 146538496
+-68169760768 -373773828096 42205184 -181539176448 -117411414016 118542827520 -198142590976 -497053073408
+-10677911552 406175088640
+
+2053196218368 -41281388544 3254255616 -150202744832 -3358588928 1389892468736 -1237745664000 -6841434112
+1378724872192 10643552862208 -2970091520 210763776 -386662400 -14924906496 107216896 0 0 0 0 0
+1597789175808 0 0 0 0 0 534527868928 572342665216 0 0 0 0 0 -279219273728 -280118165504 203059101696 0 0
+0 0 0 1909580890112 619576819712 -276931018752 3159780491264 958677123072 -27651735552 1545172418560
+9898090823680 -10488905728 0 0 0 0 13005476331520 -40998273024 465829888 -22096379904 -50020220928
+-14417920 0 0 0 0 -132991942656 4256694272 0 0 0 0 0 -609317027840 -486002130944 402670485504
+-431738322944 0 0 1407454543872
+\end{verbatim}
+\end{scriptsize}
+
+The next reduction remains useful for computing the energy.
+Section~\ref{sec:transport-counter} shows why its unrestricted
+sign is too strong and Section~\ref{sec:transport-cone} adds
+the constraints imposed at a change of sign.
+
+\begin{proposition}[A fixed-size test for unrestricted transport]
+\label{prop:transport-compression}
+Let $\mathcal E$ denote the polynomial on the right of
+\eqref{eq:transport-polynomial}, with $V$ defined by the
+first equation of~\eqref{eq:transport-aux}. A nonzero
+polynomially bounded common adjoint for a change of pair,
+at sufficiently small positive shift, requires a point with
+$\mathcal E<0$ in the following compact set:
+\begin{equation}\label{eq:transport-test}
+ \begin{gathered}
+ A\in\R^{6\times6},\quad C\in\R^{2\times2},\quad
+ \mathcal D\succeq0,\quad\tr\mathcal D=1,\quad
+ \operatorname{rank}\mathcal D\le6,\\
+ Y\in\R^{6\times2},\quad X\in\R^{2\times2},\quad
+ \|Y\|_F^2+\|X\|_F^2=1,\qquad
+ bY+CX+2XC+\tfrac32 CX^\top=0 .
+ \end{gathered}
+\end{equation}
+One may even require $C$ diagonal and positive definite,
+dropping compactness. Thus nonnegativity in this one size would
+prove Theorem~\ref{thm:transport} in every dimension without
+assuming~\eqref{eq:transport-list}.
+\end{proposition}
+
+\begin{proof}
+\emph{Why a sign suffices.}
+Suppose $\mathcal E\ge0$ all along a complete orbit.
+Then $\e^{-2\alpha v}Q(v)$ is nondecreasing and has limit zero
+at $+\infty$ by polynomial growth, so $Q\le0$. Near the
+negative end we have a strict estimate independent of the
+spectral ratio. Indeed at the limiting split $b=0$ and
+\[
+  \mathcal E=\sum_{l,k}
+   \frac{a_l(a_l-c_k)^2}{a_l+3c_k/4}\,|V_{lk}|^2
+\]
+in eigenbases of $A,C$. The two spectra are disjoint.
+Compactness and smooth dependence in~\eqref{eq:transport-aux}
+give $\mathcal E\ge c\|V\|_F^2$ on the negative tail, with
+$c>0$ chosen over the finitely many splittings of the fixed
+spectrum. Taking $\alpha$ sufficiently small gives
+$Q'\ge(c/2)\|V\|_F^2$ there. As before polynomial growth
+backwards forces $Q=0$ and then $V=0$ on this tail. Hence a
+nonzero solution would give a strictly negative value at some time.
+
+\emph{Dependence on the active block.}
+Freeze $b,C,X,Y,V$ at this time. The only constraint on $A$
+besides positivity of the block matrix is its prescribed action
+on $Y$ in~\eqref{eq:transport-aux}. Put
+\[
+  B=\binom YX^{\!\top}\mathcal D\binom YX .
+\]
+This positive semidefinite matrix is fixed as well. The dependence on $A$ is
+\begin{equation}\label{eq:transport-completion}
+  \mathcal E =
+  \|AV-\tfrac{11}{8}VC\|_F^2+
+       \tfrac74\tr(B b A b^\top)+\mathrm{const}.
+\end{equation}
+For clarity, let $H=H^\top$ with $HY=0$.
+In the derivative along $A+\tau H$, the $A_1$ term vanishes
+and the $b_1$ term contributes $-\tfrac74\ip{X}{bH(AY)C}$.
+Substituting $AY=V-\tfrac34 YC-b^\top X$ cancels the
+$\ip{X}{C_1XC}$ contribution and leaves
+$-\tfrac74\ip{b^\top XC}{HV}$. Together with the $V_1$ term
+this gives
+$\ip{2AV-\tfrac{11}{4}VC}{HV}$, using $HY=0$.
+The remaining $C_1$ terms give the derivative of the trace in
+\eqref{eq:transport-completion}, since the lower equation of
+\eqref{eq:transport-aux} gives
+\[
+ B=Y^\top AY-\sym\big[X^\top(J+4F+3F^\top)\big].
+\]
+This proves the formula. In particular minimization over the
+admissible completions of $A$ is convex.
+
+\emph{Dimension and rank.}
+Write $q$ for the number of missing directions. Compress the
+active space to $\mathcal S=\operatorname{range}[Y,V,b^\top]$,
+of dimension at most $3q$. The constraint is unchanged since
+$AY\in\mathcal S$. If $\Pi$ projects onto $\mathcal S$, replacing
+$A$ by $\Pi A\Pi$ reduces~\eqref{eq:transport-completion}
+by exactly $\|(I-\Pi)AV\|_F^2$; the trace term stays fixed.
+Delete the unused rows and columns. Next let $\mathcal R$ be the
+span of the missing space and the active columns of $Y,V$,
+and let $\Pi_0$ project onto $\mathcal D^{1/2}\mathcal R$.
+Replace the compressed matrix by
+\[
+       \mathcal D_0=\mathcal D^{1/2}\Pi_0\mathcal D^{1/2}
+                \preceq\mathcal D .
+\]
+This preserves its action on $\mathcal R$, hence $b,C,AY,AV$.
+In~\eqref{eq:transport-completion} the square stays fixed and the
+trace can only decrease. Now $\operatorname{rank}\mathcal D_0
+\le3q$. All these steps preserve strict negativity.
+
+For $q=2$ pad the active block with zeros up to size six.
+Diagonalize the unchanged $C$ by an orthogonal change of missing
+basis. Finally $\mathcal E$ has degree four in the blocks of
+$\mathcal D$ and degree two in $(Y,X)$, so the two normalizations
+preserve its sign. This gives~\eqref{eq:transport-test}.
+\end{proof}
+
+The test concerns a pointwise inequality. A negative value would
+rule out this proof of monotonicity, but would by itself give
+neither a localized adjoint nor a failing open set of targets.

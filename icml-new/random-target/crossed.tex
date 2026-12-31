@@ -1,0 +1,504 @@
+\section{How the failure surface crosses a prescribed reversal}
+\label{sec:crossed}
+
+For a scalar target spectrum a rotation fails exactly when it has
+eigenvalue $-1$ (Section~\ref{sec:polar}). A similar description for
+general spectra would settle the conjecture immediately. We show that
+both implications break down as soon as two surviving axes can
+interact with the two missing ones. The calculation also gives a
+convergence result for a singular distribution of targets for which
+the ambient almost-everywhere theorem gives no information.
+
+Throughout this section $d\ge4$ and $\beta_2<\beta_3$. Write
+$H_0$ for the bottom two-plane, $R_0=I-2\Pi_{H_0}$ for its
+reversal, and
+\[
+ \mathcal B=\{R\in\SO(d):F_D(R)>\tr D-2(\beta_1+\beta_3)\}
+\]
+for the region in Theorem~\ref{thm:cap}. A rotation in $\mathcal B$
+can lose only $H_0$.
+
+\begin{theorem}[A prescribed eigenvalue $-1$]\label{thm:crossed}
+For each such spectrum the following hold.
+\begin{enumerate}
+\item Arbitrarily close to $R_0$ there are failures without
+eigenvalue $-1$ and successes with eigenvalue $-1$. The smooth
+hypersurface of failures and the hypersurface of rotations with
+eigenvalue $-1$ intersect transversely at points arbitrarily close
+to $R_0$. For a simple spectrum all these examples can be chosen
+so that $T=R^\top D$ has no proper nonzero orthogonal reducing
+subspace.
+\item Draw a two-plane $H$ and a rotation $Q$ of $H^\perp$
+with a joint density relative to invariant volume on the planes
+and Haar measure in the fibers. Put $R=(-I)_H\oplus Q$. Almost
+surely, if $R\in\mathcal B$ then training succeeds.
+\item Fix any skew matrix $K_0$ of size $d-2$ with
+$\|K_0\|_{\op}=1$. Set $Q=\exp(\alpha K_0)$ and draw $R$
+uniformly on the conjugacy class of $\diag(Q,-I_2)$ in
+$\SO(d)$. The same almost-sure implication holds for all
+but finitely many $\alpha\in(0,\pi]$. In particular it holds
+for all sufficiently small positive $\alpha$, when the class
+meets $\mathcal B$ in a set of positive probability.
+\end{enumerate}
+\end{theorem}
+
+At $Q=I$ every start in the last assertion fails by symmetry.
+For nontrivial $Q$ close to $I$, it is the position of its rotation
+planes relative to the singular axes that matters. We compute the
+first term that detects this dependence.
+
+\subsection{The first nonzero interaction}
+
+Order the surviving axes first and the missing axes last. Use
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+$K^\top=-K$ on $H_0^\perp$, and the coordinates
+\[
+ S(Y)=\exp\begin{pmatrix}0&Y\\-Y^\top&0\end{pmatrix},
+ \qquad
+ R(Y,K,\phi)=S(Y)\diag(\e^K,-\e^{\phi J})S(Y)^\top ,
+ \qquad Y\in\R^{(d-2)\times2}.
+\]
+Locally the plane near eigenvalue $-1$ determines $Y$ uniquely.
+Here eigenvalue $-1$ occurs precisely for $\phi=0$. By
+Proposition~\ref{prop:block-response} and Lemma~\ref{lem:local}
+the failures near $R_0$ are exactly
+\begin{equation}\label{eq:crossed-graph}
+                      \phi=f(Y,K)
+\end{equation}
+for a real analytic function: the unique unstable coordinate is
+the missing angle, and its derivative in $\phi$ is nonzero.
+Block separation gives $f(0,K)=0$, and symmetry gives $f(Y,0)=0$.
+Conjugation by $\diag(I,-I_2)$ and transposition give
+$f(-Y,K)=f(Y,K)$ and $f(Y,-K)=-f(Y,K)$, respectively.
+
+Fix two distinct surviving axes $i,j$ and put
+$Y_{i1}=Y_{j2}=\delta$, all other entries zero, writing this
+matrix as $\delta Y_{ij}$. Let $J_{ij}$ act by $J$ in the ordered
+plane $(i,j)$ and by zero on the other axes.
+
+\begin{lemma}[Strict cubic interaction]\label{lem:crossed-cubic}
+For every such pair there is a constant $c_{ij}>0$ such that
+\begin{equation}\label{eq:crossed-cubic}
+ f(\delta Y_{ij},\theta J_{ij})=
+ -\delta^2\theta\big(c_{ij}+O(\delta^2+\theta^2)\big).
+\end{equation}
+In particular the coefficient does not require any genericity
+assumption on the spectrum within the two groups.
+\end{lemma}
+
+\begin{proof}
+We use two independent planar solutions at $\theta=\phi=0$.
+An angular perturbation in the surviving plane affects the
+missing angle by two successive changes of coordinate, one in
+each planar solution. Only the signs of those two transfers
+are needed.
+
+\paragraph{The moving bases.}
+Conjugate by $S(\delta Y_{ij})$ to fix the starting axes, so the
+target becomes $S^\top D S$. Ignore the unused coordinates and
+group each surviving axis with the missing axis tilted towards it.
+In either group the initial predictor is $\diag(1,-1)$, and
+the target has off-diagonal entry
+$(a-c)\sin\delta\cos\delta$, where $a>c$ are the surviving and
+missing target values of that group. By symmetry and inertia
+there is an oriented moving eigenbasis $F$ starting at $I$ with
+\[
+ F^\top X F=\diag(x,-s),\quad
+ F^\top (S^\top D S) F=\begin{pmatrix}A&B\\B&C\end{pmatrix},
+ \qquad x,s>0 ,
+\]
+where the displayed matrices denote the corresponding planar
+blocks. Equation~\eqref{eq:flow} gives
+\begin{align*}
+ \dot x&=x^2(A-x), &\dot s&=-s^2(C+s),\\
+ F^\top\dot F&=hJ, &h&=\frac{B\Lmean(x^2,s^2)}{x+s}
+                         =\tfrac12 B\Lmean(x,s),\qquad
+ \dot B=h(C-A).
+\end{align*}
+In particular the coefficient of $\delta$ in $B(t)$ is strictly
+positive for every finite time, by the scalar equation for $B$.
+For either surviving radius and either missing radius,
+$x_k(t)>s_l(t)$ for $t>0$: compare both to $(1+2t)^{-1/2}$ using
+$A,C>0$. We use subscripts $1,2$ to distinguish the two groups.
+
+\paragraph{The four response coordinates.}
+At fixed $\delta$, differentiate in $\theta$ along the failure
+graph~\eqref{eq:crossed-graph} at $\theta=0$. The variation is
+skew by transposition and supported between the two groups by
+block sign symmetry. In their moving bases let
+\[
+ Z=\begin{pmatrix}p&u\\v&z\end{pmatrix}
+       =-F_1^\top(\partial_\theta X)_{12}F_2,\qquad
+ Z(0)=\diag(1,-r(\delta)),\qquad
+ r(\delta)=\partial_\theta f(\delta Y_{ij},\theta J_{ij})|_{\theta=0}.
+\]
+The minus sign compensates for $J_{12}=-1$ in a two-dimensional
+plane. The bases here follow only the unperturbed trajectories.
+Write $d_p,d_u,d_v,d_z$ for the scalar diagonal coefficients
+of the linear equation. The entries needed below have the form
+\begin{align}
+ \dot u&=d_u u+P_{12}p+O(B_1)z,\qquad
+ \dot v=d_v v+P_{21}p+O(B_2)z,\nonumber\\
+ \dot z&=d_z z+Q_{12}u+Q_{21}v .
+ \label{eq:crossed-chain}
+\end{align}
+Here the $O(B_k)$ denote analytic coefficients divisible by $B_k$
+on each compact time interval. With $L(x,y)=\Lmean(x^2,y^2)$
+and $\ell(x,y)=\Lmean(x,y)$, the coefficients are
+\begin{align*}
+ P_{12}
+ &=-h_2+B_2\frac{L(x_2,s_2)-L(x_1,s_2)}{x_2+x_1}\\
+ &=\frac{B_2}{2(x_2+x_1)}
+ \big[(s_2-x_1)\ell(x_2,s_2)-(x_1+s_2)\ell(x_1,s_2)\big],\\
+ Q_{12}
+ &=-h_1+B_1\frac{L(x_1,s_1)-L(s_2,s_1)}{x_1-s_2}\\
+ &=\frac{B_1(s_1+s_2)}2
+     \frac{\ell(x_1,s_1)-\ell(s_2,s_1)}{x_1-s_2},
+\end{align*}
+and the other two follow by exchanging $1,2$. Divided differences
+are continuous at equality. Thus the linear coefficients in
+$\delta$ of both $P$'s are strictly negative and those of both
+$Q$'s strictly positive, by strict increase of the logarithmic mean.
+
+To check these formulas, at a diagonal symmetric predictor with
+signed entries $\lambda_k$ and skew variation $V$ the two Gram
+variations have entries $(\lambda_l-\lambda_k)V_{kl}$ and
+$(\lambda_k-\lambda_l)V_{kl}$, respectively. Differentiating the
+powers in~\eqref{eq:flow}, a change of row $k$ to $i$ at fixed
+column $j$ contributes the target entry in position $ik$ times
+\[
+ \frac{\Lmean(\lambda_k^2,\lambda_i^2)
+       -\Lmean(\lambda_j^2,\lambda_i^2)}{\lambda_k+\lambda_j}
+\]
+to the coefficient from $V_{kj}$ to $\dot V_{ij}$
+(with the removable value at $\lambda_k=-\lambda_j$).
+A change of column follows by transposition. There is no term
+changing both indices at once. The basis velocity adds
+$-h_1JZ+h_2 ZJ$, giving~\eqref{eq:crossed-chain}.
+
+\paragraph{The sign forced by decay on the graph.}
+Write $[w]_k$ for the coefficient of $\delta^k$ at zero.
+At $\delta=0$ the equations decouple, so $[p]_0>0$ and the
+other three zeroth coefficients vanish. By scalar variation of
+constants, $[u]_1,[v]_1<0$ at every positive time, with forcing
+$[P_{12}]_1[p]_0,[P_{21}]_1[p]_0$, respectively. Also $[z]_1=0$.
+Let $g$ solve $\dot g=[d_z]_0g$, $g(0)=1$. Then
+\begin{equation}\label{eq:crossed-sign}
+ \frac{[z(t)]_2}{g(t)}
+ =-[r]_2+\int_0^t
+ \frac{[Q_{12}]_1[u]_1+[Q_{21}]_1[v]_1}{g}\,\dd \tau .
+\end{equation}
+The integrand is strictly negative. At zero tilt $g$ is precisely
+the missing angular response of Proposition~\ref{prop:block-response};
+in particular $\liminf g>0$, even at a tie.
+
+We justify that $[z(t)]_2\to0$, since pointwise decay alone would
+not justify differentiating in $\delta$. In the original diagonal
+target coordinates the whole analytic family on the graph enters
+the construction of Lemma~\ref{lem:graph} at one fixed late time.
+In a fixed small complex parameter polydisk its solutions have
+bounded $Z$ in the notation of~\eqref{eq:chart}, exponentially
+decaying tilts in the clock $u(t)$ of that lemma, and $p\to0$
+uniformly by the stable equation and~\eqref{eq:rest}. The common
+frame can be fixed since $\beta_2<\beta_3$. Thus the predictor
+tends uniformly to the same constant matrix. Cauchy estimates
+give decay of every fixed positive-order parameter derivative.
+Conjugating back by $S$ preserves this conclusion for derivatives
+involving $\theta$. Finally the bases $F_k$ and their first two
+tilt derivatives are bounded at zero tilt: each positive eigenvalue
+is separated from the negative one by at least
+$\min(1,\beta_1)$, and the base predictors and their derivatives
+are bounded. This proves the claimed limit in the moving bases.
+
+Letting $t\to\infty$ in~\eqref{eq:crossed-sign} now gives
+$[r]_2<0$. The parity and vanishing properties of $f$ give
+\eqref{eq:crossed-cubic} with $c_{ij}=-[r]_2$.
+\end{proof}
+\subsection{Which prescribed angles can occur?}
+
+We prove two facts about $\mathcal B$ before returning to the
+probability statements. They let us continue the local calculation
+along a compact interval of angles, even if the conjugacy class
+intersects $\mathcal B$ in several components. Put
+$M=\beta_d$ and $u_k=\sum_{i=1}^k\beta_i$.
+
+\begin{lemma}[Extrema with prescribed angles]\label{lem:crossed-max}
+Suppose $R\in\mathcal B$ acts as $-I$ on a two-plane $H$ and as
+$Q$ on its orthogonal complement.
+\begin{enumerate}
+\item Every principal rotation angle of $Q$ is strictly less
+than $2\pi/3$ in absolute value.
+\item At a local maximum of $F_D$ on the conjugacy class of $R$
+we have $H=H_0$. With $G=D|_{H_0^\perp}$, the complementary
+rotation then satisfies
+\[
+ b_A(Q):=\tfrac12\tr(G(I-Q))<2(\beta_3-\beta_2)<\beta_3+\beta_4 .
+\]
+In particular its block is learned by Theorem~\ref{thm:plane}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textit{Excluding a second large angle.}
+Choose a rotation plane $K$ of $Q$ of largest absolute angle
+$\alpha$ and set $P=\Pi_{H\oplus K}$, $v=\sin^2(\alpha/2)$,
+$k=\tr(\Pi_K D)$, $\Delta=\tr(PD)-u_4$. If $w\ge0$ denotes
+the contribution of the remaining axes to $b=b(R^\top D)$, then
+\[
+ b=u_4+\Delta-(1-v)k+w,\qquad
+ k\le\beta_3+\beta_4+\Delta .
+\]
+For $S=I-2P$,
+\[
+ \|\skw(S^\top D)\|_F^2=2\|PD(I-P)\|_F^2\le2M\Delta .
+\]
+Indeed, in a singular basis,
+\[
+ \|PD(I-P)\|_F^2
+ =\sum_{i<j}(\beta_j-\beta_i)^2 P_{ij}^2
+ \le M\sum_{i<j}(\beta_j-\beta_i)P_{ij}^2\le M\Delta .
+\]
+For the last inequality, at a cut after $l$ the sum of
+$P_{ij}^2$ across the cut equals $\tr(B-B^2)$ for the leading
+$l$-row principal block $B$ of $P$. It is at most both
+$l-\tr B$ and $4-\tr B$, by using also the complementary block.
+Summing with weights $\beta_{l+1}-\beta_l$ gives $\Delta$.
+
+Since $D^2\preceq MD$, we also have
+$\|(R-S)^\top D\|_F^2\le4M((1-v)k+w)$ by the planar
+decomposition. Bounding the squared norm of the sum by twice
+the sum of squares yields
+\[
+ b_{\rm eff}\ge u_4+\Delta/2-2(1-v)k .
+\]
+If $v\ge3/4$, this is at least
+$u_2+(\beta_3+\beta_4)/2>\beta_1+\beta_3$, a contradiction.
+
+\paragraph{Locating the reversed plane.}
+Write $C=\sym Q$, $W=\skw Q$, $U=I+C$ and
+$D=\left(\begin{smallmatrix}A&B\\B^\top&G\end{smallmatrix}\right)$
+in the splitting $H\oplus H^\perp$. By the first part,
+$I/2\prec U\preceq2I$. Since
+$\mathcal J=(\tr D^2-\tr(RDRD))/2$, stationarity along
+conjugations gives
+\[
+ [4M\sym R-\sym(RDR),D]=0,\qquad
+ (4MI+A)BU=B(CGU+WGW),
+\]
+the latter being the off-diagonal equation. Set $Y=BU^{1/2}$.
+Multiplying on the right by $U^{-1/2}$ gives
+\[
+ (4MI+A)Y=Y(U^{-1/2}CGU^{1/2}+U^{-1/2}WGWU^{-1/2}).
+\]
+The first term in parentheses has norm at most $2M$, and the
+second is negative semidefinite. Pairing with $Y$ forces $B=0$.
+Now the correction comes entirely from the complementary block,
+where $\|\skw(Q^\top G)\|_F^2\le\|(Q-I)^\top G\|_F^2
+\le4M b_A(Q)$. Hence $b_{\rm eff}\ge\tr A+b_A(Q)/2$.
+The only invariant two-plane of cost below $\beta_1+\beta_3$
+is $H_0$, and the bound on $b_A$ follows.
+\end{proof}
+
+
+\subsection{Consequences for random orientations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossed}]
+For small $\delta\ne0$, equation~\eqref{eq:crossed-cubic} gives
+a nonzero derivative in $\theta$ at zero. Thus at the tilted
+reflection the equations $\phi=0$ and $\phi=f(Y,K)$ have independent
+differentials. Taking small nonzero $\theta$ on the first surface
+gives success, and on the second gives failure without eigenvalue
+$-1$. Transversality persists if we perturb $Y$ slightly. We can
+arrange that the reflection $R(Y,0,0)$ has all entries nonzero:
+each entry of $I-2\Pi_H$ is a nontrivial analytic function of the
+plane, as seen by choosing coordinate planes or tilting a coordinate
+plane towards a third axis. This property persists for sufficiently
+small subsequent angles. If $D$ is simple, a reducing subspace of
+$T$ reduces $T^\top T=D^2$ and hence must be a coordinate subspace.
+The nonzero entries preclude any proper nonzero such subspace.
+
+\paragraph{A test on the complementary block.}
+For each $Q$ with $b_A(Q)<\beta_3+\beta_4$ and no eigenvalue
+$-1$, replace $\e^K$ by $Q$ in the definition of $R(Y,K,\phi)$.
+The failures near $Y=0,\phi=0$ are again a graph
+$\phi=\widehat f(Y,Q)$ by Proposition~\ref{prop:block-response}:
+the active block is learned and the derivative in $\phi$ does
+not vanish. These local graphs agree as germs along $Y=0$ by
+uniqueness. In particular
+\[
+      C_{ij}(Q)=[\widehat f(\delta Y_{ij},Q)]_2,\qquad i<j,
+\]
+are analytic functions on this open domain. Their joint derivative
+at $I$ is invertible. Indeed by coordinate sign symmetry the
+linear part of $C_{ij}(\e^K)$ depends only on the $(i,j)$ plane:
+reflecting any other surviving axis fixes $Y_{ij}$ and leaves
+$\phi$ unchanged. By Lemma~\ref{lem:crossed-cubic} it takes the
+value $-c_{ij}$ on $J_{ij}$.
+
+\paragraph{Reducing to finitely many ordered rotations.}
+Fix the angle ratios in the theorem. Each component of the
+intersection of the conjugacy class with $\mathcal B$ contains
+a local maximum of $F_D$, by compactness and the strict threshold.
+By Lemma~\ref{lem:crossed-max} this gives a point $\diag(Q,-I_2)$
+with $b_A(Q)<2(\beta_3-\beta_2)$. If a relatively open part of
+the component failed, the whole component would fail: the failure
+set is relatively closed and locally analytic by
+Lemma~\ref{lem:local}, since there is only one possible split.
+In particular, varying $Y$ and conjugating $Q$ slightly within
+$\SO(d-2)$ would give only failures at $\phi=0$. All $C_{ij}$
+would vanish on that neighborhood in the complementary class.
+
+Continue these zeros on the connected component of
+$b_A<2(\beta_3-\beta_2)$ in the complementary class containing
+$Q$. This step uses only the analytic functions $C_{ij}$:
+the path need not stay in $\mathcal B$. That component contains
+a local minimum of $b_A$. There $\sym Q$ commutes with $G$,
+by differentiating the trace along conjugations, and its
+eigenvalues must be ordered in the same sense as those of $G$,
+by rotating any inverted pair. Within ties of $G$ we may
+diagonalize $\sym Q$ by connected rotations at unchanged cost.
+On each repeated cosine space the skew part is either zero
+or a scalar times an orthogonal complex structure. A further
+oriented change of basis within that space puts it in planar
+blocks with possible signs on the angles, still at unchanged
+cost. These changes remain in the same component. Thus all
+$C_{ij}$ must vanish at one of finitely many standard ordered
+representatives $Q_\alpha=\exp(\alpha K_*)$, with $K_*$ fixed
+by the ratios, the assignment of planes and the signs.
+
+\paragraph{Why the exceptional list is finite.}
+For each such $K_*$, the cost $b_A(Q_\alpha)$ increases on
+$[0,2\pi/3]$ by the cosine formula. The portion where
+$b_A(Q_\alpha)\le2(\beta_3-\beta_2)$ is therefore a compact
+interval starting at zero, strictly inside the domain of
+analyticity of the coefficient test. Since $K_*\ne0$, at least
+one coefficient has nonzero derivative at zero. Its zeros on
+this interval are finite. The union over the representatives
+is finite, and larger angles cannot occur in $\mathcal B$.
+Outside this list the failures in each component have empty
+interior, hence zero invariant volume by the real analytic
+zero-set theorem. The class meets $\mathcal B$ for all small
+$\alpha$ by continuity at $R_0$. This proves the prescribed-angle
+assertion.
+
+\paragraph{A density on planes and complementary rotations.}
+It suffices by absolute continuity to take a uniform plane and
+a conditionally Haar complementary rotation. By the angle bound
+we can use its principal skew logarithm on the event in question.
+Haar measure there has a density in logarithm coordinates. In
+polar coordinates on the skew matrices, almost every radius on
+each nonzero ray avoids the finite exceptional list, since the
+largest angle is proportional to the radius. Finally conjugate
+the whole rotation by an independent Haar element of $\SO(d)$.
+This leaves the law unchanged and makes the conditional draw
+uniform on its conjugacy class. The preceding assertion and
+Fubini give the result.
+\end{proof}
+
+The theorem distinguishes a hypersurface of actual failures from
+a hypersurface suggested by the scalar model. Neither carries
+ambient volume near $R_0$. The remaining issue in
+Conjecture~\ref{conj} is whether another component, beyond the
+region where only the bottom pair can disappear, can contain an
+open set of failures.
+
+\subsection{Prescribing which axes disappear}
+\label{sec:crossed-prescribed}
+
+The cubic calculation also distinguishes loss patterns far from
+the bottom pair. Here the spectrum is simple, the loss pattern
+is prescribed, and no alignment inequality is imposed. Call a
+target irreducible if it has no proper nonzero orthogonal reducing
+subspace. For $T=R^\top D$ this means that the undirected graph
+with an edge whenever $R_{ij}$ or $R_{ji}$ is nonzero is connected:
+a reducing subspace would have to reduce $D^2$.
+
+\begin{proposition}[Coupling a prescribed loss pattern]
+\label{prop:crossed-prescribed}
+Let $J$ be a nonempty proper set of an even number of missing
+indices, and let $R_*$ reverse exactly these axes. Locally at
+$R_*$ consider the smooth manifold of rotations losing exactly $J$.
+\begin{enumerate}
+\item If $d\in J$, every rotation on this local manifold reverses
+$e_d$ exactly. If $d\notin J$, almost every rotation on it gives
+an irreducible target.
+\item Suppose there is an injection $\iota:J\to J^{\rm c}$ with
+$\iota(j)>j$ for every $j\in J$. Then almost every rotation on
+the local manifold also has no eigenvalue $-1$.
+\end{enumerate}
+Here almost every refers to volume \emph{on the manifold}.
+For a pair $i<j$ the injection exists precisely when $j<d$ and
+$i\le d-3$.
+\end{proposition}
+
+\begin{proof}
+\textit{Free coordinates.}
+Use the chart of~\eqref{eq:crossed-graph} with an arbitrary skew
+matrix in place of $\phi J$ on the missing space. By
+Lemma~\ref{lem:signs} the implicit function theorem solves for
+that skew matrix and all entries of $Y$ mixing a lower surviving
+value with a higher missing one. The other tilts and the rotation
+on the surviving axes are free. The local solution is analytic
+and equivariant under coordinate reflections by uniqueness.
+
+If the largest axis is missing, its reflection fixes every free
+coordinate, hence fixes the rotation by conjugation. Its diagonal
+sign must still be negative. If the largest axis survives, its
+mixing with every other axis is free, either as a tilt or as a
+surviving rotation. At the signed start each of these variables
+changes its corresponding entry in the last column to first
+order, independently of the solved coordinates. The product
+of those off-diagonal entries is therefore a nonzero analytic
+germ, proving irreducibility almost everywhere on the manifold.
+
+\paragraph{Four axes in interlaced order.}
+Take two missing values $c_1,c_2$ with distinct assigned
+survivors $a_1,a_2$, $c_l<a_l$. Work on just these four axes.
+Use the paired tilts $\delta Y_{12}$ of
+Lemma~\ref{lem:crossed-cubic} in the local ordering with the
+two survivors first. Keep any other free tilt zero, varying the
+surviving angle $\theta$. Write $\phi(\delta,\theta)$ for the
+solved missing angle. If the pairs interlace so that some
+$a_l<c_{3-l}$, there is also a solved cross tilt.
+
+At $\theta=0$ the two planar systems decouple with all solved
+variables zero. Each loses precisely its lower axis: inertia
+forces one loss and the signed pairing with the target is
+positive for sufficiently small $\delta$, excluding loss of
+the higher value by~\eqref{eq:limit}. Transposition leaves all
+tilts unchanged and reverses the two angles, so every solved
+tilt is even in $\theta$. In particular its first derivative at
+zero vanishes for \emph{each} $\delta$. Thus the initial data
+for the angular variation are exactly those in
+Lemma~\ref{lem:crossed-cubic}. The only ordering used for the
+two transfer signs is $a_l>c_l$ within each pair: the comparison
+$x_k>s_l$ holds across the pairs regardless of the ordering.
+The analytic decay argument applies on the graph of this
+specified split, even with an unstable cross tilt. Consequently
+\[
+ \partial_\theta\phi(\delta,0)=-c\,\delta^2+O(\delta^4),
+ \qquad c>0 .
+\]
+Choosing successively a small nonzero tilt and a small nonzero
+surviving angle gives a rotation with neither planar angle
+producing eigenvalue $-1$.
+
+\paragraph{Assembly.}
+Partition the missing indices into pairs and perform the
+four-axis construction on each pair and its two assigned
+survivors. The direct sum, with identity elsewhere, loses
+exactly $J$ by~\eqref{eq:flow}. It gives points arbitrarily
+close to $R_*$ where $\det(I+R)\ne0$. Thus this determinant
+is a nonzero analytic germ on the manifold. Its zero set
+has intrinsic measure zero, as claimed.
+\end{proof}
+
+For example, one can lose the even number $q$ of axes
+$1,3,\ldots,2q-1$ in dimension $2q$, with \emph{every} missing
+value except the smallest lying above a survivor. The construction
+does not require a bound on any ratio. For a pair the neighborhood
+conclusions of Corollary~\ref{cor:transport} and
+Theorem~\ref{thm:budget-regular} apply at these irreducible examples
+under their respective index or spectral tests. Thus many
+fully coupled failures survive as individual targets even where
+the surrounding failure set is known to have zero volume.

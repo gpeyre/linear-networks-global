@@ -1,0 +1,433 @@
+\section{A separated leading direction is lost only at exact reversal}
+\label{sec:all-time-polar}
+
+The delay estimates leave a cap of rotations close to reversal.
+For the leading direction itself we can eliminate this cap.
+The proof considers a trajectory on which that direction is
+lost and uses the resulting upper bounds on \emph{all} partial
+alignments. It requires no control of the time spent near reversal.
+
+\begin{theorem}[Exact criterion for loss of the largest value]
+\label{thm:all-time-polar}
+There is a universal constant $C_*>1$ such that, in every
+dimension $d\ge2$, if
+\begin{equation}\label{eq:at-gap-condition}
+                \beta_d\ge C_* d\sum_{i<d}\beta_i ,
+\end{equation}
+then for every $R\in\SO(d)$
+\[
+  \text{the direction }e_d\text{ is lost}
+            \quad\Longleftrightarrow\quad R e_d=-e_d .
+\]
+If $R e_d\ne-e_d$, both $X_t e_d$ and $X_t^\top e_d$ tend
+to $\beta_d e_d$.
+The criterion is uniform in the overall scale and allows
+multiplicities among the smaller values.
+\end{theorem}
+
+In particular $\beta_{d-1}/\beta_d\le 1/(C_*d(d-1))$
+suffices; we do not optimize this dependence on the dimension.
+Under \eqref{eq:at-gap-condition} the set losing the largest value is a copy of the
+negative-determinant component of $O(d-1)$, of codimension
+$d-1$ in $\SO(d)$. In the original target coordinates it is
+characterized by $Tv=-\beta_d v$ for a unit leading right
+singular vector $v$. In particular, if this spectral separation
+holds, every remaining candidate for a positive-measure
+counterexample to the conjecture must learn the largest value
+and lose at least two smaller ones.
+
+\paragraph{Proof idea.}
+Under loss of the largest value, one singular pair of the
+predictor stays close to reversal for all time. We follow the
+two projections of the target axis onto the remaining left
+and right spaces. Their pairing through the polar factor is
+initially positive at every nonzero tilt. Its derivative has
+a positive principal term and errors from the other directions.
+Pointwise comparison of these terms costs a factor growing
+with the condition number of the remaining block. Instead we
+integrate the errors. The key identity below supplies the
+logarithmic weight missing from the usual alignment estimate.
+
+\subsection{An identity for the angular motion}
+
+Set $r=\beta_d$, $e=e_d$, $A=D/r$, $\rho=\sum_{i<d}\beta_i/r$,
+$k=1/r$, $v=r^2t$ and $Z(v)=X_t/r$. By homogeneity,
+\begin{equation}\label{eq:at-flow}
+ Z'=\K_Z(A-Z),\qquad Z(0)=kR,\qquad
+ A=ee^\top+J,\quad Je=J^\top e=0,\quad\tr J=\rho .
+\end{equation}
+Primes denote $v$ derivatives unless specified. In decreasing
+singular order write $Z=U\diag(\sigma_i)V^\top$,
+$C=U^\top A V$, $c_i=C_{ii}$, $S=\skw C$,
+$L_{ij}=\Lmean(\sigma_i,\sigma_j)$ and $s=\sigma_d$.
+Use the symmetric dilation of the target and its negative part:
+\[
+ \mathcal A=\begin{pmatrix}0&A\\ A^\top&0\end{pmatrix},
+ \qquad B=\tfrac12(|\mathcal A|-\mathcal A)\succeq0,\qquad
+ w_i^\pm=\tfrac1{\sqrt2}\binom{U_i}{\pm V_i}.
+\]
+Here $U_i,V_i$ denote columns. In particular
+$\mathcal A B=-B^2$. Define $b_i=(w_i^+)^\top B w_i^+$
+and $h_i=\log(\sigma_i/s)$.
+
+\begin{lemma}[Logarithmic angular identity]\label{lem:at-id}
+The nonnegative function $F=\sum_i h_i b_i$ is locally
+absolutely continuous and, with $\theta=-s'/s$,
+\begin{equation}\label{eq:at-id}
+ F'=\sum_i\left[(\theta-\sigma_i^2)b_i
+                  -\sigma_i\|Bw_i^+\|^2\right]
+       -\sum_{i<j}(h_j L_{ij}-\sigma_j)S_{ij}^2
+       \qquad\text{a.e.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum defining $F$ is unchanged by paired rotations at a tie.
+It is the pairing with $B$ of the logarithm of the positive
+spectral block of the dilation of $Z$, minus $\log s$ times
+its positive projector, extended by zero on the negative
+block. This proves local absolute continuity.
+
+Use differentiable paired frames at regular times as in
+Lemma~\ref{lem:partialalign}. For $i\ne j$ put
+$T_{ij}=(w_i^+)^\top\mathcal A w_j^+= (\sym C)_{ij}$ and
+$G_{ij}=(w_i^+)^\top\mathcal A w_j^-=-S_{ij}$.
+The coefficients of $(w_i^+)'$ along $w_j^+,w_j^-$ are
+respectively
+\[
+  \frac{\sigma_i+\sigma_j}{2(\log\sigma_i-\log\sigma_j)}
+       T_{ij},\qquad \frac{L_{ij}}2 G_{ij}.
+\]
+Indeed the mixed entries of the dilated velocity are
+$\Lmean(\sigma_i^2,\sigma_j^2)$ times the corresponding
+target entries, and the eigenvalue gaps are
+$\sigma_i-\sigma_j$ and $\sigma_i+\sigma_j$. For a persistent
+tie $T_{ij}=0$ and the internal rotation cancels from $F'$.
+The coefficient along $w_i^-$ vanishes.
+
+Write $B^{+\pm}_{ij}=(w_i^+)^\top B w_j^\pm$.
+In $F'$ the positive-positive pair contributes
+$(\sigma_i+\sigma_j)T_{ij}B^{++}_{ij}$, because
+$h_i-h_j=\log(\sigma_i/\sigma_j)$. For the two mixed
+terms in the same pair use
+\[
+ h_iL_{ij}-\sigma_i=h_jL_{ij}-\sigma_j,\qquad
+ B^{+-}_{ij}-B^{+-}_{ji}=-G_{ij}.
+\]
+The second equality follows because $|\mathcal A|$ is block
+diagonal, so its mixed matrix in these frames is symmetric.
+Thus their sum is
+\[
+ \sigma_i G_{ij}B^{+-}_{ij}+\sigma_jG_{ji}B^{+-}_{ji}
+                  -(h_j L_{ij}-\sigma_j)S_{ij}^2 .
+\]
+Finally $h_i'=\theta+\sigma_i c_i-\sigma_i^2$.
+The terms with coefficient $\sigma_i$, including $c_i b_i$,
+sum within row $i$ to $(w_i^+)^\top\mathcal A B w_i^+
+=-\|B w_i^+\|^2$. This gives \eqref{eq:at-id}.
+\end{proof}
+
+\subsection{Estimates under loss of the leading value}
+
+Suppose henceforth that the leading value is lost. All implicit
+constants are absolute unless a dependence is indicated.
+Take $d\rho$ sufficiently small as in \eqref{eq:at-gap-condition}. In the following estimates
+we use standard positive singular frames, reserving a change
+of sign of the last column for the final comparison.
+
+\begin{lemma}[Separation and angular bounds]\label{lem:at-cost}
+The smallest radius is simple for $v>0$. At every regular time
+\begin{equation}\label{eq:at-c}
+ c_d=-1+O(\rho),\qquad |c_i|+b_i=O(\rho)\quad(i<d),
+ \qquad \mathrm{TV}_{[0,\infty)}(c_i)\le C\rho\quad(i\le d).
+\end{equation}
+Moreover
+\begin{align}
+ \int_0^\infty \sum_{i<j} L_{ij}
+        (C_{ij}^2+C_{ji}^2)\,\dd v &\le C d\rho ,
+                                      \label{eq:at-cost}\\
+ \int_0^\infty \sum_{i<j<d}
+        \frac{L_{ij}^2}{L_{id}} S_{ij}^2\,\dd v
+                       &\le C\rho\big(d+\log(\e/\rho)\big).
+                                      \label{eq:at-log}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first estimate the unweighted angular motion and the
+separation of the smallest radius. We then bound the positive
+terms in \eqref{eq:at-id} without assuming a lower bound on
+any of the other radii.
+
+\paragraph{Partial alignments.}
+By Proposition~\ref{prop:profile} the lost leading value
+corresponds to the smallest radius at infinity, since its
+reciprocal grows fastest. Thus $m_d(\infty)=-1+O(\rho)$
+and $m_j(\infty)=O(\rho)$ for $j<d$, now with target $A$.
+Initially $m_d(0)\ge-1-\rho$ and $m_j(0)\ge-\rho$
+for $j<d$: test on a $j$-plane in $e^\perp$ and use
+$\|R^\top J\|_*=\rho$. Hence each nondecreasing $m_j$
+varies by at most $C\rho$. This proves the claims on the
+$c_i=m_i-m_{i-1}$, with the right-hand convention at ties.
+Summing the $d$ variations gives \eqref{eq:at-cost}, since the contribution of
+a pair across a cut in Lemma~\ref{lem:partialalign} dominates
+a constant times $L_{ij}(C_{ij}^2+C_{ji}^2)$.
+From $c_d=-1+O(\rho)$ we have
+$|U_d^\top e|,|V_d^\top e|\ge 1-C\rho$, with opposite signs.
+The vectors of remaining projections are therefore
+$O(\sqrt\rho)$ in Euclidean norm. Also
+$\sum_{i<d} b_i\le\tr B-b_d\le1+\rho+c_d=O(\rho)$
+since $B+\mathcal A\succeq0$.
+
+\paragraph{Radii, including the initial tie.}
+Write $y_i=1/\sigma_i$, so $y_i'=\sigma_i-c_i$.
+To compare different initial scales, put
+\[
+ a(v)=(k^{-2}+2v)^{-1/2},\qquad
+ \tau=\sqrt{k^{-2}+2v}-k^{-1},\qquad Y_i=a y_i .
+\]
+Then $\dd\tau/\dd v=a$, $v=\tau/k+\tau^2/2$ and
+\[
+ \frac{\dd Y_i}{\dd\tau}
+   =\frac{1/Y_i-Y_i}{k^{-1}+\tau}-c_i,\qquad Y_i(0)=1 .
+\]
+For $i<d$, $|Y_i-1|\le C\rho\tau$ by the sign of the
+first term. For the last radius,
+\[
+                 1+c\tau\le Y_d\le 1+C\tau .
+\]
+Indeed $Y_d\ge1$ and the numerator of the first term is at
+least $-2(Y_d-1)$, so $1+c\tau$ is a subsolution for small
+absolute $c>0$. In particular $Y_d>Y_i$ for $\tau>0$, and,
+for any fixed $\tau_0>0$,
+\begin{equation}\label{eq:at-gap}
+ \sup_{\tau\ge\tau_0,\,i<d}\frac{s}{\sigma_i}
+   \le 1-c_{\tau_0},\qquad
+ \sigma_i\asymp a,\quad \log(\sigma_i/s)\asymp\tau
+                       \quad(0<\tau\le1,\ i<d).
+\end{equation}
+
+\paragraph{The radial error in the identity.}
+Let $R_i=(\theta-\sigma_i^2)b_i-\sigma_i\|Bw_i^+\|^2$.
+Since $\mathcal A+B\succeq0$, $b_i+c_i\ge0$. Consequently
+\begin{equation}\label{eq:at-rad}
+ R_i\le \sigma_i b_i(\theta y_i-y_i'),\qquad
+ R_i>0\ \Longrightarrow\ \sigma_i b_i<\theta .
+\end{equation}
+Indeed $\|Bw_i^+\|^2\ge b_i^2$. In particular $R_d\le0$
+because $\theta=y_d'/y_d$.
+
+Let $v_0,v_1$ correspond to $\tau=1,\rho^{-1}$.
+At $v_0$ we have $F=O(\rho)$ since $h_d=0$, the $h_i$
+are bounded and $\sum_{i<d}b_i=O(\rho)$. On $[v_0,v_1]$ use
+$\sum_{i<d}(R_i)_+\le \theta\sum_{i<d} b_i\le C\rho\theta$.
+The integral of $\theta$ is
+$\log(y_d(v_1)/y_d(v_0))\le C\log(\e/\rho)$ by the bounds
+on $Y_d$ and $a^{-1}=k^{-1}+\tau$.
+
+On $[v_1,\infty)$ the scalar equations give
+\begin{equation}\label{eq:at-tail}
+ \sigma_i\le C\rho,\qquad
+ y_d\asymp v,\quad \theta\le C/v,\qquad
+ y_i\le C\rho v\quad(i<d).
+\end{equation}
+For the first bound, while $\sigma_i>2C\rho$ the inequality
+$\sigma_i'\le-\sigma_i^3/2$ holds, and $v_1\ge1/(2\rho^2)$.
+The other bounds follow from $Y_i,Y_d$ above.
+The total variation of each $\sigma_i$ on this tail is
+$O(\rho)$: the scalar equation implies
+$\partial_v|\sigma_i-c_i|\le-|\sigma_i'|+|c_i'|$
+away from jumps, and each jump costs at most $|\Delta c_i|$.
+For $i=d$ use monotone decrease instead. Thus $y_i'$
+has total variation $O(\rho)$ for every $i$ there.
+
+Set $e_i=y_i/v-y_i'$. Integration by parts gives
+\[
+ \int_{v_1}^\infty |e_i(v)|\,\frac{\dd v}{v}
+       \le |e_i(v_1+)|+\mathrm{TV}_{[v_1,\infty)}(y_i').
+\]
+Indeed $v e_i(v)$ has differential $-v\,\dd y_i'$.
+The right side is $O(\rho)$ for $i<d$ and $O(1)$ for $i=d$.
+By \eqref{eq:at-rad} and \eqref{eq:at-tail},
+\[
+ (R_i)_+\le \theta\,|\theta y_i-y_i'|
+       \le \frac C v \big(|e_i|+C\rho |e_d|\big)
+                              \qquad (i<d).
+\]
+Here the extra factor $\rho$ comes from $y_i/y_d$.
+Summing bounds the positive radial contribution on the
+entire tail by $C d\rho$.
+
+\paragraph{The extra logarithm.}
+Integrating \eqref{eq:at-id} from $v_0$, dropping the
+nonnegative terminal $F$ and using $\sigma_j\le L_{ij}$
+for $i<j$, we obtain
+\[
+ \int_0^\infty \sum_{i<j} h_j L_{ij} S_{ij}^2\,\dd v
+                       \le C\rho\big(d+\log(\e/\rho)\big).
+\]
+The interval up to $v_0$ costs $O(d\rho)$ by
+\eqref{eq:at-gap} and \eqref{eq:at-cost}. Finally,
+$L_{ij}\asymp\sigma_i/(1+\log(\sigma_i/\sigma_j))$
+for $i<j$, so $L_{ij}/L_{id}\le C(1+h_j)$.
+This proves \eqref{eq:at-log}.
+\end{proof}
+
+\subsection{Propagation of a nonzero tilt}
+
+Use a signed decomposition
+\[
+ Z=\widetilde U\diag(M,-s)\widetilde V^\top,\qquad
+ \widetilde U^\top e=(\xi,\alpha),\quad
+ \widetilde V^\top e=(\zeta,\beta),\qquad Q=\pol M .
+\]
+Choose the signs so $\alpha,\beta>0$, and transport the two
+complementary frames without internal rotation. By
+Lemma~\ref{lem:at-cost}, $\alpha,\beta=1+O(\rho)$ and
+$|w|^2:=|\xi|^2+|\zeta|^2=O(\rho)$.
+Define
+\[
+              E=\xi^\top Q\zeta,\qquad
+              p=1+e^\top(\pol Z)e=1-\alpha\beta+E .
+\]
+We give the local formulas needed both to leave the initial
+tie and to control $E$ at all subsequent times.
+
+At a given instant make constant orthogonal changes of the
+transported frames to have $M=\diag(\sigma_i:i<d)$ and
+$Q=I$ at that instant. Write $C_0$ for the upper block of
+the target in these frames. It is the leading block of $C$
+for compatible positive singular frames, and
+$\|C_0\|_F\le|\xi||\zeta|+\|J\|_F\le C\rho$ by the projection
+bounds and $\|J\|_F\le\tr J$. The two
+mixed columns in the signed frames are
+\[
+       f=(\xi-C_0\zeta)/\beta,\qquad
+       g=(\zeta-C_0^\top\xi)/\alpha ,
+\]
+since $Ae=A^\top e=e$. For $w_i=(\xi_i,\zeta_i)$,
+$S_0(x,y)=(y,x)$ and $i<d$ we have
+\begin{equation}\label{eq:at-proj}
+ w_i'=\diag(\alpha,\beta)
+   \frac{\sigma_i S_0-s I}{2\log(\sigma_i/s)}
+   \binom{f_i}{g_i},
+ \qquad Q'_{ij}= L_{ij} S_{ij}\quad (i,j<d).
+\end{equation}
+Indeed the signed multiplier in \eqref{eq:dominant-frame}
+gives the negative of the displayed middle fraction for
+the last column velocities. Differentiating the projections
+changes this sign. The $Q$ row is the polar equation of
+Lemma~\ref{lem:align} on $M$, whose internal velocity is
+$\K_M(C_0-M)$. These formulas do not differentiate a choice
+of singular vectors within the complementary block.
+
+\begin{lemma}[Leaving the initial tie]\label{lem:at-tie}
+At a fixed small $\tau_0>0$ independent of $k$ and $\rho$,
+with corresponding time $v_a$, we have
+\[
+           E(v_a)\ge c\,p(0),\qquad |w(v_a)|^2\le C p(0).
+\]
+\end{lemma}
+\begin{proof}
+Put $u=\xi+Q\zeta$ and $z=\xi-Q\zeta$.
+The identity $2p=|u|^2+(\alpha-\beta)^2$ gives $|u|\le\sqrt{2p}$.
+Also $(\alpha-\beta)(\alpha+\beta)=-u^\top z$, so
+$p\le C|u|^2$. In the $\tau$ clock, for $0<\tau\le1$,
+\begin{equation}\label{eq:at-tie}
+ \frac{\dd}{\dd\tau}|z|\le-\frac c\tau|z|
+                  +\frac{C\rho}{\tau}|w|,\qquad
+ \left|\frac{\dd}{\dd\tau}\sqrt p\right|\le C |w|.
+\end{equation}
+For the first inequality, the difference component in
+\eqref{eq:at-proj} has coefficient
+$-(\sigma_i+s)/(2a\log(\sigma_i/s))\le-c/\tau$
+by \eqref{eq:at-gap}. Replacing $f,g$ by $\xi,\zeta$
+and $\alpha,\beta$ by one costs $O(\rho |w|/\tau)$;
+the frame term $Q'\zeta/a$ costs $O(\rho |w|)$ since
+$\|Q'\|_F\le\max_{i<d}\sigma_i\,\|C_0\|_F$.
+For the second inequality use
+$\sqrt{2p}=\|(\pol Z)e+e\|$. In positive singular frames
+the full polar velocity has entries $L_{ij}S_{ij}$.
+After division by $a$ the middle entries are bounded,
+the mixed ones are $O(|w|)$ by the mixed column formulas,
+and the last diagonal is zero. Applying it to the right
+coordinates of $e$ gives the assertion.
+
+On $(0,\tau_0]$ write $W_*=\sup |w|$. Integrate the first
+inequality from a positive lower endpoint and let it tend to
+zero. Boundedness of $z$ removes the initial term, giving
+$|z|\le C\rho W_*$. Integrating the second inequality from
+zero gives $|\sqrt p-\sqrt{p(0)}|\le C\tau_0 W_*$.
+Since $2|w|^2=|u|^2+|z|^2$, choosing $\tau_0$ small and
+then $\rho$ small yields $W_*\le C\sqrt{p(0)}$ and
+$\sqrt{p(\tau_0)}\ge\sqrt{p(0)}/2$ in this clock.
+Now $4E=|u|^2-|z|^2$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-time-polar}]
+Assume loss of the largest value with $p(0)>0$. For $v\ge v_a$
+write
+\[
+ k_i=\tfrac12 L_{id},\qquad
+ \mathcal E=\sum_{i<d} k_i|w_i|^2,\qquad
+ I(T)=\int_{v_a}^T \mathcal E\,\dd v,\qquad
+ W(T)=\sup_{v_a\le v\le T}|w(v)|.
+\]
+The gap in \eqref{eq:at-gap} bounds the norm of the middle
+multiplier in \eqref{eq:at-proj} by $C k_i$. After pairing
+with $S_0w_i$ the principal term is at least $k_i|w_i|^2$,
+since the least eigenvalue of
+$(\sigma_i I-s S_0)/(2\log(\sigma_i/s))$ is $k_i$.
+Consequently
+\begin{align}
+ E'&\ge (1-C\rho)\mathcal E-C\mathcal B_1-C\mathcal B_2,
+                                        \label{eq:at-cone}\\
+ \left|(|w|^2)'\right|&\le C\mathcal E+C\mathcal B_1,\nonumber\\
+ \mathcal B_1&=\sum_{\substack{i,j<d\\i\ne j}}k_i(|C_{ij}|+|C_{ji}|)
+                   |w_i||w_j|,\qquad
+ \mathcal B_2=\sum_{i<j<d}L_{ij}|S_{ij}|\,|w_i||w_j| .\nonumber
+\end{align}
+Indeed $\alpha,\beta$ and the diagonal of $C_0$ contribute
+only the relative $O(\rho)$ error. The off-diagonal entries
+in $f,g$ give $\mathcal B_1$, and the derivative of $Q$
+in $E$ gives $\mathcal B_2$.
+
+For $\mathcal B_1$ use $k_i\le L_{ij}/2$ and
+\eqref{eq:at-cost}. For $\mathcal B_2$ keep the factor $k_i$
+on the larger radius $i<j$ and use \eqref{eq:at-log}.
+Cauchy--Schwarz gives
+\[
+ \int_{v_a}^T(\mathcal B_1+\mathcal B_2)\,\dd v
+       \le C\sqrt{\rho\big(d+\log(\e/\rho)\big)}\,W(T)\sqrt{I(T)}.
+\]
+There is no further dimension factor: in each of the two
+Cauchy--Schwarz bounds the second squared factor is at most
+$\int_{v_a}^T\sum_{i,j<d}k_i|w_i|^2|w_j|^2\,\dd v\le W(T)^2 I(T)$.
+The second inequality in \eqref{eq:at-cone}
+and Lemma~\ref{lem:at-tie} yield
+$W(T)^2\le C(p(0)+I(T))$ by absorption. Inserting this
+in the first inequality and increasing $C_*$ if needed,
+we obtain, uniformly in $T$,
+\begin{equation}\label{eq:at-final}
+               E(T)\ge c\,p(0)+\tfrac12 I(T).
+\end{equation}
+But $|w(T)|^2\ge2E(T)$ and $k_i\ge s/2$.
+Thus $\mathcal E(T)\ge c\,p(0)s(T)$. The integral of $s$
+diverges by the inverse radius equation, whereas $E$ is
+bounded. This contradiction proves necessity.
+
+Conversely, $R e=-e$ implies $R^\top e=-e$ and the last
+coordinate decouples. Its scalar predictor starts negative
+and increases to zero by $x'=x^2(1-x)$. When $R e\ne-e$,
+Proposition~\ref{prop:profile} shows that every accumulation
+point learns the simple leading direction on both sides.
+\end{proof}
+
+\paragraph{The next obstruction.}
+The proof uses the hypothesis of losing the \emph{largest}
+value twice: it identifies the smallest predictor radius at
+infinity and makes every partial alignment vary by $O(\rho)$
+after normalization. If a larger value is learned while a
+smaller one is lost, the second fact need no longer hold.
+The logarithmic identity \eqref{eq:at-id} remains valid, but
+its use on a remaining block would have to account for the
+motion of the learned directions.

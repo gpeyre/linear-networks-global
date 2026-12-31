@@ -1,0 +1,628 @@
+\subsection{The lower end of the critical scale}\label{sec:critical-end}
+
+We can remove the logarithmic loss when the three weak values
+are close enough. In fact there is an exact count along certain
+lines at \emph{each} fixed spectrum. Write $n$ for a unit vector
+in $\ker Z$ and $j$ for any unit vector in $n^\perp$ in the weak
+space. Keep $Z$ and $j$ fixed and consider
+\begin{equation}\label{eq:ce-line}
+             h=s^{\alpha_\rho}p(j+\nu n),\qquad -1\le\nu\le1 .
+\end{equation}
+Thus $p$ measures the amplified tilt \emph{in} the rotation plane.
+A tilt along $n$ opens the last angle. The issue is whether this
+effect can disappear as the other two directions recover.
+
+\begin{theorem}[One failed tilt on each line]\label{thm:critical-end}
+Use the compact bounds of Theorem~\ref{thm:spike-shoot}.
+Fix $\gamma>0$. There are $\eta,c,s_0>0$ such that if
+\[
+  0<s<s_0,\qquad \delta\le s^\gamma,\qquad
+             s^\eta\le p\le c ,
+\]
+exactly one $\nu$ in \eqref{eq:ce-line} fails. At $\delta=0$
+it is $\nu=0$. In particular the failures in this region
+are Haar-null at every such spectrum.
+\end{theorem}
+
+\begin{corollary}[No logarithmic loss]\label{cor:critical-end}
+For some $0<\epsilon<1/2$ and $c,s_0>0$, almost every target
+in the following region is learned:
+\[
+    0<s<s_0,\qquad \delta\le s^{1-\epsilon},\qquad
+                       f\le c s^{\alpha_\rho}.
+\]
+\end{corollary}
+\begin{proof}
+Take $\gamma=1/2$ in Theorem~\ref{thm:critical-end}, decreasing
+$\eta$ to at most $1/8$, and put $\epsilon=\eta$.
+For $\mu=f/s^{\alpha_\rho}\le 2s^\eta$ the left hand side of
+\eqref{eq:spike-shoot} is $O(s^{1-2\eta}+s^\eta)$.
+Theorem~\ref{thm:spike-shoot} gives joint nullity there.
+For larger $\mu$ the size test \eqref{eq:tail-range} holds
+with belt exponent $1/2$, since
+$s+s^{1-\eta}\log(\e/s)=o(s^{3\eta/2})$.
+Thus \eqref{eq:tail-belt} gives $p\ge\mu/2$ and $|\nu|<1$
+on failure, after decreasing $c$. Apply the line theorem
+and Fubini in $h$.
+\end{proof}
+
+In particular, under this spread bound, up to a joint null set
+all failures sufficiently near total reversal must satisfy
+\begin{equation}\label{eq:ce-annulus}
+                  c< f/s^{\alpha_\rho}\le C .
+\end{equation}
+Indeed, Theorem~\ref{thm:cluster} with $k=3$ gives the upper
+bound since its power is $\alpha_\rho+O(\delta)$ and
+$\delta\log(1/s)=o(1)$. Use a finite cover of the compact
+reference spectra. This leaves an interval of amplitudes
+bounded away from both zero and infinity. Section~\ref{sec:critical-component} restricts the tilt
+directions that can still contribute positive measure
+inside this interval.
+
+
+\paragraph{Strategy and scales.}
+If the line theorem failed for every choice of constants,
+we could take $\eta=1/k$, $c,s_0\le1/k$ and choose a violating
+segment for each $k\to\infty$. Thus $s,p\to0$ and
+\[
+  T=1/s,\quad L=\log T,\quad l=\log(1/p),\qquad
+                  l/L\longrightarrow0 .
+\]
+In particular $T^{-\gamma}$ beats every fixed power of
+$L$ and $1/p$, whereas $L$ itself may be arbitrarily large
+compared with $1/p$. Normalize as in
+Section~\ref{sec:inner-tilt}. Estimates with subscript $1$
+include one $\nu$ derivative, uniformly for $|\nu|\le1$;
+write $O_l$ to allow a fixed power of $l$. A section defined
+by a radius is differentiated \emph{at that radius}.
+All constants below can depend on the compact bounds and $\gamma$.
+
+First set the weak target equal to $I$. Reflection singles out
+the returning line which turns towards the spike. We will see
+that its lead in reciprocal radius is comparable to $p^2T$,
+much longer than the time it needs to turn once it is macroscopic.
+We track the last angle past this turn, then restore the weak
+spectral perturbation. Only a first derivative along the line is
+needed. The entire interval in $\nu$ will be followed, without
+assuming that any of its points fail.
+
+\begin{lemma}[The signed split]\label{lem:ce-split}
+For the scalar weak target, let $a_r$ be the comparison
+radius for $h=0$. Stop on its increasing branch at
+$Ta_r=p^{-3/2}$. The actual returning radii $a>b$ satisfy
+\begin{equation}\label{eq:ce-gap}
+ a,b\sim a_r,\qquad
+ d:=\frac{1/b-1/a}{T}\asymp p^2,\qquad |\partial_\nu d|\le Cp^2.
+\end{equation}
+In the midpoint coordinates of \eqref{eq:ss-proj} one can choose
+the signs so that
+\[
+  P=(x,0),\qquad z=(0,z_e),\qquad x^2+z_e^2=1,\quad z_e>0,
+  \qquad cp\le x\le O_l(p),\quad |\partial_\nu x|=o(p).
+\]
+Here $c>0$ denotes a lower bound independent of the sequence.
+The small block has $|H|_1+|H^{-1}|_1\le C$ and
+\begin{equation}\label{eq:ce-start}
+ |w|_1+|\theta|_1=o(p),\qquad
+            \phi=c_T p\nu+o(p)\quad\text{in }C^1,\quad
+                       0<c_1\le c_T\le C_1
+\end{equation}
+after choosing the orientation of the small plane.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be the other unit vector in the weak rotation plane,
+perpendicular to $j$. Take the involution $J$ equal to $+I$
+on $(i,e)$ and $-I$ on $(j,n)$. The logarithm of $-R$
+anticommutes with $J$, including the $\nu$ term. Hence
+$JX$ is symmetric with target
+$B_J=JD$ of eigenvalues $1,\rho,-1,-1$ on $(i,e,j,n)$.
+On the active pair label the eigenvalues of $JX$ by $a,-b$
+before ordering the radii. They have opposite signs throughout
+the comparison interval by the active-to-small gap. In the
+midpoint section starting from $(i,j;n,e)$ the common frame
+respects the two eigenspaces of $J$: apply $X\mapsto JX^\top J$
+and use uniqueness of horizontal transport. Thus $G$ is diagonal,
+$P,z$ have the indicated zeros and $a$ is the radius on the
+$i$ line in this convention. In particular crossing $a=b$
+would not give a singular equation in these coordinates.
+
+Use the entry proof of Lemma~\ref{lem:ss-lift} with $K=Tp^{3/2}$
+and $r_0=p^{3/4}$, varying only the amplified tilt $v=T^{\alpha_\rho}h$.
+Here the powers in the frame bounds can be taken in $l$, not
+$L$: the weak target is fixed, the entry at fixed $M$ costs a
+constant by \eqref{eq:tail-entry}, and the remaining integration
+has length $O(\log l)$ in the clock of \eqref{eq:tail-lag}.
+In detail, on $|v|\le c_2r_0$ the active block and the even radius of the small block change
+by $O_M(|v|^2)$ at $M$ entry, by the first variations below.
+The frame changes and the small angle then cost $O_l(r_0)$,
+and the active normalized error at $\lambda=\log(Ta_r)$ is
+$O(r_0^2\e^\lambda)$ by the weighted integration in
+Lemma~\ref{lem:ss-lift}, taking $c_2$ small. The skew error
+of the normalized active block is $O_l(r_0^2)$ by its damped
+row, with the comparison skew subtracted. These estimates
+hold on the complex ball used in that lemma. In the small
+block the even radius has zero first variation: an in-plane
+tilt is off-block to first order, and a tilt along $n$ changes
+only the planar angle to first order.
+
+In particular $d$ is analytic and bounded by $C r_0^2$
+on this ball. It vanishes identically for pure $n$ tilt,
+is even in $v$, and is even in $v_n$ separately by reflection
+in $n$. Thus its quadratic term on the line is independent
+of $\nu$ and the remaining terms cost
+$O(p^4/r_0^2)=o(p^2)$ in $C^1$ by Cauchy's estimate.
+This proves the upper bounds in \eqref{eq:ce-gap}.
+To show the strict sign, set $\nu=0$. The line $n$ decouples.
+Let $u_0$ be the remaining unit eigenvector of $JX$ besides
+the two active ones in $(i,j,e)$. Its eigenvalue is negative.
+The scalar reciprocal equations give the exact identity
+\begin{equation}\label{eq:ce-trace}
+     \dot d+ab\,d
+       =\frac{\rho-u_0^\top B_J u_0}{T}
+       \ge\frac{\rho-1}{T}(1-|u_0^\top e|^2).
+\end{equation}
+This holds from time zero with $d(0)=0$: use the single
+positive eigenvalue in the triple and the larger absolute
+negative eigenvalue. At a tie use the outgoing branch.
+On $[c_3T,2c_3T]$ for fixed small $c_3>0$ the squared
+projection on the returning pair is at least $c p^2$.
+Indeed the mixed response \eqref{eq:ss-coop} gives a
+first-order projection of norm at least $cp$ (use the
+$u_-$ row on this interval); the gap in $TX$ is uniform
+there and the second derivatives are bounded by the entry
+calculation. From this interval to the stop $\int ab\,\dd t$
+is bounded, by compact scaled continuation and then
+$a,b\asymp a_r$ on the increasing branch.
+Integration proves the lower bound. On this interval and
+afterwards the two branches coincide with the active labels
+used above, by the gap to the remaining radius.
+
+The common projection has first-order response at least $cp$
+by \eqref{eq:ss-coop}, independent of $\nu$, and the small
+angle has the asserted first-order response by \eqref{eq:tail-seed}
+and the scalar angular equation through the stop. In both
+rows Cauchy's estimate on the same ball gives a remainder
+$O_l(p^2/r_0)=o(p)$ in $C^1$. For the tilt $w$ the linear
+response to $v_n$ vanishes. The linear response to the
+in-plane component is $O(p l^{-\lambda_\rho})$ at the stop:
+use the last damped row of Theorem~\ref{thm:tail-belt}
+with only the comparison angle forcing $O_l(p\e^{-\lambda})$.
+The active angle itself is $O_l(p^{3/2})$ in $C^1$ by the
+skew estimate above. This proves \eqref{eq:ce-start}.
+\end{proof}
+
+\begin{lemma}[Transport to the last angle]\label{lem:ce-transport}
+Under the hypotheses of Theorem~\ref{thm:critical-end}, including
+the weak spectral perturbation, one can stop each orbit smoothly
+in $\nu$ with two macroscopic radii and two radii comparable
+to $1/T$. In common frames at this stop the active block is
+arbitrarily close to its positive target compression and the
+small target compression is $I+o(1)$. The even data
+$(A,C,b,H,p)$ of \eqref{eq:switch-weighted} have bounded
+$C^1$ norm, and, denoting the active block by $B_a$,
+\begin{equation}\label{eq:ce-delivered}
+  |w|_1+|\skw B_a|_1=o(p),\qquad
+                  \phi=c_T p\nu+o(p)\quad\text{in }C^1 .
+\end{equation}
+The letters $b,p$ in the list of even data refer only to
+the notation in \eqref{eq:switch-weighted}.
+\end{lemma}
+
+\begin{proof}
+We first keep $D_w=I$. Retain the signed frame in
+Lemma~\ref{lem:ce-split}; in particular $y=0$ identically.
+Write $x=\sin\alpha$, $z_e=\cos\alpha$ and $d_0=\rho-1$.
+Let $W=|w|+|\theta|$, $F=W+|\phi|$
+(here $F$ denotes a size, not the common frame).
+We give details of the clocks because an estimate exponential
+in the physical duration would lose the conclusion.
+
+\paragraph{Separating the two radii.}
+Use $\lambda=\log(Ta)$ from the stop of
+Lemma~\ref{lem:ce-split} to $4l$. The starting value is
+$3l/2+O_l(p^{1/2})$, also in one derivative, by the normalized
+active estimate and evenness. We claim at $4l$
+\begin{equation}\label{eq:ce-four}
+ d\asymp p^2,\quad |d|_1\le Cp^2,\qquad
+ x\ge cp,\quad x=O_l(p),\quad |\partial_\nu x|\le Cx,\qquad
+ Tb\asymp p^{-2},\quad |\partial_\nu\log b|\le C .
+\end{equation}
+The bounds on $H$ and \eqref{eq:ce-start} persist.
+Indeed $\dot\lambda=a(C_a-a)$, with $C_a$ the pairing on the
+first line. While $|x|+F$ is small this pairing is
+$1+d_0 x^2+O(F^2)$ and $a=o(1)$.
+There is no rotation of the eigenbasis of $G$ within its plane.
+In particular the large multiplier of the common orientation
+at a closing gap is absent. The exact reciprocal equation is
+\[
+  \frac{\dd d}{\dd\lambda}
+    =\frac{-b d+\e^{-\lambda}(C_a-C_b)}{C_a-a},
+     \qquad C_a-C_b=d_0 x^2+O(F^2),
+   \qquad b/a=(1+\e^\lambda d)^{-1}.
+\]
+As long as $d\asymp p^2$, the log derivatives of $b$ in
+the parameter $d/p^2$ are bounded, also for the cross
+multipliers. In this clock the two cross velocities and
+their smooth coefficients cost $C/\lambda$, since
+$\log(Tb)\gtrsim l$. The small intrinsic speed costs
+$C\e^{-\lambda}$. More explicitly, \eqref{eq:ss-proj}
+and the angular calculation of \eqref{eq:ss-odd} give
+\begin{align*}
+ \frac{\dd x}{\dd\lambda}
+    &=\frac{d_0 x(1-x^2)}{2\lambda(C_a-a)}
+                          (1+O(1/\lambda))+O(F^2/\lambda),\\
+ \frac{\dd |w|}{\dd\lambda}
+    &\le C(W+|\phi|/\lambda+F^2)/\lambda,\\
+ \frac{\dd|\theta|}{\dd\lambda}
+    &\le -c m|\theta|+C m(|x|+F)|w|+C F(|x|+F)/\lambda,\\
+ \left|\frac{\dd\phi}{\dd\lambda}\right|
+    &\le C\e^{-\lambda}F+C(|x|+F)|w|/\lambda ,
+             \qquad m=\Lmean(a,b)/a .
+\end{align*}
+These estimates apply even at the initial small gap: the
+active angle uses the sum of the radii, and the frame terms
+are products of a cross velocity and $w$. In the first row
+the even coefficient is the $ee$ entry in $M_a$ from
+\eqref{eq:ss-proj}. Its relative remainder has the indicated
+size also in first derivatives in $H$. In the second row
+the pure $\phi$ input occurs only in the cross remainder.
+The small radius row costs $C(\e^{-\lambda}+F(|x|+F)/\lambda)$.
+All bounds here and below on smooth remainders retain the
+displayed factors before differentiation.
+
+For clarity, first continue with $|d|_1/p^2$ bounded by twice
+a fixed bound at entry and $d$ above half its entry lower bound.
+The kernels in the $\theta$ row integrate $m$ with bounded
+mass, and $\int\dd\lambda/\lambda=O(1)$. The same kernels
+work for its derivative: $|\partial_\nu m|\le C m$, and
+differentiating the damping multiplies the undifferentiated
+angle. Thus the last three rows propagate $W_1=o(p)$
+and $\phi=c_Tp\nu+o(p)$ in $C^1$, using first a ball
+$|x|_1+F_1\le p^{3/4}$, where subscripts on sums of norms
+include the differentiated variables. The $x$ equation gives
+$cp\le x\le O_l(p)$ and $|\partial_\nu x|\le Cx$
+by integrating its bounded total multiplier and the
+$O(p^{3/2}/\lambda)$ errors, including the initial time shift.
+The small radius stays in a compact positive range in $C^1$.
+Finally the total change of $d$ in $C^1$ is at most
+$O_l(p^2(p^{3/2}+p^{-2}/T))=o(p^2)$. This closes the bounds
+and proves \eqref{eq:ce-four}.
+
+\paragraph{Turning towards the strong direction.}
+Continue to $a=a_0$ with $a_0>0$ small and fixed in the clock
+$\dd u=\dd\lambda/(2\lambda)$. Then continue with
+$\dd u=a\,\dd t/(2\lambda)$ for $C_0 l$ more units, where
+$C_0$ is fixed sufficiently large. The first clock has length
+$O(\log L)$; the second has physical length $O(Ll)$ since
+$a$ stays bounded above and away from zero. On these intervals put
+\[
+ k=\begin{cases}(C_a-a)^{-1}&a\text{ clock},\\
+                 1&\text{after the switch},\end{cases}
+ \quad \chi=|\sin\alpha\cos\alpha|,\qquad
+ \omega=\frac{\lambda}{Ta}+\frac{\lambda b}{a\log(Tb)} .
+\]
+Thus $\dd t/\dd u=2k\lambda/a$. While $Tb\asymp p^{-2}$,
+$\int\omega\,\dd u=o(1)$: the first integral costs
+$O(p^2/l+p^4)$ before the switch and $O(Ll/(Tp^2))$ suffices
+after it. Also $\int b\,\dd t=O(p^2+Ll/(Tp^2))$.
+The reciprocal equation and \eqref{eq:ce-four} therefore
+preserve the bound on $Tb$. Here $\lambda/\log(a/b)$ is
+bounded, including at the first endpoint.
+
+Here are the equations used on the turn. On the first
+$C_2l$ units of the combined clock, stopped earlier if
+necessary, the even rows have the form
+\begin{equation}\label{eq:ce-turn}
+ \alpha'=k d_0\sin\alpha\cos\alpha(1+O(1/\lambda))+O(F^2),
+ \qquad |H'|\le C(\omega+F^2).
+\end{equation}
+For the angular variables we use
+\begin{align}
+ (|w|)'&\le C\omega |w|+
+       C\chi(|\theta|+|\phi|/\lambda)+C F^2,\notag\\
+ (|\theta|)'&\le-c|\theta|+C\chi |w|+C F^2,\label{eq:ce-odd}\\
+ |\phi'|&\le C\omega F+C\chi|w|+C F^2 .\notag
+\end{align}
+To check the first equation of \eqref{eq:ce-turn}, at zero
+odd variables the common rotation is the $e$-row of the
+cross velocity for $a$, with cross entry $d_0 x z_e$.
+This gives the equation directly in the angle, without division
+by $z_e$. The radius equation is even by transposition; the
+frame terms in $H'$ contain the product of $w$ with the
+difference of the two cross velocities. Equations
+\eqref{eq:ce-odd} follow columnwise as in \eqref{eq:ss-odd},
+using $y=0$, with $1/\lambda$ in the $a$-column remainder.
+The $b$ cross column of the even target is zero. In particular
+the linear self terms in $w$ are separate dampings on the two
+columns, of orders one and $\lambda b/(a\log(Tb))$,
+with errors of relative size $O(1/\log(Tb))$ or smaller.
+The $\theta$ damping is comparable to
+$\lambda\Lmean(a,b)/a\asymp1$. The smooth coefficients of
+these terms have bounded derivatives in the angular variables,
+$H$, and the log radii; for the two dampings in $w$ derivatives
+preserve their respective orders. This follows by the
+cross quotients \eqref{eq:rec-cross} or \eqref{eq:ss-proj}
+and the expansion preceding \eqref{eq:ss-odd}.
+
+We spell out the uniformity in $\nu$. Until $\alpha$ reaches
+a fixed small positive constant, bootstrap $F_1\le p^{3/4}$.
+Then $\alpha'\ge c\alpha$ since $\alpha$ starts above $cp$.
+Consequently this part lasts $O(l)$, and
+$\int\chi\,\dd u\le C$. To reach a fixed small neighborhood
+of $\pi/2$ costs $O(1)$ further time. For derivatives on the
+first part use $r=\partial_\nu\log\tan\alpha$.
+Differentiating \eqref{eq:ce-turn} after dividing by
+$\sin\alpha\cos\alpha$ gives
+\[
+ |r'|\le C(\alpha^2+1/\lambda+p^{1/2})
+         (1+|r|+|\partial_\nu H|+|\partial_\nu\log b|).
+\]
+Indeed before the switch $a$ is prescribed, the derivative
+of the leading speed factor costs
+$C(\alpha^2|r|+F_1^2)$, and afterwards $k=1$.
+On this $O(l)$ interval $\lambda\ge 4l-O(1)$.
+The log derivative of $a$ on the second clock, suppressed
+on the right, is bounded by a constant times one plus the
+running supremum of $|\partial_\nu\alpha|$: there
+$(\log a)'=2\lambda(C_a-a)$, whose scalar self derivative
+is $-2\lambda a+O(1)$, with $a\ge a_0$. The $H$ and
+$\log b$ rows have integrable coefficients bounded by
+$C(\omega+F_1^2+\lambda b/a)$, whose integral is $o(1)$.
+Gronwall gives bounded derivatives and
+$|\partial_\nu\alpha|\le C\chi$. On the bounded middle
+turn the unweighted derivatives stay bounded.
+
+Integrating \eqref{eq:ce-odd} gives $W=o(p)$ and
+$\phi=c_Tp\nu+o(p)$: the growth coefficient costs
+$C\int(\omega+\chi)$, the pure angle forcing costs
+$O(p/l)$, and the quadratic remainder costs $O(lp^{3/2})$.
+For their derivatives the same argument applies. More
+explicitly, derivatives of the cross coefficient cost
+$C(\chi+|\partial_\nu\alpha|)$ and derivatives of a
+damping multiply the corresponding base component.
+The integrals of the dampings times their base components
+are $o(p)$ by retaining the negative terms in the two
+column estimates and the $\theta$ estimate. This proves
+the $C^1$ assertions and closes the bootstrap. The constants
+in the time to the fixed neighborhood of $\pi/2$ are
+independent of $C_0$; take $C_0$ larger than twice that
+bound in units of $l$.
+
+\paragraph{After the turn.}
+The remainder of the first clock can be arbitrarily long
+compared with $l$. One must not integrate a constant $O(F^2)$
+error over it. In this region set
+$U=(z_e,w_a,\theta)$, where $w_a$ is the first column
+of $w$. At $U=0$ the first line decouples. The equations
+of $U$ vanish and the residual rows for $w_b,\phi,H,\log b$
+differ from the isolated ones by $O(|U|^2)$ by the last
+reflection in \eqref{eq:ss-reflection}, now in the present
+clock. The multipliers are bounded since $\lambda/\log(a/b)$
+is bounded. The linear part at $U=0,w_b=\phi=0$ is strictly
+damped, by \eqref{eq:ss-proj} and the two column dampings
+above. Uniformly after entry at $u_*$,
+\[
+ |U|+|\partial_\nu U|\le C\e^{-c(u-u_*)}.
+\]
+For the value estimate take the entry box small. For the
+derivative use the same kernel: differentiating a coefficient
+multiplies $U$, and $\partial_\nu\log a$ has bounded gain
+as above. The residual rows have integrable coefficients
+$C(\omega+\lambda b/a)$ plus an error bounded in derivative
+by $C|U|(|U|_1+|U|\cdot|\partial_\nu(H,w_b,\phi,\log b,\log a)|)$.
+Integration and absorption on a small entry box give bounded
+remaining derivatives: the derivative of $U$ has bounded
+integral with gain $O(\sup |U|)$ from the remaining rows.
+This also gives the displayed decay with a smaller exponent.
+
+For precision about the odd estimates, $(w_a,\theta)$ has
+forcing at most $C |z_e|(|w_b|+|\phi|/\lambda)$ by reflection,
+transposition and the pure-angle coefficient in \eqref{eq:ce-odd}.
+In the residual odd rows the quadratic error costs at most
+\[
+ C|U|(|w_a|+|\theta|)+C|U|^2(|w_b|+|\phi|/\lambda)
+\]
+for the tilt row; in the angle row the same bound holds
+with the pure angle term replaced by $C\omega|\phi|$,
+since the frame term contains $w$ and the intrinsic speed
+is $O(\lambda/(Ta))$. To see the pure-angle bound, set
+$w=\theta=0$: only the difference of the two cross
+velocities can force a tilt, and the companion cross entry
+vanishes while the first one carries $z_e/\lambda$ after
+taking the difference. These estimates hold under the product
+rule as well. Hence the fast odd rows have $C^1$ integral
+and supremum bounded by $o(p)+C\sup |w_b|_1$; the contribution
+back to the slow tilt has arbitrarily small gain by smallness
+of $\sup |U|$. In the differentiated estimate one first
+absorbs at order zero, then treats products with
+$\partial_\nu U$ as known integrable coefficients multiplying
+the base odd errors. The isolated tilt row vanishes at zero
+tilt for any $\phi$ since the residual target is scalar.
+Thus $W_1=o(p)$ and the change in $\phi$ is $o(p)$ in
+$C^1$ also on this tail. The small block stays in a compact
+invertible set: the intrinsic motion is integrably small
+and the even frame error is quadratic in the odd variables
+with the preceding decoupling. At the end $|U|_1=o(1)$,
+since at least a constant times $l$ units remain after entry.
+
+
+\paragraph{Restoring the weak spectrum.}
+Up to the end of this turn the actual data differ from the
+reflected data in $C^1$ by $O(T^{-\gamma}(L/p)^C)$.
+Here are details of this comparison.
+Up to the fixed $M$ entry use the weighted comparison in
+Theorem~\ref{thm:tail-belt} with cost $O(\delta L)$, also
+on a fixed smaller complex $\nu$ disk about each parameter
+value. Up to the stop of Lemma~\ref{lem:ce-split} the
+normalized equations have bounded first two derivatives per
+unit $\log(Ta_r)$ on an interval of length $O(l)$.
+At that stop the relative spectral gap is at least $cp^{1/2}$.
+Thus passing to ordered frames costs only powers of $1/p$.
+
+Between this stop and $\lambda=4l$ one can instead keep the
+two by two block intact, using the reflected base radius
+$a$ as an external scale and the same elapsed physical time
+for the two solutions. In fact to $\lambda=2l+C_3$, for
+fixed large $C_3$, the condition number stays bounded by
+\eqref{eq:ce-four} and its proof. The scaled equations
+then have bounded derivatives per unit $\lambda$, so the
+comparison costs only $\exp(O(l))$. The endpoint has a
+fixed relative gap; changing to the actual section there is
+smooth with bounded cost by $\dot a\ge c a^2$ in these
+scaled units. From there to $4l$ the separated equations
+in $\lambda$ with log radii again have bounded derivatives,
+since $a/b$ stays uniformly above one. These comparisons
+use the same base clock for each $\nu$; its speed and the
+normalized blocks have bounded first derivatives by the
+preceding estimates. Beyond $4l$ all angular and residual
+rows in $u$ have bounded first two derivatives for the
+unrestricted frames, by the bounded ratios of the logarithms.
+The extra orientation rate is $2\lambda k_{ab}/a=O(1)$.
+Only the post-switch $\log a$ row costs $O(L)$, and its
+stable kernel has mass $O(1/L)$. Gronwall thus costs
+$\exp(O(l+\log L))$ in values and one variation. For the
+variation subtract the two linear equations, using the
+same kernel on the $O(L)$ row. This proves the claimed
+estimate by continuation, since even after these losses
+the error is smaller than every power of $p$ and $1/L$.
+
+\paragraph{Finishing the two returns.}
+The leading left and right vectors are now close to the same
+signed $e$, and $a$ is close to $\rho$, also in one derivative,
+by the stable radius equation. The other radii are
+$b\asymp 1/(Tp^2)$ and two of order $1/T$. Continue for a
+fixed elapsed physical time $L^3$. The old line and its
+variation approach the exact spike block with error
+$O(\exp(-cL^2))$. To check this, use graph frames about $e$
+on either side, with offsets $l_1,r_1$. The physical linear
+operator for the offsets is
+\[
+ -\frac{a}{2L}
+ \begin{pmatrix}\rho I&-D_w\\-D_w&\rho I\end{pmatrix}
+       +o(1/L).
+\]
+Indeed $\log(Tb)=O(l)=o(L)$, so all three cross weights
+agree to relative $o(1)$ by \eqref{eq:rec-cross}.
+The gap is fixed and the offset equations vanish at zero
+for every complementary block. The radius is forced only
+quadratically, as in the relaxation after
+Lemma~\ref{lem:inverse-pass}. In this clock the isolated
+residual motion costs $O(L^3/(Tp^2))$ in total in its flag
+and log-radius coordinates. The additional frame motion
+has bounded integral $o(1)$ also in one derivative, by
+the stable kernel and the quadratic frame terms. The
+same angular estimates as after the turn preserve
+\eqref{eq:ce-start}: the pure small-angle forcing in the
+first tilt costs $O(1/L)$ times the offset in the $t/L$
+clock, and the weak perturbation costs $O(T^{-\gamma}(L/p)^C)$
+by the same stable comparison, now on the whole wait.
+Equivalently extend the reflected tail preceding this
+paragraph by $L^3$ physical units and use stable convolution
+for the differences. No factor exponential in $L^2$ is spent.
+Passing to the three-dimensional midpoint coordinates then
+removes the first column with exponentially small error.
+
+Continue to $b=b_f$ small and fixed. We justify neglecting
+the old line even though the next initial radius in units
+of $1/T$ now diverges. Up to $b=T^{-1/2}$ all old cross rates
+are comparable to $1/L$. In the preceding linear operator
+the factor $I$ on the left of the block matrix is replaced
+by a uniformly positive block diagonal mobility: its two
+blocks have the paired residual frames as eigenbases with
+eigenvalues $L/\log(a/\sigma_j)$. The error is $o(1/L)$,
+by the exact two cross quotients since $\sigma_j/a=o(1)$.
+Use the fixed positive block matrix displayed above as
+quadratic form. It gives decay at rate $c/L$, without
+differentiating the mobility. This part takes at least
+$cTp^2$ time by the bounded reciprocal speed. On the rest,
+as long as the second pairing stays positive and bounded
+below, the cost is at most $\exp(C\sqrt T)$, negligible
+against $\exp(cTp^2/L)$. The same bounds apply with $b$
+as clock: changing speed multiplies the principal term by
+a positive scalar; derivatives of coefficients multiply a
+decaying old error. All coefficient derivatives cost at
+most powers of $T$, absorbed already by $\exp(-cL^2)$.
+The scalar radius error uses stable convolution throughout.
+These estimates apply on prefixes with bounded residual
+variations, closing by the following bounds.
+
+In the residual equations use the clock of
+Lemma~\ref{lem:cluster-last} with $M=Tb_{\rm in}\asymp p^{-2}$
+at entry, keeping the scale $T$ fixed. The length is
+$O(\log L)$; the moving lower endpoint in $\log\log(Tb)$
+has derivative $O(1/l)$ by the log-radius bound.
+In this clock all coefficients have bounded derivatives.
+Replacing $D_w$ by $I$ and dropping old errors costs
+$o(p)$ in $C^1$ by Gronwall, since $T^{-\gamma}(L/p)^C=o(p)$.
+For the scalar target the tilt equation vanishes at zero
+tilt for every small block and has strictly negative
+symmetric linear part by \eqref{eq:cluster-w}. The even
+frame velocity vanishes at zero tilt as well. Hence the
+tilt has $o(p)$ supremum and integral in $C^1$.
+Indeed its differentiated source is bounded by the base
+tilt times the other variations, and the intrinsic
+coefficient $\omega$ in \eqref{eq:cluster-phi} has integral
+$O(1/M)=O(p^2)$. The other rows have bounded derivatives
+by integration and absorption of these two small integrals;
+the moving endpoint contributes the starting field times
+$O(1/l)$. Thus the small angle changes by $o(p)$ in $C^1$,
+the small radius stays in a compact positive range, and
+the pairing on the returning line stays near one, as required.
+
+Join the two leading directions and wait a fixed time
+to put their block as close to its compression as required.
+The fixed wait preserves the estimates by the bounded
+normalized derivatives and transposition: at zero active
+skew and tilt, the small angle enters only through the
+cross remainder and the small intrinsic equation. This proves
+\eqref{eq:ce-delivered}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical-end}]
+Reset time to $T$ at the section of Lemma~\ref{lem:ce-transport}
+and express each endpoint in its own common basis. The
+target remains symmetric positive definite. The two
+remaining target values are near one, and the active
+compression is bounded below by $1-o(1)$. The estimates
+\eqref{eq:switch-decay} and \eqref{eq:switch-weighted}
+therefore apply uniformly to failures, exactly as in
+the joining argument of Lemma~\ref{lem:cluster-last}.
+In particular the comparison allows different lost pairs.
+If $\nu_1,\nu_2$ both failed, the mean value theorem and
+\eqref{eq:ce-delivered} would give
+\[
+ c_1p|\nu_1-\nu_2|/2\le |\phi_1-\phi_2|
+     \le o(p)|\nu_1-\nu_2|.
+\]
+For the last inequality the factor $W_1(0)$ in
+\eqref{eq:switch-weighted} is essential: the derivatives
+of the even data need only be bounded. Thus at most one
+parameter fails.
+
+Conversely, the endpoints $\nu=\pm1$ succeed, since
+$|\phi|\ge c_1p/2$ there whereas failure requires
+$|\phi|\le C(|w|+|\skw B_a|)=o(p)$. Use the winding
+argument of Section~\ref{sec:switch} at this new section.
+Join the two endpoint polar matrices by the section arc
+and close it by training at the endpoints to $I$, reversing
+one path. The endpoint targets may vary, since all their
+polar factors equal $I$. Deform the arc to block data:
+linearly interpolate the target to $\diag(\rho,1,1,1)$
+in the ordered common frames, the active block to its
+corresponding diagonal block, the small positive radius
+matrix to $I$, and the tilt to zero, retaining $\phi$.
+The active block and its compression stay close, the small
+radii stay in a compact positive range after scaling,
+and the two ends remain successful by the same strict
+angle test throughout. Thus the closed loop deforms
+continuously. At the block data the small polar angle
+crosses $\pi$ once and the two training arcs complete a
+single turn. This loop is noncontractible in $\SO(4)$.
+If the whole original arc succeeded, compactified training
+would contract it, a contradiction. This proves existence.
+When $\delta=0$, setting $\nu=0$ leaves $n$ exactly reversed,
+identifying the unique failure. Finally \eqref{eq:ce-line}
+is an ordinary cylindrical chart in the three tilt variables
+for $p>0$, so Fubini gives the fixed-spectrum assertion.
+\end{proof}

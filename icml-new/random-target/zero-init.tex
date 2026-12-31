@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\skw}{\operatorname{skew}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pol}{\operatorname{pol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Lmean}{\mathsf L}
+\newcommand{\e}{\mathrm e}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\newcommand{\guidegroup}[1]{%
+  \addtocontents{toc}{\protect\par\protect\medskip\protect\noindent
+    \protect\textbf{#1}\protect\par\protect\nobreak}}
+\title{Training a linear neural ODE from zero:\\convergence and rank collapse}
+\ifdefined\IncludeNotes
+\author{Random targets: extended research notes}
+\else
+\author{Research note on random targets}
+\fi
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A linear neural ODE initialized at zero predicts the identity. It can
+represent every target of positive determinant, yet gradient flow can
+converge to a singular predictor. We ask whether this happens on a set
+of targets of positive measure. We classify the limits using monotone
+partial alignments and prove almost-sure convergence in dimensions two
+and three. In any dimension a counterexample would require two distinct
+patterns of rank loss: one on an analytic hypersurface and the other
+along whole intervals of rotations approaching it. We explain why this
+transition is impossible in dimension three for almost every spectrum.
+The question remains open for $d\ge4$.
+\end{abstract}
+
+\guidegroup{The conjecture and the proof in low dimensions}
+\section{The random-target problem}\label{sec:problem}
+
+Training toward $-I$ in the plane illustrates the obstruction.
+A rotation through $\pi$ realizes the target, but gradient flow from
+zero shrinks the predictor to zero. We fix the initialization and
+vary the target to determine how exceptional this behavior is.
+
+For $A\in L^2([0,1];\R^{d\times d})$ define $\Phi(A)=F(1)$ by
+\[
+       \partial_s F(s)=A(s)F(s),\qquad F(0)=I .
+\]
+Here $s$ denotes depth. In training time $t$ we follow the $L^2$
+gradient flow of $\Delta(A)=\tfrac12\|\Phi(A)-T\|_F^2$ from $A_0=0$.
+Write $P_t=\Phi(A_t)$. We say that training \emph{learns} $T$ if
+$P_t\to T$. Since $\det F(s)=\exp(\int_0^s\tr A(v)\,\dd v)$, we
+take $T$ in $\GL^+(d)$, the matrices of positive determinant.
+Conversely, any smooth path $F$ in this group from $I$ to $T$
+realizes $T$ with $A=(\partial_s F)F^{-1}$.
+
+\begin{conjecture}\label{conj}
+For every $d\ge2$, gradient flow from zero learns Lebesgue-almost
+every $T\in\GL^+(d)$.
+\end{conjecture}
+
+Equivalently, training succeeds almost surely for any target law
+with a density on $\GL^+(d)$, for example a Gaussian matrix with
+independent standard entries conditioned on positive determinant.
+Randomizing the initialization instead gives a different question.
+For each fixed target, the \href{../paper.pdf}{companion paper}
+proves convergence for almost every initial profile under suitable
+Gaussian laws. A null set of profiles may still contain the particular initialization
+$A_0=0$; the example $T=-I$ shows why this matters.
+
+\subsection{Results and proof strategy}
+
+\paragraph{The possible limits.}
+Write $T=UDV^\top$ in singular coordinates and $R=U^\top V$.
+The predictor starts at $R$ in these coordinates and aims at $D$.
+We call a target direction \emph{lost} if the predictor tends to zero
+on it. Section~\ref{sec:polar} shows that all other directions are
+learned, and that the number lost is even. Each lost singular value
+$\beta$ leaves a signature: the corresponding predictor singular
+value decays as $1/(\beta t)$ with the opposite orientation.
+In the plane both directions must therefore be lost together. This
+happens exactly for symmetric negative definite targets
+(Theorem~\ref{thm:plane}).
+
+\paragraph{A reduction in any dimension.}
+For a fixed choice of lost directions at a simple spectrum, failure
+is locally described by analytic equations (Lemma~\ref{lem:local}).
+A positive probability of failure would therefore imply an open set
+with the same outcome. Follow a ray $R=\exp(s\Omega)$ from the
+identity into this set. At the boundary the outcome must change:
+the limiting alignment drops strictly. Theorem~\ref{thm:interval-wall}
+shows that such a change would persist over an open family of axes
+and spectra, with a fixed outcome along an entire interval on almost
+every ray. This is the configuration to rule out in higher dimensions.
+
+\paragraph{Why dimension three closes.}
+Suppose $D=\diag(a,b,c)$ with $a<b<c$. A failure retains exactly one
+axis. Away from half-turns it cannot retain $a$, so the only possible
+transition is from retaining $b$ at the boundary to retaining $c$
+on the interval. Sections~\ref{sec:pair-bounds} and~\ref{sec:ray}
+resolve the motion on the time scale at which the axis changes.
+The angle required for failure then contains fractional powers
+incompatible with analytic dependence on the initial rotation.
+For almost every spectrum, \emph{every} axis has at most countably
+many failing angles in $(0,\pi)$ (Theorem~\ref{thm:ray}).
+The
+\ifdefined\IncludeNotes
+stronger argument in Corollary~\ref{cor:finite-turns}
+\else
+\href{research-notes.pdf}{extended proof}
+\fi
+rules out accumulation: only finitely many angles on the
+full circle fail, including the possible half-turn.
+
+\paragraph{Separated singular values in any fixed dimension.}
+If $\beta_d\ge C d\sum_{i<d}\beta_i$ for a universal constant
+$C$, the largest value is lost exactly when $R e_d=-e_d$.
+More generally, losing every value above a sufficiently large
+gap requires exact reversal of that entire subspace. Thus for
+Haar-almost every $R$ the largest learned value is at least
+$\delta_d\beta_d$ for some $\delta_d>0$ depending only on $d$.
+When a single value lies above the gap, rank one is almost
+surely excluded in every odd dimension. In dimension four
+we prove almost-sure learning of the whole target at every
+spectrum $(b,b,b,r)$ with $r/b$ sufficiently large. Fix any
+neighborhood of $-I$ in rotation space. Outside it the conclusion
+persists for almost every sufficiently close spectrum.
+
+\paragraph{Near total reversal in dimension four.}
+We can also treat rotations close to $-I$ for every fixed
+ratio $\rho=\beta_4/\beta_1>1$. Write
+\[
+ R=-\exp\begin{pmatrix}Z&h\\-h^\top&0\end{pmatrix},\qquad
+ s=\|Z\|_F,\quad \delta=\beta_3/\beta_1-1,\qquad
+ \alpha_\rho=\sinh(\log\rho)/\log\rho .
+\]
+Keep $\rho$ in a compact subinterval of $(1,\infty)$ and
+$\beta_1$ in a compact positive interval. For some $\eta>0$,
+almost every target sufficiently near total reversal with
+$0<s\ll1$ and $\delta\le s^{1-\eta}$ is learned, with no
+restriction on the tilt $h$.
+
+At the critical scale $|h|\asymp s^{\alpha_\rho}$ we have
+a more precise result, even at fixed spectrum and $Z$.
+Write $h=s^{\alpha_\rho}(pj+qn)$, with $n$ a unit vector
+in $\ker Z$ and $j$ unit in the weak rotation plane $n^\perp$.
+Fix $p>0$, $j$ and $Q>0$. For $s$ and $\delta\log(1/s)$
+sufficiently small, exactly one $q\in[-Q,Q]$ fails.
+It tends to zero as these two quantities vanish, and is
+exactly zero when the three weak values coincide.
+The proof shows that the last angle varies to first order
+with the perpendicular tilt
+\ifdefined\IncludeNotes
+(Theorem~\ref{thm:nb-all} and Corollary~\ref{cor:nb-all}).
+\else
+(see the \href{research-notes.pdf}{extended proof}, Sections 54.6--54.7).
+\fi
+
+\paragraph{Joint limits in every even dimension.}
+Different angles grow at different rates near $-I$. To observe
+them at the same time $L\to\infty$, take $R=-\exp A$ with
+$A_{ij}=L^{-\alpha_{ij}}G_{ij}$, where $G$ is skew and
+$\alpha_{ij}=\alpha_{\beta_j/\beta_i}$ (one at equality).
+Keep $\beta_1$ in a compact positive interval. If
+$\beta_d/\beta_1\to1$, every fixed invertible $G$ gives
+success for all sufficiently large $L$, with no restriction
+on the speed of coalescence. In ordinary coordinates, sample
+$R$ from Haar measure in the chart $\|A\|_F<\varepsilon$
+about $-I$. If $\log(\beta_d/\beta_1)=O(1/\sqrt{\log(1/\varepsilon)})$,
+the success probability tends to one. The extended notes also
+give the limiting distribution of the fitting time on the
+$1/\varepsilon$ scale when the scaled log ratios converge.
+
+If $\beta_{d-1}/\beta_1\to1$ and $\beta_d/\beta_1\to\rho>1$,
+write $G$ in the block form above with weak block $Z_*$ and
+last column $g$ above the diagonal. Suppose $Z_*$ has a
+one-dimensional kernel and all its nonzero rotation frequencies
+coincide. Then every $g$ with nonzero projection on that kernel
+eventually succeeds. Thus for any density on these rescaled
+tilts the success probability tends to one. The frequency
+restriction is automatic in dimension four. More generally
+the proof allows unequal frequencies when the in-plane part
+of $g$ is nonzero and lies in a fastest rotation space
+\ifdefined\IncludeNotes
+(Theorem~\ref{thm:fr}).
+\else
+(see the \href{research-notes.pdf}{extended proof}, Section 54.8).
+\fi
+
+\paragraph{Limits with large spectral gaps.}
+
+For $d\ge3$ and a Haar rotation $R$, the probability
+of failing to learn the whole target tends to zero
+as $\max_{3\le j\le d}\beta_{j-1}/\beta_j\to0$, uniformly over
+the overall scale and the ratio of the two smallest values.
+There is also a result at finite gaps. For $d\ge4$ restrict the
+three smallest values to a compact positive interval. We give
+open regions of rotations with Haar measure arbitrarily close
+to one. On each region, failures have measure zero for almost
+every spectrum with $\max_{4\le j\le d}\beta_{j-1}/\beta_j$
+sufficiently small. In dimension four, for almost every such
+spectrum the failure probability is at most
+$C\exp(-cr/\log r)$ for $r=\beta_4$ and some $c>0$
+\ifdefined\IncludeNotes
+(see Sections~\ref{sec:dominant-axes}--\ref{sec:spike-shoot}).
+\else
+(\href{research-notes.pdf}{extended notes}, Sections 45--54).
+\fi
+
+\subsection{Implications for finite depth and momentum}
+
+A single successful flow gives simultaneous guarantees for deep
+residual networks and small inertia. Indeed, once $P_t$ is within
+$\sigma_{\min}(T)$ of $T$ in Frobenius norm, Propositions 3.1
+and 3.2 of the \href{../paper.pdf}{companion paper} apply.
+Write $\Phi_N(A)=\prod_{k=N}^1(I+A_k/N)$ with the largest index
+on the left, and $\Phi_\infty=\Phi$. Use the average squared layer
+norm at finite depth. For the dynamics
+\[
+ \eta^2\ddot A+\dot A=-\nabla\tfrac12\|\Phi_N(A)-T\|_F^2,\qquad
+ A_0=0,\qquad \dot A_0=0\ \text{if }\eta>0,
+\]
+write $P_t^{(N,\eta)}=\Phi_N(A_t)$ and
+$\Delta_t^{(N,\eta)}=\tfrac12\|P_t^{(N,\eta)}-T\|_F^2$.
+The zero profile agrees exactly with its cell averages. Thus for
+each learned target there are $N_0,\eta_0,C,\lambda>0$ such that
+for every $N\ge N_0$ including $\infty$ and $0\le\eta\le\eta_0$,
+the weights converge to a finite exact fit and
+\begin{equation}\label{eq:transfer}
+ \begin{aligned}
+ \Delta_t^{(N,\eta)}&\le (1+C\eta^2)\tfrac12\norm{I-T}_F^2\,\e^{-\lambda t},\\
+ \norm{P_t^{(N,\eta)}-P_t}_F&\le C(N^{-1}+\eta^2)\e^{-\lambda t/2}.
+ \end{aligned}
+\end{equation}
+We therefore study only the reference flow $(N,\eta)=(\infty,0)$.
+
+\paragraph{Further results.}
+The \href{research-notes.pdf}{extended research notes} include these
+proofs, the order on possible limits, quantitative tests at fixed
+spectra, and the analysis of several directions returning at different
+times. Three shorter notes study
+\href{rank-one-work.pdf}{rank-one perturbations},
+\href{inverse-predictor.pdf}{the inverse predictor} and
+\href{signed-profile.pdf}{large-dimensional limits}.
+
+\ifdefined\IncludeNotes
+\clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\fi
+
+\section{The predictor equation and its limits}\label{sec:polar}
+
+\subsection{From the depth profile to a matrix flow}
+
+The choice $A_0=0$ closes the evolution on the predictor. This
+removes the depth variable and leaves a finite-dimensional problem
+in which the singular values and the relative rotation of the
+target play different roles.
+
+\paragraph{Endpoint evolution.}
+At fixed training time write $G(s)=P F(s)^{-1}$. Variation of
+constants gives $D\Phi(A)[B]=\int_0^1G(s)B(s)F(s)\,\dd s$, so
+the training velocity is $B=\partial_t A=G^\top(T-P)F^\top$.
+The vector field is locally smooth in $L^2$ by the integral
+equation for $F$. Since $\int_0^t\|B_v\|_{L^2}^2\,\dd v\le\Delta(0)$,
+Cauchy--Schwarz gives a limit of the profile at any finite maximal
+time, hence global existence. Starting from zero, the velocity
+is continuous in depth, so the profile is continuous and the
+velocity is then continuously differentiable in depth.
+
+Differentiating $B$ gives $\partial_s B=-A^\top B+BA^\top$.
+It follows that
+$\partial_s(A+A^\top)=AA^\top-A^\top A$: both sides vanish at
+initialization and have equal training derivatives. Hence the
+Gram matrix $C=F^\top F$ satisfies
+\[
+ C'=F^\top(A+A^\top)F,\qquad C''=C'C^{-1}C',
+\]
+with primes denoting depth derivatives. Thus $C^{-1}C'$ is
+constant and symmetric at $s=0$. The endpoint values give
+$C(s)=(P^\top P)^s$, so $GG^\top=(PP^\top)^{1-s}$.
+Substituting $B$ in $D\Phi$ gives the predictor equation below.
+
+\paragraph{Singular coordinates.}
+Choose $T=UDV^\top$ with $U,V\in\SO(d)$ and
+$D=\diag(\beta_1,\ldots,\beta_d)$, $0<\beta_1\le\cdots\le\beta_d$.
+Set $R=U^\top V$ and $X_t=U^\top P_t V$. Then
+\begin{equation}\label{eq:flow}
+ \dot X=\K_X(D-X),\quad X_0=R,\qquad
+ \K_X(E)=\int_0^1(XX^\top)^{1-s}E(X^\top X)^s\,\dd s.
+\end{equation}
+The predictor is invertible at every finite time. Independent
+orthogonal changes of the left and right bases preserve the equation.
+Thus at fixed singular values we vary only $R$. In sections using
+the polar decomposition $T=UD$ instead, $D$ is positive definite
+but need not be diagonal, and $R=U^\top$. Both conventions give
+\eqref{eq:flow}. We use $*$ and $\top$ for the real adjoint.
+
+\subsection{Alignment and loss of rank}
+
+The polar factor of the predictor records its orientation even as
+some of its singular values approach zero. To measure its initial
+discrepancy from the target, let
+\[
+ m(0)=\tr T=\ip RD,\qquad
+ b(T)=\tfrac12(\|T\|_*-\tr T),\qquad \|T\|_*=\sum_i\beta_i ,
+\]
+where the pairing is Frobenius. The deficit $b(T)$ is zero
+for every symmetric positive definite target. The following
+identity bounds the total singular value that can be lost.
+
+\begin{lemma}[Alignment]\label{lem:align}
+Let $Q=\pol X:=X(X^\top X)^{-1/2}$ and $m=\ip QD$. With
+$X=U_X\diag(\sigma_i)V_X^\top$ and $B=U_X^\top D V_X$,
+\begin{equation}\label{eq:align}
+ \dot m=\sum_{i<j}
+ \frac{\Lmean(\sigma_i^2,\sigma_j^2)}{\sigma_i+\sigma_j}
+ (B_{ij}-B_{ji})^2\ge0,
+ \qquad
+ \Lmean(a,b)=\int_0^1 a^{1-s}b^s\,\dd s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $H=(X^\top X)^{1/2}$, $\Omega=Q^\top\dot Q$. Subtraction of the
+transpose in $Q^\top\dot X=\Omega H+\dot H$ gives
+$\Omega H+H\Omega=Q^\top\dot X-\dot X^\top Q$. In the $V_X$ basis the
+right hand side has entries $\Lmean(\sigma_i^2,\sigma_j^2)(B_{ij}-B_{ji})$.
+Pairing $\dot Q$ with $D$ gives \eqref{eq:align}, without differentiating
+singular vectors.
+\end{proof}
+
+\subsection{Which directions survive?}
+
+The full alignment measures the total loss of singular values.
+To identify them separately we track every leading group of
+predictor singular directions, including at a crossing.
+
+\begin{lemma}[Partial alignments in any dimension]\label{lem:partialalign}
+In a singular value decomposition $X=\sum_i\sigma_i l_i r_i^\top$
+let $m_k=\sum_{i\le k}l_i^\top D r_i$, choosing the largest such
+sum at a tie. Order the singular values decreasingly. Then $m_k$ is nondecreasing
+for every $k$, with $m_d=m$. At regular times, with $B_{ij}=l_i^\top D r_j$,
+\begin{equation}\label{eq:partial-budget}
+ \sum_{k=1}^d\dot m_k\ge \tfrac12\sigma_d\sum_{i\ne j}|B_{ij}|^2 .
+\end{equation} At time zero $m_k$ equals the sum of the $k$ largest eigenvalues
+of $\sym T$. In particular, in odd dimension,
+$\sigma_1(t)\ge\min(1,\beta_1)$ for every $t$.
+\end{lemma}
+\begin{proof}
+Across a strict gap
+$\sigma_i>\sigma_j$, differentiating the singular decomposition in
+\eqref{eq:flow} shows that the contribution of the pair $i,j$ to
+the derivative of $B_{ii}$ is
+\[
+ \frac{\Lmean(\sigma_i^2,\sigma_j^2)}2
+ \left(\frac{(B_{ji}+B_{ij})^2}{\sigma_i-\sigma_j}
+       +\frac{(B_{ji}-B_{ij})^2}{\sigma_i+\sigma_j}\right).
+\]
+Indeed the sum and difference of $l_j^\top\dot l_i,r_j^\top\dot r_i$
+are the two corresponding quotients times the logarithmic mean.
+For pairs inside the first $k$ the first terms cancel, leaving twice
+the nonnegative second term. For a persistent tie the symmetric
+off-diagonal term vanishes, and the difference formula still holds.
+
+Each pair contributes across at least one cut. Since
+$\Lmean(x^2,y^2)/(x+y)=\Lmean(x,y)/2\ge\min(x,y)/2$,
+the sum over cuts gives \eqref{eq:partial-budget}, also at persistent ties.
+
+At isolated crossings we use the right-hand ordering. Locally one can choose analytic
+singular branches before ordering: diagonalize $X^\top X$ in analytic
+orthonormal frames for its separated spectral clusters. Within a
+multiple cluster subtract the scalar trace average and divide by the
+first nonvanishing power of the time increment; the resulting analytic
+symmetric matrix has at least two separated clusters at the center.
+Induction on block size finishes, with a scalar block requiring no
+further choice. The frames for separated clusters are obtained by
+projecting fixed basis vectors with the contour integral of the
+resolvent and orthonormalizing. Recover $l_i=Xr_i/\sigma_i$.
+Distinct branches cross only at isolated times locally. In a tied
+block of value $\sigma$, differentiation gives
+$\sym B_{\rm block}=\sigma I+\diag(\dot\sigma_i)/\sigma^2$ in
+these frames. The ordering immediately to the right selects the
+largest derivatives at the tie, hence the maximum pairing; equal
+derivatives give the same contribution. Any jump is therefore upwards.
+
+Initially $Q=R$ and all singular values equal one, so the maximum
+is the sum of the top eigenvalues of $\sym(R^\top D)$, orthogonally
+similar to $\sym T$. In odd dimension $R$ has a fixed axis, giving
+$m_1(0)\ge\beta_1$. Apply scalar comparison to
+$\dot\sigma_1=\sigma_1^2(m_1-\sigma_1)$ almost everywhere.
+\end{proof}
+
+\begin{proposition}[Signed limiting spectrum]\label{prop:profile}
+In the ordered predictor frames of Lemma~\ref{lem:partialalign},
+the matrix $B$ tends to a diagonal
+matrix with entries $b_i$ whose absolute values are the singular
+values of $D$, counted with multiplicity. The number $q$ of negative
+entries is even. For each $i$,
+\[
+ b_i>0:\quad \sigma_i(t)\to b_i,\qquad
+ b_i<0:\quad t\sigma_i(t)\to -1/b_i .
+\]
+Every accumulation point of $X_t$ is $D\Pi$, where $\Pi$ is an
+orthogonal projector commuting with $D$. It retains the positive
+entries in the list above, with their multiplicities. In particular
+\begin{equation}\label{eq:limit}
+ m_\infty=\tr D-2\tr((I-\Pi)D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+With $m_0=0$ for the empty sum, each $B_{ii}=m_i-m_{i-1}$ has a
+limit $b_i$ by bounded monotonicity of the two terms. The scalar laws
+\[
+ \dot\sigma_i=\sigma_i^2(B_{ii}-\sigma_i),\qquad
+ (1/\sigma_i)'=\sigma_i-B_{ii}
+\]
+hold almost everywhere. They bound $\sigma_i$ above by
+$\max(1,\beta_d)$ and below by $c/(1+t)$. By \eqref{eq:partial-budget}
+the nonnegative quantity $\|D\|_F^2-\sum_i B_{ii}^2$ is integrable
+against $\dd t/(1+t)$. It has a limit, so that limit is zero.
+Thus the off-diagonal entries vanish. Singular values and the sign
+of the determinant of $B$ give the claimed list and parity.
+
+For $b_i>0$, comparison with the scalar equations with constants
+$b_i\pm\epsilon$ gives the limit. For $b_i<0$ the inverse grows at
+least linearly on a tail, so its derivative tends to $-b_i$ almost
+everywhere and averaging gives the stated equivalent. Along any
+convergent subsequence of paired frames we have
+$D r_i=b_i l_i$ and $D l_i=b_i r_i$ in the limit. Since $D\succ0$,
+$r_i$ belongs to the $|b_i|$ eigenspace and $l_i=\operatorname{sign}(b_i)r_i$.
+Projecting onto the positive directions gives $D\Pi$. Finally
+$m_\infty=\sum_i b_i$.
+\end{proof}
+
+\paragraph{The missing block.}
+In any left and right orthonormal frames adapted to the two
+singular clusters, let $S_t$ be the vanishing block of $X_t$ and
+$T_{cc,t}$ the corresponding block of $D$. The preceding proof gives
+\begin{equation}\label{eq:profile}
+                    tS_t+T_{cc,t}^{-\top}\longrightarrow0 .
+\end{equation}
+Indeed this holds in the paired frames and is unchanged by separate
+rotations within either block. For a simple spectrum the retained
+projector is already unique. With ties, the trapping argument in
+Lemma~\ref{lem:local} below gives convergence to a single projector;
+only the subsequential description above is used to enter that argument.
+
+Success is equivalent to reaching $\|X_t-D\|_F<\beta_1$ at a finite
+time: the loss decreases, and every singular limit is at distance
+at least $\beta_1$ from $D$. In particular success is open.
+
+\begin{theorem}[A deterministic test and an exact planar answer]\label{thm:plane}
+If $b(T)<\beta_1+\beta_2$, the target is learned. In dimension two,
+failure occurs exactly for symmetric negative definite $T$.
+Thus Conjecture~\ref{conj} holds in the plane.
+\end{theorem}
+\begin{proof}
+Any failure gives $b(T)\ge\tr((I-\Pi)D)\ge\beta_1+\beta_2$.
+In dimension two this requires $\ip RD=-\tr D$, hence $R=-I$,
+since the diagonal entries of an orthogonal matrix are at least $-1$.
+Equivalently $T=-VDV^\top$. Each diagonal entry of $X$ then starts at
+$-1$ and solves $\dot x_i=x_i^2(\beta_i-x_i)$, so it increases to zero.
+Symmetric matrices are a Lebesgue-null subset of the full matrix space.
+\end{proof}
+
+\paragraph{A persistent exceptional family.}
+In any dimension, a symmetric $R\ne I$ is an obstruction.
+Equation~\eqref{eq:flow} preserves symmetry by transposition; the number
+of negative eigenvalues of a symmetric predictor is constant at finite
+times by invertibility. It cannot approach $D\succ0$. In dimension three
+these rotations are the half-turns. For $D=cI$, convergence is equivalent
+to $-1$ not being an eigenvalue of $R$: each planar rotation block evolves as
+$a\exp(\theta J)$, $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+with
+\[
+ \dot a=a^2(c\cos\theta-a),\qquad \dot\theta=-ca\sin\theta .
+\]
+For $|\theta_0|<\pi$ the angle tends to zero since $a$ is bounded above
+and $\int_0^\infty a\,\dd t=\infty$ by $\dot a\ge-Ca^2$.
+Then $a\to c$ by scalar comparison. A $-1$ block instead collapses.
+
+\subsection{An explicit gain from the skew part of the target}
+
+The initial polar velocity supplies more information than the initial
+alignment alone. Define the corrected deficit
+\begin{equation}\label{eq:corrected}
+ b_{\rm eff}(T):=b(T)-\frac{\norm{\skw T}_F^2}{8\beta_d},
+ \qquad \skw T=\tfrac12(T-T^\top).
+\end{equation}
+
+\begin{proposition}[Alignment gained during training]\label{prop:gain}
+For every $d$ and $D\succ0$, starting at $X_0=kR$ with any $k>0$,
+\begin{equation}\label{eq:gain}
+ m_\infty\ge m(0)+\frac{\norm{\skw(R^\top D)}_F^2}{4\beta_d}.
+\end{equation}
+In particular, on failure the sum of discarded singular values is at
+most $b_{\rm eff}(T)$. Every target with
+$b_{\rm eff}(T)<\beta_1+\beta_2$ is learned from zero.
+\end{proposition}
+
+\begin{proof}
+Put $G=\skw(Q^\top D)$, $M=\sigma_{\max}(X)$, $a=\sigma_{\min}(X)$
+and $K=\beta_d$. The identity
+$2\Lmean(x^2,y^2)/(x+y)=\Lmean(x,y)$ simplifies
+Lemma~\ref{lem:align}: in the right singular basis $Q^\top\dot Q$
+has entries $\Lmean(\sigma_i,\sigma_j)G_{ij}$, with $G$ expressed
+in that basis. Consequently
+\[
+ \dot m\ge a|G|^2,\qquad |\dot Q|\le M|G|,\qquad
+ |\dot G|\le KM|G|.
+\]
+Norms here are Frobenius. Introduce angular time
+$v(t)=\int_0^t M(s)\,\dd s$. This tends to infinity:
+$M$ remains bounded by $\max(k,K)$ and
+$\dot M\ge-M^2(K+M)$. The singular value equations also give
+\[
+ \partial_t\log(M/a)
+ \le K(M+a)-(M^2-a^2).
+\]
+Indeed each extreme singular derivative is of the form
+$\sigma^2(u^\top D w-\sigma)$ for paired singular vectors $u,w$
+at almost every time, including the extremal choices at multiplicities.
+Writing $z=M/a$ gives $\dd z/\dd v\le K(z+1)$, with $z(0)=1$.
+Hence $z(v)\le 2\e^{Kv}-1$, while $|G(v)|\ge \e^{-Kv}|G(0)|$.
+Together these imply
+\[
+ \frac{\dd m}{\dd v}\ge \frac{|G|^2}{z}
+       \ge \frac{\e^{-2Kv}}{2\e^{Kv}-1}|G(0)|^2 .
+\]
+Integrating with $x=\e^{-Kv}$ gives the slightly stronger
+constant
+\begin{equation}\label{eq:gain-slack}
+ m_\infty\ge m(0)+\frac{c_0}{K}|G(0)|^2,\qquad
+ c_0=\int_0^1\frac{x^2}{2-x}\,\dd x=4\log 2-\tfrac52>\tfrac14 .
+\end{equation}
+This proves \eqref{eq:gain}. Since $R^\top D=V^\top T V$,
+the correction depends only on $T$. Apply \eqref{eq:limit}.
+\end{proof}
+
+Starting the estimate at time $t$ replaces $2\e^{Kv}-1$
+by an upper bound $z(t)(2\e^{Kv}-1)$ in elapsed angular time.
+Thus
+$m_\infty\ge m(t)+a(t)|G(t)|^2/(4KM(t))$.
+
+\input{collapse}
+\input{boundary}
+\input{moving-pair}
+\input{rays}
+
+\clearpage
+\section{The remaining problem}\label{sec:next}
+
+In dimension three the terminal angle gives the incompatible
+powers in \eqref{eq:ray-obstruction}. In higher dimensions
+Theorem~\ref{thm:interval-wall} leaves two types of transition.
+
+\paragraph{Two lost directions on both sides.}
+This is the only case in dimension four: losing four directions
+would require $R=-I$, outside the ray chart. Consider first the
+switch from losing $\{1,3\}$ to losing $\{1,2\}$. The surviving
+axes beyond the first three can also contribute to the angle
+of the missing plane.
+\ifdefined\IncludeNotes
+Corollary~\ref{cor:fast-continuation} below shows
+\else
+Corollary 28.7 in the \href{research-notes.pdf}{extended notes}
+shows
+\fi
+that a separating boundary requires one symmetry $g$ on an
+entire connected component of the set losing $\{1,3\}$,
+allowing both $R$ and the simple spectrum to vary.
+For diagonal signs $J$ with $J_{22}=J_{33}=1$,
+the possibilities are $gX=JXJ$ with $J_{11}=-1$ or
+$gX=JX^\top J$ with $J_{11}=1$. Both reverse the angle in the
+missing plane. The necessary estimate is
+\[
+       \big\|(I-g)\dd_{(R,D)}^j X_t\big\|
+                 = O_j(\e^{-\gamma t})\qquad (j=0,1,\ldots)
+\]
+locally for some $\gamma>0$, even for transverse derivatives.
+At the diagonal reversal of axes $1,3$ a planar rotation gives
+a skew response of at least polynomial size. Thus a counterexample
+at this exchange requires a separate component.
+
+\paragraph{Why one decoupled coordinate matters.}
+This component cannot meet any $R$ with $Re_i=\pm e_i$.
+For the positive sign, increase the target value on axis $i$.
+Mixing this axis with the remaining block $Q$ in direction $w$
+induces, in the large-value limit, the second-order initial
+perturbation $-\e^{-\gamma_{\rm E}}ww^\top Q$ ($\gamma_{\rm E}$
+is Euler's constant). These and the rotation derivatives span
+all matrix directions, contradicting the symmetry test.
+\ifdefined\IncludeNotes
+Section~\ref{sec:strong-axis}
+\else
+Section 44 of the \href{research-notes.pdf}{extended notes}
+\fi
+gives the argument and its range beyond this first exchange.
+
+\paragraph{A test on the successful side.}
+Let $\tau=\inf\{t:\|X_t-D\|_F<\beta_1\}$. For almost every
+spectrum in $d\ge4$, consider
+$b_{\rm eff}<\min(\beta_1+\beta_4,\beta_2+\beta_3)$, where only
+$\{1,2\}$ and $\{1,3\}$ can be lost. If failure has positive Haar
+probability there, every positive moment of $\tau$ must diverge
+near some rotation losing $\{1,3\}$, even counting only successes.
+\ifdefined\IncludeNotes
+Section~\ref{sec:wall-delay}
+\else
+The section \emph{How slowly the nearby successful runs would learn}
+in the \href{research-notes.pdf}{extended notes}
+\fi
+explains why: at distance $h$ across a separating patch, the change
+of axis takes time of order $L=\log(1/h)\log\log(1/h)$, but the
+angle left to start recovery is exponentially small in $L$.
+Fitting then takes at least $\exp(cL)$ time.
+
+Near $\{1,2\}$ failures some positive moment on successes is
+always finite. Near a $\{1,3\}$ failure with two independent
+collapse differentials the Haar tail is of order $t^{-\alpha}$ with
+$\alpha=\beta_1\beta_2\Lmean(\beta_1^{-2},\beta_2^{-2})>1$.
+Thus the \emph{final} pair determines the tail, even allowing a
+late change of axis.
+\ifdefined\IncludeNotes
+Theorem~\ref{thm:switch-tail}
+\else
+The result \emph{Two consecutive delays} in the extended notes
+\fi
+also gives a power bound at some singular intersections. The
+unresolved case is the common factor in \eqref{eq:wall-divisor},
+where both equations vanish on a hypersurface. Even a sequence of
+failures approaching this exchange along an analytic curve
+forces fast symmetry on that curve. At a generic spectrum, if
+the $\{1,3\}$ split has empty interior locally and each symmetry
+fails the exponential test for some rotation derivative, almost
+every target in a neighborhood succeeds
+\ifdefined\IncludeNotes
+(Theorem~\ref{thm:jet-neighborhood}).
+\else
+(Section~31 of the extended notes).
+\fi
+
+\paragraph{More directions lost at the boundary.}
+Some directions can recover before the final missing plane is
+selected. But the \emph{same} set $C$ must be lost at every small
+positive displacement on almost every ray. A sequence of different
+outcomes on a positive-measure family of rays would suffice to
+exclude the transition.
+
+\ifdefined\IncludeNotes
+\input{further-results}
+\fi
+\end{document}

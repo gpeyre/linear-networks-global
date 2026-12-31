@@ -1,0 +1,446 @@
+\section{Weighting the angle by the logarithmic gaps}\label{sec:weighted}
+
+In dimension three the fixed cone in Proposition~\ref{prop:qtest}
+loses information when two singular values nearly coincide. The direction
+of an eigenvector can then change quickly even if the underlying matrix
+moves slowly. We replace the squared angular error by a quadratic form
+in the logarithm of the polar radius. Its derivative has no inverse
+spectral gaps. In particular the following estimates allow crossings
+of all three predictor singular values.
+
+\begin{theorem}[A larger range at every scale]\label{thm:weighted}
+Let $d=3$ and $0<a\le b\le c$.
+\begin{enumerate}
+\item If $c\le (13/5)a$, the only failures are the half-turns.
+\item Haar-almost every relative rotation succeeds whenever
+\begin{equation}\label{eq:weighted-uniform}
+ \boxed{\quad (1+b/a)^2\,\frac{\log(c/a)}{1-a/c}\le49
+    \qquad\text{or}\qquad c\ge13b .\quad}
+\end{equation}
+The quotient is one at $c=a$. In particular the result holds for
+$c/a\le4$ regardless of $b$, and for $b/a\le13/5$ regardless of $c$.
+Under either hypothesis, any failure other than a half-turn must
+retain $c$ alone when $b<c$.
+\end{enumerate}
+\end{theorem}
+
+We give a more flexible test first. In the notation of
+Section~\ref{sec:quaternion}, put
+\[
+ y=\tfrac12(\lambda+m),\qquad y_0=y(0),\qquad
+ \xi_i=\log(\sigma_1/\sigma_i),\qquad L=\xi_3-\xi_2 .
+\]
+Thus $y$ starts at least at $a$ and increases to the surviving
+singular value on failure. We use $s_1=m_1(0)$ for the largest
+eigenvalue of $\sym T$ from Lemma~\ref{lem:partialalign}.
+Let $\phi(l)=l/(1-\e^{-l})$ with $\phi(0)=1$, and define
+\begin{equation}\label{eq:capacity}
+ B_l=\max\{l,2\sqrt{\phi(l)}\},\qquad
+ \mathcal C(l)=4\int_0^\infty\frac{\dd x}{\max(B_l,l+x)^2}
+              =4\,\frac{2B_l-l}{B_l^2}.
+\end{equation}
+The function $\mathcal C$ is nonincreasing and $\mathcal C(0)=4$.
+
+\begin{proposition}[A scalar comparison test]\label{prop:weighted}
+Fix $\tau=b$ or $c$, and suppose the start is not a half-turn.
+Suppose $L\le l$ along any trajectory satisfying $y\le\tau$ at all
+times. Then
+\begin{equation}\label{eq:weighted-test}
+ \tau-y_0<a\mathcal C(l)
+ \quad\Longrightarrow\quad m_\infty>2\tau-\lambda .
+\end{equation}
+For $a+s_1>\tau$ one can take
+$l=\log(c/(a+s_1-\tau))$ whenever $y_0\le\tau$.
+If $y_0>\tau$ the conclusion already holds by alignment.
+For $\tau=b$, the sharper comparison below always provides
+a finite radial bound, even if $a+s_1\le b$.
+\end{proposition}
+
+\subsection{An identity that stays regular at crossings}
+
+Write $X=QH$ and $h=\log H$ as in Lemma~\ref{lem:qframes}.
+In the moving tangent basis $(f_i)$ at the polar quaternion $q$,
+let $\mathcal B$ be the tangent compression of
+$\mathcal A=(\lambda I_4+\mathcal D)/2$. The eigenvalues of
+$\mathcal A$ are $\lambda,a,b,c$. In the notation of
+\eqref{eq:qframes}, $\mathcal B=(\lambda I_3+B)/2$ and
+$C=\mathcal B+(y-\lambda)I_3$. In particular
+\begin{equation}\label{eq:weighted-rel}
+ C_{11}+C_{22}=y-\mathcal B_{33},\qquad
+ Cv=yv-\tfrac12u g,\qquad
+ 4\dot y=\sum_i W_i g_i^2 .
+\end{equation}
+These follow from the trace, the eigenvector $e$ and the polar equation.
+The intrinsic angular error is
+\[
+ S=v^\top((\log\sigma_1)I-h)v=\xi_2v_2^2+\xi_3v_3^2 .
+\]
+At a tie this is independent of basis. Put $v_p=(v_2,v_3)^\top$,
+$\mathcal B_p=(\mathcal B_{ij})_{i,j=2,3}$, and
+$H_p=\diag(\sigma_2,\sigma_3)$.
+
+\begin{lemma}[Weighted angular identity]\label{lem:weighted-id}
+Almost everywhere,
+\begin{align}
+ 2\dot S&=-2v_p^\top D_p v_p+
+                   u\sum_{i=2,3}P_i v_i g_i,\label{eq:weighted-id}\\
+ D_p&=\sigma_1\operatorname{adj}(\mathcal B_p)
+                   +yH_p+\sigma_1^2 I_2-H_p^2
+       \succeq a\sigma_1 I_2,\nonumber\\
+ P_2&=\sigma_2+\sigma_3+L W_2,\qquad
+ P_3=\sigma_2+\sigma_3-L W_3 .\nonumber
+\end{align}
+Here $\operatorname{adj}$ denotes the adjugate.
+\end{lemma}
+\begin{proof}
+Use a parallel orthonormal tangent frame along $q$ for differentiation,
+diagonalizing $H$ only at the instant of evaluation.
+In this frame $4\nabla_t v=-u Wg$ with $W=\diag(W_i)$, since $e$
+is fixed and $4\dot q$ has tangent coordinates $Wg$.
+Lemma~\ref{lem:qframes} gives
+$\nabla_t h=(HC+CH)/2-H^2$. The largest log singular value
+has derivative $\sigma_1(C_{11}-\sigma_1)$ almost everywhere,
+selecting a maximizing first variation at a tie. Hence
+\[
+ 2\dot S=2\sigma_1(C_{11}-\sigma_1)|v|^2
+       -2y v^\top H v+2v^\top H^2 v
+       +u\sum_i(\sigma_i-\xi_i W_i)v_i g_i .
+\]
+To remove $v_1$, write $G=\lambda I_3-B$, so $Gv=ug$.
+In the last sum extract $u\sigma_1 v^\top g=\sigma_1v^\top Gv$
+and use
+\[
+ v^\top Gv=G_{11}v_1^2-v_p^\top G_{pp}v_p+2u v_p^\top g_p .
+\]
+Since $G=2(yI_3-C)$, the first coordinate cancels.
+The remaining coefficient of $-2\sigma_1$ is
+$(y-C_{11})I_2-C_{pp}=\operatorname{adj}(\mathcal B_p)$
+by \eqref{eq:weighted-rel} and its index-swapped version.
+The linear coefficients are $\sigma_1+\sigma_i-\xi_iW_i$,
+giving the displayed $P_i$ by the logarithmic mean identity.
+Both eigenvalues of $\mathcal B_p$ are at least $a$ and the adjugate
+interchanges them. In fact for a unit vector $f$ in the span of
+$f_2,f_3$, the trace of $\mathcal A$ on $(q,f)$ is at least $a+b$.
+We have the stronger estimate
+\begin{equation}\label{eq:weighted-improved}
+ D_p\succeq \sigma_1 \max\{a,a+b-y\}I_2 .
+\end{equation}
+The calculation uses locally absolutely continuous quantities
+and remains valid almost everywhere through a crossing.
+\end{proof}
+
+\subsection{Comparison with the available gain in alignment}
+
+\begin{proof}[Proof of Proposition~\ref{prop:weighted}]
+Suppose $y\le\tau$ for all times. Until a first zero of $u$ put
+$Z=S/u^2$, $z=(v_2,v_3)^\top/u$. In particular $Z(0)=0$ for every
+non-half-turn, even if $u(0)$ is arbitrarily small. Combining
+\eqref{eq:qu} with Lemma~\ref{lem:weighted-id} gives
+\begin{equation}\label{eq:weighted-z}
+ 2\dot Z=-2z^\top D_p z-W_1(\lambda-m)Z+
+      \sum_{i=2,3}(P_i-Z(W_i-W_1))z_i g_i .
+\end{equation}
+For $0\le L\le l$ we have
+\begin{equation}\label{eq:weighted-coeff}
+ \frac{|P_i-Z(W_i-W_1)|}{\sqrt{\sigma_1 W_i}}
+ \le \max(B_l,l+Z).
+\end{equation}
+Indeed, normalize $\sigma_1=1$ in this homogeneous inequality.
+Then $\sigma_2=s,\ \sigma_3=s\e^{-L}$ with $0<s\le1$.
+We have $W_2\le W_3\le1$ and
+\[
+ \frac{P_2}{\sqrt{W_2}}=
+ \frac{s(1+\e^{-L})}{\sqrt{W_2}}+L\sqrt{W_2}
+ \le 2\sqrt{\phi(L)} .
+\]
+Both terms increase in $s$, since $W_2=\int_0^1(s\e^{-L})^x\,\dd x$
+is increasing with logarithmic derivative in $\log s$ at most one.
+The displayed bound is the value at $s=1$.
+The positive part for either index is no larger, and the negative
+part is bounded by $(L+Z)\sqrt{W_i}$. This proves
+\eqref{eq:weighted-coeff}.
+
+Separate the part of the alignment gain due to the two transverse
+directions:
+\begin{equation}\label{eq:work}
+ p(t)=\frac14\int_0^t(W_2 g_2^2+W_3 g_3^2)\,\dd t',
+ \qquad P=p(\infty).
+\end{equation}
+Here and below the integrand is evaluated at the integration variable;
+at a persistent tie use an analytic choice of singular branches.
+Completing the square in $z$ in \eqref{eq:weighted-z} yields
+\[
+ \frac{4\dot Z}{\max(B_l,l+Z)^2}
+ \le\frac{\dot p}{\max\{a,a+b-y\}}\le\dot y/a .
+\]
+Thus a sufficient condition for a uniform bound on $Z$ is
+\begin{equation}\label{eq:work-test}
+ \int_0^\infty\frac{\dot p}{\max\{a,a+b-y\}}\,\dd t
+     <\mathcal C(l),
+\end{equation}
+in particular \eqref{eq:weighted-test}. This also prevents a first finite
+zero of $u$. Indeed on any finite time interval
+$|W_i-W_1|\le C\xi_i$ for $i=2,3$ by smoothness of the logarithmic
+mean on compact positive ranges. Thus the right side of
+\eqref{eq:qu} is bounded by the bound on $\sum_{i=2,3}\xi_i z_i^2$,
+even at a tie.
+
+The ceiling forces failure since $\tau<\lambda$.
+On a rank-one failure $\sigma_1$ stays bounded below on the tail
+and $\xi_2,\xi_3\to\infty$. Keeping half the negative quadratic
+term in the same square completion gives
+$2\dot Z\le-a\sigma_1 |z|^2+C\dot y$, hence
+$\int_1^\infty\sigma_1 |z|^2\,\dd t<\infty$.
+Since $(W_i-W_1)^2\le\sigma_1 W_i$,
+Cauchy--Schwarz and \eqref{eq:weighted-rel} give
+$\int_1^\infty|\sum_{i=2,3}(W_i-W_1)z_i g_i|\,\dd t<\infty$.
+The other term in \eqref{eq:qu} is nonnegative. It follows that
+$\log u$ is bounded below, whereas $u\to0$ on failure.
+
+It remains to justify the first bound on $L$.
+Let $s=C_{11}=m_1$, with the maximizing choice at a tie. It is
+nondecreasing by Lemma~\ref{lem:partialalign} and $s\le y$ since
+$\mathcal B_{11}=\lambda+s-y\le\lambda$.
+By \eqref{eq:weighted-rel}, $C_{22}\le y-s-a$.
+Since $C_{33}\ge-c$, comparison of
+$\dot x_i=1/x_i-C_{ii}$ for $x_i=1/\sigma_i$ gives
+$x_3\le c x_2/(a+s_1-\tau)$ when the denominator is positive.
+\end{proof}
+
+\subsection{How the radial and angular estimates share the same budget}
+
+Using the full gain $\tau-a$ in both estimates gives a weaker result.
+The point of \eqref{eq:work} is that the part $p$ which can drive
+the angle is precisely the part we can subtract from \emph{both}
+alignment gains when controlling the radial ratio.
+
+\begin{lemma}[Shared budget]\label{lem:shared}
+Under the ceiling $y\le\tau$ with $\tau<2a+b$, put
+$s=m_1$, $Y=y-p$, $S_1=s-p$. Both $Y,S_1$ are nondecreasing
+and lie in $[a,\tau-P]$. For every $t\ge0$,
+\begin{equation}\label{eq:global-ratio}
+ \phi(L(t))\le \phi(\log(c/a))
+             \left(\frac{a+b}{2a+b-\tau+P}\right)^2.
+\end{equation}
+Under the middle ceiling $\tau=b$, we also have
+\begin{equation}\label{eq:cost-y}
+ \int_0^\infty \frac{\dot p}{a+b-y}\,\dd t\le\log(1+P/a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:qprefix} and \eqref{eq:weighted-rel},
+\[
+ 4\dot Y=W_1g_1^2,\qquad
+ 4\dot S_1=K_2 B_{12}^2+K_3 B_{13}^2 .
+\]
+At persistent ties use zero for the symmetric pair term inside
+the tie, as in Lemma~\ref{lem:partialalign}; at isolated crossings
+the jumps of $s$ are upwards. The bounds follow from $a\le s\le y\le\tau$.
+When $\tau=b$ we have $y\le b-P+p$, so integration of $\dot p/(a+P-p)$ proves
+\eqref{eq:cost-y}.
+
+For the second inequality put $\delta=y-s=Y-S_1$.
+When $L\ge\log(c/a)$, the inverse singular equations give
+$\dot L\le\sigma_2(\delta-a+c\e^{-L})\le\sigma_2\delta$.
+The variance of $\mathcal A$ in the unit vector $f_1$ satisfies
+\[
+ \delta(a+b-\delta)
+ \le \tfrac14(g_1^2+B_{12}^2+B_{13}^2).
+\]
+Indeed $\mathcal A$ has no eigenvalues strictly between $c$ and
+$\lambda$, so $(\lambda I-\mathcal A)(\mathcal A-cI)\preceq0$;
+take the expectation in $f_1$, whose Rayleigh value is $\lambda-\delta$.
+Therefore $\dot Y+\dot S_1\ge W_1\delta(a+b-\delta)$, since
+$K_i\ge \Lmean(\sigma_1,\sigma_i)\ge W_1$.
+Since $\sigma_2/W_1=\phi(L)$ and $0\le\phi'\le1$,
+on every excursion above $\log(c/a)$ we have
+\[
+ \partial_t\log\phi(L)\le
+ \frac{\dot Y+\dot S_1}{a+b-Y+S_1}
+ \le \frac{\dot Y}{2a+b-Y}+\frac{\dot S_1}{a+b-\tau+P+S_1}.
+\]
+Integrate each term over its full range $[a,\tau-P]$; each costs
+at most $\log((a+b)/(2a+b-\tau+P))$. This proves \eqref{eq:global-ratio}.
+\end{proof}
+
+\subsection{A bound independent of the smallest target singular value}
+
+The worst possible ratio of angular speeds may diverge as $a\downarrow0$.
+In the exchange estimate it is multiplied by the work done in the last
+tangent direction. We estimate this integral directly. The useful
+variable is the remaining alignment $r=b-y$, which decreases to zero
+on a trajectory retaining $b$.
+
+\begin{lemma}[Integrated angular speed]\label{lem:integrated}
+Suppose $y\le b$ throughout. Write $k=c/b$ and $r=b-y$. Then
+\begin{equation}\label{eq:moving-radial}
+ L\le \log\frac{c}{a+r}+
+         \frac13\log\frac{a+r+b}{2a+r}.
+\end{equation}
+With $P$ as in \eqref{eq:work}, $A_k=3+\phi(\log k)$ and
+$B_*=1+\tfrac23\log 2$,
+\begin{equation}\label{eq:speed-work}
+ \int_0^\infty (3+\phi(L))W_3 g_3^2\,\dd t
+ \le 4(A_k P+B_* b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first two tangent vectors span a plane on which the compression
+of $\mathcal A$ has smaller eigenvalue at most $c$. Its first diagonal
+entry is $\mathcal B_{11}=c+a+r+s$, where $s=m_1\ge a$.
+Taking the determinant after subtracting $cI$ gives
+\[
+ C_{22}=\mathcal B_{22}-c-a-r
+ \le -a-r+\frac{B_{12}^2}{4(a+r+s)} .
+\]
+Fix an end time $t$ and put $r_*=r(t)$. At earlier times with
+$L\ge\log(c/(a+r_*))$ we have, since $C_{33}\ge-c$,
+\[
+ \dot L\le \sigma_2(C_{22}+c\e^{-L})
+ \le \frac{\sigma_2 B_{12}^2}{4(a+r_*+s)}
+ \le \frac{\dot s-\dot p}{3(a+r_*+s)} .
+\]
+Indeed $\sigma_2/K_2=z/(1+\e^z)\le1/3$ for
+$z=\log(\sigma_1/\sigma_2)$, and \eqref{eq:qprefix} applies,
+with $B_{12}=0$ at persistent ties. Integrate the positive part
+above this fixed threshold, using $a\le s\le b$ and upward jumps
+only. This proves \eqref{eq:moving-radial}.
+
+By $0\le\phi'\le1$, setting $x=(a+r)/b\in(0,1]$ gives
+\[
+ 3+\phi(L)\le A_k+\log(1/x)+\tfrac13\log(1+1/x).
+\]
+Charge the constant term to $\int W_3g_3^2\le4P$.
+For the other terms use $W_3g_3^2\le4\dot y=-4b\dot x$.
+Their integrals over $0<x<1$ equal $1$ and $\tfrac23\log2$,
+respectively. This proves \eqref{eq:speed-work}.
+\end{proof}
+
+\begin{proposition}[Excluding the middle level at large upper ratios]
+\label{prop:integrated}
+If $c\ge13b$, the ceiling $y\le b$ for all times forces a half-turn.
+\end{proposition}
+\begin{proof}
+Assume the ceiling. Return to the notation of Lemma~\ref{lem:exchange}:
+$g=(g_1,g_2)^\top$, $\gamma=g_3$, $h=(B_{13},B_{23})^\top$,
+$l_0=b-a$ and $d_0=2(c-b-l_0)$. We use the energies still to be
+spent after time $t$:
+\[
+ H(t)=\int_t^\infty h^\top Jh,\qquad
+ G(t)=\int_t^\infty g^\top Wg,\qquad \mathcal E=H(0).
+\]
+Since $f(\infty)=0$, \eqref{eq:planeangular} and
+\eqref{eq:planeenergy} give
+\[
+ 0\le G\le H,\qquad 2f=H-G,\qquad
+ |g|^2+|h|^2\le U^2:=(b+c)(H-G) .
+\]
+Keeping this time-dependent factor inside the integral gives
+\begin{equation}\label{eq:tail-energy}
+ \int U^2 h^\top Jh\le\tfrac12(b+c)\mathcal E^2,\qquad
+ \int U^2 g^\top Wg\le\tfrac12(b+c)\mathcal E^2 .
+\end{equation}
+Indeed $H-G\le H$ in the first integral; in the second use
+$H-G\le\mathcal E-G$ and
+$\mathcal E G(0)-G(0)^2/2\le\mathcal E^2/2$.
+
+We now estimate the two error terms in \eqref{eq:planeh}.
+First, $J_i\le2K_2$ for $i=1,2$ off a leading tie. For $J_1$ this
+is immediate. For $J_2$, the squared-gap comparison in
+Section~\ref{sec:largegap} gives
+\[
+ \e^{2L}-1\ge\frac{d_0}{2(2b+l_0)}(1-\e^{-2z})
+ \ge3(1-\e^{-2z}),\qquad z=\log(\sigma_1/\sigma_2).
+\]
+By concavity of the logarithm $2L\ge1-\e^{-2z}$, so
+$J_2/K_2\le4z/((1-\e^{-2z})(1+\e^z))\le2$.
+Since $\int K_2B_{12}^2\le4(l_0-P)$ by \eqref{eq:qprefix},
+the absolute integral of the mixed term is at most
+\[
+ \int (J_1+J_2)|B_{12}h_1h_2|
+ \le\left(2\int K_2B_{12}^2\int U^2 h^\top Jh\right)^{1/2}
+ \le 2\sqrt{(b+c)(l_0-P)}\,\mathcal E .
+\]
+Here we used Cauchy--Schwarz as in Proposition~\ref{prop:largegap}.
+At a persistent tie the mixed term vanishes.
+
+For the forcing, $W_3/W_2=\phi(z+L)/\phi(z)\le\phi(L)$:
+the integral of the product of the decreasing functions
+$\e^{-zx},\e^{-Lx}$ on $[0,1]$ is at least the product of their
+integrals. Thus $(W_3+W_i)^2\le(3+\phi(L))W_3W_2$ for $i=1,2$.
+Use $|h_1g_1|+|h_2g_2|\le U\sqrt{h_1^2+g_2^2}$ and $W_2\le J_1$.
+By \eqref{eq:speed-work} and \eqref{eq:tail-energy},
+\[
+ \begin{aligned}
+ \int |\gamma h^\top(W+W_3I)g|
+ &\le\left(\int (3+\phi(L))W_3\gamma^2
+             \int U^2 W_2(h_1^2+g_2^2)\right)^{1/2}\\
+ &\le 2\sqrt{(b+c)(A_k P+B_* b)}\,\mathcal E .
+ \end{aligned}
+\]
+Since $h(0+)=0$, the diagonal dissipation in \eqref{eq:planeh}
+would imply, if $\mathcal E>0$,
+\[
+ \frac{d_0}{2\sqrt{b+c}}\le
+ \sqrt{l_0-P}+\sqrt{A_k P+B_* b}
+ \le \sqrt{(1+A_k)(l_0+B_* b/A_k)} .
+\]
+Using $d_0\ge2b(k-2)$ and $l_0\le b$ gives
+\[
+ \frac{(k-2)^2}{k+1}\le(1+A_k)(1+B_*/A_k).
+\]
+At $k=13$ the left side exceeds $8.64$ and the right side is below
+$8.50$. After division by $k$ the left side increases and the
+right side decreases, since $\phi(\log k)/k=\log k/(k-1)$.
+This contradiction forces $\mathcal E=0$, hence $f(0+)=0$.
+The low plane is the bottom eigenspace and $u(0)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+Use $a$ as unit for the homogeneous inequalities below, so $a=1$,
+and suppose a non-half-turn fails. In each application
+take $\phi(l)$ equal to the upper bound in \eqref{eq:global-ratio}.
+The definition \eqref{eq:capacity} and $l\le\phi(l)$ give
+\[
+ \mathcal C(l)\ge
+ \begin{cases}
+  4/\phi(l),&\phi(l)\ge4,\\
+  4/\sqrt{\phi(l)}-1,&\phi(l)\le4 .
+ \end{cases}
+\]
+\emph{The highest ceiling.} For $\tau=c\le13/5$, the left side of
+\eqref{eq:work-test} is at most $P$. Since $1\le b$ and $P\le c-1$,
+\[
+ \phi(l)=\phi(\log c)\left(\frac{1+b}{2+b-c+P}\right)^2
+ \le \frac{25/4}{(2/5+P)^2},
+\]
+using $\phi(\log(13/5))<25/16$.
+If $\phi(l)\ge4$, this gives $\mathcal C(l)>P$ since
+$(2/5+P)^2\ge(8/5)P$. Otherwise $\mathcal C(l)\ge1$ suffices
+when $P<1$, and for $P\ge1$ use
+$\mathcal C(l)\ge(8/5)(2/5+P)-1>P$.
+This contradicts failure by \eqref{eq:work-test}. The converse
+is symmetry and inertia.
+
+\emph{The middle ceiling.} Now assume $y\le b$ throughout and put
+$K=(1+b)\sqrt{\phi(\log c)}$. First suppose $K\le7$.
+Set $r=1+P$ and take $l$ defined by
+$\phi(l)=K^2/(1+r)^2$ in Lemma~\ref{lem:shared}. Then
+$\mathcal C(l)>\log r$. Indeed, if $\phi(l)\ge4$,
+\[
+ \mathcal C(l)\ge4/\phi(l)\ge 4(1+r)^2/49>\log r ,
+\]
+where the last quadratic lies strictly above the tangent to $\log r$
+at $2$. If $\phi(l)\le4$, then
+$\mathcal C(l)\ge4/\sqrt{\phi(l)}-1\ge4(1+r)/7-1>\log r$,
+the last margin being minimized at $r=7/4$.
+Thus \eqref{eq:cost-y} gives the strict test \eqref{eq:work-test}.
+This covers $c\le4$ since $25\phi(\log4)<49$, and also
+$b\le13/5,\ c\le13b$ since $(18/5)^2\phi(\log(169/5))<49$.
+For $c\ge13b$, Proposition~\ref{prop:integrated} gives the same
+exclusion without a condition on $b$.
+
+In either range no non-half-turn can retain $a$ or $b$. The
+connectedness and analytic argument at the end of the proof of
+Theorem~\ref{thm:moderate} now gives Haar-nullity.
+\end{proof}

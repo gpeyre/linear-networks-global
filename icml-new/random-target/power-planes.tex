@@ -1,0 +1,775 @@
+\section{A power gain after averaging over all planes}
+\label{sec:power-planes}
+
+In dimension four the leading direction can remain close to
+a lower eigenvector for a long time. We now estimate the measure
+of the planes on which this happens. Throughout the section
+$S$ is a fixed real symmetric matrix with simple eigenvalues
+$\lambda_1<\cdots<\lambda_4$ and $\|S\|_{\op}\le1$.
+
+\begin{theorem}[A power gain for simple spectral shapes]\label{thm:power-planes}
+Let $D=I+\delta S$, $X_0=kR$, $k\ge1/c_+$ and let $R$ be Haar
+on $\SO(4)$. For some $\nu>0$ and all sufficiently small
+$\delta>0$,
+\[
+                 \Pr\{\text{failure}\}\le C\delta^{14+\nu}.
+\]
+The exponent, constant and spread threshold can be taken
+uniformly for $\min_i(\lambda_{i+1}-\lambda_i)\ge a>0$,
+depending on $a,c_+$. No initial or exit plane is excluded
+from the probability.
+\end{theorem}
+
+The gain over \eqref{eq:ritz-prob} is a power of the spectral
+spread in place of a power of its logarithm. It does not imply
+nullity at fixed spread. The proof uses the initial planes and
+the polynomial delay range of Section~\ref{sec:quadratic-return}.
+The argument for arbitrarily late exits is independent of it.
+
+\paragraph{Why the previous comparison loses a logarithm.}
+Put $\ell=\log(1/\delta)$. Freezing the ratio of the two rotation
+rates at its limit gives the error in \eqref{eq:ritz-close}.
+Near a saddle this permits comparison for only
+$O(\log\ell)$ time. We keep the time dependence of this ratio,
+including its dependence on the initial compression gap. This
+permits comparison for $c\ell$ time. We first prove that the
+resulting family of nonautonomous equations still has an
+exponential escape estimate. A special feature of dimension
+four is that there are just two lower eigenvalues to consider
+after taking the larger Ritz vector of a plane.
+
+\subsection{Escape for a varying ratio}
+
+Write $f(u)=u^\top S u$, $c=v^\top Su$ and $g=f(u)-f(v)$
+for an orthonormal pair. Use $g_0$ for the value of $g$ at
+entry; in this section $g$ denotes a scalar gap. The initial
+pair is the ordered Ritz frame of a uniformly distributed
+oriented plane $B$, so $c(0)=0$, $g_0=d_B>0$ almost surely.
+The simultaneous sign does not matter. Consider
+\begin{equation}\label{eq:power-flow}
+ u'=Su-f(u)u+(r-1)c v,\qquad v'=-r c u,\qquad
+                   r=r_H(x,g_0),\quad 0\le x\le H .
+\end{equation}
+In particular the argument of the prescribed ratio is the
+\emph{initial} gap, even after the frame moves.
+
+\begin{lemma}[Uniform escape from the lower directions]\label{lem:power-escape}
+Fix an open neighborhood $\mathcal N$ of the two signed top
+eigenvectors. Let $H\to\infty$ and $1\le r_H\le R_0<\infty$.
+Suppose the ratios are continuous in time, smooth in the positive
+gap, and satisfy
+\begin{align}
+ &\sup_{g_0>0}\operatorname{osc}_{[0,H]} r_H(\cdot,g_0)=o(1),
+ \label{eq:power-osc}\\
+ &\sup_{x,\,g_0\ge a}|\partial_{g_0}^j r_H(x,g_0)|=o(1)
+                  \quad (a>0,\ j\ge1). \label{eq:power-params}
+\end{align}
+The gap ranges over $(0,\lambda_4-\lambda_1]$. Then
+\[
+ \Pr_B\{u(x)\notin\mathcal N\text{ for }0\le x\le H\}
+                                      \le C\e^{-c_0 H}
+\]
+for some $c_0>0$. The conclusion is uniform over families
+with uniform bounds and little-oh estimates above.
+\end{lemma}
+
+The derivatives in \eqref{eq:power-params} may be arbitrarily
+large as the gap closes. We handle small gaps by conditioning
+on $g_0$ and proving an estimate on the resulting three-dimensional
+slices. The proof is given in the next three steps.
+
+\subsubsection{A local test near the third eigenvector}
+
+Along \eqref{eq:power-flow},
+\begin{equation}\label{eq:power-gain}
+ f'=2|Su-fu|^2+2(r-1)c^2 .
+\end{equation}
+At entry $f\ge\lambda_2$ by the variational principle. For
+a constant ratio, every first column converges to a signed
+eigenvector by \eqref{eq:power-gain} and uniform continuity
+of $Su-fu$. Starting above $\lambda_2$, the only possible
+alternative to the top is therefore $\pm e_3$.
+
+We record the local estimate we will use also on parameterized
+families of frames. Consider a sequence of time horizons
+$L\to\infty$ with ratios converging uniformly to a constant
+$r_*$, also in every derivative in a local parameter $\xi$ on
+a fixed box. The ratio may depend on $\xi$. Assume the initial
+frames converge in $C^\infty$ on this box to an analytic map
+of $\xi$. Near an interior parameter whose limiting orbit
+has $f>\lambda_2$ at some finite time, the following holds:
+\begin{quote}
+If no open subbox consists of limiting orbits tending to
+$\pm e_3$, the measure of parameters avoiding $\mathcal N$
+up to $L$ is $O(\e^{-c L})$ on a smaller neighborhood.
+\end{quote}
+
+Here and below the same assertion applies on compact subsets
+by a finite cover. If the limiting orbit reaches the top
+neighborhood, finite-time dependence suffices. Otherwise
+run for a fixed time until the orbit is very near a signed
+$e_3$. In the local coordinates of Lemma~\ref{lem:ritz-escape}
+about a signed $e_i$, denoted by $y$ for the first column
+and $w$ for the projected unit companion, the field has the form
+\begin{equation}\label{eq:power-chart}
+ y'=(I+(r-1)ww^\top)D_i y+O(|y|^2),\qquad
+ w'=O(|y|^2),\qquad D_i=(S-\lambda_i I)|_{e_i^\perp}.
+\end{equation}
+The tangent linear part is similar to a symmetric matrix,
+with $4-i$ positive and $i-1$ negative eigenvalues. Freeze
+it at the limiting entry companion and $r_*$; let $z,p$
+be its unstable and stable coordinates. At $i=3$, $z$ is
+scalar. On a sufficiently small box the derivatives of the
+remainders after freezing are arbitrarily small. The companion
+moves by $O(\rho^2)$ during any stay in $|y|\le\rho$ by
+\eqref{eq:power-gain}. If the first column leaves this ball
+after entering sufficiently close to its center, it has gained
+at least $c\rho^2$ on the outer annulus alone: there
+$|Su-fu|\ge c\rho$ and $|y'|\le C\rho$. Thus at exit
+$f\ge\lambda_3+c'\rho^2$, and the top neighborhood is reached
+in bounded additional time by \eqref{eq:power-gain}.
+
+For precision, extend the ratios constantly in time after the
+horizon. There is a local graph $z=\Gamma(p,w;\xi)$ giving
+forward orbits staying near the center. To construct it, solve
+the stable row forward from $p(0)$, the unstable row backward
+from infinity, and the companion row forward from $w(0)$,
+using the frozen linear propagators. In the norm
+\[
+          \sup_{x\ge0}\e^{a x}|y(x)|
+                    +\sup_{x\ge0}|w(x)-w(0)|
+\]
+with $a$ below the hyperbolic rates, the kernels in the first
+two rows have bounded weighted integrals. The nonlinearities
+vanish at $y=0$, their derivatives in $w$ cost $C|y|$,
+and the last row is quadratic in $y$. These bounds give a
+contraction on a small ball, for small initial $p$ and a small
+companion chart. They give convergence of the graphs in each
+fixed $C^j$ by differentiation: the highest variation uses
+the same contraction and the source terms converge by induction.
+The limiting graph is analytic, since the identical estimates
+hold on small complex neighborhoods for the constant limiting
+field. One may use a smaller entry box so the comparison orbit
+lies in the interior of the stay box.
+
+For any orbit staying for time $l$ the initial distance in
+the $z$ coordinate from this graph is at most $C\e^{-c l}$.
+Indeed compare with the graph orbit at the same parameters
+and the same $p,w$. In the frozen diagonal coordinates
+$|(\Delta p,\Delta w)|\le|\Delta z|$ persists and
+$|\Delta z|' \ge c|\Delta z|$, by the small derivative bound
+on a convex box. Consequently, except for a bounded final
+time, avoiding the top imposes an exponentially small bound
+on the scalar graph residual at entry. Its limiting analytic
+function is not identically zero by the hypothesis on open
+subboxes. Some derivative of finite order in a fixed direction
+is bounded away from zero locally, also for the approximating
+functions by $C^j$ convergence. The divided-difference estimate
+of Lemma~\ref{lem:ritz-escape} on lines in this direction
+gives the claimed exponential bound. Only the limiting function
+has to be analytic.
+
+\subsubsection{The initial surfaces, including scalar compressions}
+
+We prove the lemma by contradiction along a sequence on which
+the exceptional measure is $\e^{-o(H)}$. Away from $g_0=0$,
+pass to a subsequence so that the ratio converges to a constant
+in the sense just used, by \eqref{eq:power-osc}--\eqref{eq:power-params}.
+Work in analytic charts of the Ritz hypersurface $c=0$,
+$g>0$ in the space of pairs: rotation inside the plane changes
+$c$ at speed of magnitude $g$. Projection to oriented planes
+is smooth, so upper bounds in chart volume suffice.
+For the limiting constant ratio no open set on this surface
+can tend to $\pm e_3$. Indeed $c'=v^\top S^2u$ is nonzero
+on a dense subset by the commutator calculation in
+Lemma~\ref{lem:ritz-escape}. Flowing an open patch would
+therefore fill an open set in the five-dimensional frame space,
+whereas the local graph at $e_3$ and its pullbacks at integer
+times have zero volume.
+
+Near $g=0$ use the gap itself as a coordinate on $c=0$.
+To justify this, write $a,b$ for the projections of $Su,Sv$
+onto the orthogonal complement of the plane. On variations
+$(l,k)$ of the two columns into this complement the differentials
+of $g/2$ and $c$ are
+\[
+                a^\top l-b^\top k,\qquad b^\top l+a^\top k .
+\]
+They are orthogonal with equal nonzero norm at $c=g=0$,
+since the plane cannot be an invariant scalar plane.
+Thus bounded charts $(g,\xi)$ suffice, with $\xi$ three
+dimensional. We integrate in $g$ last; a countersequence
+concentrating at zero gap would give slices $g_0\to0$ with
+exceptional $\xi$ volume $\e^{-o(H)}$. More explicitly, on
+each fixed compact range $g\ge a>0$ the ordinary charts will
+give an exponential bound. If necessary take successively
+$a\downarrow0$, pass to a diagonal subsequence, and use
+Fubini on the finitely many charts at zero. On these slices
+the ratios are independent of $\xi$ and tend along a subsequence
+to a constant by \eqref{eq:power-osc}.
+
+The limiting surface $c=g=0$ also has no relatively open patch
+tending to $\pm e_3$. Here $f=f(u)=f(v)$ lies in
+$[\lambda_2,\lambda_3]$. At an endpoint the plane contains
+the corresponding eigenvector, by the inertia of $S-fI$.
+These endpoint frames have dimension at most two: the other
+axis lies on a quadratic cone in a three-dimensional space,
+and there is one frame angle. In the interior, the totally
+isotropic planes for $S-fI$ are the graphs
+\[
+  \binom{x_1}{x_2}
+    =\diag(f-\lambda_1,f-\lambda_2)^{-1/2}
+      O\diag(\lambda_3-f,\lambda_4-f)^{1/2}
+                      \binom{x_3}{x_4},\qquad O\in O(2).
+\]
+On each connected component, including either frame orientation,
+there is a start reaching $f(u)>\lambda_3$. Indeed let $f$
+increase to $\lambda_3$, keeping $O$ fixed, and choose $u$
+along the graph of the fourth axis. The limiting $u$ is
+not an eigenvector and gains strictly at time zero. By
+continuity, nearby interior data cross $\lambda_3$.
+On each component the set tending to $\pm e_3$ is closed
+(the complement crosses $\lambda_3$), and locally at its points
+is the zero set of the analytic graph residual just constructed.
+If it contained an open patch, its interior would be closed
+as well by the analytic identity theorem, a contradiction.
+
+Thus the local estimate at $e_3$ applies on all compact parts
+of both types of initial chart away from $u=\pm e_2$. In fact
+if $f=\lambda_2$ and $u\ne\pm e_2$, the gain is immediately
+strict. We next control the only missing neighborhoods.
+
+\subsubsection{Passage near the second eigenvector}
+
+Work near a signed $e_2$ using \eqref{eq:power-chart}. There
+are now two unstable coordinates $z$ and one stable coordinate
+$p$. We claim that on either incoming surface the initial $z$
+is free. At the center let $w$ be the companion and let $n_-$
+be a nonzero stable vector of
+$(I+(r_*-1)ww^\top)D_2$. Then
+\[
+ n_-^\top D_2 n_-<0,\qquad
+ w^\top D_2w=-g_0\le0,\qquad w^\top D_2 n_-\ne0 .
+\]
+The last assertion follows because the $D_2$-orthogonal
+complement of a negative vector is positive definite.
+The differential of $c$ in $y$ is $w^\top D_2$, and its
+companion differential vanishes there. Thus $c=0$ determines
+$p$. On the small-gap slices one can also solve for one
+companion coordinate using $g=g_0$, since at zero gap $w$
+has Rayleigh quotient $\lambda_2$ in $e_2^\perp$, where
+$\lambda_2$ is not an eigenvalue. With the remaining initial
+parameters $\eta$ fixed, the incoming data therefore read
+\[
+          p(0)=P(z(0),\eta),\qquad w(0)=V(z(0),\eta),
+                   \qquad P(0,\eta)=0.
+\]
+Use local companion coordinates here. All maps and their
+derivatives of each fixed order are bounded on slightly
+smaller charts, including in the limit of zero gap.
+
+\paragraph{The outgoing disk.}
+Take an integer $n\le H/2$ and prescribe $z(n)=\zeta$ in a
+small disk. Integrate the unstable row backwards, the stable
+row forwards from $P$, and the companion row forwards from
+$V$. This gives a unique small solution for which
+\begin{equation}\label{eq:power-disk}
+ |y(x)|\le C|\zeta|\e^{-a(n-x)},\qquad
+                  |\partial_\zeta z(0)|\le C\e^{-an}.
+\end{equation}
+We detail this construction because the allowed initial
+surface has one fewer dimension on a fixed small-gap slice.
+
+Use the weighted supremum $\sup\e^{a(n-x)}|y(x)|$ and the
+ordinary companion supremum, with $a$ less than both hyperbolic
+rates. First compute the new unstable row by the backward
+integral, then use its \emph{new} value at zero in $P,V$
+in the two forward integrals. In estimating differences
+of the backward row the Lipschitz bound in the weighted norm
+can be made arbitrarily small: the frozen linear part has
+been removed, the coefficient of a companion difference
+costs $C|y|$, and dependence of $r_H$ on the initial $z(0)$
+likewise multiplies $|y|$. The latter derivatives are bounded
+on the ordinary charts and zero on the fixed-gap slices.
+For the stable row the resulting initial difference costs
+at most a fixed multiple of this small bound, because the
+factor $\e^{-an}$ at zero cancels the initial weight. The
+same applies to the companion, whose integrated source has
+small Lipschitz bound by $\int_0^n\e^{-2a(n-x)}\,\dd x\le1/(2a)$
+and the quadratic vanishing in \eqref{eq:power-chart}.
+This proves contraction, \eqref{eq:power-disk} and uniform
+bounds for the weighted derivatives of every fixed order
+by induction. Actual stays in a sufficiently small ball
+are captured by this construction. Indeed the two hyperbolic
+integrals on an actual stay give
+\[
+ \|y\|_a\le C(|\zeta|+\e^{an}|z(0)|)+\varepsilon\|y\|_a,\qquad
+ \e^{an}|z(0)|\le C|\zeta|+\varepsilon\|y\|_a
+\]
+with $\varepsilon$ arbitrarily small and $\|\cdot\|_a$ the
+weighted norm above. The companion stays in its chart by
+\eqref{eq:power-gain}. Shrinking the stay ball inside the
+construction box proves the assertion.
+
+If $n\to\infty$ and $\eta$ converges, the terminal frames
+as functions of $\zeta$ converge in every fixed $C^j$ on
+a smaller disk to the local unstable disk of the constant
+limiting equation, with prescribed limiting companion at
+$-\infty$. Indeed translate $n$ to zero. The initial $p$
+tends to zero and the initial $w$ tends to the value at
+$z(0)=0$. On compact time intervals the limits solve the
+backward and forward integrals on $(-\infty,0]$, with tails
+controlled by \eqref{eq:power-disk}. Uniqueness by the same
+contraction and the uniform higher derivative bounds give
+the convergence. This limiting disk is analytic by complex
+contraction. If $n$ stays fixed, the limit instead is a
+finite flow of the analytic incoming surface at fixed $\eta$,
+also analytic in $\zeta$.
+
+\paragraph{Winding excludes an exceptional disk.}
+For either limiting disk, every sufficiently small nonzero
+$\zeta$ has $f>\lambda_2$ at the terminal point, using a
+short additional fixed time if $n=0$. For the unstable disk
+this follows by strict gain from the past. For finite $n$
+it follows from $f(0)\ge\lambda_2$ and strict gain for a
+nonstationary column. Moreover the projection of $u$ onto
+$\operatorname{span}(e_3,e_4)$ has winding number of absolute
+value one around a small circle in the disk. For the unstable
+disk its tangent at the center is a positive plane for $D_2$,
+so this projection is invertible to first order. For finite
+$n$ the incoming tangent satisfies $w^\top D_2 y=0$, a
+nonnegative plane for $D_2$, and the linearized motion
+increases $y^\top D_2 y$. This leaves the projection
+invertible, since its kernel is a strictly negative line.
+The terminal parameterization is regular: its unstable
+projection is exactly $\zeta$.
+
+The projection cannot vanish at any later time since
+$f>\lambda_2$. If an open part of the punctured disk tended
+to $\pm e_3$, the analytic graph argument above, now on the
+connected punctured disk, would give the same conclusion
+everywhere on it. Convergence on the circle would be uniform:
+on this set $f$ increases to $\lambda_3$ uniformly by compactness
+and monotonicity, and bounded speed and the gain identity
+then give $|Su-fu|\to0$ uniformly. The projected circle
+would eventually be contained near one of the two signed
+third axes, contradicting its winding. Thus the local estimate
+at $e_3$ applies on compact annuli of either limiting disk.
+In the approximating problem the subsequent ratio still
+converges with its parameter derivatives, since its initial
+argument is evaluated on the smooth map $z(0)$ of
+\eqref{eq:power-disk}.
+
+\paragraph{Counting stays.}
+Start in a smaller ball and take $n$ the integer part of the
+first exit time from the stay ball, capped at $\lfloor H/2\rfloor$.
+The capped portion has incoming area $O(\e^{-2an})$ for each
+$\eta$ by \eqref{eq:power-disk}. For an earlier exit,
+$|\zeta|$ lies in a fixed compact annulus inside the construction
+disk: $|y'|\le C|y|$ in the last unit and
+$|y(n)|\le C|\zeta|$. There remain at least $H/2$ units.
+The local estimate on the annulus gives exponentially small
+area there, and the change to the incoming coordinates costs
+at most a constant by \eqref{eq:power-disk}. These estimates
+are uniform by subsequences: otherwise select $\eta$ and
+$n$ with subexponential exceptional area, take convergent
+$\eta$, and pass to fixed $n$ or $n\to\infty$ as above.
+The $O(H)$ possible integers, integration in $\eta$ and the
+finite collection of charts preserve exponential smallness.
+This contradicts the countersequence and proves
+Lemma~\ref{lem:power-escape}. \hfill$\square$
+
+\subsection{Keeping the changing ratio during recovery}
+
+Return to the notation of Section~\ref{sec:quadratic-return}:
+$T=1/s_4$ is the reciprocal \emph{initial} offset, $B$ is its
+plane, $\partial$ varies the initial signed last angle at speed
+$1/T$, and $O_\ell$ allows fixed powers of $\ell$. Fix
+$\mu=1/16$. By Theorem~\ref{thm:quadratic-return} and the
+volume estimate \eqref{eq:ritz-volume}, the range of interest is
+\begin{equation}\label{eq:power-range}
+ c_*\ell^2\delta^{-2}\le T\le\delta^{-2-\mu},
+ \qquad g_0=d_B\ge\delta^\mu .
+\end{equation}
+We will account for the omitted planes and times at the end.
+The constants below are uniform in this range. Put
+\[
+ A=\pi(1+1/k)T,\qquad L=\log A,\qquad q=\delta g_0 A .
+\]
+Thus $L\asymp\ell$ and $q\ge c\ell^2\delta^{-1+\mu}$.
+Here $q$ is a predicted time lag, not a dimension.
+
+\begin{lemma}[Timing the second return]\label{lem:power-times}
+At a failure in \eqref{eq:power-range}, use the separation
+$a/b=K$ at $t_s$ and the first return $a=a_0$ at $t_a$ of
+Section~\ref{sec:quadratic-return}. For some $\gamma>0$,
+\begin{equation}\label{eq:power-times}
+ \begin{gathered}
+  t_a=A(1+O(\delta^\gamma)),\qquad
+  1/b(t_a)=q(1+O(\delta^\gamma)),\qquad a_s\asymp q^{-1},\\
+  (U_1,U_2)(t_a)=(u_B,v_B)+O_\ell(\delta/g_0),
+                  \qquad Y(t_a)=-I+O_\ell(\delta).
+ \end{gathered}
+\end{equation}
+With the two inverse-radius clocks of \eqref{eq:quadratic-speed},
+at the end of the first clock
+\begin{equation}\label{eq:power-entry-variation}
+ \delta|\partial U|+|\partial Q|+|\partial\log b|
+             =O_\ell(\delta/g_0),\qquad
+ \partial Y=(t_a/T)J_2/(1+1/k)+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the quantitative changes to Lemma~\ref{lem:ritz-entry};
+the lower gap cutoff there was only logarithmic.
+
+\paragraph{The time of the first return.}
+Take the fixed scaled observation $t_0$ of
+Lemma~\ref{lem:quadratic-entry}, using $1+1/k$ in place of
+its subsequential limit. By that comparison the leading
+log radius and angle differ from the scalar-target solution
+by $O_\ell(\delta)$ there. Continue the scalar solution to
+$T\bar a=\delta^{-\chi}$ on its increasing branch, for a
+sufficiently small fixed $\chi>0$. By the scalar formula
+preceding \eqref{eq:early-reference}, the time of this stop
+is $A+O(T\delta^\chi+\ell)$. Indeed the remaining angle is
+$O(\delta^\chi)$ and the logarithmic term is $O(\ell)$.
+Until this stop the difference $N$ of the log matrices and
+angles satisfies
+\[
+                 \dot N\le C\bar a\,(N+O_\ell(\delta))
+\]
+in upper derivative while $N$ is small, by
+\eqref{eq:quadratic-polar} and the frame estimates of
+Lemma~\ref{lem:quadratic-comparable}. The scalar radius
+satisfies $\dot{\bar a}\ge c\bar a^2$ there, so
+$\int\bar a\,\dd t\le C(1+\chi\ell)$. Choosing $\chi$
+small gives $N=o(1)$, in particular no separation before
+this stop. The remaining time to $a_0$ is $O(T\delta^\chi)$
+by $\dot a\ge c a^2$ before and after separation.
+Here the value estimates of
+Lemmas~\ref{lem:quadratic-comparable} and~\ref{lem:quadratic-overlap}
+apply on the full range \eqref{eq:power-range}.
+
+\paragraph{The reciprocal gap.}
+Put $d=1/b-1/a$ locally in this proof. On the isolated
+returning plane $\dot d=\delta g_0-abd$ from $d(0)=0$.
+Thus at $t_0$ its difference from $\delta g_0 t_0$ is at
+most $\delta g_0\int_0^{t_0}t\,ab\,\dd t=O(\delta g_0\ell)$.
+For this integral the radii are $O(1/t)$ from time one to
+$t_0$ by the entry comparison; before time one the largest
+radius is $O(t^{-1/2})$ by scalar comparison with the cubic
+damping. Restoring the coupling costs $O_\ell(\delta^2 T)$
+in the gap by Lemma~\ref{lem:quadratic-entry}.
+
+At $t_0$ the isolated log gap is comparable to $\delta g_0$.
+The cone argument in Lemma~\ref{lem:ritz-entry} therefore
+bounds the error in the ordered eigenbasis of the log matrix
+by $O_\ell(\delta/g_0)$ until separation: both the entry
+error and the error in the traceless forcing are
+$O_\ell(\delta^2)$ against a signal of size $\delta g_0$.
+Thus $\dot d=\delta g_0+O_\ell(\delta^2/g_0)-(a-b)$ there.
+Since $\int(a-b)\,\dd t=O(1)$ up to the stop, and
+$\delta/g_0^2\le\delta^{1-2\mu}$, we get
+$d(t_s)\asymp q\to\infty$; in particular separation occurs
+first and $(K-1)/a_s=d(t_s)$. From separation to $t_a$ the
+duration is $O(q)$ and $\int a\,\dd t=O(\ell)$. The exact
+reciprocal difference has derivative $E_{11}-E_{22}-(a-b)$
+with $|E_{11}-E_{22}|\le C\delta$ on this part. Hence
+\[
+ d(t_a)=\delta g_0 t_a+
+             O_\ell(\delta^2 T/g_0+\delta q+1).
+\]
+This proves the two time estimates with a possibly smaller
+$\gamma>0$. The frame motion after separation costs
+$O_\ell(\delta)$ up to $t_a$ by \eqref{eq:quadratic-odd}
+and the individual velocity bounds preceding it.
+The last block is $-I+O_\ell(\delta)$ at $t_0$ by
+\eqref{eq:quadratic-width}, the scalar formula and the entry
+comparison. This persists, even up to $t_f$, by the last
+equation in log time on a bounded interval with
+$E_{CC}=I+O_\ell(\delta)$.
+
+\paragraph{Variation.}
+The prefix estimate in Lemma~\ref{lem:quadratic-comparable}
+up to $t_s$ gives $|\partial h|+|\partial\theta|
+=O_\ell(\delta^2 Ta_s)=O_\ell(\delta/g_0)$ there, without
+the earlier time cutoff. Indeed the estimate for the
+supremum of $(|\partial h|+|\partial\theta|)/(Ta)$ closes
+before using that cutoff; the resulting bound here is $o(1)$,
+so the same last-block bootstrap applies. The gap $\log K$
+at separation then bounds the frame and log-radius derivatives
+by $O_\ell(\delta/g_0)$. On the first clock
+\eqref{eq:quadratic-clock-bound} and
+\eqref{eq:quadratic-var-energy} apply with this initial
+energy and $\int P\,\dd t=O(\ell)$, where $P$ is the sum
+of the three rates there. This yields
+\eqref{eq:power-entry-variation}, using the same last-block
+linearization as in Lemma~\ref{lem:ritz-entry}. In detail,
+$\partial E_{CC}=o(1)$ up to separation. On the first clock
+the initial log variations and $|\partial E|$ are
+$O_\ell(\delta/g_0)$. Thus the affine interpolation and
+\eqref{eq:quadratic-speed} bound the relative speed variation
+by the same quantity. The free reciprocal $1/b\asymp q$
+has a damped equation with this forcing over time $O(q)$,
+giving the stated log derivative. Finally the
+log-time length $O(q/T)$ multiplies at most polynomial
+factors in $\ell$ in the clock estimate. This preserves
+the skew variation and closes the bootstrap.
+\end{proof}
+
+\paragraph{The ratio used in the comparison.}
+Choose $H=\varepsilon\ell$, with $\varepsilon>0$ small and
+fixed below. Use a smooth positive cutoff $\chi_0(s)$ equal
+to $4$ for $s\le4$, equal to $s$ for $s\ge8$, and at least
+$4$ everywhere on $[0,\infty)$. Put
+\begin{equation}\label{eq:power-ratio}
+ \widehat q=\frac{LH}{\delta}\chi_0\left(\frac{\delta q}{LH}\right),
+ \qquad
+ r_H(x,g_0)=\frac{L}{\log(\widehat q-2Lx/\delta)},
+                       \qquad 0\le x\le H .
+\end{equation}
+For fixed $T,k$ this is a family on the entire range of
+compression gaps. It satisfies Lemma~\ref{lem:power-escape}
+uniformly: the denominator is comparable to $\ell$, less
+than $L$ for small $\delta$, and changes by at most $\log 2$
+in time. Its positive-order gap derivatives are bounded
+on $g_0\ge a>0$ for every fixed $a$, by the logarithm and
+the cutoff. Hence those of $r_H$ are $O_{a,j}(1/\ell)$.
+The cutoff is used only to define the comparison
+on planes with a short delay.
+
+\begin{lemma}[Transfer for a logarithmic observation period]
+\label{lem:power-transfer}
+There are a sufficiently small fixed neighborhood $\mathcal N$
+of the signed top directions and $\varepsilon>0$ such that
+in \eqref{eq:power-range} each failure lies locally on a
+Lipschitz hypersurface containing all nearby failures at this
+spectrum if either
+\begin{enumerate}
+\item $q\le8LH/\delta$, or
+\item the solution of \eqref{eq:power-flow} with
+\eqref{eq:power-ratio} enters $\mathcal N$ by time $H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All estimates use the variation in Lemma~\ref{lem:power-times}.
+We separate the comparison of values, where the ratio matters,
+from the continuation of derivatives, where its exact expression
+is unnecessary.
+
+\paragraph{Values for a long delay.}
+Suppose $q>8LH/\delta$ so that $\widehat q=q$ and use the
+linear clock $x=\delta(t-t_a)/(2L)$ for the value comparison.
+For $0\le x\le H$,
+\begin{equation}\label{eq:power-radii}
+ \begin{aligned}
+ 1/b(t)&=q-2Lx/\delta+O(q\delta^\gamma),\\
+ a(t)&=1+O(\delta+\e^{-c(t-t_a)}),\qquad
+ t=A(1+O(\delta^\gamma)).
+ \end{aligned}
+\end{equation}
+Indeed use $\dd(1/b)/\dd t=b-E_{22}$ with $E_{22}=1+O(\delta)$
+and $1/b(t_a)$ from \eqref{eq:power-times}. This keeps
+$1/b\ge q/2$ throughout and gives the first row, decreasing
+$\gamma$ if necessary. The first radius relaxes from a
+fixed $a_0$ by its scalar equation with $E_{11}=1+O(\delta)$.
+
+Use $u=U_1,v=U_2$. In the clock $x$ their equations agree
+with \eqref{eq:power-flow} up to errors whose $L^1(0,H)$
+norm is $O(\delta^{\gamma_1})$ for some $\gamma_1>0$.
+We check the precision since replacing the power integrals
+only by their first large-log estimates would not suffice.
+As in Lemma~\ref{lem:ritz-model}, the relative overlaps at
+index one are bounded by $C\delta(\e^{-cx/\delta}+\delta)$:
+use \eqref{eq:quadratic-odd} with $|Q-I|+|\skw Y|\le C\delta$
+from Lemma~\ref{lem:quadratic-overlap}, and both first-column
+rates comparable to $1/L$. Thus after division by $\delta$
+the two target inputs for each mixed pair with index one
+are the common input $U_j^\top Su$ up to
+$O(\delta+\e^{-cx/\delta})$.
+
+For the pair $2,1$ the multiplier on the common input in
+physical time is exactly $(a+b)/(2\log(a/b))$ by solving
+\eqref{eq:rec-cross}. For $C,1$ replace $Y$ by $-I$,
+at relative operator cost $O_\ell(\delta)$ in the normalized
+cross system, using \eqref{eq:power-times} and the uniform
+derivative bound of \eqref{eq:rec-vel}. For $-I$ the
+multiplier is exactly $(a-1/t)/(2\log(ta))$. Multiplying
+by $2L$ and using \eqref{eq:power-radii} gives respectively
+$r_H(x,g_0)$ and $1$, up to
+$O_\ell(\delta^\gamma+\e^{-c(t-t_a)})$. The residual velocity
+between $v$ and $C$ in this clock is $O(b)$ by
+$\log(tb)\asymp\ell$. These bounds prove the claimed integrated
+error. The initial error is $O_\ell(\delta/g_0)$.
+Consequently Gronwall gives uniform $o(1)$ error through $H$
+if $\varepsilon$ is small, since the comparison costs at most
+$\exp(C H)$. In the second case the actual column therefore
+enters the top neighborhood of Lemma~\ref{lem:lock-column},
+taking $\mathcal N$ strictly inside it.
+
+\paragraph{Derivatives until the second radius grows.}
+Return to the inverse-radius clocks of
+\eqref{eq:quadratic-speed}; the linear clock used for values
+is not differentiated. On the second clock, stop first at
+$b=\delta^{1/2}$, which exceeds $b(t_a)$ by \eqref{eq:power-times}.
+Use the base time $s=\int_{t_a}^t\delta p\,\dd t$,
+$p=a/(2\log(ta))$, of Lemma~\ref{lem:lock-column}. Until
+this stop all of \eqref{eq:lock-window} holds: $a$ is bounded
+above and below, $\log(ta)\asymp\log(tb)\asymp\ell$,
+$\log(a/b)\ge\ell/2-O(1)$ and
+\[
+                 \int p_2\,\dd t
+       \le C\int_{b(t_a)}^{\delta^{1/2}}\frac{\dd b}{b\log(Tb)}
+       \le C .
+\]
+The entire physical duration is at most $Cq$ by the second
+reciprocal equation. Thus in the short case the $s$ length
+is at most $C H$. In the long case the time up to the
+entrance just found is also at most $C H$ in $s$, and is
+before the stop by \eqref{eq:power-radii}.
+
+We explain the dependence of the column estimate on this
+longer entrance time. Bootstrap
+$|\partial Q|+\delta|\partial U|\le \delta^{3/4}$ and
+$|\partial Y|\le C_1$. The log-radius and log-speed variations
+are $o(1)$: the proof of \eqref{eq:lock-clock} applies with
+$O_\ell(\delta/g_0)$ added to its first bound by
+\eqref{eq:power-entry-variation}.
+The total relative time variation is $o(1)$ since the
+duration is $O(q)$ and $q/T=O(\delta)$.
+The last-block equation therefore preserves the skew
+variation up to $o(1)$, as in \eqref{eq:lock-last}.
+
+With $m,R_0$ as in Lemma~\ref{lem:lock-column}, set
+\[
+ \mathcal B=1+|\partial U|+|\partial m|
+                                  +|\partial R_0|/\delta .
+\]
+By \eqref{eq:power-entry-variation}, $\mathcal B(0)=
+O_\ell(1/g_0)$ in the $s$ clock. On any prefix of length
+$S_1$ prior to top entrance the proof of
+\eqref{eq:lock-fast}--\eqref{eq:lock-R} gives
+\[
+                \sup\mathcal B\le C\mathcal B(0)\e^{C S_1}.
+\]
+Indeed $|m|\le C$, $|R_0-I|\le C\delta$ by the value bounds.
+The differentiated fast kernel bounds $\sup|\partial m|$
+on each unit interval by its initial value times a constant
+plus $C+o(1)\sup|\partial U|$. For the other rows, divide
+the relative row by $\delta$ and use Gronwall with measure
+$\dd s+p_2\,\dd t$ as in that proof. Its mass per unit
+interval is bounded, so the small term absorbs uniformly
+and iteration gives the asserted exponential. After top
+entrance the same proof as for \eqref{eq:lock-decay}
+costs only a fixed factor times the incoming $\mathcal B$:
+the coefficient measure there is
+$\e^{-c(s-s_{\rm in})}\dd s+p_2\,\dd t$ of bounded mass,
+and the derivative bounds are linear in the incoming size.
+In particular the powers of $\ell$ allowed at entry in
+Lemma~\ref{lem:lock-column} can here be replaced by the
+actual entry bound as long as the bootstrap improves.
+Choosing $\varepsilon$ smaller so that
+$\delta\,O_\ell(\delta^{-\mu})\exp(C\varepsilon\ell)
+=o(\delta^{3/4})$ achieves precisely that.
+
+\paragraph{The last observation.}
+From $b=\delta^{1/2}$ to $b_f=a_0/(2K)$ the duration is
+$O(\delta^{-1/2})$ and the three rates are bounded. Hence
+\eqref{eq:quadratic-var-energy} gives
+$|\partial Q|+\delta|\partial U|=O_\ell(\delta^{3/4})$
+there, now using the weaker bootstrap of
+Lemma~\ref{lem:quadratic-variation}. The last-block
+variation at $t_f$ is $(t_f/T)J_2/(1+1/k)+o(1)$ by the
+bounded log-speed variation and the $O(\delta)$ log-time
+length. This recovers \eqref{eq:quadratic-section}. The
+fixed wait and the last signed-angle comparison in the
+proof of Theorem~\ref{thm:quadratic-return} give the claimed
+local hypersurface.
+\end{proof}
+
+\subsection{The probability estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power-planes}]
+We may discard the Haar-null sets covered by the local
+Lipschitz graphs, using a countable subcover. By
+Theorems~\ref{thm:recovery} and~\ref{thm:quadratic-return},
+we then need only $s_4\le C\delta^2/\ell^2$. The region
+$s_4\le\delta^{2+\mu}$ costs
+$O(\delta^{14+6\mu}+\delta^{15})$ by \eqref{eq:ritz-volume}
+and the inner ball estimate used there. The planes with
+$g_0<\delta^\mu$ have measure $O(\delta^\mu)$: use the
+bounded charts $(g,\xi)$ at zero compression gap and the
+smooth projection onto the Grassmannian from the proof
+of Lemma~\ref{lem:power-escape}.
+
+For each remaining \emph{fixed} $s_4$,
+Lemma~\ref{lem:power-transfer} leaves only planes where
+\eqref{eq:power-flow} avoids $\mathcal N$ until
+$H=\varepsilon\ell$. The model \eqref{eq:power-ratio} does
+not use the smaller signed angle. By
+Lemma~\ref{lem:power-escape} the exceptional plane measure
+is at most $C\delta^{c_0\varepsilon}$, uniformly in $s_4,k$.
+The set may vary with $s_4$, so we apply the diameter and
+Jacobian estimates \emph{before} integrating in $s_4$:
+at each plane the last-angle diameter is $O(\delta^2 s_4)$
+and the rotation Jacobian is $O(s_4^4)$. Thus the remaining
+probability, including the discarded small gaps, is at most
+\[
+ C(\delta^\mu+\delta^{c_0\varepsilon})\delta^2
+                 \int_0^{C\delta^2/\ell^2}s_4^5\,\dd s_4
+ \le C(\delta^\mu+\delta^{c_0\varepsilon})
+                       \frac{\delta^{14}}{\ell^{12}} .
+\]
+This proves the claim with $\nu=\min(\mu,c_0\varepsilon)>0$.
+
+For uniformity take any sequence of shapes with the stated
+gap bound. By orthogonal invariance we may take the shapes
+diagonal, and pass to a subsequence converging to a simple
+shape. The charts at $c=g=0$ and at $e_2$ persist by their
+full-rank conditions, with smooth convergence of the local
+parameterizations. In Lemma~\ref{lem:power-escape} the
+contractions and the finite-time equations therefore converge
+in each fixed derivative exactly as before. The winding and
+nonvanishing arguments concern only the limiting simple
+shape. This excludes a subexponential countersequence also
+for varying shapes. In the remaining estimates the spectral
+gaps of $S$ enter only in choosing a neighborhood and an
+attraction rate at the top, both uniform under the gap bound;
+the compression gap was controlled separately. Thus all
+choices can be made uniformly.
+\end{proof}
+
+\begin{corollary}[Volume in target space]\label{cor:power-target}
+Fix $0<a<2/3$ and $0<c\le c_+$. Among orientation-preserving
+four-dimensional targets with singular values in
+$c[1-\delta,1+\delta]$ and successive gaps at least $ac\delta$,
+the relative Lebesgue volume of failures is $O_a(\delta^{14+\nu})$.
+Without the gap restriction the relative volume is
+$o(\delta^{14}/\log^{12}(1/\delta))$.
+\end{corollary}
+\begin{proof}
+Write the target as $c\,O(I+\delta S)$ in polar coordinates.
+The polar rotation $O$ is Haar under either restriction.
+After multiplication by $O^\top$ and normalization by $c$,
+the initial predictor is $O^\top/c$ and the target is
+$I+\delta S$, up to rescaling training time. Apply
+Theorem~\ref{thm:power-planes} conditionally on $S$.
+Without separation, the law of $S$ has uniformly bounded
+density on the unit operator ball of symmetric matrices:
+the polar map is a smooth diffeomorphism near the compact
+rotation group and the common scaling factors cancel on
+normalization. Almost every $S$ is simple. Divide the
+conditional probability by $\delta^{14}/\ell^{12}$ and use
+\eqref{eq:quadratic-prob} for domination and the power
+estimate for pointwise convergence to zero.
+\end{proof}
+
+The argument controls the measure of delayed selection, even
+near scalar compressions and along passages from the second
+to the third eigenvector. It does not show that the last
+angle is transverse on these exceptional trajectories. That
+is the distinction between the power estimate and a null
+set theorem at a fixed spectral spread.

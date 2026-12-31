@@ -1,0 +1,286 @@
+\subsection{The second variation from a learned coordinate}
+\label{sec:strong-axis}
+
+There is an apparent limitation to varying the initial rotation:
+at an old start $R$ this gives $R\mathfrak{so}(p)$, only part
+of the space of $p$-by-$p$ matrices. One more learned coordinate
+supplies the missing directions. The effect occurs at second
+order, during the short time when this coordinate grows from
+one to a large positive target value.
+
+Let $M$ denote the old solution with $M(0)=R\in\SO(p)$ and
+simple positive diagonal target $D$. Suppose it loses a nonempty
+set $I$, and write $c=\max_{i\in I}\beta_i$. Append a scalar
+starting at one with target $r>0$, keeping the indices in their
+original order. Use the rotations
+\begin{equation}\label{eq:strong-rotations}
+ \mathcal R(A,w)=\exp G(w)\,\diag(R\exp A,1)\,
+             \exp(-G(-R^\top w)),\qquad
+ G(w)=\begin{pmatrix}0&w\\-w^\top&0\end{pmatrix},
+\end{equation}
+where $A^\top=-A$ and $w\in\R^p$. These give local coordinates:
+the two mixed columns at first order are $2w,-2R^\top w$.
+Write $\mathcal E_r(A,w)$ for the unstable entry minus its
+graph value for the enlarged split. Reflection of the scalar
+sends $w$ to $-w$. If $r>c$, all unstable entries are old,
+so $\partial_w\mathcal E_r(0,0)=0$.
+
+\begin{theorem}[All collapse equations from two orders]
+\label{thm:strong-rank}
+For all sufficiently large $r$, and except for a locally
+discrete set in $c<r<\infty$, the map
+\begin{equation}\label{eq:strong-rank}
+ (A,S)\ \longmapsto\
+     \partial_A\mathcal E_r(0,0)[A]+
+        \tfrac12\partial_w^2\mathcal E_r(0,0):S ,
+       \qquad S=S^\top ,
+\end{equation}
+is onto. The colon contracts the two input indices, so
+$S=ww^\top$ gives the quadratic Taylor coefficient along $w$.
+For $0<r<c$ the first rotation derivative alone has positive
+rank except for locally discrete values. At ties we make no
+claim about the split equations.
+\end{theorem}
+
+We first compute the perturbation transmitted to the old block.
+All limits in the next lemma concern finite positive observation
+times, followed by a separate estimate on the infinite tail.
+
+\begin{lemma}[A rank-one change of the old initial matrix]
+\label{lem:strong-layer}
+Along $\mathcal R(0,\epsilon w)$ write the predictor in moving
+left and right frames separating the scalar. Let $Z_r(t;w)$
+be the coefficient of $\epsilon^2$ of the old diagonal block
+in the frames specified below. With $\Psi$ the old variational
+propagator of \eqref{eq:forced-response}, for every fixed $T>0$,
+\begin{equation}\label{eq:strong-kick}
+ Z_r(T;w)\longrightarrow-\kappa\,\Psi(T,0)[ww^\top R],
+                    \qquad \kappa>0
+\end{equation}
+as $r\to\infty$. The constant is $\kappa=\e^{-\gamma_{\rm E}}$, with
+$\gamma_{\rm E}$ Euler's constant. In the equation
+$\dot Z_r=L_t Z_r+F_r$ with the old linearization $L_t$,
+\[
+           \sup_{t\ge T}(1+t)^3|F_r(t;w)|=o(1)|w|^2 .
+\]
+For each sufficiently large $r$ the difference between $Z_r$
+and the quadratic coefficient in the original old block tends
+to zero as $t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+\textit{Frames and the exact forcing.}
+At the unperturbed start the new coordinate follows
+$\dot z=z^2(r-z)$, $z(0)=1$. For large $r$ it is strictly
+larger than every old singular value for $t>0$: up to any
+fixed level above $2\sup_t\|M(t)\|_{\op}+2$ it grows at speed
+at least $r/2$, whereas $\|M(t)\|_{\op}\le 1+Ct$ near zero.
+At each positive time take the two frame changes
+$\exp G(\epsilon h+O(\epsilon^3))$ and
+$\exp G(\epsilon k+O(\epsilon^3))$ aligning the last axis
+with the two scalar singular directions. The frame parameters
+are odd by reflection. The old block in these frames is
+$M+\epsilon^2 Z_r+O(\epsilon^4)$.
+
+Put $H=(h,k)$ and
+\[
+  \mathcal L=\begin{pmatrix}0&M\\M^\top&0\end{pmatrix},
+  \qquad D_0=\begin{pmatrix}0&D\\D&0\end{pmatrix}.
+\]
+The mixed first variation in fixed coordinates is
+$Y=(z\,\mathrm{Id}-\mathcal L)H$. Differentiating equivariance
+as in \eqref{eq:reverse-linear}, now with positive scalar, gives
+\begin{equation}\label{eq:strong-H}
+ \dot H=-K(r\,\mathrm{Id}-D_0)H,\qquad
+ K=(z\,\mathrm{Id}-\mathcal L)^{-1}
+                    \Lmean(\mathcal L^2,z^2\mathrm{Id})\succ0 .
+\end{equation}
+In fact the two mixed columns of the target rotation are
+$rh-Dk,rk-Dh$, and subtracting the rotated trajectory gives
+the minus sign. With
+$C(h)=(h\dot h^\top-\dot h h^\top)/2$, the old equation is
+\begin{equation}\label{eq:strong-F}
+ F_r=\K_M\big(rhk^\top-\tfrac12 hh^\top D
+                       -\tfrac12 Dkk^\top\big)-C(h)M+MC(k).
+\end{equation}
+Indeed the old diagonal block of the rotated target has the
+displayed quadratic coefficient, and the old block of the left
+body velocity is $\epsilon^2 C(h)$ to this order. The mobility
+on a block diagonal predictor acts on its diagonal blocks
+separately. The formula can also be read at the level of
+derivatives at zero, with no uniform perturbation interval in
+$\epsilon$ required.
+
+\paragraph{The initial time scale.}
+Set $v=rt$. On each $[0,v_0]$, $v_0<1$, the base tends to
+$\diag(R,\zeta)$, $\zeta=(1-v)^{-1}$. In this clock the
+unrotated field has target $\diag(D/r,1)$ and predictor penalty
+$X/r$, so the fixed-frame derivatives converge smoothly by
+finite-time dependence on $1/r$. The apparent pole in
+$H=(z\,\mathrm{Id}-\mathcal L)^{-1}Y$ at zero is removable
+jointly in $v,1/r$. Indeed the positive spectral subspace of
+$\mathcal L$ is analytic near zero; on it the denominator is
+$v$ times a uniformly invertible matrix since $z_v(0)=1-1/r$
+and $M_v(0)=O(1/r)$. The projected numerator vanishes at zero
+since $Y(0)=2(w,-R^\top w)$ lies in the negative space.
+Consequently $H$ converges in $C^1$ on this interval. At $v=0$
+its negative projection is $(w,-R^\top w)$ and any positive
+projection is $O(1/r)|w|$: at $1/r=0$ the two spaces are
+constant and the positive component solves a scalar equation
+with coefficient $-1/v+O(1)$, so boundedness forces it to vanish.
+It follows that $Z_r(0;w)=O(1/r)|w|^2$ by expanding the two
+frame rotations at entry and comparing with \eqref{eq:strong-rotations}.
+
+On the negative space \eqref{eq:strong-H} now gives
+\[
+   H\longrightarrow \rho(v)(w,-R^\top w),\qquad
+   \rho'=-\frac{\zeta-1}{2\log\zeta}\rho,\qquad \rho(0)=1.
+\]
+Thus $r^{-1}F_r(v/r;w)\to-\rho(v)^2ww^\top R$:
+the two frame terms vanish in the limit because the directions
+are fixed, and $\K_R$ is the identity. Also $\rho(v)\to0$
+as $v\uparrow1$ by integration of
+$(\zeta-1)/(2\zeta^2\log\zeta)$ up to infinity.
+
+\paragraph{Controlling the rest of the impulse.}
+It is important that the part after $v_0/r$ cannot cancel
+this contribution. Take $v_0$ close enough to one that $z$
+thereafter exceeds twice the old norm and is larger than two.
+The eigenvalues of $K$ are
+$(z\pm\sigma)/(2\log(z/\sigma))$ for the old singular
+values $\sigma$. On $[v_0/r,T]$ they lie between fixed
+positive multiples of $z/\log z$, independently of $v_0$
+near one, since the old singular values on $[0,T]$ are bounded
+above and below. For $B=r\,\mathrm{Id}-D_0$ the exact identity
+\[
+       (H^\top B H)'=-2(BH)^\top K(BH),\qquad
+                         \tfrac r2\,\mathrm{Id}\preceq B
+                                  \preceq 2r\,\mathrm{Id}
+\]
+and \eqref{eq:strong-H} yield
+\[
+ \int_{v_0/r}^T \big(r|H|^2+|H||\dot H|\big)\,\dd t
+                       \le C_T |H(v_0/r)|^2 .
+\]
+This controls the integral of $|F_r|$. Apply variation of
+constants, let $r\to\infty$ and then $v_0\uparrow1$. This proves
+\eqref{eq:strong-kick} with $\kappa=\int_0^1\rho(v)^2\,\dd v$.
+To evaluate it put $q=-\log(1-v)$ and
+$A(q)=\int_0^q(1-\e^{-s})\,\dd s/s$. Then $\rho^2=\e^{-A(q)}$ and
+\[
+ \kappa=\int_0^\infty \e^{-q-A(q)}\,\dd q
+       =\big[q\e^{-A(q)}\big]_0^\infty=\e^{-\gamma_{\rm E}}.
+\]
+Indeed $A(q)-\log q$ has a limit by differentiation.
+At integers $N$, the difference between the harmonic sum
+and $A(N)$ is $\int_0^N(\e^{-s}-(1-s/N)^N)\,\dd s/s$.
+It tends to zero by dominated convergence, using the bound
+$\min(1,\e^{-s}/s)$ on the integrand.
+
+For $t\ge T/2$ and $r$ large, $r/2\le z\le r$ by the scalar
+equation. The old singular values are between $c_0/(1+t)$
+and a constant. Hence
+\[
+ \frac{c_1 r}{\log(Cr(1+t))}\,\mathrm{Id}\preceq K
+                       \preceq Cr\,\mathrm{Id}.
+\]
+Integrating the same energy from $T/2$ gives, for $t\ge T$,
+\[
+ |H(t)|\le C_T |w|\exp\!\left(-\frac{c_2 r^2 t}{\log(Cr(1+t))}\right).
+\]
+Since $|\dot H|\le Cr^2|H|$, \eqref{eq:strong-F} gives the
+claimed weighted estimate. The change back to fixed frames
+costs $O((1+r)|H|^2)$ in the old quadratic coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong-rank}]
+\textit{Large values.}
+Write $k$ for the number of old unstable equations, unchanged
+when $r>c$. At some fixed sufficiently late $T$ in the old
+problem, combine the old first variations in $A$ and the new
+quadratic variations contracted against $S$. Use the moving
+old block for the latter. By Lemma~\ref{lem:strong-layer} the
+linear map to the resulting old variation at $T$ converges to
+\[
+       (A,S)\longmapsto\Psi(T,0)[RA-\kappa S R] .
+\]
+It is an isomorphism: right multiplication by $R^\top$
+separates the skew and symmetric parts. Its inverses for large
+$r$ are uniformly bounded. Choose the $k$-dimensional subspace
+mapped at $T$ onto the pure unstable space in
+\eqref{eq:response-linear}. If all old directions are lost,
+use just the rescaled small block as in Theorem~\ref{thm:response}.
+
+Every nonzero such combination is unbounded in the old block.
+Indeed normalize the entry norm to one. In the coordinates
+of \eqref{eq:response-linear} the added force has norm at most
+$\epsilon_r(1+t)^{-3}$, $\epsilon_r\to0$, by the lemma and
+uniform equivalence of norms. For $B_1=U^2-S_{\rm st}^2$,
+where $S_{\rm st}$ denotes the stable norm, the signed estimate
+\eqref{eq:response-signed} gives, with $\nu=\nu_I>0$,
+\[
+        \dot B_1\ge (\nu/t) B_1-C\epsilon_r^2 t^{-5}.
+\]
+Here simplicity gives $\nu>0$; after taking $T$ late the
+positive coefficients on both squares absorb the forcing
+by Young's inequality. As $B_1(T)=1$, integration gives
+$B_1(t)\ge(t/T)^\nu/2$ for large $r$. The correction from
+the moving frames tends to zero.
+
+On the other hand, every element of the kernel of
+\eqref{eq:strong-rank} would give a bounded combination in
+fixed coordinates. At a late entry for the enlarged problem
+project the data onto the graph, keeping their stable entries.
+At each finite later time the actual predictor minus the
+projected one is an analytic matrix multiplier of
+$\mathcal E_r$, by integration in the unstable input.
+Since $\mathcal E_r(0,0)=\partial_w\mathcal E_r(0,0)=0$,
+the same linear combination of derivatives of this difference
+is zero. The projected derivatives stay bounded by the
+holomorphic graph estimates. This contradicts growth on
+the chosen $k$-space and proves surjectivity.
+
+\paragraph{Other scalar values.}
+For $r>c$ full rank is independent of entry: a change of
+defining submersion multiplies the equations by an invertible
+analytic matrix, and derivatives of this matrix do not
+contribute to \eqref{eq:strong-rank}. The graph is analytic
+locally in $r$, even at coincidences with retained values,
+since its only required gaps are across the split.
+Analyticity of the minors therefore gives the stated locally
+discrete exception.
+
+For $0<r<c$ consider the first variation mixing the new axis
+with the old block. In this sector there are only active
+entries and common and difference tilts with the missing axes.
+In the clock $u$ their limiting tilt rates are
+$r(\beta_j-r)/2$ and $-r(\beta_j+r)/2$, $j\in I$, exactly
+as in Proposition~\ref{prop:successive-insert}. The largest
+rate $\lambda=r(c-r)/2$ is simple and positive throughout.
+Locally choose a fixed positive weight $\gamma<\lambda$
+above all other tilt rates. Data with growth $O(\e^{\gamma u})$
+form an analytic hyperplane: after weighting, integrate the
+single positive row backward and the other rows forward.
+The tilt kernels have a uniform exponential gap and the
+active rows have damping of order $\log t$ in $u$.
+The off-diagonal perturbations tend to zero in this clock:
+in the active row they contain the old exponentially small
+tilt times at most $\log t$, by \eqref{eq:rest}. Thus the
+integral map contracts at late entry. This argument uses
+the fixed frames with all tilt coordinates kept, so crosses
+ties of lower rates with zero. Different admissible weights
+give the same hyperplane by nesting and equal dimension.
+
+Near $r=c$ the variation conjugating the two axes lies outside
+this hyperplane. At equality the limiting common tilt is one
+and all other coordinates tend to zero, by the explicit
+commutator in Proposition~\ref{prop:successive-insert}.
+The other rates stay strictly negative. At a sufficiently
+late fixed entry the leading component therefore dominates
+the others for all nearby $r<c$; the same invariant cone
+as in that proposition gives growth at any rate below
+$\lambda$ on a sufficiently late tail. By analytic continuation
+the variation is outside the hyperplane except at locally
+discrete values on $(0,c)$. A tangent to the split would
+be bounded in these coordinates, proving the claim.
+\end{proof}

@@ -1,0 +1,285 @@
+\subsection{Exact volume cost of a polar sector}\label{sec:sector-volume}
+
+The polar sector argument trades spectral spread against angular
+freedom. To compare the tests in Theorem~\ref{thm:polar-sector},
+we compute the two costs separately. The formula applies also to
+other choices of thresholds, independently of whether convergence
+has been proved for them.
+
+\begin{theorem}[Volume of a polar sector]\label{thm:sector-volume}
+Under any of the three laws of Theorem~\ref{thm:opvolume}, let
+$0<\delta<1$, $1+\delta\le M_0\le+\infty$ and $-1\le r_*<1$.
+Define
+\[
+ \mathcal S_d=\left\{T:\frac{\beta_d}{\beta_1}\le
+ \frac{1+\delta}{1-\delta},\quad \beta_d\le M_0,\quad
+                       \sym(\pol T)\succeq r_* I\right\}.
+\]
+Then
+\begin{equation}\label{eq:sector-volume}
+ \lim_{d\to\infty}\frac{-\log\Pr_d(\mathcal S_d)}{d^2}
+ =\underbrace{\frac12\log\frac1\delta-\frac{1-\delta^2}{4}}_{\text{singular values}}
+ +\underbrace{\frac14\log\frac{2}{1-r_*}}_{\text{polar factor}} .
+\end{equation}
+The same cost thus holds with no upper cutoff on $\beta_d$,
+or with all singular values restricted to $[1-\delta,1+\delta]$.
+\end{theorem}
+
+\begin{corollary}[Volume certified by the five sectors]
+\label{cor:sector-cost}
+Let $\mathcal C_d$ be the set passing at least one row of
+Theorem~\ref{thm:polar-sector}. Every such target is learned, and
+\[
+ \lim_{d\to\infty}\frac{-\log\Pr_d(\mathcal C_d)}{d^2}
+ =\frac12\log2-\frac3{16}+\frac14\log(8/5)=0.27657\ldots .
+\]
+\end{corollary}
+\begin{proof}
+Rows A, B and C have costs $0.36771\ldots$, $0.27657\ldots$
+and $0.29434\ldots$ by \eqref{eq:sector-volume}. For D and E
+the angular cost alone is at least $(\log6)/4$. The probability
+of the union lies between the largest probability and five
+times that probability.
+\end{proof}
+
+Keeping the spread in row B but limiting angles to a quarter-turn
+would cost $\tfrac34\log2-\tfrac3{16}=0.33236\ldots$.
+Thus allowing the extra $14.5^\circ$ multiplies the certified
+fraction by $\exp((\tfrac14\log(5/4)+o(1))d^2)$.
+Even the enlarged operator ball of radius $2/3$ combined with
+corrected alignment has probability at most
+$\exp(-(\log(3/2)-o(1))d^2)$ by the cap argument of
+Corollary~\ref{cor:op-cost}. These estimates concern sufficient
+conditions only. The conjecture predicts that the actual success
+probability is one at each dimension.
+
+The two costs quantify the limitations of fixed thresholds.
+For a condition number bound $\kappa=(1+\delta)/(1-\delta)$
+and $r_*=-1+\varepsilon$, the right side of
+\eqref{eq:sector-volume} is
+\[
+ \kappa^{-2}+\varepsilon/8+O(\kappa^{-3}+\varepsilon^2)
+ \qquad(\kappa\to\infty,\ \varepsilon\downarrow0).
+\]
+Thus even removing either restriction entirely leaves a positive
+cost if the other stays fixed. This expansion concerns the limiting
+cost, without asserting uniformity in dimension.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sector-volume}]
+The polar factor is Haar on $\SO(d)$ independently of the
+singular values by left invariance. We detail the volume
+calculation so the constants in \eqref{eq:sector-volume}
+can be compared with future certificates.
+
+\paragraph{Two interval estimates.}
+Write $V_n(x)=\prod_{i<j}|x_i-x_j|$. For points
+$x_i=c+w\cos\theta_i$ on an interval of half-width $w$,
+$0\le\theta_i\le\pi$, and $0<q<1$, one has
+\begin{equation}\label{eq:sector-vandermonde}
+ \frac{\log V_n(x)}{n^2}
+ \le \frac{n-1}{2n}\log\frac{w}{2q}
+     -q\left(\frac1n\sum_i\cos\theta_i\right)^2
+     +\frac1n\log\frac1{1-q}.
+\end{equation}
+Indeed, factor the difference of two cosines and use
+$|1-q\e^{\mathrm i\phi}|^2\ge q|1-\e^{\mathrm i\phi}|^2$.
+Expanding the logarithms gives the pairwise upper bound
+\[
+ \log\frac{w}{2q}
+ -2\sum_{k\ge1}\frac{q^k}{k}
+                \cos(k\theta_i)\cos(k\theta_j).
+\]
+Sum, keep the first negative square and bound the diagonal
+terms by $n\sum q^k/k$. For lower bounds take independent
+angles of density $(1-\gamma\cos\theta)/\pi$, $0\le\gamma\le1$.
+Then for independent $X,X'$ with this interval law,
+\begin{equation}\label{eq:sector-trial}
+ \mathbb E X=c-w\gamma/2,\qquad
+ \mathbb E\log|X-X'|=\log(w/2)-\gamma^2/2 .
+\end{equation}
+This follows by integrating the same series and letting
+$q\uparrow1$: only the first cosine moment $-\gamma/2$
+is nonzero among positive frequencies. The logarithmic
+singularities at coincident angles and the endpoints are
+integrable, even squared, under these bounded angular densities.
+For $q\ge1/2$ the same factor inequality gives domination.
+
+We use \eqref{eq:sector-trial} with Jensen's inequality:
+write an integral against a product weight as an expectation
+under the trial law, including the ratio of densities. Apart
+from the Gaussian exponential, which we keep explicitly, the
+one-point factors and trial density contribute $O(n)$ to the
+expected logarithm, since they have at most power singularities
+or zeros on a fixed trial interval. One may also restrict to
+a trial event of probability tending to one. The conditional
+means of each log pair and each one-point term change by $o(1)$
+uniformly in the indices, by Cauchy--Schwarz and the finite
+second moments. The log probability of the restriction is $o(1)$.
+
+\paragraph{Angular cost.}
+Put $p=\lfloor d/2\rfloor$ and $\epsilon=d-2p$.
+The cosines of the $p$ rotation angles have density proportional to
+\[
+ V_p(x)^2\prod_{i=1}^p(1-x_i)^\epsilon(1-x_i^2)^{-1/2},
+                  \qquad -1<x_i<1 .
+\]
+To see the Jacobian, conjugate a block diagonal rotation by an
+orthogonal frame. After left translation the derivative on a
+block between two planes is conjugation by their rotations
+minus identity. It splits into planar rotations of angles
+$\theta_i\pm\theta_j$ minus identity, giving absolute determinant
+$4(\cos\theta_i-\cos\theta_j)^2$. A remaining fixed axis gives
+$2(1-\cos\theta_i)$ per plane. The angle directions contribute
+constant density before changing to cosines. The frame stabilizer
+and the finite choices of ordering and signs give constants
+independent of the angles; repeated angles and endpoints have
+measure zero. Using the full orthogonal frame group accounts
+for both orientations in even dimension.
+
+For any fixed interval $[r,1]$ with $-1\le r<1$, the log integral
+divided by $p^2$ tends to $\log(w/2)$. Use
+\eqref{eq:sector-vandermonde} with $q=1-1/p$ and the integrable
+one-point weight for the upper bound, and
+\eqref{eq:sector-trial} with $\gamma=0$ for the lower bound.
+Taking the ratio to the full interval gives the cost
+$-\tfrac14\log((1-r)/2)$ on the $d^2$ scale.
+
+\paragraph{Radial cost for the Gaussian law.}
+For squared singular values $x_i$ of a matrix with independent
+$N(0,1/d)$ entries, the unnormalized density is
+\[
+          V_d(x)\prod_i x_i^{-1/2}\e^{-d x_i/2},
+                       \qquad x_i>0 .
+\]
+Indeed in singular frames the left and right infinitesimal
+rotations for each pair give determinant
+$|\beta_i^2-\beta_j^2|$ on the two off-diagonal entries;
+changing $\beta_i$ to $x_i$ supplies the remaining power.
+The determinant sign is independent of these coordinates.
+
+The log normalizing integral divided by $d^2$ tends to $-3/4$.
+For the lower bound use \eqref{eq:sector-trial} with
+$(c,w,\gamma)=(2,2,1)$. For the upper bound let $L_j(y)$
+be the coefficient of $z^j$ in
+\[
+         (1-z)^{-1}\exp(-yz/(1-z)).
+\]
+It has leading coefficient $(-1)^j/j!$ in $y$. For $y\ge0$,
+$j<d$, one has $|\e^{-y/2}L_j(y)|\le C d$ by Cauchy's
+estimate on $|z|=1-1/d$, since $\Re((1+z)/(1-z))>0$.
+Taking the determinant of these polynomials at $(d-1)x_i$
+and applying Hadamard's inequality gives
+\[
+ V_d(x)\e^{-(d-1)\sum_i x_i/2}
+ \le (C d^{3/2})^d
+            \prod_{j=0}^{d-1}\frac{j!}{(d-1)^j}.
+\]
+Integrate the remaining weight $x^{-1/2}\e^{-x/2}$ in each
+variable. Stirling's formula gives the claimed upper bound,
+since $\int_0^1 (s\log s-s)\,\dd s=-3/4$.
+
+For the fixed window $[1-\delta,1+\delta]$ in singular values,
+the squared values lie in an interval of center $1+\delta^2$
+and half-width $2\delta$. More generally, for center $c$
+and half-width $w$ with $c\ge w>0$, use
+$u=d^{-1}\sum_i(x_i-c)/w$ in \eqref{eq:sector-vandermonde}
+with $q=1-1/d$. The normalized log numerator is at most
+$F(c,w)+o(1)$, where
+\[
+ F(c,w)=\tfrac12\log(w/2)-c/2+
+                  \max_{|u|\le1}(-u^2-wu/2).
+\]
+Here the remaining weight $x^{-1/2}$ has finite mass on the
+interval. At $c=1+\delta^2,w=2\delta$ the maximizing
+$u$ is $-\delta/2$, and the matching lower bound uses
+$\gamma=\delta$ in \eqref{eq:sector-trial}. In particular
+the trial mean is exactly one. The normalized log numerator
+therefore tends to
+\[
+           \tfrac12\log\delta-\tfrac12-\tfrac14\delta^2.
+\]
+Subtracting the log normalization gives the singular-value
+cost in \eqref{eq:sector-volume} for the fixed window.
+
+\paragraph{Optimizing the interval.}
+The ratio test allows the lower singular value to drop below
+$1-\delta$ if the largest one decreases too. Its squared singular
+values fit in an interval $[(k-1)w,(k+1)w]$ with
+\[
+       k=\frac{1+\delta^2}{2\delta},\qquad
+       w=\frac{\beta_d^2}{k+1}.
+\]
+For $0<w\le2$, $F(kw,w)=\tfrac12\log(w/2)-kw/2+w^2/16$
+has derivative $(w-2\delta)(w-2/\delta)/(8w)$.
+The maximum occurs at $w=2\delta$, which is admissible
+since $M_0\ge1+\delta$. To justify the upper bound for
+the union over $w\le2$, partition $[0,2]$ into intervals $[l,h]$
+of mesh $\varepsilon$ and use the enlargement
+$[(k-1)l,(k+1)h]$ on each. Take $d\to\infty$ before
+$\varepsilon\downarrow0$. The finitely many bounds converge
+in maximum to $F(1+\delta^2,2\delta)$ by continuity away
+from zero and the log term at vanishing width.
+
+For $w\ge2$ all $x_i\ge 2(k-1)$. Translate by
+$y_i=x_i-2(k-1)$ and drop the other constraints. The
+Vandermonde is unchanged and $x_i^{-1/2}\le y_i^{-1/2}$.
+The Gaussian exponential therefore bounds the probability
+of this tail by $\exp(-(k-1)d^2)$. This is precisely the
+cost at $w=2$, since $F(2k,2)=-3/4-(k-1)$. Thus the
+fixed window attains the full Gaussian probability on the
+logarithmic scale even if $M_0=+\infty$.
+
+\paragraph{Sphere and ball.}
+For the lower bound first take $w<2\delta$ close to $2\delta$,
+keeping $c=1+\delta^2$ and choosing $\gamma=2\delta^2/w<1$
+so the mean stays one. Restrict the trial law to
+$|d^{-1}\sum x_i-1|\le d^{-1/4}$, an event of probability
+tending to one. Normalization to the sphere then keeps all
+squared singular values inside $[(1-\delta)^2,(1+\delta)^2]$
+with a fixed margin. For the ball an independent radial
+multiplier sufficiently close to one preserves this inclusion
+with probability tending to one. Let $w\uparrow2\delta$.
+
+For the upper bound drop the cutoff on $\beta_d$. The ratio
+and polar tests are invariant under positive dilations, so
+their joint probability is identical under all three laws.
+\end{proof}
+
+\begin{corollary}[Volume limitation of the comparison]
+\label{cor:sector-limit}
+Let $q=(\beta_d-\beta_1)/(\beta_d+\beta_1)$ and
+$R(q)=-\sqrt{1-q^2}$. Up to null sets, any test that rules
+out $z\to\infty$ solely by \eqref{eq:sector-z}--\eqref{eq:sector-r}
+and the initial values must lie in
+\[
+ \mathcal E_d=\{q<\delta_\circ,\quad r_0>R(q)\}.
+\]
+Writing $I(\delta,r_*)$ for the cost in \eqref{eq:sector-volume},
+we have
+\[
+ \lim_{d\to\infty}-d^{-2}\log\Pr_d(\mathcal E_d)
+ = I(\delta_\circ,R(\delta_\circ))=0.09284\ldots .
+\]
+\end{corollary}
+\begin{proof}
+The comparison requires $\delta\ge q$, and $R$ is increasing.
+Apply Proposition~\ref{prop:sector-limit}, ignoring $r_0=\pm1$,
+which are Haar-null for $d\ge2$.
+Partition $[0,\delta_\circ]$ into intervals $[l,h]$.
+On each piece enlarge the event to $q\le h$, $r_0\ge R(l)$.
+Theorem~\ref{thm:sector-volume} with $M_0=+\infty$ gives
+cost $I(h,R(l))$. Taking the dimension to infinity and then
+the mesh to zero yields a lower bound on the cost by
+$\inf_{0<q\le\delta_\circ} I(q,R(q))$; the cost diverges at zero.
+This infimum occurs at $\delta_\circ$: with $v=\sqrt{1-q^2}$
+the derivative multiplied by $4q$ equals
+$-2v^2+(1-v)/v<0$, since $\delta_\circ<7/10$ and $v>7/10$.
+Conversely, $q\le h<\delta_\circ$ and $r_0\ge R(\delta_\circ)$
+imply membership. Letting $h\uparrow\delta_\circ$ proves equality.
+\end{proof}
+
+Thus the best volume exponent attainable from the two scalar
+bounds lies between $0.09284\ldots$ and $0.27657\ldots$.
+To reach typical targets one needs additional information from
+the matrix dynamics, for instance how the extremal angle planes
+meet the smallest singular directions.

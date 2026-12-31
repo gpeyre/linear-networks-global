@@ -1,0 +1,613 @@
+\section{Resolving the logarithmic terms in the common motion}
+\label{sec:log-transfer}
+
+We close the high-order alternative of Theorem~\ref{thm:anchor}.
+The issue is that an exchange of the common plane may be seeded
+by a product of two differences of the left and right planes.
+One such product cancels from the leading velocity. Its effect
+is visible one order later in $1/\log t$.
+
+\begin{theorem}[A two-step symmetry test without a gap restriction]
+\label{thm:log-transfer}
+In any dimension $d\ge4$, for almost every simple spectrum,
+suppose the reference rotation loses indices $\{2,3\}$.
+On any analytic curve \eqref{eq:selection-curve}, all Taylor
+orders of the first exchange's angle products decay faster than
+every exponential in $u$. If the departing directions contain an
+open cone of rotation rays, the reference and all its rotation
+derivatives satisfy \eqref{eq:successive-sym} for one choice
+of signs. The final lost pair need not be fixed on the cone.
+\end{theorem}
+
+In particular the conclusion of Theorem~\ref{thm:successive}
+holds at this starting pair even if $\beta_3>\beta_1+2\beta_2$.
+The conclusion is a necessary symmetry in the large-time
+asymptotics. It does not assert an exact symmetry at time zero.
+
+\paragraph{Reduction to a connection problem.}
+Suppose some angular Taylor order is not superexponentially
+small. Use Theorem~\ref{thm:anchor} and its proof, including
+the records $n$, entrance translate $v_0$ and waiting times
+$D_n$ in \eqref{eq:anchor-time}. In particular
+\[
+  \{2,3\}\longrightarrow\{1,3\}\longrightarrow\{1,2\},
+  \qquad D_n=O(n),\qquad \beta_3>\beta_1+2\beta_2.
+\]
+We need to show that the incoming common product column has
+a nonzero growing coefficient in $x$ at the outgoing end of
+the first arc, regardless of its incoming rate. We change
+the product weights, which preserves exponential rates in $u$
+but changes the limiting differential equation.
+
+\subsection{The lifted equation at the next order}
+
+To use the tables of Sections~\ref{sec:interactions} and~\ref{sec:fast}
+we adopt their convention for the turning values:
+\[
+ b=\beta_1,\qquad c=\beta_2,\qquad d_*=\beta_3,\qquad
+ a=-d_*,\quad g=c-b,\quad \lambda_b=bg/2 .
+\]
+The minus sign in $a$ concerns a change of coordinates below;
+the actual singular value is $d_*>0$. Put
+$A=b+g\sin^2\theta$, $C=b+c-A$, $d_\theta=g\sin\theta\cos\theta$,
+$l=\tan\theta$, $\partial_\tau=l\partial_l$ and $p=(b+c)/g$.
+Thus $\dd\tau/\dd v=gA/2$. In the physical frame whose first
+missing axis has value $d_*$, use $\xi_1$ for the common
+tilt called $x$ in Section~\ref{sec:anchor}, and $\omega_1$
+for its difference tilt. The shape and angle still refer
+to this physical frame. Put
+\[
+ L=\log t,\qquad \Delta=\log(c/d_*)\ne0,\qquad
+ y_0=K_{12}/L,\qquad y=\Delta\Phi/L .
+\]
+
+\paragraph{A dictionary for the extra columns.}
+Leave the left active space fixed and reverse the coordinate
+of value $d_*$ on the right. Take the adapted midpoint
+coordinates of the resulting pair. This is a regular analytic
+chart along the entire arc. Keep the physical $K,\Phi,P$
+unchanged. To first order this interchanges common and
+difference in the fixed missing row, keeping the turning
+row unchanged. Thus the new $x,p_r,u_r$ are, to first order,
+$\omega_1$, the physical difference tilt towards $d_*$ in
+column $r$, and the physical common tilt there, respectively.
+Write $W,w_2$ for the two difference tilts of the turning
+line in this chart. In particular $W$ agrees with $\xi_1$
+to first order. Define
+\[
+              X=\Delta x w_2/L,\qquad Y=yw_2 .
+\]
+Form $\mathcal A^\sharp$ from the common-character products
+in the new chart by using $y$ in place of $\Phi$ and $X$
+in place of $xw_2$. No other product containing $x$ is
+reweighted. Its norm is between constant multiples of
+$|\mathcal A|/L$ and $|\mathcal A|$.
+With these conventions the slow list is
+precisely
+\begin{equation}\label{eq:log-list}
+ \begin{gathered}
+   W,\quad y_0,\quad X,\quad Y,\quad T_r,\quad\widetilde T_r,
+             \quad U_r,\quad V_r,\quad xF_r^a,\quad xF_r^c,\\
+             E_r^\pm w_2,\qquad E_r^\pm F_s^i
+                      \quad(i=a,c,\ r\ne s),
+ \end{gathered}
+\end{equation}
+where $r,s>d_*$, $T_r=z_ru_r$, $\widetilde T_r=p_r v_r$,
+$F_r^a=p_ru_r$, $F_r^c=z_rv_r$, $U_r=yF_r^a$, $V_r=yF_r^c$,
+$E_r^-=p_r z_r$, $E_r^+=u_r v_r$.
+This also follows by adding the first sign bit to the
+transposition bit in \eqref{eq:interaction-charges}, which
+sends the common character to the angle character.
+The rates at entry are \eqref{eq:interaction-low} and
+\eqref{eq:fast-list} with the signed $a$ and with $y_0$ in
+place of the pure angle.
+
+\begin{lemma}[The four distinguished rows]\label{lem:log-rows}
+The weighted list admits the slow and divided fast bounds
+of \eqref{eq:interaction-lift} on the shrinking disks and
+along the first passage. In the limiting slow system, with
+no extra-column inputs, its equations are
+\begin{equation}\label{eq:log-four}
+ \begin{aligned}
+ \partial_\tau X&=-\left(p+(A-a)/g\right)X,\\
+ \partial_\tau Y&=-pY+(d_\theta/g)X,\\
+ \partial_\tau y_0&=-(a+C)X/(2g),\\
+ \partial_\tau W&=-(a+A)W/g+(d_\theta/g)y_0
+                         +(d_\theta/(2g))X-pY .
+ \end{aligned}
+\end{equation}
+For inputs involving extra columns, the following rules give
+the other entries needed below:
+\begin{enumerate}
+\item In the mixed rows without a logarithmic weight use
+the mixed velocity \eqref{eq:fast-graph} with fixed value $a$,
+and with $y$ acting as the common off-diagonal logarithmic
+correction of \eqref{eq:interaction-z}.
+\item The $X,y_0$ rows receive no extra input. The $Y$ row
+receives $-C d_\theta V_r$ per column in the $v$ clock.
+In $U_r,V_r$ the factor $y$ has zero limiting derivative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first justify the weights. On the shrinking disks the
+unscaled $K$ on the first limiting arc is the constant
+$\diag(-\log d_*,-\log c)$. Indeed its intrinsic velocity is
+$O(L/t)$ and the limiting connection of the chosen missing
+frame on that arc vanishes. The translated limit is constant
+in time; its Taylor coefficients in the disk variable of
+positive order $j$ vanish by the bound $O_j(\e^{j\sigma v})$
+as $v\to-\infty$ in \eqref{eq:selection-jet-bound}.
+At order zero use \eqref{eq:profile}. In particular the
+limiting diagonal difference is $\Delta$.
+
+Dependence on $\Phi$ in unweighted mixed velocities is
+$O(1/L)$ in derivatives. The left and right small-side
+logarithms are $S_\phi K S_\phi^\top$ and
+$S_\phi^\top K S_\phi$, with $S_\phi=\exp(\Phi J_2)$.
+Thus their off-diagonal terms divided by $L$, to first order,
+are $y_0\pm (K_{11}-K_{22})\Phi/L$. This follows also for
+several active axes by diagonalizing the active block in
+\eqref{eq:ray-logmean}; the first small-side correction is
+independent of the active logarithm. In the limiting mixed
+equations reflect the fixed axis on the \emph{right} alone,
+and reflect the right missing frame coordinate as well.
+This preserves the zero graphs, sends the fixed entry of the
+bilinear target to $a=-d_*$, and interchanges common and
+difference tilts in that row. Indeed the leading mixed
+velocities in the proof of
+Lemma~\ref{lem:fast-cubic} transform exactly under independent
+left and right orthogonal maps of the two spaces and the
+target. Transposition in the physical chart becomes
+transposition followed by simultaneous reflection of the
+fixed axis on the mixed spaces, giving the stated change
+of sign bits. This is just a coordinate calculation, without
+changing the reference trajectory. The opposite logarithmic
+corrections now have the same sign. The physical common
+correction $y_0$ is already a singleton and contributes
+only to the four rows at leading order.
+
+\paragraph{Calculation in the physical three-axis frame.}
+Set the extra entries to zero. In this calculation alone
+$w_2$ denotes the second physical tilt. Write $v_1,v_2$ for the two
+components of the common velocity in \eqref{eq:ray-frame}.
+At $\xi_1=0$ the two active unit vectors are
+\[
+ n_\pm=n(1-|w|^2/2)\pm Nw+O(|w|^3),
+ \qquad w=(\omega_1,w_2)^\top.
+\]
+The corresponding first missing vectors are
+$e_\pm=e\mp\omega_1 n-\omega_1 Nw/2+O(|w|^3)$.
+In the mean of $e_\pm^\top D n_\mp$ the bilinear coefficient
+of $\omega_1w_2$ is $d_\theta/2$, and in the mean of
+$e_\pm^\top n_\pm'$ it is $v_2/2$ in addition to $v_1$.
+Indeed the two contributions in each case have multipliers
+$1$ and $-1/2$. In the moving row the first-order target
+term odd in the tilt is $\mp(b+c)w_2$. Denote the scalar
+active value by $B$. The physical common velocity therefore
+contains
+\[
+ \frac{B d_\theta}{4}\big(1+(K_{11}-\log B)/L\big)\omega_1w_2
+ -\frac{v_2}{2}\omega_1w_2
+ -\frac B2(b+c)(K_{11}-K_{22})\Phi w_2/L
+\]
+up to coefficient errors $O(L^{-2}+t^{-1}L)$ in these two
+products. As $v_2=B d_\theta(1+(K_{22}-\log B)/L)/2$
+to the same accuracy at zero tilt, the unweighted bilinear
+term cancels for every scalar $B$. The residual is exactly
+the last two inputs in the $W$ row of \eqref{eq:log-four},
+using $B\to A$. The first two inputs follow from
+\eqref{eq:ray-xy}.
+
+For the shape write $\bar\Omega=(\Omega_{cc}+\Xi_{cc})/2$.
+The frame contribution to $K'$ is $[K,\bar\Omega]$: factor
+the two planar rotations in $Y_{\rm small}=-S_\phi H S_\phi$
+into their average and difference, the latter changing only
+$\Phi$. Expansion of the two exponential frames gives
+\[
+ \bar\Omega_{12}=\Gamma_{12}
+         +(\omega_1 w_2'-w_2\omega_1')/2
+\]
+through the required bilinear term at $\xi_1=0$.
+Here $\Gamma_{12}=\xi_1\theta'$ and the two tilt rates in
+$v$ are $-A(d_*+A)/2$ and $-A(b+c)/2$. This gives the
+$y_0$ row after division by $L$. Finally $\Phi'$ has leading
+term $A d_\theta\omega_1/2$ and $\omega_1'$ has no leading
+angle input. The product rule proves the $Y,X$ rows.
+
+\paragraph{Equivalence of the charts.}
+The physical three-axis computation still gives the stated
+four rows after the chart change. In fact at $\xi_1=0$ the
+two reflected active vectors have the same fixed-axis
+component and opposite $f$ components. Their midpoint is
+in the span of $n,e$ and their difference is along $f$.
+Thus the new $W$ vanishes \emph{identically} there. Its
+linear coefficient in $\xi_1$ on the arc is one. The new
+$x,w_2$ have linear parts $\omega_1,w_2$, so the bilinear
+terms in the two scaled products are unchanged. In a term
+already containing $\Delta\Phi/L$ the change of missing
+bases must also be considered. At zero mixed entries it
+is precisely the fixed reflection on the right. To first
+order in a single extra column it adds no internal missing
+rotation: the basis derivatives point into that extra axis.
+Consequently the substitutions from $y$ alone and $yp_r$
+in \eqref{eq:interaction-z} are unchanged. Higher-degree
+coefficients involving this correction are not needed
+explicitly; they are analytic in the signed parameters after
+the factor $\Delta$ has been extracted.
+
+\paragraph{Uniformity of the weighted product equations.}
+Here are details to justify using the limiting calculation
+on shrinking disks. All entries incident to extra axes,
+except diagonal active entries, are exponentially small in
+$u$ there. For each extra axis reflect that axis alone.
+The odd system for this reflection has strictly negative
+slow rates at the initial split since $r>d_*$, and the
+divided fast block is strictly dissipative. Factor in the
+odd entries and use a fixed weighted maximum norm as in
+Lemma~\ref{lem:successive-box}. The contraction persists
+on the small complex box at every earlier time on the
+shrinking disk. It propagates over compact translated
+intervals and holds again in the middle box. The ordinary
+odd variables are exponentially small on the disks by
+\eqref{eq:selection-odd-rate}--\eqref{eq:selection-frequencies}
+and on the real wait by \eqref{eq:switch-decay}.
+
+First assign terms containing $W$ or $y_0$ to those singleton
+columns, then factor the other charged entries as in
+Lemma~\ref{lem:interaction-lift}. Dependence on $\Phi$ in
+a mixed or divided fast row supplies $1/L$; the undivided
+shape and angle rows themselves occur with $1/L$ in the
+new products. Thus at most one extra division requires
+attention, namely extracting $X$ instead of $xw_2$.
+Any leftover extra or odd entry absorbs the factor $L$
+with a coefficient tending to zero. Without such entries
+one is exactly in the scalar active calculation above:
+$x,w_2$ are both odd under physical transposition, and the
+coefficient of their product in $W'$ is $O(1/L)$ even
+before tracking the scalar $B$. Here the assertion about
+oddness concerns $x,w_2$ separately, not $W$. Unscaled
+shape dependence is handled by first taking the difference
+at $K_{12}=0$ as in Lemma~\ref{lem:interaction-lift}.
+These factorizations give uniformly bounded holomorphic
+coefficients on smaller disks, as needed for Cauchy's
+estimate. No bound on transverse derivatives of $L$ times
+an extra entry is needed.
+
+In the divided fast rows the principal term $-\K_B P$
+retains a fast factor; a charged fast product necessarily
+uses an extra axis. The slow forcing therefore still tends
+to zero in the divided rows, and the limiting fast matrix
+is triangular with strictly negative diagonal in the
+evolution equation. The changes of coordinates are uniformly
+invertible, and before the weights the two product lists
+have comparable norms by the sign factorization in both
+directions (the mixed change is independent of the shape).
+Thus the new weights cost at most a factor $O(L)$ in either
+comparison. Finally in the $X$ row all extra-column terms
+from the mixed equations have the outside $1/L$, and the
+$y_0$ row has the same factor. In $Y'$ the only additional
+surviving term comes from replacing $w_2$ by $-C d_\theta F_r^c$
+as in \eqref{eq:interaction-y}. Differentiating $y$ in
+$U_r,V_r$ likewise leaves $1/L$ on the corresponding
+$xF_r^i$ or other unweighted products. This proves the lemma.
+\end{proof}
+
+\subsection{Transmission to the growing common tilt}
+
+\begin{lemma}[Visibility of every common column]\label{lem:log-poles}
+For almost every physical spectrum, every incoming column
+of \eqref{eq:log-list} has nonzero growing coefficient in $W$
+at the far end of the first exchange. At a repeated diagonal
+rate take each of the two product coordinates separately.
+\end{lemma}
+
+\begin{proof}
+At the far end $W$ has growth rate
+$\lambda_* =c(d_*-c)/2>0$. The other rows are stable
+except for $y_0$, of rate zero. The coefficient is the
+limit of $W$ divided by its homogeneous solution. It is
+meromorphic also outside this ordering. Indeed the clock
+divisor $gA/2$ stays positive for $0<b<c$; the coefficients
+of the limiting equations are analytic in $l$ at zero and
+in $1/l$ at infinity. No logarithm of a signed parameter
+remains after extracting $\Delta$. Use the incoming series
+and the outgoing adjoint row as in \eqref{eq:successive-row},
+first dividing the system by the homogeneous $W$ solution.
+In particular a terminal pole for a row of terminal decay
+$k_\infty$ can occur only when
+\[
+          (k_\infty-\nu_\infty)/\lambda_c
+                        \in\{0,-1,-2,\ldots\},\qquad
+          \nu_\infty=c(a+c)/2,\quad \lambda_c=cg/2 .
+\]
+This test concerns rows other than $W$. At an incoming
+resonance it suffices to check the residue on the rows
+reachable from that input. We give the checks, since the
+terminal functional here differs from the angle functional
+in Sections~\ref{sec:interactions}--\ref{sec:fast}.
+
+\paragraph{The four rows.}
+Set $t_0=(b-a)/g$ and $f=(1+l^2)^{1/2}$. The homogeneous
+solutions of $W,X$ are $l^{-(a+b)/g}/f$ and
+$l^{-p-t_0}/f$, respectively. The $W$ column is immediate;
+$y_0$ is the shape integral in Section~\ref{sec:anchor}.
+For $Y=l^{-p}$ the derivative of the quotient by the
+homogeneous $W$ solution, with respect to $\log l$, is
+$-p l^{-1-t_0} f$. Thus the primitive with zero free
+constant has a nonzero pole at $t_0=1$, from the $l^2/2$
+term of $f$. The integral at infinity is regular there.
+
+For the $X$ column the same test gives a double pole.
+Indeed, writing $Y=l^{-p}q$ gives
+\[
+                \partial_\tau q=l^{1-t_0}/f^3 .
+\]
+The term $l^{1-t_0}/(1-t_0)$ of $q$ yields the term
+$-p l^{2-2t_0}/(2(1-t_0))$ in the derivative of the
+$W$ quotient. Integrating gives a genuine double pole.
+The other terms of $q$ have regular coefficients at $t_0=1$.
+The direct $X$ forcing has only a simple primitive pole,
+as does the path through $y_0$: its first integration has
+divisors $2j-p-t_0$ and we choose $p$ nonintegral.
+At $t_0=1$, $a=2b-c$, the terminal $Y,X$ rates exceed
+$\nu_\infty$ and $\nu_\infty/\lambda_c=2b/g=p-1$ is
+nonintegral. Hence continuation of the terminal row cannot
+remove the double pole. Equivalently, on any fixed interior
+interval the double residue is a nonzero homogeneous $W$
+solution, while the other entries have at most simple poles.
+
+\paragraph{The two direct extra products.}
+For $T_r$ the input rate is $\omega_r=r(2r+a-c)/2$
+and the forcing of $W$ in $v$ is
+$-(a+r)d_\theta T_r/2$ by \eqref{eq:interaction-direct}.
+For $\widetilde T_r$ replace $r$ by $-r$ in both expressions.
+Only $W$ is downstream. The order-one pole is
+\begin{equation}\label{eq:log-direct}
+               r(2r+a-c)=b(a+c).
+\end{equation}
+It is genuine wherever $a+r\ne0$ and the terminal test
+is regular: on this surface the terminal difference in
+units of $\lambda_c$ is $(r-a-c)/c$. In particular the
+coefficient is nontrivial as a meromorphic function. The
+signed continuation for the second product is legitimate
+by the polynomial mixed equations.
+
+\paragraph{Products with a weighted shape.}
+For $V_r$ use $r^2=bc$: the order-one pole in $Y$ has
+numerator $-cg$ in the $v$ clock. This is precisely
+\eqref{eq:interaction-y}, and $Y$ transmits by the preceding
+calculation. For $U_r$ use $r(c-a)=2bg$. The two quotient
+equations and numerator in \eqref{eq:interaction-res} are
+unchanged by Lemma~\ref{lem:log-rows}: the $xF_r^a$ and
+$T_r$ substitutions use the same common logarithmic correction.
+The numerator is $-rg(r-a)/(2(c-a))$, giving a simple pole
+in $T_r$. To check its new terminal coefficient \emph{on}
+this surface, intersect it with \eqref{eq:log-direct}.
+At $b=1,r=2,c=3,a=1$ both hold, $a+r=3$ and the terminal
+difference for $T_r$ is $-2/3$. The direct pole is simple
+also along the surface: setting $b=1$ and
+$a=c-2(c-1)/r$ gives the direct divisor proportional to
+$r^2-1-(c-1)(2-1/r)$. Thus the direct coefficient is
+generically nonzero there. Only that coefficient is being
+tested at the intersection.
+
+For both weighted columns the other incoming coincidences
+are avoidable as in the proof of Lemma~\ref{lem:interaction-poles}.
+For clarity, the potentially relevant terminal rates besides
+$W$ are $c(b+c)/2$, $r^2$, $r^2+c(c-a)/2$ and
+$r(2r\pm(a-b))/2$, as well as the other three-axis
+rates if retained. On $r^2=bc$ the differences from
+$\nu_\infty$ in terminal units are nonconstant in $a$
+for generic $b,c$; on $r(c-a)=2bg$ the extra rates have
+a double pole at $a=c$. The repeated input is set to zero.
+Hence no terminal resonance is forced.
+
+\paragraph{Products with an unweighted tilt.}
+For $xF_r^a$ the order-zero pole at $r^2=ab$ feeds $W$
+with coefficient $-a(a-b)$ by \eqref{eq:fast-cubic}.
+There is no intermediate quadratic substitution at the
+initial split. The direct-rate differences are nonconstant
+as in Lemma~\ref{lem:fast-poles}. At the terminal end the
+rate difference of $xF_r^a$ from $W$ is $a(b-c)$ and
+those of the two direct rows also vary in terminal units,
+so no pole is forced.
+
+For $xF_r^c$ a new computation is necessary: the former
+argument used the $X$ row, which has now been divided by
+$L$. Instead use the $T_r=z_ru_r$ row. At first order in
+$x$, \eqref{eq:interaction-w} gives
+\[
+     u_r'\big|_{xv_r}
+             =\tfrac12(r+a-2A)d_\theta x v_r .
+\]
+Indeed the compression entry $-x d_\theta$ gives
+$r d_\theta/2$, the cross term gives $(a-A)d_\theta/2$
+and the missing-frame connection subtracts $A d_\theta/2$.
+Differentiating $z_r$ instead would retain $u_r$. The
+order-one resonance with $T_r$ is therefore
+\begin{equation}\label{eq:log-xfc}
+       r(c-a)=b(c-2b+a),
+\end{equation}
+with nonzero numerator generically. The other direct row
+differs in rate by $r(c-a)$, and the difference to $W$
+is $r^2-ab$, neither fixed in incoming units. There are
+no other intermediate rows. Again the direct coefficient
+is nontrivial on this surface: set $b=1,r=2,a=7/4,c=13/4$.
+Both \eqref{eq:log-direct} and \eqref{eq:log-xfc} hold,
+$a+r\ne0$ and $(r-a-c)/c=-12/13$. The restricted direct
+divisor is proportional to $r^2-a-c+1$ for $b=1$,
+which has a simple zero when varying $c$ with $r=2$
+on \eqref{eq:log-xfc}. At general points of that surface
+the terminal differences for the two direct rows and
+the input vary: fix $b,c$ and let $a\to c$, so $r^2$
+has a double pole. This proves transmission.
+
+\paragraph{The last two families.}
+For $E_r^\pm w_2$ use exactly the order-zero pole in $W$
+from Lemma~\ref{lem:fast-poles}, taking $r=\pm t_*$ with
+$2t_*^2-(a+c)t_*+b(c-a)=0$. Its numerator is
+$(a-t_*)(c+b)/2$. For the larger root at $0<a<b$
+and large $c$, the terminal input rate is
+$t_*^2-t_*(a+b)/2+c(b+c)/2>\nu_\infty$.
+For the direct rows the terminal differences in units
+of $\lambda_c$ tend to $-1/2$, so both are regular.
+Finally use the four order-zero substitutions of
+\eqref{eq:fast-quartic} for $E_r^\pm F_s^i$ at
+$r=\pm t_*$, $s^2=i t_*$. They transfer to $T_r$ or
+$\widetilde T_r$, whose new coefficients are nonzero
+generically since $r$ is free and the receiving calculation
+does not involve $s$. All receiving and intervening
+extra-column terminal rates tend to infinity as
+$t_*\to\infty$ with $a,b,c$ fixed positive. The other
+incoming coincidences are excluded by the rate differences
+computed after \eqref{eq:fast-quartic}.
+
+These last substitutions use only the unweighted mixed rows.
+In particular they do not rely on transmission from an
+unweighted $X$. With $U_r,V_r$ absent, the three distinguished
+rows other than $W$ receive no extra input, by
+Lemma~\ref{lem:log-rows}. The degree rule and the fact that a
+substitution leaves the other factors unchanged give precisely
+the same intermediate mixed rows as in the earlier pole tests.
+The calculations use meromorphic continuation to prove
+nonidentity, so the exceptional sets have measure zero in the
+physical chamber $a<0<b<c<-a<r,s$ as well.
+\end{proof}
+
+\subsection{Excluding a delayed second exchange}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log-transfer}]
+Use the common records of the reduction at the start of
+this section. First $\mathcal A^\sharp$ has a finite disk
+rate $\theta_0$. Indeed the unweighted list $\mathcal A$
+has a bounded forward growth exponent on the middle box,
+by the same propagator estimate as in \eqref{eq:anchor-budget}.
+At exit its norm is bounded away from zero. Since $D_n=O(n)$,
+its norm at the first scale is at least $\exp(-O(n))$
+on the selected real sequence. The weight change costs only
+$O(L)$. The finite Taylor argument of Lemma~\ref{lem:two-jets}
+as used for \eqref{eq:anchor-odd-cost} now applies to the
+weighted list. Its coefficients are holomorphic and uniformly
+bounded on the shrinking disks in the slow and divided fast
+rows, with the arc limits of Lemma~\ref{lem:log-rows}.
+Theorem~\ref{thm:anchor} implies $\theta_0>0$.
+
+For precision, the only repeated rates come from a pair
+of products $B F_s^a,B F_s^c$ with the same factor $B$.
+Their actual product equals $B^2 T_s\widetilde T_s$.
+The factor $B$ tends to zero on compact arc intervals,
+and both direct products are in the list. Thus at most one
+of the two corresponding normalized analytic entries is
+nonzero, exactly as in Proposition~\ref{prop:fast-all}.
+The rows of a repeated rate have independent leading
+coordinates. For different rate expressions, coincidences
+modulo the Taylor shift $\sigma=\lambda_b/m$ are excluded
+as in \eqref{eq:fast-list}. The selected jet eigenspace
+is therefore semisimple, and the two-sided limiting column
+argument applies on a subsequence of the same records.
+It gives
+\[
+           \theta_0=k+j\sigma,\qquad j\ge0,
+\]
+with $k$ from the signed tables, including zero for $y_0$.
+
+By Lemma~\ref{lem:log-poles} the weighted column approaches
+the growing $W$ axis at the terminal end. We spell out
+why this conclusion propagates over the actual wait, where
+the unscaled diagonal shape need no longer be frozen.
+At the middle split the $W$ rate is $\lambda_*>0$.
+In the remaining slow block the diagonal growth rates are
+nonpositive. The block is triangular by degree with the
+four-row ordering of \eqref{eq:log-four}; coefficients
+involving the diagonal difference of $K$ remain bounded
+on the compact shape range. Indeed repeating the calculation
+there replaces $\Delta$ in velocity coefficients by the
+instantaneous difference, without any division by that
+difference. Only the fixed nonzero $\Delta$ occurs in
+denominators. The $W$ column into the remaining rows tends
+to zero at the split. These estimates are uniform by the
+factorizations of Lemma~\ref{lem:log-rows}; the exponential
+smallness used there persists throughout the wait.
+
+Rescale the complementary triangular rows by fixed successive
+weights so their upper logarithmic growth bound is below
+$\lambda_*/3$, allowing all bounded above-diagonal entries.
+Include a large multiple of the fast norm as in
+\eqref{eq:two-odd-wait}. On entering sufficiently late in
+the first limiting arc the complementary norm is less than
+$\epsilon|W|$ for each fixed small $\epsilon>0$. The cone
+persists by the strict gap, making the box small enough
+and then taking $n$ large. Hence $(\log|W|)'=\lambda_*+O(\epsilon)$.
+The exit value of $|W|$ is bounded above and away from zero
+at fixed radius: on the outgoing planar arc the reflected
+tilt is the angle of the physical common line towards $d_*$.
+We conclude
+\[
+                \frac{D_n}{n}\longrightarrow
+                         \frac{\theta_0}{\lambda_*}.
+\]
+Compare with \eqref{eq:anchor-time}, where the odd rate
+$\nu$ in the present convention is $c(b+c)/2$. This gives
+\[
+                 \rho-\zeta=\frac{b+c}{d_*-c}\,(k+j\sigma).
+\]
+The left side belongs to a countable list of quadratic
+polynomials with rational coefficients. At $d_*=c$, every
+incoming diagonal cost except $W,y_0$ is strictly positive
+for $r,s>c$. The $y_0$ cost can vanish there only for
+$j=0$, contrary to positivity of $\theta_0$. For $W$ the
+only cancellation is $j=m$, giving the strictly negative
+physical cost $b(c-d_*)/2$. Thus the right side has a
+genuine pole for every admissible cost, excluding the
+identity outside a countable union of proper algebraic
+sets. This contradicts the assumed nonfast angle jet.
+
+For an open cone, take a subcone selecting a common first
+exchange by the last part of Theorem~\ref{thm:successive}.
+Polarization and Lemma~\ref{lem:fast-jet} give the asserted
+symmetry on the full rotation tangent and at all higher
+orders, as in Corollary~\ref{cor:anchor}.
+\end{proof}
+
+\begin{corollary}[Local convergence at a change of two directions]
+\label{cor:log-local}
+Let a reference rotation at any simple positive spectrum lose
+indices $\{2,3\}$. Suppose successful rotations at that spectrum
+accumulate there. If there is no sign operation $g$ with
+$\tau J_{22}J_{33}=-1$ for which both
+$(1-g)X_t$ and $(1-g)\dd_R X_t$ decay exponentially in
+physical time, almost every target in a full neighborhood
+is learned. There is no nonresonance assumption at the reference.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:ordered} the only nearby failure pairs
+are $\{2,3\},\{1,3\},\{1,2\}$. At a generic nearby spectrum
+a cone from either of the first two pairs into a strictly
+better failure type forces \eqref{eq:successive-sym} by
+Theorems~\ref{thm:log-transfer} and~\ref{thm:fast-symmetry},
+respectively. Such points cannot approach the reference:
+pass to a fixed choice among finitely many signs and apply
+Proposition~\ref{prop:successive-closed}. Take a product
+neighborhood excluding them, with a connected rotation ball
+containing a success persisting throughout the spectral
+neighborhood. Positive failure measure on a generic slice
+would give interior of one failure type by analyticity,
+then an excluded cone by the tangent-ball argument after
+Proposition~\ref{prop:successive-closed}. Integrate over
+the spectrum.
+\end{proof}
+
+\paragraph{Scope for the random-target problem.}
+A putative boundary of Theorem~\ref{thm:transport-wall}
+losing $\{2,3\}$ now has the same necessary fast symmetry
+as an adjacent exchange, at almost every spectrum. The
+bound on the common motion in
+\eqref{eq:anchor-bound} is no longer an alternative at
+such a boundary. This does not rule out a trajectory
+asymptotic to a symmetry through rapidly decaying active
+errors. The other pair of cost three, $\{1,4\}$, has an
+intervening active axis rather than a fixed missing axis
+above the turning plane. The reflected chart used here
+does not by itself settle that case. We treat the intervening
+direction separately in Section~\ref{sec:intervening}.

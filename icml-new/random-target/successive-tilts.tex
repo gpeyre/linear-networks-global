@@ -1,0 +1,778 @@
+\section{Choosing the tilts through successive recoveries}
+\label{sec:successive-tilts}
+
+When a plane recovers, the dimension of the learned subspace
+increases by two. This creates new ways for that subspace to
+rotate during the next delay. One can control them by varying
+the initial axes of the plane that has just recovered. The
+essential point is to choose all these variations simultaneously:
+correcting a later tilt by forward evolution can spoil the
+estimates on an earlier interval.
+
+Write $T=UD$ in polar coordinates, $s_i=s_i(I+U^*)$ in
+increasing order, and $\delta=1-\beta_1/\beta_d$. As in
+Section~\ref{sec:through-returns}, the dimension is fixed and
+$\beta_d$ ranges in a compact subinterval of $(0,\infty)$.
+
+\begin{theorem}[A power threshold with arbitrarily many returns]
+\label{thm:successive-tilts}
+For $d\ge4$ there are $\nu_d\in(0,1/2)$ and $\delta_0>0$
+such that the following holds for every fixed positive factor
+with $0<\delta<\delta_0$. Let $2\le q\le d-2$ be even.
+At each rotation with $q(T)\ge q$ and
+\begin{equation}\label{eq:tilt-threshold}
+                         s_{q+2}\ge\delta^{1+\nu_d},
+\end{equation}
+the locus of rotations losing at least $q$ directions is
+locally a $C^1$ submanifold of codimension $q(q-1)/2$.
+Consequently, up to a Haar-null set,
+\[
+ q(T)\ge q\quad\Longrightarrow\quad
+ s_q\le C_d\delta^2,\qquad s_{q+2}<\delta^{1+\nu_d}.
+\]
+For Haar $U$ this gives
+\begin{equation}\label{eq:tilt-volume}
+ \Pr\{q(UD)\ge q\}
+    =o\big(\delta^{q^2+q+1+(2q+1)\nu_d}\big).
+\end{equation}
+\end{theorem}
+
+For $q=2$ this removes the alternative $s_6\le C\delta$ in
+\eqref{eq:through-selection}, possibly with a smaller exponent.
+There is no lower bound on the separation of two recovery times,
+or on any gap between target singular values. The tradeoff
+relative to Theorem~\ref{thm:through-returns} is that the
+transverse variations may change the initial axes. Nevertheless,
+for prescribed complementary angles, almost every choice of axes
+still gives a finite odd number of exceptional rotations
+(Corollary~\ref{cor:tilt-degree} below).
+
+\paragraph{Proof strategy.}
+We argue by contradiction with exponents tending to zero.
+Writing $R=1/\delta$, we need to follow the last angular
+derivative up to times $R^{1+o(1)}$. On this scale the common
+frame can move for an unbounded time in its own clock. We
+first give a linear estimate for a sequence of such motions,
+with a change in dimension between successive intervals.
+Next we verify its hypotheses. On long intervals we compare
+all the remaining directions together. On short intervals
+around a recovery we split only across gaps in the radii and
+restart from the actual positive block. The latter step allows
+the displacement of a recovery time to tend to infinity.
+
+\subsection{One linear equation for a sequence of subspaces}
+
+Let the column labels of orthogonal frames $L$ be partitioned
+on consecutive intervals $I_i$ into $P_i,F_i$, with
+\[
+ P_{i+1}=P_i\oplus B_i,\qquad F_i=B_i\oplus F_{i+1}.
+\]
+The number of intervals is bounded by $d$. Frames on the two
+sides of a junction may differ by $o(1)$ in the same column
+labels. Empty initial $P_1$ is allowed. A superscript $-$ or
+$+$ at a junction denotes the outgoing or incoming value.
+On each interval use the notation of
+Lemma~\ref{lem:selection-tilt}, now with $L$ for the frame:
+\[
+ L^*HL=\begin{pmatrix}A&B^*\\ B&C\end{pmatrix},\qquad
+ L^* L'=\begin{pmatrix}0&-K^*\\ K&0\end{pmatrix},\qquad
+ K=B/2+e,\quad \mathcal L Z=CZ-ZA .
+\]
+Here $H$ is the \emph{same} ambient symmetric matrix,
+$\|H\|_{\op}\le1$, on all intervals. The symbol $B$ without
+index is the mixed compression, not the group $B_i$.
+Time norms sum integrals or take suprema over the intervals.
+
+\begin{lemma}[Simultaneous choice of axes]\label{lem:tilt-chain}
+Suppose $\|e\|_1=o(1)(1+\|B\|_1)$. Consider linear variations
+parametrized by a vector $z$ and a skew matrix $\Theta$ with
+independently free entries precisely in the rectangles
+\[
+       F_1\times P_1,\qquad F_{i+1}\times B_i
+       \quad\text{at each junction},
+\]
+and their skew transposes. For $J=L^*\partial L$ write
+$Z=J_{FP}$ on each interval and put
+$N=|z|+|\Theta|+\|J\|_\infty$. Suppose
+\begin{align}
+ |J_{\rm initial}-\Theta|+\sum |J^+-J^-|&=o(1)N,
+   \label{eq:tilt-join}\\
+ f=Z'-\mathcal L Z/2,\qquad
+ \|f\|_1&\le o(1)(N+\|\mathcal L Z\|_1).
+ \label{eq:tilt-f}
+\end{align}
+For every $z$ one can choose $\Theta$ linearly in $z$ so that
+$|\Theta|+\|J\|_\infty=o(1)|z|$, independently of the lengths
+of the intervals.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:selection-length} and absorption give
+$\|K\|_1+\|B\|_1=O(1)$. On each interval the commutator
+estimate in Lemma~\ref{lem:selection-tilt} gives
+$\|\mathcal L Z\|_1\le C(N+\|f\|_1)$, hence $\|f\|_1=o(1)N$.
+
+We construct a bounded right inverse for the map sending $Z$
+to its forcing $f$ and the discrepancies on the rectangles
+carried through the junctions:
+\begin{equation}\label{eq:tilt-jump}
+        h_i=Z^+_{F_{i+1},P_i}-Z^-_{F_{i+1},P_i}.
+\end{equation}
+There are no conditions on the new columns at a junction.
+Concatenate the intervals in their own clocks and solve, for
+trial data $(g,k_i)$, a single ambient equation with jumps
+\[
+ W'=[H,W]/2+L_F g L_P^*,\qquad
+ W^+-W^-=L_{F_{i+1}}^+ k_i (L_{P_i}^+)^* .
+\]
+In a fixed eigenbasis of $H$, use zero left data for
+nonpositive rates and zero right data for positive rates.
+Integrating each entry, with the jumps as atoms, gives
+$\|W\|_\infty\le C_d(\|g\|_1+\sum|k_i|)$. Put
+$Y=L_F^* W L_P$. As in the single-interval calculation,
+\[
+ Y'-\mathcal L Y/2=g+W_{FF}e-eW_{PP}.
+\]
+At a junction the discrepancy \eqref{eq:tilt-jump} for $Y$
+is $k_i+O(|L^+-L^-|\|W\|_\infty)$. Thus the map on trial
+data is identity plus an operator of norm $o(1)$ in the sum
+norm. Inverting it gives a right inverse $\mathcal R$ with a
+uniform bound into the supremum norm. Using separate solutions
+for $W$ on the intervals would miss the carried rectangles.
+
+For the actual variation impose $Z=\mathcal R(f,h)$ at the
+initial time and on just the new columns after every junction.
+These are homogeneous linear conditions, as many as the free
+entries of $\Theta$. Uniqueness on successive intervals gives
+the equality everywhere, hence $\|Z\|_\infty=o(1)N$.
+The two diagonal blocks of $J$ have derivatives bounded by
+$2|K||Z|$ by horizontal transport. Thus the initial rectangle
+of $\Theta$ is $o(1)N$, and each new rectangle has been carried
+within the $FF$ block up to its junction with change $o(1)N$.
+There it too is $o(1)N$. Equation~\eqref{eq:tilt-join} now
+gives $\|J\|_\infty+|\Theta|=o(1)N$. For $z=0$ the only
+solution is zero, so the square system in $\Theta$ is invertible.
+\end{proof}
+
+\subsection{Locating the intervals}
+
+Suppose the local conclusion of Theorem~\ref{thm:successive-tilts}
+fails along a sequence $\delta\downarrow0$, with
+$s_{q+2}\ge\delta^{1+o(1)}$ and $q(T)\ge q$. Such a sequence
+exists if no fixed exponent works, by taking the proposed
+exponents and spread cutoffs to zero. Pass to subsequences
+throughout, fixing $q$ and the ordering of the planes. By
+Theorem~\ref{thm:through-returns} and
+Corollary~\ref{cor:opening-polar},
+\begin{equation}\label{eq:tilt-window}
+ s_q=O(R^{-2}),\qquad R^{-1-o(1)}\le s_{q+2}\le C_d/R .
+\end{equation}
+Normalize the target as before, $D=I+H/R$, with
+$X(0)=U^*/\beta_d$. Take $\beta_d\to a>0$.
+We use $R^{o(1)}$ in upper estimates for a loss bounded by
+$C_\epsilon R^\epsilon$ for every $\epsilon>0$ along the
+sequence. Only a bounded number of such losses will be
+multiplied. A positive scale written $R^{b+o(1)}$ has logarithm
+asymptotic to $b\log R$ when $b\ne0$.
+
+\paragraph{Groups of planes.}
+Use the scalar-target reference in the initial coordinates.
+The last $q$ axes constitute a block $C_*$ with rotation
+$-\exp\Gamma$, $|\Gamma|=O(R^{-2})$. Put into $P_1$ all
+planes whose absolute angular offsets from reversal times $R$
+tend to infinity, including any fixed identity directions.
+All remaining planes outside $C_*$ have offsets between
+$R^{-1-o(1)}$ and $O(1/R)$. For each of these let $p_j$ be the
+time its reference radius crosses $1/4$ on the increasing
+branch. Thus $cR\le p_j\le R^{1+o(1)}$ by the scalar formula
+preceding \eqref{eq:early-reference}. Extract limits of
+$\log(1+|p_i-p_j|)/\log R$ for all pairs. There are two
+partitions, both into consecutive groups:
+\begin{enumerate}
+\item Put times together when this limit is strictly less
+than one. Call the resulting groups $B_1,\ldots,B_n$.
+Distinct groups are separated by $R^{1+o(1)}$.
+\item Within each $B_i$ put times together when the limit is
+zero. The resulting subgroups have spans at most $R^{o(1)}$;
+different subgroups are separated by at least $R^{c}$ for
+some fixed $c>0$ along the subsequence.
+\end{enumerate}
+Both rules are transitive by the triangle inequality. Choose
+$l=R^{1+o(1)}$ with $l=o(R)$ and negligible compared with
+all gaps between distinct $B_i$, for example the minimum of
+$R$ and these gaps divided by $\log R$. Around the first time
+in each $B_i$ take a recovery interval of radius $l$, containing
+the whole group. The regular intervals $I_i$ end just before
+these recoveries and start just after the previous ones.
+Write $P_{i+1}=P_i\oplus B_i$ and $F_i=P_i^\perp$ in label
+space. At the end $F_{n+1}=C_*$. Stop at the right endpoint
+$t_e$ of the last recovery interval.
+
+\paragraph{Variations and initial data.}
+The variable $z$ of Lemma~\ref{lem:tilt-chain} ranges over
+skew matrices on $C_*$. Vary $\Gamma$ with derivative $z/t_e$
+and conjugate the whole initial rotation with generator
+$\Theta$ as in the lemma. Use the conjugated starting basis
+for reference blocks. In that basis the target variation
+costs $O(|\Theta|/R)$ and only the reference block $C_*$ has
+a nonzero derivative. In physical coordinates the target
+is fixed, as required in the common-frame estimate.
+
+Use horizontal left and right frames $L,V$ and write
+$Q=L^*V$, $E=L^*DV$, as in \eqref{eq:rec-frame}.
+We write $|\cdot|_1$ for values plus a marked derivative with
+$N=1$ as in Lemma~\ref{lem:tilt-chain}; only the regular
+intervals enter that normalization. All times, cuts and
+reference scales are fixed in the differentiation.
+At the start of $I_1$, at some $t_0=R^{1+o(1)}=o(R)$,
+we have
+\begin{align}
+ |Q-I|_1+|X_{P_1}-I|_1+
+           R|X_{F_1}-\bar X_{F_1}|_1&\le R^{-1+o(1)},
+ \label{eq:tilt-data}\\
+                 |L^*\partial L-\Theta|&=o(1).
+ \label{eq:tilt-axis}
+\end{align}
+Indeed take $S=o(R)$ the last early scale of
+Proposition~\ref{prop:through-slow}, or one if $P_1$ is empty.
+Use that proposition with the remaining offsets $O(1/R)$.
+Choose $S\ll t_0\ll T'\ll R$ with $t_0=R^{1+o(1)}$,
+where $\ll$ here means a ratio tending to zero. Apply
+Lemma~\ref{lem:through-gap} up to $t_0$ with comparison scale
+$T'$; its proof only needs offsets $O(1/T')$ and
+$\delta T'=o(1)$. Equations \eqref{eq:through-first}
+and \eqref{eq:through-remainder} give the asserted small-block
+bound. The early frames differ from the conjugated initial
+basis by $O_1(t_0/R)=o_1(1)$, giving \eqref{eq:tilt-axis}.
+With no early block use the fixed-time Taylor expansion and
+the same gap estimate with no frame terms.
+
+\subsection{The intervals between recoveries}
+
+During a regular interval the unreturned radii need not be
+comparable within a constant. What matters for the common
+frame is that their \emph{logarithms} are asymptotic to
+$-\log R$. In the following estimates we first propagate values
+alone. Once the gaps are verified, the moving frames and their
+variations exist along the whole finite trajectory. The same
+estimates for normalized variations can then be applied in
+chronological order without assuming any bound for a prescribed
+unscaled derivative.
+
+\begin{lemma}[Regular intervals]\label{lem:tilt-regular}
+On $I_i$ suppose \eqref{eq:tilt-data} holds at the left endpoint
+with labels $P_i,F_i$. It persists throughout. In the clock
+$\dd r=\dd t/(R\log R)$ the left frame satisfies the hypotheses
+on $e,f$ of Lemma~\ref{lem:tilt-chain} on this interval.
+\end{lemma}
+\begin{proof}
+Write $P=P_i,F=F_i$, $Y=R X_F$. The reference and its inverse
+satisfy
+\begin{equation}\label{eq:tilt-integral}
+ |\bar Y,\bar Y^{-1}|_1\le R^{o(1)},\qquad
+               \int_{I_i}|\bar X_F|\,\dd t=o(\log R).
+\end{equation}
+Indeed a radius before its minimum is comparable with $1/t$
+away from the angular middle third, and on the increasing
+branch near the positive axis is comparable with
+$1/(1+p_j-t)$. The latter follows by integrating the
+reciprocal radius backwards from $1/4$ once the angle is
+below $\pi/3$. The middle third costs a bounded integral
+by the angle equation as in \eqref{eq:scalar-clock};
+there the radius is comparable with the initial offset by
+the scalar formula. Here $t\ge t_0$, each remaining crossing
+is at least $l$ away, and both endpoints have scale
+$R^{1+o(1)}$. This gives the two bounds, including on $C_*$
+where $t_e|\Gamma|\to0$ and the derivative follows from
+\eqref{eq:early-reference}. In fact on $C_*$ the normalized
+derivative relative to the radius is $O(t/t_e)$.
+
+\paragraph{Relative frames.}
+Work on the continuation range $|Y-\bar Y|_1\le R^{-1/2}$,
+$|X_P-I,Q-I|_1\le R^{-1/2}$, omitting the frame equations
+if $P$ is empty. Set $u=t/\log R$. The cross operators
+of \eqref{eq:rec-cross} from the two mixed target entries
+to the two velocities in $u$ equal $\tfrac12 I+o_1(1)$
+on the respective entries, with the second input transposed.
+For example at $X_P=I$ the principal left coefficient is
+\[
+   (\log R)\int_0^1 R^{-2s}(YY^*)^s\,\dd s.
+\]
+At the reference its scalar multipliers are $1/2+o(1)$
+by \eqref{eq:tilt-integral}; derivatives come only from
+$C_*$ and are $O(1/\log R)$ since the normalized derivative
+there is bounded. More explicitly, on this block factor out
+the fixed scale $R/t$ before taking the power, whose remaining
+derivative is $O(s)$ on a compact positive range. Off the
+reference the first two spatial derivatives of the coefficient
+cost at most $R^{o(1)}$ by divided differences, so the error
+is still $o_1(1)$. The right coefficient is identical with
+the Gram factors reversed. Perturbing $X_P$ and inverting
+the coupled system gives $o_1(1)$ additional errors since
+$|X_F|_1=R^{-1+o(1)}$.
+
+Put $w=|Q_{FP}|_1$, $b=\sum_{j=P,F}|Q_{jj}-I|_1$.
+Orthogonality and $E=(I+L^*HL/R)Q$ now give
+\[
+  \partial_u w\le-cw+C/R,\qquad
+  \partial_u b\le C(w+1/R)w .
+\]
+Indeed $Q_{PF}^*=-Q_{FP}+O_1(bw)$, the two coefficients
+add in the damping, and the differentiated error coefficients
+are $o(1)$. Here $|\partial L|\le1$ by normalization.
+The $u$ interval has length at most $R^{1+o(1)}$; hence
+$w+b\le R^{-1+o(1)}$. Contraction of the learned equation
+near identity gives $|X_P-I|_1\le R^{-1+o(1)}$.
+
+\paragraph{Comparison of the unreturned directions.}
+Use time $v=t/R$, so the equation for $Y$ is
+$\partial_vY=\K_Y(E_{FF}-Y/R)$. At the normal reference
+with target $I$ its linearized propagator costs $R^{o(1)}$
+on every subinterval: the pair calculation of
+Lemma~\ref{lem:finite} bounds logarithmic growth in physical
+time by $C|\bar X_F|$, and \eqref{eq:tilt-integral} applies.
+The second derivatives of the normalized field are bounded
+by $R^{o(1)}$, again by divided differences, and the $v$
+interval has length $R^{o(1)}$ at most. Variation of constants
+therefore bounds the supremum $b_0$ of the value discrepancy by
+\[
+              b_0\le R^{-1+o(1)}+R^{o(1)} b_0^2 .
+\]
+This improves the continuation range to $R^{-1+o(1)}$.
+In the differentiated difference equation the coefficient
+error times $\partial\bar Y$ is now $R^{-1+o(1)}$.
+The same propagator gives that bound for the derivative,
+closing continuation.
+
+\paragraph{Common frame.}
+Put $q_0=R Q_{FP}$, $K=L_F^*\partial_r L_P$ and
+$\widetilde K=V_F^*\partial_r V_P$. The preceding operator
+estimates give
+\begin{align*}
+ K&=(B+q_0)/2+E_1, &\widetilde K&=(B-q_0)/2+E_2,\\
+ R^{-1}\partial_r q_0&=-q_0+E_3 ,
+ & |E_j|_1&\le o(1)(|B|_1+|q_0|_1).
+\end{align*}
+For the relative error, use
+$Q_{PF}^*=-Q_{FF}^*Q_{FP}Q_{PP}^{-1}$:
+every mixed input is linear in $B,q_0$ with the indicated
+coefficient errors. First integrate the damped equation
+for values alone. Its entry cost is $R^{-1}|q_0({\rm in})|
+\le R^{-1+o(1)}$, giving
+$\|e\|_1=o(1)(1+\|B\|_1)$. Thus $\|B\|_1=O(1)$ by
+Lemma~\ref{lem:selection-length}. Repeating for the derivative
+and using
+\[
+ \partial B=\mathcal L Z+BJ_{PP}-J_{FF}B,\qquad
+ f=\partial e+J_{FF}e-eJ_{PP}
+\]
+gives \eqref{eq:tilt-f} for $N=1$ and hence by homogeneity.
+\end{proof}
+
+\subsection{Joining two regular intervals}
+
+We next check that the estimates at a recovery do not require
+control of any individual singular vector. A first split at
+the start of the recovery interval separates the planes about
+to return from all later ones. Splits within the returning
+group use the scalar reference only until a short final
+relaxation, where the actual radii can differ substantially
+from their scalar predictions.
+
+\begin{lemma}[Recovery interval]\label{lem:tilt-burst}
+Assume \eqref{eq:tilt-data} immediately before the recovery of
+$B_i$. There are frames immediately after it satisfying
+\eqref{eq:tilt-data} with labels $P_{i+1},F_{i+1}$ and
+\begin{equation}\label{eq:tilt-hand}
+           |L^+-L^-,V^+-V^-|_1=o(1)
+\end{equation}
+in the unchanged column order. This includes the last recovery.
+\end{lemma}
+\begin{proof}
+The length is $2l=o(R)$. Write $P$ for the currently learned
+block, enlarged as the subgroups recover. Use separate
+horizontal frames for the following blocks.
+
+\paragraph{Splits.}
+Initially the reference radii of $B_i$ are comparable with
+$1/l$, their angles are $O(l/R)$, and all later radii are
+$o(1/l)$ by the choice of $l$. Partition the later planes
+at entry by comparability of their radii, passing to limits
+of ratios. These groups remain comparable internally and
+separated from one another over this interval, since each
+radius changes by a relative $o(1)$ by its reciprocal equation.
+Their scales $a_j$ are $R^{-1+o(1)}$ and the normalized
+reference derivatives are bounded. The initial splits use
+direct rotations of size $R^{-1+o(1)}$ away from identity,
+including the derivative: in $R X_F$ the reference gaps
+have inverse at most $R^{o(1)}$ and the reference projections
+are constant. This follows, for example, by differentiating
+the resolvent of the two Gram matrices around each cluster.
+
+Within the growing block $B_i$ use the schedule in
+Lemma~\ref{lem:through-pass}: split at a ratio four of two
+consecutive ordered reference radii. Each growing block has
+reference radii comparable with its largest, denoted $a_j$;
+formed gaps persist while growing. In place of a fixed
+stopping radius we stop the fastest remaining subgroup at
+$1/m$ with $m\to\infty$ of size $R^{o(1)}$, chosen below.
+Take $m$ much larger than $\log^2 R$ and the span of this
+subgroup. Its radii are then all comparable with $1/m$:
+on the increasing branch $\partial_t(1/a)=-\cos\theta+a$
+is bounded away from zero in magnitude up to $1/4$.
+The other growing radii are at most $O(R^{-c})$ by the
+subgroup separation. Thus the subgroup to be merged is a
+union of entire current blocks. There are only boundedly
+many splits and mergers.
+
+\paragraph{Estimates up to a stop.}
+On the later groups maintain
+$R|X_j-\bar X_j|_1\le R^{-1+o(1)}$; on $P$ maintain
+$|X_P-I|_1\le R^{-1+o(1)}$. On each growing block we use
+\begin{equation}\label{eq:tilt-grow}
+ \frac{|X_j/a_j-\bar X_j/a_j|_1}{a_j}\le R^{o(1)},\qquad
+       |\pol X_j-\pol\bar X_j|_1\le R^{-1+o(1)} .
+\end{equation}
+The first inequality is initially true since $a_j\asymp1/l$.
+On intervals between cuts we also have
+\begin{equation}\label{eq:tilt-q}
+        |Q-I|_1\le R^{-1+o(1)},\qquad
+        |L-L_{\rm in},V-V_{\rm in}|_1=o(1).
+\end{equation}
+We detail the changes from Lemma~\ref{lem:through-pass};
+using just the maximum relative error times $l$ in the
+second estimate would not suffice.
+
+For the frame estimates first work with bounded frame
+derivatives and small fixed errors on the normalized blocks,
+including their derivatives. Use $a_P=1$. For a larger block
+$j$ and smaller block $k$ put
+$p_{kj}=a_j/(1+\log^+(a_j/a_k))$. The mixed operators have
+norm $O(p_{kj})$ including one derivative by
+\eqref{eq:rec-vel} and compactness at bounded ratios.
+For $j$ learned or growing, the homogeneous relative equation
+has damping $c_0 p_{kj}$ by the positive-block calculation
+in Lemma~\ref{lem:through-pass}: the reference polar angle is
+$O(1/(Ra_j))=o(1)$ on growing blocks. If both blocks are later
+groups, do not use damping; their $p_{kj}$ have integral $o(1)$
+since their radii are $o(1/l)$.
+
+Here are the integrated bounds. On a prefix put
+$b=\sup|Q-I|_1$ and
+\[
+  D_1=\sum_{j,k}\int p_{kj}\big(R^{-1}+|Q_{kj}|_1\big)\,\dd t
+\]
+with one term per ordered-by-size pair. In this expression and
+the next estimates one may weight the derivative in $|\cdot|_1$
+by a sufficiently small fixed constant. The sum of the two
+frame speeds in this norm is bounded by the integrand up to
+a fixed factor and terms from orthogonality. More explicitly,
+use both mixed entries in each pair, or use $\log Q$ in place
+of $Q-I$: the omitted transpose differs from the negative
+transpose by $O_1(b^2)$. The total additional cost is
+$O(l b^2)$. Each damped row for $r_{kj}=|Q_{kj}|_1$ satisfies
+\[
+ \dot r_{kj}\le-c_0 p_{kj} r_{kj}/2+C p_{kj}/R
+       +C p_{kj} b^2+C b\,\mathcal V ,
+\]
+where $\mathcal V$ is the sum of the frame speeds including
+their variations. Indeed the varied coefficient times the
+unvaried entry is absorbed by the fixed weight. All other
+products in $\dot Q$ have an extra factor $O_1(b)$.
+The undamped rows have $+C p_{kj}r_{kj}$ in place of
+the negative term; the diagonal rows cost $C b\mathcal V$.
+Integrating for $D_1$ and using the damped convolution for
+the supremum gives
+\begin{align*}
+ D_1+\int\mathcal V\,\dd t
+     &\le C(b_{\rm in}+l/R+l b^2)+o(1)b,\\
+ b&\le C(b_{\rm in}+R^{-1}+b^2)
+                  +o(1)b+C b\int\mathcal V\,\dd t .
+\end{align*}
+Here $b_{\rm in}=|Q_{\rm in}-I|_1$; terms $C b\int\mathcal V$
+in the first line have been absorbed. Starting with
+$b\le R^{-3/4}$, we have $l b^2=o(1)$ and $l/R=o(1)$.
+This proves \eqref{eq:tilt-q} and improves the assumed
+bound on the frame derivatives, which at entry are bounded.
+
+Now $|E_{jj}-I|_1\le R^{-1+o(1)}$. Contraction handles $P$,
+and ordinary comparison in the clock $a_j\,\dd t$ handles
+each later group, since $l a_j=o(1)$ and its normalized
+reference stays in a compact invertible set. For the growing
+groups the radial calculation \eqref{eq:through-int} gives,
+with $a=a_j$, $\dd\xi=a\,\dd t$,
+$f=|X_j/a-\bar X_j/a|_1$ and $b_*=\sup f/a$,
+\[
+ b_*\le C\big(f_{\rm in}/a_{\rm in}
+               +R^{-1+o(1)}/a_{\rm in}\big)
+               +C b_*^2\int a\,\dd\xi .
+\]
+Here the integral is at most $C/m$ since
+$\partial_\xi\log a\ge1/2$. The linear cost is $R^{o(1)}$
+since $1/a_{\rm in}\le C l$. Choose $m$ larger than this
+cost by a factor tending to infinity. Continuity gives
+$b_*\le R^{o(1)}$ and $f=o(1)$. In the polar equation the
+cost of this radial variation is bounded by
+$C f/(Ra)\le R^{-1+o(1)}$ by the scalar angle bound.
+The damping argument for \eqref{eq:through-grow} gives
+the other half of \eqref{eq:tilt-grow}, including its derivative.
+
+At a ratio-four split the two direct rotations differ from
+identity by $O_1(f)=o_1(1)$ but differ from one another by at
+most $R^{-1+o(1)}$: use the projector identity at the end of
+Lemma~\ref{lem:through-pass} with $|\bar O-I|\le C/(Ra)$.
+The two bounds in \eqref{eq:tilt-grow} are inherited on the
+smaller groups because the scales at the cut are comparable.
+This also proves \eqref{eq:tilt-q} across the cut.
+
+For precision about the choice of $m$, start at the beginning
+of this growth stage with upper bounds of size $R^{o(1)}$
+for the right sides in \eqref{eq:tilt-grow} after multiplying
+the polar error by $R$, and for $R|Q-I|_1$ and the other
+similarly rescaled errors. On any one piece the bounds just
+derived replace these by at most a fixed polynomial in those
+upper bounds, $R$ times the largest later radius, $l/R+1$
+and the reciprocal normalized later radii $1/(R a_j)+1$.
+The constants are independent of $m$ under the continuation
+tolerances. Compose these bounds for at most $d+1$ pieces,
+using the fixed ratio at splits. Choose $m=R^{o(1)}$ larger
+by a diverging factor than the resulting bounds, the span of
+the next subgroup and $\log^2 R$. This choice precedes the
+continuation and gives the required absorptions on every
+piece. After each relaxation choose a fresh $m$ for the next
+subgroup; its distance in time is at least a fixed power of
+$R$. The choices can be made from upper estimates uniform
+for $|\partial L_{\rm in}|\le 2$ and the normalized incoming
+data, before differentiating.
+
+\paragraph{Relaxation from the actual radii.}
+Merge the stopped subgroup with $P$ into a block $A$ without
+changing bases. The other blocks have radii at most
+$O(R^{-c'})$ for some $c'>0$ and remain mutually separated
+by fixed ratios. The following bounds hold at the stop:
+\[
+  c_1/m\le\lambda_{\min}(\sym A),\qquad |A|_1\le C,\qquad
+  |\skw A|_1+|Q-I|_1\le R^{-1+o(1)}.
+\]
+Indeed on a stopped block the polar error is $R^{-1+o(1)}$
+and the reference angle is $O(m/R)$. Compare over a time
+$K_0 m$ with target identity and equal frames. Use as reference
+initial data $\sym A$ and the actual remaining blocks, also
+for their marked variations. In this reference the frames
+are fixed and each block evolves independently. After a
+sufficiently large fixed $K_0$, the positive block is within
+$R^{-1+o(1)}$ of identity including its derivative.
+
+We justify the comparison, in particular when there are
+several smaller blocks. Freeze their scales $a_j$ at this
+restart and use variables $X_j/a_j$ on them. Over $K_0m$
+units they stay uniformly invertible in these units and
+change by $O(m a_j)=o(1)$; separated ratios persist.
+At the reference the positive radii satisfy
+$\dot a=a^2(1-a)$, remain above $c_2/m$ and are exponentially
+close to one throughout the second half for large $K_0$.
+The full linear propagator costs at most a fixed polynomial
+in $m$ on each subinterval. Here are the details:
+\begin{itemize}
+\item Use variables $L,\log Q$ and target parameter $D$ in
+addition to the blocks. At the reference the mixed target
+entries vanish. Hence block variations do not force the
+frame equations. The diagonal variations of $\log Q$ are
+constant. For a mixed row between the active and a smaller
+block the relative equation has nonpositive symmetric part
+by the positive-column formula of
+Lemma~\ref{lem:through-pass}, and bounded forcing from
+$\partial D$. The rows between two small blocks have
+coefficients $O(\max a_j)$, where the maximum is over
+small blocks. All rates in the equation for $L$ are bounded
+and its linearization uses only the relative and target
+variations, since the base target is identity.
+\item The small normalized equations have rates $O(a_j)$.
+The homogeneous active propagator costs $C m^2$ by the
+positive-pair calculation of Lemma~\ref{lem:offset-relax},
+and the diagonal target forcing has bounded coefficients.
+On the reference family the target and relative variations
+are zero. The active derivative therefore decays exponentially
+on the second half, after a polynomial cost on the first.
+\end{itemize}
+The first two derivatives of the vector field in these
+coordinates cost at most a fixed polynomial in $m$ as well.
+For powers on the active block this follows from divided
+differences down to $c_2^2/(4m^2)$. For cross equations
+between small blocks divide by the larger scale as in
+\eqref{eq:rec-vel}, leaving a uniformly bounded inverse
+and powers of compact normalized Gram matrices. For an
+active to small equation the inverse costs $O(m)$ and
+its first two derivatives cost $O(m^2),O(m^3)$; the
+small powers have their scale factored out. These bounds
+hold in a neighborhood of radius at least an inverse
+polynomial in $m$ in the normalized variables.
+
+The initial value and derivative discrepancies, including
+the target parameter, are $R^{-1+o(1)}$. By Taylor's formula
+and variation of constants the supremum $b_0$ of the value
+error on any prefix satisfies
+\[
+       b_0\le R^{-1+o(1)}+R^{o(1)}b_0^2 .
+\]
+Continuation gives $b_0\le R^{-1+o(1)}$. In the derivative
+equation the changed coefficients cost $R^{o(1)}b_0$ and
+the reference derivative is $R^{o(1)}$, giving the same
+error for the derivative. This justifies the comparison
+without requiring a uniform condition number of the active
+block.
+
+In particular both frames have changed by $R^{-1+o(1)}$
+during this relaxation. On a still growing block, comparison
+with its original scalar reference preserves the normalized
+error $R^{o(1)}a_j$ because its clock length is $O(m a_j)$,
+and the new comparison error $R^{-1+o(1)}$ is admissible
+since $a_j\ge c_3/R$. The polar error remains
+$R^{-1+o(1)}$: in the normalized polar equation the radial
+error multiplies $O(1/(Ra_j))$ as before. On later groups
+the normalized comparison error $R^{-1+o(1)}$ also suffices
+since $R a_j=R^{o(1)}$. This gives the induction data for
+the next growth stage.
+
+Each restart takes place within $R^{o(1)}$ of its reference
+subgroup, so it ends before the next subgroup and before
+the end of the recovery interval. After the last relaxation
+use the same frame and later-group estimates for the time
+left. Recombine the later groups by concatenating their
+columns. All the changes in the two frames throughout this
+finite construction were $o_1(1)$, proving
+\eqref{eq:tilt-hand}. The block estimates give
+\eqref{eq:tilt-data} in the new partition.
+\end{proof}
+
+\subsection{The final angular derivative}
+
+\begin{proof}[Proof of Theorem~\ref{thm:successive-tilts}]
+Apply Lemmas~\ref{lem:tilt-regular} and~\ref{lem:tilt-burst}
+in succession, starting from \eqref{eq:tilt-data}. First do
+this for values. For each fixed member of the sequence the
+reference cuts have genuine singular gaps, so all frames
+depend smoothly on nearby initial data with these times and
+labels fixed. Apply the same estimates to their derivatives,
+normalizing by $N$ over the whole family of regular intervals.
+Equation~\eqref{eq:tilt-axis} and the junction estimates give
+\eqref{eq:tilt-join}. All the errors are uniform in the
+normalized variations. Lemma~\ref{lem:tilt-chain} supplies
+the initial tilts for every $z$, with $N\le(1+o(1))|z|$.
+In particular both final frame derivatives are $o(1)|z|$,
+using \eqref{eq:tilt-hand} also on the last interval.
+
+At the final time $t_e=R^{1+o(1)}$ the learned block tends
+to identity with vanishing derivative. The remaining block
+in these frames satisfies, for bounded $z$,
+\[
+    Y_e=t_e X_{C_*}(t_e)\to-I,\qquad
+             \partial Y_e=-\frac{z}{1+a}+o(1)|z| .
+\]
+Indeed \eqref{eq:tilt-data} allows multiplication by
+$t_e/R=R^{o(1)}$ and $t_e|\Gamma|\to0$, so the reference
+derivative is the one in \eqref{eq:through-response} with
+angular speed $z/t_e$. The common frame itself need not have
+stayed near its initial value. Rotate the ambient coordinates
+by its final base value, held fixed in the differentiation.
+The two frames now tend to identity with vanishing derivatives,
+since $Q-I=o_1(1)$.
+
+As in the proof of Theorem~\ref{thm:through-returns},
+alignment excludes losses larger than $q$ near this entry.
+The midpoint graph for exactly $q$ losses has a uniformly
+bounded derivative in its other coordinates. Those coordinates
+have vanishing derivatives in the selected variations, while
+the derivative in the skew coordinate tends to the isomorphism
+$z\mapsto-z/(1+a)$. Thus the pulled-back entry equation has
+full rank, contradicting the choice of the sequence.
+
+In fact we proved full rank already on the following family:
+vary the entire last rotation in $\SO(q)$ and conjugate the
+initial rotation, preserving all complementary angles. Indeed
+these are precisely the allowed types of variations used above.
+One may take this stronger rank property as the local conclusion
+in the contradiction argument: Theorem~\ref{thm:through-returns}
+already gives it beyond the linear cutoff. The local defining
+equations can be taken $C^2$ also in the positive factor, by
+the entry construction in Proposition~\ref{prop:fixed-graph}
+with $k=2$. In particular the rank assertion holds in a
+neighborhood with variable positive factor, not only after
+restricting the solution set to a given spectrum.
+
+A countable cover gives Haar nullity on
+\eqref{eq:tilt-threshold}. Take the minimum exponent over
+the finitely many $q$, decreasing it below $1/2$ if necessary.
+Corollary~\ref{cor:opening-polar} and \eqref{eq:through-slice}
+with $\alpha=\nu_d$ give the remaining claims.
+\end{proof}
+
+\subsection{Fixing the complementary rotation angles}
+
+For one free plane we can count failures even though the
+transverse direction just constructed need not be tangent to
+the circle itself. For more free directions the analogous
+count concerns loss of the \emph{whole} block.
+
+\begin{corollary}[An odd number of exceptional rotations]
+\label{cor:tilt-degree}
+Under the assumptions of Theorem~\ref{thm:successive-tilts},
+prescribe $Q_+\in\SO(d-q)$ with
+$s_1(I+Q_+)\ge\delta^{1+\nu_d}$. In the family
+\[
+        U^*=O\,\diag(W,Q_+)\,O^*,\qquad
+        O\in\SO(d),\quad W\in\SO(q),
+\]
+every $O$ admits at least one $W$ losing $q$ directions.
+For Haar-almost every $O$ there are finitely many such $W$,
+their number is odd, and each intersection is transverse
+in $W$ alone. For $q=2$ these are all failing angles.
+\end{corollary}
+\begin{proof}
+In normalized coordinates deform $D$ along
+$D_\tau=I+\tau H/R$, keeping the initial multiplier fixed.
+Let $\mathcal E$ consist of triples $(\tau,O,W)$ with
+$0\le\tau\le1$ losing at least $q$ directions. It is compact
+by the alignment argument of Theorem~\ref{thm:through-returns}.
+At positive $\tau$ the corrected polar test forces the $q$
+nearest directions to lie in the $W$ block since
+$C_d(\tau\delta)^2<\delta^{1+\nu_d}$ for small $\delta$.
+It also excludes larger losses. Thus $s_{q+2}\ge
+(\tau\delta)^{1+\nu_d}$ and the stronger rank property just
+proved applies in $(O,W)$: the selected conjugations are
+variations of $O$, and the terminal angular variations are
+variations of $W$. This argument allows repeated eigenvalues
+of $Q_+$, since we work on the full parameter space.
+At zero the fiber is exactly $\{(O,-I_q):O\in\SO(d)\}$ and
+the same rank holds by Proposition~\ref{prop:fixed-graph}.
+
+Consequently $\mathcal E$ is a compact $C^2$ manifold with
+boundary at the endpoints, and the projection to $\tau$ is
+a submersion. To identify its fibers, integrate the intrinsic
+gradient of $\tau$ divided by its squared norm. This $C^1$
+field advances $\tau$ at unit speed, and compactness allows
+continuation to the other endpoint. It identifies each fiber
+with $\SO(d)$. Projection to $O$ after this identification
+gives a homotopy from the identity to the final projection.
+The latter therefore has degree one and is onto. Its regular
+values have full Haar measure by Sard's theorem in equal
+dimensions. Each regular fiber is compact and discrete, with
+signed count one. At those points the kernel of projection
+on the tangent space is zero, exactly the full-rank condition
+in $W$ alone.
+\end{proof}
+
+The degree counts intersections with signs. It does not rule
+out additional pairs, unlike the uniqueness statement of
+Theorem~\ref{thm:through-returns} under the larger angular gap.
+
+\paragraph{What is still missing.}
+The simultaneous choice of tilts has no restriction on the
+elapsed time. The restriction comes from comparing radii and
+angular derivatives while the number of learned directions
+changes. At $R^{1+o(1)}$ one can afford every fixed polynomial
+in a restart size $m=R^{o(1)}$, and the common-frame generator
+has the same leading coefficient for all the unreturned
+directions. At more widely separated logarithmic scales the
+coefficients can be genuinely different. The theorem leaves
+open both arbitrarily long delays at a fixed spread and
+targets far from scalar singular values.

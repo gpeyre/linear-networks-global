@@ -1,0 +1,604 @@
+\section{Coupling two orientation-reversing targets}
+\label{sec:improper}
+
+The preceding proof starts with a block whose predictor stays
+uniformly invertible. We now allow the block itself to collapse.
+In the simplest application we append just \emph{one} negative
+scalar. The second lost direction is selected by training in
+the original block and can move throughout the evolution.
+
+For a nonsingular target $S$ of size $p$ with $\det S<0$, let
+$0<a_1<\cdots<a_p$ be its singular values. Say that $S$ has
+\emph{optimal one-direction loss} if training from zero converges
+to the matrix obtained by deleting just the $a_1$ term of its
+singular value decomposition. This is the best possible limit:
+any segment from $S$ to a matrix of positive determinant crosses
+the singular matrices, all at Frobenius distance at least $a_1$
+from $S$. We give an initialization test below.
+
+\begin{theorem}[One prescribed block and a negative scalar]
+\label{thm:improper-scalar}
+Let $p\ge3$ and fix any $S$ with optimal one-direction loss.
+There is a finite set $E(S)\subset(0,\infty)$ such that for
+every $r\notin E(S)$ distinct from the $a_i$, the target
+\[
+                        T_*=\diag(S,-r)
+\]
+has a neighborhood in which almost every target is learned.
+More precisely, at each sufficiently nearby simple spectrum,
+the failures in a common rotation neighborhood are locally,
+for each lost pair $\{1,h\}$, smooth submanifolds of
+codimension $h-1$. There is no restriction on $p$ or on
+the ratios of the singular values.
+\end{theorem}
+
+Each center $T_*$ itself fails by decoupling. If $r>a_p$,
+the missing pair is $\{1,p+1\}$, so the result controls a
+neighborhood in which the second lost index may decrease
+by as many as $p-1$ positions. Perturbations in the theorem
+are unrestricted, including couplings in both directions
+between the blocks.
+
+\paragraph{A check on the prescribed block.}
+A sufficient condition for optimal one-direction loss is
+\begin{equation}\label{eq:improper-cap}
+                 b_{\rm eff}(S)<a_2 .
+\end{equation}
+Indeed, put $S=U D V^\top$, $R=U^\top V$, so $\det R=-1$.
+To apply the orientation-preserving classification, append
+any distinct negative scalar. The scalar predictor stays
+negative and tends to zero, so the old block must lose an
+odd number of directions. Equations~\eqref{eq:limit}
+and~\eqref{eq:gain} on the old block bound their sum by
+$b_{\rm eff}(S)$; the polar calculation uses only orthogonality.
+Thus only $a_1$ can be lost. In particular this gives an
+open family of generally nonsymmetric examples. In what
+follows we use only the actual loss of $a_1$.
+
+\subsection{Inserting a scalar into a collapsing trajectory}
+
+We prove the rank statement under more general hypotheses.
+In singular coordinates suppose the old predictor $M(t)$
+starts at $R\in\mathrm O(p)$ of determinant $-1$ for
+$D=\diag(a_i)$. Let $C$ be its lost set, $q=|C|$ odd,
+and $I=C^{\rm c}$. Write
+\[
+       m(r)=q+\#\{i\in I:a_i<r\}.
+\]
+Each old lost direction gives an angular equation with the
+new axis; each retained value below $r$ gives a growing common
+tilt. Neither count assumes the old predictor is symmetric.
+
+\begin{theorem}[Rank of the new equations]\label{thm:improper-rank}
+For the enlarged start $\diag(R,-1)$ at $\diag(D,r)$, the
+$m(r)$ new trapping equations have full differential rank
+on the $p$ rotation directions mixing the new axis with the
+old ones, except at ties and finitely many $r>0$ depending
+on $(D,R)$. This assertion requires no rank hypothesis on the
+old trapping equations.
+\end{theorem}
+
+The mixing columns are again $\mathcal V$ in
+Section~\ref{sec:reverse-insert}, with $R$ replacing $R_a$.
+Reflection of the new axis separates them from the old columns.
+The proof has two steps. First we show that for large $r$
+no nonzero mixing variation is tangent to the trapping graph.
+Then we continue the rank through the spectral crossings.
+At the second step we must retain the angular equations,
+which have zero limiting rate in the clock $u$.
+
+\begin{lemma}[The cone with small singular values]
+\label{lem:improper-cone}
+For all sufficiently large $r$ and each nonzero initial mixing
+variation in $\mathcal V$, the columns $Y=(v,w)$ of
+\eqref{eq:reverse-generator} satisfy $t|Y(t)|\to\infty$.
+Consequently the $p$ new equations have rank $p$.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:reverse-generator}--\eqref{eq:reverse-linear}
+with $D_0$ built from $D$, and use $z$ for the positive radius
+of the scalar predictor. The derivation is unchanged.
+There are constants $c,B>0$, independent of $r$, such that
+\begin{equation}\label{eq:improper-sizes}
+      c/(1+t)\le \sigma_{\min}(M(t))\le\|M(t)\|_{\op}\le B .
+\end{equation}
+This follows from \eqref{eq:profile} and finite-time
+invertibility. Take a large fixed $C_0$. For $t\ge C_0/r$,
+$z\le(1+rt)^{-1}\le \sigma_{\min}(M)/2$ for large $r$,
+by increasing $C_0$ first. On $0<t\le C_0/r$ the argument of
+Lemma~\ref{lem:reverse-large} uses only the smooth old solution
+at zero, so $z<\sigma_{\min}(M)$ there as well. With
+$H_\pm=\Pi_\pm H$ as in that proof we have
+$|H_-(0)|\le O(r^{-1})|H_+(0)|$. The same short-time cone
+estimate gives $|H_+|>|H_-|$ at $C_0/r$:
+on this interval $k_+\asymp1$, $k_-\asymp1/(rt)$ and the
+projector derivatives are bounded.
+
+\paragraph{Separating the two sizes.}
+Let $\mathcal J=\Pi_+-\Pi_-=\operatorname{sign}L$ and
+$P_f,P_s$ be the projectors onto the large and small
+\emph{absolute} eigenvalues of $L$, respectively, at late
+times. For some $\omega>0$ the chart estimates give
+\begin{equation}\label{eq:improper-frames}
+    |P_fD_0P_s|\le C\e^{-\omega u},\qquad
+                   |\dot{\mathcal J}|\le C/(1+t).
+\end{equation}
+Indeed in \eqref{eq:chart} the left and right frames approach
+the same coordinate splitting exponentially in $u$, which
+gives the first bound since $D$ is diagonal. The off-diagonal
+block of $\mathcal J$ is the polar factor of $M$.
+In these frames it is the direct sum of the polar factors
+of the active block and of the \emph{rescaled} small block.
+The frame and active velocities are exponentially small in
+$u$ by \eqref{eq:split} and the graph bounds. The rescaled
+block has velocity $O(1/t)$ and remains uniformly invertible.
+This proves the second bound. At total collapse use only
+the small block.
+
+For $t\ge C_0/r$ let $W=|K|$, the positive absolute value
+of the symmetric matrix in \eqref{eq:reverse-linear}.
+The two mobilities in Lemma~\ref{lem:reverse-large} now
+satisfy, on a fixed late tail,
+\begin{equation}\label{eq:improper-scales}
+ W|_{P_f}\asymp \frac{I}{1+\log(rt)},\qquad
+ W|_{P_s}\asymp \frac{I}{t(1+\log r)} .
+\end{equation}
+Here comparisons are in quadratic forms on the indicated
+spaces, uniformly for large $r$. In fact $z\asymp1/(rt)$,
+and the singular values are comparable to $1$ and $1/t$
+on the respective clusters. In particular the ratio
+of the larger mobility to the smaller is $O(t)$.
+The off-diagonal decay in \eqref{eq:improper-frames}
+therefore gives
+\[
+    \|W^{1/2}D_0W^{-1/2}\|_{\op}\le C,\qquad
+    W\succeq \frac{cI}{(1+t)(1+\log r)} .
+\]
+Both statements also hold from $C_0/r$ to the start of
+that tail: all old singular values on the fixed compact
+interval are bounded above and below, and $z$ is at most
+half the smallest.
+
+\paragraph{A signed energy.}
+Since $\mathcal J K=W$, the function $Q=H^\top\mathcal J H$
+satisfies
+\[
+ \dot Q=2r H^\top W H-2H^\top W D_0 H+H^\top\dot{\mathcal J} H
+        \ \ge\ (2r-C(1+\log r))H^\top W H .
+\]
+For large $r$ this preserves $Q>0$ and gives
+$\dot Q\ge cr Q/((1+t)(1+\log r))$, hence $Q\to\infty$.
+Since $\sigma_{\min}(zI+L)\ge c/(2(1+t))$ on this interval,
+$t|Y|\to\infty$. A tangent to the trapping graph would have
+bounded $t|Y|$ by differentiation of Lemma~\ref{lem:graph}:
+the mixed variations decay exponentially in $u$, the
+rescaled small-block variation stays bounded, and there is
+no active-block variation in the reflection-odd sector.
+This proves injectivity and $m(r)=p$ here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:improper-rank}]
+The argument for large $r$ supplies the starting rank. The
+remaining issue is to cross a tie $r=a_i$, $i\in I$, without
+discarding the angular conditions. We do this in the original
+two clocks rather than imposing a single growth threshold on
+the entire variation.
+
+\paragraph{The two rates.}
+Use the chart of the enlarged split at late entry. In the
+sector odd under reflection of the new axis, let $X$ denote
+the mixed tilts involving that axis, and $Z$ the entries of
+the rescaled small-block variation between the new and old
+missing axes, in both orders. These $2|I|+2q$ coordinates
+describe the full sector. For $r$ in a small neighborhood
+of any fixed $r_0>0$, including ties, their equations have
+the form
+\begin{equation}\label{eq:improper-two-clocks}
+ \begin{aligned}
+ \frac{\dd X}{\dd u}&=(\Lambda(r)+o(1))X+
+                                      O(\e^{-\omega u})Z,\\
+ \frac{\dd Z}{\dd\log t}&=(\mathcal A(r)+o(1))Z+
+                                      O(\e^{-\omega u})X .
+ \end{aligned}
+\end{equation}
+The rates in $\Lambda$ are \eqref{eq:reverse-rates} for
+$i\in I$. The symmetric and skew combinations for a lost
+value $a_j$ have rates $-\alpha_j,+\alpha_j$, respectively,
+where $\alpha_j=a_j r\Lmean(a_j^{-2},r^{-2})\ge1$.
+
+For these equations use a fixed common coordinate frame
+even at an active tie, retaining the zero-rate common tilt.
+The two singular clusters of the \emph{predictor} are
+separated, so this is a chart without any target gap.
+The calculation of Lemma~\ref{lem:chart} before removal of
+the zero modes applies with no frame transport. At zero
+mixed tilt the diagonal blocks evolve independently and the
+mixed field vanishes. The off-diagonal derivatives in
+\eqref{eq:improper-two-clocks} therefore carry the old tilt,
+which is exponentially small in $u$; the clock factor
+$t/\log t$ is absorbed by reducing $\omega$. All estimates
+are uniform on a small complex disk about $r_0$:
+the old trajectory is fixed and $tz\to1/r$ there by the
+reciprocal equation in Lemma~\ref{lem:reverse-axis}. Thus the
+only possible zero crossing concerns $\Lambda$. In particular
+a tie with an old lost value causes no singularity.
+
+\paragraph{Continuing the angular constraints.}
+For $|\gamma|<\omega/2$ off the mixed rates at $r_0$, take
+the initial data for which
+\begin{equation}\label{eq:improper-weight}
+     \sup_{t\ge t_0}\e^{-\gamma u}|X(t)|+
+     \sup_{t\ge t_0}|Z(t)|<\infty .
+\end{equation}
+They form a locally analytic space of codimension
+$q+\#\{\lambda\in\Lambda(r_0):\lambda>\gamma\}$, counting
+multiplicity. Indeed after weighting only $X$, both coupling
+coefficients still tend uniformly to zero. Freeze the two
+diagonal operators at their shifted limits at $r_0$, use
+their own clocks for forward and backward integrals and
+take entry late. All four kernel masses are bounded, so the
+integral map is a contraction in the displayed norm on a
+smaller parameter disk. Its free data are the lower mixed
+modes and the symmetric part of $Z$. Pull the resulting
+space back through the finite-time linear equation on $Y$.
+At a simple spectrum and $\gamma=0$, graph tangents belong
+to this space and have the same dimension, so this is exactly
+the kernel of the new equations. At total collapse the mixed
+system is empty; $R=-I$ then follows from alignment, and each
+new angular variation is already independent by the scalar
+calculation of Proposition~\ref{prop:block-response}.
+
+The spaces in \eqref{eq:improper-weight} are nested with
+increasing $\gamma$. At an active crossing, a small positive
+$\gamma$ continues the smaller quotient, including \emph{all}
+$q$ angles, from just above to just below the crossing.
+Surjectivity from $\mathcal V$ onto the larger quotient above
+implies surjectivity onto this one. Analytic maximal minors
+and the descending induction of Lemma~\ref{lem:reverse-axis}
+give full rank off a locally discrete set. A small negative
+shift extends the larger quotient across the same crossing,
+excluding accumulation from above.
+
+Near $r=0$ there is a further issue: even below all active
+values, $q$ angular equations remain. The next lemma rules
+out accumulation there, completing the proof.
+\end{proof}
+
+\subsection{Excluding an accumulation at zero}
+
+At $r=0$ the scalar radius has order $t^{-1/2}$ rather than
+$t^{-1}$. Analyticity on the open positive half-line alone
+would allow infinitely many exceptional values approaching
+zero. We use two facts: up to time $T$ one can complexify
+$r$ on a disk of radius comparable to $T^{-1/2}$, and the
+error from truncating the mixing test at $T$ is exponentially
+small in $T/\log T$.
+
+\begin{lemma}[Small reversed values]\label{lem:improper-zero}
+If the mixing rank is $q$ at some $r$ in the interval
+$0<r<\min_{i\in I}a_i$, then it is $q$ for all sufficiently
+small positive $r$. Here $I\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+\textit{Domains for the scalar solution.}
+Use the sector $\mathcal D=\{0<|r|<r_0,\ |\arg r|<\pi/3\}$
+with $r_0$ small, and in finite time also the disks
+$|r|<\epsilon/\sqrt T$ for $T\ge1$. With $w=1/z$,
+$\dot w=r+1/w$ preserves the closed sector of half-angle
+$\pi/3$ for $w(0)=1$. There
+$(\Re w)'\ge\Re r+1/(4\Re w)$; comparison and integration
+give
+\begin{equation}\label{eq:improper-w}
+ |w|\asymp\sqrt{1+t}+|r|t,\qquad |\arg w|\le\pi/3.
+\end{equation}
+On the finite-time disks for $t\le T$ the same bounds follow
+from $|w(t)-\sqrt{1+2t}|\le |r|t$. Indeed the difference
+satisfies a linear equation with forcing $r$ and coefficient
+$-1/(w\sqrt{1+2t})$ of nonpositive real part while
+$\Re w>0$. Small $\epsilon$ closes the estimate by continuity.
+All these solutions are holomorphic in $r$ on the indicated
+domains.
+
+\paragraph{A common splitting on the tail.}
+Use the generator $H$ of \eqref{eq:reverse-generator} at
+$t\ge t_0$ for fixed sufficiently late $t_0$. Here $|z|$
+is smaller than half every large singular value and larger
+than twice every small one, by \eqref{eq:improper-w} and the
+profile, taking $r_0$ small. The algebra of
+\eqref{eq:reverse-linear} requires only invertibility of $zI+L$.
+Its multiplier on an eigenvalue $\lambda$ of $L$ is
+\begin{equation}\label{eq:improper-mob}
+           \frac{\lambda-z}{2\log(|\lambda|/z)}
+\end{equation}
+with the logarithm real on the positive ray.
+
+In $L$ replace $M$ by
+$M^\flat=\diag(D_I,-S)$ in the retained and lost coordinates,
+where $S=-\sym M_{CC}$ and $tS\to D_C^{-1}$.
+The difference is $O(\exp(-ct/\log t))$:
+the mixed and active errors have this bound by
+Lemma~\ref{lem:graph} and stable convolution, and the
+rescaled skew error by \eqref{eq:ceiling-local}. These
+estimates also follow by adjoining a fixed reversed scalar
+to apply the chart with an even number of missing directions.
+In \eqref{eq:reverse-linear} this replacement makes an error
+$E(t,r)$ of size $O(\exp(-c't/\log t))$ uniformly on the
+domains above, reducing the exponent if necessary.
+Indeed along the segment between the two real symmetric
+dilations the two absolute spectral clusters stay separated
+from $|z|$ by fixed ratios. The divided differences of
+\eqref{eq:improper-mob} cost at most powers of $t$: on
+each signed cluster differentiate the scalar formula, and
+between clusters use separation by at least $c/t$.
+The derivative of the matrix function in an orthogonal
+eigenbasis has these divided differences as multipliers.
+
+The resulting principal equation has two fixed spaces:
+the lower one consists of all active columns and the equal
+columns on $C$, the upper one of the opposite columns on
+$C$. Its evolution has norm at most one forwards on the
+lower space and backwards on the upper space. We verify
+this also for complex $r$, using Hermitian parts.
+On the active axes the two coefficients are asymptotic to
+$a_i(r-a_i)/(2\log w)$ and $-a_i(r+a_i)/(2\log w)$,
+with relative errors uniformly tending to zero as
+$t_0\to\infty$; both have negative real part.
+On the small axes the two multipliers of $K$ are
+\[
+       \frac{z+S}{2\log(zS^{-1})},\qquad
+       \frac{z-S}{2\log(zS^{-1})},
+\]
+respectively. Both equal
+$\kappa(t,r)(I+O(\delta))$, where
+$\kappa(t,r)=z/(2\log(tz))$ and $\delta$ can be made
+arbitrarily small by increasing $t_0$ and decreasing $r_0$.
+Indeed $tS$ stays in a fixed positive interval and
+$|tz|$ can be made uniformly large. The sector bound gives
+$\Re\kappa\ge c|\kappa|$. Multiplication by
+$rI-D_C$ and $rI+D_C$, respectively, now gives the claimed
+signs, with margins $c|\kappa|$. In particular the backward
+upper kernel goes to zero at a fixed observation time as
+the terminal time goes to infinity for each positive $r$,
+since $\int^\infty|\kappa|\,\dd t=\infty$.
+
+\paragraph{Finite-time approximations.}
+Prescribe the lower entry and zero upper data at $T$, or
+boundedness at infinity for real $r>0$. Use the principal
+kernels just obtained with $E$ as the perturbation.
+The integral map on bounded paths has contraction constant
+at most $2\int_{t_0}^\infty\|E\|\,\dd t<1/2$ after late
+entry. The upper entry is a bounded linear map of the lower
+entry, analytic in $r$ for each finite $T$. Comparing two
+terminal times $T'\ge T$ on their common domain, the added
+upper integral is bounded by $C\exp(-cT/\log T)$, uniformly
+on unit lower data. Absorption gives the same bound on the
+difference of the entry maps. The limit on the sector is
+holomorphic. For real $r>0$ the bounded space is exactly
+the graph tangent in this sector: the latter has codimension
+$q$, and $Y=O(1/t)$ there gives bounded $H$ since
+$\|(zI+L)^{-1}\|=O(t)$.
+
+Evaluate the upper entry minus this map of the lower entry
+on a fixed basis of $\mathcal V$ transported to $t_0$.
+This transport is uniformly bounded and holomorphic near
+$r=0$, using the original columns $Y$ before $t_0$.
+Choose a $q$-rowed square minor $f$ of the limiting matrix
+not identically zero near zero, possible by the hypothesis
+and analytic continuation on the positive interval.
+For integer $n$ sufficiently large the corresponding
+finite-time minors $f_n$ are holomorphic on $\mathcal D$
+and $|r|<\epsilon/\sqrt n$. The comparison gives
+\begin{equation}\label{eq:improper-telescope}
+ f=f_{n_0}+\sum_{n\ge n_0}(f_{n+1}-f_n),\qquad
+ |f_{n+1}-f_n|\le C\exp(-c n^{3/4})
+\end{equation}
+on the sector, with the same bound for each difference on
+its disk $|r|<\epsilon/\sqrt{n+1}$. We weakened the exponent
+using $n/\log n\gg n^{3/4}$.
+
+\paragraph{Why a flat minor is impossible.}
+Write $P_{m-1}$ for the sum of the Taylor polynomials through
+order $m-1$ of the terms in \eqref{eq:improper-telescope}.
+Uniformly on a smaller sector of the same angle,
+\begin{equation}\label{eq:improper-flat}
+ |f(r)-P_{m-1}(r)|\le C (C_1 |r|\,m^{2/3})^m,\qquad m\ge1 .
+\end{equation}
+Indeed, for a term bounded by $B_n$ on both its disk of
+radius $d_n$ and the sector, its remainder is at most
+$C B_n(4|r|/d_n)^m$. Use the geometric series for
+$|r|\le d_n/2$, and the sector bound and the individual
+Cauchy bounds for the polynomial otherwise. Sum using
+$\sup_{n\ge1} n^{m/2}\exp(-c n^{3/4}/2)\le(C_2 m^{2/3})^m$.
+This also gives absolute summability of each Taylor coefficient.
+
+If zeros accumulated on the positive ray at zero, every
+coefficient would vanish by \eqref{eq:improper-flat}.
+Taking $m=\lfloor c_0 |r|^{-3/2}\rfloor$ with small $c_0$
+would then give $|f(r)|\le C\exp(-c_1|r|^{-3/2})$ on the
+whole sector near zero. The function $F(\zeta)=f(\zeta^{2/3})$
+would satisfy $|F|\le C\exp(-c_1/|\zeta|)$ in a right
+half-disk. Choose a small $a>0$ with $F(a)\ne0$ and $2a$
+below its radius. On circles centered at $a$ of radii
+$s\uparrow a$, the mean of $\log|F|$ is at least
+$\log|F(a)|$, yet its upper bound tends to $-\infty$ because
+the mean of $1/|a+s\e^{i\theta}|$ diverges logarithmically.
+This contradiction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:improper-scalar}]
+The old lost value is $a_1$, so there are no old growing
+tilts and no internal old angles. The smaller of $a_1,r$
+is the smallest value of the full spectrum. Thus all the
+trapping equations are new and Theorem~\ref{thm:improper-rank}
+gives full rotation rank except on the stated finite set.
+Since $i_0=1$, Corollary~\ref{cor:transport} applies to every
+nearby loss. Theorem~\ref{thm:ordered} leaves only pairs
+$\{1,h\}$ with $h$ at most the larger lost index, giving
+the asserted codimensions.
+\end{proof}
+
+\subsection{How to include singular members of a family}
+
+The finite exceptional set need not be discarded in every
+application. A family of failures of the same type supplies
+two pieces of information at a singular member: one equation
+beyond the differential rank and a way of excluding the fast
+symmetry of Section~\ref{sec:singular}.
+
+\begin{proposition}[A family containing regular points]
+\label{prop:improper-family}
+Let a reference lose $J_*=\{1,j\}$ at simple spectrum in
+dimension $d\ge4$, and write $k=j-1$. Suppose it belongs to
+a local analytic family of losses of this same pair, parametrized
+by $(w,D)$ with all nearby spectra $D$ free. Suppose the
+rotation rank is $k$ at family members arbitrarily close in
+these parameters. If the joint rank $s$ at the reference
+satisfies
+\[
+                            s\ge k-3 ,
+\]
+almost every target in a full neighborhood is learned. In
+particular no rank test at the reference is needed for $j\le4$.
+\end{proposition}
+
+\begin{proof}
+For $s=k$ apply Corollary~\ref{cor:transport}. Otherwise
+straighten $s$ independent equations in the joint variables.
+At least one remaining equation is a nonzero analytic germ
+on their common zero manifold. Otherwise the rank at nearby
+zeros would be at most $s$. Restrict this germ to a line of
+finite contact on the straightened manifold and restore the
+$s$ coordinates. On this $(s+1)$-disk the truncated quotient
+dimension is bounded independently of order. Thus
+\eqref{eq:jets-plane} gives defect at most $k-s-1\le2$.
+Since the first index is one, $B(J_*,J)=0$ for every
+destination. This verifies \eqref{eq:budget-local}.
+
+\paragraph{Ruling out a symmetry at the singular member.}
+A joint symmetry negating the angle at this point would hold
+on the entire connected family by Theorem~\ref{thm:component}.
+At a nearby full-rank member this contradicts
+Proposition~\ref{prop:singular-odd} already at order one:
+the angular row would lie in the span of the even rows.
+
+Finally the rank is full at almost every nearby parameter
+by analyticity of a nonzero minor. By Fubini, each sufficiently
+small rotation ball contains regular family members for almost
+every sufficiently nearby spectrum. It contains successes on
+these slices by Theorem~\ref{thm:budget-regular}. The proof of
+Corollary~\ref{cor:singular-count} now applies: higher costs
+are removed using the defect bound above, and a sequence of
+remaining cone contacts would give precisely the excluded
+joint symmetry by Theorem~\ref{thm:component} and
+Lemma~\ref{lem:singular-closed}.
+\end{proof}
+
+\begin{corollary}[Prescribing the scalar]\label{cor:improper-prescribed}
+In Theorem~\ref{thm:improper-scalar}, let $j$ be the larger
+index of $a_1,r$ in the combined spectrum. The joint
+neighborhood conclusion holds even at exceptional $r$ if
+the mixing rank is at least $j-4$. In particular it holds
+for every $r$ at simple spectrum if $j\le4$.
+\end{corollary}
+\begin{proof}
+Optimal one-direction loss is open in the improper block.
+Indeed, append a fixed reversed value below $a_1$ and apply
+Theorem~\ref{thm:ordered}: the two lowest directions are lost,
+and the two blocks must each lose at least one by determinant
+sign. The minimum index in the old block must therefore remain
+lost and it is the only one. We can thus keep the rotation
+fixed and vary the entire spectrum in a small box for the
+original problem with scalar $r$. This gives the family
+in Proposition~\ref{prop:improper-family}, with full rank
+arbitrarily close by Theorem~\ref{thm:improper-rank}.
+\end{proof}
+
+\subsection{Two blocks with moving directions}
+
+Neither block needs to contain a fixed reversed coordinate.
+Here is a version that permits independent rotations within
+both blocks. For a simple diagonal spectrum $B$ of size
+$n\ge2$ write $\mathcal C(B)$ for the connected component
+of improper rotations with optimal one-direction loss
+containing $J=\diag(-1,1,\ldots,1)$, in increasing order.
+
+\begin{corollary}[Two improper blocks]\label{cor:improper-two}
+Fix the first block $S$ of size $p\ge2$ with optimal
+one-direction loss. Let $B=\diag(r,b_2,\ldots,b_n)$ range
+over $0<r<b_2<\cdots<b_n$ with spectrum disjoint from that
+of $S$. For Lebesgue-almost every such $n$-tuple and
+Haar-almost every $Q\in\mathcal C(B)$,
+\[
+                 T_*=\diag(S,Q^\top B)
+\]
+has the full rotation rank and the neighborhood conclusion
+on every nearby spectral slice of Theorem~\ref{thm:improper-scalar}.
+For \emph{every} such $B,Q$ at simple spectrum, including
+the exceptions, almost every target in a full neighborhood
+is learned if the larger lost index $j$ is at most four,
+or more generally if the joint rank is at least $j-4$.
+
+The component $\mathcal C(B)$ contains the explicit open set
+$b_{\rm eff}(Q^\top B)<b_2$. In particular, if the second
+block has size two, it contains all improper rotations
+except possibly the reflection reversing the larger value.
+\end{corollary}
+
+\begin{proof}
+\textit{Finding regular points at $Q=J$.}
+If $a_1<r$, adjoin the positive axes $b_2,\ldots,b_n$ to
+the first block. It still loses just its smallest direction.
+With those axes fixed, Theorem~\ref{thm:improper-rank}
+gives full rotation rank except for finitely many $r$.
+If $r<a_1$, first couple $S$ to the negative scalar $-r$.
+Again the rank is full for all but finitely many $r$. Each
+additional positive axis between $r$ and $a_1$ contributes
+one equation, independently and with full rank except on
+a locally discrete set by Proposition~\ref{prop:successive-insert}.
+Axes above $a_1$ add no equation and leave all preceding
+variations unchanged. Fubini gives the assertion at $J$ for
+almost every $B$.
+
+\paragraph{Moving the second block.}
+The family at fixed $B$ stays on one split throughout
+$\mathcal C(B)$; its lost values are $r,a_1$. The property
+of full rotation rank is locally tested by analytic minors
+and is independent of the graph entry used, since the kernel
+is characterized by decay. If the deficient set had positive
+measure, all maximal minors would vanish identically on a
+chart and then by connectedness along a path to $J$.
+Thus for the spectra just obtained the rank is full almost
+everywhere in the component. Since one lost value is the
+overall minimum, Corollary~\ref{cor:transport} applies.
+
+Even at an exceptional $B$, full rotation rank occurs
+arbitrarily close in the family. Indeed the compact image
+of a path from $J$ to $Q$ stays in the optimal set under
+small spectral perturbations by openness. Approximate $B$
+by generic spectra and then $Q$ by regular points in their
+components. Near the reference we may vary both block
+spectra freely, keeping their respective minimum losses.
+Proposition~\ref{prop:improper-family} proves the assertion
+at prescribed parameters.
+
+Finally the strict superlevel corresponding to
+$b_{\rm eff}(Q^\top B)<b_2$ is connected by the proof of
+Lemma~\ref{lem:superlevel} on the improper component. At a
+local maximum $Q$ must be a diagonal sign pattern by the
+same gradient estimate. The strict test permits only the
+single negative sign at the smallest value, hence only $J$.
+Each component of the superlevel contains a maximum and
+the entire superlevel has optimal loss by
+\eqref{eq:improper-cap}. In size two every improper rotation
+other than the opposite diagonal pattern already has
+$b(Q^\top B)<b_2$ by the trace formula.
+\end{proof}
+
+\paragraph{Scope for the conjecture.}
+These neighborhoods allow perturbations of every matrix
+entry. The centers used to obtain them still have a common
+invariant subspace for the target and its transpose.
+A general failure need not have one. The argument gives
+no lower bound on the radii of the neighborhoods and
+does not show that they exhaust the fully coupled targets.

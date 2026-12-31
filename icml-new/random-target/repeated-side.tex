@@ -1,0 +1,722 @@
+\section{An exact answer with one repeated side}
+\label{sec:repeated-side}
+
+When one side of the reflection problem has a single target
+value, we can dispense with the time cutoff entirely. We
+follow a linear map on the directions still near reversal.
+It can be arbitrarily ill-conditioned. The estimates below
+apply to each vector relative to its own image, including a
+vector chosen only after the next recovery. This gives a
+classification for every rotation in a family of fixed spectra.
+
+\begin{theorem}[One exceptional singular value in every dimension]
+\label{thm:repeated-side}
+For each fixed $d$ there is an $\epsilon_d>0$ with the
+following property. Let $T=UD$ with $U\in\SO(d)$, $D\succ0$
+having singular values $a,b,\ldots,b$, $|a/b-1|<\epsilon_d$.
+Then training from zero gives
+\begin{equation}\label{eq:repeated-answer}
+        q(T)=\dim\ker(I+U).
+\end{equation}
+In particular, at each of these spectra almost every rotation
+is learned. The threshold is independent of scale, and
+there is no lower bound on any nonzero distance from reversal.
+\end{theorem}
+
+We prove a more general statement. In the polar frame let
+$R=U^*$, $J=I-2P_E$ and
+\begin{equation}\label{eq:repeated-setting}
+ R=J(I-2P_F),\qquad \dim E=\dim F=r\le d/2,\qquad
+ D|_E=bI,\qquad \|D/b-I\|_{\op}<\epsilon_d .
+\end{equation}
+We shall prove $q(T)=2p$ with $p=\dim(E\cap F^\perp)$.
+In particular the other $d-r$ eigenvalues need not coincide.
+When $D$ has one exceptional value, choose a $b$-axis on each
+nontrivial rotation plane, as in Corollary~\ref{cor:multi-spike}.
+Their span gives exactly \eqref{eq:repeated-setting}.
+The principal angles between $E,F$ are half the absolute
+rotation angles, so $2p=\dim\ker(I+R)$.
+
+\paragraph{Why the repetition matters.}
+Use the normalization of \eqref{eq:tp-ode}: divide $JX$ by the
+positive solution of $\dot\sigma=-\sigma^2(b+\sigma)$,
+$\sigma(0)=1$, and put $u=\int_0^t b\sigma(s)\,\dd s$.
+The result $Y$ is symmetric and
+\begin{equation}\label{eq:repeat-ode}
+ Y'=Y+\K_Y(B)+\nu(Y-Y^3),\quad B=JD/b,\quad
+ \nu=((1+b)\e^u-1)^{-1},\quad Y(0)=I-2P_F .
+\end{equation}
+Primes in this section denote $u$ derivatives. There is a
+fixed map $W:\R^d\to\R^{d-r}$ with
+\[
+        B=-I+W^*W,\qquad \ker W=E,\qquad
+        WW^*=2I+O(\delta),\quad \delta=\|D/b-I\|_{\op}.
+\]
+The $p$ axes of $E\cap F^\perp$ are constant positive scalar
+blocks $+1$ of $Y$, hence lost directions. Remove them for the
+argument below. The map $W$ on the reduced space is injective
+on the initial positive space, of dimension $d-r-p$.
+The factorization lets us
+track this injectivity past successive recoveries. For a
+general target, the same shift of $B$ does not give a
+positive semidefinite matrix with a kernel of dimension $r$.
+
+\paragraph{Proof strategy.}
+At a long delay the small positive and negative eigenspaces
+of $Y$ are nearly reversed. The coupling $Z$ between them
+will be a tall matrix. The key is to retain full column rank
+as pairs return. During the wait we prove that $|Zv|$ grows
+for every fixed column combination $v$. During a return we
+track the two quantities $Zv$ and $(H-I)v$, where $H$ is
+the small positive block. The second quantity tells us which
+components of the first one can disappear when the returning
+directions are removed. A finite induction then exhausts the
+positive directions still near reversal.
+
+\subsection{The cost of the directions already recovered}
+
+Work along a sequence $\delta\to0$, allowing $b$ to vary.
+At a cut suppose there are $k$ small positive and $k+p$
+small negative eigenvalues. The remaining eigenvalues, called large, have absolute
+values tending to infinity and are aligned: their signed
+target trace
+\[
+        m_L=\sum_{i\ {\rm large}}\operatorname{sign}(\lambda_i)
+                        \langle e_i,B e_i\rangle
+\]
+tends to their number. Here $Y e_i=\lambda_i e_i$. We allow
+an empty large group. We use these cuts only when $\nu=o(1)$.
+Choose horizontal orthonormal frames $U_s,V_s$ on the small
+positive and small negative spaces separately and put
+\[
+ \begin{array}{lll}
+ H=U_s^*YU_s,& A=WU_s,& C=A^*A,\\
+ G=-V_s^*YV_s,& N=WV_s,& L=N^*N,\qquad Z=N^*A.
+ \end{array}
+\]
+Both $H,G$ are positive, and $Z$ is $(k+p)$ by $k$.
+Frames are horizontal within each
+space; in particular they turn relative to one another.
+
+\begin{lemma}[An integrable error from the large group]
+\label{lem:repeat-cost}
+Suppose $H,G$ stay in a compact positive range and $L\ge cI$
+for fixed $c>0$. The large radii stay uniformly divergent
+and aligned. Write $a_i=|\lambda_i|$, $w_i=W e_i$ for the
+large indices, $p_i=a_i/(1+\log a_i)$, and define
+\begin{equation}\label{eq:repeat-cost}
+ \mathcal D=
+ \sum_{\lambda_i>0\ {\rm large}}p_i
+       (|w_i^* A|^2+|w_i^* N|^2)
+ +\sum_{\lambda_i<0\ {\rm large}}p_i |w_i|^2 .
+\end{equation}
+Then $\int\mathcal D\,\dd u=o(1)$ up to any such time,
+uniformly in the length of the interval. Moreover
+\begin{equation}\label{eq:repeat-compress}
+                 A^*A=Z^*L^{-1}Z+o(1)
+\end{equation}
+and, more precisely,
+$|A^*w-Z^*L^{-1}N^*w|\le o(1)|w|$ for every vector $w$.
+\end{lemma}
+\begin{proof}
+In instantaneous eigenbases the coefficient of $e_j$ in
+$e_i'$ off a spectral block is
+\[
+   K(\lambda_i,\lambda_j)\langle e_j,B e_i\rangle ,
+   \qquad K(x,y)=\frac{\Lmean(x^2,y^2)}{x-y}.
+\]
+The radial terms in \eqref{eq:repeat-ode} do not contribute.
+In $m_L'$ the same-sign internal terms cancel. For an internal
+pair of opposite signs the contribution is
+$2\Lmean(a_i,a_j)|w_i^*w_j|^2$. For a large index $i$ and
+a small index $j$ it is $2|K(\lambda_i,\lambda_j)|\,|w_i^*w_j|^2$,
+where again $w_j=W e_j$. These identities use only separated
+projectors, including at ties. The latter weights are comparable
+with $p_i$, and $\Lmean(a_i,a_j)\ge c_0 p_i$ when both radii
+are large. Since $m_L$ cannot exceed the number of large
+indices by more than $O_d(\delta)$, every large diagonal
+pairing stays signed $1+o(1)$. The equation
+\[
+ a_i'=a_i+a_i^2\operatorname{sign}(\lambda_i)
+                  \langle e_i,B e_i\rangle+\nu(a_i-a_i^3)
+\]
+points upwards at any fixed large threshold. This preserves
+the gap by continuation, also at ties by diagonalizing the
+compressed derivative.
+
+The large negative columns of $W$ are $o(1)$; the large
+positive ones have Gram matrix $2I+o(1)$ and products
+$o(1)$ with $A,N$. Indeed their unit eigenvectors approach
+$E$ and $E^\perp$, respectively, by the signed pairings.
+Together the large positive columns and $N$ form a uniformly
+invertible square matrix, since there are $d-r-p-k$ of the former.
+Thus each $|w_i|^2$ in the second sum of \eqref{eq:repeat-cost}
+is controlled by the squared products with these columns.
+This proves $\mathcal D\le C m_L'$ and the integral bound.
+The same basis shows $(I-NL^{-1}N^*)A=o(1)$, as claimed.
+\end{proof}
+
+\subsection{A relative estimate for each column}
+
+For a fixed $v\in\R^k$ in the horizontal positive frame set
+\[
+      w=Av,\qquad g=(H-I)v,\qquad z_v=Zv=N^*w,\qquad
+      E_v=|w|^2+|g|^2 .
+\]
+Below we abbreviate $z_v$ to $z$. We will not bound
+$|v|$ by $|z|$. In particular the estimates are valid when
+the least singular value of $Z$ is much smaller than any
+power of the spectral spread.
+
+Let
+\[
+ M=\tfrac12\int_0^1 G^{1-s} Z H^s\,\dd s,\qquad
+ \mathcal P_v=\sum_{\lambda_i>0\ {\rm large}}p_i|w_i^*w|^2.
+\]
+For $s\in[0,2]$ let $D_s(H)=(H^s-I)/(H-I)$ by continuous
+functional calculus. In the compact ranges above these
+operators are uniformly bounded. The small-block equations are
+\begin{align}
+ H'&=H-H^2+\nu(H-H^3)+\K_H(C),\notag\\
+ G'&=G+G^2+\nu(G-G^3)-\K_G(L),\notag\\
+ C'&=M^* Z+Z^* M+O(\mathcal D),\quad
+ L'=-M Z^*-Z M^*+O(\mathcal D),\notag\\
+ Z'&=L M-M C+O(\mathcal D).
+ \label{eq:repeat-small}
+\end{align}
+In particular, without large directions the internal velocities
+are $A'=NM$, $N'=-AM^*$, by
+$K(x,-y)=\Lmean(x,y)/2$ for $x,y>0$. In the Gram equations
+every external velocity multiplies another mixed entry, which
+gives the indicated errors by \eqref{eq:repeat-cost}.
+
+\begin{lemma}[Column equations]\label{lem:repeat-column}
+Uniformly in $v$, on the intervals of Lemma~\ref{lem:repeat-cost},
+\begin{align}
+ g'={}&-[H+\nu H(H+I)]g+
+       \int_0^1 H^{2(1-s)}(A^*w+C D_{2s}(H)g)\,\dd s,
+                                                        \label{eq:repeat-g}\\
+ z'={}&L Mv-M A^*w+\mathcal R_v,\quad
+ |\mathcal R_v|\le C_0\big(\mathcal D\sqrt{E_v}
+                        +\sqrt{\mathcal D\mathcal P_v}\big),
+                                                        \label{eq:repeat-z}\\
+ (|w|^2)'&\le 2\langle z,Mv\rangle-c_0\mathcal P_v
+                                  +C_0\mathcal D E_v . \label{eq:repeat-w}
+\end{align}
+Here
+$Mv=\frac12\int_0^1 G^{1-s}(z+Z D_s(H)g)\,\dd s$.
+\end{lemma}
+\begin{proof}
+The formulas for $g,Mv$ follow by writing $H^sv=v+D_s(H)g$.
+To estimate the external terms one cannot multiply the error
+in \eqref{eq:repeat-small} by $|v|$. For each large $i$ the
+additional term in $w'$ is exactly
+\[
+        w_i w_i^* A K(H,\lambda_i)v
+       =w_i\big(K(1,\lambda_i)w_i^* w+w_i^* A D^{(i)}g\big),
+\]
+where $D^{(i)}$ is the divided difference of
+$K(\cdot,\lambda_i)$ at $H$ and $1$. Its norm is $O(p_i)$,
+by the logarithmic mean formula on the compact small range.
+For a positive large eigenvalue $K(1,\lambda_i)\le-c p_i$.
+Pairing with $w$ and using Young's inequality absorbs half
+this negative term and costs $C p_i|w_i^*A|^2|g|^2$.
+For a negative large eigenvalue the entire contribution costs
+$C p_i|w_i|^2 E_v$. This proves \eqref{eq:repeat-w}.
+
+In $N^*w'$ an extra factor $N^*w_i$ gives the two errors
+in \eqref{eq:repeat-z} by Cauchy--Schwarz. The external
+part of $(N')^*w$ is a sum of
+$K(-G,\lambda_i)N^* w_i w_i^*w$ and obeys the same bound.
+No derivative of an eigenbasis within a group is used.
+\end{proof}
+
+\begin{lemma}[Long wait near reversal]\label{lem:repeat-wait}
+At entry suppose
+\[
+ H,G\to I,\quad A\to0,\quad L\to2I,\quad
+ Z\ \text{injective},\qquad
+ \sup_{v\ne0}\frac{E_v}{|Zv|^2}\le\tfrac12+o(1).
+\]
+Assume the large-group hypotheses above and $\nu=o(1)$.
+For small fixed $\rho>0$ the first time $|A|_F=\rho$ is
+finite if $k>0$ and the wait tends to infinity. Up to and including
+this time $Z$ stays injective and for any subinterval $[s,t]$
+\begin{equation}\label{eq:repeat-cone}
+         E_v(t)\le |Z(t)v|^2,\qquad
+         |Z(t)v|\ge c\,\e^{(t-s)/2}|Z(s)v|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+While $|A|_F\le\rho$, $L=2I+O(\rho^2)+o(1)$ by
+$WW^*=2I+O(\delta)$ and the large-group alignment.
+The equations for $H,G$ are contracting near identity up
+to $O(\rho^2)+o(1)$ forcing, so both stay within this
+distance of identity by continuation. In particular the
+compact ranges and $L\ge I$ used above persist.
+The column equations give
+\[
+ \begin{split}
+ E_v'&\le |z|^2-c_1\mathcal P_v+C(\rho+\mathcal D)E_v,\\
+ |z'-z|&\le C(\rho+\mathcal D)\sqrt{E_v}
+                         +C\sqrt{\mathcal D\mathcal P_v}.
+ \end{split}
+\]
+For $R_v=E_v/|z|^2\le1$ and $P_v=\mathcal P_v/|z|^2$,
+Young's inequality yields
+\[
+   R_v'\le 1-2R_v-c_2P_v+C(\rho+\mathcal D),\qquad
+   (\log|z|)'\ge1-C(\rho+\mathcal D)-C\sqrt{\mathcal D P_v}.
+\]
+The first inequality keeps $R_v$ below $3/4$ and gives
+$\int_s^t P_v\le C(1+t-s)$. The second and
+$\int\mathcal D=o(1)$ give \eqref{eq:repeat-cone} by
+Cauchy--Schwarz, excluding a first zero for any $v\ne0$.
+Boundedness of $Z$ forces finite exit. On each bounded
+interval \eqref{eq:repeat-small} converges to the constant
+reversed solution since $\int\mathcal D=o(1)$, proving
+divergence of the waiting time.
+\end{proof}
+
+\subsection{Passing to a smaller block without losing a column}
+
+Even when every $Z$ is injective the limiting matrix need not
+be. We specify the extra information needed at a cut. In
+orthonormal bases consider the limiting data
+\begin{equation}\label{eq:repeat-diag}
+\begin{array}{lll}
+ H_0=\diag(r_j),&G_0=\diag(r_j)\oplus I_p,&
+ Z_0=\binom{\diag(\sin\phi_j)}{0},\\
+ C_0=\diag(1-\cos\phi_j),&&
+ L_0=\diag(1+\cos\phi_j)\oplus 2I_p ,
+\end{array}
+\end{equation}
+where $1\le j\le k$, $0\le\phi_j<\pi$, $r_j\ge1$ and
+$r_j=1$ at $\phi_j=0$. Define the $k$ by $k+p$ matrix
+$P_0$ with diagonal $(r_j-1)/\sin\phi_j$, set to zero
+when $\phi_j=0$, and other entries zero. In addition to
+convergence to \eqref{eq:repeat-diag} require injectivity of
+$Z$ and the two uniform estimates
+\begin{equation}\label{eq:repeat-relative}
+ g=P_0 z+o(|z|),\qquad
+ |w|^2=z^*L_0^{-1}z+o(|z|^2),\qquad z=Zv .
+\end{equation}
+Uniform means for every nonzero $v$, possibly varying with
+the sequence. At complete reversal these are exactly the
+relative bounds needed to start Lemma~\ref{lem:repeat-wait}.
+
+\begin{lemma}[Relative transfer]\label{lem:repeat-transfer}
+Suppose \eqref{eq:repeat-diag}--\eqref{eq:repeat-relative}
+hold at a cut with aligned divergent large radii and $\nu=o(1)$.
+Then they persist on compact forward intervals of the scalar
+equations
+\begin{equation}\label{eq:repeat-scalar}
+        \phi_j'=r_j\sin\phi_j,\qquad
+        r_j'=r_j-r_j^2\cos\phi_j
+\end{equation}
+before the first pole. The exit of
+Lemma~\ref{lem:repeat-wait} also supplies
+\eqref{eq:repeat-diag}--\eqref{eq:repeat-relative}, after
+subselection, with at least one $\phi_j>0$.
+\end{lemma}
+\begin{proof}
+First consider compact forward intervals. The limiting
+equations \eqref{eq:repeat-small} without the errors and
+with $\nu=0$ give precisely \eqref{eq:repeat-scalar} by
+substitution. Since $L_0$ stays positive and both radii
+matrices stay in compact positive ranges, the cost lemma
+and ordinary continuous dependence prove convergence on
+such intervals by stopping in a slightly larger range.
+
+\paragraph{Normalizing by the image.}
+Test an arbitrary sequence of columns, scaling $v$ so that
+$|Z(0)v|=1$ at the beginning of the interval. From
+\eqref{eq:repeat-g}--\eqref{eq:repeat-w},
+\[
+       E_v'+c_0\mathcal P_v\le C(1+\mathcal D)E_v .
+\]
+Hence $E_v$ and $\int\mathcal P_v$ stay bounded and
+$\int|\mathcal R_v|=o(1)$. By \eqref{eq:repeat-compress},
+$A^*w=Z_0^*L_0^{-1}z+o(1)$ uniformly, with time-dependent
+limiting matrices. Thus $z,g$ converge along a subsequence
+to the solutions of the linear system
+\eqref{eq:repeat-g}--\eqref{eq:repeat-z} with limiting
+coefficients, $\mathcal R_v=0$ and this substitution for
+$A^*w$. In that system $Mv$ is always evaluated by its
+formula in $z,g$ after \eqref{eq:repeat-w}.
+
+In the $j$th pair the limiting solution is
+\begin{equation}\label{eq:repeat-columns}
+   (z_j,g_j)=c_j(\sin\phi_j,r_j-1)
+                    \quad\text{if }\phi_j(0)>0.
+\end{equation}
+Indeed this is the $j$th scalar column, and the initial
+relation fixes $c_j$. At a zero angle it is
+$(\e^u z_j(0),0)$; each extra negative coordinate of $z$
+also solves $z_j'=z_j$. In particular the norm of the
+limiting $z$ is bounded below on the interval. This proves
+injectivity by contradiction, even if the first putative
+zero occurs at a varying time.
+
+To recover the squared norm in \eqref{eq:repeat-relative},
+use $|w|^2\ge z^*L^{-1}z$ by orthogonal projection. For
+the opposite inequality integrate \eqref{eq:repeat-w},
+discarding the favorable term. In the limit
+\[
+       (z^*L_0^{-1}z)'=2\langle z,Mv\rangle .
+\]
+This follows from $L_0'=-M Z_0^*-Z_0 M^*$ and the equation
+for $z$, with cancellation of the terms in
+$M Z_0^* L_0^{-1}z$. The initial equality therefore persists
+in the limit. The argument for arbitrary normalized columns
+proves both estimates uniformly.
+
+\paragraph{Entering from an arbitrarily long wait.}
+Translate exit to $u=0$. On compact past intervals the
+limiting signed compression
+\[
+          \begin{pmatrix} C_0-I&Z_0^*\\ Z_0&L_0-I\end{pmatrix}
+\]
+is an involution: $B^2=I+O(\delta)$ and all couplings to
+large columns tend to zero. Since $C_0$ is small and $L_0$
+close to $2I$, the diagonal blocks are the negative and
+positive square roots of $I-Z_0^*Z_0$ and $I-Z_0Z_0^*$.
+The limiting equations in $H_0-I,G_0-I,Z_0$ have linear
+parts $-I,-I,+I$ and remainders with Lipschitz constant
+$O(\rho)$ in this box. A bounded past solution is unique
+given $Z_0(0)$: integrate the first two equations from
+$-\infty$ and the last backwards from zero, with kernels
+of integral at most one. Existence of a subsequential limit
+on compact past intervals follows from \eqref{eq:repeat-small}
+and the vanishing integral error. In singular bases of
+$Z_0(0)$ the unique solution is \eqref{eq:repeat-diag} with
+\[
+     \phi_j(u)=\e^u\arcsin\sigma_j(Z_0(0)),\qquad
+     r_j(u)=\phi_j(u)/\sin\phi_j(u)
+\]
+and the continuous value at zero. Some angle is positive,
+since $\tr C_0(0)=\rho^2$.
+
+Now normalize $|Z(0)v|=1$ at exit. By \eqref{eq:repeat-cone},
+$|w|+|g|\le C\e^{u/2}$ in the past. The same compact-interval
+argument gives the limiting linear system above on the whole
+negative half-line. At reversal it has the form $z'=z$,
+$g'=-g$, with coefficient errors $O(\rho)$ throughout
+the box. Thus its bounded solution is unique given $z(0)$
+by the same two integrals. It is \eqref{eq:repeat-columns}
+on positive angles and the stated exponential on the others.
+The squared-norm argument starts at $-M_0$ with an error
+at most $C\e^{-M_0}$; send $M_0\to\infty$ after taking the
+limit. This proves the exit assertion.
+\end{proof}
+
+\begin{lemma}[Removing a returning group]\label{lem:repeat-remove}
+If at least one angle in \eqref{eq:repeat-diag} is positive,
+one can make a later cut satisfying the same large-group and
+relative hypotheses with strictly smaller $k$, allowing $k=0$.
+\end{lemma}
+\begin{proof}
+For positive angles, $r_j\sin\phi_j$ grows as $\e^u$ by
+\eqref{eq:repeat-scalar}, and $\phi_j'=r_j\sin\phi_j$.
+Let $u_*$ be the first time any angle reaches $\pi$, and
+$I_*$ the indices reaching it there. The corresponding
+radii diverge, with signed target pairings tending to one.
+All other small radii stay bounded with angles strictly below
+$\pi$. Observe at $u_*-h$ for fixed small $h>0$ and cut
+off the fast positive and negative spectral spaces by the
+resulting gap. Choose the new small frames by projecting
+the remaining limiting bases. In the old coordinates these
+inclusions tend to the coordinate inclusions. Ordinary
+convergence of blocks alone would not ensure that the new
+coupling is injective.
+
+Indeed take a vector in the new positive space and denote
+its coordinates in the old positive frame by $v$. Normalize
+by $|Zv|=1$ at the observation time, \emph{before} the cut.
+Then $g=(H-I)v$ is orthogonal to the removed positive space,
+since this is a spectral cut of $H$. It is bounded for
+fixed $h$ by \eqref{eq:repeat-relative}. Its components on
+$I_*$ therefore tend to zero. Since
+$(r_j-1)/\sin\phi_j$ is nonzero for $j\in I_*$, the same is
+true of the corresponding components of $Zv$. Projection
+onto the new negative space thus retains norm $1+o(1)$.
+More explicitly, let $S_+,S_-$ be the isometric inclusions
+of the new coordinates. For $v=S_+\widetilde v$ one has
+\[
+   \widetilde w=w,\qquad
+   S_+\widetilde g=g,\qquad
+   \widetilde z=S_-^* z,\qquad |\widetilde z|=1+o(1).
+\]
+The two limiting matrices $P_0,L_0^{-1}$ are block diagonal
+across the cut. Since the discarded components of $z$ tend
+to zero, their contributions vanish at fixed $h$ in both
+relations of \eqref{eq:repeat-relative}. The remaining
+coefficients have finite limits as $h\downarrow0$.
+Hence a diagonal choice $h\downarrow0$ sufficiently slowly
+gives injectivity, the two relative estimates at the limiting
+cut, and aligned divergent radii on the enlarged large block.
+No separation within $I_*$ is needed.
+\end{proof}
+
+\subsection{Initialization and conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:repeated-side} and
+the assertion under \eqref{eq:repeated-setting}]
+The sign count of Section~\ref{sec:multi-reflection} gives
+$q(T)\ge2p$: the lost space contains $p$ directions in $E$
+and its dimensions in $E$ and $E^\perp$ agree. Suppose along
+a sequence $\delta\to0$ that more are lost. Pass to subsequences
+with $r,p$ fixed and $b$ convergent in $[0,\infty]$. Use
+principal bases as in \eqref{eq:tp-planes}, with one block
+for each principal angle.
+After removing the $p$ fixed positive blocks, there are $r-p$
+pairs with initial offsets $0<\phi_j\le\pi$, $p$ unpaired
+negative directions with scalar reference target $+1$, and
+$d-2r$ unpaired positive directions with reference target
+$+1$. Here an offset is the angle from reversal. Choose signs
+so the scalar pair has matrix
+\[
+      r_j\begin{pmatrix}\cos\phi_j&\sin\phi_j\\
+                       \sin\phi_j&-\cos\phi_j\end{pmatrix},
+       \qquad r_j(0)=1,
+\]
+with target $\diag(-1,1)$. Take limits of all offsets.
+
+\paragraph{A first cut.}
+For a finite limiting $b$, including zero, every pair with
+positive limiting offset eventually has arbitrarily large
+normalized radius and angle arbitrarily close to $\pi$ in
+the scalar solution. The same radius conclusion holds for
+the unpaired positive directions. This follows from
+\eqref{eq:tp-planes}: the radii stay above one, the positive
+angles tend to $\pi$, and $\nu\to0$. Take a large fixed
+observation time before passing to the sequence limit.
+The remaining pairs with zero limiting offset have $r_j=1$,
+$\phi_j=0$ in this limit and the extra negatives have radius
+one. We will let the observation time grow by a diagonal
+choice.
+
+For $b\to\infty$ use $\nu=0$ in the limiting equations.
+Observe just before the first pole of the limiting pairs or
+of the unpaired positive directions, grouping all those with
+that pole together. Aligned positive directions and pairs
+with $\phi_j=\pi$ have the same pole by $r_j'=r_j+r_j^2$.
+If there is no pole, all pairs are reversed in the limit
+and there are no unpaired positive directions; observe at
+any fixed positive time. In all cases the remaining data
+have the form \eqref{eq:repeat-diag}, with $\nu=o(1)$ after
+the diagonal choice. This also covers an empty large group.
+
+\paragraph{Relative accuracy at the first cut.}
+At each fixed observation time in the preceding construction,
+take the small frames by direct projection and orthonormalization
+of the limiting bases, with the positive limiting axes of
+the zero-offset pairs equal to their original $E$ axes.
+Use $W=(I+B)^{1/2}$ on $E^\perp$ in fixed orthonormal
+coordinates, zero on $E$. The projected data are smooth in
+the initial angles, with converging first derivatives even
+at the extreme scales by the integral argument following
+\eqref{eq:tp-regular}, which is independent of dimension.
+For each retained pair whose offset tends to zero, setting
+just that initial offset to zero decouples its $E$ axis
+\emph{exactly}, also for the nonscalar target. The positive
+frame keeps this axis: its projected column is unchanged and
+orthogonal to the other projected columns. Thus the corresponding
+columns of $A,H-I,Z$ vanish there.
+
+Divide these three columns by the actual initial offset.
+By the mean value formula their limits are the derivatives
+in the scalar solution. At time $u$ these are, respectively,
+$\e^u/\sqrt2$ times the corresponding unit vector of $E^\perp$,
+zero, and $\e^u$ times the corresponding negative coordinate
+vector. Indeed the angle derivative at reversal is $\e^u$
+and the radius derivative vanishes. For the other retained
+columns no division is needed: the scalar columns of $A$
+are orthogonal with lengths $\sqrt2\sin(\phi_j/2)$ and
+$Z$ has entries $\sin\phi_j$. The resulting column-rescaled
+$Z$ therefore has a left inverse bounded at this fixed time.
+The rescaled columns satisfy both limiting identities in
+\eqref{eq:repeat-relative}, hence the original ones do too,
+uniformly in $v$. Taking the observation times to their
+limits sufficiently slowly proves the first cut assertion.
+
+\paragraph{Finite descent.}
+If all remaining limiting angles vanish and $k>0$, apply
+Lemma~\ref{lem:repeat-wait} and the exit assertion of
+Lemma~\ref{lem:repeat-transfer}. Otherwise proceed directly
+to Lemma~\ref{lem:repeat-remove}. Each removal decreases
+$k$ by at least one, so only finitely many subselections
+are needed. When $k=0$ there are $d-2p$ aligned large
+directions. In the original full space their contribution
+to the normalized alignment tends to $d-2p$, and the other
+$2p$ directions contribute at least $-2p-o(1)$. By
+\eqref{eq:limit}, losing at least $2p+2$ would give limiting
+alignment at most $d-4p-4+o(1)$, contradicting monotonicity.
+This proves equality and, by the finite choice of $r,p$,
+a threshold depending only on $d$.
+\end{proof}
+
+\subsection{Opening the spectrum at a single reversed plane}
+
+When exactly two directions are lost we can differentiate
+the vanishing column. This gives an open set in the space of
+unrestricted targets, including targets with simple spectrum.
+
+\begin{corollary}[Unrestricted perturbations at one reversal]
+\label{cor:repeat-open}
+Possibly decreasing $\epsilon_d$, at every start in
+\eqref{eq:repeated-setting} with $p=1$ the nearby failures
+form a $C^1$ hypersurface in the full target space, transverse
+to a rotation variable. For $d\ge4$, any fixed $D$ as in
+Theorem~\ref{thm:repeated-side} and any $\gamma>0$, there
+is a neighborhood of $D$ in the positive definite matrices
+such that, for each positive factor in this neighborhood,
+Haar-almost every rotation with $s_4(I+U)\ge\gamma$ succeeds.
+\end{corollary}
+
+\begin{proof}
+Suppose the first conclusion fails along a sequence with
+$\delta\to0$. This time keep the one fixed positive axis
+$e\in E\cap F^\perp$ in the system. Vary its signed offset
+in the paired plane, keeping the other planes and $B$ fixed.
+Denote the variation by $\partial$. Reflection of $e$
+changes its sign, so only entries coupling $e$ to $e^\perp$
+in $Y$ can vary to first order.
+
+\paragraph{One differentiated column.}
+Use the finite descent above with equally many positive and
+negative small directions. Keep $e$ as the first positive
+column at the base point; horizontal transport preserves
+this constant eigenvector. Write $e_1$ for its label. In
+the column estimates use $(v,\xi)$ with $v\perp e_1$ and
+\[
+ w=Av+\xi(\partial A)e_1,\qquad
+ g=(H-I)v+\xi(\partial H)e_1,\qquad z=N^*w .
+\]
+The original columns at $e_1$ vanish identically. Before
+taking norms their equations are linear in $w,g,z$, by the
+proof of Lemma~\ref{lem:repeat-column}. Differentiating on
+the zero column gives the very same equations, with no
+derivatives of coefficients. This holds also at internal
+ties since the external sums are smooth matrix functions on
+separated spectral blocks. At the first cut the derivative
+column has exactly the scalar limit obtained above by division
+by the initial offset.
+
+At a later cut let $S$ be the isometric inclusion of the
+new positive coordinates in the old ones, $S e_1=e_1$ at
+the base. For a new test $(v,\xi)$ use the old test
+$(Sv+\xi(\partial S)e_1,\xi)$. Its vector component is
+orthogonal to $e_1$ by isometry. The identities
+$A_{\rm new}=AS$ and $HS=SH_{\rm new}$ give exactly the
+same $w$ and $g_{\rm old}=Sg_{\rm new}$, since
+$H_{\rm new}e_1=e_1$. Thus the projection argument of
+Lemma~\ref{lem:repeat-remove} applies unchanged. No estimate
+on the derivative of the cut is required.
+
+While $k>1$ a nondifferentiated column forces finite exit.
+The transfer lemma uses only the column equations, so its
+limiting identities hold for these augmented tests as well.
+The exact axis belongs to a zero angle in every limiting
+profile. The descent ends at $k=1$ with $z\ne0$ for the
+derivative column. Here $A=0$, so no exit occurs; the proof
+of \eqref{eq:repeat-cone} holds on the entire tail. For each
+sufficiently late member of the sequence we have obtained
+\begin{equation}\label{eq:repeat-growth}
+ |w|\le |z|,\qquad |z(t)|\ge c\e^{(t-s)/2}|z(s)|
+                       \quad(t\ge s)
+\end{equation}
+in $u$ time.
+
+\paragraph{Rotations inside the repeated eigenspace.}
+Fix one such member and let $u\to\infty$. Write $n$ for
+the last small negative unit eigenvector and $\alpha$ for
+the derivative of the small positive eigenvector $e$.
+Thus $w=W\alpha$, $z=\langle Wn,w\rangle$. The large radii
+are comparable with $\e^u$ on the tail by convergence of
+the unscaled predictor and the scalar normalization.
+Write $p_*=\e^u/(1+u)$, so $p_i\asymp p_*$. In an
+instantaneous eigenbasis off $e$,
+\begin{equation}\label{eq:repeat-alpha}
+ \alpha'=\sum_{i\ne e} e_i K(1,\lambda_i)\langle w_i,w\rangle .
+\end{equation}
+Indeed the zero factor $\langle e_i,B e\rangle$ kills all
+differentiated coefficients; orthogonality and $Be=-e$ give
+the displayed forcing, equivalently by differentiating the
+projected vector $(I-ee^*)Be$.
+
+Let $b_-^2=\sum_{i\ {\rm large\ negative}} |w_i|^2$.
+Then $(b_-^2)'\le-c p_* b_-^2$ on the tail. Differentiate
+the trace of $I+B$ on the large negative space: internal
+pairs cancel and every external coefficient is negative.
+Those against the large positive directions and $n$ have
+magnitude at least $c p_*$ and their $W$ columns form a
+uniformly invertible basis as in Lemma~\ref{lem:repeat-cost}.
+Thus $\int p_* b_-\,\dd u<\infty$. The large negative space
+is within $O(b_-)$ of $E\cap e^\perp$, by equality of
+dimensions and the lower bound for $W$ on $E^\perp$. Hence
+\[
+         |(P_E\alpha)'|\le C p_* b_- |w|.
+\]
+For negative large indices use $|w_i|\le b_-$ in
+\eqref{eq:repeat-alpha}; for all others $|P_E e_i|\le C b_-$.
+By \eqref{eq:repeat-growth} and dominated convergence,
+$|P_E\alpha|=o(|z|)$, so $|\alpha|\le C|z|$.
+
+Let $x$ be the norm of the projection of $\alpha$ onto
+the large positive space. Then
+\[
+               x'\le-c p_* x+o(p_*)|z|.
+\]
+Indeed, in \eqref{eq:repeat-alpha} its internal coefficient
+is the negative diagonal of the weights $|K(1,\lambda_i)|$
+times the compression of $I+B$, which tends to a diagonal
+matrix with positive entries in instantaneous eigenbases by
+convergence of the unscaled predictor. Mixed products with
+$n$ tend to zero. Rotation of the large positive projector
+towards $n$ costs $o(p_*)$ by the same products, towards
+the large negative group at most $C\e^u b_-=o(p_*)$, and
+towards $e$ zero. Convolution and \eqref{eq:repeat-growth}
+give $x=o(|z|)$. The negative large projection is also
+$o(|z|)$ by the estimate on $P_E\alpha$. Consequently
+\[
+           |\langle n,\alpha\rangle|\asymp |z|,\qquad
+           |\alpha-\langle n,\alpha\rangle n|=o(|z|).
+\]
+Empty large groups simply omit the corresponding estimates.
+
+\paragraph{Unrestricted targets.}
+Use the right basis $(e,n)$ and left basis $(-Je,Jn)$ for the small
+block of $X$. Its entries after multiplication by time are
+negative diagonal with magnitudes bounded above and below.
+The two internal frame speeds are opposite, so in fixed
+bases its derivative is skew with magnitude proportional to
+the sum of the two radii times $|\langle n,\alpha\rangle|$.
+The two bases agree asymptotically since $n$ approaches
+$E^\perp$. All couplings to the large space have speed
+$o(|z|)$ by oddness. Passing to the smooth midpoint section
+of \eqref{eq:pair} therefore gives a skew derivative comparable
+with $|z|$ and all other derivatives $o(|z|)$.
+
+At sufficiently late entry the two-loss equation is the
+single smooth graph constructed in the proof of
+Proposition~\ref{prop:fixed-graph}, with a uniformly bounded
+first derivative. Indeed after normalization by $b$ the
+large block is close to identity, the scaled small block
+to $-I$, and alignment excludes larger losses. At one finite
+late time the derivative of this equation in our angle is
+nonzero. The implicit function theorem allows all other target
+coordinates to vary, contradicting the choice of the sequence.
+For $d=2$ the same conclusion follows directly from the
+planar theorem. Finally, at the prescribed spectrum rotations
+with $s_4\ge\gamma$ have either success or just one reversal.
+Openness of success and a finite cover of this compact set
+give the second assertion.
+\end{proof}
+
+\paragraph{When a second plane approaches reversal.}
+The neighborhood in Corollary~\ref{cor:repeat-open} can shrink
+with $\gamma$. At two simultaneous reversals a perturbation
+may restore just one plane. The next section separates the
+equations for losing the whole space from the conditions for
+losing only part of it.

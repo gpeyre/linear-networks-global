@@ -1,0 +1,845 @@
+\section{Selecting the first change of pair in arbitrary dimension}
+\label{sec:selection}
+
+A boundary as in Theorem~\ref{thm:transport-wall} may separate
+two lost pairs several levels apart. Several common tilts can
+then grow. For almost every spectrum, the first observable change
+still involves just three target values: two missing values $a,c$
+and one active value $b<c$. The choice of $b,c$ depends on
+\emph{how} the boundary is crossed. We also obtain a restriction
+on which mode of the difference between the two active spaces
+can dominate. It comes from the angle calculation of
+Section~\ref{sec:ray}, applied before any subsequent switches.
+
+\subsection{Statement and consequences}
+
+Fix $d\ge4$ and a simple spectrum. In this section we use target
+\emph{values} as axis labels. Let $J_*$ be a pair of missing values
+and $I_*$ its active complement. For $i\in I_*$ and $j\in J_*$ put
+\[
+       \lambda_{ji}=\tfrac12 i(j-i),\qquad
+       \nu_{ji}=\tfrac12 i(j+i).
+\]
+The common tilt has signed rate $\lambda_{ji}$, whereas the difference
+tilt has rate $-\nu_{ji}$. Assume that distinct positive-rate
+coordinates have irrational rate ratios, and that
+$(i+j')/(j-i)$ is irrational whenever $i<j$ and
+$J_*=\{j,j'\}$. These conditions hold simultaneously for all pairs
+outside a countable union of proper polynomial zero sets.
+
+Consider an analytic curve of rotations $R(h)$, at fixed spectrum,
+with the following behavior:
+\begin{equation}\label{eq:selection-curve}
+  h=0:\ \text{lose } J_*;\qquad
+  0<h<h_0:\ \text{fail but do not lose precisely }J_* .
+\end{equation}
+The new pair need not be prescribed. This includes the failing
+side of the radial boundary in Theorem~\ref{thm:transport-wall}
+when the boundary loses two directions, by \eqref{eq:transport-factor}.
+Use $u$ and the analytic midpoint coordinates of
+Section~\ref{sec:ray-higher} near the reference split.
+
+\begin{theorem}[One exchange on the first scale]\label{thm:selection}
+Under \eqref{eq:selection-curve} there are $J_*=\{a,c\}$,
+$b\in I_*$ with $b<c$, and an integer $m\ge1$ with the
+following properties.
+\begin{enumerate}
+\item There is a shrinking scale $r(u)>0$ with
+$(\log r)'(u)\to-\sigma$, where $\sigma=\lambda_{cb}/m$.
+For $h=r(u)\xi$ and small fixed $\xi>0$, the active midpoint space
+at time $u+v$ converges, locally uniformly in $v\in\R$ as
+$u\to\infty$, to the span of the axes in $I_*\setminus\{b\}$ and
+$k=\cos\theta\,e_b+\sin\theta\,e_c$. Here
+\begin{equation}\label{eq:selection-arc}
+ \frac{\dd\theta}{\dd v}
+    =\tfrac12(c-b)(b\cos^2\theta+c\sin^2\theta)
+                               \sin\theta\cos\theta,\qquad
+ \tan\theta(0,\xi)=\delta\xi^m+O(\xi^{m+1}),
+\end{equation}
+with $\delta>0$ after a choice of sign. Thus the first exchange
+replaces the lost $c$ by $b$ and leaves $a$ missing. Every
+eventual pair occurring arbitrarily near $h=0$ on this side is
+at most $\{a,b\}$ in the order of Theorem~\ref{thm:ordered}.
+\item For $\mathcal O=(w,\phi,\skw B)$ define the decay rate
+on this same scale by
+\begin{equation}\label{eq:selection-odd-rate}
+ \rho=-\limsup_{n\to\infty}\frac1n\log M_n,\qquad
+ M_n=\max_{|\xi|\le1}|\mathcal O(n,r(n)\xi)| ,
+\end{equation}
+using integer $n$ and the complex disk of analytic dependence.
+Either $\rho=+\infty$ or
+\begin{equation}\label{eq:selection-frequencies}
+ \boxed{\quad \rho=\nu_{ji}+l\sigma,\qquad l\in\{0,1,\ldots\},
+     \quad (j,i)\in J_*\times I_*,\quad (j,i)\ne(a,b).\quad}
+\end{equation}
+In particular, at each fixed order $k\ge0$,
+\begin{equation}\label{eq:selection-jets}
+ \limsup_{u\to\infty}\frac1u
+          \log|\partial_h^k\mathcal O(u,0)|
+        \le -\min_{(j,i)\ne(a,b)}\nu_{ji}+k\sigma .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The missing mode in \eqref{eq:selection-frequencies} has a geometric
+meaning. The common rotation from $b$ to $c$ generates a first-order
+angle in the lost plane only in combination with the difference tilt
+from $b$ towards the \emph{other} missing axis $a$. That tilt cannot be
+the leading one on the transition scale. For example, take any
+$J_*=\{\beta_1,\beta_j\}$, $j\ge3$. If the base odd variables decay
+at their slowest linear rate $\beta_2(\beta_1+\beta_2)/2$, the
+first exchange cannot use $b=\beta_2$. For $j=3$ this excludes
+the crossing altogether; for $j>3$ it still restricts the first
+exchange even if the eventual pair is far below the initial one.
+
+\subsection{Competition between growing coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}, first assertion]
+In the analytic chart of Section~\ref{sec:ray-higher} write the
+state as $S$ and its Taylor coefficients in $h$ at fixed time as
+$S_k(u)$. We center at the limiting split and use common tangent
+coordinates corresponding to individual tilts. The linearization
+on the reference has the form
+\begin{equation}\label{eq:selection-linear}
+ \begin{pmatrix}
+  \Lambda+o(1)&o(1)\\ o(1)&-L(M+o(1))
+ \end{pmatrix},
+ \qquad
+ \Lambda=\diag\big((\lambda_{ji}),(-\nu_{ji}),0\big),\quad M\succ0 .
+\end{equation}
+Here zero includes the shape and angle, and the fast block is the
+active matrix error. The verification in
+Section~\ref{sec:ray-higher} uses no restriction on the number of
+positive rates. On a fixed complex neighborhood all derivatives
+of each fixed order are bounded in the slow rows and $O(L)$ in
+the fast rows. The real odd decay \eqref{eq:switch-decay} applies
+uniformly on the failing side.
+
+\paragraph{Which order sets the scale?}
+Write $d_k=\limsup_{u\to\infty}u^{-1}\log|S_k(u)|$ for $k\ge1$
+and $\sigma_k=\max(0,d_1,d_2/2,\ldots,d_k/k)$, with $\sigma_0=0$.
+These numbers are finite above by variation of constants and
+induction. Some $\sigma_k$ is positive. Otherwise the argument
+excluding subexponential growth of all coefficients in
+Lemma~\ref{lem:ray-scale} applies: its forward bound needs only
+a bounded largest slow rate, and its last mixed equation is
+hyperbolic for any simple split. The real interpolation uses all
+failures, regardless of which pair is ultimately lost.
+
+If $\sigma_k>\sigma_{k-1}$, the inhomogeneous term for $S_k$
+has upper exponential rate at most $k\sigma_{k-1}<d_k$.
+Indeed each nonlinear product uses lower orders adding to $k$,
+and $L$ is subexponential. In that case $d_k$ is a positive
+eigenvalue of $\Lambda$, and $S_k$ aligns with its coordinate.
+
+To prove this claim divide by $\exp(\gamma u)$ for
+$k\sigma_{k-1}<\gamma<d_k$ off the slow spectrum. The forcing
+tends to zero. Project to rates above and below $\gamma$, including
+the fast block below. Outside the cone where the upper projection
+dominates, the lower norm decreases whenever large. At large norm
+the cone is forward invariant and the upper norm grows within it
+at least at the smallest shifted positive rate minus $o(1)$.
+Unboundedness forces entry at large norm, and the lower-to-upper
+ratio tends to zero by the same norm inequalities as in
+Lemma~\ref{lem:ray-scale}. Taking $\gamma$ just below $d_k$ shows
+$d_k$ must be a spectral value: otherwise the lower growth bound
+would exceed $d_k$ or there would be no upper projection.
+
+To exclude higher components, if any, now take $\gamma$ strictly
+between $d_k$ and the next rate. Set
+$B(u)=\sup_{s\ge u}\exp(-\gamma(s-u))|S_k(s)|$.
+Integrating the higher projection backwards bounds its weighted
+supremum by $o(1)B(u)$ plus a constant times the weighted forcing.
+The latter is $o(|S_k(u)|)$ by the preceding lower growth bound.
+Integrating forwards on the remaining rates, whose logarithmic
+norm is at most $d_k+o(1)$, gives
+$B(u)\le C|S_k(u)|+o(1)B(u)$. Both estimates use exponential
+kernels with gaps to $\gamma$. Thus the higher projection is
+$o(|S_k(u)|)$ as well. The surviving coordinate $a_k$ satisfies
+$a_k'/a_k\to d_k$.
+
+Every strict increase of $\sigma_k$ consequently gives
+$\lambda_{ji}/k$. After the first positive increase there are
+only finitely many possible increases. Write $\sigma=\lambda_{cb}/m$
+for the last one. Irrational ratios make this representation
+unique; in particular $k\sigma$ is not a slow eigenvalue for
+any positive $k\ne m$. Put $q(u)=|a_m(u)|^{1/m}$ on a late tail,
+so $q'/q\to\sigma$, and choose $r(u)=\delta^{1/m}/q(u)$.
+
+\paragraph{Controlling all the faster directions.}
+For each fixed $k$ one has
+\begin{equation}\label{eq:selection-jet-bound}
+                         |S_k(u)|\le C_k q(u)^k .
+\end{equation}
+For $k<m$ the quotient tends to zero exponentially; for $k=m$
+this is alignment. For $k>m$ divide the coefficient equation by
+$q^k$. Its solution has at most subexponential growth by definition
+of $\sigma$. By induction the forcing is bounded in the slow rows
+and $O(L)$ in the fast row. The shifted slow diagonal
+$\Lambda-k\sigma I$ has a gap about zero. Integrate the positive
+rows backwards and the others forwards from a fixed late time.
+In the norm $\sup_{u\ge u_0}\exp(-\varepsilon(u-u_0))|\cdot|$
+for $\varepsilon$ less than half the gap, the exponential kernels
+have uniformly bounded integrals. The stable fast kernel is bounded
+by $\exp(-c_0\int_s^u L)$ and integrates uniformly against
+$L(s)\dd s$. The $o(1)$ couplings, and $o(L)$ in the fast row,
+are absorbed by taking $u_0$ late, independently of $\varepsilon$.
+The growth bound justifies the backward integrals and finiteness
+of the norm. Letting $\varepsilon\downarrow0$ proves
+\eqref{eq:selection-jet-bound}.
+
+Choose a finite $K\ge m$ with $(K+1)\sigma>\max\lambda_{ji}$.
+The error estimate \eqref{eq:ray-remainder} now holds with
+$C(|h|q)^{K+1}$ after truncation through $K$. Indeed the residual
+bounds follow from \eqref{eq:selection-jet-bound}, and the same
+two barriers apply with $\max\lambda_{ji}$ replacing $\lambda$.
+This truncation matters when a higher-order direction grows
+faster than $\lambda_{cb}$. For $\delta$ small we obtain a common
+holomorphic disk $|\xi|\le3$ at every late time, with all earlier
+states in the local box after entry.
+
+\paragraph{Why the limit is a single rotation.}
+Translate by any $u_n\to\infty$ with $h=r(u_n)\xi$. On compact
+intervals of translated time $v$, take the parameter disk
+$|\xi|<2\exp(-\sigma v)$, shrinking it on a compact interval
+if necessary. The slow rows are equicontinuous, and the fast
+row tracks $E_{aa}$ by stable convolution. Extract a locally
+uniform limit as in Lemma~\ref{lem:ray-scale}. The odd variables
+vanish by real decay and analytic continuation. The common
+subspace therefore solves \eqref{eq:transport-common}, up to
+choice of bases. At the split the linearization of this autonomous
+subspace equation has the common rates $\lambda_{ji}$.
+
+In this limit the coefficient of each degree $k\ge1$ in $\xi$
+is bounded by $C_k\exp(k\sigma v)$ for \emph{all} real $v$,
+by \eqref{eq:selection-jet-bound} and $q(u_n+v)/q(u_n)\to
+\exp(\sigma v)$. The coefficients below $m$ vanish and that of
+order $m$ is $\delta\exp(m\sigma v)$ in the single $(c,b)$
+coordinate, choosing the sign of $e_c$. The invariant arc
+\eqref{eq:selection-arc} supplies an analytic solution with the
+same properties: if $F(\theta)$ is the right side, the coordinate
+\[
+  \theta\exp\left(\int_0^\theta
+              \left(\frac{\lambda_{cb}}{F(s)}-\frac1s\right)\dd s\right)
+\]
+has exactly linear velocity. Take this coordinate equal to
+$\delta\exp(m\sigma v)\xi^m$. If there were a first differing
+coefficient of order $k>m$, its difference would solve the constant
+linearization at the split. No rate equals $k\sigma$, so the bound
+at both ends forces zero. Analyticity proves equality near zero.
+Every subsequence gives the same limit, and the real solutions
+extend over arbitrary fixed forward intervals by continuous
+dependence as in Lemma~\ref{lem:ray-scale}.
+
+Finally take any sequence $h_n\downarrow0$ with a fixed eventual
+pair and solve $h_n=r(u_n)\xi$ for one small fixed positive $\xi$.
+The scales decrease strictly on a tail. Compare the limiting
+missing compression with the eventual pair by the lower inequality
+of \eqref{eq:transport-C}. Sending $v\to+\infty$ gives the claimed
+order relative to $\{a,b\}$.
+\end{proof}
+
+\subsection{Which difference tilt can dominate?}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}, second assertion]
+Suppose $\rho$ is finite. We normalize at times that control both
+the past and the future. There exist integers $n_s\to\infty$
+with $M_{n_s}>0$ and $\varepsilon_s\downarrow0$ such that
+\begin{equation}\label{eq:selection-record}
+     M_{n_s+l}\le M_{n_s}\exp(-\rho l+\varepsilon_s|l|)
+\end{equation}
+whenever the index on the left is in the late tail. Indeed set
+$A_n=\log M_n+\rho n$, with $\log0=-\infty$. Since
+$\limsup A_n/n=0$, for each $\varepsilon>0$ take $N$ arbitrarily
+large with $A_N>-\varepsilon N/4$. Maximize
+$A_n-\varepsilon|n-N|$. The maximum exists and its index escapes
+every fixed finite set as $N\to\infty$. The triangle inequality
+proves \eqref{eq:selection-record}.
+
+At $u=n_s+v$, $h=r(n_s)\xi$, divide the odd variables by $M_{n_s}$.
+The compactness argument of Section~\ref{sec:ray-higher} gives a
+nonzero limit with
+\begin{equation}\label{eq:selection-twosided}
+       |\widehat{\mathcal O}(v,\xi)|\le C\exp(-\rho v),
+                   \qquad |\xi|\le 2\exp(-\sigma v).
+\end{equation}
+For precision, begin an integer number $l_0$ of steps before
+$\lfloor n_s+v\rfloor$, with $\exp(\sigma l_0)>3$.
+For each fixed $v$ the earlier unit disk contains the stated disk
+for large $s$. Apply \eqref{eq:selection-record} there and propagate
+for this bounded interval, using the fast skew damping estimate
+in Section~\ref{sec:ray-higher}. The constant after taking the limit
+is independent of $v$. The fast skew part tracks its target
+variation by the same convolution argument; the slow derivatives
+are bounded on compact subdomains. The limit has maximum norm one
+on the unit disk at $v=0$. Along each small positive real $\xi$,
+it extends to all forward times and decays by \eqref{eq:switch-decay},
+even if another exchange takes place later on the original trajectories.
+
+As in Section~\ref{sec:ray-higher}, choose projected bases along
+the arc with $k$ in the first active column, $e_a,f$ in the two
+missing columns and the other active axes fixed. All normalized
+tilt entries evolve separately. This calculation uses only that
+$d_*$ has a single nonzero entry. In particular with $W$ the
+$(a,b)$ tilt and $\Phi$ half the normalized angle, their subsystem
+is
+\[
+       \dot W=-(p-1-\ell+d_1) W,\qquad \dot\Phi=d_0 W
+\]
+as in \eqref{eq:ray-system}, with $p=(b+c)/(c-b)$,
+$\ell=(b-a)/(c-b)$. Here $a$ need not be smaller than $b$.
+Only the $I_w$ integral in \eqref{eq:ray-beta} is used.
+The exponent $p-1-\ell=(a+b)/(c-b)$ is positive and irrational,
+which suffices for convergence at infinity and a finite nonzero
+constant term. The analyticity argument in
+\eqref{eq:ray-obstruction} gives $W=\Phi=0$.
+
+Some other tilt must survive, since the normalized active skew
+part is determined by the tilt. Take the first nonzero Taylor
+coefficient of such an entry at $v=0$, of order $l$ in $\xi$.
+The equation is scalar and homogeneous, with analytic coefficient
+equal to $-\nu_{ji}$ at $\xi=0$ for every $v$. Lower Taylor
+coefficients stay zero, so this one evolves exactly as
+$C_l\exp(-\nu_{ji}v)$ with $C_l\ne0$. Cauchy's bound from
+\eqref{eq:selection-twosided} is
+$C'_l\exp((l\sigma-\rho)v)$ at both ends. The exponents must
+coincide, proving \eqref{eq:selection-frequencies}.
+Finally propagate the bound on $M_n$ over a unit interval on a
+disk of fixed smaller relative radius and apply Cauchy's estimate.
+This proves \eqref{eq:selection-jets}, including $\rho=+\infty$.
+\end{proof}
+
+\subsection{A lower bound on coupling to the remaining axes}
+\label{sec:selection-coupling}
+
+Return to the passage from losing $\{1,3\}$ to losing $\{1,2\}$,
+now writing the sets with indices. The other active axes have
+larger target values. Their influence on the three-dimensional
+calculation is quadratic in the coupling to these axes. We quantify
+this effect and obtain a necessary inequality at a single late
+time, without testing the rank of the trapping equations.
+
+Write $a=\beta_1,b=\beta_2,c=\beta_3,r_*=\beta_4$ and assume
+the generic conditions of Lemma~\ref{lem:ray-powers}. Define
+\begin{equation}\label{eq:selection-cost}
+ \begin{aligned}
+ \chi&=r_*(r_*-c)/2, & \eta_s&=r_*(r_*+a)/2,\\
+ \eta_*&=\min\{\eta_s,\chi+\nu_2\},&
+ G_*&=\chi+\eta_*,\qquad
+ D_*=\tfrac12 b(b+c)+\tfrac12 b(b-a),
+ \end{aligned}
+\end{equation}
+where $\nu_2$ is as in Proposition~\ref{prop:ray-higher}.
+Here $\chi$ is the slowest rate of contraction towards the first
+three axes of a common tilt involving an extra axis. The other
+rate $\eta_s$ applies to the corresponding difference tilts.
+
+\paragraph{Coordinates adapted to the three axes.}
+Use the frame $(n,e,f)$ of \eqref{eq:ray-frame} in the first
+three axes and insert the remaining axes after $n$, before $e,f$.
+Rotate this entire frame on the right by
+$\exp J((0,Z))$, where the first column of $(0,Z)$ is zero
+and $Z$ is $2\times(d-3)$. This is an analytic local choice of
+midpoint frame: its active space intersects the first three axes
+in the line $n$, and the remaining graph coordinates have
+invertible differential in $Z$ at zero. The same choice works
+along the whole switching arc. Define
+\[
+  w=(w_0,w_s),\quad w_0=(w_1,w_2)^\top,\qquad
+  B=\begin{pmatrix} B_{00}&B_{0s}\\B_{s0}&B_{ss}\end{pmatrix}.
+\]
+Thus $B_{00}$ is scalar. Set $O_0=(w_1,w_2,\phi)$, $y=K_{12}/L$
+as in Section~\ref{sec:ray}, and put
+\begin{equation}\label{eq:selection-errors}
+ \begin{aligned}
+ V&=(w_1,\phi,xw_2,yw_2),\\
+ E&=|Z|+|w_s|+|B_{0s}|+|B_{s0}|,\qquad
+ E_o=|w_s|+|B_{0s}-B_{s0}^{\top}|,\\
+ \mathcal R&=E E_o+E^2|\mathcal O| .
+ \end{aligned}
+\end{equation}
+When $E=0$ the two systems evolve independently. In particular
+$V$ is exactly the reduced vector of Lemma~\ref{lem:ray-system},
+up to a fixed scaling and order of its coordinates.
+
+\begin{theorem}[A necessary coupling estimate]\label{thm:selection-coupling}
+Suppose an analytic curve as in Proposition~\ref{prop:ray-higher}
+exists. In the adapted frame with the scale of that proposition,
+for every $\varepsilon>0$,
+\begin{equation}\label{eq:selection-gain}
+ \sup_{|\xi|\le 1}|V(n,r(n)\xi)|
+             =O_\varepsilon(\exp(-(G_*-\varepsilon)n)).
+\end{equation}
+In particular the bound \eqref{eq:ray-gap} holds for $V$ with
+$\nu_2$ replaced by $G_*>\nu_2$. If $G_*>D_*$, then on the
+reference failure itself, at all sufficiently late times,
+\begin{equation}\label{eq:selection-test}
+                   |V(u,0)|\le C\,\mathcal R(u,0).
+\end{equation}
+The constant can be fixed in a sufficiently small late box for
+the reference split. The strict rate comparison holds, for
+example, if $\beta_4\ge3\beta_3/2$.
+\end{theorem}
+
+\begin{proof}
+\textit{Effect on the equations in the first three axes.}
+Reflect all the extra axes together. In the chosen frame this
+negates exactly the variables measured by $E$. Hence for
+$(x,\theta,w_0,\phi,K)$ their effect on the three-dimensional
+slow rows is $O(E^2)$, with $B_{00}$ used as the current scalar
+active value. In the odd rows it is $O(\mathcal R)$: a quadratic
+or higher expression in the reflected variables must also contain
+an odd variable under transposition. An odd reflected factor
+costs $E_o$; an odd unreflected factor costs at most $|\mathcal O|$.
+These estimates follow by Taylor expansion with bounded derivatives,
+on the complex box as well as the real arc. The equations at $E=0$
+are independent of $B_{ss}$ by block diagonality. Consequently
+the product rule gives
+\begin{equation}\label{eq:selection-vfield}
+        V'=\mathcal F_3+O(\mathcal R),\qquad
+                      |\mathcal F_3|\le C|V|,
+\end{equation}
+where $\mathcal F_3$ is the three-dimensional derivative of $V$.
+Here $|V|$ is uniformly equivalent to $|\mathcal V|$ from
+\eqref{eq:ray-product-bounds} on the box. In particular the
+$O(E^2)$ errors in the even variables are always multiplied by
+$w_2$ when entering $V'$.
+
+\paragraph{Bounds before the exchange.}
+In the shrinking complex disks $|h|\le 2r(u)$ we have
+\begin{equation}\label{eq:selection-aux}
+   E\lesssim_\varepsilon \e^{-(\chi-\varepsilon)u},\qquad
+   E_o\lesssim_\varepsilon \e^{-(\eta_*-\varepsilon)u},\qquad
+   \mathcal R\lesssim_\varepsilon \e^{-(G_*-\varepsilon)u}.
+\end{equation}
+We justify the bounds, including the fast blocks. The proof of
+Proposition~\ref{prop:ray-higher} gives the decay of
+$|\mathcal O|$ at every rate below $\nu_2$ in these disks.
+Enlarging the unit disk to radius two costs only a bounded time
+shift since $r'/r\to-\sigma<0$. Changes of midpoint bases preserve
+these bounds by bounded analytic orthogonal transformations,
+also in the complex chart. The order $m$ and the scale are
+unchanged to leading order under the adapted coordinates since
+the common angular coordinate has the same differential at the
+split and all lower coefficients are subexponential.
+
+Write $E_s,E_f$ for the norms of the slow and fast parts of the
+reflected variables, using Euclidean norms within each part.
+In a sufficiently small box near the initial split, for any
+small $\zeta>0$,
+\[
+ \begin{aligned}
+ E_s'&\le(-\chi+\zeta)E_s+\zeta E_f,\\
+ E_f'&\le L(-c_0 E_f+\zeta E_s).
+ \end{aligned}
+\]
+Indeed at the split the reflected slow entries are exactly the
+common and difference tilts in the extra columns, and the fast
+row divided by $L$ has strictly negative symmetric part on the
+active errors, with vanishing coupling from tilts. Reflection
+removes all additive terms. Use the maximum of the two norms to
+obtain any decay rate below $\chi$. For the odd reflected rows
+the same inequalities hold with $\eta_s$ in place of $\chi$ and
+an additional $C E|\mathcal O|$ in the slow row and
+$CL E|\mathcal O|$ in the fast row. This follows by setting the
+odd reflected variables to zero and using both symmetries.
+A common barrier $C_\varepsilon \exp(-(\eta_*-\varepsilon)u)$
+works in both rows, first using losses smaller than
+$\varepsilon/4$ in the two input rates. Equivalently, the forced
+fast kernel integrates against $L\,\dd u$.
+
+For a prescribed small box these estimates apply up to a bounded
+time before $u$: by the scale construction one can make
+$|h|/r(s)$ uniformly small for $s\le u-C_\zeta$ on a late tail.
+The last bounded interval costs a fixed factor. There the fast
+rows still have strict damping and bounded forcing coefficients
+after division by $L$, and the slow coefficients are bounded.
+This proves \eqref{eq:selection-aux}, with arbitrarily small
+losses. It also proves the same bounds on each bounded translated
+forward interval along the real limiting arc, since the reflected
+fast linearization there is still strictly dissipative.
+In multiplying the bounds use
+$G_*=\min(\chi+\eta_s,2\chi+\nu_2)$.
+
+\paragraph{Normalization of the transverse products.}
+Denote the left side of \eqref{eq:selection-gain} by $M_n^V$.
+If the estimate fails, take $\rho<G_*$ such that
+$\exp(\rho n)M_n^V$ is unbounded.
+Normalize by $M_n^V$ at successive record times of this sequence.
+The error $\mathcal R$ divided by that maximum tends uniformly
+to zero on every bounded translated interval by
+\eqref{eq:selection-aux}. As in Lemma~\ref{lem:ray-system},
+use \eqref{eq:selection-vfield} from a fixed number of steps
+earlier to obtain a bounded holomorphic family on $|\xi|\le2$.
+The resulting limit is nonzero and solves exactly
+\eqref{eq:ray-system}: $B_{00}$ tracks $A_0$, the additional
+rows contribute only the vanishing error, and the subspace limit
+is \eqref{eq:ray-orbit}. It remains to justify the terminal condition
+on this smaller scale.
+
+\paragraph{Uniform terminal estimate.}
+Fix small real $\xi>0$. At a sufficiently late but fixed translated
+time the trajectory enters a small neighborhood of the final
+common space, missing $a,b$. Denote this entry by $s$ in the
+original $u$ clock. The common space stays close, since all its
+linear rates there are negative. More explicitly the leading
+common field is strictly inward on a small sphere about the final
+split, and the error tends uniformly to zero by
+\eqref{eq:transport-fast} and \eqref{eq:switch-decay}. Only compact
+positive bounds on $H$ are needed. Both $E$ and $|\mathcal O|$
+decay exponentially relative to their entry sizes by the preceding
+reflected estimates at the final split and \eqref{eq:switch-decay}.
+For the reflected estimates with $H$ merely bounded, its influence
+on the cross field is $O(1/L)$ and the limiting fast row after
+division by $L$ is independent of $H$. Thus for some $\kappa_0>0$
+and $v\ge0$,
+\[
+ \begin{aligned}
+ E(s+v)+|\mathcal O(s+v)|&\le C\e^{-\kappa_0 v}
+                                    (E(s)+|\mathcal O(s)|),\\
+ E_o(s+v)&\le C\e^{-\kappa_0 v}
+                      (E_o(s)+E(s)|\mathcal O(s)|),\\
+ \mathcal R(s+v)&\le C\e^{-\kappa_0 v}\mathcal R(s).
+ \end{aligned}
+\]
+The first bound holds separately for each summand, and the second
+uses the forced reflected equations with a reduced exponent.
+
+Here one needs control by $V(s)$ and $\mathcal R(s)$, rather
+than by the entire odd vector. Write $P_0=|x|+|y|$,
+$P_1=|w_1|+|\phi|$ and let $\|j\|_\alpha$ denote
+$\sup_{v\ge0}\exp(\alpha v)|j(s+v)|$. For arbitrarily small
+$\zeta>0$, the last estimates of Lemma~\ref{lem:ray-system},
+with the reflected errors restored, give
+\[
+ \begin{aligned}
+ P_0'&\le\zeta(P_0+P_1)+C E^2,\\
+ |w_2|'&\le-\gamma |w_2|+C P_1+C\mathcal R,\\
+ |w_1|'&\le-\gamma |w_1|+\zeta|\phi|+C P_0|w_2|+C\mathcal R,\\
+ |\phi|'&\ge c_0\epsilon_t|\phi|-\zeta |w_1|-C P_0|w_2|-C\mathcal R .
+ \end{aligned}
+\]
+Here $\gamma>0$ is fixed; the second inequality uses the strictly
+stable $w_2$ row at the final split. Take
+$0<\alpha<\min(\gamma,\kappa_0)/4$ and $\zeta<\alpha$.
+The first inequality gives
+\[
+  \sup_{v\ge0}\e^{-\zeta v}P_0(s+v)
+    \le C(P_0(s)+E(s)^2+\zeta\|P_1\|_\alpha).
+\]
+In the resulting product $P_0 |w_2|$ use two different bounds
+on $P_0$. Split the upper estimate for $|w_2|$ into the entry
+term $\exp(-\gamma v)|w_2(s)|$ and the stable convolution
+against $C(P_1+\mathcal R)$.
+For the entry term use the exponentially weighted
+$P_0$ bound, with rate $\zeta<\gamma-\alpha$. For the convolution
+use $\sup P_0=o(1)$ as the final neighborhood shrinks and entry
+moves later, since $x$ stays small and $K$ stays bounded.
+This gives directly
+\[
+   \|P_0|w_2|\|_\alpha
+       \le C(P_0(s)|w_2(s)|+\mathcal R(s))
+                      +o(1)\|P_1\|_\alpha ,
+\]
+where $E(s)^2|w_2(s)|\le\mathcal R(s)$. Integrate the last two
+inequalities for $|w_1|,|\phi|$ forward and backward respectively,
+and absorb. This yields
+\[
+     \|P_1\|_\alpha\le C(|V(s)|+\mathcal R(s)).
+\]
+All the weighted norms being absorbed are finite before normalization
+by the full odd decay. After normalization this is the desired
+terminal condition. Lemma~\ref{lem:ray-powers} now contradicts
+the nonzero limiting family. This proves \eqref{eq:selection-gain};
+the derivative bounds follow by Cauchy's estimate.
+
+\paragraph{Returning to the reference trajectory.}
+At the initial split the three-dimensional derivative in
+\eqref{eq:selection-vfield} has the form $M_0 V+o(|V|)$ along the
+reference, with the error understood as a bound by $o(1)|V|$.
+By \eqref{eq:ray-xy}, in the order $Y=yw_2,X=xw_2,W=w_1,\Phi=\phi/2$
+the limiting matrix is triangular with diagonal
+\[
+      -\tfrac12 b(b+c),\quad -D_*,\quad -\nu,\quad 0.
+\]
+Thus for every $\varepsilon>0$ an equivalent norm gives
+\[
+       |V|'\ge -(D_*+\varepsilon)|V|-C_\varepsilon\mathcal R
+\]
+on a sufficiently small late box (rescale successive coordinates
+to make the strict triangular part small).
+On any reference tail staying in this box the same reflected
+estimates give, for $v\ge0$,
+\[
+    \mathcal R(u+v,0)\le
+              C_\varepsilon \e^{-(G_*-\varepsilon)v}\mathcal R(u,0).
+\]
+In this bound the improved rate $\nu_2$ for the odd variables
+must be used relative to their size at $u$; we supply the
+argument below. Integrating the lower inequality backwards,
+the terminal term vanishes by \eqref{eq:selection-gain}
+and the bound over unit intervals in \eqref{eq:selection-vfield}.
+This proves \eqref{eq:selection-test} when $G_*>D_*$ by choosing
+the losses smaller than half the gap.
+The numerical sufficient condition follows from the stronger
+comparison in \eqref{eq:selection-separation} below.
+
+To verify the relative odd estimate, write the odd system along
+the reference as a linear equation by integrating the odd
+derivatives from zero to the actual odd coordinates. Near the
+initial split its slow rows have diagonal entries $-\nu_{ji},0$
+and uniformly small errors, and its fast rows have uniformly
+negative symmetric part and small couplings after division by $L$.
+Take a weight $\exp((\nu_2-\varepsilon)v)$ with
+$\varepsilon<\nu_2-\nu$. The weighted supremum is finite by
+\eqref{eq:ray-gap} at order zero. Integrate the angle and the
+slowest tilt backwards, all other slow entries forwards and
+the fast block forwards with kernel bounded by
+$\exp(-c_0\int L)$. The weighted kernels on the slow rows have
+integrals at most the reciprocal of the gap to the weight;
+the fast kernel integrates uniformly against $L\,\dd u$.
+Shrinking the box absorbs all small couplings. This bounds the
+weighted supremum by a constant times $|\mathcal O(u,0)|$.
+The reflected estimates with initial values at $u$ then give
+the asserted bound for $\mathcal R$, allowing smaller losses
+in the intermediate bounds.
+\end{proof}
+
+\subsection{A full neighborhood of a three-dimensional family}
+\label{sec:selection-tube}
+
+There is a consequence for actual rotations, including rotations
+that have eigenvalue $-1$. Only the first three axes have to move
+freely in the reference family. In the resulting neighborhood,
+perturbations may mix all the axes.
+
+\begin{theorem}[An open neighborhood of a three-dimensional block]
+\label{thm:selection-tube}
+Fix $d\ge4$ and a simple reference spectrum $\bar D$.
+With the rates of \eqref{eq:selection-cost} evaluated at $\bar D$,
+suppose
+\begin{equation}\label{eq:selection-separation}
+    G_*>D_*+\lambda=\tfrac12 b(b+2c-a),\qquad
+    \lambda=\tfrac12 b(c-b).
+\end{equation}
+It suffices that $\beta_4\ge3c/2$. Let $\mathcal K$ be any compact
+subset of $\SO(d-3)$ learned by the remaining block of $\bar D$.
+There are open neighborhoods $\mathcal D$ of $\bar D$ in the
+ordered spectra and $\mathcal U$ in $\SO(d)$ of the entire family
+\[
+           \{\diag(R_3,R_s):\ R_3\in\SO(3),\ R_s\in\mathcal K\}
+\]
+such that, for every $D\in\mathcal D$ whose bottom triple satisfies
+the generic conditions of Lemma~\ref{lem:ray-powers}, Haar-almost
+every $R\in\mathcal U$ succeeds. In particular Lebesgue-almost
+every target with $(D,R)\in\mathcal D\times\mathcal U$ is learned.
+There is no nonresonance condition on $\bar D$ itself.
+\end{theorem}
+
+To check the simple sufficient condition, expand
+$G_*=\min\{\chi+\eta_s,2\chi+b(b+c)/2\}$.
+For $r_*\ge3c/2$ the first entry is at least $3c^2/2>D_*+\lambda$;
+for the second use $2\chi\ge3c^2/4>b(c-a)/2$.
+For example, one can take $R_s=I$ and allow the three-dimensional
+rotation to vary arbitrarily, including half-turns. The neighborhood
+radius is positive but implicit. When $\bar D$ is resonant, the
+last conclusion concerns targets in a neighborhood, not the
+conditional law on the single spectrum $\bar D$.
+
+\begin{proof}
+\textit{A necessary derivative estimate.}
+First work near a fixed reference at $\bar D$ losing $\{1,3\}$. By
+Theorem~\ref{thm:ordered} the only possible failures nearby
+lose $\{1,3\}$ or $\{1,2\}$. Take a fixed sufficiently late
+entry $T$ for the reference. All nearby data $(D,R)$ losing
+$\{1,3\}$ stay uniformly in a small box about this split from
+$T$ on, by Lemmas~\ref{lem:local} and~\ref{lem:graph} with
+the alignment ceiling for each $D$. The box and the graph can
+be chosen uniformly by the strict spectral gaps at $\bar D$.
+Use $u=0$ at $T$. Fix a nearby $D$ with generic bottom triple,
+and in what follows use the rates at $D$, keeping a uniform
+strict margin in \eqref{eq:selection-separation}.
+Let $R$ be one of these rotations such that in some analytic
+rotation coordinates a nonempty open cone of rays from $R$
+loses $\{1,2\}$ for small positive displacements. Then
+\begin{equation}\label{eq:selection-derivative}
+    |V(0)|\le C E(0)^2,\qquad
+    \|\dd_R V(0)\|_{\op}\le C_T E(0).
+\end{equation}
+Constants are uniform in the indicated neighborhood, even if the
+cone narrows to zero or the triple approaches resonance.
+
+Indeed the first bound follows from
+\eqref{eq:selection-test}. For the second, apply
+\eqref{eq:selection-gain} and \eqref{eq:ray-gap} along each ray.
+Since $m\ge1$, the first variations of $V$ and $\mathcal O$
+have upper exponential rates at most $-G_*+\lambda$ and
+$-\nu_2+\lambda$, respectively. Both statements use the same
+adapted coordinates at the same entry time; a later choice of
+origin for $u$ changes neither rate. The cone contains a basis,
+so both terminal rates hold for every rotation derivative by
+linearity. We use only the rates, not the prefactors, at infinity.
+
+Write $\delta S$ for any state variation induced by a unit rotation
+variation. Set $E^\delta,E_o^\delta$ equal to the sums in
+\eqref{eq:selection-errors} applied to the variations of the entries.
+We write $f\lesssim_\varepsilon \e^{-\mu u}$ below to mean
+$f\le C_{T,\varepsilon}\e^{-(\mu-\varepsilon)u}$ for each
+sufficiently small prescribed loss $\varepsilon>0$ on a sufficiently
+small late box, uniformly in $R$ and the unit variation. Then
+\begin{equation}\label{eq:selection-variations}
+ \begin{aligned}
+ |\delta S|&\lesssim_\varepsilon \e^{\lambda u},&
+ |\delta\mathcal O|&\lesssim_\varepsilon \e^{-(\nu_2-\lambda)u},\\
+ E^\delta&\lesssim_\varepsilon \e^{-(\chi-\lambda)u},&
+ E_o^\delta&\lesssim_\varepsilon \e^{-(\eta_*-\lambda)u}.
+ \end{aligned}
+\end{equation}
+The first bound is the slow-fast maximum estimate of
+Lemma~\ref{lem:ray-scale}. The only positive rate is $\lambda$,
+and the initial derivatives at the fixed time $T$ are uniformly
+bounded by finite-time dependence. The unvaried quantities
+$|\mathcal O|,E,E_o$ have rates $\nu_2,\chi,\eta_s\wedge(\chi+\nu_2)$,
+respectively, in the same upper-bound convention, with a factor
+$E(0)$ in both reflected bounds. This follows from the relative
+estimates at the end of Theorem~\ref{thm:selection-coupling}.
+
+Here and below we state forcing bounds with the fast rows divided
+by $L$. The odd variation has additional forcing at most
+$C|\mathcal O||\delta S|$ from varying even coordinates. Use
+the weighted estimate for the odd system with weight exponent
+$\nu_2-\lambda-\varepsilon$. This exponent is strictly between
+$\nu$ and $\nu_2$ for small $\varepsilon$, by
+Proposition~\ref{prop:ray-higher}. The terminal rate just proved
+ensures the weighted supremum is finite. Integrate the slowest
+tilt and the angle backwards and all other entries forwards.
+Taking smaller losses in the forcing bounds gives the second
+estimate of \eqref{eq:selection-variations} with a uniform constant.
+For the third, reflection bounds the additional forcing by
+$CE|\delta S|$. For the fourth, the two symmetries bound it by
+\[
+ C\big(E_o|\delta S|+|\mathcal O|E^\delta+E|\delta\mathcal O|\big).
+\]
+Indeed a term lacking an odd reflected variable contains both
+a reflected variable and an odd one. The forward barriers of
+\eqref{eq:selection-aux} apply first to the reflected rows, then
+to their odd part. The last forcing has decay exponent at least
+$\min(\eta_*,\chi+\nu_2)-\lambda=\eta_*-\lambda$, up to arbitrarily
+small losses. This proves \eqref{eq:selection-variations}.
+
+Finally \eqref{eq:selection-vfield} can be written exactly as
+$V'=M_3(S,u)V+R_2(S,u)$, with $M_3$ approaching the triangular
+matrix above as the box shrinks and entry moves later,
+$\|\dd_S M_3\|\le C$, $|R_2|\le C\mathcal R$ and
+\[
+ |\delta R_2|\le C\big(\mathcal R|\delta S|+
+       (E_o+E|\mathcal O|)E^\delta+E E_o^\delta+E^2|\delta\mathcal O|\big).
+\]
+For $R_2$ differentiate the two types of terms used in
+\eqref{eq:selection-vfield}, with one odd and one other reflected
+factor, or two reflected factors and an additional odd variable.
+For $M_3$, first factor $w_1,\phi$
+out of the three-dimensional rows by integration of derivatives.
+With those variables set to zero the odd rows have a factor
+$w_2$ and then either $x$ or $K_{12}/L$ by
+\eqref{eq:ray-logmean} and reflection. In the product rows use
+the same argument after the product rule. The factor $1/L$ in
+the $K_{12}$ derivative persists under further differentiation,
+giving bounded derivatives of the coefficients. The limiting
+linear terms are those of \eqref{eq:ray-xy} at $\theta=0$.
+
+Thus $\delta V'=M_3\delta V+F$ with
+\[
+ |F(u)|\le C_{T,\varepsilon} E(0)
+            \exp(-(G_*-\lambda-\varepsilon)u).
+\]
+Here we used $|V(u)|\le C\mathcal R(u)$ from the reference estimate
+at every time and \eqref{eq:selection-variations} with smaller
+losses. The backward
+propagator of $M_3$ costs at most $C\exp((D_*+\varepsilon)u)$
+from $u$ to zero in the adapted norm. The terminal term vanishes
+by the strict rate above. Integrate and choose
+$2\varepsilon<G_*-\lambda-D_*$ to obtain
+\eqref{eq:selection-derivative}. All integral bounds use only
+strict gaps in real rates, bounded chart derivatives and the
+fixed entry time. The nonresonant calculation was used solely
+to give a terminal condition for each individual $D$. No bound
+on its coefficients or on the chosen basis in the cone enters
+\eqref{eq:selection-derivative}.
+
+\paragraph{The estimate fails at the decoupled middle split.}
+Return to $\bar D$ and fix $R_*=\diag(R_3,R_s)$ in the displayed
+family losing $\{1,3\}$.
+Then $E(0)=0$. If $-1$ is absent from $R_3$, the nonvanishing
+argument of Lemma~\ref{lem:ray-system} gives $V(0)\ne0$.
+Otherwise $R_3$ is a half-turn, the three-axis predictor stays
+symmetric, and $w_1=w_2=\phi=0$ in that block. We claim
+$\dd_R V(0)\ne0$.
+
+Rotate the negative plane of $R_3$ slightly, holding its axis
+fixed. This gives a nonzero skew variation, still skew and
+nonzero at entry by transposition equivariance and finite-time
+invertibility on the three-axis block. The odd chart variables
+$(w_1,w_2,\phi)$ therefore have nonzero variation, since the
+even variables have zero variation. If $x$ or $y$ is nonzero,
+the claim follows from the definition of $V$. If both vanish,
+$e_a$ is an isolated negative axis at entry and hence at time
+zero by backwards uniqueness. The variation rotating the two
+negative directions is odd under reflection of $e_a$. It stays
+odd under this reflection up to entry, so $\delta w_2=0$, since
+$w_2$ is unchanged by that reflection. Thus $\delta w_1$ or
+$\delta\phi$ is nonzero. This proves the claim in every case.
+
+By continuity, points satisfying \eqref{eq:selection-derivative}
+cannot accumulate at $(\bar D,R_*)$. Take a product neighborhood
+with a connected rotation ball about $R_*$ excluding all such
+points and admitting one analytic description of the middle split.
+At each nearby spectrum with generic bottom triple, the ball
+contains successful rotations: keep $R_s$ fixed, using openness
+of its success, and apply Theorem~\ref{thm:ray} in the first block.
+Fix this nearby spectrum. The middle split is therefore null in
+the ball by analyticity. If bottom-pair failures had positive measure
+there, they would contain an open subset by the local analytic
+description and countability of charts. Choose in the coordinate
+ball a segment from this interior to a successful point. An
+interior ball tangent to the complement of the bottom-pair
+interior exists inside the chart: approach the first boundary
+point along the segment and take an interior center with radius
+its distance to the complement. The contact is a failure by
+closedness, and cannot lose the bottom pair, since the equations
+for that pair would vanish on an open subset of its own connected
+chart and hence throughout. It loses $\{1,3\}$ and has an open
+cone of inward rays. This contradicts the choice of ball.
+
+\paragraph{The other reference rotations.}
+Success is open. If the reference loses the bottom pair, that
+is the only nearby failure type, and analyticity plus successful
+points in the three-axis block again gives nullity. The only other
+possibility is loss of $\{2,3\}$. In the first block it requires
+the signed rotation retaining $a$ by Theorem~\ref{thm:middle}.
+There are three equations and they have full rank already on
+variations of the first block, by Lemma~\ref{lem:signs}. Indeed
+these variations give the independent skew and two unstable mixed
+directions at entry, with zero variation of every stable graph
+input; the remaining block is unchanged. Corollary~\ref{cor:transport}
+applies to all nearby pairs at this split. Finally take a finite
+cover of the compact reference family, intersect the spectral
+neighborhoods and unite the rotation balls. Saturate the union
+under conjugation by diagonal signs to remove the ambiguity of
+singular frames. Fubini in local singular coordinates proves the
+assertion for targets.
+\end{proof}
+
+\paragraph{What remains open.}
+The first exchange in Theorem~\ref{thm:selection} is planar, but
+the equation selecting its angle can receive contributions from
+all the other axes. For the exchange $\{1,3\}\to\{1,2\}$,
+\eqref{eq:selection-derivative} rules out a boundary near the
+decoupled family because the right hand sides vanish there.
+Section~\ref{sec:interactions} removes the quantitative separation
+condition for this neighborhood by computing individual contributions
+to the angle.
+At a general coupled trajectory neither right hand side need be
+small relative to its left hand side. Moreover, a boundary at
+which four or more directions are missing is outside the pair
+analysis. The neighborhood result does not settle either issue.

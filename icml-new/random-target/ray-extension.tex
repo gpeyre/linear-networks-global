@@ -1,0 +1,181 @@
+\section{The first switch with additional surviving directions}\label{sec:ray-higher}
+
+The switch with just one expanding common coordinate also occurs
+in higher dimensions. The following consequence uses only the
+second beta integral in \eqref{eq:ray-beta}. It places a restriction
+on the boundary trajectory itself, even if the restricted graph
+equations have zero differential.
+
+\begin{proposition}[A necessary fast decay at the second failure level]
+\label{prop:ray-higher}
+Let $d\ge4$, let the spectrum be simple, and write
+$(a,b,c)=(\beta_1,\beta_2,\beta_3)$ in increasing order.
+Suppose $(a+b)/(c-b)$ is irrational. Consider a real analytic curve
+of initial rotations $R(h)$ at fixed spectrum losing $\{1,3\}$
+at zero and $\{1,2\}$ for all sufficiently small $h>0$.
+In analytic midpoint frames near the limiting split denote the
+odd coordinates by $\mathcal O=(w,\phi,\skw B)$ and set
+\[
+  \lambda=\tfrac12 b(c-b),\qquad \nu=\tfrac12 b(b+a),\qquad
+  \nu_2=\tfrac12\min\{b(b+c),\beta_4(\beta_4+a)\}.
+\]
+There is an integer $m\ge1$ such that at every fixed order $j\ge0$
+\begin{equation}\label{eq:ray-gap}
+ \limsup_{u\to\infty}\frac1u
+          \log|\partial_h^j\mathcal O(u,0)|
+        \le -\nu_2+\frac{j\lambda}{m}
+       \qquad(\log0=-\infty).
+\end{equation}
+In particular the tilt and its first derivative must both decay
+strictly faster than the slowest tilt rate $\nu$, since
+$\nu_2-\nu>\lambda$.
+\end{proposition}
+
+The size of the tilt at the reference point can equivalently be
+measured by the distance between the left and right active
+projectors. The bound at $j=1$ also tests the effect of rotating
+one singular frame of the target. For example, on any radial
+boundary as in Theorem~\ref{thm:transport-wall} with this pair of
+splits, the test applies at each nonresonant spectrum: locally
+\eqref{eq:transport-factor} excludes the reference split off the
+boundary, and the order theorem leaves just the bottom pair on
+the failing side.
+
+\begin{proof}
+\textit{The common motion.}
+Use the midpoint frame $F=(U_0,N_0)$ and write
+$A=U_0^\top D U_0$, $C=N_0^\top D N_0$, $d_*=N_0^\top D U_0$.
+Choose analytic bases by orthonormalizing projections of the
+coordinate bases at the split, active indices $2,4,\ldots,d$
+and missing indices $1,3$. On the switching arc these bases are
+$(k,e_4,\ldots,e_d)$ and $(e_a,f)$, respectively, and have
+zero within-block velocity. Use the unshifted active matrix $B$
+as the fast coordinate.
+
+We detail the applicability of Lemma~\ref{lem:ray-scale}.
+At the split the slow linearization on the common coordinates
+is diagonal with rates $\beta_i(\beta_j-\beta_i)/2$ for active
+$i$ and missing $j$; exactly one is positive, $\lambda$.
+On the tilts the rates are $-\beta_i(\beta_j+\beta_i)/2$.
+The angle and shape have zero limiting rates. The diagonal
+frame velocities have no linear terms at the split because
+the projected bases have zero connection there. The fast
+linearization is $-L(\K_{D_a}+o(1))$, uniformly strictly
+dissipative after division by $L$, and the linear couplings
+in both directions tend to zero on the base orbit: in the fast
+row the factor $L$ multiplies exponentially small active and
+mixed errors. Here $D_a$ denotes the active block of the target.
+These are exactly the estimates used for the coefficient
+dichotomy and the two error barriers in Lemma~\ref{lem:ray-scale}.
+The real odd bound needed for the interpolation is
+\eqref{eq:switch-decay}. The vertical difference argument applies
+unchanged to the fixed split of Lemma~\ref{lem:graph}.
+Thus $r(u)$ and the growing order $m$ exist as before.
+
+On the translated limit the active block tracks $E_{aa}$ by
+\eqref{eq:transport-fast}, also in the small complex box by
+strict accretivity. The common subspace solves
+\eqref{eq:transport-common} up to basis rotations. Every orbit
+approaching this split as $v\to-\infty$ lies in the indicated
+rotation arc, allowing either sign. Indeed the arc
+is invariant, and the coordinates transverse to it have strictly
+negative linear rates at the split. Their squared norm has
+strictly negative logarithmic derivative near the split if
+nonzero, so they cannot tend to zero backwards. This proves
+\eqref{eq:ray-orbit} and the same analytic entry law for
+$z=\tan\theta$. As before the small positive real parameters
+can be followed for every fixed forward translated time.
+
+\paragraph{Removing the faster tilt modes.}
+We claim that
+\[
+       M_n:=\max_{|\xi|\le1}|\mathcal O(n,r(n)\xi)|
+          =O_\varepsilon(\exp(-(\nu_2-\varepsilon)n))
+\]
+for every $\varepsilon>0$ and all large integer $n$. Otherwise
+there is $\nu<\rho<\nu_2$ with $\exp(\rho n)M_n$ unbounded.
+Choose successive record indices. On any fixed compact interval
+of translated time $v$ up to zero, the odd variables divided
+by $M_n$ are then bounded on $|\xi|\le2$ by $C\exp(-\rho v)$,
+with $C$ independent of the interval. Indeed start a fixed
+number of integer steps before $\lfloor n+v\rfloor$ so that
+the earlier parameter disk contains $|h|\le2r(n)$. The record
+property gives the asserted bound there. Propagate over the
+fixed number of steps. For this propagation the upper derivative
+of $|w|+|\phi|$ is at most $C|\mathcal O|$, while
+\[
+    |\skw B|'\le L(-c_0|\skw B|+C(|w|+|\phi|))
+\]
+in the small box. The latter follows from the fast equation,
+reflection by transposition and coercivity on skew matrices;
+it is valid also for the complex variations near the real split.
+A fixed weighted maximum gives a uniform forward bound.
+
+The normalized fast skew part tracks that of $E_{aa}$ on compact
+translated intervals. To check this, put $P=B-E_{aa}$. We have
+$L|P|\le C$ by stable convolution in \eqref{eq:transport-fast}.
+In the skew equation for $P$ the parity-mixing part of
+$L\K_B P$ is bounded by $CL|\skw B|\,|P|$, and the remaining
+forcing is $O(|\mathcal O|)$ since it is odd with bounded
+derivatives. Convolution on an interval starting one unit earlier
+therefore gives $|\skw P|/M_n=o(1)$ on compact intervals.
+The same reasoning applies for fixed forward times along the real
+arc, where $B$ tends to a symmetric positive matrix. Thus in
+the limit, denoting normalized variables by hats,
+\[
+               \widehat{\skw B}
+                   =\widehat w^\top d_*-d_*^\top\widehat w .
+\]
+Compactness of the slow normalized equations and analyticity
+on the parameter disk now give a nonzero limiting family as
+in Lemma~\ref{lem:ray-system}; the record bound holds all the
+way to $v=-\infty$.
+
+On the arc put $A_0=k^\top Dk$. The limiting tilt equation
+in translated time is
+\[
+ \widehat w'=-\tfrac12(C\widehat w+\widehat w A)A
+                   -\tfrac12 d_*\,\widehat{\skw B}.
+\]
+This follows by subtracting the two cross velocities of
+Section~\ref{sec:pair-bounds}; the within-block connections vanish
+on the arc. The matrices $A,C$ are diagonal and $d_*$ has only
+entry $(2,1)$, equal to $b_\theta$. Consequently every tilt
+entry evolves separately: the last term only changes the diagonal
+rates in row two outside the first column. At $-\infty$ every
+entry except $(1,1)$ has forward rate at most $-\nu_2$.
+The bound $C\exp(-\rho v)$ excludes each such scalar solution
+by backwards growth. Thus only $W=\widehat w_{11}$ and
+$\Phi=\widehat\phi/2$ can remain; the fast skew limit is zero.
+In particular the limiting family in these two coordinates is
+nonzero.
+
+\paragraph{Applying the angle test.}
+The frame calculation of \eqref{eq:ray-xy} now gives, in the
+clock of \eqref{eq:ray-system},
+\[
+          \dot W=-(p-1-\ell+d_1)W,\qquad
+          \dot\Phi=d_0 W .
+\]
+The real terminal condition follows immediately from
+\eqref{eq:switch-decay} starting at the translated origin, because
+the normalization here controls the entire odd vector. Thus
+\eqref{eq:ray-obstruction} holds with $X=Y=0$. Its only remaining
+power is $z^{p-1-\ell}$ with $p-1-\ell=(a+b)/(c-b)$ irrational.
+The second integral in \eqref{eq:ray-beta} is nonzero and has
+no pole, so $W$ and then $\Phi$ vanish identically, a contradiction.
+
+This proves the claim on $M_n$. Propagation over one further
+unit of time on the same parameter disk, or a smaller disk of
+fixed relative radius, gives the bound at all real times.
+Cauchy's estimate with $r(u)=\exp(-\lambda u/m+o(u))$ yields
+\eqref{eq:ray-gap}.
+\end{proof}
+
+The slow tilt and its first variations may be absent at leading
+order. In dimension three the products $xw_2$ and $yw_2$ resolve
+this degeneracy. With more active columns other tilts and the
+active skew block can contribute at the scale of these products.
+Section~\ref{sec:selection} quantifies this contribution and treats
+the choice of the first exchange when several common directions
+can expand.

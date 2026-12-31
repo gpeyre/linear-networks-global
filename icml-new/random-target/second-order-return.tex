@@ -1,0 +1,902 @@
+\section{Quadratic transmission between the two planes}
+\label{sec:quadratic-return}
+
+In dimension four there is no previously learned subspace. This
+allows a stronger estimate than the comparison with a conformal
+trajectory in Section~\ref{sec:offset-variation}. Changing the
+last angle has \emph{no effect} on the returning plane when the
+target is block diagonal. The first nonzero interaction is quadratic
+in the off-diagonal block of the target. The two radii may
+recover very far apart. We compare trajectories at equal
+inverse radius, switching from the larger radius to the smaller
+one when the former has recovered. This avoids differentiating
+through a large shift of the second recovery time.
+
+\begin{theorem}[The inverse-square delay in dimension four]
+\label{thm:quadratic-return}
+Let $d=4$, $X_0=kR$, $k\ge1/c_+$ and
+$\|D-I\|_{\op}\le\delta$. Write $\ell=\log(1/\delta)$.
+Write $\epsilon_B,\epsilon_C$ for the angular offsets from
+reversal on the two rotation planes, with $s_4=2\sin(\epsilon_B/2)$
+and $s_2=2|\sin(\epsilon_C/2)|$. Choose the first orientation
+so $\epsilon_B\ge0$ and keep the last angle signed.
+For all sufficiently small $\delta>0$ the following hold with
+constants depending only on $c_+$.
+\begin{enumerate}
+\item At any failed start with
+$C\delta^2/\ell^2\le s_4\le\delta^{9/10}$, the nearby failures
+lie on a Lipschitz graph over all but the last signed angle.
+\item Every failure with $\delta^{5/2}\le s_4\le\delta^{9/10}$
+satisfies
+\begin{equation}\label{eq:quadratic-width}
+       s_2\le C\delta^2\ell s_4 .
+\end{equation}
+With the planes, $\epsilon_B$, $D$ and $k$ fixed, the failing
+values of $\epsilon_C$ in this range have diameter at most
+$C\delta^2 s_4$.
+\end{enumerate}
+In particular, under Haar rotations,
+\begin{equation}\label{eq:quadratic-prob}
+                  \Pr\{\text{failure}\}\le C\delta^{14}/\ell^{12} .
+\end{equation}
+\end{theorem}
+
+The first assertion excludes positive volume up to delays
+of order $\delta^{-2}\ell^2$. The second controls the last
+angle even beyond that range. Its distance from exact reversal
+can include a systematic shift acquired before either radius
+recovers. Only the diameter at fixed first angle enters the
+volume calculation. Distinguishing the two saves a factor
+$\ell$ in \eqref{eq:quadratic-prob}.
+We do not exclude an open basin inside this region.
+
+\subsection{The initial coupling is quadratic}
+
+Work along a sequence of failures with $\delta\downarrow0$ and
+\[
+        T=1/s_4,\qquad \delta^{-9/10}\le T\le\delta^{-5/2}.
+\]
+We write $O_\ell(x)$ for a bound $C\ell^C x$, with a fixed
+power which can increase a finite number of times. For
+derivatives after the entry section we restrict to $\delta^2 T\le c_*\ell^2$,
+with $0<c_*\le1$ to be chosen. Constants are uniform in $c_*$.
+As in \eqref{eq:recovery-profile}, pass to a subsequence with
+$1+1/k\to\kappa$ and take initial planes $B,C$ with offsets
+$\epsilon_B,\epsilon_C$ such that $T\epsilon_B\to1$ and
+$r_T=T\epsilon_C\to r\in[-1,1]$. Write $\partial$ for the
+variation of $\epsilon_C$ at speed $1/T$, fixing the target,
+planes and scale $T$. Initially we also fix observation times.
+The early comparison at $t_0$ below uses this derivative on
+the whole range of $T$; only the later passage requires the
+shorter derivative range.
+Use $|Z|_1=|Z|+|\partial Z|$.
+
+\begin{lemma}[Entry from a block diagonal target]\label{lem:quadratic-entry}
+One has $r=0$. Fix a large $M$ and choose $v_0$ just below
+$\pi\kappa$ with $1/(\kappa\sin(v_0/\kappa))=M$. At $t_0=v_0T$
+split by direct rotations as
+$X=U\diag(X_B,Y/t)V^\top$. With $U,V$ measured from the
+initial basis, and superscript $0$ denoting the solution at
+the block diagonal compression of $D$,
+\[
+ |U-I,V-I|_1=O_\ell(\delta),\qquad
+ |T(X_B-X_B^0),Y-Y^0|_1=O_\ell(\delta^2).
+\]
+For values alone the two bounds are $O(\delta)$ and
+$O(\delta^2\ell)$, respectively.
+Here $\partial X_B^0=0$, $Y\to-I_2$,
+$\partial Y\to v_0 J_2/\kappa$ and
+$|\skw Y^0|\ge c_M |r_T|$. The singular values of $TX_B$ tend
+to $M$ and the angle of its polar factor is $O(1/M)$.
+\end{lemma}
+\begin{proof}
+First take any fixed $0<v<\pi\kappa$. Up to $vT$, the
+rescaled solution $tX$ differs from the conformal one by
+$O_\ell(\delta)$ for $1\le t\le vT$. We need the comparison
+also with derivatives in the two scaled angles and in the
+symmetric target. Here are details of the uniformity.
+
+On $t_*\le t\le\rho T$, for $t_*$ large and $\rho$ small,
+take $h=t/T$, $S=\sym(tX)$ and $Z=\skw(tX)/h$.
+In log time the equation for $W=tX$ is
+$W'=W+\K_W(D)-WW^\top W/t$. By transposition the field
+in $(S,Z)$ is smooth through $h=0$ on bounded sets near
+$S=-I$. At $S=-I,D=I,h=1/t=0$ the symmetric derivative
+is $-I$ and the derivative in $Z$ of the second row is zero
+because $h'=h$. The first row depends on $Z$ only through
+terms of order $h^2$. By \eqref{eq:early-reference}, on the
+conformal solution $|S+I|\le C(h+\log(t)/t)$ and $|Z|\le C$.
+Thus, while the difference from it is at most $\delta^{1/2}$,
+the linearized equations with sources of norm $g$ give, for
+the two variation norms $y,z$,
+\[
+ y'\le-y/2+C h^2 z+g,\qquad
+ z'\le C y+C(h+\log(t)/t+\delta^{1/2})z+g .
+\]
+Integration of the first row before the second and Gronwall
+bound the supremum by $C(y(t_*)+z(t_*)+\int g\,\dd\log t)$.
+At $t_*$ the required derivatives are bounded by the initial
+regularization of Lemma~\ref{lem:finite}. To see uniformity
+through any fixed order as $k\to\infty$, use the short-time
+polar equations in the proof of Theorem~\ref{thm:axis}.
+At each order the radial derivative starts at zero and is
+$O(\tau)$: its large linear term is dissipative, and every
+nonlinear source carrying $f=(k^{-1}+\tau)^{-1}$ contains at
+least two lower radial derivatives, hence is $O(f\tau^2)$.
+The angular equation has bounded coefficients. This gives
+the induction by Gronwall. Division by $h$ at $t_*$ is
+harmless by symmetry at zero offsets and smoothness in the
+unscaled angles. Applying the same inequalities on segments
+with source $C\delta$ closes the comparison. Successive
+differentiation up to order three costs only powers of $\ell$,
+since the coefficients are smooth with bounded derivatives and
+the interval has logarithmic length $O(\ell)$. The rest of the
+comparison, from $\rho T$ to $vT$, is on a compact invertible
+set over a bounded log-time interval.
+
+For the sharper value bounds it suffices to control the first
+two target derivatives by $C$ and $C\ell$. Recenter the symmetric
+row at its exact equilibrium by using $P=S+D^{-1}$. On the
+long interval $|P|\le C(h+\log(t)/t+\delta^{1/2})$, so
+$\int |P|\,\dd\log t=O(1)$. At $P=h=1/t=0$ the two rows are
+$0$ and $(\mathcal A_D-I)Z$, where $\mathcal A_D$ is the
+skew linearization in \eqref{eq:split}. Its skew eigenvalues
+are $\sinh(x)/x$ with $x$ a log eigenvalue ratio. Thus
+$\mathcal A_D-I=O(\delta^2)$, and its target differential
+is $O(\delta)$ by smoothness at the identity.
+At fixed $(P,Z)$ the first target source is therefore
+$O(|P|+h^2+1/t+\delta)$, integrable uniformly in log time.
+The preceding two-row estimate bounds the first derivatives
+by $C$. All second derivative sources are now bounded, giving
+$C\ell$ by the same estimate. This argument works on the whole
+segment to the block diagonal compression.
+
+The alignment ceiling now gives
+$\cos(v/\kappa)+\cos(rv/\kappa)\ge0$ for every such $v$
+as in Lemma~\ref{lem:pre-recovery}, hence $r=0$. At $v_0T$
+the scaled gap is fixed. The direct rotations and diagonal
+blocks inherit the derivative bounds. Changing the sign of
+the off-diagonal target block conjugates the solution by
+$\diag(I_2,-I_2)$, leaving both resulting diagonal blocks
+unchanged. Taylor's formula gives the quadratic errors,
+including the angle derivative. Finally \eqref{eq:recovery-profile}
+gives the claimed limits; the isolated last block has zero
+skew part at $r_T=0$ and the same derivative limit uniformly
+between $0$ and $r_T$. This proves the lower bound.
+\end{proof}
+
+\subsection{Before the two positive radii separate}
+
+Use horizontal frames on $B,C$ from $t_0$ onwards and set
+$Q=U^\top V$, $E=U^\top D V$. Write $a\ge b$ for the two
+singular values on $B$ (here $b$ is a radius, not the sixth
+offset). Fix a large ratio $K$ and a small $a_0>0$. Stop at
+$t_s$ when either $a/b=K$ or $a=a_0$, whichever comes first.
+Up to and including $t_s$ variations are taken at fixed
+physical times, even at the stop of the base trajectory.
+
+Write $X_B=R_{\theta/2}\exp(h)R_{\theta/2}$, $h$ symmetric,
+using the small polar angle $\theta$. In these frames put
+$H=\exp(h)$ and $S=\sym(R_{-\theta/2}E_{BB}R_{-\theta/2})$.
+Write $E_{BB}=cI+jJ_2+S_0$ with $S_0$ symmetric and traceless.
+The polar equations used in Proposition~\ref{prop:angular-positive}
+hold also for the time-dependent compression:
+\begin{equation}\label{eq:quadratic-polar}
+ \dot h=(HS+SH)/2-H^2,\qquad
+ \dot\theta=\Lmean(a,b)(j\cos\theta-c\sin\theta).
+\end{equation}
+Indeed, in an eigenbasis of $H$ the off-diagonal entries of
+the metric have multiplier $\Lmean(a^2,b^2)$. Dividing its
+symmetric contribution by $\Lmean(a,b)$ for the log radius
+gives $(a+b)/2$; dividing the skew contribution by $(a+b)/2$
+gives $\Lmean(a,b)$. The identities extend through $a=b$.
+In particular $S=(c\cos\theta+j\sin\theta)I+S_0$. This is
+the reason to use the half-angle frames up to separation.
+
+\begin{lemma}[Comparable radii]\label{lem:quadratic-comparable}
+Up to $t_s$ the frames differ from the starting basis by
+$O_\ell(\delta)$, and
+\[
+ |Q_{CC}-I|+|\skw E_{CC}|\le C\delta^2\log\ell,\qquad
+ |\theta|\le C/(Ta)+C\delta^2\log\ell,\qquad
+ 0\le 1/b-1/a\le C\delta T .
+\]
+Also $|Q_{CB}|\le C\delta$. If $\delta^2 T\le c_*\ell^2$,
+then the frame bounds hold in
+$|\cdot|_1$ and
+\begin{equation}\label{eq:quadratic-radial}
+           |\partial h|= O_\ell(\delta^2 Ta),\qquad
+           |\partial\theta|= O_\ell(\delta^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The equation for $Y$ is the one in Lemma~\ref{lem:quadratic-entry}
+with target $E_{CC}$. The time spent before the stop is $O(T/M)$,
+since for small frames and angle both inverse radii decrease at a
+rate bounded below. Thus $Y$ stays in a compact neighborhood of
+$-I$ by continuation, and $Tb$ stays large. Each radius $x$
+has $\dot x=x^2(S_{ii}-x)$ in an eigenbasis of $H$, almost
+everywhere. Consequently $b$ increases, and
+\[
+   \int_{t_0}^{t_s}\frac{a}{\log(Ta)}\,\dd t=O(\log\ell)
+\]
+by $\dot a\ge c_1 a^2$. The cross equations
+\eqref{eq:rec-cross} bound the two velocities by
+$C_K a(\delta+|U-I|+|V-I|)/\log(Ta)$, using $X_B/a$
+in a compact invertible set. Gronwall gives the frame bounds.
+We need a sharper bound on the relative frame. Put
+$p=a/(2\log(ta))$ and $B=X_B/a$. The cross velocities
+have leading terms $p E_{CB}B^\top,p E_{BC}^\top B$ with
+errors at most $C_Kp(|Q_{CB}|+\delta)/\log(ta)$ by the
+power integral in \eqref{eq:rec-cross}. In fact after
+extracting the scalar scales the integral has weight
+$(ta)^{-2s}$ and the remaining factors have bounded first
+derivatives in $s$. Orthogonality gives
+$Q_{BC}^\top=-Q_{CB}+O_\ell(\delta^2)$. In $\dot Q_{CB}$
+the principal term is therefore $-pQ_{CB}(B^\top+B)$.
+Since $\sym B\succeq c_K I$ for small angle, absorption
+for large $M$ gives
+\[
+ |Q_{CB}|^{\displaystyle\cdot}\le
+             -c_Kp |Q_{CB}|+C_Kp\delta .
+\]
+Thus $|Q_{CB}|\le C\delta$ by the entry estimate. The two
+diagonal overlaps start within $O(\delta^2)$ of identity
+by the direct rotation choice, and move at speed $O(p\delta^2)$.
+This gives the stated bound for $Q_{CC}$ and both diagonal
+skew target blocks by $E=(I+U^\top(D-I)U)Q$.
+
+The difference of the reciprocal radii has upper derivative
+at most $C\delta$ since $S$ has traceless part $O(\delta)$
+and $b-a\le0$. At entry this difference is $O(\delta T)$:
+on the isolated plane the same inequality holds from the
+equal initial radii, and the entry error costs
+$O_\ell(\delta^2 T)$. This proves the asserted bound. Also
+\[
+  \partial_t\log(a/b)\ge c_2(a-b)-C\delta a
+\]
+by the two radial equations for small $a_0$ and small angle.
+Hence $\int(a-b)\,\dd t=O(1)$. In the angular equation
+$j=O(\delta^2\log\ell)$, $c=1+O(\delta)$ and
+$b\le \Lmean(a,b)\le a$. Applying it to $\tan(\theta/2)$
+shows that the initial small angle stays small and decays
+up to $O(\delta^2\log\ell)$ at rate $c\Lmean(a,b)$.
+The integral of this rate from $t_0$ to $t$ is at least
+$\log(Ta)-O(1)$, by the bound on $\int(a-b)$ and
+$\dot a/a\le (1+C\delta)a$. This proves the angular bound
+and closes the value estimates.
+
+For the differentiated equations assume $\delta^2T\le c_*\ell^2$
+and put $n=|\partial h|+|\partial\theta|$. On each prefix set
+$N(t)=\sup_{t_0\le v\le t} n(v)/(T a(v))$. First take $|\partial Y|$ bounded
+by a large fixed constant. At time $v\le t$ differentiated
+frame integration gives
+\[
+ |\partial U,\partial V|(v)\le O_\ell(\delta)(1+N(t)T a(v)),
+ \qquad
+ |\partial E_{BB},\partial E_{CC}|(v)
+       \le O_\ell(\delta^2)(1+N(t)T a(v)).
+\]
+Indeed the cross coefficients and derivatives cost $C_Kp$,
+and differentiating them in $h,\theta,Y$ multiplies the cross
+target entries of size $O(\delta)$. Freeze $a$ in normalizing
+the matrices, use $|\partial\exp(h)|\le a|\partial h|$,
+and apply Gronwall on the prefix up to $v$ using monotonicity
+of $a$. The extra factor $\delta$ in the second estimate
+follows by differentiating the diagonal overlaps, whose
+velocities are products of a mixed overlap and a cross
+velocity, and then the compression of $D-I$.
+
+On comparable radii the differential of $\Lmean(a,b)$ in $h$
+costs $C_K a$, also at a tie by the smooth symmetric formula.
+Dropping angular damping in \eqref{eq:quadratic-polar} gives
+\[
+ \dot n\le a\big(1+C_K(\delta+a+|\theta|)\big)n
+             +C_K a|\partial E_{BB}|.
+\]
+The coefficient one uses $\|\dd\exp_h\|_{\op}\le a$ in
+Frobenius norm. Since $\int a(a+|\theta|+\delta)\,\dd t=O(1)$
+and $\dot a/a=a(1+O(\delta+a+\theta^2))$, the kernel from
+$v$ to $t$ costs at most $C_K a(t)/a(v)$. Divide by
+$T a(t)$ before taking the supremum. The elapsed time is
+$O(T)$ and $\int a\le C\ell$, giving
+\[
+ N(t)\le O_\ell(\delta^2)(1+N(t)).
+\]
+Thus $n=O_\ell(\delta^2 Ta)=O_\ell(1)$. In the angular row
+the varied multiplier costs $O(a n)(|\theta|+O_\ell(\delta^2))
+=a\,O_\ell(\delta^2)$, proving the sharper bound on
+$\partial\theta$. The diagonal target variations are now
+$O_\ell(\delta^2)$, so the equation for $Y$ over a bounded
+log-time interval closes the derivative bootstrap by continuous
+dependence. The radial variation need not be small at the stop.
+
+\end{proof}
+
+\subsection{The cost of unequal recovery times}
+
+If $a=a_0$ at the first stop, both radii are already bounded
+below by $a_0/K$ and we skip this passage. Otherwise write
+$a_s=a(t_s)$ and use paired singular frames on $B$, keeping
+$C$ horizontal. The two singular values are now simple. The
+change of frames on $B$ consists of the opposite half angles
+and a common eigenbasis of $h$. At the split,
+\begin{equation}\label{eq:quadratic-split}
+  1/a_s\le C\delta T,\qquad
+  R_0:=|Q-I|\le C\delta,\qquad |Q_{CC}-I|\le C\delta^2\log\ell .
+\end{equation}
+Indeed $(K-1)/a_s=1/b-1/a$, so the angle is
+$O(\delta)$ by Lemma~\ref{lem:quadratic-comparable}.
+In the derivative range, the eigengap of $h$ is $\log K$,
+and hence at the split
+\begin{equation}\label{eq:quadratic-split-d}
+ |\partial U,\partial V|=O_\ell(\delta+\delta^2 T a_s),
+ \qquad |\partial Q|=O_\ell(\delta),\qquad
+ |\partial(1/a),\partial(1/b)|=O_\ell(\delta^2 T).
+\end{equation}
+In the middle estimate the common basis derivative multiplies
+$Q-I$ after conjugation; the derivative of the half angle is
+$O_\ell(\delta^2)$.
+
+Run until $a$ reaches $a_0$, and then, if needed, until
+$b$ reaches $a_0/(2K)$. Denote the end by $t_f$, setting
+$t_f=t_s$ for the skipped passage. Write $a_1=a,a_2=b$
+and index the three mixed blocks by
+$\mathcal I=\{(2,1),(C,1),(C,2)\}$. For $(j,i)\in\mathcal I$ put
+\[
+ p_{ji}=\frac{a_i}{2\log(a_i/a_j)},\quad a_C=1/t,\qquad
+ P=\sum_{\mathcal I}p_{ji},\qquad
+ \mathcal D=\ell+\frac{\delta T}{\log(2+\delta T)} .
+\]
+As long as $Q$ is close to identity and $Y$ close to $-I$,
+$\dot a_i=a_i^2(E_{ii}-a_i)$ implies that $a/b$ increases
+until $a=a_0$, and thereafter $a\ge a_0$.
+The ratio thus stays at least $K$ on the prescribed intervals.
+Also $Tb\ge c/\delta$ at separation. In particular
+\begin{equation}\label{eq:quadratic-duration}
+ t_f-t_s\le C/a_s\le C\delta T,\qquad
+ \int_{t_s}^{t_f}P\,\dd t\le C\mathcal D .
+\end{equation}
+Until $a=a_0$ we have the better bound $C\ell$ on the integral
+by $P\le C a$ and $\dot a\ge c a^2$. On the remaining
+interval $1/b\asymp 1+t_f-t$, $a\ge a_0$ and $t b\ge c/\delta$.
+Thus $P\le C/\log(2+t_f-t)+C/\ell$.
+Use $\int_0^x\dd v/\log(2+v)\le Cx/\log(2+x)$.
+The $C/\ell$ term gives the same bound because
+$\log(2+\delta T)\le C\ell$. We will use
+\begin{equation}\label{eq:quadratic-clock}
+ \mathcal D\le C\delta^{-3/2}/\ell,\qquad
+ \delta\mathcal D\le C c_*\ell+o(1)
+                        \quad\text{in the derivative range}.
+\end{equation}
+The first inequality holds on the full range. For the second,
+split at $\delta T=\delta^{-1/2}$.
+
+\paragraph{Equations in the three blocks.}
+Put $R_0=|Q-I|$ also at later times,
+$q_{ji}=(\skw Q)_{ji}$, $Z=|\skw Y|$, and
+$G=U^\top(D-I)U$. Then $E=(I+G)Q$ and
+\[
+ E_{ji}=G_{ji}+q_{ji}+O(R_0^2+\delta R_0),\qquad
+ E_{ij}^\top=G_{ji}-q_{ji}+O(R_0^2+\delta R_0).
+\]
+The two velocities in \eqref{eq:rec-cross} are bounded by
+$C p_{ji}(\delta+|q_{ji}|+R_0^2)$. More precisely
+\begin{equation}\label{eq:quadratic-odd}
+ \Omega_{ji}-\Xi_{ji}
+ =p_{ji}\big[(2I+B_{ji})q_{ji}
+               +O(R_0^2+\delta R_0+\delta Z)\big],
+ \qquad \|B_{ji}\|_{\op}\le 1/2 .
+\end{equation}
+Indeed \eqref{eq:rec-vel} gives the stated leading coefficient
+for $K$ large. On the common input $(G_{ji},G_{ji})$ the
+difference is zero for symmetric $Y$, by transposition of
+the cross equations. This gives the factor $Z$. All normalized
+coefficient maps have bounded derivatives in the log radii
+and $Y$, since the leading block is scalar and the small block
+is either a scalar or $Y/t$ in a compact normalized range.
+This follows by differentiating the power integral after
+extracting the scalar scales, as in \eqref{eq:rec-vel}.
+In particular $|\partial p_{ji}|\le C p_{ji}$ for bounded
+variations of the log radii.
+
+\begin{lemma}[Relative frames at a failure]\label{lem:quadratic-overlap}
+The passage exists and $Y=-I+o(1)$ throughout. On a
+nonempty passage, at every failure,
+\begin{align}
+ \sup R_0^2+\int_{t_s}^{t_f}\sum_{\mathcal I}p_{ji}|q_{ji}|^2\,\dd t
+     &\le C\delta^2,\label{eq:quadratic-energy}\\
+ \sup|Q_{CC}-Q_{CC}(t_s)|
+     &\le C\delta^2,\qquad \sup Z\le C\delta.
+                                             \label{eq:quadratic-small}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $t_s$ we have $Y=-I+o(1)$: the limiting equation on the
+bounded log-time interval from $t_0$ fixes $-I$.
+The additional time in $\log t$ is $O(\delta)$, so $Y$
+remains close to $-I$ by its equation. The polar
+alignment ceiling at a failure gives $Z^2\le C(\delta+R_0^2)$
+as in \eqref{eq:zcap}: the leading frames are paired, and
+the loss in their pairing with identity is $O(R_0^2)$.
+On the last block the pairing with $Q_{CC}$ differs from
+that with identity by $O(R_0^2+R_0|\pol Y+I|)$, absorbed by
+the quadratic gain at $-I$.
+
+\paragraph{First estimate and continuation.}
+The identity $\tfrac12\partial_t R_0^2=\tr((\Omega-\Xi)Q)$
+uses only the skew part of $Q$. By \eqref{eq:quadratic-odd}
+and Young's inequality,
+\begin{equation}\label{eq:quadratic-energy-raw}
+ \partial_t R_0^2+c\sum_{\mathcal I}p_{ji}|q_{ji}|^2
+       \le C P(R_0^4+\delta^2 R_0^2+\delta^2 Z^2).
+\end{equation}
+While $R_0\le\delta^{3/4}$ the right side is at most
+$CP\delta^3$. Thus with $R_*=\sup R_0$ and
+$I_j=\int\sum_{\mathcal I}p_{ki}|q_{ki}|^j\,\dd t$,
+\[
+              R_*^2+I_2\le C(\delta^2+\delta^3\mathcal D)
+                              =o(\delta^{3/2}).
+\]
+This improves the assumed bound and closes the continuation
+in \eqref{eq:quadratic-duration}. Also
+$I_1\le C\sqrt{\mathcal D I_2}\le C$.
+Each product in $\dot Q_{CC}$ contains a mixed velocity
+and the opposite overlap. Hence
+\begin{equation}\label{eq:quadratic-cc}
+ \sup|Q_{CC}-I|\le C\big(\delta^2\log\ell+
+   I_2+\delta I_1+\mathcal D(\delta R_*^2+R_*^4)\big)\le C\delta .
+\end{equation}
+
+\paragraph{Improving the energy bound by trapping.}
+At $t_f$ wait a fixed time until $t_e$ to bring the two
+positive radii close to one, keeping horizontal frames on
+the two planes. This works by continuous dependence: in
+the limit the positive block obeys the positive scalar
+equations in its starting eigenbasis, the frame velocities
+tend to zero and the last normalized block stays at $-I$.
+On this wait the mixed overlaps are $O(R_*+\delta)$,
+and $Q_{CC}$ changes by $O((R_*+\delta)^2)$ by the
+cross equations. The quadratic trapping estimate in the
+proof of Theorem~\ref{thm:last-offset} gives
+\[
+ Z(t_e)\le C\big((R_*+\delta)^2+|Q_{CC}(t_e)-I|\big).
+\]
+Indeed in midpoint frames the tilt and active skew are
+$O(R_*+\delta)$, decay with that prefactor, and enter
+the last skew row quadratically by \eqref{eq:pz}. The
+change of last basis costs $O(|Q_{CC}-I|+R_*^2+\delta^2)$.
+Since $E=(I+G)Q$, the skew part of $E_{CC}$ is bounded
+by $C(|Q_{CC}-I|+\delta|Q_{CB}|)$.
+In the horizontal last frames transposition gives
+$|\partial_{\log t}\skw Y|\le C(Z+|\skw E_{CC}|)$.
+Integrating backwards over bounded log time therefore gives
+\begin{equation}\label{eq:quadratic-back}
+ \sup_{[t_s,t_e]}Z\le
+ C\left(\delta^2+R_*^2+\sup_{[t_s,t_f]}|Q_{CC}-I|\right).
+\end{equation}
+
+First this gives $Z=O(\delta)$. Substitute in
+\eqref{eq:quadratic-energy-raw}. The terms with $R_0^2$
+are absorbed after integration since
+$\mathcal D(R_*^2+\delta^2)=o(1)$, and
+$\delta^4\mathcal D=o(\delta^2)$. This proves
+\eqref{eq:quadratic-energy}. It remains to estimate the
+\emph{change} of $Q_{CC}$ to second order. A bound by the
+elapsed time would still lose a factor $\delta\mathcal D$.
+
+\paragraph{Total rotation of the leading direction.}
+Write $J_{\rm long}=[t_a,t_f-\delta^{-1}]$, empty if
+necessary, where $a(t_a)=a_0$. On its complement
+$\int P\,\dd t\le C/\delta$ by \eqref{eq:quadratic-duration}
+and the estimate before $t_a$. There the total variation
+of the frames is bounded by $C\delta\int P\le C$.
+On $J_{\rm long}$ the two leading rates $p_{21},p_{C1}$
+are comparable to $p=1/\ell$: indeed $a\ge a_0$,
+$b\le C\delta$ and $t\asymp T\le C\delta^{-5/2}$.
+Also $\int p_{C2}\,\dd t\le C$ there by
+$tb\ge c/\delta$ and $\int b\,\dd t\le C\ell$.
+
+Use the first column $u$ of $U$ and set
+\[
+ f=u^\top(D-I)u,\qquad
+ g=|(I-uu^\top)(D-I)u|,\qquad
+ e=|q_{21}|+|q_{C1}|+\delta^2 .
+\]
+Then $g^2=|G_{21}|^2+|G_{C1}|^2$, and
+$\dot f=2\sum_{j=2,C}G_{j1}^\top\Omega_{j1}$.
+By \eqref{eq:rec-vel} the leading term of $\Omega_{j1}$
+is $p_{j1}G_{j1}$ with error bounded by
+$Cp(e+g/\ell)$. Hence
+\begin{equation}\label{eq:quadratic-rayleigh}
+  \dot f\ge c p g^2-Cp e^2,\qquad
+  \int_{J_{\rm long}}p e^2\,\dd t\le C\delta^2
+\end{equation}
+by \eqref{eq:quadratic-energy} and $\delta^4\mathcal D=o(\delta^2)$.
+
+Apply Lemma~\ref{lem:compression-length} to $u$ with
+matrix $D-I$, $\omega=p$ and $\varepsilon=\delta^2$.
+There are at most four distinct eigenvalues, and both
+error integrals are bounded by \eqref{eq:quadratic-rayleigh}
+and $\delta^2\mathcal D=o(1)$. Thus
+\[
+ \int_{J_{\rm long}}p g\,\dd t\le C,\qquad
+ \int_{t_s}^{t_f}(|\Omega|+|\Xi|)\,\dd t\le C .
+\]
+For the second assertion use $\int p e\le
+C\delta\sqrt{\mathcal D}\le C$ on $J_{\rm long}$, together
+with the bounds on $p_{C2}$ and on the complement.
+
+\paragraph{Integrated separation of the two frames.}
+In $\partial_t\skw Q$ the error from replacing $Q$ by $I$
+is bounded by $C\delta(|\Omega|+|\Xi|)$, with integral
+$O(\delta)$. The errors in \eqref{eq:quadratic-odd}
+are $O(p_{ji}\delta^2)$, already integrable to $O(\delta)$
+off $J_{\rm long}$ and for the pair $(C,2)$ everywhere.
+For the remaining two pairs there is a better bound.
+Writing $q=|q_{21}|+|q_{C1}|$, the mixed column and row
+of $Q$ at index one have norm $O(q)$: by orthogonality their
+symmetric part costs at most $C\delta$ times their joint
+norm. Thus the corresponding errors in $E_{j1},E_{1j}^\top$
+after removing $G_{j1}\pm q_{j1}$ cost $C\delta(g+q)$.
+The common input contributes at most $CZg$ to the normalized
+difference, again by transposition. It follows that on
+$J_{\rm long}$, for $j=2,C$,
+\[
+ \partial_t|q_{j1}|\le -c p_{j1}|q_{j1}|
+         +Cp\delta(g+q)+C\delta(|\Omega|+|\Xi|).
+\]
+Sum and absorb the $q$ term. Integrating on each of the
+at most three intervals, with entry values $O(\delta)$,
+now gives $I_1\le C\delta$. Finally, each mixed overlap
+in $\dot Q_{CC}$ has norm at most $|q_{Ci}|+C\delta^2$.
+The corresponding velocity is bounded by $C\delta p_{Ci}$.
+Hence
+\[
+ \int_{t_s}^{t_f}|\dot Q_{CC}|\,\dd t
+       \le C\delta I_1+
+          C\delta^2\int_{t_s}^{t_f}(|\Omega|+|\Xi|)\,\dd t
+       \le C\delta^2 ,
+\]
+which proves \eqref{eq:quadratic-small}.
+\end{proof}
+
+\subsection{Comparing at equal stages of recovery}
+
+The preceding lemma controls the relative frame $Q$, even
+when the common frame turns by order one. Its differentiated
+counterpart must also separate these effects. A change of the
+common frame acts on the target through $D-I$, and thus enters
+the estimates with a factor $\delta$. A second distinction
+is between the change of a radius and a change of its recovery
+time. We remove the latter by two affine changes of clock.
+
+\begin{lemma}[A weighted derivative at the last return]\label{lem:quadratic-variation}
+For a sufficiently small fixed $c_*>0$, assume
+$\delta^2 T\le c_*\ell^2$. There is a smooth choice of
+observation time through $t_f$ for which, at that section,
+\begin{equation}\label{eq:quadratic-section}
+ |\partial Q|+\delta|\partial U|\le \delta^{1/4},\qquad
+ |\partial X_B|=O_\ell(1),\qquad
+ \partial Y=(t_f/T)J_2/\kappa+o(1).
+\end{equation}
+Here the two returning radii are grouped in one block at
+$t_f$. The same conclusions hold with a constant multiple
+of $\delta^{1/4}$ after the fixed wait.
+\end{lemma}
+\begin{proof}
+All variations below use the base trajectory's splitting.
+The exact endpoints used to prove an estimate at one failure
+need only extend smoothly to an arbitrarily small neighborhood
+of that failure. No uniform radius of this neighborhood is
+required.
+
+\paragraph{Two inverse-radius clocks.}
+Consider first a nonempty passage and let $t_a$ be the time
+when $a=a_0$. Up to $t_a$ use $x=a$, and afterwards use
+$x=b$ until it reaches $a_0/(2K)$, if necessary. On each
+interval interpolate $1/x$ affinely between its entry value
+and the fixed exit level, using $s\in[0,1]$. Write $v$ for
+the drop in $1/x$ and $\lambda=\dd t/\dd s$. Then
+\begin{equation}\label{eq:quadratic-speed}
+ \lambda=\frac{v}{E_{ii}-x},\qquad
+ \frac{\partial\lambda}{\lambda}
+    =\frac{\partial v}{v}-
+        \frac{\partial E_{ii}-\partial x}{E_{ii}-x}.
+\end{equation}
+The denominator is bounded below. If $v<1$ on the base
+interval, instead retain its fixed physical duration for
+nearby trajectories. All estimates on such an interval
+follow by bounded-time integration, including for a zero
+duration. This convention avoids division by a small $v$.
+The initial time $t_s$ of the first comparison is fixed.
+On each interval $\partial$ now means variation at fixed
+$s$ or at fixed elapsed time, respectively.
+
+Set $F=|\partial U|$, $W=|\partial Q|$ and
+$H=(\delta^2F^2+W^2)^{1/2}$. Bootstrap $H\le1$ and
+$|\partial Y|\le C_0$, with $C_0$ a large fixed constant.
+Here and below matrix norms may be taken Frobenius.
+Since $E=(I+G)Q$ with $|\partial G|\le C\delta F$, we have
+$|\partial E|\le C H$. We claim that
+\begin{equation}\label{eq:quadratic-clock-bound}
+ |\partial\log a|+|\partial\log b|+
+ |\partial\log\lambda|=O_\ell(1),\qquad
+ |\partial t|/t=O_\ell(\delta).
+\end{equation}
+At entry \eqref{eq:quadratic-split-d} gives both log
+variations $O_\ell(1)$. For the clock radius the same bound
+holds throughout by affine interpolation of the reciprocal:
+$v\ge1$ and the exit value is fixed. Thus
+$|\partial v|/v=O_\ell(1)$ and \eqref{eq:quadratic-speed}
+bounds the speed variation. On the first interval the other
+radius satisfies $b\asymp a_s$ throughout. Indeed
+$1/b(t_s)=K/a_s$, its reciprocal decreases at bounded
+speed and the duration is at most $C/a_s$, with $C$
+independent of large $K$. Alternatively, the reciprocal
+difference has derivative $b-a+O(\delta)$ and
+$\int_{t_s}^{t_a}a\le C\log(a_0/a_s)$.
+Differentiating $\dd(1/b)/\dd s=\lambda(b-E_{22})$
+now gives $|\partial(1/b)|=O_\ell(1/a_s)$ by damping.
+This supplies the entry data for the second clock.
+On that interval the free log radius $\log a$ has physical
+linear coefficient $a(E_{11}-2a)$, bounded and then
+strictly negative after bounded time since $a(t_a)=a_0$
+and $E_{11}=1+O(\delta)$. Its forcing, divided by $\lambda$,
+is $O_\ell(1)$ by the speed bound. This proves the radial
+claims. Finally integrate the speed variation over a total
+physical duration $O(\delta T)$.
+
+\paragraph{An energy for the frame variations.}
+We take derivatives of the cross equations, dividing
+$s$ derivatives by the \emph{base} speed $\lambda$ so that
+the following inequalities integrate in physical time.
+Use $\widehat\partial\Omega=\partial\Omega+
+(\partial\log\lambda)\Omega$, and similarly for $\Xi$.
+For each mixed pair the normalized cross equations yield
+\begin{align}
+ |\widehat\partial\Omega_{ji}|+|\widehat\partial\Xi_{ji}|
+     &\le C p_{ji}\big(H+O_\ell(\delta)\big),
+                                                \label{eq:quadratic-ind}\\
+ \widehat\partial(\Omega_{ji}-\Xi_{ji})
+     &=p_{ji}\big[(2I+B_{ji})\partial q_{ji}
+             +O(\delta H)+O_\ell(\delta)\big].
+                                                \label{eq:quadratic-diff}
+\end{align}
+Here the constant on the term containing $H$ is independent
+of $\ell$. To check the cancellation in the second row,
+use $\sym Q-I=-(Q-I)^\top(Q-I)/2$, hence
+$|\partial\sym Q|\le C\delta W$.
+The potentially large common input $\partial G$ cancels
+in the difference for symmetric $Y$, and otherwise costs
+$C Z\delta F\le C\delta H$ by Lemma~\ref{lem:quadratic-overlap}.
+All remaining input errors cost $C\delta H$ by the product
+rule. Derivatives of the normalized coefficients multiply
+inputs of size $O(\delta)$ and cost at most powers of
+$\ell$ by \eqref{eq:quadratic-clock-bound}. This proves
+both rows, including the speed correction.
+
+Differentiate the equation for $Q$. The terms acting on
+$\partial Q$ by skew multiplication drop out of the squared
+norm. In the other terms, replacing $Q$ by $I$ costs
+$CP\delta W(H+O_\ell(\delta))$. Pairing the difference row
+with $\skw\partial Q$ and using Young's inequality gives
+\[
+ \frac{\dd}{\dd t}W^2+
+ c\sum_{\mathcal I}p_{ji}|\partial q_{ji}|^2
+       \le C P\delta H^2+P\,O_\ell(\delta^2).
+\]
+For $F$, skew multiplication also drops out; use
+\eqref{eq:quadratic-ind} to bound its upper derivative by
+$CP(H+O_\ell(\delta))$. Thus
+\begin{equation}\label{eq:quadratic-var-energy}
+       \frac{\dd}{\dd t}H^2\le C\delta P H^2+P\,O_\ell(\delta^2).
+\end{equation}
+The entry energy is $O_\ell(\delta^2)$ by
+\eqref{eq:quadratic-split-d}. By \eqref{eq:quadratic-clock},
+\[
+ \sup H^2\le O_\ell(\delta^2)(1+\mathcal D)
+                 \exp(C\delta\mathcal D)
+           \le O_\ell(\delta)\exp(C' c_*\ell).
+\]
+Choose $C'c_*<1/4$. This gives $H=o(\delta^{1/4})$.
+The key point is that the exponent involves $\delta P$,
+not $P$.
+
+\paragraph{The last block.}
+The variation of $E_{CC}$ is $o(1)$ throughout the passage.
+Up to $t_s$ the comparison in Lemma~\ref{lem:quadratic-comparable}
+and the equation in $\log t$ give
+$\partial Y(t_s)=(t_s/T)J_2/\kappa+o(1)$: the limiting
+linearization at $Y=-I$ is negative transposition.
+Thereafter the total log time is $O(\delta)$, and its speed
+$\lambda/t$ has relative variation $O_\ell(1)$. The equation
+for $Y$ thus preserves this estimate up to $o(1)$, closing
+the bootstrap. At $t_f$ the log radii have polynomial
+derivative bounds in $\ell$, so the active matrix does too
+in its paired frames. When the passage is skipped, use
+Lemma~\ref{lem:quadratic-comparable} directly. In this case
+the active skew derivative is $O_\ell(\delta^2)$: the
+variation of its radius costs $O_\ell(\delta^2 T)$ and
+multiplies an angle $O(1/T+\delta^2\log\ell)$, while
+$\partial\theta=O_\ell(\delta^2)$.
+
+For the fixed wait use horizontal frames of the two planes.
+The mixed velocities and their derivatives cost
+$C(\delta+H)+O_\ell(\delta)$ by the fixed gap and the
+normalized cross equations, provided the active derivative
+is $O_\ell(1)$. This latter bound follows simultaneously
+by bounded-time integration, since the active forcing
+costs $CH$. Gronwall gives the same order of $H$ and
+preserves the last-block limit. The active skew part and
+its variation are $O(\delta+1/T)$ and $O(\delta^{1/4})$,
+respectively: the intrinsic active equation preserves
+symmetry at a symmetric target compression, so a symmetric
+variation contributes to the skew row only with a factor
+$O(\delta+1/T)$, and the target variation costs $CH$.
+\end{proof}
+
+\subsection{The last angular constraint}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-return}]
+We first prove transversality and then bound the unscaled
+angle where the derivative estimate need not hold.
+
+\paragraph{The exceptional graph.}
+Suppose $\delta^2T\le c_*\ell^2$. After the fixed wait of
+Lemma~\ref{lem:quadratic-variation} use the midpoint coordinates
+of Lemma~\ref{lem:switch-comparison}. Each observation time
+$t_e$ may depend smoothly on the start. By autonomy we may
+restart all the observed states at the same time $T$, using
+$\widetilde Y=(T/t_e)Y$ as the normalized last block.
+The factor $T/t_e$ is bounded above and below, with derivative
+$O_\ell(\delta)$ by \eqref{eq:quadratic-clock-bound}
+(zero for a skipped passage). Consequently
+\[
+  \widetilde Y=-(T/t_e)I+o(1),\qquad
+  \partial\widetilde Y=J_2/\kappa+o(1).
+\]
+Choose the left frame at observation as ambient basis for
+each start. In this basis the target is $I+G$, with
+$|\partial G|\le C\delta|\partial U|$, and the right frame
+is $Q$. This removes any large derivative of the common
+basis. The change to midpoint coordinates is smooth in $Q$
+near $I$, with the identity change at $Q=I$. In particular
+the basis corrections are $O(\delta)$ and have derivatives
+$O(\delta^{1/4})$ by \eqref{eq:quadratic-section}.
+
+Write $(w,a,\phi,A,C,b,H,p)$ for the entry variables of
+Lemma~\ref{lem:switch-comparison}, so $a$ here denotes the
+active skew part. The estimates just proved give
+\[
+ \begin{gathered}
+ |\partial\phi|\ge c>0,\qquad
+ |w|+|a|=O(\delta+1/T),\qquad
+ |\partial(w,a)|=O(\delta^{1/4}),\\
+ |\partial(A,C,b,H,p)|=O_\ell(1).
+ \end{gathered}
+\]
+Indeed the polar angle differential at a negative scalar
+matrix is nonzero on $J_2$. In the active skew row, a
+basis correction times the active matrix derivative costs
+only $O_\ell(\delta)$. The small entry bounds for trapping
+hold by the choice of the wait and $Y=-I+o(1)$. The gap
+in \eqref{eq:switch-gap} is uniform since all compressions
+have spectra in $[1-\delta,1+\delta]$. Thus for any two
+nearby failures \eqref{eq:switch-weighted} gives
+\[
+ |\Delta\phi|\le C\big(|\Delta(w,a)|
+       + (|w_1|+|a_1|)|\Delta(A,C,b,H,p)|\big).
+\]
+The right-hand derivative bound along the scaled last
+angle is $O(\delta^{1/4})+O_\ell(\delta+1/T)=o(1)$.
+This strict separation persists throughout a sufficiently
+small coordinate box, with $T$ fixed at its base value.
+Such coordinates exist since $s_2=o(s_4)$; the last angle
+is signed also at exact reversal. Integrate first in that
+coordinate, where $\partial\phi$ keeps its sign, and then
+in the remaining coordinates, whose derivatives are locally
+bounded. The difference of the last angles of two failures
+is bounded by a constant times the distance in the remaining
+coordinates. This proves the first assertion.
+
+\paragraph{Returning to the entry section.}
+We claim the sharper bound $Z(t_0)\le C\delta^2$.
+First, $Z(t_s)\le C\delta$ on a nonempty passage by
+Lemma~\ref{lem:quadratic-overlap}. If $t_s=t_f$, wait
+as before. The mixed overlap stays $O(\delta)$, and
+$Q_{CC}$ changes by $O(\delta^2)$ during the wait.
+The midpoint tilt is $O(\delta)$ but the active skew may
+be $O(\delta+1/T)$. To separate their effects use
+\eqref{eq:pw} with $|b|\le C\delta$ throughout, since
+$b$ is a cross block of the target in an orthogonal basis.
+Lemma~\ref{lem:decays} gives exponential decay of $|a|+|z|$
+in the time $u$ of that lemma, with prefactor $C(\delta+1/T)$.
+Convolving in \eqref{eq:pw} gives $|w(u)|\le C\delta e^{-cu}$.
+Integration of \eqref{eq:pz} backwards now gives $|z(0)|\le
+C\delta^2$. Returning to the horizontal last frames costs
+$O(|Q_{CC}-I|+|Q_{CB}|^2)$: the diagonal blocks of the
+midpoint rotations have no linear term in $w$.
+Integrating back over the wait therefore gives
+\[
+ Z(t_s)\le C(\delta^2+|Q_{CC}(t_s)-I|).
+\]
+The same estimate holds in the nonempty case by
+\eqref{eq:quadratic-back}, \eqref{eq:quadratic-energy}
+and the change estimate in \eqref{eq:quadratic-small}.
+
+Initially use just $|Q_{CC}-I|\le C\delta^2\log\ell$
+on the comparable interval. Backwards integration in log
+time gives $Z\le C\delta$ throughout. We can now sharpen
+the estimate of $Q_{CB}$ in Lemma~\ref{lem:quadratic-comparable}.
+With $p=a/(2\log(ta))$ as there,
+\[
+ \partial_t|Q_{CB}|\le-c_K p|Q_{CB}|
+       +C_K p\big[\delta(|\theta|+Z)+\delta^2\log\ell\big].
+\]
+Indeed the common symmetric input $(G_{CB},G_{CB})$ gives
+equal velocities at $\theta=0$ and symmetric $Y$, by
+transposition. Its difference therefore costs
+$C_K p\delta(|\theta|+Z)$. The opposite inputs
+$\pm Q_{CB}$ give the damping proved there, while replacing
+the diagonal overlaps by identity and expanding $E=(I+G)Q$
+costs at most $C_Kp\delta^2\log\ell$.
+Since $\int p|\theta|\le C$ by the angular bound and
+$\int p\le C\log\ell$, integration gives
+$\int p|Q_{CB}|\le C\delta$. Hence $\sup|Q_{CC}-I|\le
+C\delta^2$ by the product formula for $\dot Q_{CC}$ and
+the entry bound. In particular $|\skw E_{CC}|\le C\delta^2$.
+Use the estimate at $t_s$ and integrate back once more
+to obtain $Z(t_0)\le C\delta^2$.
+
+\paragraph{Location versus width.}
+Lemma~\ref{lem:quadratic-entry} now gives
+$T s_2\le C |r_T|\le C(Z(t_0)+\delta^2\ell)$, proving
+\eqref{eq:quadratic-width}. To compare two failures at
+the same planes and first angle, use the same $t_0$ and
+the same direct rotation convention. In particular, choose
+$v_0$ by the formula of Lemma~\ref{lem:quadratic-entry}
+with $1+1/k$ in place of its subsequential limit; the
+entry proof is unchanged. Along the intervening signed
+offsets we have $|T\epsilon_C|\le C\delta^2\ell=o(1)$.
+The early comparison in that lemma, which needs no failure
+assumption once $T\epsilon_C=o(1)$, gives
+\[
+ \frac{\dd}{\dd(T\epsilon_C)}\skw Y(t_0)
+               =(v_0/\kappa)J_2+o(1).
+\]
+Here the plane orientation is fixed across zero. The coefficient
+is bounded away from zero, while both endpoints have skew norm
+at most $C\delta^2$. The mean value theorem gives the asserted
+diameter. The subsequence arguments give uniform constants by
+compactness of $1+1/k$.
+
+\paragraph{Haar probability.}
+In dimension four the sixth-offset cutoff in
+Theorem~\ref{thm:recovery} equals one. Hence $s_4>\delta^{9/10}$
+can be discarded up to a null set. A countable cover by the
+graphs just obtained discards the remaining failures with
+$s_4\ge C\delta^2/\ell^2$. The ball $s_4\le\delta^{5/2}$
+costs $O(\delta^{15})$ by \eqref{eq:last-nested}.
+For the remaining integral parameterize $R$ by its oriented
+first plane and the two angles. In finitely many bounded
+charts on the Grassmannian, each of the four plane
+derivatives is $O(\epsilon_B)$: it is a commutator with
+$R+I$. Both angle derivatives are bounded. The volume
+Jacobian is therefore at most $C\epsilon_B^4$.
+Using the diameter estimate at fixed plane and $\epsilon_B$
+bounds the remaining Haar probability by
+\[
+ C\int_0^{C\delta^2/\ell^2}
+       \epsilon_B^4\,(\delta^2\epsilon_B)\,\dd\epsilon_B
+       \le C\delta^{14}/\ell^{12}.
+\]
+This proves \eqref{eq:quadratic-prob}.
+\end{proof}
+
+This argument exploits the fact that the first returning block
+has no older learned directions. In higher dimension their
+common frame can move during the return. The interval estimate
+of Section~\ref{sec:frame-selection} controls one derivative
+of this motion, but does not yet give the quadratic decoupling
+of Lemma~\ref{lem:quadratic-entry} throughout the return.

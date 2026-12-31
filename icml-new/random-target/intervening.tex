@@ -1,0 +1,1545 @@
+\section{An intervening active direction}\label{sec:intervening}
+
+The two pairs of cost three differ in the location of their
+second unstable direction. For $\{2,3\}$ the first exchange
+turns the same active line that must turn again. For $\{1,4\}$
+the next line is already active, but is stationary on the first
+limiting arc. Its response is a variation in an extra column.
+We give the symmetry test for this second case in dimension
+four. In higher dimensions we isolate a necessary pattern
+of interactions for any departure that escapes the test.
+
+Use indices in braces and put
+\[
+ a=\beta_1,\quad b=\beta_2,\quad c=\beta_3,\quad
+ d_4=\beta_4,\qquad
+ \nu=b(b+a)/2,\quad \alpha=b(b-a)/2 .
+\]
+When $c>a+2b$, define
+\begin{equation}\label{eq:int-cutoff}
+ \lambda=b(c-b)/2,\qquad
+ R_*=\nu+(\nu/\lambda)H,\qquad
+ H=\begin{cases}
+ +\infty & d=4,\\
+ \beta_5^2+b(b+d_4)/2 & d>4 .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[The other pair of cost three]\label{thm:int}
+For almost every simple spectrum consider an analytic curve
+\eqref{eq:selection-curve} starting at a loss of $\{1,4\}$.
+In dimension four, all Taylor orders of the angle products
+of the first exchange decay faster than every exponential in
+$u$. In particular, at an open cone of such departures,
+\eqref{eq:successive-sym} holds for a single symmetry and
+every rotation derivative, with no restriction on the gaps.
+
+In higher dimension the same conclusion on Taylor orders holds
+unless $c>a+2b$ and the first exchange leaves $\{1,3\}$.
+In this remaining case write $\mathcal M$ for the first-arc
+angle products and $\sigma=c(d_4-c)/(2m)$ for the selection
+exponent. For each fixed Taylor order $j$ in the curve parameter $h$,
+\begin{equation}\label{eq:int-jets}
+ \limsup_{u\to\infty}u^{-1}\log|\partial_h^j\mathcal M(u,0)|
+                       \le -R_*+j\sigma .
+\end{equation}
+
+More precisely, if the angular disk rate $\rho$ is finite,
+then $d>4$. Let $n$ run through the first angular records
+and $D_n$ denote the ensuing wait near the split $\{1,3\}$
+in the $u$ clock. On these records every normalized limit
+of the common products $\mathcal A^\flat$ below is supported
+on a single entry
+\[
+                 V p_r u_r,\qquad r\in\{\beta_5,\ldots,\beta_d\}.
+\]
+Here $V$ is the difference tilt of the $b$ column in the
+turning plane, and $p_r,u_r$ are the common and difference
+tilts of column $r$ towards $a$. For some integer $j\ge0$
+the common disk rate and the waiting time obey
+\begin{equation}\label{eq:int-sharp}
+ \theta_0=r^2+b(b+d_4)/2+j\sigma,\qquad
+ \lim_n D_n/n=(\rho-\zeta)/\nu>\theta_0/\lambda ,
+\end{equation}
+where $\zeta$ is given by Lemma~\ref{lem:int-odd}.
+\end{theorem}
+
+For example, at fixed first four values the cutoff is of order
+$\beta_5^2$ as the fifth value increases. This is a restriction
+on how a curve of failures can leave a reference failure. It
+does not by itself establish the existence of nearby successes.
+
+\paragraph{Strategy.}
+The final exchange fixes a relation between its entrance angle
+and one difference tilt. We read that tilt backwards, including
+the contributions that reach it through the moving line. We then
+measure the time to the same exchange using a common tilt. There
+are only three incoming products for the first measurement and
+fifteen for the second in dimension four. We check the transfer
+of each product by a resonance at the initial split. In higher
+dimension a signal generated in the fixed block can obscure
+the difference tilt. We subtract it by a time-dependent
+coordinate change. This gives the first measurement without
+a cutoff. The restriction in \eqref{eq:int-cutoff} comes
+only from the second measurement.
+
+\subsection{The returning difference tilt}
+
+Use the first-arc coordinates of \eqref{eq:interaction-charges}
+with the three values there replaced by $(a,c,d_4)$.
+To keep the intervening column distinct from the other ones put
+\[
+       p=p_b,\quad z=z_b,\quad U=u_b,\quad V=v_b,\quad
+       w=w_2,\qquad y=K_{12}/L,\qquad L=\log t .
+\]
+The triple entries are $x,W,w,y,\Phi$; $W$ is the difference
+tilt of the turning line towards $a$. We use $v$ for translated
+time, and write
+\[
+ g=d_4-c,\quad \lambda_1=cg/2,\quad l=\tan\theta,\quad
+ A=c+g\sin^2\theta,\quad C=c+d_4-A,\quad D_\theta=g\sin\theta\cos\theta.
+\]
+Thus $\partial_v=(gA/2)l\partial_l$.
+In particular $z$ is the next growing common tilt, and $U$
+is the difference tilt it pairs with in the angle equation.
+Write $\kappa_V=b(b+d_4)/2$ for the entry cost of $V$.
+
+\paragraph{The time interval to be measured.}
+Suppose the first angular disk rate $\rho$ is finite, defined
+as in the proof of Proposition~\ref{prop:interaction-decay}.
+By the proof of Theorem~\ref{thm:successive} we need only
+consider $c>a+2b$ and, on the two-sided records $n$ at a
+small fixed positive disk parameter,
+\[
+                 \{1,4\}\to\{1,3\}\to\{1,2\}.
+\]
+Indeed the direct exchange and any subsequence stopping at
+the middle split are excluded by the terminal pairing. Denote
+the length of the middle wait by $D_n$ and the angular
+normalization by $m_n=\exp(-\rho n+o(n))$.
+
+Lemma~\ref{lem:anchor-exit} holds here with $zU$ in place
+of $xw_2$ and $U$ in place of $w_2$. We check the changes.
+At the middle split the first subgroup has just one growing
+angle product, $zU$, of growth $\lambda-\nu$. The other
+products containing $z$ in \eqref{eq:interaction-list} need
+either $V$ of cost $b(b+c)/2$, or $p$ together with $w$
+of cost $d_4(c+d_4)/2$ or an odd pair from a further
+column of cost $r^2$. All these partners cost more than
+$\lambda$. The center is still the pure angle.
+At the second exit the first adapted line is the axis $d_4$
+and the column $b$ turns towards $c$. Thus $z$ is, up to
+sign, the angle of that turn and $U$ is the tilt towards
+$a$ in the second chart. In the normalized second-arc
+limit $zU$ becomes, up to sign, $(\arctan l_0)$ times
+the second tilt at exit instead of
+$l_0/\sqrt{1+l_0^2}$ times that tilt. Here $l_0$ is the
+second arc's exit parameter. The other second products
+vanish by the identical backward growth estimate: the
+second arc has the same three values $a,b,c$ and all
+remaining values are larger. Both multipliers are of order
+$l_0$, whereas the angle-to-tilt ratio is of order
+$l_0^{\nu/\lambda}$. This proves the same center dominance,
+\eqref{eq:anchor-back}--\eqref{eq:anchor-center}, and
+\begin{equation}\label{eq:int-out}
+        \lim_{l_0\downarrow0}\liminf_n
+                  |U_{\rm out}|/M_{\rm out}=+\infty .
+\end{equation}
+Here $M_{\rm out}=|\mathcal M_{\rm out}|$ and for each
+small fixed exit radius the ratio is bounded above as well.
+
+\paragraph{An odd path ending at the fixed axis.}
+In the graph of Section~\ref{sec:anchor} the vertex $0$
+represents the turning plane and $1$ the fixed axis $a$.
+Keep a vertex for $b$ and each $r>d_4$. Let $\mathcal B$
+consist of products on odd walks from $b$ to $1$, minimal
+under deletion, discarding every product containing a
+subproduct of $\mathcal M$. The combined system
+$(\mathcal M,\mathcal B)$ has the bounds of
+Lemma~\ref{lem:anchor-loop}. Indeed an edge substitution
+preserves the walk endpoints and parity, so gives either
+a product on the new list or an angular product. If an
+odd walk visits $0$, its part from $0$ to $1$ must be
+even or it contains an angular product. A repeated shape
+edge on such a minimal walk is impossible: in the parity
+double cover it would give a subwalk with both parities
+between $0$ and $1$, or a removable even loop.
+The support and divided fast arguments are otherwise
+unchanged.
+
+The slow list is
+\begin{equation}\label{eq:int-odd}
+      U,\quad xV,\quad yV,\qquad
+      p\,p_r u_r,\quad V p_rz_r,\quad V u_rv_r
+                                          \quad(r>d_4).
+\end{equation}
+To verify it, $z$ would leave the angle character on
+deletion. A walk starting with $p$ must return to $1$
+with odd parity without visiting $0$, hence uses an odd
+loop through $r$. A walk starting with $V$ requires an
+even path from $0$ to $1$, necessarily a single edge or
+a path via $r$: an odd loop on this path would give an
+angular subproduct. A walk using $U$ already contains
+the singleton. In particular $p w$ is not a source for
+$U$: the two edges are in separate components.
+
+\subsection{Subtracting the response of the fixed block}
+\label{sec:int-fixed}
+
+There is a difficulty when $d>4$. For each further value $r>d_4$,
+the product $B_r=p\,p_r u_r$ has the same signs as $U$.
+Its factors involve only $a,b,r$. Set all couplings of these
+axes to the turning plane to zero. This is a direct sum for
+every turning angle. In the limiting product equation the
+column starting at $B_r$ therefore satisfies, for a constant
+$C_r$,
+\[
+ B_r'=-(\alpha+r^2)B_r,\qquad
+ U'=-\nu U+C_r B_r .
+\]
+Indeed the three factors have diagonal velocities and the only
+lower-degree odd response from $b$ to $a$ in this block is
+$U$. There is no outgoing signal: the solution with no separate
+homogeneous $U$ term is $U=C_r B_r/(\nu-\alpha-r^2)$, and
+$r^2-ab>0$. Thus $\lim_{v\to\infty}\e^{\nu v}U(v)=0$ on this
+column. Merely measuring the largest incoming product can
+overestimate the signal that reaches the next exchange.
+
+We remove the entire response of this kind before taking an
+arc limit. The construction uses a second, auxiliary evolution
+starting at the current time, restricted to the axes outside
+the turning plane. This block has just one missing value $a$,
+smaller than every active value. Its slowest odd velocity is
+the one in the $b$ column. We use its asymptotic amplitude as
+a coordinate, with the time-dependent linear rate included
+in the normalization.
+
+\begin{lemma}[A coordinate for the fixed block]\label{lem:int-fixed}
+Keep the fixed axes $a,b$ and all $r>d_4$. Denote their
+state by $Z$, consisting of the mixed rows $(p_i,u_i)$ for
+$i=b,r$, the restriction of the active error $P$, and
+$k=K_{11}$. The small block is the scalar $-\e^k/t$.
+On a late box with $k$ in a fixed compact interval there
+is a uniformly analytic coordinate $\widehat U=\Psi(u,Z)$
+replacing $U=u_b$. It has the same signs as $U$, respects
+direct sums, and is tangent to $U$ at zero mixed entries and
+zero active error. Under the exact fixed-block evolution,
+\begin{equation}\label{eq:int-fixed}
+          \widehat U'=-q_b(u,k)\widehat U,\qquad
+          q_b(u,k)=\nu+O(1/L).
+\end{equation}
+Here $-q_b$ is the exact linear coefficient of $u_b$ at
+zero mixed entries and zero active error. The derivatives
+of $\Psi$ in $P,k$ are $O(1/L)$, also after any fixed
+number of state differentiations on a smaller box.
+\end{lemma}
+
+\begin{proof}
+Write $\xi=(p_i)$, $\omega=(u_i)$, $m=(\xi,\omega)$ and
+$P_o=\skw P$ within this proof. The mixed equations on
+the fixed block have the form
+\[
+ m'=D(u,k)m+F(u,k,m,P),\qquad
+ P'=-L\K_B P+G(u,k,m,P).
+\]
+Here $B$ denotes the active matrix. The diagonal $D$ has
+entries $-i(i-a)/2$ and $-i(i+a)/2$ up to $O(1/L)$
+by \eqref{eq:ray-logmean}. The exact diagonal follows
+from independent reflections and transposition. On a
+small box, uniformly in the initial time $u_0$,
+\begin{align*}
+ |F|&\le C(|m|+|P|)|m|, & |G|&\le C|m|^2,\\
+ |F_\omega|&\le C\big((|m|+|P|)|\omega|+|m||P_o|\big),&
+ |\skw G|&\le C|m|(|\omega|+|m||P_o|).
+\end{align*}
+In fact the mixed equations vanish at $m=0$ and the
+derivative of the active compression and the diagonal
+frame velocities are quadratic in the mixed variables;
+use \eqref{eq:transport-fast} and take odd parts. The
+restriction to these axes uses the same exponential frame
+as the full chart with the two turning axes decoupled.
+
+These estimates hold on a uniform complex neighborhood.
+To see that the scalar stays in range, set $Y=\e^{-k}$.
+The scalar equation preceding \eqref{eq:switch-budget}
+gives in $\log t$ time
+\[
+              \frac{\dd Y}{\dd\log t}=-Y+a+O(|m|+1/t).
+\]
+Choose a compact positive interval with $a$ and the initial
+range in its interior, and a small complex tube about it.
+The scalar variation formula keeps $Y$ there as long as
+$m,P$ remain small. The real part of the active damping is
+uniformly positive by continuity, in the complex Euclidean
+norm. With $s=u-u_0\ge0$, integration of the first two
+equations gives, for some $\delta,\delta_0>0$,
+\[
+ |m|\le C\epsilon\e^{-2\delta s},\qquad
+ |P|\le C\epsilon\e^{-\delta_0 L(u_0)s}
+              +C\epsilon^2 L(u_0)^{-1}\e^{-2\delta s}
+\]
+for initial norms at most $\epsilon$. Indeed first use
+strict negativity of the mixed rates while the state is
+small and then convolve $|m|^2$ with the fast kernel.
+This closes the box.
+
+Multiply $\omega,P_o$ by
+$Q(s)=\exp(\int_{u_0}^{u_0+s}q_b(v,k(v))\,\dd v)$,
+writing the results as $\Omega,E$. The shifted odd diagonal
+is zero in the $b$ row and strictly negative in the others
+(in real part). Moreover $\K_B$ preserves symmetry when
+$B$ is symmetric and $\skw B=P_o+O(|m||\omega|)$.
+Consequently, after absorbing a small multiple of $L|E|$,
+\[
+ \partial_s|E|\le -c_0 L|E|+C (L |P|+1)|m||\Omega|,
+ \qquad
+ |\Omega_b'|,\ \partial_s|\Omega|
+    \ \le C\big((|m|+|P|)|\Omega|+|m||E|\big).
+\]
+For the first inequality expand the skew part of
+$\K_B P$ at $\sym B$: its additional term is bounded
+by $C(|P_o|+|m||\omega|)|P|$. The term from $\skw G$
+contributes $C|m||\Omega|$ after absorption. In particular
+the following majorant suffices, with a smaller $\delta$:
+\[
+ |E(s)|\le C\e^{-c_0 L(u_0)s}|E(0)|
+       +C\epsilon\e^{-\delta s}\sup_{v\le s}|\Omega(v)|.
+\]
+This follows by integrating the fast kernel against
+$L\,\dd s$. Substitution and Gronwall give bounded
+$\Omega$ and integrable $\Omega_b'$ uniformly.
+Define
+\begin{equation}\label{eq:int-projection}
+            \Psi(u_0,Z_0)=\lim_{s\to\infty}\Omega_b(s).
+\end{equation}
+Uniform convergence gives holomorphy. Restarting the
+auxiliary flow gives \eqref{eq:int-fixed}, including the
+time derivative by local inversion of its finite-time
+flow. The signs and direct sums follow from the construction.
+At the diagonal state the linearized $b$ equation gives
+the asserted derivative exactly.
+
+We detail the derivative bound because the full fast equation
+will multiply $\partial_P\Psi$ by $L$. Compare with the
+autonomous limiting mixed system obtained by putting $P=0$
+and $1/L=0$ in the mixed velocities, with the same initial
+$m$. Scale its odd row by $\exp(\nu s)$. The limiting
+amplitude depends on $m$ alone. The mixed contraction and
+the above estimate on $P$ give
+\[
+  |m-m_\infty|(s)\le C L(u_0)^{-1}\e^{-\delta s}.
+\]
+Indeed the forcing is bounded by $C|m|(1/L+|P|)$, and
+the initial fast transient has integral $O(1/L(u_0))$.
+In the scaled odd system the difference of the two shifted
+diagonals is $O(1/L)$, zero on $b$; the other limiting
+scaled components decay exponentially by their gap and
+the bound on the nonlinear forcing. In the remaining terms
+the difference, apart from an integrable coefficient times
+$|\Omega-\Omega_\infty|$, is bounded by
+\[
+ C\big(|m-m_\infty|+|m|/L+|P|+|m||E|\big).
+\]
+For this comparison the fast estimate can be sharpened
+directly by convolution to
+\[
+ |E(s)|\le C\e^{-c_1 L(u_0)s}
+                      +C L(u_0)^{-1}\e^{-\delta s}.
+\]
+Indeed its forcing is bounded by
+$C(L|m||P|+|m|)\sup|\Omega|$; the initial fast transient
+in $P$ convolves to another such transient with a smaller
+$c_1$. Thus all the errors have integral $O(1/L(u_0))$.
+Gronwall proves that \eqref{eq:int-projection} differs
+from the limiting amplitude by $O(1/L(u_0))$ uniformly
+on the complex box. Cauchy's estimates give the stated
+derivative bounds. The coordinate and its inverse are
+uniform on a smaller box by the derivative at the diagonal.
+\end{proof}
+
+\paragraph{The corrected equation during the turn.}
+Return to the full chart. Use the fixed-block entries of
+the current state in $\Psi$, leaving all other variables
+unchanged. If $\pi$ extracts those entries, $\mathcal F$ is
+the full field and $\mathcal F_0$ its fixed-block counterpart,
+the exact equation is
+\begin{equation}\label{eq:int-residual}
+ \widehat U'=-q_b\widehat U+
+ D_Z\Psi\,\big(\pi\mathcal F-\mathcal F_0(\pi S)\big).
+\end{equation}
+The residual vanishes whenever the component of $b,a$
+is disjoint from the turning plane. More precisely each
+nonzero support contributing to the residual must connect
+$b$ to $a$ and visit vertex $0$. This follows by the
+direct-sum argument of Lemma~\ref{lem:anchor-loop}: if
+$b,a$ are separated the coordinate and its velocity are
+zero; if their component misses $0$ the two fields agree
+on that component. The change and its inverse respect this
+decomposition. The singleton coefficient $q_b$ involves
+only the fixed scalar and the clock.
+
+Use the angular list in the changed chart as well. Its
+norm is uniformly equivalent to $|\mathcal M|$: in either
+direction a term substituted for the $b,a$ edge has its
+character and uses no off-diagonal shape. Thus we keep
+all angular estimates from the original chart. In addition
+to $\widehat U$ take the minimal odd walks from $b$ to
+$1$ \emph{visiting $0$}, discarding walks containing
+$\widehat U$ or an angular product. Call this new list
+$\mathcal B_*$. With $K_{12}$ occurring one or more times
+in a walk divide that product just once by $L$.
+
+The slow part is exactly
+\begin{equation}\label{eq:int-projected-list}
+       \widehat U,\qquad xV,\quad yV,\qquad
+               V p_rz_r,\quad V u_rv_r\qquad (r>d_4).
+\end{equation}
+Indeed after excluding angular subproducts every segment
+between $0$ and $1$ must be even. In particular a walk
+starting with $p$ cannot reach $0$: the remaining walk
+starts and ends at $1$ with odd parity, and splitting at
+$0$ gives an odd segment. A walk starting with $z$ leaves
+an angular product. Starting with $V$ requires a minimal
+even walk from $0$ to $1$, giving the other entries of
+\eqref{eq:int-projected-list}. In particular $p\,p_r u_r$
+has disappeared.
+
+We give the coefficient checks for this modified list.
+An edge substitution in a walk still visits $0$ because
+it retains the endpoints of the replaced edge. For the
+singleton use \eqref{eq:int-residual} and extract an Euler
+walk on its connected support, retaining even multiplicities
+twice as in Lemma~\ref{lem:anchor-loop}. Minimal walks form
+a finite list: on each side of a specified visit to $0$
+no vertex with its parity can repeat. The single weight
+is valid even on fast walks revisiting the shape edge.
+Indeed every dependence in the residual on $K_{12}$ costs
+$O(1/L)$: for a mixed velocity use \eqref{eq:ray-logmean},
+for a shape velocity use $\partial_k\Psi=O(1/L)$,
+and for an active velocity use $\partial_P\Psi=O(1/L)$
+and the fact that its principal damping is independent of
+$K_{12}$. The same bounds hold in fixed derivatives.
+When differentiating a weighted product its own weight
+already supplies the factor. The divided fast damping
+keeps a fast factor; a discarded fast factor tends to
+zero. At the end splits the principal fast term has no
+off-diagonal shape dependence, so even for bounded
+$K_{12}$ a same-degree leading fast substitution is just
+diagonal damping. This gives the bounded product system
+of \eqref{eq:interaction-lift} with the angular subsystem
+autonomous. For the angular rows one can equally keep
+the original list, using the bounded parity changes when
+extracting an angular product.
+
+On the first arc the homogeneous slow coefficients in
+\eqref{eq:int-projected-list} are the original ones with
+$U$ replaced by $\widehat U$. To check the only new row,
+the derivative in the fast variables times the principal
+fast term retains a vanishing fast factor or a fast input.
+The shape derivative times the scalar velocity vanishes
+in the limit, including after weighting $yV$: the moving
+connection contribution to the diagonal shape requires
+an off-diagonal shape and a fixed-row variation, and
+$D_k\Psi$ itself vanishes at zero mixed entries and zero
+active error. In the mixed variables at $P=0$ the change
+is $U+O(|m|^3)$, by simultaneous reflection of the active
+axes and the exact linearization. Thus its derivative
+correction requires two fixed mixed factors. None of the
+other four types in \eqref{eq:int-projected-list} has two.
+At the middle split the same diagonal rates hold uniformly
+for compact shapes: the mixed linearization has its
+diagonal limit, the frame velocities vanish, and the only
+weighted slow entry $yV$ has zero limiting shape rate.
+A discarded power of $K_{12}$ in a mixed coefficient
+with no shape input costs $O(1/L)$; in the coefficient
+of $yV$ the first correction is linear in $K$.
+
+Finally \eqref{eq:int-out} holds with $\widehat U$ in
+place of $U$. At fixed exit radius, under the second-arc
+signs $\widehat U-U$ has angle character. In fact near
+the middle split the first adapted line can be oriented
+by its $d_4$ component; the first fixed-block variables
+then transform with their own axis signs. They all vanish
+on the outgoing arc except the scalar shape, in the sense
+that the fixed mixed entries and active errors are zero.
+In particular $\widehat U-U$ has zero differential there.
+More explicitly, expand in the fixed mixed and active
+errors: every term has at least two such factors, and
+neither their frame change nor the active error uses the
+small-block shape or angle. The scalar argument of $\Psi$
+can be kept as a bounded parameter. Factoring the second
+signs gives only nonsingleton second products, or a singleton
+times a coefficient tending to zero. A term with a fast
+factor is negligible by the divided damping. By the
+normalized second-arc limit used in \eqref{eq:int-out},
+$(\widehat U-U)_{\rm out}=o(M_{\rm out})$ at each fixed
+radius. This order of limits is important.
+
+\begin{lemma}[Cost of the returning tilt in every dimension]\label{lem:int-odd}
+If $\rho$ is finite, then for some $j\ge0$ and some incoming
+cost $k$ from \eqref{eq:int-projected-list},
+\begin{equation}\label{eq:int-wait}
+  \frac{D_n}{n}\longrightarrow\frac{\rho-\zeta}{\nu},\qquad
+  \zeta=j\sigma+k,\qquad \nu\le\zeta\le\rho .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply the argument to $(\mathcal M,\mathcal B_*)$.
+In this proof write $U$ for the corrected entry of the
+limiting system, whose coefficients coincide with those
+of the physical row on the retained inputs. At the middle
+split the other slow rows of \eqref{eq:int-projected-list}
+all decay strictly faster than $\nu$. Applying
+the stable convolution \eqref{eq:anchor-convolution} on each
+remaining part of the wait and using \eqref{eq:int-out}
+gives \eqref{eq:anchor-dominates}. Thus in the joint
+normalization the angular part tends to zero and the selected
+rate is at most $\rho$. In the order of \eqref{eq:int-projected-list}
+the incoming costs are
+\[
+ \nu,\quad \kappa_V+c(c-a)/2,\quad \kappa_V,\quad
+ \kappa_V+r(2r-a-d_4)/2,\quad
+ \kappa_V+r(2r+a+d_4)/2 .
+\]
+All are at least $\nu$.
+They are simple including shifts outside a countable union
+of proper polynomial zero sets, by comparing the coefficients
+of $r^2,ra,rd_4$ and then of $a,b,c,d_4$. The normalized
+Taylor argument after \eqref{eq:anchor-dominates} selects
+one column.
+
+It remains to show that each column has nonzero coefficient
+in $\lim_{v\to\infty}\e^{\nu v}U(v)$. We give the
+calculation also for use in the common products below.
+The singleton is immediate. The relevant coefficients in the
+$v$ clock are
+\begin{equation}\label{eq:int-U}
+ \begin{aligned}
+ x'&=A((a-A)x+D_\theta y)/2,\qquad y'=0,\\
+ U'&=-\nu U+\tfrac12(a+b-2A)D_\theta xV
+               +Q_f yV,\qquad
+ Q_f=\tfrac12(D_\theta^2-b(C+b)).
+ \end{aligned}
+\end{equation}
+Here the first row is used within the products with $V$,
+whose diagonal velocity is $Q_f V$. The $xV$ coefficient
+is the calculation preceding \eqref{eq:log-xfc}. The
+$yV$ coefficient follows by left multiplication of the
+difference velocity by the off-diagonal shape correction
+in \eqref{eq:ray-logmean}: at $x=0$ the moving row has
+coefficient $Q_f$ and the missing connection vanishes.
+
+For $xV$ there is an order-one pole into $U$ when
+$b(d_4-a)=c(d_4-2c+a)$, with numerator proportional to
+$(a+b-2c)g$. One may take $a<c$ and $d_4$ large so that
+$0<b<c$ and the terminal rate of $xV$ exceeds $\nu$.
+For $yV$ divide $xV,U$ by $yV$, writing the quotients as
+$j_1,k_1$. Then
+\[
+ j_1=\frac{g}{d_4-a}l+O(l^3),\qquad
+ k_1'=\tfrac12[b(C-a)-D_\theta^2]k_1+
+              Q_f+\tfrac12(a+b-2A)D_\theta j_1 .
+\]
+The constant term is $k_1(0)=(d_4+b)/(d_4-a)$. After
+removing the constant diagonal coefficient the forcing
+at order two is
+\[
+              -\frac{g\{b(a+b)+2cg\}}{2(d_4-a)} .
+\]
+It is nonzero at $b(d_4-a)=2cg$, the order-two resonance
+with $U$. Take $0<a<c$ and $d_4$ just above $c$ so that
+$b<c$; again both other terminal rates exceed $\nu$.
+The residues are nonzero homogeneous $U$ solutions.
+Meromorphic continuation gives the two generic assertions.
+
+For $V p_r z_r,V u_r v_r$ there is an order-zero pole
+directly into $U$. Indeed take $(i,j,k,h)=(a,b,r,d_4)$
+in \eqref{eq:fast-cubic}. The respective coefficients are
+$(a-r)(d_4+b)/2$ and $(a+r)(d_4+b)/2$. The resonance
+equations are
+\[
+       r(2r\mp(a+d_4))+b(d_4-a)=0.
+\]
+Here and below the same sign is used throughout each test.
+There is no intermediate contribution at order zero:
+the unweighted mixed field at the split has no quadratic
+term, and $y'$ receives no limiting mixed input. On either
+surface substitute $b=-r(2r\mp(a+d_4))/(d_4-a)$ into the
+five costs above, and interchange $c,d_4$ for the terminal
+costs. No other incoming difference from $U$ is a constant
+integer multiple of $cg/2$, and no terminal difference
+from $U$ is a constant integer multiple of $d_4g/2$.
+For example twice the terminal difference for the selected
+row is $(\pm r-b)g$.
+The numerator is generically nonzero. The residue is
+therefore a nonzero homogeneous $U$ column, as required.
+Other extra indices can be set aside by direct sums.
+
+Thus at a sufficiently late first translate the returning
+column is dominated by $U$. The proof of
+\eqref{eq:anchor-time} applies without a change of exponents:
+\eqref{eq:int-out} and the stable convolution make the
+angular forcing arbitrarily small relative to $\mathcal B_*$
+throughout the wait. The cone about $\widehat U$ persists and the
+logarithmic derivative is $-\nu+O(\epsilon)$. This proves
+\eqref{eq:int-wait}.
+\end{proof}
+
+\subsection{The common products in four directions}
+
+For the second measurement we return to the original
+coordinates throughout. In particular $U$ again denotes
+the physical difference tilt. The projection is used only
+to prove \eqref{eq:int-wait}.
+
+Let $\mathcal A$ be the minimal products for the character of
+$z$, namely $(0,0,\mathbf e_b)$ in \eqref{eq:interaction-charges}.
+One logarithmic weight is needed on products using the angle or
+the shape, even if they contain \emph{both}. More precisely use
+\[
+       f=\log(d_4/a)\,\Phi/L,\qquad J=y\Phi V .
+\]
+In each unweighted product in the original coordinates replace
+$K_{12}$ alone by $y$ and $\Phi$ alone by $f$; if both occur,
+use $K_{12}\Phi/L$. Denote this weighted list by
+$\mathcal A^\flat$. Its norm and the original angle-and-shape
+product norm for this character differ by at most a constant
+times $L$ in either direction.
+
+\begin{lemma}[The four-axis table]\label{lem:int-table}
+The weighted system has the bounds of
+\eqref{eq:interaction-lift} on the first disks and along the
+passage. Its slow columns without indices above four are
+listed below. The second column is $2(k-k_z)$, where $k$ is
+the signed incoming decay rate and $k_z=b(b-d_4)/2$. The
+terminal differences are obtained by interchanging $c,d_4$.
+An entry marked by a star in the first column includes also
+the partner obtained by interchanging $x,W$, $y,f$ and $p,U$;
+for this partner replace $a$ by $-a$ in the second column.
+\begin{equation}\label{eq:int-table}
+\begin{array}{c|l|c}
+ \text{product}& 2(k-k_z)&\text{receiving row, order}\\ \hline
+ z&0&-\\
+ xp\,* & b(d_4-a)+c(c-a)& z,1\\
+ yp\,* & b(d_4-a)& z,2\\
+ wV &2bd_4+c(c+d_4)&z,1\\
+ xwU\,* & b(a+d_4)+c(2c+d_4-a)&z,0\\
+ J &2bd_4&z,2\\
+ xWV&2(bd_4+c^2)&xp,1\\
+ pVU&2b(b+d_4)&xp,1\\
+ yWV\,* &2bd_4+c(c+a)&WU,2\\
+ ywU\,* &b(a+d_4)+c(c+d_4)&wV,2
+\end{array}
+\end{equation}
+For almost every spectrum every one of these fifteen incoming
+columns has nonzero growing coefficient in $z$ at the terminal
+end.
+\end{lemma}
+
+\begin{proof}
+We derive the table before checking the transfers in its
+last column.
+
+\paragraph{Weights and rates.}
+The intervening column must occur an odd number of times.
+With no further axes, three occurrences give $pVU$; one gives
+$z$ or a product using $p,U,V$ completed by the first two
+sign bits. This gives exactly the table. The diagonal rates
+follow by addition using \eqref{eq:interaction-diag}. At the
+entry split $k_x=c(c-a)/2$, $k_W=c(c+a)/2$,
+$k_w=c(c+d_4)/2$, $k_p=\alpha$, $k_U=\nu$,
+$k_V=b(b+d_4)/2$, and the shape and angle have zero rate.
+
+For the bounded coefficients apply the parity factoring of
+Lemma~\ref{lem:interaction-lift} with the two special entries
+$K_{12},\Phi$. In the mixed and divided fast rows any dependence
+on either one has a factor $1/L$ in fixed derivatives. In a
+product row already containing either, its weight supplies
+that factor, including when differentiating the special
+entry itself. Thus extracting a minimal subproduct never
+requires two factors of $1/L$. Discarded charged entries
+give coefficients tending to zero on the first arc, where
+the unscaled $K$ tends to $\diag(-\log a,-\log d_4)$ by the
+argument of Lemma~\ref{lem:log-rows}. The degree rule is
+unchanged. For fast rows the principal damping retains a
+fast factor, acts diagonally on the arc and does not involve
+the shape or angle. This proves the claimed bounds, including
+bounded holomorphic coefficients on smaller disks.
+The degree-preserving slow substitutions outside diagonal
+terms are $y\to x$, $f\to W$ in the sense of inputs feeding
+outputs, and the substitutions into $J$ from differentiating
+the shape or angle. In fact with $\Delta=\log(d_4/a)$ the
+common missing-frame connection has entry
+$\Gamma_{12}=x\theta'$ to first order. Thus the relevant
+terms of $K_{12}'$ and $\Phi'$ are $\Delta x\theta'$ and
+$W\theta'$, respectively. They contribute
+$\theta'(xfV+yWV)$ to $J'$. In particular there is no substitution
+carrying $wV$ into $xWV$ or $ywU$ into $xWV$.
+
+\paragraph{Testing a coefficient.}
+For each row in the table set its incoming rate minus the
+receiving rate equal to the displayed order times $\lambda_1$.
+A nonzero numerator in the Frobenius recursion then gives
+a pole whose residue is the receiving column. We verify both
+the numerators and the nonvanishing of the receiving
+coefficient on the resonance surface. As in
+Lemma~\ref{lem:log-poles}, divide the system by the
+homogeneous $z$ solution and use the analytic terminal adjoint
+row. Its exceptional divisors are terminal rate differences
+from $z$ in units of $d_4g/2$ equal to nonpositive integers,
+excluding $z$ itself. This defines the coefficient
+meromorphically for $0<c<d_4$ and real $a,b$ by continuation.
+The continued formulas needed below use only the displayed
+polynomial velocities divided by $gA/2$. In particular no
+logarithm of a negative test parameter is used; for the
+physical calculation $\log(d_4/a)$ is incorporated into $f$.
+The singleton $z$ has coefficient one.
+
+\paragraph{First-order inputs and the mixed cubic.}
+For $xp,yp$ use \eqref{eq:interaction-z}:
+\[
+    z'\big|_{xp,yp}=\tfrac12(a-b)(D_\theta x+b y)p .
+\]
+The two numerators, before division by the clock speed,
+are $(a-b)g/2$ and $-bg(b-a)/(2(d_4-a))$ respectively,
+the latter by Section~\ref{sec:two-clocks}. For $WU,fU$
+replace $a$ by $-a$. More explicitly,
+\[
+   z'\big|_{WU,fU}=-\tfrac12(a+b)(D_\theta W+b f)U,
+   \qquad W'\big|_f=A D_\theta f/2 .
+\]
+The first coefficient follows from \eqref{eq:interaction-w}
+or by reflecting the first missing coordinate on the right
+as in Lemma~\ref{lem:log-rows}. In the latter calculation
+only the bilinear coefficients are used: at zero common
+tilts the midpoint common velocity from two differences
+has to include the change of the active frame. We give
+an independent verification of the resonance numerators
+below. The logarithmic coefficients follow from the
+opposite off-diagonal corrections $\pm f$ on the two sides.
+
+The order-zero inputs $xwU,Wwp$ use \eqref{eq:fast-cubic}
+with output $(d_4,b)$, inner active index $c$ and inner
+missing index $a$. The coefficients are
+$-(d_4+c)(a+b)/2$ and $(d_4+c)(a-b)/2$ respectively.
+They are generically nonzero on the respective surfaces.
+There is no intermediate quadratic term at order zero.
+
+For $wV$, $xWV$ and $pVU$ use the same cubic rule, this
+time with one factor of the turning coordinate. At resonance
+the respective coefficients in the indicated receiving rows
+are
+\[
+       -d_4(d_4+b),\qquad -(a+c)(d_4+b)/2,\qquad
+                                 (a+b)g/2 .
+\]
+Indeed the substitutions are $z\gets\theta wV$,
+$p\gets\theta WV$ and $x\gets\theta UV$. Equality of the
+product rates after subtracting the common factor is just
+the cubic resonance, so the coefficients are unchanged by
+the near-identity change from graphs. For $WU\to z$ the
+same rule gives $-(d_4-c)(a+b)/2$ at resonance.
+For the two second-order logarithmic tests involving the
+fixed row, one may use the reflected graph chart throughout:
+it interchanges the first-row common and difference variables,
+fixes the turning plane and replaces $a$ by $-a$.
+As the first limiting arc is unchanged, so are the clock,
+the input linear coordinates up to that interchange, and
+the homogeneous output coordinate $z$. The off-diagonal
+logarithmic input changes from $y$ to $f$, as in
+Lemma~\ref{lem:log-rows}. For these tests only its constant
+and single-extra-column terms are needed. A change of chart
+cannot alter the connection coefficient: the induced map
+on mixed products is triangular by degree with the specified
+linear terms and is regular at both ends. At entry the
+prescribed series is unique off the resonance sets, and
+at exit the growing direction is the same. Equivalently
+one can use the reflected chart just on the three rows
+$fU,WU,z$, on which the quotients obey the equations for
+$yp,xp,z$ with $a$ replaced by $-a$.
+
+\paragraph{The two logarithmic substitutions in the last rows.}
+In $yWV\to WU$ keep $W$ and replace $U$ by the terms of
+\eqref{eq:int-U}. The numerator is the order-two numerator
+in the proof of Lemma~\ref{lem:int-odd}. In $ywU\to wV$
+keep $w$. The terms needed in $V'$ are
+\[
+               V'\big|_{xU,yU}
+                  =\tfrac12(a+b)(D_\theta x-b y)U .
+\]
+Indeed the missing connection now adds $A D_\theta/2$
+instead of subtracting it in \eqref{eq:int-U}. Divide
+$xU,V$ by $yU$ in these substitutions. For the second
+quotient $k_2$ one obtains
+\[
+  k_2'=\tfrac12[D_\theta^2+b(a-C)]k_2+
+                       \tfrac12(a+b)(D_\theta j_1-b).
+\]
+Here $j_1$ is as in the proof of Lemma~\ref{lem:int-odd}.
+The constant is $(a+b)/(a-d_4)$ and the order-two
+numerator is $(a+b)bg/(2(a-d_4))$. These two tests use
+$b(d_4-a)=2cg$ and $b(a-d_4)=2cg$, respectively.
+The partners use $-a$ in the same formulas. No other path
+enters these receiving rows at the indicated order:
+a degree-three receiving substitution must retain its
+common factor, and $J$ can feed $wV$ but receives neither
+$ywU$ nor $fwp$.
+
+\paragraph{The product with both logarithmic variables.}
+There is a distinct correction for $J$. To first order in
+$K_{12}\Phi$ the moving diagonal of the two small logarithms
+divided by $L$ changes by $\pm2y\Phi$, by conjugation by
+$\exp(\pm\Phi J_2)$. In the column starting at $J$ the
+additional rows needed are $wV$ and $z$. With
+$P_f=(D_\theta^2+b(C-b))/2$ their equations are
+\[
+ \begin{aligned}
+ J'&=Q_f J,\\
+ (wV)'&=(Q_f-A(c+d_4)/2)wV+A D_\theta J,\\
+ z'&=P_f z-(c+d_4)D_\theta wV+2Q_f J .
+ \end{aligned}
+\]
+Indeed the opposite diagonal corrections multiply the common
+velocity $A D_\theta/2$ in the turning column and the
+difference velocity $Q_f V$ in the intervening column.
+For the unweighted bilinear coefficient, work on the three
+axes $c,d_4,b$ with missing unit vector $n$ and turning
+active vector $k$. The two missing vectors to first order
+are $n_\pm=n\mp(wk+Ve_b)$, with the normalization correction
+$-(w^2+V^2)n/2$. Their limiting velocities are
+\[
+  -\tfrac12(I-n_\pm n_\pm^\top)
+                   D(I-n_\mp n_\mp^\top)D n_\pm .
+\]
+This follows by taking orthogonal complements in the
+velocities preceding \eqref{eq:fast-graph}. The mixed
+coefficient in the mean $e_b$ velocity comes from
+$n_\pm^\top D^2n_\pm$, with linear term
+$\mp2(c+d_4)D_\theta w$; the normalizing scalar
+$n_\mp^\top D n_\pm$ has no linear term. The common missing
+vector has $e_b$ coordinate $-z$ to first order, giving
+the asserted sign.
+
+The quotients $j_2=wV/J$ and $k_3=z/J$ consequently satisfy
+\[
+ j_2=\frac{g}{d_4}l+O(l^3),\qquad
+ k_3'=b C k_3+2Q_f-(c+d_4)D_\theta j_2 .
+\]
+With $k_3(0)=(d_4+b)/d_4$ the numerator at order two is
+$-g(b^2+cg)/d_4$, nonzero at $bd_4=cg$.
+In particular dropping the diagonal correction because
+both special variables are small would lose this column.
+
+\paragraph{Isolation of the poles.}
+We give details to distinguish a pole in a formal series
+from a nonzero connection coefficient. Write $D_i$ for the
+middle column of \eqref{eq:int-table} and $\bar D_i$ for
+its terminal counterpart. For an arrow $i\to j$ of order
+$n$ set $D_i-D_j=ncg$. An additional incoming resonance
+would require $(D_i-D_k)/(cg)$ a nonnegative integer for
+$k\ne i,j$; a terminal pole would require
+$\bar D_k/(d_4g)$ a nonpositive integer for $k\ne z$.
+These tests concern meromorphic nonidentity, so only
+\emph{constant} integer ratios on the test surface matter.
+For reproducibility, put $c=1$ by homogeneity. Substitution
+in the two columns gives the following list, with partners
+again obtained by $a\mapsto-a$:
+\[
+\begin{array}{c|c|c}
+ i&\text{substitution}&\text{additional incoming }(k,\text{order})\\ \hline
+ xp&a=(bd_4-d_4+2)/(b+1)&-\\
+ yp,\ yWV&a=(bd_4-2d_4+2)/b&-\\
+ wV&b=-1/d_4&(xWV,1)\\
+ xwU&a=(-bd_4-d_4-2)/(b-1)&-\\
+ J&b=1-1/d_4&-\\
+ xWV&a=(-bd_4+d_4-2)/(b+1)&-\\
+ pVU&a=(-2b^2-bd_4+d_4)/(b+1)&-\\
+ ywU&a=(bd_4+2d_4-2)/b&(xWV,3)
+\end{array}
+\]
+There are no constant terminal obstructions. These checks
+are just polynomial comparisons: for each row substitute
+in the two ratios, clear denominators and compare coefficients
+of the two free variables. For $wV$ the extra row is of
+higher degree. For $ywU$ the only other degree-three
+substitution reachable is $xwU$; neither feeds $xWV$.
+The partner gives the same exclusion. All numerators above
+are nonzero generically on the indicated surfaces.
+
+For a nonsingleton receiving row, its coefficient must still
+be tested on that particular surface. The following choices
+on the surface give a simple pole of the receiving
+coefficient into $z$, with $c=1$:
+\[
+ \begin{array}{c|c|cc}
+ i& j & a & d_4\\ \hline
+ xWV&xp&0&2/(1-b)\\
+ pVU&xp&1-b&(1+b^2)/(1-b)\\
+ yWV&WU&1/(b^2-b-1)&(-2b-1)/(b^2-b-1)\\
+ ywU&wV&-(3b+2)/b^2&-1/b
+ \end{array}
+\]
+Take $0<b<1$ in the first three rows and $-1<b<0$
+in the last, omitting isolated coincidences. Indeed on
+substitution in $D_j-g$ the zero in $d_4$ is simple, the
+first-order numerator for $j$ is nonzero generically, and
+$\bar D_j/(d_4g)$ is not a constant nonpositive integer.
+Only $z$ is downstream of $j$. For $wV$ the last terminal
+ratio is positive for $-1<b<0$. These intersections test
+the receiving coefficient alone. Its nonidentity allows
+the original residue calculation away from the intersection.
+This proves the lemma.
+\end{proof}
+
+\subsection{Which further axes matter below the cutoff?}
+
+The least expensive pair of entries in a column $r>d_4$
+is $E_r=p_r z_r$, of cost $r(2r-a-d_4)/2$. This can be
+considerably less than $r^2$. The next pair is
+$T_r=u_r z_r$, of cost $r(2r+a-d_4)/2$. We also need the
+two odd loops $F_r^a=p_r u_r$ and $F_r^0=z_r v_r$, both
+of cost $r^2$. The superscript $0$ denotes the turning plane.
+
+\begin{lemma}[Transfers involving a further axis]\label{lem:int-extra}
+Among the slow products of $\mathcal A^\flat$ involving
+an axis above four, the only possible incoming columns
+of cost below $H$ are
+\[
+ \begin{gathered}
+  p E_r,\quad U T_r,\quad (x,y)V T_r,\quad
+      (W,f)V E_r,\quad wp T_r,\quad wU E_r,\\
+      (x,y)U F_r^i,\quad (W,f)p F_r^i\qquad(i=a,0).
+ \end{gathered}
+\]
+Parentheses denote two choices. At almost every spectrum
+each of these sixteen columns per axis has nonzero growing
+coefficient in $z$.
+\end{lemma}
+
+\begin{proof}
+Each further axis occurs twice, since four occurrences
+are neutral. The pair has one of the three nonzero
+two-bit characters: the two in \eqref{eq:interaction-list}
+and the angle character.
+Two equal characters cancel, and all three together
+cancel. There must be exactly one $b$ entry: $z$ is a
+singleton and $pUV$ is already a full product.
+With two further axes one needs either $V$ and two pairs
+of combined cost at least $\beta_5(2\beta_5-d_4)>\beta_5^2$,
+or a loop and another pair. In the latter case the partner
+of $p$ costs at least $r(2r+a-d_4)/2>\kappa_V-\alpha$,
+and that of $U$ at least $r(2r-a-d_4)/2>\kappa_V-\nu$.
+This excludes both cases. With one further axis complete
+the two bits by the $b$ entry and, if necessary, one
+triple entry. The more expensive partners $u_r v_r,p_r v_r$
+cost $r^2+r(d_4\pm a)/2$ respectively and already give
+at least $H$ with $p,U$ respectively. Interchanging $p,U$
+in this last pairing requires $w$, of cost greater than
+$\kappa_V$. Finally $VF_r^i$ costs $r^2+\kappa_V$.
+This leaves exactly the stated possibilities.
+
+For clarity, the first eight rows do not form a closed list by
+themselves. For an incoming column with a given $r$, keep
+the four-axis table and also all six cubic products
+\[
+       p E_r,\quad U T_r,\quad p\,u_r v_r,\quad
+       U p_r v_r,\quad V p_r u_r,\quad V z_r v_r .
+\]
+Add the six quartics in the first line. This subspace is
+invariant in the limiting column equation. Indeed an
+additional index cannot be created from a direct sum;
+in degree four only $y\to x$ and $f\to W$ can occur on
+these columns. In particular the last two cubics, of
+equal cost, may be forced but neither is selected below
+$H$. This distinction avoids a simplicity assumption on
+the full array. Adding the eight loop quartics in the
+second line again gives an invariant subspace for the same
+reason.
+
+The following table gives the first eight order-zero tests. The
+last column is twice the incoming minus receiving cost,
+where
+\[
+     D_- =r(2r-a-d_4),\quad D_+=r(2r+a-d_4),\qquad
+     B_\pm=b(d_4\pm a).
+\]
+Use the same choice of factor on the two sides of an arrow.
+\[
+\begin{array}{c|c|c|c}
+ \text{input}&\text{receiver}&
+   2\,\text{coefficient at resonance}&2\,\text{gap}\\ \hline
+ pE_r &z &(d_4-r)(a-b)&D_-+B_-\\
+ UT_r &z &-(d_4-r)(a+b)&D_++B_+\\
+ (x,y)V T_r &(x,y)p &-(a+r)(d_4+b)&D_++B_+\\
+ (W,f)V E_r &(W,f)U &(a-r)(d_4+b)&D_-+B_-\\
+ wpT_r &wV &-(d_4-r)(a-b)&D_+-B_+\\
+ wU E_r &wV &(d_4-r)(a+b)&D_--B_-
+\end{array}
+\]
+To obtain the coefficients use \eqref{eq:fast-cubic}
+with $(i,j,k,h)=(d_4,b,r,a)$ except in the middle two
+rows, where the indices are $(a,b,r,d_4)$. In each
+quartic the factor in common is retained. The field has
+no quadratic term in ordinary mixed entries at the split.
+For a logarithmic input there is also a possible quadratic
+substitution using up that input. It cannot reach the
+indicated receiver at order zero: the receiver still
+requires the same logarithmic factor and neither weighted
+special derivative creates one from ordinary entries.
+Thus no intermediate substitution changes these numerators.
+
+Here are the isolation checks. Solve the equation in the
+last column for $b$: a gap $D_\epsilon+\delta B_\epsilon$
+gives $b=-\delta D_\epsilon/(d_4+\epsilon a)$, with
+$\epsilon,\delta\in\{-1,1\}$. Compare the incoming gaps from the receiver
+in units of $cg/2$, and the terminal gaps from $z$ in
+units of $d_4g/2$. For the twelve additional rows use, in
+the order of the six cubics above, the costs
+\[
+ \alpha+D_-/2,\quad \nu+D_+/2,\quad
+ \alpha+r(2r+a+d_4)/2,\quad \nu+r(2r-a+d_4)/2,\quad
+ \kappa_V+r^2,\quad\kappa_V+r^2 ,
+\]
+and add the individual costs of the four factors for
+each quartic. As before interchange $c,d_4$ at exit.
+After substitution no terminal ratio is a constant
+nonpositive integer. The only other incoming resonance for
+the chosen exponent is $xWV$ at order one in the last
+two tests. It is unreachable: a degree-four to degree-three
+substitution must retain two factors, and $wpT_r,wU E_r$
+share none with $xWV$. In the unweighted system there is
+no same-degree change of a mixed factor. These checks use
+only comparison of coefficients in the free $a,c,d_4,r$.
+
+Finally each test surface projects onto an open set of
+$a,b,c,d_4$: the prescribed $b$ is a nonconstant quadratic
+in $r$. Thus the receiving coefficient, which is independent
+of $r$, is generically nonzero there by
+Lemma~\ref{lem:int-table} and its meromorphic continuation.
+The displayed numerators do not vanish identically either.
+The residue test proves the first eight assertions.
+
+\paragraph{The two loops of equal cost.}
+They reach the four-axis table through different rows.
+Here the last column gives the coefficient in the receiving
+equation at the indicated order in $l$, before division by
+the clock speed.
+\[
+\begin{array}{c|c|c|c|c}
+ \text{input}&\text{receiver}&\text{order}&\text{test}&
+      \text{coefficient}\\ \hline
+ (x,y)U F_r^a &(x,y)p &0&r^2=-ab&-a(a+b)\\
+ (W,f)p F_r^a &(W,f)U &0&r^2=ab&-a(a-b)\\
+ (x,y)U F_r^0 &(x,y)wU &1&r^2=cd_4&-d_4 g\\
+ (W,f)p F_r^0 &(W,f)wp &1&r^2=cd_4&-d_4 g
+\end{array}
+\]
+The first two substitutions keep the first factor and
+use $i=h=a,j=b,k=r$ in \eqref{eq:fast-cubic}. Although the
+first test is outside the physical chamber, one can take
+$b=-r^2/a$; only polynomial mixed coefficients are
+continued. The remaining substitutions keep the first
+two factors. The $w$ row receives $-C D_\theta F_r^0$
+by the calculation before \eqref{eq:interaction-y}, and
+$cd_4-c(c+d_4)/2=\lambda_1$. These are the full
+numerators. At order zero an ordinary quadratic substitution
+is absent. Consuming a special factor cannot supply a
+receiver that still requires it. For the order-one tests
+the only way to reach the receiver by one degree drop
+is to replace $F_r^0$ by $w$. The same-degree change
+$y\to x$ or $f\to W$ cannot change the loop or restore
+a consumed special factor.
+
+For the isolation check add the four costs
+$r^2+\nu+k_x,r^2+\nu,r^2+\alpha+k_W,r^2+\alpha$
+to the preceding list, each twice. Set $c=1$ and substitute
+$b=-r^2/a$, $b=r^2/a$ or $d_4=r^2$, respectively.
+Comparing coefficients of the free variables as above,
+the only additional incoming equality is the other copy
+of the input at order zero. The two copies have independent
+initial coordinates and no substitution between them. There
+is no constant terminal obstruction. Each test projects
+onto an open set of the four original parameters and all
+the receivers have nonzero coefficient generically by
+Lemma~\ref{lem:int-table}. This proves the eight remaining
+assertions.
+\end{proof}
+
+\subsection{The complete list of common inputs}
+\label{sec:int-full-list}
+
+To decide whether the cutoff reflects a genuine zero
+coefficient, we compute the remaining columns, including
+those involving two additional axes. There is just one
+type of zero. It has a simple interpretation: its signs
+are correct but its factors lie in separate blocks.
+
+\begin{lemma}[The nontransmitting column]\label{lem:int-silent}
+For almost every spectrum, among the slow incoming columns
+of $\mathcal A^\flat$ the only ones with zero outgoing
+coefficient in $z$ are
+\begin{equation}\label{eq:int-silent}
+                    V F_r^a=V p_r u_r,\qquad r>d_4 .
+\end{equation}
+At coincident incoming rates we specify a column by setting
+the free coefficient in the other slot to zero. The choice
+between the columns for an actual solution is addressed below.
+\end{lemma}
+
+\begin{proof}
+We continue the tests of Lemma~\ref{lem:int-extra}.
+Use a signed column convention: a tilde on $E_r,T_r$
+means $\widetilde E_r=u_r v_r,\ \widetilde T_r=p_r v_r$.
+For the cubic rule interchanging $p_r,u_r$ and $z_r,v_r$
+amounts to replacing $r$ by $-r$. Here is a justification
+when the active index is also the output of the substitution.
+In \eqref{eq:fast-graph} reflect the corresponding active
+axis on the right, and choose the right graph basis with
+the reflected sign. This negates the right graph column
+and the corresponding diagonal target entry. Taking half
+sums and differences gives exactly the interchange.
+Thus the signed rule holds at a cubic resonance also in
+the adapted coordinates by Lemma~\ref{lem:fast-cubic}.
+We will only use this rule for the cubic numerator, the
+other factors being unchanged, and for the diagonal costs.
+There is no continuation of a matrix logarithm across zero.
+
+\paragraph{One further axis.}
+The missing partners of the first eight tests of
+Lemma~\ref{lem:int-extra} are obtained by putting tildes on
+$E_r,T_r$ throughout that table. They pass the same tests
+with $r$ replaced by $-r$: in each case the receiver has
+no $r$ index. This leaves $V F_r^a,V F_r^0$ of the same
+entry cost $\kappa_V+r^2$. The second feeds $wV$ at order
+one with coefficient $-d_4 g$ at $r^2=cd_4$, exactly
+as in the last two loop tests. At this surface the extra
+incoming coincidences are the other copy at order zero
+and $xWV$ at order two. Neither is reached: there is no
+same-degree substitution between ordinary mixed entries,
+and $wV$ cannot increase degree. The receiver has nonzero
+coefficient generically and the same terminal check applies.
+
+For $V F_r^a$ the two edges between $1,r$ do not touch
+the edge $0,b$. On this support the equations split as
+a direct sum. The only possible lower row sharing a
+factor is $wV$, and $w$ receives zero from $p_r u_r$.
+The singleton $z$ cannot depend on the block $1,r$.
+Thus the column consists of its own diagonal solution
+alone, with zero outgoing coefficient. This proves both
+assertions for one further axis.
+
+\paragraph{Two further axes.}
+Write $r,s$ for distinct extra values. By the bit rule,
+up to the independent tilde choices and permutation of
+$r,s$, the only possibilities are
+\[
+           p T_r F_s^i,\qquad U E_r F_s^i,\qquad
+           V E_r T_s,\qquad i=a,0 .
+\]
+Indeed the two pairs must be of different types. Together
+with the $b$ entry their two-bit sum must already vanish:
+a third type among the triple entries would give a neutral
+subproduct, and repeating one of the first two would do
+the same. In the first four tests of the following table
+we allow signed $r$. In the last test both $r,s$ can
+be signed. A negative signed variable interchanges the
+two products of that type, including in the receiver.
+Each arrow has order zero.
+\[
+\begin{array}{c|c|c|c}
+ \text{input}&\text{receiver}&\text{test}&\text{coefficient}\\ \hline
+ pT_r F_s^a &pE_r &s^2=-ar &-a(a+r)\\
+ pT_r F_s^0 &p\widetilde E_r &s^2=d_4 r &-d_4(d_4-r)\\
+ UE_r F_s^a &UT_r &s^2=ar &-a(a-r)\\
+ UE_r F_s^0 &U\widetilde T_r &s^2=d_4 r &-d_4(d_4-r)\\
+ VE_r T_s &V F_r^0 &s(2s+a-d_4)=r(a+d_4)
+                         &-(d_4-s)(a-r)/2
+\end{array}
+\]
+The first four substitutions are \eqref{eq:fast-quartic}
+with the unchanged $p$ or $U$. In the last one keep
+$V z_r$ and use the term $p_r u_s z_s$ in $v_r'$, namely
+$(i,j,k,h)=(d_4,r,s,a)$ in \eqref{eq:fast-cubic}.
+It is the only substitution into that receiver since
+the input does not contain $v_r$. At the same rate there
+can also be a residue in $V F_r^a$; we have just shown
+that its outgoing coefficient vanishes. It cannot cancel
+the signal through $V F_r^0$. Ordinary mixed entries have
+no quadratic substitution at the split, so no intermediate
+term affects any displayed coefficient.
+
+We detail the isolation check, which now involves just
+quadratic polynomials. Set $c=1$ and denote by $k$ the
+unshifted input cost. For the other rows use the four-axis
+table, the single-axis costs of Lemma~\ref{lem:int-extra}
+and their signed versions, and the sums
+\[
+ \alpha+k_{T_r}+s^2,\qquad \nu+k_{E_r}+s^2,\qquad
+ \kappa_V+k_{E_r}+k_{T_s}
+\]
+and their permutations and signed versions. Here
+$k_{E_r}=r(2r-a-d_4)/2$, $k_{T_r}=r(2r+a-d_4)/2$.
+There are $15+2\cdot26+24=91$ slots; axes other than
+$r,s$ are absent by direct sums. The following are the
+additional constant nonnegative integer values of
+$2(k-k_{\rm other})/(d_4-1)$, excluding the chosen
+input and receiver:
+\[
+\begin{array}{c|l|l}
+ \text{input}&\text{substitution}&\text{extra slots, order}\\ \hline
+ pT_r F_s^a &a=-s^2/r &pT_r F_s^0,\ 0\\
+ pT_r F_s^0 &d_4=s^2/r &pT_r F_s^a,\ 0\\
+ UE_r F_s^a &a=s^2/r &UE_r F_s^0,\ 0\\
+ UE_r F_s^0 &d_4=s^2/r &UE_r F_s^a,\ 0\\
+ VE_r T_s &r=s(2s+a-d_4)/(a+d_4)&V F_r^a,\ 0
+\end{array}
+\]
+For example, in the last row $k=\kappa_V+r^2$,
+so the $b$ coefficients first restrict a coincidence to
+rows with a $V$ cost, and comparison in $s$ gives only
+the two copies of that loop besides the input. In the
+first four rows the partner at equal cost is independent
+at degree five. Substitution in the same list with
+$c,d_4$ interchanged before specialization gives no constant
+nonpositive integer terminal ratio $2(\bar k_{\rm other}-
+\bar k_z)/(d_4g)$ apart from $z$ itself. These polynomial
+checks are unchanged under the signed substitutions.
+
+In each case the test surface projects onto an open set
+of the parameters of the receiver: one is free to vary
+$s$ to enforce the equation, away from a multiple root.
+The coefficients are tested by meromorphic continuation
+as in Lemma~\ref{lem:int-table}; the signed parameters need
+not be ordered on a test surface. The receiving coefficients
+are generically nonzero by the single-axis tests, and the
+numerators in the table are not identically zero. This
+proves the lemma.
+\end{proof}
+
+\subsection{Separating two equal Taylor rates}
+
+There is one permanent coincidence in the table. The entry
+cost of $wV$ exceeds that of $xWV$ by exactly $\lambda_1$.
+Thus order $j$ of $wV$ and order $j+m$ of $xWV$ have
+the same shifted exponent. Even two nonzero connection
+coefficients would not exclude cancellation by a linear
+combination. Here the first small-side logarithms distinguish
+the two inputs.
+
+\begin{lemma}[Separation on the slower clock]\label{lem:int-tie}
+In the weighted Taylor array of Lemma~\ref{lem:two-jets}
+for $\mathcal A^\flat$, suppose the selected rate is finite.
+For almost every spectrum every nonzero normalized limit
+is generated by a single incoming column, except for
+a possible combination of $V F_r^a,V F_r^0$ at the same
+order for the same $r$.
+\end{lemma}
+\begin{proof}
+Among all rows the only distinct costs with difference
+a rational multiple of $cg/2$ are the two just identified.
+Indeed compare coefficients of $r^2,ra,rd_4$ for each
+further axis in the lists of Lemma~\ref{lem:int-silent},
+then of $a,b,c,d_4$ in the remaining expressions.
+For the repeated costs the incoming rows have the form
+$B F_r^a,B F_r^0$ with $B=(x,y)U$, $(W,f)p$,
+$pT_s$, $U E_s$ (including tildes on the pairs), or $V$. The
+eigenspace is semisimple: no same-degree substitution
+changes the loop. Moreover the product of the two rows is
+$B^2 (u_r z_r)(p_r v_r)$. Both $U u_r z_r,U p_r v_r$
+are entries of the common list, as are $p p_r z_r,p u_r v_r$.
+Thus, after dividing by the squared common normalization,
+the product tends to zero locally uniformly: the remaining
+factor is $x^2,y^2,W^2,f^2$ or the square of a vanishing
+pair on axis $s$. This argument applies to all choices
+except $B=V$: in that case we keep both columns.
+Otherwise at most one normalized analytic input survives,
+since a product of two nonzero analytic functions cannot
+vanish identically. It remains to consider the shifted
+tie, retaining the array at least through $j+m$.
+
+We justify the coefficient precision needed at this tie.
+On the reference path all mixed entries are exponentially
+small in $u$: their equations are homogeneous in the mixed
+entries, with limiting diagonal having no zero eigenvalue.
+Indeed on a late tail integrate the contracting coordinates
+forwards and the expanding ones backwards; the perturbation
+has arbitrarily small norm on bounded functions and also
+with a sufficiently small exponential weight. Uniqueness
+in the first space gives decay in the second.
+The active error then decays exponentially by
+\eqref{eq:transport-fast}, since its forcing vanishes at
+the exact split. The angle has \eqref{eq:switch-decay}.
+Even the shape error is $O(t^{-\delta})$ for some $\delta>0$.
+In fact in $\log t$ time the rescaled small block $Y=tS_t$
+satisfies
+\[
+  \frac{\dd Y}{\dd\log t}=Y+\K_Y(D_c)+O(t^{-1}),
+              \qquad D_c=\diag(a,d_4).
+\]
+The movement of the chart contributes exponentially small
+errors times at most powers of $t$. At $Y_*=-D_c^{-1}$ the
+derivative of this field on symmetric variations $B$ is
+$-\K_{Y_*}(D_c B D_c)$, by differentiating
+$\K_Y(-Y^{-1})=-Y$ on symmetric matrices. This is strictly
+stable entrywise. The skew part is exponentially small by
+the angle bound, so the estimate follows by variation of
+constants and \eqref{eq:profile}.
+
+Consequently, through order $m$ the coefficients of the
+array can be computed to $o(1/L)$ by evaluating at the
+exact split and using just its turning variation at order
+$m$. Indeed scaled state jets of orders $1,\ldots,m-1$
+are exponentially small by \eqref{eq:selection-jet-bound}
+and its proof. At order $m$ the nonturning components are
+$o(1/L)$ after scaling: at the exact diagonal split the
+turning variation is an invariant line by reflection and
+transposition. The errors just estimated force the other
+scaled components by $O(t^{-\delta'})$ for some $\delta'>0$
+in the slow and divided fast rows. Integrating across the
+gaps about $m\sigma$ as in \eqref{eq:selection-jet-bound}
+gives the claim (the kernels also preserve a fixed power
+of $1/L$). The turning coordinate itself is fixed by the
+definition of $r(u)$. In particular, with
+\[
+       B_i=1-\log(ci)/L,\qquad i=a,d_4 ,
+\]
+the selection equation gives
+$-m(\log r)'=\lambda_1 B_{d_4}+o(1/L)$ by
+\eqref{eq:ray-logmean}.
+
+Here is the reduction of the Taylor system at that precision.
+At the exact split the product rows are triangular by
+degree, including the fast rows: all charged entries are
+zero. Along the neutral turning variation the same degree
+rule holds. In particular no coefficient of $wV$ enters
+$xWV$ at the order-$m$ shift, and the reverse shift is
+impossible by Taylor order. At degree two the split
+linearization on $w,V$ is diagonal, as it is on $x,W,V$
+at degree three. A fast entry cannot replace a mixed
+one linearly at the split, since changing the active block
+alone keeps both mixed spaces fixed. In the reverse direction
+the first variation of the active compression in a mixed
+direction vanishes there. Thus the two diagonal rates can
+be calculated from the mixed velocities alone.
+
+For detail, truncate temporarily through order $j+m$ and
+write $S,F$ for its slow and fast arrays. This truncation
+retains a fixed fraction of the full norm on the selected
+spectral space: the later diagonal blocks have no selected
+eigenvalue. In the notation of Lemma~\ref{lem:two-jets} the
+slow matrix is $H_0+H_1/L+o(1/L)$, the fast-to-slow matrix
+is $B_0+o(1)$ and the fast equation is
+\[
+ F'= (C_1+o(1))S-L(D_0+o(1))F .
+\]
+These expansions follow by Taylor expansion of the cross
+multipliers in $1/L$ at the split and its turning variation:
+after extracting the one logarithmic weight we use terms
+through order two. The inverse in \eqref{eq:ray-logmean}
+is analytic there, the intrinsic small-block terms are
+$O(L/t)$ before extraction, and the fast damping has no
+pure slow input. All coefficients at positive shifts below
+$m$ are $o(1/L)$ in the slow and divided fast equations.
+For larger shifts in this truncation the input orders are
+below $j$. Those lower jets are exponentially negligible:
+their autonomous truncation has no selected eigenvalue,
+so by the spectral alternatives in Lemma~\ref{lem:two-jets}
+it is either fast or has strictly faster decay than $S$.
+Accordingly the displayed expansions are understood on the
+given solution, with errors relative to $|S|+|F|$.
+
+Fast convolution gives
+$F=L^{-1}D_0^{-1}C_1S+o(|S|/L)$:
+subtract this approximation, use $|S'|=O(|S|)$,
+$L'/L=1/t$ and integrate the stable remainder against
+the fast kernel. In the slow matrix the resulting correction
+$B_0D_0^{-1}C_1$ obeys the same degree rule, with no
+diagonal contribution on the two mixed products by the
+split calculation above. The selected eigenvalue of $H_0$
+is semisimple: from the earlier $wV$ slot no chain can
+increase product degree to reach the later $xWV$ slot.
+Project onto this two-dimensional eigenspace. The complement
+is $o(|S|)$ by the spectral argument of
+Lemma~\ref{lem:two-jets}. On the projection the first
+correction is diagonal for the same reason: the equations
+only increase Taylor order and decrease product degree,
+and at a fixed order and degree the two mixed slots are
+diagonal. In particular, projecting out the other rows
+cannot create a return path to either slot.
+
+Write $k_i^{\rm eff}$ for the positive decay coefficient
+of a mixed entry, before the Taylor shift. The effective
+decay of the earlier slot minus that of the later one is
+\[
+\begin{aligned}
+ k_w^{\rm eff}-k_x^{\rm eff}-k_W^{\rm eff}+m(\log r)'
+ &=\big(c(c+d_4)/2-\lambda_1\big) B_{d_4}
+                              -c^2 B_a+o(1/L)\\
+ &=-c^2\log(d_4/a)/L+o(1/L).
+\end{aligned}
+\]
+The $V$ terms cancel. After removing the common leading
+exponential and changing time to $\int^u \dd v/L(v)$,
+which diverges, we therefore have two distinct limiting
+diagonal rates with an $o(1)$ matrix error. The two-block
+ratio argument of Lemma~\ref{lem:two-jets} selects one line.
+The later Taylor orders are fixed by the eigenvector
+equation. The disk remainder bound of that lemma then gives
+the stated single column. At the permanent resonance the
+$wV$ column is taken with zero $xWV$ coefficient, as also
+prescribed by the degree rule in the pole calculation.
+\end{proof}
+
+\subsection{Comparison and a local consequence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:int}]
+Suppose $\rho$ is finite, and take $\zeta$ from
+Lemma~\ref{lem:int-odd}.
+At the middle split the only growing row of the
+common list is $z$ of rate $\lambda$. Indeed $z$ is a
+singleton; all other products need a different entry of
+the intervening column, with positive decay. At the second
+exit $|z|$ is bounded below for fixed exit radius. Hence
+the unweighted forward growth bound and \eqref{eq:int-wait}
+give a finite disk rate for $\mathcal A^\flat$ satisfying
+\[
+   0\le \theta_0\le\frac{\lambda}{\nu}(\rho-\zeta).
+\]
+Here one can use the original minimal list of
+Lemma~\ref{lem:interaction-lift} with only the shape
+weighted: propagation over the wait costs at most
+$C_\epsilon\exp((\lambda+\epsilon)D_n)$ and changing
+weights costs only $O(L)$. The finite-array proof of
+Lemma~\ref{lem:two-jets} as in Section~\ref{sec:anchor}
+turns this lower bound on the recorded norms into a disk
+rate. By Lemma~\ref{lem:int-tie} we have
+\[
+                   \theta_0=k+j\sigma,\qquad j\ge0
+\]
+for a signed incoming cost in Lemma~\ref{lem:int-silent}.
+The extraction is from the original angular records.
+
+Suppose some normalized limit has an input other than
+\eqref{eq:int-silent}. By Lemmas~\ref{lem:int-silent}
+and~\ref{lem:int-tie} its growing coefficient in $z$ is
+nonzero: the only possible additional input has zero
+coefficient. The normalized column therefore enters the
+growing cone of $z$ at a late first translate. As in the
+last part of Theorem~\ref{thm:log-transfer}, this cone
+persists on the whole wait. More explicitly, on the compact
+shape set, a coefficient of a logarithmic input can depend
+on the bounded $K_{11}-K_{22}$; the weights divide only by
+the fixed $\log(d_4/a)$. The complementary slow rows remain
+triangular at the split, with strictly negative diagonal
+rates. For the two special factors, at the split the frame
+and intrinsic shape velocities vanish in the limit, so
+differentiating either factor does not change those diagonal
+rates. The two rows of the same degree that can feed $J$
+through a frame velocity have coefficients tending to zero
+at the split. Terms containing $K_{12}$ in the coefficient
+of a single special input are bounded and enter from higher
+degree, or from the $J$ column. One may order first by the
+number of ordinary mixed factors: replacing a special
+factor by a frame velocity uses at least one mixed factor
+and its coefficient vanishes at zero turning speed if it
+is linear. Replacing a mixed factor by a special input
+alone also requires a nonzero turning speed. Within fixed
+mixed degree, the leading mixed linearization is diagonal
+and substitutions inserting a special factor increase the
+number of such factors. This gives fixed successive weights
+for the stable rows uniformly on the compact shape set.
+The divided fast estimate is unchanged. Therefore
+$(\log|z|)'=\lambda+O(\epsilon)$ in the cone, and
+$\theta_0=\lambda\lim D_n/n$ by shrinking the box.
+
+We obtain the necessary identity
+\[
+            \rho-\zeta=\frac{a+b}{c-b}(k+j\sigma).
+\]
+As in \eqref{eq:two-impossible}, the left side belongs to
+a countable list of quadratic polynomials with no $a d_4$
+term, since $a,d_4$ are both missing at entry. At $c=b$
+every rate on the right except $k_z$ is strictly positive.
+For $k_z$ cancellation of the pole requires $j=m$,
+which gives $(a+b)(d_4-c-b)/2$ on the right and introduces
+the forbidden monomial. The identity therefore holds only
+on a null set. This arithmetic exclusion applies also to
+the cost of \eqref{eq:int-silent}, irrespective of transfer.
+Thus every normalized limit on the records is supported
+on \eqref{eq:int-silent} alone, and the forward inequality
+must be strict. The index and Taylor order are unique by
+the rate comparison, proving \eqref{eq:int-sharp}. In
+particular $\rho>\zeta+(\nu/\lambda)H\ge R_*$. Cauchy's
+estimate and bounded propagation over one unit of time
+give \eqref{eq:int-jets}. For $d=4$ the cutoff is infinite;
+on an open cone select a common first exchange and polarize
+as in Theorem~\ref{thm:successive}. This gives the full
+fast symmetry.
+\end{proof}
+
+\begin{corollary}[All three-axis neighborhoods in dimension four]
+\label{cor:int-four}
+At every simple positive spectrum in dimension four there
+is a full neighborhood of all rotations supported on any
+three coordinate axes in which almost every target succeeds.
+There is no bound on the condition number.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{lem:below-cutoff} all references in dimension
+four have $\min(i_0,j_0-2)\le2$. Half-turns are already
+covered by Theorem~\ref{thm:below-triples}. At any other
+failure on a triple the three-dimensional defect is at most
+one, and there is at most one lower insertion, so $p\le2$
+by Proposition~\ref{prop:below-one}. Hence only cone points
+of cost at most three have to be excluded in the proof of
+Lemma~\ref{lem:below-cutoff}. For cost two use
+Theorem~\ref{thm:fast-symmetry}; for cost three use
+Theorems~\ref{thm:log-transfer} and~\ref{thm:int} in place
+of the intermediate spectral test. The rest of the proof
+is unchanged: a sequence of cone points would give an
+impossible symmetry on the triple by
+Proposition~\ref{prop:successive-closed}. Compactness of
+the four triple families gives the neighborhood.
+\end{proof}
+
+The neighborhood allows perturbations of every entry. Its
+radius is not estimated, and a general four-dimensional
+rotation need not lie in it.
+
+\begin{corollary}[A minimum duration of the second wait]
+\label{cor:int-delay}
+In any dimension, a finite angular rate for a departure
+from $\{1,4\}$ requires
+\[
+  \lim_n\frac{D_n}{n}>
+  \frac{2\beta_5^2+b(b+d_4)}{b(c-b)}>5+4\sqrt2,\qquad
+  \rho>(6+4\sqrt2)\nu .
+\]
+The ratio is measured in the exchange clock $u$, along the
+records of the first exchange.
+\end{corollary}
+\begin{proof}
+Dimension four is excluded by Theorem~\ref{thm:int}.
+Apply \eqref{eq:int-sharp}, using $\theta_0\ge H$ and
+$\zeta\ge\nu$. With $q=c/b>1$, replacing $\beta_5,d_4$
+by $c$ strictly decreases the first lower bound to
+\[
+          \frac{2q^2+q+1}{q-1}=5+2(q-1)+4/(q-1)
+                        \ge 5+4\sqrt2 .
+\]
+\end{proof}
+
+\paragraph{Why change the measurement?}
+The corrected odd coordinate measures the second wait
+without a dimension or spectral cutoff. For the common
+measurement the obstacle is now specific: $Vp_r u_r$
+has the right signs but does not connect the two blocks.
+It can obscure a smaller term that actually creates the
+growing tilt. Simply deleting this disconnected product
+need not give a closed system. For example $Vx^2p_r u_r$
+has the same signs and \emph{does} describe a connected
+walk: traverse $V$, go to the fixed vertex along $x$,
+traverse the odd loop there, and return along $x$. Its
+two traversals of $x$ disappear from the square-free
+list. Section~\ref{sec:connected} measures these responses
+separately, below the normalization of \eqref{eq:int-silent}.

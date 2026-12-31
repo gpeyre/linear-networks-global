@@ -1,0 +1,416 @@
+\section{Varying the learned subspace during a long delay}
+\label{sec:frame-selection}
+
+In Section~\ref{sec:offset-variation} we changed a single
+angle and kept all the initial planes fixed. During a long
+delay the learned left and right subspaces can rotate together,
+amplifying the derivative by $\exp(C\delta T/\log T)$.
+To exclude an interval of failures we need only \emph{one}
+variation transverse to the final trapping graph. We can
+therefore vary the initial angle and simultaneously conjugate
+the initial rotation. Conjugation preserves all angles and
+lets us choose the initial tilt of the learned subspace.
+
+\begin{theorem}[A power gain in every fixed dimension]
+\label{thm:frame-selection}
+Let $d\ge5$, $k\ge1/c_+$ and $\|D-I\|_{\op}\le\delta$.
+There are $\nu>0$ and $C<\infty$ depending only on $d,c_+$
+such that, for sufficiently small $\delta>0$, every failure with
+\begin{equation}\label{eq:selection-window}
+       b\ge\delta^\nu,\qquad
+       \delta^{1+\nu}\le s_4\le\delta^{9/10}
+\end{equation}
+lies in a neighborhood in which the failures are contained
+in a Lipschitz hypersurface of rotations. In particular
+\begin{equation}\label{eq:selection-prob}
+                  \Pr\{\text{failure}\}\le C\delta^{7+\nu}.
+\end{equation}
+No lower bound on a gap of $D$ is required.
+\end{theorem}
+
+For $b$ bounded below this replaces the necessary second offset
+$O(\delta/\log^2(1/\delta))$ for interior failure by
+$O(\delta^{1+\nu})$. The corresponding delay can exceed
+$1/\delta$ by a power. The estimate still leaves the case of
+arbitrarily long delays at a fixed spread. In dimension four
+there is no previously learned subspace at this stage and
+Theorem~\ref{thm:offset-variation} gives an explicit power.
+
+\subsection{An interval estimate for moving frames}
+
+The leading subspace approximately follows the gradient ascent
+of $\tr(U_P^\top H U_P)/4$ on orthonormal frames. To select a
+variation we need two estimates independent of the duration:
+a length bound for this motion and a solution of its linearized
+equation with suitably chosen initial data.
+Use Frobenius norms on matrices. Let $H$ be a
+fixed real symmetric matrix with $\|H\|_{\op}\le1$ and let
+$U=(U_P,U_F)$ be a horizontal orthogonal frame on a finite
+interval $[0,R_*]$. Write
+\[
+ U^\top H U=\begin{pmatrix}A&B^\top\\B&C\end{pmatrix},
+ \qquad U^\top U'=\begin{pmatrix}0&-K^\top\\K&0\end{pmatrix},
+ \qquad K=B/2+e,\qquad \mathcal L Z=CZ-ZA .
+\]
+The time variable here is $r$; subscripts $1,\infty$ on norms
+denote time norms. The constants in the next two lemmas depend
+only on the dimension, even if $R_*$ is large.
+
+\begin{lemma}[Length of the common motion]\label{lem:selection-length}
+One has $\|B\|_1\le C_d(1+\|e\|_1)$.
+\end{lemma}
+\begin{proof}
+In an eigenbasis of $H$ write $h_1\le\cdots\le h_d$ for its
+eigenvalues, $\Pi=U_PU_P^\top$, and $E_j$ for projection onto
+the last $d-j$ coordinates. Let $S_j$ be the sum of
+$\arcsin\sqrt{x}$ over the eigenvalues $x$ of $U_P^\top E_j U_P$.
+We claim that
+\[
+ S_j'\ \ge\
+ \tfrac12(h_{j+1}-h_j)|E_j\Pi(I-E_j)|-C_d|e|
+ \quad\text{a.e.}
+\]
+Indeed, for a unit vector $p$ of the moving plane diagonalizing
+the compression with $0<x<1$, write
+$p=\sqrt{x}\,v+\sqrt{1-x}\,w$ with $v,w$ unit in the upper
+and lower spectral spaces. Its contribution to the derivative is
+the component of $(I-\Pi)Hp/2+U_F e U_P^\top p$ along
+$\sqrt{1-x}\,v-\sqrt{x}\,w$, a unit normal. This gives at least
+$(h_{j+1}-h_j)\sqrt{x(1-x)}/2-|e|$. The angles are Lipschitz
+on the interval: near zero use the singular values of $E_jU_P$
+and near $\pi/2$ those of $(I-E_j)U_P$. At the endpoints their
+derivatives vanish almost everywhere on the level sets, and
+at interior ties one may sum the derivative on the eigenspace.
+Now $\sum x(1-x)=|E_j\Pi(I-E_j)|^2$. Integrate the claim and
+sum over $j$, using
+$|B|=|[H,\Pi]|/\sqrt{2}$ and
+$H=h_1 I+\sum_j(h_{j+1}-h_j)E_j$.
+\end{proof}
+
+\begin{lemma}[Choosing the initial tilt]\label{lem:selection-tilt}
+Let horizontal frame variations depend linearly on a scalar
+$z$ and a free matrix $Z_*$ of the same size as $B$. Write
+\[
+ U^\top\partial U=\begin{pmatrix}J_P&-Z^\top\\ Z&J_F\end{pmatrix},
+ \quad J=(J_P,J_F),\quad
+ N=|z|+|Z_*|+\|Z\|_\infty+\|J\|_\infty .
+\]
+Suppose that, for a sufficiently small $\varepsilon=\varepsilon(d)$,
+\begin{align}
+ \|e\|_1&\le\varepsilon(1+\|B\|_1),\qquad
+ |Z(0)-Z_*|+|J(0)|\le\varepsilon N,\label{eq:selection-small}\\
+ f&=Z'-\mathcal L Z/2,\qquad
+ \|f\|_1\le\varepsilon\big(N+\|\mathcal L Z\|_1\big).
+ \label{eq:selection-var}
+\end{align}
+There is a choice of $Z_*$ with $z=1$ and $N\le 2$.
+\end{lemma}
+\begin{proof}
+The length lemma and absorption give $\|K\|_1+\|B\|_1\le C_d$.
+The diagonal part of $(U^\top\partial U)'$ is a commutator
+with the horizontal velocity, so
+$\|J\|_\infty\le\varepsilon N+C_d\|Z\|_\infty$.
+
+First, $\|\mathcal L Z\|_1\le C_d(N+\|f\|_1)$.
+Indeed $Y=U_F ZU_P^\top$ satisfies
+\[
+ Y'=[H,Y]/2+U_F f U_P^\top+G,\qquad
+ |G|\le C(|K|+|B|)|Z|.
+\]
+In a fixed eigenbasis of $H$ each entry solves a scalar equation
+$y'=\lambda y+g$ with constant real $\lambda$. Integrating
+the equation for $|y|$ gives
+$\|\lambda y\|_1\le2\|y\|_\infty+\|g\|_1$.
+Project the commutator onto the $FP$ block to obtain the bound.
+Thus $\|f\|_1\le C_d\varepsilon N$.
+
+Next we construct a linear right inverse for
+$Z\mapsto Z'-\mathcal L Z/2$, with \emph{free endpoints}.
+For a source $g$ solve in the fixed ambient space
+\[
+            W'=[H,W]/2+U_F g U_P^\top .
+\]
+In the same eigenbasis take zero initial data on entries with
+$\lambda\le0$ and zero terminal data on the others. Then
+$\|W\|_\infty\le C_d\|g\|_1$. Put $W_{ij}=U_i^\top W U_j$.
+Direct differentiation gives the cancellation
+\[
+ (W_{FP})'-\mathcal L(W_{FP})/2
+        = g+W_{FF}e-eW_{PP}.
+\]
+The last two terms define an operator of $L^1$ norm at most
+$C_d\|e\|_1<1/2$ on the source. Invert identity plus this
+operator by a geometric series. The resulting right inverse
+$\mathcal R$ has $\|\mathcal R f\|_\infty\le C_d\|f\|_1$.
+
+Finally impose $Z(0)=(\mathcal R f)(0)$. If $B$ has $n$
+entries these are $n$ homogeneous linear equations on $n+1$
+parameters $(z,Z_*)$: the frame used to construct $\mathcal R$
+is fixed, and $f$ depends linearly on those parameters.
+Take a nonzero solution. Uniqueness gives $Z=\mathcal R f$, hence
+$N\le |z|+C_d\varepsilon N$. In particular $z\ne0$, and we
+may normalize it to one.
+\end{proof}
+
+\subsection{Estimates before choosing the direction}
+
+We prove the local conclusion along an arbitrary sequence in
+\eqref{eq:selection-window} with $\delta\downarrow0$, arguing
+by contradiction as in Section~\ref{sec:offset-variation}.
+Take $T=1/s_4$, $L=\log T$, $m=T^{1/16}$,
+$\lambda=T^{-19/20}$ as there. Take $S=\delta^{-2\nu}$.
+For $\nu$ sufficiently small we have $Sb\to\infty$ and
+$T s_2\to0$ by \eqref{eq:last-offset}. Use the same subsequence,
+conformal reference, split $P,F$ with $F$ of size four,
+inner split into the two planes, and times $t_0,t_b$ as in
+Lemmas~\ref{lem:offset-entry} and~\ref{lem:offset-stop}.
+All these observation times are fixed under variation. Write
+$H=(D-I)/\delta$ in the original coordinates. In computations
+with the outer frame, $B=U_F^\top H U_P$ denotes the compression,
+not the returning plane.
+
+Vary the signed offset of the last plane at speed $z/T$.
+Simultaneously conjugate the initial rotation by a rotation
+with generator
+$\left(\begin{smallmatrix}0&-Z_*^\top\\Z_*&0\end{smallmatrix}\right)$
+in the initial splitting. The target stays fixed. Use the
+conjugated starting basis when forming the direct frames at $S$,
+then transport horizontally. Denote the resulting derivative by
+$\partial$. As in Section~\ref{sec:offset-variation}, $|M|_1$
+means $|M|+|\partial M|$, whereas $\|M\|_1$ will denote a
+time integral. We first estimate all variations \emph{relative
+to the actual size of the common frame variation}. This avoids
+any assumption that this variation is initially well chosen.
+
+\begin{lemma}[Bounds relative to the left frame]\label{lem:selection-relative}
+On any prefix of $[S,t_b]$ take $N$ of
+Lemma~\ref{lem:selection-tilt} for the outer left frame $U$
+on that prefix and normalize the direction so that $N=1$.
+For some fixed $p$ and $\zeta=\delta S^p$, one has
+\begin{align}
+ |Q_{FP},Q_{PF},G|_1 &\le C\zeta,\qquad
+ \sum_{i=P,F}|Q_{ii}-I|_1+|\skw E_{FF}|_1
+                 \le C\zeta^2(1+t),\label{eq:selection-relative}\\
+ \sup |X_P-I|_1&=o(1),\qquad
+ |X_P-I|_1\le C(\e^{-c(t-S)}+\lambda).
+ \nonumber
+\end{align}
+The entry and normalized recovery estimates in
+Lemmas~\ref{lem:offset-entry} and~\ref{lem:offset-stop}
+hold up to the end of the prefix, with reference derivatives
+multiplied by $z$. In particular the normalized small blocks,
+inverses and first derivatives are bounded, and the inner
+frames differ from identity by $o(1)$ in $|\cdot|_1$.
+\end{lemma}
+\begin{proof}
+In the conjugated starting basis the extra variation changes
+$D-I$ at speed $O(\delta)$, and does not change the
+conformal blocks. The Taylor estimates at $S$ in
+Lemma~\ref{lem:offset-entry} give
+\[
+ |\sym(Y-\bar Y)(S)|_1\le C\delta S^p,\qquad
+ |\skw(Y-\bar Y)(S)|_1\le C(\delta/T+\delta^2)S^p,
+ \qquad Y=t X_F.
+\]
+Indeed the first target coefficient is still evaluated on a
+symmetric direction and its skew part vanishes at zero offsets.
+The same polynomial estimates and the direct rotations give
+mixed frame errors $O(\delta S^p)$ and diagonal overlap errors
+$O(\delta^2 S^{2p})$ in $|\cdot|_1$. In particular
+$|Z(S)-Z_*|+|J(S)|=o(1)$ for the frame variation in the
+original coordinates. The polynomial bounds in that proof
+only use $\delta S^{5/2}$ and $\delta S^2(1+\log S)^2$ small.
+Fix $p\ge1$ covering these initial estimates before choosing
+$\nu$. We can and do take
+\begin{equation}\label{eq:selection-slack}
+       \delta\le T^{-0.999},\qquad S^p\le T^{0.001},
+       \qquad \zeta^2 T(1+L)=o(\lambda).
+\end{equation}
+These follow from $\delta^{-9/10}\le T\le\delta^{-1-\nu}$
+for all sufficiently small fixed $\nu$.
+
+Use the compact continuation ranges of
+Lemma~\ref{lem:offset-outer}. In the clock
+$\dd u=\dd t/\log t$ the undifferentiated estimates give
+$w=|Q_{FP}|\le C\zeta$ and
+$\sum_i|Q_{ii}-I|\le C\zeta^2(1+t)$.
+The important change in the differentiated equations is the
+algebraic estimate
+\[
+       G=\delta U^\top H U Q,\qquad
+       |\partial G|\le C\delta(1+|\partial Q|).
+\]
+To see the closure, put $W=|\partial Q_{FP}|$,
+$l_1=\sum_i|\partial Q_{ii}|$ and $j_P=|\partial X_P|$.
+Orthogonality bounds $|\partial Q|$ by $C(W+l_1)$.
+With primes in $u$ and dots in physical time the same cross
+and diagonal equations yield
+\begin{align*}
+ W'&\le-cW+C\zeta(1+l_1+j_P),\\
+ \dot j_P&\le-c j_P+C(l_1+\delta(1+W)),\\
+ l_1'&\le C\zeta\big(W+\zeta(1+l_1+j_P)\big).
+\end{align*}
+Here a diagonal overlap derivative in a cross equation
+multiplies a mixed entry or a mixed velocity. A derivative
+of a normalized block has bounded size and also multiplies
+a mixed forcing. While $j_P,l_1\le1$ the first inequality
+gives $W\le C\zeta$, the third gives $l_1\le C\zeta^2(1+t)$,
+and contraction in the second improves $j_P\le1$.
+The conformal leading block tends uniformly to identity
+since $Sb\to\infty$. This proves \eqref{eq:selection-relative},
+including the skew bound by symmetry of $GQ^\top$.
+
+For clarity, the small-block continuation uses precisely
+\[
+ L\sup |E_{FF}-I|_1+
+ \int_S^{\rho T}|\skw E_{FF}|_1\,\frac{T}{t}\,\dd\log t
+ \le C\big(L\zeta+\zeta^2 T(1+L)\big)=o(\lambda),
+\]
+with the integral truncated on shorter prefixes. The initial
+skew error multiplied by $T/S$ is also $o(\lambda)$.
+The two logarithmic-time inequalities of
+Lemma~\ref{lem:offset-entry} therefore give the same
+$O(\lambda)$ entry error. After the split the relative inner
+frame forcing is $O(\lambda)$, so the proof of
+Lemma~\ref{lem:offset-stop} gives inner frame errors
+$O(\lambda L)$, normalized returning-block error
+$O(\lambda Ta)$ and normalized last-block error $O(\lambda)$,
+all in $|\cdot|_1$. Since $\lambda T/m=o(1)$ these bounds
+improve the compact continuation ranges. One can first run
+this argument for values alone and then, on any fixed prefix,
+normalize its linear variation by $N$ and continue the
+derivative estimates. No bound on $N$ for a prescribed
+initial direction has been used.
+\end{proof}
+
+\subsection{Checking the interval estimates}
+
+Set $r=\delta u$, with $u(S)=0$, and use primes in $r$.
+The common motion is measured in this clock, whereas the
+relative frame still relaxes in $u$. Put
+\[
+ K=U_F^\top U_P',\qquad \widetilde K=V_F^\top V_P',
+ \qquad q=Q_{FP}/\delta .
+\]
+Fix a small $\sigma\in(0,1/4)$. On the returning part of the
+reference let $t_d$ be the first time $Ta=T^\sigma$.
+The interval $[S,t_d]$ can be very long in $r$; the remainder
+has length
+\begin{equation}\label{eq:selection-tail}
+ r(t_b)-r(t_d)\le C\delta T^{1-\sigma}=o(1)
+\end{equation}
+if $\nu<\sigma/2$, since $\dot a\ge c a^2$ there.
+
+\begin{lemma}[Common and relative velocities]\label{lem:selection-cross}
+On $[S,t_d]$, with $N=1$, one has
+\begin{align}
+ K&=(B+q)/2+R_1,\qquad
+ \widetilde K=(B-q)/2+R_2,\qquad
+ \delta q'=-q+R_3,\label{eq:selection-cross}\\
+ |R_i|&\le\omega (|B|+|q|),\qquad
+ |\partial R_i|\le\omega (|B|+|q|+|\partial B|+|\partial q|),
+ \qquad \omega=C\sigma+o(1).\nonumber
+\end{align}
+The constant multiplying $\sigma$ is independent of $\nu,\sigma$.
+\end{lemma}
+\begin{proof}
+First use $E=(I+\delta U^\top H U)Q$. The mixed blocks
+$E_{FP}/\delta,E_{PF}^\top/\delta$ equal $B+q,B-q$,
+respectively, up to linear combinations of $B,q$ with
+coefficients $o(1)$ in $|\cdot|_1$. For the second identity
+use $Q_{PF}^\top=-Q_{FF}^\top Q_{FP}Q_{PP}^{-1}$.
+
+At $X_P=I$ the principal left operator in \eqref{eq:rec-cross}
+in the $u$ clock is
+$(\log t)\int_0^1 (X_F X_F^\top)^s\,\dd s$.
+For a normalized block $X_i=a_i H_i$ its restriction in the
+corresponding basis is
+\[
+    \frac{\log t}{2\log(1/a_i)}I+O(1/\log t)
+              \quad\text{in }|\cdot|_1 .
+\]
+Indeed $(H_iH_i^\top)^s-I=O(s)$ also with its derivative;
+all reference scales are held fixed. Before the split
+$a_i=1/t$; afterwards $a_i=1/T$ or $a$, with
+$1\le Ta\le T^\sigma$ and $t\asymp T$. Thus the operator
+differs from $I/2$ by $O(\sigma)+o(1)$. The right operator
+has the same estimate, and the inverse cross system contributes
+$o(1)$ by $|X_P-I|_1+|X_F|_1=o(1)$, as in
+Lemma~\ref{lem:offset-outer}. The first two estimates follow.
+The last follows from
+$\delta q'=-K Q_{PP}+Q_{FF}\widetilde K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frame-selection}]
+We check the two smallness conditions of
+Lemma~\ref{lem:selection-tilt} on $[0,r(t_d)]$.
+First $\delta|q(S)|_1=O(\zeta)$, with $N=1$.
+Integration of the damped equation in \eqref{eq:selection-cross}
+and absorption give
+\[
+ \|q\|_1\le C\zeta+C\omega\|B\|_1,\qquad
+ \|e\|_1=\|K-B/2\|_1\le C\zeta+C\omega\|B\|_1.
+\]
+Thus \eqref{eq:selection-small} holds for sufficiently small
+$\sigma$ and then small $\delta$. In particular
+$\|B\|_1+\|K\|_1\le C_d$. For the derivative, note the
+cancellation of the within-plane changes of basis:
+\[
+ \partial B=\mathcal L Z+B J_P-J_F B,\qquad
+ Z'=\partial K+J_F K-K J_P,\qquad
+ f=\partial e+J_F e-eJ_P.
+\]
+Consequently $\|\partial B\|_1\le\|\mathcal L Z\|_1+C_d$.
+Integrating the differentiated equation for $q$ now gives
+\[
+ \|\partial q\|_1+\|\partial e\|_1
+      \le C\zeta+C\omega(1+\|\mathcal L Z\|_1).
+\]
+This proves \eqref{eq:selection-var} by homogeneity. We choose
+$\sigma$ small enough for both absorptions, then $\nu$ for
+\eqref{eq:selection-slack} and \eqref{eq:selection-tail}.
+The tilt lemma supplies a direction with $z=1$ and $N\le2$
+through $t_d$.
+
+The same variation remains bounded up to $t_b$.
+Indeed, on the full prefix ending at $t_b$, normalize again by
+its possibly larger $N$. The estimates of
+Lemma~\ref{lem:selection-relative} give
+$|q|_1\le C S^p$. In the integral formula for $K$ the small
+operators and their derivatives remain bounded through $t_b$
+since $\log(1/a)\ge L/16$. Hence
+$|K|_1\le C(1+S^p)$ and the change in $U^\top\partial U$
+on this last interval is at most
+$C(1+S^p)\delta T^{1-\sigma}=o(1)$,
+decreasing $\nu$ further so $S^p\le T^{\sigma/4}$.
+Undoing the normalization gives $N\le2+o(1)N$.
+
+We have thus obtained the hypotheses at the stop in
+Lemma~\ref{lem:offset-stop}, including the same last-plane
+derivative $\pi J_2+o(1)$ because $z=1$. The conformal
+reference in the moving starting basis does not depend on
+the initial tilt. Lemma~\ref{lem:offset-relax} and the final
+graph argument of Theorem~\ref{thm:offset-variation} apply
+unchanged: rotate by the entering left frame, including the
+variation of the rotated target. The last skew derivative
+stays bounded below and all the other entering derivatives
+tend to zero. At each base rotation take the chosen tangent
+as one coordinate direction in a smooth chart. It is nonzero
+since conjugation does not affect the last signed angle.
+The strict inequalities persist locally with this chart fixed;
+the tilt need not be selected continuously at other points.
+This proves the local claim by contradiction.
+
+Finally discard a countable union of these null graphs and
+the null set in Theorem~\ref{thm:recovery}. For $b\ge\delta^\nu$
+we have $s_4\le C\delta/b<\delta^{9/10}$ at any remaining
+failure, hence $s_4<\delta^{1+\nu}$. By \eqref{eq:last-offset}
+and \eqref{eq:last-nested}, on a shell $v/2<b\le v$ this
+costs at most $C\delta^{7+5\nu}v^7\log^2(\e/v)$.
+For $C_0\delta^{2/5}<v\le 2\delta^\nu$ the older bound
+$C\delta^7v^2\log^2(\e/v)$ sums to
+$O(\delta^{7+2\nu}\log^2(1/\delta))$. The smaller shells
+cost $O(\delta^{7.05}+\delta^{7.2}\log^2(1/\delta))$
+by the proof of Theorem~\ref{thm:last-offset}. Taking
+$\nu<1/100$ gives \eqref{eq:selection-prob}.
+\end{proof}

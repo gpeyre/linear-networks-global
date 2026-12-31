@@ -1,0 +1,576 @@
+\section{How many equations can be lost during an exchange?}
+\label{sec:loss-budget}
+
+For the random-target problem we often need only two independent
+constraints near a failure. The transport argument of
+Section~\ref{sec:transport} propagated all the available constraints,
+at the price of excluding some changes of the missing plane. We
+now allow every change. The price is an integer computed from
+the two endpoint pairs and the spectrum. For example, going
+from $\{4,6\}$ to $\{2,4\}$ may cost one extra constraint.
+There are four equations at the destination, so even if one
+constraint was already missing at the start, two still remain.
+
+\begin{theorem}[Neighborhoods at arbitrary spectral spread]
+\label{thm:budget-triples}
+Fix any simple positive spectrum in dimension $d\ge4$. Each
+of the following families has an open neighborhood in the
+full target space in which almost every target is learned.
+Indices refer to increasing singular values; unmentioned
+directions are fixed.
+\begin{enumerate}
+\item All half-turns on a triple of axes $i<j<k$ if
+      $j\le4$ or $k\le7$.
+\item The signed rotation reversing axes $j,k$ if $j\le4$
+      or $k\le8$.
+\item All rotations on a triple $i<j<k$ if $i\le2$ and
+      either $j\le4$ or $k\le8$.
+\end{enumerate}
+\end{theorem}
+
+In particular the first conclusion holds on every triple through
+dimension seven, and the last on every triple meeting the first
+two axes through dimension eight. The first two families themselves
+consist of failures. The conclusion concerns perturbations in all
+target variables, with no assertion about the size of the
+neighborhood.
+
+\subsection{An unconditional transport bound}
+
+We give the general estimate first. In the notation of
+Theorem~\ref{thm:transport} set $J_*=\{i_0,j_0\}$, $J=\{r_0,s_0\}
+\preceq J_*$. Use indices within each pair in increasing order.
+For a step from $I=\{i,j\}$ to $K=\{r,s\}\prec I$, put
+\begin{equation}\label{eq:budget-cost}
+ b(I,K)=
+ \begin{cases}
+  \min(j-i-1,s-r-1),&
+   r+2\le s\le i\le j-2,\quad \mathsf E(r,j)\text{ fails},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Define $B(J_*,J)$ as the maximum of the sum of these integers
+along a strictly decreasing chain from $J_*$ to $J$, including
+the empty chain for equality. All tests use the reference
+spectrum. This finite maximum bounds a loss of constraints;
+it does not assert that any constraint actually disappears.
+
+\begin{theorem}[Transport with a dimension loss]\label{thm:budget}
+Assume the joint jet count \eqref{eq:jets-defect} at the reference
+point with defect $p$. For any $J\preceq J_*$, in a neighborhood
+of this point the targets losing $J$ are covered by countably many
+smooth submanifolds of joint codimension at least
+\begin{equation}\label{eq:budget-count}
+                        k_J-p-B(J_*,J)
+\end{equation}
+whenever this number is positive. No condition on the ratios of
+singular values is needed. Under \eqref{eq:transport-list} the
+integer $B(J_*,J)$ is zero.
+\end{theorem}
+
+The proof has two parts. A localized solution of the adjoint
+equation can obstruct the approximation of a whole family of
+Taylor coefficients. We first find a fixed finite set of extra
+parameters that permits this approximation at every order needed.
+We then set those parameters to zero in the equations for the
+original problem. The dimension estimate pays for each parameter
+only once, irrespective of how many Taylor orders it affects.
+
+\begin{lemma}[Counting the adjoints]\label{lem:budget-adjoint}
+For a translated limiting passage from $I$ to $K$ the space
+of polynomially bounded adjoint solutions in the weighted
+linearization of Section~\ref{sec:jets} has dimension at most
+$b(I,K)$. Its projection onto the common adjoint at any one
+time is injective.
+\end{lemma}
+\begin{proof}
+Write $\delta>0$ for the small shift on the common equation.
+By the triangular limit in the proof of
+Theorem~\ref{thm:transport}, the odd adjoint vanishes, and
+the even adjoint projects to a solution of
+\eqref{eq:transport-adjoint} with $\alpha=\delta$.
+If this solution is zero, the remaining blocks vanish as
+well: the diagonal scalar equations have strictly positive
+adjoint shift. Evaluation of the common solution at one
+time is injective by uniqueness.
+
+Lemmas~\ref{lem:transport-common} and~\ref{lem:transport-energy},
+Corollary~\ref{cor:transport-outlier} and
+Theorems~\ref{thm:transport-bands} and~\ref{thm:transport-endpoints}
+give the zero cases. In the remaining case only the interval
+$[r,j]$ matters, by the cut argument. At the negative end,
+a polynomially bounded adjoint can use at most the positive
+adjoint directions there. These correspond to an active index
+above a missing one, hence precisely the $j-i-1$ indices
+strictly between $i$ and $j$. At the positive end it can use at
+most the negative adjoint directions, indexed by the $s-r-1$
+indices strictly between $r$ and $s$. For instance on the
+positive tail projection onto the negative space at a late
+time is injective: a nonzero solution starting in the positive
+space stays in a growing cone by the strict limiting gaps.
+The negative tail follows by time reversal. The same proof
+works at every sufficiently small shift.
+\end{proof}
+
+\begin{lemma}[A common finite set of corrections]\label{lem:budget-correct}
+Consider a converging sequence of failures as in
+Theorem~\ref{thm:transport}, without \eqref{eq:transport-list}.
+Pass to a subsequence and fix a finite jet order $m$. There
+are $h\le B(J_*,J)$ smooth pulses in the common frame velocity,
+each supported on a bounded interval escaping to infinity,
+such that the following holds for all $1\le l\le m$.
+Write $\mathcal B_{n,l}$ for the weighted linearization of
+Section~\ref{sec:jets}, with even weight $\exp(-a_lu)$.
+For every $f\in L^2$ there is a solution
+\begin{equation}\label{eq:budget-right}
+ \begin{aligned}
+ y'-\mathcal B_{n,l}y
+   &=f+\sum_{p=1}^h c_p\,\e^{-a_l(u-u_{n,p})}H_p(u-u_{n,p}),\\
+ \|y\|_2+|y(0)|+|c|&\le C_m\|f\|_2 .
+ \end{aligned}
+\end{equation}
+Here $u_{n,p}$ is the center of the pulse, and $H_p$ has
+only a common tilt component in body coordinates. The
+unweighted pulse profiles and centers are the same at all
+orders.
+\end{lemma}
+
+\begin{proof}
+\textit{Extracting the passages.}
+Collect nonconstant translated common-space limits
+\eqref{eq:transport-common} with centers tending to infinity
+and pairwise distances tending to infinity. In chronological
+order their end pairs satisfy
+\[
+ J_*\succeq I_1\succ K_1\succeq I_2\succ K_2\succeq\cdots
+       \succeq I_q\succ K_q\succeq J .
+\]
+Indeed the integrated error in the ordered compression bound
+\eqref{eq:transport-C} is uniformly small on late tails.
+Compare any two fixed translates in successive passages and
+then let the first translated time tend to $+\infty$ and the
+second to $-\infty$. Strict decrease within a nonconstant
+passage follows from $C'=-b A b^\top$ in
+\eqref{eq:transport-monotone}. Here $b=N^\top D U$ denotes
+the cross block. Each passage decreases the integer $k_I$
+by at least one. Thus by extracting another subsequence and
+adding a passage whenever possible, we reach a finite list
+after which every translate escaping all the listed centers
+has only constant common-space limits. In particular
+$\sum_\nu b(I_\nu,K_\nu)\le B(J_*,J)$, by inserting any
+omitted steps in the chain.
+
+\paragraph{Choosing the pulses.}
+On each listed limit choose $b(I_\nu,K_\nu)$ linear
+functionals of the common adjoint at time zero separating
+the bounded solutions at all orders $1\le l\le m$.
+This is possible by Lemma~\ref{lem:budget-adjoint}: for
+each of these finitely many spaces the bad choices form
+a proper determinantal set. Multiply the representing vectors by a smooth
+bump of integral one supported sufficiently close to zero.
+Integration against these pulses, with the displayed weight
+in \eqref{eq:budget-right}, still separates the solutions by
+finite dimensionality. In fact the weight cancels the shift
+on the common adjoint. Translate the pulses to the corresponding
+centers of the original sequence.
+
+\paragraph{Uniform solvability.}
+Denote the displayed weighted pulses by $H_{n,p,l}$. By the
+duality proof of Lemma~\ref{lem:transport-correction} it
+suffices to prove, for compactly supported smooth tests in
+the open half-line,
+\[
+ \|v\|_2\le C_m\left(\|v'+\mathcal B_{n,l}^*v\|_2+
+          \sum_p\left|\int\ip v{H_{n,p,l}}\,\dd u\right|\right).
+\]
+Indeed extend the functional with value $-\int\ip vf\,\dd u$
+on these test images in $L^2\oplus\R^h$. Its representing
+vector gives $y,c$ with the asserted signs, and the trace
+estimate is unchanged.
+
+Otherwise take unit tests with right side tending to zero
+at one fixed order. As in that lemma their fast part tends
+to zero in $L^2$, and the slow part has bounded $H^1$ norm
+and vanishing slow residual. Its translates about each listed
+center converge locally to zero: every subsequential limit
+is a bounded adjoint annihilated by all its pulses. The same
+holds near the initial endpoint by the zero initial value.
+Hence one may remove intervals of radii tending to infinity
+sufficiently slowly around all these centers and the initial
+endpoint while retaining at least one unit of the integral
+of the local mass $M_n$ in Lemma~\ref{lem:transport-correction}
+(the total tends to two). Apply the averaging argument of
+that lemma with the averaging centers restricted to the
+remaining set. The global bounds on the integrals of the
+weighted masses $Q_a$ still apply. It produces a nonzero
+polynomially bounded limiting adjoint away from all extracted
+passages. The limit there is a constant split, whose shifted
+adjoint has no such solution. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:budget}]
+Work along a sequence as in Lemma~\ref{lem:budget-correct}.
+Write $k_*=k_{J_*}$ and $k=k_J$.
+For each fixed $m$ we prove on the extracted subsequence
+\begin{equation}\label{eq:budget-jets}
+ H_{p_n}(m)\le
+   \binom{m+k_*-k+h}{k_*-k+h}\, H_{p_*}(m).
+\end{equation}
+The extra parameters used to obtain this inequality will be
+eliminated before we apply it to the original trajectories.
+
+\paragraph{An enlarged ambient graph.}
+Realize the pulses in a way independent of the choice of
+moving bases. Write $F_n$ for the unperturbed horizontal
+frame, $W_p$ for the rectangular common component of $H_p$,
+and $\mathcal J(W)$ for the skew block matrix $J(W)$ in
+\eqref{eq:chart}. Set
+\[
+ K_{n,p}(u)=F_n(u)\mathcal J(W_p(u-u_{n,p}))F_n(u)^\top.
+\]
+At a varied frame $F=(U,N)$ add
+\[
+               F\mathcal J\left(\sum_p\xi_p N^\top K_{n,p}(u)U\right)
+\]
+to the unweighted frame velocity, leaving the other body
+equations unchanged. The new term is horizontal and equivariant
+under constant changes of bases in both subspaces. It therefore
+defines a flow on the underlying state, and its parameter
+derivative at zero pulse along the base is exactly the required
+body velocity. All state derivatives of each fixed order of the
+multipliers are uniformly bounded. The pulses are even under
+transposition, which fixes the midpoint frame.
+
+Pull back the trapping graph for $J$ from a time after the last
+pulse, late enough for the final split. We obtain an analytic
+graph germ in $(X_0,D,\xi)$ of codimension $k$, with the
+$h$ parameters $\xi_p$ free. Indeed the finite-time map for fixed
+$\xi$ is a local diffeomorphism and is analytic in the state and
+parameters; time analyticity is unnecessary. The size of this germ
+can depend on $n$. At $\xi=0$ we obtain exactly the original graph.
+
+\paragraph{Approximating the reference jets.}
+Use the construction of Theorem~\ref{thm:jets-transfer},
+now applying \eqref{eq:budget-right} at each degree $l$.
+For each monomial the correction tends to zero in weighted
+$L^2$ and at entry, and the scaled pulse coefficients tend
+to zero. In the unweighted equation the degree-$l$ coefficient
+of $\xi_p$ is $\exp(a_lu_{n,p})c_p$ (with the sign of the
+correction). It need not be bounded as $n$ varies. Only
+the jets of the initial predictor and spectrum will be
+compared with the reference.
+
+Here is why these possibly large coefficients cause no
+loss at the next order. The scaled pulse has uniformly
+bounded support length and height times $|c_p|$, so the
+same unit-interval bounds give bounded weighted state jets.
+A lower order pulse coefficient enters a higher degree source
+only on its own support, where its size is bounded by
+$C\exp(a_i u)$ for degree $i$. In local frame deviation
+coordinates its multiplier is a smooth function of the
+frame deviation with bounded derivatives. The pulse is even
+and enters only the even frame equation. Thus the product
+estimate \eqref{eq:jets-source} holds unchanged, since
+$\sum a_{l_i}\le a_l-\alpha$ for every nonlinear product.
+All supports escape, so compact convergence and $L^2$
+convergence of the sources still hold. This justifies the
+cutoff and correction induction. At each fixed $n$, beyond
+the last support the ordinary weighted graph characterization
+applies. Equivalently, two order-$l$ extensions with the
+same lower jets differ by a tangent of the enlarged graph
+if their difference solves the linearized controlled equation
+and is weighted $L^2$ on the tail. This follows by pulling
+back that tangent from after the supports. Hence the resulting
+jets are realized on the enlarged graph.
+
+\paragraph{Counting on the original slice.}
+Forget the moving bases as in Theorem~\ref{thm:jets-transfer}.
+On the enlarged graph the approximating maps are immersions at
+the center, since their projections to the original data
+converge in jets to an immersion. Their image disks have
+codimension $k_*-k+h$ in that graph. Count the equations
+$X_0^\top X_0-I=0$ on the graph. Adding $\xi=0$ can
+only decrease the truncated quotient dimension, and gives
+exactly $H_{p_n}(m)$ because at zero pulse we have the original
+graph. Before adding $\xi=0$, apply \eqref{eq:jets-plane}
+to the immersed disk. The restricted orthogonality jets
+converge to those on the reference graph, so their count is
+at most $H_{p_*}(m)$ for large $n$. This proves
+\eqref{eq:budget-jets}.
+
+Finally, if smooth pieces of dimension at least
+$n_{\mathcal S}-k+p+B(J_*,J)+1$ accumulated at the reference,
+where $n_{\mathcal S}$ is the joint slice dimension, choose
+$m$ large enough to contradict \eqref{eq:budget-jets}
+using \eqref{eq:jets-defect} and $h\le B(J_*,J)$.
+Take the subsequence only after fixing this order.
+The countable analytic decomposition in
+Corollary~\ref{cor:jets-count} concludes the proof.
+\end{proof}
+
+\begin{corollary}[Rank on the rotation slice]\label{cor:budget-rank}
+Let $r_*$ be the rank of the trapping equations on rotations
+at the reference point. At all sufficiently close failures of
+type $J$, including at nearby spectra, the rank on rotations
+is at least
+\[
+                k_J-(k_{J_*}-r_*)-B(J_*,J).
+\]
+The same statement holds if both ranks use the joint slice.
+\end{corollary}
+
+\begin{proof}
+Only the linear correction \eqref{eq:budget-right} is needed.
+Along a converging sequence let $E_n$ be the space of
+initial variations in the original ambient data admitting a
+weighted $L^2$ lift with some choice of pulse coefficients.
+It contains $\mathcal T_J(p_n)$ with at most $h$ additional
+dimensions: setting all pulse coefficients to zero in the
+solution space costs at most $h$ before projection. By the
+cutoff argument at the end of Theorem~\ref{thm:transport},
+using \eqref{eq:budget-right} in place of
+\eqref{eq:transport-right}, every reference tangent is
+approximated by members of $E_n$. Consequently, after
+subsequence extraction,
+\[
+ \mathcal T_{J_*}(p_*)\subset\lim_n E_n,\qquad
+ \lim_n\mathcal T_J(p_n)\subset\lim_n E_n
+                    \quad\text{with codimension at most }h
+\]
+in the second inclusion. At most $k_{J_*}-r_*$ independent
+normals to the larger limit annihilate the limiting slice.
+Passing to the smaller limit adds at most $h$ more. Apply
+this to limits of orthonormal families of normals annihilating
+the slices at $p_n$, as in Corollary~\ref{cor:transport}.
+\end{proof}
+
+\subsection{Consequences for small destination costs}
+
+Here is a useful estimate which suppresses the spectrum from
+the bound entirely. Suppose a chain has $q\ge1$ positive-cost
+steps and let $h$ be their total cost. On each such step
+with cost $l$, both indices drop by at least $l+1$, since
+\[
+                 r+l+1\le s\le i\le j-l-1 .
+\]
+Thus
+\begin{equation}\label{eq:budget-size}
+ h+q\le\min(i_0-r_0,j_0-s_0),\qquad
+             2h+2\le j_0-r_0\quad\text{if }q=1 .
+\end{equation}
+For $k_J\ge4$ necessarily $s_0\ge4$, and $s_0\ge5$
+when $r_0=1$. It follows that
+\begin{equation}\label{eq:budget-small}
+ \begin{aligned}
+ B(J_*,J)&\le1 &&\text{if }i_0\le4\text{ or }j_0\le7,\\
+ B(J_*,J)&\le2 &&\text{if }j_0\le8 .
+ \end{aligned}
+\end{equation}
+Indeed, for $i_0\le4$ a positive step requires $s_0\le4$,
+hence $r_0\ge2$. For the other bounds use $j_0-s_0-q$
+when $q\ge2$ or $r_0=1$, and $(j_0-r_0-2)/2$ otherwise.
+Near a signed reversal, for instance, the defect is zero.
+Thus every destination of cost at least four still has
+codimension at least two when $j_0\le8$.
+
+\begin{proposition}[A local criterion without a gap test]
+\label{prop:budget-local}
+At a reference failure losing $J_*$ suppose \eqref{eq:jets-defect}
+holds and
+\begin{equation}\label{eq:budget-local}
+       p+B(J_*,J)\le k_J-2\qquad
+           (J\preceq J_*,\ k_J\ge4).
+\end{equation}
+Suppose successes at the reference spectrum accumulate at the
+reference rotation, and no diagonal sign conjugation or transposed
+sign conjugation negating the missing angle gives exponential
+agreement of the predictor and all its first rotation derivatives
+in physical time. Then almost every target in a full neighborhood
+is learned. In the success hypothesis it suffices to have a success
+in each sufficiently small rotation ball on almost every sufficiently
+nearby spectral slice.
+\end{proposition}
+
+\begin{proof}
+Shrink to a product of a spectral neighborhood and a rotation
+ball in which every failure loses a pair $\preceq J_*$. Remove
+the failures of cost at least four. They are relatively closed
+by Theorem~\ref{thm:ordered}, and have a countable joint covering
+of codimension at least two by Theorem~\ref{thm:budget}.
+For almost every spectrum the complement in the ball is open
+and path connected by slicing as in Lemma~\ref{lem:below-cutoff}.
+
+In that complement any point losing one pair with an open cone
+of perturbations losing a fixed strictly better pair has cost two
+or three. For almost every spectrum it therefore satisfies the fast
+symmetry by Theorem~\ref{thm:fast-symmetry} or
+Theorem~\ref{thm:connected}. Such points cannot accumulate at
+the reference: pass to a common symmetry on a subsequence
+and use Proposition~\ref{prop:successive-closed}. This step
+does not impose a rate comparison on intervening pairs.
+Choose the product neighborhood small enough to exclude them.
+It contains a success on almost every slice by hypothesis
+and openness. Now positive measure of failures on such a
+slice would give interior of one pair type and hence an
+excluded cone by the tangent-ball argument of
+Lemma~\ref{lem:below-cutoff}. Fubini finishes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:budget-triples}]
+For a three-axis half-turn the defect satisfies $p\le1$,
+by the triple count and Theorem~\ref{thm:below} as in the
+proof of Theorem~\ref{thm:below-triples}. Both lost indices
+belong to the triple, so $i_0\le j$, $j_0\le k$.
+For a signed reversal take $p=0$ by Lemma~\ref{lem:signs}.
+In both cases \eqref{eq:budget-small} gives
+\eqref{eq:budget-local}. We may regard a signed reversal as
+a half-turn on a triple by adding any fixed third axis.
+
+On this triple there is just one surviving direction. Thus
+the fast agreement excluded in Proposition~\ref{prop:budget-local}
+is impossible by the last part of the proof of
+Theorem~\ref{thm:successive-tube}: the active error on the
+triple is scalar, so fast agreement forces exact symmetry,
+but a nonzero odd rotation tangent in the triple cannot
+decay at that speed. Successes in every rotation ball follow
+on almost every spectral slice from Theorem~\ref{thm:ray}
+on the triple. This proves the first two claims.
+
+For the third claim use Corollary~\ref{cor:jets-triple}
+if $i=1$ and Corollary~\ref{cor:connected-triple} if $i=2$.
+Their only possible exception is the signed reversal of
+$j,k$, covered by the second claim. Compactness gives a
+neighborhood of the whole family.
+\end{proof}
+
+\subsection{Fully coupled regular failures}
+
+We next dispense with the three-axis structure. Call a loss of
+$J_*$ \emph{rotation-regular} if the differential of its trapping
+equations in the initial rotation alone has rank $k_{J_*}$.
+This condition is local to the reference solution.
+
+\begin{theorem}[Regular losses of two directions]\label{thm:budget-regular}
+For $d\ge4$ at any simple positive spectrum, successful rotations accumulate
+at every rotation-regular loss of a pair $\{i_0,j_0\}$.
+Moreover, almost every target in a full neighborhood is learned
+if $B(J_*,J)\le k_J-2$ at every $J\preceq J_*$ of cost at least
+four. In particular this neighborhood conclusion holds whenever
+\[
+                         i_0\le4\qquad\text{or}\qquad j_0\le8 .
+\]
+\end{theorem}
+
+Thus through dimension eight an open basin of failures cannot
+accumulate at \emph{any} rotation-regular two-direction failure.
+There is no bound on the condition number. The conclusion is
+local nullity in joint variables, weaker than the Lipschitz
+description under the rate comparison of
+Theorem~\ref{thm:switch-regular}. The accumulation assertion
+alone works in all dimensions.
+
+\begin{proof}
+\textit{Prescribing a terminal angle.}
+Fix the spectrum and a sufficiently late entry $t_0$ in the
+chart of Lemma~\ref{lem:graph}. On the finite interval $[t_0,T]$
+use the same stable entry variables as in that lemma. Instead
+of integrating the unstable variables from infinity prescribe
+\[
+            x_+(T)=x_{+,*}(T),\qquad \skw Z(T)=\epsilon J_2 ,
+\]
+where the star denotes the reference trajectory, $J_2$ is
+the planar skew generator and $\epsilon$ varies in a small
+fixed disk about zero. The terminal angle is prescribed
+through the \emph{rescaled} small block. Keeping the original
+terminal mixed entry lets us differentiate at the exact
+reference trajectory.
+The contraction of Lemma~\ref{lem:graph} is uniform in $T$:
+truncate the backward integrals and add the two terms
+\[
+ \exp(N_+(u(T)-u(t)))x_{+,*}(T),\qquad
+ \exp(-\mathcal A_+\log(T/t))\epsilon J_2 .
+\]
+The first is small in the weighted mixed norm since
+$\exp(\gamma u(T))|x_{+,*}(T)|$ is uniformly small at late
+entry by Lemma~\ref{lem:graph}. The second has sup norm at
+most $|\epsilon|$. Neither changes the contraction constant.
+This gives analytic entry graphs $\psi_T^{\rm fin}$ on one
+common complex neighborhood, including the terminal parameter.
+
+These graphs converge in $C^1$ on a smaller neighborhood to
+the infinite-time graph. Indeed their solutions are uniformly
+bounded in the path norm of Lemma~\ref{lem:graph}. Compactness
+on bounded time intervals gives subsequential limits, and
+both explicit terminal terms tend to zero there. The tails of
+the backward integrals at any fixed time are uniformly small
+by the exponential kernel in $u$ for the mixed variables and
+the log-time kernel and integrable mixed forcing for the skew
+variable. Hence each limit solves the unique infinite-time
+problem. Local uniform convergence in the entry data and
+convergence of derivatives follow by normal families and
+Cauchy's formula.
+
+Pull the entry equations back to rotations by the fixed
+finite-time flow up to $t_0$. On a $k_{J_*}$-dimensional disk
+through the reference where the original derivative is
+invertible, the finite problems have solutions $R_T(\epsilon)$
+tending to the reference uniformly on a smaller parameter
+disk. Indeed, preconditioning the equations by the fixed
+inverse derivative gives a contraction in the rotation
+coordinates on a small ball, uniformly in $\epsilon$ for
+large $T$. The solution is holomorphic, real for real data,
+with uniformly bounded first derivative on a smaller disk.
+Fix a small real $\epsilon\ne0$. If these starts failed along a subsequence,
+the uniform bound \eqref{eq:switch-decay} would force the
+midpoint angle to tend to zero at $T$. The fixed-chart mixed
+coordinates there tend to zero by the weighted norm, so
+changing to a common midpoint basis changes the rescaled
+small block only by a simultaneous orthogonal change of
+basis and an $o(1)$ error. Indeed the left and right small
+frames tend to the same coordinate plane with their relative
+basis change tending to the identity. In the midpoint basis
+$\|\skw Y\|_F\le C|\phi|$ since the radius is bounded.
+This contradicts $\|\skw Y(T)\|_F=\sqrt2|\epsilon|$.
+Consequently $R_T(\epsilon)$ succeeds for all sufficiently large $T$.
+
+\paragraph{Excluding the fast symmetry.}
+Write $\skw Z_*(T)=\epsilon_*(T)J_2$, with $\epsilon_*(T)\to0$.
+Uniqueness gives $R_T(\epsilon_*(T))=R_*$. On the complex
+parameter disk the weighted estimates and \eqref{eq:chart}
+give, in the fixed missing block,
+\[
+       T\,\skw (X_T(R_T(\epsilon)))_{cc}
+         =\epsilon J_2+O(T\exp(-2\gamma u(T))).
+\]
+Indeed a contribution from the active block requires two
+frame tilts, and both diagonal frame blocks differ from the
+identity by a quadratic error. The spectrum is simple so we
+use fixed coordinate frames. By Cauchy's estimate,
+differentiating at $\epsilon_*(T)$ gives $J_2+o(1)$ on the
+right. Each candidate symmetry negating the missing angle
+acts as minus the identity on this skew entry. Since
+$R_T'(\epsilon_*(T))$ is bounded, the norm of the odd
+response operator at $R_*$ is at least $c/T$. This rules
+out exponential agreement.
+
+Under the stated bound on $B$, Corollary~\ref{cor:budget-rank}
+gives rank at least two on rotations at every nearby failure
+of cost at least four. Thus those failures lie in countably
+many codimension-two patches on each nearby spectral slice,
+by the implicit function theorem. This is precisely the
+removal step of Proposition~\ref{prop:budget-local}, now
+obtained from first derivatives alone. The remainder of that
+proof applies by the two conclusions above. Finally use
+\eqref{eq:budget-small}.
+\end{proof}
+
+\paragraph{Limit of the count.}
+For a half-turn with $p=1$, the single step
+$\{5,8\}\to\{1,5\}$ can cost two by \eqref{eq:budget-cost},
+leaving just one guaranteed constraint at a destination of
+cost four. For a signed reversal with $p=0$, the step
+$\{5,9\}\to\{1,5\}$ can cost three. Neither example constructs
+an adjoint or a basin. They identify exactly where the present
+dimension bounds can cease to suffice. At a fully coupled
+rotation, exclusion of the fast symmetry is itself still a
+separate problem.

@@ -1,0 +1,316 @@
+\section{A separated largest singular value}\label{sec:largegap}
+
+The fixed cone in Section~\ref{sec:quaternion} becomes ineffective
+as $c/a$ grows. There is a second way to use the quaternion equations.
+We group the two lowest target eigenvectors together and estimate the
+total exchange of energy between this plane and its complement. This
+gives a result in the opposite regime, even if \emph{both} spectral
+ratios are large.
+
+\begin{theorem}[A large upper gap or a small lower gap]\label{thm:largegap}
+Let $d=3$ and $0<a\le b\le c$. Each of the following conditions
+suffices for convergence for Haar-almost every relative rotation:
+\[
+ \boxed{\quad c\ge 256\, b^2/a\qquad\text{or}\qquad b\le 1.01\,a.\quad}
+\]
+Under either condition, failure with a rank-one limit of singular
+value at most $b$ requires a half-turn. The statements hold at every scale.
+\end{theorem}
+
+In particular the lower-gap tolerance here does not shrink as
+$c/a\to\infty$. For any fixed $a,b$ the first condition covers the
+entire tail in $c$, for example the spectra $(1,L,256L^2)$ for every
+$L\ge1$. The numerical constants are conservative. For example, the more
+precise test below applies already at $(1,2,256)$: then $d_0=506$,
+$M<14$ and the right side of \eqref{eq:largegap} is less than $405$.
+
+\paragraph{Proof idea.}
+Suppose the limit retains $a$ or $b$. The smallest predictor singular
+value must then correspond to the lost direction $c$. The polar
+quaternion and the tangent vector for that direction span a plane
+which must end at the bottom of the target spectrum. At entry the off-diagonal coupling of the last tangent vector
+to the other two tangent vectors vanishes. We show that when the upper gap is large, the energy generated
+in this second cross term is strictly less than the energy it would
+need to return the plane to the bottom. Both energies must vanish.
+
+\begin{proposition}[A two-plane test]\label{prop:largegap}
+Put $l=b-a$ and $d_0=2(c-b-l)$. Suppose $d_0\ge 4(2b+l)/3$. Define
+\begin{equation}\label{eq:ratioExplicit}
+ M=\left(1+\log\frac{2c}a+\frac{8bl}{a(a+b)}\right)
+       \exp\left(\frac{16bl}{a d_0}\right).
+\end{equation}
+For $b<2a$ one may instead use $M=1+\log(c/(2a-b))$.
+If
+\begin{equation}\label{eq:largegap}
+ d_0>(4+4\sqrt{2M})\sqrt{(b+c)l},
+\end{equation}
+then no rotation other than a half-turn can have
+$m_\infty\le 2b-\lambda$.
+\end{proposition}
+
+\subsection{The cost of tilting the low plane}
+
+We use the notation and velocity formulas of Section~\ref{sec:quaternion},
+with $\lambda=a+b+c$ and $\lambda_1=2a-\lambda$,
+$\lambda_2=2b-\lambda$, $\lambda_3=2c-\lambda$.
+Argue under the ceiling $m\le\lambda_2$. Keep the quaternion $q$
+and the \emph{last} tangent vector $f_3$ together. Write
+$F=(f_1,f_2)$, and in the order $(q,F,f_3)$ denote the blocks by
+\[
+ [\mathcal D]=
+ \begin{pmatrix}
+ m&g^\top&\gamma\\
+ g&B&h\\
+ \gamma&h^\top&n
+ \end{pmatrix},\qquad
+ C_{ii}=\tfrac12(m+B_{ii})\ (i=1,2),\qquad C_{33}=\tfrac12(m+n).
+\]
+Here $B$ and $g$ denote just the first two tangent indices.
+Keep $W_i$ from Lemma~\ref{lem:qframes} and put
+\[
+ W=\diag(W_1,W_2),\qquad
+ J=\diag(J_1,J_2),\qquad
+ J_i=\frac{\sigma_i+\sigma_3}{\log(\sigma_i/\sigma_3)},\qquad
+ K_2=\frac{\sigma_1+\sigma_2}{\log(\sigma_1/\sigma_2)} .
+\]
+Our main variable is the excess trace of the plane $(q,f_3)$ over
+the minimum possible trace:
+\[
+ f=m+n-(\lambda_1+\lambda_2)=m+n+2c .
+\]
+It is nonnegative by the minimum principle for the sum of two
+eigenvalues. If it vanishes, this plane is the low eigenspace
+because $\lambda_2<\lambda_3$. In particular $q$ is then orthogonal
+to the real quaternion $e$.
+
+\begin{lemma}[Separation and exchange]\label{lem:exchange}
+Under the ceiling, if $d_0>0$, then $\sigma_2>\sigma_3$ for all $t>0$,
+$h(0+)=0$, $n\le\lambda_2$, and
+\begin{align}
+ 0\le f&\le 2l,\qquad
+ d_0 f\le |g|^2+|h|^2\le 2(b+c) f,\label{eq:planeenergy}\\
+ 2\dot m&=g^\top Wg+W_3\gamma^2,\qquad
+ -2\dot n=h^\top Jh+W_3\gamma^2,\label{eq:planeangular}\\
+ 2\partial_t|h|^2
+ &=-h^\top(B-nI)Jh-\gamma h^\top(W+W_3I)g .\label{eq:planeh}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Initially the tangent compression has smallest eigenvalue
+$n\le\lambda_2$ by interlacing. At entry choose the tangent basis
+diagonalizing that compression in decreasing order, as dictated by
+$\dot H(0)=\sym(R^\top D)-I$. Whenever $n\le\lambda_2$ we have
+$f\le2l$ and
+\[
+ \lambda_{\min}(B)\ge\lambda_3-f,\qquad B-nI\succeq d_0 I .
+\]
+Indeed $\tr B=\lambda+\lambda_3-f$ and $\lambda_{\max}(B)\le\lambda$.
+In particular the bottom eigenline separates immediately, $h(0+)=0$,
+and $\sigma_2>\sigma_3$ holds for small positive times.
+
+While this gap persists the frame equations are
+\[
+ 4\dot q=FWg+W_3\gamma f_3,\qquad
+ 4\dot f_3=-FJh-W_3\gamma q,\qquad
+ 4\dot F=-q(Wg)^\top+f_3(Jh)^\top+F\Xi ,
+\]
+where $\Xi$ is skew. These follow from Lemma~\ref{lem:qframes}
+by differentiating the bottom eigenvector instead of the top one.
+They give \eqref{eq:planeangular} and \eqref{eq:planeh} by
+differentiation, since the $\Xi$ term drops out of $|h|^2$.
+Thus $n$ cannot increase. As $C_{22}-C_{33}\ge d_0/2$,
+the inverse singular value equations
+$\partial_t(1/\sigma_i)=\sigma_i-C_{ii}$ preclude a first
+contact of $\sigma_2,\sigma_3$: their inverse gap $x_3-x_2$
+has derivative at least $d_0/2-\sigma_2\sigma_3(x_3-x_2)$.
+Here and below $x_i=1/\sigma_i$. Crossings within $F$ are harmless:
+use local analytic branches as in Lemma~\ref{lem:partialalign};
+the quantities on the left of the differential identities are
+independent of the choice within $F$.
+
+To check \eqref{eq:planeenergy}, the two eigenvalues of the low
+compression are $\lambda_i+\epsilon_i$, $i=1,2$, and those of
+$B$ are $\lambda_3-\delta_3,\lambda-\delta_4$ in increasing order.
+By the variational principle all increments are nonnegative and
+$\sum\epsilon_i=\sum\delta_i=f$. Subtract the traces of the squares
+of the two compressions from $\tr\mathcal D^2$ and divide by two.
+The result is $|g|^2+|h|^2$, bounded below by
+$(\lambda_3-\lambda_2)f-f^2$ and above by $(\lambda-\lambda_1)f$.
+This proves both estimates.
+\end{proof}
+
+Define the total energy in the last tangent direction by
+$\mathcal E=\int_0^\infty h^\top Jh\,\dd t$. If the ceiling holds,
+the final predictor retains $a$ or $b$. The third singular direction
+corresponds to loss of $c$, since the two small singular values are
+asymptotic to the reciprocals of the lost values divided by $t$
+and $c>b$. More explicitly, \eqref{eq:profile} separates the last
+singular line, and its limiting target pairing is $-c$. Hence
+$C_{33}\to-c$ and $f\to0$. Integrating \eqref{eq:planeangular}
+and $2\dot f=g^\top Wg-h^\top Jh$ gives
+\begin{equation}\label{eq:planetotals}
+ \begin{aligned}
+ \int g^\top Wg&\le\mathcal E\le4l,\qquad
+ \int W_3\gamma^2\le4l,\qquad
+ \int K_2 B_{12}^2\le 4l,\\
+ \sup_t f(t)&\le\mathcal E/2,\qquad
+ \sup_t(|g|^2+|h|^2)\le(b+c)\mathcal E .
+ \end{aligned}
+\end{equation}
+Unmarked integrals are over all training times. The bounds on the first two integrals and on $W_3\gamma^2$ use
+$\lambda_1\le m,n\le\lambda_2$ and $f(\infty)=0$. The bound on
+$K_2B_{12}^2$ follows from \eqref{eq:qprefix}: $a\le C_{11}\le b$ by monotonicity and the
+limit. At a tie in the first two singular values, $C_{11}$ can jump
+upward, which only helps the bound; on a persistent tie take the
+product $K_2B_{12}^2$ as zero since $B_{12}=0$.
+All the improper integral bounds follow first on compact subintervals
+of $t>0$, then by nonnegativity and the endpoint limits.
+
+\subsection{A bound on the angular speeds}
+
+The estimates in \eqref{eq:planetotals} control the forcing in
+\eqref{eq:planeh} provided $W_3/W_2$ stays bounded. When $b$ is
+large compared with $a$ we cannot presume that $C_{22}$ stays
+negative. We bound the time spent with $C_{22}$ near or above zero.
+
+\begin{lemma}\label{lem:planeweights}
+Under the hypotheses of Lemma~\ref{lem:exchange} and the ceiling,
+$W_3/W_2\le M$ with either applicable choice in
+Proposition~\ref{prop:largegap}.
+\end{lemma}
+\begin{proof}
+Set $L=\log(x_3/x_2)\ge0$. Since
+$W_3/W_2=\phi(\log(x_2/x_1)+L)/\phi(\log(x_2/x_1))$ with
+$\phi(s)=s/(1-e^{-s})$, $\phi(0)=1$, we have $W_3/W_2\le1+L$
+by $0\le\phi'\le1$. Also $\sigma_2\le(1+L)W_1$.
+From the trace identity and $C_{11}\ge a$,
+\[
+ C_{22}=(m-n)/2-C_{11}\le l-a=b-2a.
+\]
+If $b<2a$, comparison of $\dot x_i=1/x_i-C_{ii}$ gives
+$x_3\le c x_2/(2a-b)$ as $C_{33}\ge-c$. This proves the shorter bound.
+
+In general set $L_0=\log(2c/a)$. Whenever $L\ge L_0$,
+\[
+ \dot L\le\sigma_2(C_{22}+ce^{-L})
+ \le b\sigma_2\,\mathbf 1_{\{C_{22}\ge-a/2\}} .
+\]
+Split the exceptional times into two sets.
+On $S=\{C_{22}\ge-a/2,\ f<a/2\}$, write $\delta=\lambda-B_{11}$.
+Since $B_{22}=\lambda_3+\delta-f$ and $m\le\lambda_2$,
+$C_{22}\le-a+\delta/2$, whence $\delta\ge a$.
+Also $B_{11}-\lambda_3\ge 4a$ by $C_{11}\ge a$.
+The two eigenvalues of $B$ straddle $B_{11}$, so
+\[
+ B_{12}^2=(\lambda_{\max}(B)-B_{11})(B_{11}-\lambda_{\min}(B))
+ \ge \tfrac12\delta(B_{11}-\lambda_3)\ge a(a+b)/2 .
+\]
+The last two factors before multiplication by $1/2$ are both at
+least $a$ and sum to $2(a+b)$. Thus $K_2\ge\sigma_2$ and
+\eqref{eq:planetotals} imply $\int_S\sigma_2\le 8l/[a(a+b)]$.
+In particular a persistent upper singular tie cannot occur on $S$.
+
+On $P=\{f\ge a/2\}$ use $W_i,J_i\ge W_1$ for $i=1,2$ and
+\eqref{eq:planeenergy} to obtain
+\[
+ \frac{ad_0}2\int_P W_1
+ \le\int(g^\top Wg+h^\top Jh)\le8l .
+\]
+For $Y=1+\max(L,L_0)$ the two bounds give
+$\dot Y\le b\sigma_2\mathbf 1_S+b W_1\mathbf 1_P Y$.
+Gronwall's inequality proves \eqref{eq:ratioExplicit}.
+\end{proof}
+
+\paragraph{Near a repeated predictor singular value.}
+The coefficients $J_1,J_2$ are not ordered in general. We need
+$\max(J_1,J_2)\le4 K_2$ when $\sigma_1>\sigma_2$.
+Clearly $J_1\le K_2$. For the other coefficient use
+$C_{33}\le\lambda_2<0$, $C_{22}-C_{33}\ge d_0/2$ and
+$C_{22}=(m-n)/2-C_{11}\ge-l-b$. The equations for $x_i$ give
+\[
+ (x_3^2-x_2^2)'\ge d_0 x_2,\qquad
+ (x_2^2-x_1^2)'\le 2(2b+l)x_2 .
+\]
+Both gaps start at zero. Thus when $d_0\ge4(2b+l)/3$, writing
+$y=\log(x_2/x_1)$, we get
+\[
+ e^{2L}-1\ge\tfrac23(1-e^{-2y}),\qquad
+ L\ge\tfrac14(1-e^{-2y})
+\]
+by concavity of the logarithm and $\log(5/3)>1/2$. Consequently
+\[
+ \frac{J_2}{K_2}=\frac{y(1+e^{-L})}{L(1+e^y)}
+ \le\frac{8(y+1/2)}{1+e^y}\le4
+\]
+since $1/(1-e^{-2y})\le1+1/(2y)$ and $e^y\ge2y$.
+
+\subsection{Closing the energy estimate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:largegap}]
+Let $U=\sqrt{(b+c)\mathcal E}$. By \eqref{eq:planetotals} this
+bounds the combined norm of $g,h$. The diagonal terms of
+$h^\top(B-nI)Jh$ dominate $d_0 h^\top Jh$. The mixed term has
+integral in absolute value at most
+\[
+ \int (J_1+J_2)|B_{12}h_1h_2|
+ \le 2U\left(\int K_2 B_{12}^2\right)^{1/2}
+          \mathcal E^{1/2}
+ \le 4 U\sqrt{l\mathcal E},
+\]
+by Cauchy--Schwarz, since
+$(J_1+J_2)|h_1 h_2|\le
+(h^\top Jh)^{1/2}(J_1h_2^2+J_2h_1^2)^{1/2}$
+and $\max J_i\le4K_2$ off ties. At persistent ties $B_{12}=0$.
+For the other term in \eqref{eq:planeh}
+use $W_3\le M W_2\le M J_1$. Pair $h_1$ with its energy and $g_2$
+with its own, avoiding the potentially large ratio $W_3/W_1$:
+\[
+ \begin{aligned}
+ \int|\gamma h^\top(W+W_3I)g|
+ &\le 2U\int W_3|\gamma|\sqrt{h_1^2+g_2^2}\\
+ &\le 2U\left(\int W_3\gamma^2\right)^{1/2}
+          \left(M\int(J_1 h_1^2+W_2g_2^2)\right)^{1/2}
+ \le 4U\sqrt{2Ml\mathcal E}.
+ \end{aligned}
+\]
+As $h(0+)=0$, integration of \eqref{eq:planeh}, discarding the
+nonnegative terminal squared norm, gives
+\[
+ d_0\mathcal E\le
+ (4+4\sqrt{2M})\sqrt{(b+c)l}\,\mathcal E.
+\]
+Thus \eqref{eq:largegap} forces $\mathcal E=0$, so $f(0+)=0$.
+The initial quaternion lies in the low plane and the initial rotation
+is a half-turn.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:largegap}]
+Normalize $a=1$ in the homogeneous inequalities.
+If $c\ge256b^2$, put $s=c/b^2\ge256$. Then $d_0\ge1.98c\ge4(2b+l)/3$,
+$b+c\le1.01c$ and \eqref{eq:ratioExplicit} gives
+\[
+ M\le 1.04 b\,[9+\log(2s)] .
+\]
+Indeed $16bl/d_0<0.032$, and
+$1+\log(2s)+2\log b\le b[1+\log(2s)]$.
+To verify \eqref{eq:largegap} it suffices, after division by $b\sqrt c$, that
+\[
+ 1.98\sqrt{s}>\sqrt{1.01}
+       \big(4+4\sqrt{2.08[9+\log(2s)]}\big).
+\]
+At $s=256$ the left side exceeds $31$ and the right side is below
+$27$. After division by $\sqrt s$ the right side decreases.
+
+If $b\le1.01$, Theorem~\ref{thm:moderate} suffices for $c\le5/2$.
+For $c\ge5/2$ we have $d_0\ge 2(c-1.02)\ge1.18c\ge4(2b+l)/3$ and
+$(b+c)l\le0.0141c$. It suffices that
+\[
+ 1.18\sqrt c>
+ \sqrt{0.0141}\big(4+4\sqrt{2[1+\log(c/0.99)]}\big).
+\]
+This holds at $5/2$ and again the right side divided by $\sqrt c$
+decreases. In both regimes the proposition eliminates the two
+lowest levels off the half-turns. Apply the connectedness argument
+at the end of the proof of Theorem~\ref{thm:moderate}.
+\end{proof}

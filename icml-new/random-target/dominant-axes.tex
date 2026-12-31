@@ -1,0 +1,829 @@
+\section{Learning at arbitrary scale with separated leading values}
+\label{sec:dominant-axes}
+
+We now allow the strongest direction to mix with \emph{all} the
+others at initialization. When its target value tends to infinity,
+this direction is learned in a short initial interval. The matrix
+left on the other axes need not be orthogonal. We identify this
+matrix and show that the change in its singular values helps
+with the random-target problem.
+
+Order the singular values as usual, $0<\beta_1\le\cdots\le\beta_d$,
+and let $P_d(D)$ be the Haar probability of failure from $R$
+in \eqref{eq:flow}. Write
+\[
+       \delta_p(D)=\max_{p<j\le d}\frac{\beta_{j-1}}{\beta_j}.
+\]
+Thus $\delta_p$ controls the gaps above the bottom $p$ values,
+including the gap to that block.
+
+\begin{theorem}[Separated leading values without a scale bound]
+\label{thm:dominant-axes}
+In each fixed dimension $d\ge3$,
+\begin{equation}\label{eq:dominant-all}
+       \lim_{\epsilon\downarrow0}\ 
+           \sup_{\delta_2(D)\le\epsilon} P_d(D)=0 .
+\end{equation}
+Neither the scale of $D$ nor the ratio $\beta_1/\beta_2$ is
+restricted. More generally, if $2\le p<d$ and $d-p\ge p-1$,
+then for every $0<a<b<\infty$,
+\begin{equation}\label{eq:dominant-block}
+       \lim_{\epsilon\downarrow0}
+       \sup_{\substack{\delta_p(D)\le\epsilon\\
+                   a\le\beta_1\le\beta_p\le b}}P_d(D)=0 .
+\end{equation}
+The bottom block here can have arbitrary multiplicities.
+For the first limit along a sequence on which every singular
+value has a limit in $[0,\infty]$, almost every single draw
+of $R$ succeeds for all sufficiently late members. The same
+holds in the second limit if the bottom block converges.
+\end{theorem}
+
+For example, take any positive diagonal $p$-by-$p$ matrix $B$
+and $D=\diag(B,L,L^2,\ldots,L^{p-1})$. For almost every rotation
+in $\SO(2p-1)$ the same start learns every sufficiently large
+$L$. For almost every $B$ we can omit the last direction
+and work in $\SO(2p-2)$ instead
+(Corollary~\ref{cor:dominant-two}, $p\ge3$).
+The threshold may depend on the rotation. These are limits
+of the actual failure probability; they do not prove that the
+probability is zero at a fixed finite separation.
+Corollary~\ref{cor:successive-scales} below gives the bounded-scale
+case of \eqref{eq:dominant-all} with a stronger simultaneous
+conclusion and a quantitative trajectory estimate.
+
+For a full-dimensional target law, draw $U,V$ independently
+from Haar measure on $\SO(d)$ and draw $z\in\R^d$ independently
+with a density. For each $\lambda>0$ the matrix
+\[
+       T_\lambda=U\diag(\e^{\lambda z_1},\ldots,
+                           \e^{\lambda z_d})V^\top
+\]
+has a density on $\GL^+(d)$ by the singular-coordinate map
+at simple spectra. Almost surely this one draw learns
+$T_\lambda$ for every sufficiently large $\lambda$. Indeed
+the exponents are distinct; condition on them and order the
+axes, preserving the Haar law of the relative rotation.
+Any mixture of positive and negative exponents is allowed.
+
+\paragraph{Proof strategy.}
+For a diverging leading value the first stage is governed by
+an auxiliary equation driven by a rank-one matrix. It ends in
+finite rescaled time, with one infinite singular value and an
+invertible finite block. We show that this block gives the
+initial data for the remaining training problem. The errors
+from earlier stages decay in time, so the reduction can be
+iterated without an upper bound on the ratios of consecutive
+gaps. For \eqref{eq:dominant-all} we stop in the plane.
+For \eqref{eq:dominant-block}, each elimination adds one
+continuously distributed singular value to the remaining
+initial matrix until at most one is fixed. A time shift then
+allows the ordinary full-dimensional measure-zero argument.
+
+\subsection{The equation driven by a single direction}
+
+In the current dimension $n\ge2$ write $e=e_n$, $P=ee^\top$.
+Allow any start $Y\in\GL^+(n)$ and put $m(Y)=e^\top(\pol Y)e$.
+We need the following two facts about
+\begin{equation}\label{eq:dominant-pure}
+            X'=\K_X(P),\qquad X(0)=Y .
+\end{equation}
+The prime denotes differentiation in the fast time $v$.
+This equation has no predictor penalty. Its finite-time
+singularity belongs only to this auxiliary problem.
+
+\begin{lemma}[The remaining block at blow-up]
+\label{lem:dominant-pure}
+If $m(Y)>-1$, the maximal time $v_*$ in
+\eqref{eq:dominant-pure} is finite. Exactly one singular
+value $z$ tends to infinity, with $(v_*-v)z\to1$.
+Choose its left and right unit vectors $l,r_0$ tending to $e$.
+Let $U(l),U(r_0)$ be the direct plane rotations taking $e$
+to these vectors. Then
+\[
+ X=U(l)\diag(M,z)U(r_0)^\top,\qquad
+                  M\longrightarrow \mathcal D_n(Y)\in\GL^+(n-1).
+\]
+The map $\mathcal D_n$ is real analytic on $m(Y)>-1$ and
+equivariant for independent left and right rotations fixing $e$.
+\end{lemma}
+
+\begin{proof}
+\textit{Blow-up and alignment.}
+Order the singular values $\sigma_i$ of $X$ decreasingly and
+put $p_i=(l_i^\top e)(r_i^\top e)$ in paired singular frames.
+As in Lemmas~\ref{lem:align} and~\ref{lem:partialalign},
+\[
+  (1/\sigma_i)'=-p_i,\qquad
+  m' \ge \tfrac12\sigma_n(1-m^2),\qquad \sum_i p_i=m .
+\]
+Indeed $\|\skw((\pol X)^\top P)\|_F^2=(1-m^2)/2$.
+The partial sums of the $p_i$ are nondecreasing: the removed
+penalty acts only on the radial equations, including at a tie.
+If the solution were global, $\sigma_n\ge(c+v)^{-1}$ would
+give $m\to1$, contradicting $(\sum_i1/\sigma_i)'=-m$.
+At the finite endpoint the reciprocal radii have limits
+and there can be no loss of invertibility. Thus $z=\sigma_1$
+diverges.
+
+The leading pairing $p_1$ is eventually bounded below by
+a positive constant, since it is nondecreasing and $1/z\to0$.
+A persistent top multiplicity is then impossible: the symmetric
+part of a rank-one compression has at most one positive
+eigenvalue, whereas persistence would make it a positive
+multiple of the identity. At regular times the pair formula
+of Lemma~\ref{lem:partialalign} gives
+\[
+ p_1'\ \ge\
+ \frac{\Lmean(z,\sigma_n)}{2}
+       \sum_{j>1}\big((l_j^\top e)^2(r_1^\top e)^2+
+                      (l_1^\top e)^2(r_j^\top e)^2\big)
+ \ \ge\ \Lmean(z,\sigma_n)p_1(1-p_1).
+\]
+The coefficient has infinite integral since
+$z\ge1/(v_*-v)$, $\sigma_n$ is bounded below and
+$\Lmean(z,\sigma_n)\gtrsim z/\log z$ for large $z$.
+Possible jumps are upward, so $p_1\to1$. Hence
+$1/z\sim v_*-v$. Any second diverging radius would have
+reciprocal $o(v_*-v)$ since $p_j\to0$ for $j>1$, contradicting
+the ordering. The orientations and bounded invertibility
+of $M$ follow.
+
+\paragraph{Convergence and analyticity of the smaller block.}
+We give the frame equations also for later use. For a driving
+matrix $A$, let $g$ denote the two mixed columns (upper right
+and transposed lower left) of $U(l)^\top A U(r_0)$. Write
+$W$ for the two columns formed by the first $n-1$ entries of
+$U(l)^\top \dot l$ and $U(r_0)^\top\dot r_0$. With
+$\mathcal L=\left(\begin{smallmatrix}0&M\\M^\top&0\end{smallmatrix}\right)$,
+\begin{equation}\label{eq:dominant-frame}
+ W=K g,\qquad
+ K=(z\,\mathrm{Id}-\mathcal L)^{-1}
+                  \Lmean(\mathcal L^2,z^2\mathrm{Id}).
+\end{equation}
+Here and below the two columns are stacked into one vector.
+Indeed, the mixed columns of the velocity are
+$(z\,\mathrm{Id}-\mathcal L)W$. A penalty $-\K_X(X)$
+does not affect them. The old block has velocity
+$\K_M(A_{oo})-\Omega M+M\Xi$ without the penalty, where
+$A_{oo}$ is the complementary block in these frames and
+$\Omega,\Xi$ are the two complementary frame velocities.
+For $h=(l_{e^\perp},(r_0)_{e^\perp})$ small the direct rotations
+give $|\Omega|+|\Xi|\le C|h||W|$, since their infinitesimal
+generators at zero have only mixed entries.
+
+For $A=P$, $g=-h+O(|h|^3)$, $A_{oo}=O(|h|^2)$ and
+$\dot z=z^2p_1$. With $q=\log z$ the preceding equations give
+\begin{equation}\label{eq:dominant-log}
+ \frac{\dd h}{\dd q}=-\frac{h}{2q}
+       +O\left(\frac{|h|}{q^2}+\frac{|h|^3}{q}\right),\qquad
+ \left|\frac{\dd M}{\dd q}\right|\le C\frac{|h|^2}{q}.
+\end{equation}
+Indeed $K=(z\,\mathrm{Id}+\mathcal L)
+(2q\,\mathrm{Id}-\log\mathcal L^2)^{-1}$, and the change
+from $W$ to $\dot h$ is $\mathrm{Id}+O(|h|^2)$.
+The estimates extend to a fixed complex neighborhood of
+the compact range of the old block, using transposes and
+the analytic matrix logarithm. Starting at a large $q_0$
+with $h$ small, the Hermitian norm satisfies
+$|h(q)|\le |h(q_0)|(q_0/q)^{1/4}$, and total motion of
+$M$ is at most $C|h(q_0)|^2$. This closes the estimates
+also for nearby complex initial data. The entry at
+$z=\exp(q_0)$ is analytic by transversality. Uniform convergence
+on the smaller complex neighborhood proves analyticity of
+the limit. Equivariance follows from the construction.
+\end{proof}
+
+\subsection{The distribution of the remaining matrix}
+
+Let $\mathcal A_{n,k}$, $0\le k\le n$, denote the class of laws
+obtained by taking
+\[
+           Y=U\diag(s_1,\ldots,s_k,1,\ldots,1)V^\top
+\]
+with a joint density in the $k$ positive numbers and the two
+rotations, relative to Lebesgue and Haar measures. No
+independence is required. In particular a Haar rotation has
+a law in $\mathcal A_{n,0}$. These classes describe measures
+on matrices, so a parametrization need not be unique.
+
+\begin{lemma}[One new random singular value]\label{lem:dominant-density}
+If $Y$ has law in $\mathcal A_{n,k}$, then $m(Y)>-1$ almost
+surely, and $\mathcal D_n(Y)$ has law in
+$\mathcal A_{n-1,\min(k+1,n-1)}$.
+\end{lemma}
+
+\begin{proof}
+By absolute continuity it suffices to take independent Haar
+frames and independent positive variables with strictly
+positive densities: a density relative to the resulting
+output law can be pulled back to its parameter space.
+The excluded antipode $UV^\top e=-e$
+has probability zero. The output law is invariant under
+independent left and right rotations. It therefore suffices
+to identify the law of its singular values: multiplying by
+two fresh independent Haar rotations preserves the law and
+randomizes the two singular frames.
+
+Put $k'=\min(k+1,n-1)$. In the initial singular frames the
+driving matrix is $(U^\top e)(V^\top e)^\top$. In the
+unit block, every direction orthogonal to both factors
+stays fixed and decoupled. At least $(n-k-2)_+$ such
+directions survive, giving that many unit singular values
+in the limit. To detect the others take the first $k'$ traces
+of powers of $\mathcal D_n(Y)^\top\mathcal D_n(Y)$.
+They are real analytic in the input parameters on a connected
+domain: write the two rotations as $(UV^\top,V)$ and use
+the bundle over the sphere minus $-e$ with connected fiber
+$\SO(n-1)$. It is enough to exhibit rank $k'$ at one point.
+Then the traces have a density by the analytic zero-set
+theorem and local submersion coordinates. After subtraction
+of the fixed unit terms these are the power sums of the
+remaining squared values. Their law implies a density for
+the ordered remaining values, since the power-sum map is
+locally Lipschitz and carries null sets to null sets in
+equal dimension.
+
+For $k\ge n-1$ put arbitrary distinct singular values on
+the first $n-1$ diagonal entries and force only the last
+one. The other entries do not move. For $k\le n-2$, keep
+the $k$ free entries diagonal and put a rotation through
+$\theta\in[0,\pi)$ in a unit plane containing $e$.
+This plane contributes a nonconstant analytic singular
+value. Indeed reflect its other column to make the planar
+start symmetric with eigenvalues $1,-1$, leaving the
+forcing fixed. The negative eigenvalue $-w$ satisfies
+$w'=-w^2|n_-^\top e|^2$ for a negative unit eigenvector
+$n_-$. Its limit is positive in magnitude by
+Lemma~\ref{lem:dominant-pure}, equals one at $\theta=0$,
+and is strictly below one at positive $\theta$ since the
+initial overlap is nonzero. Right reflection preserves the
+singular values throughout by equivariance. Choose a point of
+nonzero derivative and take the other free values distinct
+and different from this value. The Vandermonde determinant
+gives the claimed rank in both cases.
+\end{proof}
+
+\begin{lemma}[A single fixed singular value]\label{lem:dominant-shift}
+For any fixed positive diagonal target $B$ of size $p\ge2$,
+almost every initial matrix of law in $\mathcal A_{p,p-1}$
+or $\mathcal A_{p,p}$ learns $B$ under \eqref{eq:flow}.
+\end{lemma}
+\begin{proof}
+The exceptional set in $\GL^+(p)$ is Lebesgue-null.
+Indeed the classification in Proposition~\ref{prop:profile}
+uses only positive initial radii and positive determinant.
+At a failure with a nonempty retained block, the late
+graphs of Lemma~\ref{lem:graph} have positive codimension
+already from the missing skew row, including at ties.
+The trajectory eventually lies on such a graph by
+Lemma~\ref{lem:local}. Take integer entry times and countably
+many frame charts and pull back by the finite-time flow,
+a local diffeomorphism. For collapse of all directions the initial polar
+factor must equal $-I_p$ by alignment, also a null condition.
+
+For $k=p$ the singular-coordinate map has full rank at
+distinct radii. For $k=p-1$ it spans the tangent to the
+hypersurface of matrices with one simple unit singular
+value, almost surely. This follows by varying both frames
+and all free radii. The velocity of the unit radius is
+$u^\top Bv-1$ for its unit singular vectors, nonzero almost
+surely by analyticity in the frames. Adjoin a time in $(0,1)$
+with an independent density and flow for that time. The
+resulting map has full rank: the missing velocity direction
+at time zero is transported by the invertible differential
+of the flow. Thus the new law has a density. The time shift
+does not change success.
+\end{proof}
+
+\subsection{Passing to the next direction in the actual flow}
+
+We justify using the finite matrix of Lemma~\ref{lem:dominant-pure}
+as a new initialization. A finite-time approximation alone would
+not suffice, because the next target may be arbitrarily small.
+We keep an error term to allow for all preceding directions.
+Consider sequences of equations, suppressing the sequence index,
+\begin{equation}\label{eq:dominant-perturbed}
+ \dot X=\K_X(A+E(t)-X),\qquad A=\diag(B,r),\qquad
+ \|E(t)\|\le\delta(1+t)^{-4},
+\end{equation}
+where $X(0)\to Y\in\GL^+(n)$, $m(Y)>-1$, $\delta\to0$,
+$r>0$ and $0\prec B$ is diagonal with $\|B\|/r\to0$.
+When $r\to\infty$ require also $\delta\le r^{-6}$.
+Assume $E$ is continuous. Singular value comparison
+as in Proposition~\ref{prop:profile} gives global existence
+and invertibility for every member of the sequence.
+
+\begin{proposition}[Reduction with an integrable error]
+\label{prop:dominant-reduce}
+Suppose $r$ tends to a limit in $[0,\infty]$. For every sufficiently
+late member of the sequence, after a finite
+initial interval, an orthogonal change of frames separates
+the largest singular value. It tends to $r$ as training time
+tends to infinity, and the two frames tend to the identity.
+In suitable units the remaining matrix satisfies the same flow equation
+with target $B/s$ and a new error
+bounded by $\delta'(1+t)^{-4}$ in its own time, where:
+\begin{enumerate}
+\item If $r\to\infty$, then $s=1$, its initial matrix tends to
+$\mathcal D_n(Y)$ and $\delta'\le 2r^{-6}$.
+\item If $r$ has finite limit $r_*$, one can take $s$ with
+$\|B\|/s\to0$. Its initial matrix tends to a rotation
+$\mathcal Q_{n,r_*}(Y)$ and $\delta'\to0$. The rotation
+depends only on $Y,r_*$ and is equivariant under independent
+left and right rotations fixing $e$.
+\end{enumerate}
+In particular learning the reduced target implies learning
+$A$ for the same member of the sequence.
+\end{proposition}
+
+\begin{proof}
+\textit{Estimates after separation.}
+We record the estimates for a top value $r\ge1$; in the
+second case we will normalize it to one. Use the frames of
+\eqref{eq:dominant-frame} and put
+\[
+          a^2=1-l^\top A r_0/r,\qquad
+          m_0=\sigma_{\min}(X).
+\]
+Here $r_0$ denotes the right unit vector, not the limiting
+target value. Near $l=r_0=e$, $a\asymp |h|$ and the mixed
+columns $g$ of $A$ satisfy $|g|\asymp ra$, uniformly for
+$\|B\|/r$ small. If $z\ge2\|M\|$, the eigenvalues
+$(z\pm\sigma)/(2\log(z/\sigma))$ of $K$ yield
+\[
+ \frac{c z}{\log(Cz/m_0)}\,\mathrm{Id}\preceq K
+               \preceq C z\,\mathrm{Id}.
+\]
+Using $W=K(g+g_E)$, where $g_E$ comes from $E$, gives
+\begin{align}
+ (a^2)'&=-g^\top K(g+g_E)/r
+   \le-\frac{c r z}{\log(Cz/m_0)}a^2+C(z/r)\|E\|^2,
+                                  \label{eq:dominant-angle}\\
+ \dot z&=z^2\big(r(1-a^2)-z+O(\|E\|)\big),\qquad
+          |W|\le Cz(ra+\|E\|). \label{eq:dominant-radius}
+\end{align}
+The smaller block satisfies $\dot M=\K_M(B+F-M)$ with
+\begin{equation}\label{eq:dominant-error}
+  \|F\|\le \|E\|+Cra^2+C m_0^{-1}a|W|.
+\end{equation}
+Indeed compressing $A$ changes $B$ by $O(ra^2)$ and the
+frame terms are $-\Omega M+M\Xi$. In paired singular
+coordinates $\Lmean(\sigma_i^2,\sigma_j^2)\ge\sigma_i\sigma_j$,
+so absorbing these terms into the target costs at most
+$C m_0^{-1}(|\Omega|+|\Xi|)$. We use Frobenius norms for
+the errors and operator norms for the singular value bounds.
+
+Suppose at time $t_0$ that $r/2\le z\le 2r$,
+$\|M\|\le r/8$, and $m_0^{-1}\le Cr(1+t_0)$.
+The last bound persists with a larger constant by the scalar
+comparison. Suppose also, for an error bound
+$\|E\|\le b(1+t)^{-4}$ on the tail, that
+\begin{equation}\label{eq:dominant-barrier}
+            a^2\le C_0 b^2 r^{-2}
+                 \log(Cr(1+t))(1+t)^{-8}
+\end{equation}
+at entry. For large $r$ with $b=r^{-6}$, or $r=1$ with
+bounded $b>0$ and $t_0$ large, this bound persists. Indeed
+the damping in \eqref{eq:dominant-angle} dominates
+$8/(1+t)$ and the forcing at equality for $C_0$ large.
+Equation~\eqref{eq:dominant-radius} preserves the stated
+bounds on $z$, and the target compression in the smaller
+block has norm at most $\|B\|+Cra^2+\|E\|<r/8$, so its
+largest singular value cannot cross $r/8$. Thus all three
+bounds close together. Substitution gives
+\begin{equation}\label{eq:dominant-tail}
+ \|F(t)\|\le b(1+t)^{-4}
+       +C r b^2\log(Cr(1+t))(1+t)^{-7}.
+\end{equation}
+In particular the frames tend to identity and $z\to r$.
+
+\paragraph{Entry when $r\to\infty$.}
+In time $v=rt$ the target is $\diag(B/r,1)$, the perturbation
+is $E/r$ and the penalty inside the operator is $-X/r$. Hence
+on every compact subinterval of $[0,v_*)$ we converge to
+\eqref{eq:dominant-pure}. Choose $v_0<v_*$ late, so that
+at $t=v_0/r$ the singular value $z_0$ is large, $a_0$ is
+small and $M$ is close to $\mathcal D_n(Y)$.
+
+Up to the first crossing of $z=r/2$, \eqref{eq:dominant-radius}
+gives $\dot z\ge crz^2$, hence a duration at most $C/(rz_0)$.
+Continue for $K_0(\log r)^2/r^2$ after that crossing, with
+$K_0$ a sufficiently large fixed constant. Throughout these
+two intervals $z\le 2r$ and $a^2\le a_0^2+o(1)$ by
+\eqref{eq:dominant-angle}. To justify control of $M$, work up
+to its first exit from a fixed small compact neighborhood of
+$\mathcal D_n(Y)$ inside $\GL^+(n-1)$. There $\|K\|\le Cz/\log z$,
+so
+\[
+ a|W|\le C\frac{rz}{\log z}a^2+
+             C\frac{z}{r\log z}\|E\|^2,\qquad
+ \int (ra^2+a|W|)\,\dd t\le C a_0^2+o(1)
+\]
+by integrating \eqref{eq:dominant-angle}. Thus the displacement
+of $M$ is at most
+\[
+ C a_0^2+C(1+\|B\|)\left(\frac1{rz_0}+
+                     \frac{(\log r)^2}{r^2}\right)+o(1).
+\]
+This excludes exit, taking $v_0$ late and then $r$ large.
+On the second interval $z\ge r/2$, so the damping of $a^2$
+is at least $cr^2/\log r$, with forcing at most $Cr^{-12}$.
+At the end $a^2\le Cr^{-14}\log r$, as required by
+\eqref{eq:dominant-barrier} with $b=r^{-6}$. The entry time
+so defined is $o(1)$ and independent of the auxiliary $v_0$:
+on $[0,v_0]$ in fast time the solution stays bounded for
+large $r$. Sending $v_0\uparrow v_*$ in the displacement
+estimate shows that the entry block tends to $\mathcal D_n(Y)$.
+By \eqref{eq:dominant-tail} the shifted error has the claimed
+bound.
+
+\paragraph{Entry when $r\to r_*<\infty$.}
+Use $v=r^2t$ and $Z(v)=X(v/r^2)/r$. Its target tends to
+$P$, and its error $\widetilde E=E(v/r^2)/r$ tends to zero
+locally uniformly for $v>0$, with
+$\|\widetilde E\|\le\delta r^7 v^{-4}$. The limiting equation is
+\begin{equation}\label{eq:dominant-regular}
+        Z'=\K_Z(P-Z).
+\end{equation}
+For $r_*>0$ we have ordinary convergence on compact time
+intervals from $Z(0)=Y/r_*$. For $r_*=0$ we claim convergence
+on compact subintervals of $(0,\infty)$ to the solution with
+\[
+       \sqrt{2v}\,Z(v)=\pol Y+O(\sqrt v)\qquad(v\downarrow0).
+\]
+This also treats errors initially much larger than $r$.
+
+Indeed in original time the reciprocal singular radii $y_i$
+satisfy $\dot y_i=1/y_i-\xi_i$ with
+$|\xi_i|\le r+\delta(1+t)^{-4}$. Monotonicity of $1/y$ gives
+\[
+ \left|y_i(t)-\sqrt{y_i(0)^2+2t}\right|\le rt+C\delta .
+\]
+Thus $\|X\|\le C/\sqrt{1+t}$ while $r^2t$ is small. By the
+polar equation in Lemma~\ref{lem:align} the speed of $\pol X$
+is at most $C\|X\|(r+\delta(1+t)^{-4})$, so its displacement
+is at most $C(\sqrt v+\delta)$. These estimates give compactness
+at each small positive $v$ and the stated entrance estimate
+for every limit. Ordinary continuous dependence from such
+times gives subsequential convergence on positive compact
+intervals. For uniqueness put $H=\sqrt{2v}\,Z$,
+$\tau=\frac12\log(2v)$. Then
+\[
+              \partial_\tau H=H-HH^\top H+\e^\tau\K_H(P).
+\]
+At $Q=\pol Y$ the derivative of the first two terms maps
+$J$ to $-2Q\sym(Q^\top J)$, a negative semidefinite operator.
+For two entrance solutions the segment between them lies
+within $O(\e^\tau)$ of $Q$ as $\tau\to-\infty$. Their distance
+therefore grows at rate at most $C\e^\tau$ times itself.
+This rate is integrable from $-\infty$ and the initial
+distance tends to zero, proving uniqueness.
+
+\paragraph{The limiting rotation.}
+For \eqref{eq:dominant-regular} we have $m\to1$ by the
+alignment inequality of Lemma~\ref{lem:dominant-pure} and
+$\sigma_{\min}(Z)\ge c/(1+v)$ on a tail. Both entrance
+conditions give $m>-1$ at some positive time. As in
+Proposition~\ref{prop:profile}, the partial alignments have
+limits and \eqref{eq:partial-budget} forces the off-diagonal
+entries of the target in paired frames to tend to zero.
+Since $P$ has rank one and $m\to1$, the limiting diagonal
+has a single $+1$ and otherwise zeros. The scalar equations
+give one radius tending to one and all others tending to
+zero (compare with any positive constant target on a tail).
+Thus $l,r_0\to e$ after choosing signs. By
+\eqref{eq:dominant-angle} with $r=1$, $E=0$,
+$a^2\le C\exp(-cv/\log v)$ on a tail. Hence $F$ in
+\eqref{eq:dominant-error} decays faster than any power.
+Each remaining radius satisfies
+$(\sigma_i^{-2})'=2+O(\|F\|/\sigma_i)$ with integrable
+remainder, and the polar speed of $M$ is bounded by
+$C\|M\|\|F\|$. Consequently
+\[
+             \sqrt{2v}\,M(v)\longrightarrow
+                   \mathcal Q_{n,r_*}(Y)\in\SO(n-1).
+\]
+The limit is equivariant by uniqueness and the choice of
+direct rotations. It is measurable by taking successive
+pointwise limits of finite-time maps.
+
+Choose $T\to\infty$ sufficiently slowly along the sequence
+that in the actual normalized equations
+\[
+ a(T)\le T^{-5},\quad z(T)\to1,\qquad
+ \sqrt{2T}\,M(T)\to\mathcal Q_{n,r_*}(Y),\qquad
+             \sqrt T\|B\|/r\to0 .
+\]
+This is possible by convergence at each fixed large integer
+time and the preceding limiting estimates. Now apply
+\eqref{eq:dominant-barrier}--\eqref{eq:dominant-tail} in
+normalized units with top target one and $b=1$. The error
+in the smaller block is bounded by $C(1+v)^{-4}$. Set
+$s=r/\sqrt{2T}$, take the new time $w=(v-T)/(2T)$ and
+the new matrix $\sqrt{2T}\,M(v)$. The target becomes $B/s$
+and the error is bounded by $CT^{-7/2}(1+w)^{-4}$. This proves
+the second assertion and completes the reduction.
+\end{proof}
+
+\subsection{Iteration and the two stopping rules}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dominant-axes}]
+Fix a sequence as in the pathwise statements. Start with a
+single Haar rotation and $E=0$. Apply
+Proposition~\ref{prop:dominant-reduce} successively in decreasing
+order of target value. Rescaling does not change any ratio of
+the remaining values. While the top value diverges, the units
+do not change, and $2r^{-6}$ is smaller than the next required
+bound because the ratio of successive values tends to zero.
+After a first finite limiting value, all subsequent top values
+tend to zero in their new units.
+
+At every step the limiting initial law is invariant under
+independent left and right rotations. Indeed the maps
+$\mathcal D_n$ and $\mathcal Q_{n,r_*}$ intertwine precisely
+the two subgroups fixing the removed direction. In particular
+the limiting polar factor is Haar, so the excluded antipode
+has probability zero. Only finitely many exclusions are made.
+The limiting matrices depend on the limiting scales and the
+original rotation alone, even though the choice of entry times
+may depend on the entire sequence.
+
+\paragraph{Stopping in dimension two.}
+For \eqref{eq:dominant-all} the final target $C$ is any
+positive diagonal pair. The initial matrix tends to an
+invertible matrix with polar angle different from $\pi$
+almost surely. In a continuous angle coordinate, with $Q=\pol X$ and $H=Q^\top E$, the polar
+equation is
+\[
+  \dot\theta=\Lmean(\sigma_1,\sigma_2)
+        \left(-\tfrac12\tr C\,\sin\theta+
+                    \tfrac12(H_{21}-H_{12})\right).
+\]
+The total absolute contribution of the error to the angle is
+at most $C_1(1+\|C\|)\delta$ by the scalar upper bound.
+This tends to zero, since an unbounded last pair inherits
+$\delta\le\|C\|_{\op}^{-6}$ from a still larger direction.
+Thus the angle stays a fixed distance from $\pm\pi$ for all
+late members: until either endpoint is reached, the target term
+can only decrease $|\theta|$. For each such member the clock
+$\int_0^t\Lmean(\sigma_1(u),\sigma_2(u))\,\dd u$ diverges by the
+lower bound $c/(1+t)$ on both radii. Since $E\to0$, the sign
+of the angular velocity outside any small neighborhood of
+zero eventually points strictly toward zero in this clock.
+Hence $\theta\to0$. Every radial target pairing is then
+eventually at least $\lambda_{\min}(C)/2$, so both radii
+stay bounded away from zero.
+
+\paragraph{Stopping with a fixed positive block.}
+For \eqref{eq:dominant-block} all $d-p$ removed values diverge.
+By Lemma~\ref{lem:dominant-density} the final limiting initial
+law is in $\mathcal A_{p,\min(d-p,p)}$. Since $d-p\ge p-1$,
+Lemma~\ref{lem:dominant-shift} gives convergence to the limiting
+bottom block $B$ almost surely. By continuous dependence, at
+some fixed finite time the actual matrices for all late
+members are within $\lambda_{\min}(B)/4$ of their respective
+targets $C$. They stay within $\lambda_{\min}(B)/2$ thereafter.
+
+Indeed in this ball, as also on the planar tail just obtained,
+the radii lie in a compact subinterval of $(0,\infty)$. There
+\[
+ \frac{\dd}{\dd t}\|X-C\|_F^2\le
+       -c_1\|X-C\|_F^2+C_2\|E\|_F^2
+\]
+by the logarithmic mean bounds. In the block case the constants
+are uniform, so small errors prevent exit. In both cases the
+errors vanish with time and the target is learned. The implication
+in Proposition~\ref{prop:dominant-reduce} now gives learning in
+the original dimension.
+
+For either probability limit, a contradicting sequence has a
+subsequence with the required limiting data by compactness in
+$[0,\infty]^d$. Bounded convergence along that subsequence is
+a contradiction. The same proof gives the assertion for all
+large real $L$ in the example: the good rotations are fixed
+by the limiting maps and the final target, so for any such
+rotation a failing sequence $L\to\infty$ is impossible.
+\end{proof}
+
+\subsection{Two fixed singular values at a generic spectrum}
+
+The time shift in Lemma~\ref{lem:dominant-shift} leaves a deficit
+of two dimensions when two radii are fixed at one. Here we close
+this gap using the earlier results on changes of pair. In contrast
+to Theorem~\ref{thm:dominant-axes}, the argument excludes a null
+set of bottom spectra. Its main step concerns the original flow
+at a \emph{fixed} target, with no limiting parameter.
+
+\begin{theorem}[Families missing at most two directions]
+\label{thm:dominant-codim}
+For $p\ge3$ and almost every positive diagonal $p$-by-$p$ target
+$B$, let $Y:\mathcal U\to\GL^+(p)$ be any analytic family on
+a connected real analytic manifold, with
+$\operatorname{rank}\dd Y\ge p^2-2$ everywhere.
+If one member learns $B$, then almost every member learns $B$
+with respect to volume in parameter charts.
+\end{theorem}
+
+\begin{proof}
+\textit{Which splits can separate the two outcomes.}
+Use a simple ordered spectrum. The order theorem
+(Theorem~\ref{thm:ordered}) applies also to convergent sequences
+of invertible positive-determinant starts. Its proof uses a
+uniform bound on the initial radii and their discrepancies
+from the target pairings, both automatic here. The local
+analytic description in Lemma~\ref{lem:local} likewise applies
+by composition with the finite-time map. For a lost index
+set $I=\{i_1<\cdots<i_q\}$ the ambient codimension is
+\[
+ c(I)=\binom q2+\sum_{j=1}^q(i_j-j)=\sum_{j=1}^q(i_j-1).
+\]
+Indeed the graph of Lemma~\ref{lem:graph} removes the skew
+block of size $q$ and one common tilt per retained index
+below a lost one. In the case $q=p$ the set is exactly
+$\pol X=-I_p$: negative definite symmetric starts stay
+negative definite and lose all radii by scalar comparison.
+Its codimension is also $\binom p2$.
+
+Remove the inverse images of all splits with $c(I)\ge4$.
+Their union is closed by the order theorem, since deleting
+lost values or decreasing their ordered indices can only
+decrease the cost. Locally at a point of any one such split,
+at least $c(I)-2$ defining equations have independent
+parameter derivatives, by the rank hypothesis. The union is
+therefore covered by countably many smooth pieces of
+codimension at least two (containment in such pieces suffices).
+Its complement is still connected: locally one may join two
+points by two line segments through a generic intermediate
+point, since the cones over the pieces have measure zero.
+Use a chain of coordinate balls for the global assertion.
+
+The only failures left are pairs $\{1,2\},\{1,3\},\{1,4\}$
+or $\{2,3\}$, omitting unavailable indices. If failures have
+positive measure, some pair has interior by local analyticity.
+In the connected complement there is also a success. In a
+parameter chart take a ball inside the interior of a fixed
+pair tangent to its boundary. At contact the split is strictly
+worse: the same split would extend across contact by the
+analytic identity theorem. The inward directions give an
+open cone of analytic departures to the interior pair.
+
+\paragraph{The symmetry forced at contact.}
+We spell out the use of Theorems~\ref{thm:fast-symmetry}
+and~\ref{thm:connected} here, since their statements use
+rotation parameters. On this cone they give, at its vertex,
+a sign conjugation or transposed sign conjugation $g$ reversing
+the lost angle, with
+\begin{equation}\label{eq:dominant-odd}
+       \|(1-g)X_t\|+\|(1-g)\dd_{\mathcal U} X_t\|
+                            =O(\e^{-\nu t})
+              \qquad\text{for some }\nu>0 .
+\end{equation}
+Indeed, for a contact at $\{1,3\}$ the other pair must be
+$\{1,2\}$; for the two cost-three contacts use
+Theorem~\ref{thm:connected}. The following are the only
+changes of input to those proofs.
+\begin{itemize}
+\item At a fixed late entry the Taylor data in the split
+chart now come from the analytic map
+$u\mapsto X_{t_0}(Y(u))$. Along each inward ray
+\eqref{eq:selection-curve} holds. The selection, transport
+and connection estimates start in this chart, with arbitrary
+analytic entry data. Their rate and nonresonance conditions
+involve only the spectrum. In particular no condition of
+equal initial radii enters the equations of the departing arc.
+\item In the common-sign argument of
+Theorem~\ref{thm:successive}, take the homogeneous Taylor
+polynomials in the local coordinates of $\mathcal U$.
+The evolution acts on their coefficients by the same matrices.
+The nonzero selecting polynomial is nonzero on a subcone;
+polarizing there recovers the derivatives in all parameter
+directions. The sign extraction is unchanged. No inversion of
+the parameter map is involved.
+\end{itemize}
+For $p=3$ append a fourth scalar axis already at its target,
+with value larger than the other three. This is a direct sum
+solution. For almost every triple one can choose that value
+outside all exceptional sets by Fubini. Restricting the
+resulting symmetry and estimates to the original block gives
+\eqref{eq:dominant-odd} there too.
+
+\paragraph{Counting the directions excluded by symmetry.}
+In the chart \eqref{eq:chart} at the contact let $F$ denote
+the error on the retained block, and let $S=(l,k,Z)$ be
+the slow coordinates. Since the spectrum is simple the
+common frame is fixed. The sign action is linear in this
+chart. On $S$ its negative eigenspace has dimension at least
+\[
+                            2(p-2)+1 .
+\]
+Indeed the missing skew entry is odd. For ordinary conjugation
+the two missing signs differ, so for each retained index one
+left and one right tilt are odd. For transposed conjugation
+the left and right tilts are interchanged up to signs, giving
+one odd combination for each missing and retained index.
+
+For clarity, the differential of an exponentially symmetric
+family cannot contain a pure odd slow variation at a late
+time. Write $Z_1=(\delta S,\delta F)$ for any parameter
+variation and $(s_1,f_1)=(1-g)Z_1$. Equation
+\eqref{eq:dominant-odd} holds in the chart with a possibly
+smaller positive exponent: the inverse chart costs only
+powers of $t$, and $Z_1$ grows subexponentially by
+Lemma~\ref{lem:chart}. We give the estimate explicitly.
+For $v\ge t$ late and any sufficiently small fixed $\epsilon>0$,
+the linearization gives
+$|Z_1(v)|\le C\e^{\epsilon(v-t)}|Z_1(t)|$, since the slow
+row is $O(1/\log v)$ and the fast diagonal is strictly
+dissipative with cross derivative $o(1)$. Subtract the
+linearizations at the reference and its image under $g$.
+The difference of their coefficients is exponentially small
+by the order-zero estimate and the uniform second derivative
+bounds in Lemma~\ref{lem:chart}. Thus for some $\gamma>0$
+and a quantity $\epsilon_t\to0$, taking $\epsilon$ small,
+\[
+ \begin{aligned}
+ |\dot s_1(v)|&\le\epsilon_t(|s_1|+|f_1|)
+                     +C\e^{-3\gamma v}|Z_1(v)|,\\
+ \partial_v|f_1(v)|&\le -c|f_1|+\epsilon_t|s_1|
+                     +C\e^{-3\gamma v}|Z_1(v)|.
+ \end{aligned}
+\]
+Choose $\gamma<c/2$ below the decay rate of $(s_1,f_1)$
+and $\epsilon<\gamma$. Integrating the first line backwards
+and the second forwards in the supremum norm weighted by
+$\e^{\gamma(v-t)}$, then absorbing the $\epsilon_t$ terms,
+gives
+\[
+         |s_1(t)|\le C\big(|f_1(t)|+
+                              \e^{-\gamma t}|Z_1(t)|\big).
+\]
+By invertibility of the finite-time differential and the
+chart, the space of parameter variations still has codimension
+at most two. It meets the pure odd slow subspace nontrivially
+since $2(p-2)+1>2$. Such a variation at time $t$ has
+$f_1(t)=0$ and $|s_1(t)|=2|Z_1(t)|$, a contradiction for
+large $t$.
+\end{proof}
+
+\begin{corollary}[Two unit radii]\label{cor:dominant-two}
+For $p\ge3$ and almost every positive diagonal $B$ of size $p$,
+every law in $\mathcal A_{p,p-2}$ learns $B$ almost surely.
+In particular, for such $B$ and almost every rotation in
+$\SO(2p-2)$ the targets
+\[
+                 \diag(B,L,L^2,\ldots,L^{p-2})
+\]
+are learned for all sufficiently large $L$. In dimension four
+this requires just one diverging direction above a generic
+fixed triple.
+\end{corollary}
+\begin{proof}
+Omit the null set where two free radii coincide or one of
+them equals one.
+At $Y=U\diag(s_1,\ldots,s_{p-2},1,1)V^\top$ the parameter
+differential has codimension three: in singular frames the
+only missing directions are the symmetric entries of the
+last two-by-two block. Indeed opposite off-diagonal entries
+are independent whenever the two radii differ, and the two
+unit radii give only a skew variation. Let $U_0,V_0$ denote
+the two unit columns of the respective frames. As in
+Lemma~\ref{lem:dominant-shift}, adding a positive flow time
+as a parameter reduces the codimension to two unless
+\[
+                        \sym(U_0^\top B V_0)=I_2 .
+\]
+This exception is closed and has codimension at least two
+in the frame parameters. Fix the two left columns $u_1,u_2$.
+The equation $u_1^\top Bv_1=1$ restricts the first right
+column to a sphere section of codimension at least one.
+For each such $v_1$, $u_2^\top Bv_2=1$ does the same on the
+unit sphere in $v_1^\perp$, of dimension $p-2\ge1$.
+These are smooth sphere bundles locally where the section
+radii are positive. At tangency the associated column is
+uniquely prescribed by the normalized projected vector, so
+the same dimension bound holds by containment in smooth
+graphs. The other columns are arbitrary frame completions.
+
+In each chamber of the ordered free radii relative to one,
+the remaining parameter domain, including the time interval
+$(0,1)$, is connected by the same codimension-two avoidance
+argument. It contains a successful diagonal start: take both
+frames equal to the identity, for which the two target
+entries are not both one. Theorem~\ref{thm:dominant-codim}
+applies to the time-shifted family. Since a time shift
+preserves the outcome, the assertion follows by Fubini.
+Finally repeat the positive-block proof of
+Theorem~\ref{thm:dominant-axes} with $p-2$ eliminations
+and this conclusion in place of Lemma~\ref{lem:dominant-shift}.
+\end{proof}
+
+\paragraph{What remains for zero initialization.}
+For the original family $X_0=R\in\SO(p)$, even adjoining a
+training time leaves codimension at least $p(p+1)/2-1$.
+The dimension count in Theorem~\ref{thm:dominant-codim} alone
+cannot force an odd slow variation in this family. Large
+separated directions help precisely because eliminating them
+randomizes radii which were initially fixed. At finite gaps
+one still has to control the response to the original rotation
+parameters at a putative boundary of failures.

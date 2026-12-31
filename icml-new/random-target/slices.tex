@@ -1,0 +1,109 @@
+\subsection{Comparison without fixing the limiting subspace}
+
+The decay in Lemma~\ref{lem:decays} is important in comparing two
+orbits: a variation of the midpoint may grow, but it enters the
+equations of the skew variables multiplied by an exponentially small
+factor. We compare matrices $F$ directly, without differentiating a
+choice of limiting frame.
+
+\begin{lemma}[One missing rotation per independent skew entry]\label{lem:lip}
+Write $o=(w,a,z)$ and $e=(F,p,y)$. For any two trapped orbits with the
+same $D,T_0$, use $\Delta$ to denote their difference. Then
+\begin{equation}\label{eq:skewgraph}
+ |\Delta z(0)|\le C\rho
+ \big(|\Delta w(0)|+|\Delta a(0)|+|\Delta e(0)|\big).
+\end{equation}
+Thus the trapped initial states are contained in a Lipschitz graph of
+codimension $q(q-1)/2$ in the moving coordinates.
+\end{lemma}
+
+\begin{proof}
+We record the difference inequalities since using only the ordinary
+Lipschitz constant of the field would lose uniformity in time. Decrease
+$\kappa>0$ if necessary and set $s(u)=\rho\e^{-\kappa u}$ so that
+both odd tuples have norm at most $Cs(u)$. Write $W,A,Z$ for the
+norms of the differences of $w,a,z$, respectively, and put
+$E=|\Delta e|$, $O=W+A+Z$. With $1/\log T_0,\delta\le\rho$,
+\begin{align}
+ W'&\le-\kappa W+C\rho O+Cs E,\nonumber\\
+ A'&\le L(-\kappa A+C\rho O+Cs E),\label{eq:odddiff}\\
+ Z'&\ge \kappa h Z-C\rho(W+A)-Cs(E+Z).\nonumber
+\end{align}
+For the other variables we have
+\begin{align}
+ (|\Delta F|)' + (|\Delta y|)'&\le C\rho(E+O),
+ \label{eq:evendiff}\\
+ (|\Delta p|)'&\le L(-\kappa|\Delta p|+C\rho(E+O)).
+ \nonumber
+\end{align}
+All inequalities can be used almost everywhere, including at zeros
+of the norms.
+
+Here are details justifying the coefficients. Transposition of $X$
+negates $o$ and preserves $e$. The equations have this symmetry
+because the cross system swaps its two velocities and the target
+is symmetric. For differences in $F$, first take differences in
+$G$ using $|\Delta G|\le C\delta|\Delta F|$; all coefficient maps
+are smooth on an ordinary convex box in $(G,p,y,w,a,z)$.
+The odd fields $w'$ and $a'/L$ have even-variable derivatives bounded
+by $Cs$, and their odd derivatives at the limiting center are
+$(-I,0,0)$ and $(0,-I,0)$. For $z'$ the term multiplied by $h$ has
+$z$ derivative $I+O(\rho)$, while the frame term has $z$ derivative
+$O(|w|)$ because it vanishes identically at $w=0$. Both terms have
+even-variable derivatives $O(s)$ and derivatives in $w,a$ of size
+$O(\rho)$. These facts give \eqref{eq:odddiff} by the mean value
+formula. For $p'/L$ subtract the derivative $-I$ in $p$; the rest
+is $O(\rho)$ including the variation of $G$. For $y'$ the whole
+derivative is $O(\rho)$ since $h\le\rho$ and the frame contribution
+is at least quadratic in $(b,w)$. Finally $v$ is $O(\rho)$ with
+derivatives $O(\rho)$ in the state variables: its leading term is
+$b/2$ and the coefficient of $w$ vanishes at the limiting center.
+This gives \eqref{eq:evendiff}.
+
+Take $0<\alpha<\kappa/3$, and define
+\[
+ O_*=\sup_{u\ge0}\e^{\alpha u}O(u),\qquad
+ E_*=\sup_{u\ge0}\e^{-\alpha u}E(u).
+\]
+Both are finite by trapping and Lemma~\ref{lem:decays}. Integrate the
+$W,A$ inequalities forward and the $Z$ inequality backward, dropping
+its favorable $\kappa h Z$ term and using $Z(\infty)=0$. This gives
+\[
+ O_*\le C(W(0)+A(0))+C\rho(O_*+E_*),\qquad
+ Z(0)\le C\rho(O_*+E_*).
+\]
+For example $\int_u^\infty s(v)E(v)\,\dd v\le
+ C\rho E_*\e^{-(\kappa-\alpha)u}$. In the fast forward convolution the
+extra $L(v)$ is absorbed by the kernel: the integral from $0$ to $u$
+of $L(v)\exp(-\kappa\int_v^u L+\alpha(u-v))$ is at most $2/\kappa$
+for $L\ge1$. Integrating \eqref{eq:evendiff} forward with the opposite
+weight likewise gives $E_*\le C E(0)+C\rho(E_*+O_*)$.
+Absorbing proves \eqref{eq:skewgraph}.
+\end{proof}
+
+\paragraph{A local consequence for every even $q$.}
+Suppose $R_*$ has exactly $q$ eigenvalues equal to $-1$ and $0<q<d$.
+In some neighborhood of $(D,R)=(I,R_*)$, for fixed $D,k$ the rotations
+losing at least $q$ directions lie on a Lipschitz graph of codimension
+$q(q-1)/2$ in $\SO(d)$. To see this, write nearby rotations in smooth
+local coordinates as
+\[
+ R=F_0\diag(R_a,-\exp Z_0)F_0^\top,\qquad Z_0^\top=-Z_0,
+\]
+using a local section $F_0$ for the separated spectral cluster of $-1$.
+At $D=I$, $R=R_*$, choose a late entry time $T_0$: the first block
+converges to $I$, and the second is $-\sigma I$ with $t\sigma\to1$.
+A variation of $Z_0$ changes only $z$ to first order at entry. Indeed
+the trajectory remains block diagonal; by the planar equation the
+derivative in each basic plane is multiplication by
+$-T_0\sigma(T_0)\exp(\int_0^{T_0}\sigma(t)\,\dd t)\ne0$.
+Choose the initial midpoint frames at entry by a smooth section of
+the leading subspace. By continuity, on a small convex coordinate
+neighborhood the derivative in $Z_0$ still has this invertible
+$z$ component up to a small error, and its remaining components
+are small. Integrating on line segments and applying
+\eqref{eq:skewgraph} gives a Lipschitz bound on differences in $Z_0$
+by differences of the remaining initial parameters. This proves the
+claim by Lemma~\ref{lem:decays}; it excludes even a continuum of
+possible retained subspaces. It does not by itself exclude an orbit
+that loses \emph{fewer} than $q$ directions.

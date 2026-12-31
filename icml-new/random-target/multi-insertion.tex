@@ -1,0 +1,205 @@
+\subsection{Several surviving directions}\label{sec:multi-insert}
+
+The scalar normal in the preceding proof can be replaced by a
+determinant on the \emph{initial} negative space. This matters when
+a reference block already mixes many axes and we wish to insert
+directions below both lost values. The test will not require knowing
+which directions the reference ultimately loses.
+
+Fix a simple positive diagonal $D$ of size $m+q$, $m\ge1$ and
+$q\ge2$ even. For a $q$-plane $E$ take $R=I-2\Pi_E$.
+The predictor stays symmetric, and inertia and~\eqref{eq:profile}
+give exactly $m$ survivors and $q$ lost values. As before denote the
+latter by $C$ and set $k(r)=\#\{c\in C:c>r\}$. Use orthonormal
+bases of $E^\perp,E$ to write the initial target as
+\[
+             \begin{pmatrix}A_0&b_*^\top\\ b_*&B_0\end{pmatrix}.
+\]
+
+\begin{theorem}[Insertion at an arbitrary number of survivors]
+\label{thm:multi-insert}
+For each fixed $D$, for almost every $E$ in the Grassmannian,
+the following holds simultaneously for all positive scalar
+insertions outside a locally discrete set in $(0,\infty)$.
+The $q$ initial conjugations mixing the added axis with $E$
+detect all $k(r)$ new trapping equations. For finitely many
+distinct insertions at simple spectrum the rank increases add.
+The same conclusions hold for every $E$ satisfying
+\begin{equation}\label{eq:multi-spread}
+      \lambda_{\max}(A_0)-\lambda_{\min}(B_0)\le2 ,
+\end{equation}
+in particular if $\beta_{\max}-\beta_{\min}\le2$.
+There is no bound on the spectral ratio in either assertion.
+
+For such $E$, include also exceptional insertions at simple
+spectrum. If $l_i$ denotes the rank deficiency of the $k(r_i)$
+new equations on the specified conjugations, the joint jet
+defect increases by at most $\sum_i(l_i-1)_+$. Thus an isolated
+loss of one rank costs nothing in the joint count.
+\end{theorem}
+
+The probability in this theorem concerns the \emph{rank test}
+on a family of failures. Every one of the block starts still
+fails. For $m=1$ Theorem~\ref{thm:below} gives the stronger
+conclusion for every plane and every spectrum.
+
+\begin{proof}
+\textit{The fast space.}
+Keep the column $y$ of Lemma~\ref{lem:below-line}. Its initial
+rotation directions are precisely $y(0)\in E$. The exponentially
+decaying columns now form an analytic $m$-plane $\mathcal F(r)$:
+in~\eqref{eq:below-limit} replace the rank-one term by the sum of
+the corresponding terms over all surviving axes. The same proof
+applies because each term has a strictly negative rate and the
+remaining limiting rates are zero. The $k(r)$ new equations have
+rank $k(r)$ on all columns, and their kernel contains $\mathcal F(r)$.
+Thus it suffices to show
+\begin{equation}\label{eq:multi-transverse}
+                         E\cap\mathcal F(r)=0
+\end{equation}
+for one $r$. Analyticity through the ties then gives the result
+off a locally discrete set, even as $k(r)$ changes.
+
+\paragraph{The limiting determinant.}
+Replace the scalar upper left entry of~\eqref{eq:below-inner}
+by a matrix and consider
+\begin{equation}\label{eq:multi-inner}
+ \frac{\dd}{\dd\tau}\binom{p}{v}=
+ \begin{pmatrix}
+  (1-2\tau)A_0-I & b_*^\top\\
+  b_* & (1+2\tau)B_0+I
+ \end{pmatrix}\binom{p}{v}.
+\end{equation}
+The data at zero of solutions bounded on $\tau\ge0$ form an
+$m$-plane $\mathcal S(E)$, analytic in local orthonormal frames of
+$E^\perp,E$. Indeed, in time $\tau+\tau^2$ the coefficient tends
+to $\diag(-A_0,B_0)$ locally uniformly, also on a small complex
+neighborhood. Freeze the limiting matrix at the real center.
+On a late tail integrate the first row forward with prescribed
+entry, and the second backward from infinity. The two kernels have
+bounded mass, giving a contraction for the uniformly small
+remainder, both in the bounded norm and with a small exponential
+weight. Pulling back to zero proves the assertion and shows that
+bounded solutions tend to zero.
+
+Test whether the projection $\mathcal S(E)\to E^\perp$ is invertible.
+The squared determinant in orthonormal bases is globally defined
+and real analytic: changes of either frame act orthogonally on the
+equation. At a coordinate plane $b_*=0$, so the determinant is one.
+Connectedness of the real Grassmannian gives a null exceptional set.
+Under~\eqref{eq:multi-spread} there is no exception. Indeed
+\[
+ \tfrac12\partial_\tau(|v|^2-|p|^2)
+ = |p|^2+|v|^2+(1+2\tau)v^\top B_0v+(2\tau-1)p^\top A_0p .
+\]
+This is strictly positive on $|p|=|v|\ne0$ for $\tau>0$,
+and positive definite for $\tau\ge1$. No solution starting at
+$p=0$, $v\ne0$ can be bounded.
+
+Whenever the determinant is nonzero, the evolving plane starting
+at $p=0$ lies in $|p|\le |v|/4$ at some sufficiently large fixed
+time. To see the uniformity, the narrower cone is forward invariant
+at late times by~\eqref{eq:multi-inner}. Outside it $|p|$ decays
+at rate at least $c\tau$ and $|v|\le4|p|$, so a solution staying
+outside would be bounded. Every initial unit vector therefore enters
+strictly, and compactness gives a common time, which can be increased
+arbitrarily.
+
+\paragraph{Realizing this test with a large inserted value.}
+We give the matrix comparison since scalar ordering of the original
+positive eigenvalues cannot be assumed. In horizontal frames $U,N$
+write $M=UXU^\top-NSN^\top$, $X,S\succ0$, and use $A,B,b_0$ for the
+moving blocks of $D$. Then
+\[
+ \dot X=\K_X(A-X),\qquad \dot S=-\K_S(B+S),\qquad
+ \dot U=Nh,\quad\dot N=-Uh^\top .
+\]
+In instantaneous eigenbases of $X,S$ the entry of $h$ corresponding
+to radii $x,s$ is $\Lmean(x,s)/2$ times the entry of $b_0$,
+by~\eqref{eq:flow}. In particular $h$ is bounded, tends to zero
+and $h(0)=b_*/2$. Extremal eigenvalue comparison as
+in~\eqref{eq:below-separation} gives
+\[
+ c\le x_-:=\lambda_{\min}(X)\le x_+:=\lambda_{\max}(X)\le C_0,
+ \qquad \log(x_-/\|S\|_{\op})\ge c\min(t,1).
+\]
+For $r>\beta_{\max}+1$ we have $z>x_+$ at positive times.
+Set $y=(zI-M)(Up+Nv)$. The commutator calculation
+in~\eqref{eq:below-tilt} gives
+\[
+ \dot p=K_+((A-rI)p+b_0^\top v)+h^\top v,\qquad
+ \dot v=K_-(b_0p+(B-rI)v)-hp ,
+\]
+where $K_+=(zI+X)/(2\log(zX^{-1}))$ by spectral calculus and
+$K_-$ is unchanged. For $y(0)\in E$ the removable initial values
+are $v(0)=N(0)^\top y(0)/2$ and
+$p(0)=(rI-A_0)^{-1}b_*^\top v(0)$ by differentiation at zero.
+
+Put $k=\lambda_{\min}(K_+)$, attained at $x_-$.
+For large $r$, $\|K_+\|_{\op}\le C_1 k$ uniformly on $t>0$.
+In fact while $z\le2$ we have $x_\pm=1+O(t)$ and
+$z-1\ge(r-2)t$, so both logarithmic denominators are comparable
+to $z-1$. For $z\ge2$ and $t\le2/r$, $X=I+O(1/r)$, and after
+$2/r$ use the uniform bounds on $X$ and $z\sim r$.
+Consequently~\eqref{eq:below-cone} holds with $k$ in place of
+$k_+$ and a larger constant. The same short interval argument
+gives $|p|/|v|=O(1/\log r)$ at $2/r$: the first barrier uses
+$\|K_-\|_{\op}\le(1-c)k$ for $z\le2$, and the second uses
+$k\le C_2r/\log r$ for $z\ge2$ up to $2/r$.
+
+On bounded intervals in $\tau=l_rt$, $l_r=r/(2\log r)$, starting
+at $\tau=1/\log r$, the expansion~\eqref{eq:below-expand} holds
+in operator norm, with $X$ replacing $x$ and identities replacing
+scalars. Indeed $\log X=t(A_0-I)+O(t^2)$, so only a matrix
+expansion at the identity is needed. After multiplication by
+$\exp(r\tau-\tau^2)$ the system tends uniformly there
+to~\eqref{eq:multi-inner}. Thus for a sufficiently large fixed
+$T$ as above the whole image of $E$ satisfies $|p|\le|v|/2$
+at $T/l_r$ for large $r$. Finally~\eqref{eq:below-tail} holds
+with $x_-$ and $k$. It makes the cone $|p|\le|v|$ invariant
+after $T/l_r$, increasing $T$ first if needed. Since
+$\|K_-\|_{\op}+|h|\to0$ for fixed $r$, we have
+$|\dot v|\le o(1)|v|$ on this cone. As $|y|\ge z|v|$, this
+proves~\eqref{eq:multi-transverse} for all sufficiently large $r$.
+
+\paragraph{Several insertions and the joint count.}
+Independent reflections of the added axes separate the column
+systems; each has the same base as if it were the only insertion.
+No unstable equation joins two added active axes. Thus the
+rank increases add. At a deficient insertion keep $k_i-l_i$
+independent rows and columns at the reference. If $l_i>0$,
+one further row and column complete these to a minor not identically
+zero in $r_i$: otherwise the Schur complement of the chosen
+minor would vanish identically, contrary to generic rank.
+For rank zero take one nontrivial entry. Apply the disk argument
+of~\eqref{eq:below-minor} to these selected rows, losing at most
+the $(l_i-1)_+$ discarded equations. Full-rank insertions need
+no discarded equation. This proves the claimed bound.
+\end{proof}
+
+\begin{corollary}[Moving both lost indices]\label{cor:multi-insert}
+Fix $m\ge1$ and a simple spectrum on $m+2$ axes. For almost every
+two-plane $E$ sufficiently close to the bottom plane, start at
+$I-2\Pi_E$. Append any finite number of positive scalar targets
+with identity starts. For almost every list of their values the
+enlarged loss is rotation-regular, whatever the positions
+$i<j$ of the two lost values in the enlarged spectrum.
+At total dimension at least four, successful rotations accumulate
+there. On every sufficiently nearby spectral slice almost every
+rotation in a common neighborhood succeeds if
+\[
+               i\le2,\qquad\text{or}\qquad j\le4,\qquad
+               \text{or}\qquad \mathsf E(1,j) .
+\]
+\end{corollary}
+\begin{proof}
+At the bottom reversal the unique angular equation has nonzero
+differential by Proposition~\ref{prop:block-response}. For nearby
+planes the start is still symmetric with two negative eigenvalues,
+so it fails, and only the bottom pair can be lost by
+Theorem~\ref{thm:ordered}. The angular differential stays nonzero
+in the same graph chart. Apply Theorem~\ref{thm:multi-insert}.
+The old row and the added columns are independent by reflection.
+The final assertions follow from Theorem~\ref{thm:budget-regular}
+and Corollary~\ref{cor:transport}.
+\end{proof}

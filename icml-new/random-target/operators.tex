@@ -1,0 +1,381 @@
+\section{A larger certified volume in arbitrary dimension}\label{sec:operators}
+
+The alignment test adds the errors of all the directions and compares
+their sum with the cost of losing two. A different possibility is to
+control the largest error in any direction, allowing an extensive
+initial loss. We work in the original coordinates:
+\[
+ P_0=I,\qquad \dot P=\K_P(T-P),\qquad
+ \K_P E=\int_0^1(PP^*)^{1-s}E(P^*P)^s\,\dd s .
+\]
+Here $*$ is transpose, or adjoint after complexification. Throughout
+this section $\|\cdot\|$ denotes operator norm, including the induced
+norm on maps acting on matrices with operator norm.
+
+\subsection{An explicit certificate and its volume}
+
+\begin{proposition}[Contraction in operator norm]\label{prop:opball}
+Put $m=\sigma_{\min}(T)-\|T-I\|$, $M=\max(1,\|T\|)$.
+If $m>0$ and $\kappa=M/m<\kappa_*:=3+2\sqrt2$, then
+\[
+ \begin{aligned}
+ \|P_t-T\|&\le \e^{-ct}\|I-T\|,\qquad
+ c=m^2\big(1-\sinh^2(\tfrac12\log\kappa)\big)>0,\\
+ \|P_t-T\|_F&\le \e^{-m^2t}\|I-T\|_F .
+ \end{aligned}
+\]
+In particular this holds on every operator ball $\|T-I\|\le\rho$
+with
+\[
+       \rho<\rho_*:=\frac{\kappa_*-1}{2\kappa_*+1}
+                   =0.38148\ldots .
+\]
+\end{proposition}
+\begin{proof}
+Let $E=P-T$. We estimate the derivative of its largest singular
+value directly. As long as $\|E\|\le\|I-T\|$, all singular values
+of $P$ belong to $[m,M]$: the lower bound is the triangle
+inequality, and the upper bound follows from
+$\dot\sigma\le\sigma^2(\|T\|-\sigma)$ at a maximal singular value.
+Choose any leading singular pair $u,v$ of $E$, so that
+$Ev=\|E\|u$, $E^*u=\|E\|v$. For $s\in[0,1]$ write
+\[
+ (PP^*)^s u=a u+u_\perp,\qquad
+ (P^*P)^{1-s}v=b v+v_\perp
+\]
+with orthogonal remainders. For a positive matrix $H$ with spectrum
+in $[l,r]$ and a unit vector $u$, the squared orthogonal remainder
+of $Hu$ is at most $(r-a)(a-l)$, $a=\ip{Hu}u$, by
+$(rI-H)(H-lI)\succeq0$. Dividing by $a^2$ and maximizing gives
+$(r-l)^2/(4rl)$. Hence
+\[
+ \frac{|u_\perp||v_\perp|}{ab}
+ \le\sinh(s\log\kappa)\sinh((1-s)\log\kappa)
+ \le\sinh^2(\tfrac12\log\kappa).
+\]
+The two mixed terms vanish, and $ab\ge m^2$. Thus
+$\Re\ip{u}{(PP^*)^s E(P^*P)^{1-s}v}\ge c\|E\|$.
+Integrating proves $\partial_t^+\|E\|\le-c\|E\|$ by maximizing
+over leading pairs, including at ties (at $E=0$ the flow stops).
+Strict inward motion gives continuation. The Frobenius estimate
+follows since each squared singular-value logarithmic mean is at
+least $m^2$. Finally $\kappa\le(1+\rho)/(1-2\rho)$ proves the
+ball assertion.
+\end{proof}
+
+For comparison across dimensions we fix the root mean square singular
+value at one, the value for $P_0$. Write $\Pr_d$ for uniform direction
+on the Frobenius sphere of radius $\sqrt d$, conditioned on positive
+determinant. The conclusions below hold also for uniform volume in
+the corresponding ball and for independent $N(0,1/d)$ entries, with
+the same conditioning. The alignment tests are homogeneous, so their
+probabilities are unchanged from Section~\ref{sec:volume}. The new
+certificate depends on scale; rescaling the target need not preserve it.
+
+\begin{theorem}[Change of volume scale]\label{thm:opvolume}
+For fixed $0<\rho<\rho_*$ and any of these three laws,
+\[
+ \exp(-C_\rho d^2)\le
+ \Pr_d\{\|T-I\|\le\rho\}\le\exp(-c_\rho d^2)
+\]
+for all sufficiently large $d$. In particular, if $v_d$ denotes the
+volume fraction certified by the union of this test and the corrected
+alignment test, then
+\[
+ \lim_{d\to\infty}\frac{-\log v_d}{d^2\log d}=0,\qquad
+ 0<\liminf_{d\to\infty}\frac{-\log v_d}{d^2}
+ \le\limsup_{d\to\infty}\frac{-\log v_d}{d^2}<\infty .
+\]
+The first limit is $1/4$ for the alignment test alone.
+\end{theorem}
+\begin{proof}
+Let $Y$ have independent $N(0,1/d)$ entries and set $\epsilon=\rho/32$.
+The symmetric event $B=\{\|Y\|\le8\}$ has probability at least $1/2$
+by the net argument of Theorem~\ref{thm:volume}. Changing variables
+$Y=I+\epsilon Z$ in the Gaussian density, pairing $Z$ and $-Z$ and
+using $\epsilon\le1$, we obtain
+\[
+ \Pr\{Y\in I+\epsilon B\}
+ \ge \tfrac12\epsilon^{d^2}\exp(-d^2/2).
+\]
+On this event $\|Y-I\|\le\rho/4$, so $\det Y>0$. Also
+$w=\|Y\|_F/\sqrt d$ satisfies $|w-1|\le\rho/4$.
+Thus $\|Y/w-I\|\le(\rho/2)/(1-\rho/4)$, and $Y/w$ is uniform
+on the sphere before restriction to the event. For the ball multiply
+this direction by an independent radius in $[0,1]$ with distribution
+function $r^{d^2}$. Radii at least $1-\rho/4$ still work and have
+probability bounded below.
+
+Conversely the certificate implies
+$\ip TI/(\sqrt d\|T\|_F)\ge(1-\rho)/(1+\rho)$, a fixed spherical cap
+in $d^2$ real coordinates. Integrating the angular density proportional
+to $\sin^{d^2-2}\theta$ gives the upper bound. Conditioning costs at
+most a factor two. Apply Theorem~\ref{thm:volume} and the union bound.
+\end{proof}
+
+The larger radius in Proposition~\ref{prop:opball} changes the
+certified volume by at least an exponential factor on the $d^2$
+scale. To make the comparison precise, let $v_d(\rho)$ denote
+the union probability above for radius $\rho$.
+
+\begin{corollary}[A strict gain on the exponential scale]\label{cor:op-cost}
+For all three laws,
+\[
+ \begin{aligned}
+ \liminf_d -d^{-2}\log v_d(1/20)&\ge \log 20,\\
+ \limsup_d -d^{-2}\log v_d(3/8)&\le \log 10+1/200 .
+ \end{aligned}
+\]
+Thus the new test certifies at least
+$\exp((\log 2-1/200-o(1))d^2)$ times as much volume
+as the earlier radius $1/20$ combined with alignment.
+\end{corollary}
+\begin{proof}
+If $\|T-I\|\le\rho<1$, then $\|T-I\|_F\le\rho\sqrt d$,
+so the direction lies in a spherical cap of angular radius
+$\arcsin\rho$ about $I$. Its probability is at most
+$\exp(d^2\log\rho+o(d^2))$ by the angular density.
+Alignment adds only $\exp(-\tfrac14 d^2\log d+O(d^2))$.
+
+For the other direction let $Z$ have independent $N(0,1/d)$
+entries and use the change of variables $Y=I+Z/10$.
+With probability tending to one,
+$\|Z\|\le 7/2$, $\|Z\|_F^2/d=1+o(1)$ and $\tr Z/d=o(1)$.
+For the norm, approximate a leading pair by a $1/4$-net on
+each unit sphere. Their inner products with the original vectors
+are at least $1-1/32$, and the two perpendicular components have
+norms at most $1/4$. Thus some net pair has pairing at least
+$(7/8)\|Z\|$. The union bound costs at most
+$2\cdot9^{2d}\exp(-d(49/16)^2/2)=o(1)$ for the bad event.
+The other two bounds follow from the variances, for instance with
+tolerance $d^{-1/4}$.
+
+On this set $\|Y-I\|\le0.35$ and $\|Y\|_F/\sqrt d=\sqrt{1.01}+o(1)$.
+Both $Y$ and its normalization to the sphere are within $3/8$
+of $I$ in operator norm. This still holds after multiplying the
+normalized direction by a ball radius in $[0.99,1]$, an event
+of probability tending to one. The Gaussian probability element
+at $Y$, relative to that at $Z$ and including the Jacobian, is
+\[
+ 10^{-d^2}\exp\left(-\tfrac d2(\|Y\|_F^2-\|Z\|_F^2)\right)
+ =\exp\left(-d^2(\log 10+1/200+o(1))\right).
+\]
+All these targets have positive determinant. Integration proves
+the lower bound on certified volume.
+\end{proof}
+
+The new lower bound also holds after excluding
+$\|T-I\|_F<\epsilon_0\sqrt d$ for some $\epsilon_0>0$ depending
+only on $\rho$: that smaller ball is contained in a directional cap
+of angular radius at most $\arcsin\epsilon_0$ and has probability
+at most $(C\epsilon_0)^{d^2-1}$. In particular the improvement
+persists for initial losses proportional to $d$.
+
+\input{polar-sector}
+\input{sector-volume}
+\input{joint-sector}
+\input{spectral-scales}
+\input{successive-scales}
+\input{grouped-scales}
+\input{many-scales}
+\input{last-circle}
+
+\subsection{Stability near normal operators}
+
+The example $T=I$ is one member of a class for which each spectral
+coordinate travels on a straight segment. A uniform separation of
+these segments from zero gives a stability theorem in the original
+matrix space, allowing perturbations that couple all the coordinates.
+Define
+\[
+ \delta(T)=\inf_{0\le r\le1}\sigma_{\min}(rI+(1-r)T).
+\]
+
+\begin{theorem}[Almost normal targets]\label{thm:normal}
+Fix $M\ge1$ and $0<h\le1$. There are $\varepsilon,C,c>0$ depending
+only on $M,h$ such that in every dimension a target satisfying
+\begin{equation}\label{eq:almostnormal}
+ \|T\|\le M,\qquad \delta(T)\ge h,\qquad
+ \|T^*T-TT^*\|\le\varepsilon
+\end{equation}
+obeys, for all $t\ge0$,
+\[
+ \|P_t-T\|\le C\e^{-ct},\quad
+ \|P_t-T\|_F\le \e^{-ct}\|I-T\|_F .
+\]
+In particular no smallness of the initial loss is required.
+The commutator tolerance here is existential.
+\end{theorem}
+
+For instance one may take rotations through angles uniformly bounded
+away from $\pi$, with different positive dilations on their rotation
+planes in a fixed compact interval, and then add an arbitrary sufficiently
+small operator-norm perturbation. Indeed $\delta$ is $1$-Lipschitz and
+the commutator is Lipschitz on bounded sets. The constants can deteriorate
+as the angle gap closes. We analyze this case in Section~\ref{sec:continuum}.
+
+\begin{lemma}[Uniform local stability]\label{lem:oplocal}
+If $\|T\|\le M$ and $\sigma_{\min}(T)\ge h$, then an operator-norm
+neighborhood of $T$ of radius depending only on $M,h$ is attracted
+exponentially to $T$, with dimension-independent constants.
+\end{lemma}
+\begin{proof}
+The operator $\K_T$ is positive in Frobenius geometry, but that estimate
+alone loses a factor $\sqrt d$ in operator norm. We show instead
+\[
+ \|\exp(-t\K_T)\|\le C_0\e^{-h^2t/2}.
+\]
+In singular frames of $T$ the semigroup multiplies entry $ij$ by
+$\exp(-t\Lmean(\beta_i^2,\beta_j^2))$. For $z,w$ in a sufficiently
+small complex neighborhood of $[h^2,M^2]$, the principal powers give
+$\Re\int_0^1 z^{1-s}w^s\,\dd s\ge h^2/2$ by compactness.
+Take a fixed contour $\Gamma$ enclosing the interval in this
+neighborhood. By applying Cauchy's formula to each entry the action
+on a matrix $E$ in these frames is
+\[
+ \frac{1}{(2\pi i)^2}\int_\Gamma\!\int_\Gamma
+ \e^{-t\Lmean(z,w)}(zI-B)^{-1}E(wI-B)^{-1}\,\dd w\,\dd z,
+ \qquad B=\diag(\beta_i^2).
+\]
+Both resolvents have a bound independent of dimension. This gives
+the claim. Likewise, on $\|P-T\|\le h/2$ the power maps of $PP^*$
+and $P^*P$ are uniformly Lipschitz, by the resolvent identity on
+a contour about $[h^2/4,(M+h/2)^2]$, uniformly in the exponent.
+Hence $\|\K_P-\K_T\|\le C_1\|P-T\|$ there. For
+$\dot E=-\K_T E+(\K_T-\K_P)E$, work up to the first exit from
+$\|E\|\le r$, with $r\le h/2$ and $C_0 C_1 r\le h^2/4$.
+Variation of constants gives
+$\|E_t\|\le C_0\e^{-h^2t/4}\|E_0\|$. Entry within $r/(2C_0)$
+therefore suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normal}]
+For a normal target the continuous functional calculus reduces the
+equation to $\dot p=|p|^2(z-p)$ at $z$ in the spectrum. In fact
+\begin{equation}\label{eq:normal-scalar}
+ p(t,z)=z+(1-z)r(t,z),\qquad
+ \dot r=-|z+(1-z)r|^2r,\qquad r(0,z)=1 .
+\end{equation}
+Thus $|p|\ge h$, $|p|\le M$ and $|p-z|\le(1+M)\e^{-h^2t}$.
+Choose a fixed time $t_0$ at which this error is less than half the
+entry radius in Lemma~\ref{lem:oplocal}.
+
+We justify uniformity for almost normal targets, without assuming
+simultaneous diagonalization of their symmetric and skew parts.
+If the assertion of entry or the bound
+$\sigma_{\min}(P_t)\ge h/2$ up to $t_0$ were false for arbitrarily
+small tolerances, choose a sequence $T_j$ of counterexamples with
+commutators tending to zero. Work in the unital complex $C^*$-algebra
+of bounded sequences of matrices of these sizes modulo sequences
+tending to zero in operator norm. Its norm is the limsup of the
+norms. The class $[T_j]$ is normal. The segment bound passes to the
+quotient, since every inverse on the segment has norm at most $1/h$.
+Consequently the scalar argument applies in this algebra.
+
+To see that the class of the trajectories solves the same equation,
+write $\sigma$ for any singular branch. Almost everywhere
+$\dot\sigma=\sigma^2(u^*T_jv-\sigma)$ for real singular frames,
+so on $[0,t_0]$ all singular values lie in
+$[(1+2Mt_0)^{-1},M]$. On this common interval the field is uniformly
+bounded and Lipschitz by the power estimates above. The trajectories
+therefore solve the integral equation in the supremum norm on sequences,
+and passing to the quotient commutes with the integral and continuous
+functional calculus. Uniqueness there identifies their class with
+\eqref{eq:normal-scalar}. At $t_0$ the limsup error is below the entry
+radius. At each earlier time the limsup inverse norm is at most $1/h$;
+a finite time net and the uniform velocity bound give the claimed
+lower bound simultaneously on $[0,t_0]$ for all large $j$. This is
+a contradiction.
+
+The local lemma now proves the operator estimate and preserves
+$\sigma_{\min}(P_t)\ge h/2$. In Frobenius geometry every coefficient
+of $\K_{P_t}$ is at least $h^2/4$, proving the second estimate with
+$c=h^2/4$.
+\end{proof}
+
+\subsection{How small must the allowed singular values be?}
+
+A certificate requiring $\sigma_{\min}(T)\ge h$ can cover at most
+the volume of this event, even if it admits every relative rotation.
+Here is a direct calculation for the three target laws. It measures
+the cost of a hypothesis, not a probability of convergence.
+
+\begin{proposition}[Volume allowed by a spectral cutoff]\label{prop:gap-volume}
+Let $G_d(h)=\Pr_d\{\sigma_{\min}(T)\ge h\}$. Uniformly for
+$1/d\le h\le h_0<1$,
+\begin{equation}\label{eq:gap-cost}
+ \log G_d(h)=
+ \begin{cases}
+ -d^2 h^2/2+O(dh) &\text{Gaussian},\\
+ (d^2/2)\log(1-h^2)+O_{h_0}(dh)&\text{sphere or ball}.
+ \end{cases}
+\end{equation}
+For all three laws and fixed $x\ge0$,
+\[
+                 G_d(x/d)\longrightarrow \exp(-x-x^2/2).
+\]
+\end{proposition}
+\begin{proof}
+Reflection makes the determinant sign immaterial. Let $U,V$ be
+independent chi-squares with $d$ and one degrees of freedom,
+respectively, and put $H=1+U/(dV)$. We show the identities
+\[
+ G_d(h)=
+ \begin{cases}
+ \mathbb E\exp(-d^2h^2H/2)&\text{Gaussian},\\
+ \mathbb E(1-h^2H)_+^{d^2/2-1}&\text{sphere},\\
+ \mathbb E(1-h^2H)_+^{d^2/2}&\text{ball}.
+ \end{cases}
+\]
+For a real Gaussian matrix $Y$ of entry variance $1/d$, the
+density of $W=Y^\top Y$ on the positive cone is proportional to
+$(\det W)^{-1/2}\exp(-d\tr W/2)$. Indeed in the upper triangular
+factor $B$ of Gram--Schmidt with positive diagonal the successive
+radial Jacobians give $\prod_i B_{ii}^{d-i}$, whereas
+$B\mapsto B^\top B$ has Jacobian $2^d\prod_i B_{ii}^{d+1-i}$
+by triangular differentiation. Translate $W$ by $h^2I$ in the
+tail integral. This costs $\exp(-d^2h^2/2)$ and replaces the
+determinant factor by the Gaussian integral in $z\in\R^d$ of
+$\exp(-z^\top(W+h^2I)z/2)$ up to a constant. For fixed $z$,
+integrating over $W\succ0$ gives, up to normalization,
+\[
+    \exp(-h^2|z|^2/2)(1+|z|^2/d)^{-(d+1)/2}.
+\]
+Indeed congruence by $(I+zz^\top/d)^{-1/2}$ removes the rank-one
+term; its Jacobian on symmetric matrices is the determinant of
+the congruence factor to the power $d+1$, by diagonalization.
+At $h=0$ the normalized radial law of $|z|^2$ is that of $dU/V$
+by the chi-square densities. This proves the Gaussian formula.
+
+Put $n=d^2/2$. The squared Gaussian radius $\|Y\|_F^2/d$ has
+gamma law of shape and rate $n$, independently of the direction.
+Multiplying it by an independent $\mathrm{Beta}(1,n-1)$ variable
+gives an exponential of rate $n$ by the beta integral.
+Thus the squared minimum singular value on the sphere has law
+$\mathrm{Beta}(1,n-1)/H$ with independent numerator and denominator:
+multiplication by the squared Gaussian radius gives the Gaussian
+tail just computed, and this determines every moment of the
+bounded variable on the sphere. The squared relative ball radius
+has law $\mathrm{Beta}(n,1)$. Multiplication by this independent
+factor changes the numerator to $\mathrm{Beta}(1,n)$, as is also
+seen from its moments. This gives both remaining formulas.
+
+For upper bounds use $H\ge1$. For lower bounds restrict to
+$U\le 2d$, $Kdh\le V\le 2Kdh$, with $K$ large depending on $h_0$.
+This costs at most $O_{h_0}(dh)$ in negative log probability by
+independence and the one-dimensional Gaussian density. On this
+event $0\le h^2(H-1)\le 2h/(Kd)$, which gives
+\eqref{eq:gap-cost}; for the Gaussian take $K=1$.
+At $h=x/d$ use $U/d\to1$ and bounded convergence. The limit is
+$\exp(-x^2/2)\mathbb E\exp(-x^2/(2V))$. The expectation equals
+$\exp(-x)$: differentiate its half-normal integral for $x>0$
+and substitute $z\mapsto x/z$ to obtain the negative of the
+integral, with value one at zero.
+\end{proof}
+
+A fixed positive cutoff therefore rules out a gain beyond
+$\exp(-\Theta(d^2))$ for any test requiring it. A cutoff
+$h\to0$ with $dh\to\infty$ still limits the fraction to
+$\exp(-(1+o(1))d^2h^2/2)$. To allow a nonvanishing fraction
+one must reach $h=O(1/d)$, and to allow coverage tending to one
+one needs $h=o(1/d)$. Neither condition suffices by itself.

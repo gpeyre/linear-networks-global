@@ -1,0 +1,294 @@
+\subsection{Controlling the largest polar angle}\label{sec:polar-sector}
+
+A small operator error can be restrictive even for rotations:
+a quarter-turn has distance $\sqrt2$ from $I$. We instead follow
+the largest angle of the predictor relative to the target polar
+factor. The predictor starts with all singular values equal.
+We show that its angle decreases fast enough to prevent collapse
+while the singular values separate. The argument allows arbitrary
+singular frames, even when some angles exceed a quarter-turn.
+
+\begin{theorem}[Polar sectors in every dimension]\label{thm:polar-sector}
+Let $M=\beta_d=\|T\|$, $m=\beta_1>0$, and put
+$r_0=\lambda_{\min}(\sym(\pol T))$.
+Any one row of the following table guarantees convergence
+from zero. The first three columns are tests on the target.
+\[
+\begin{array}{c|ccc|c}
+ & M/m & M & r_0 & \sqrt Z\\ \hline
+ \mathrm{A}&\le2&\le3/2&\ge-7/10&18/5\\
+ \mathrm{B}&\le3&\le3/2&\ge-1/4&11/4\\
+ \mathrm{C}&\le7/2&\le8/5&\ge0&11/4\\
+ \mathrm{D}&\le4&\le4&\ge2/3&5/2\\
+ \mathrm{E}&\le5&\le5/3&\ge149/200&59/25
+\end{array}
+\]
+In each case, for every $t\ge0$,
+\begin{equation}\label{eq:polar-sector-rate}
+ \sigma_{\min}(P_t)\ge M/Z,\qquad
+ \|P_t-T\|_F\le \exp\big(-t(M/Z)^2\big)\|I-T\|_F .
+\end{equation}
+In particular every target with $\|T-I\|\le2/3$ is learned.
+\end{theorem}
+
+For example, row B allows any number of polar angles up to
+$\arccos(-1/4)\simeq104.5^\circ$ and arbitrary singular values
+in $[1/2,3/2]$. There is no condition on how the rotation
+planes meet the singular directions. Row A permits angles up
+to $134.4^\circ$ at smaller spectral spread. The conclusion
+on the ball improves the radius in Proposition~\ref{prop:opball}
+for convergence; the exponential estimate here is in Frobenius norm.
+
+\paragraph{The angular estimate.}
+A direction can rotate under a positive matrix power, but the
+rotation is constrained by how much the direction stretches.
+We need the constraint for two complementary powers acting on
+the same vector. The following bound retains the stretch when
+combining the two angles.
+
+\begin{lemma}[Complementary powers]\label{lem:sector-powers}
+Suppose $I\preceq K\preceq z I$, $v$ is a complex unit vector
+and $0\le s\le1$. Write
+\[
+ b_s=\|K^s v\|,\qquad
+ \cos\alpha_s=\frac{v^*K^s v}{b_s},\quad
+ 0\le\alpha_s<\pi/2,\qquad L=b_s b_{1-s}.
+\]
+Then
+\begin{equation}\label{eq:sector-powers}
+ \sqrt L\cos\frac{\alpha_s+\alpha_{1-s}}2
+            \ \ge\ \frac{L+\sqrt z}{1+\sqrt z}.
+\end{equation}
+Equality holds at $s=1/2$ when the spectral measure of $v$
+is supported on $\{1,z\}$.
+\end{lemma}
+\begin{proof}
+From $(K^s-I)(z^sI-K^s)\succeq0$ we have
+$(1+z^s)b_s\cos\alpha_s\ge b_s^2+z^s$.
+Put $x_s=(s/2)\log z$ and $h_s=\log b_s-x_s$. Equivalently,
+\[
+ x_s\ge g(h_s,\alpha_s),\qquad
+ g(h,\alpha)=\operatorname{arcosh}(\cosh h/\cos\alpha).
+\]
+The function $g$ is convex for $h\in\R$ and $0\le\alpha<\pi/2$.
+Indeed for $\alpha>0$ implicit differentiation gives
+\[
+ g_{hh}=\coth g\,\frac{\tan^2\alpha}{\sinh^2 g},
+ \qquad
+ \det\nabla^2g=\frac{\tan^2\alpha}{\cos^2\alpha\,\sinh^2 g}.
+\]
+Extend to the boundary by continuity. Averaging the inequalities
+for $s$ and $1-s$ therefore gives
+\[
+ \cosh(\tfrac14\log z)\cos\frac{\alpha_s+\alpha_{1-s}}2
+ \ge \cosh(\tfrac12\log L-\tfrac14\log z),
+\]
+which is \eqref{eq:sector-powers}. In the stated equality case
+the spectral inequality and the averaging step are both exact.
+\end{proof}
+
+\paragraph{A two-variable comparison.}
+In target coordinates write $X=U^\top P V=QH$ with $H\succ0$,
+as in Lemma~\ref{lem:align}. Thus $Q_0=U^\top V$ and
+$\sym Q_0$ has the same spectrum as $\sym(\pol T)$.
+Choose $0\le\delta<1$ so $M/m\le(1+\delta)/(1-\delta)$, and
+write $D=c(I+B)$, where $c=M/(1+\delta)$ and $\|B\|\le\delta$.
+Let $a=\sigma_{\min}(X)$. An upper bound for
+$\sigma_{\max}(X)$ is the scalar solution
+$\dot b=b^2(M-b)$, $b(0)=\max(1,M)$, by the singular
+value equation. In particular $b\ge M$. Use the variables
+\[
+ r=\lambda_{\min}(\sym Q),\qquad z=b/a,\qquad
+                       \dd u=ca\,\dd t .
+\]
+Thus $r$ is the cosine of the largest unsigned polar angle.
+The scalar clock is strictly increasing on every finite interval.
+For $-1<r<1$, put
+\[
+ h=h(r)=\begin{cases}\sqrt{1-r^2}&r<0,\\1&r\ge0,\end{cases}
+ \quad
+ F_\delta(p,h)=h-\delta-
+    \frac{\big((1+\delta)(1+p)-2(1+h)\big)_+^2}{4(1+h)} .
+\]
+
+\begin{proposition}[Radial and angular comparison]\label{prop:sector-comparison}
+With primes denoting derivatives in $u$, one has
+\begin{equation}\label{eq:sector-z}
+ z'\le1+\delta-(r-\delta)z,
+\end{equation}
+and, for $-1<r<1$,
+\begin{equation}\label{eq:sector-r}
+ r'\ge\frac{1-r^2}{h(r)}\,F_\delta(\sqrt z,h(r)).
+\end{equation}
+These inequalities hold almost everywhere and for the
+corresponding one-sided derivatives at ties.
+\end{proposition}
+\begin{proof}
+Since $\dot a\ge a^2(c(r-\delta)-a)$ by the singular value
+equation, we have
+\[
+ z'\le (1+\delta)z^2-\frac bc(z^2-1)-z(r-\delta)
+ \le 1+\delta-(r-\delta)z .
+\]
+For the angle, write $\Re A=(A+A^*)/2$ and
+$\Im A=(A-A^*)/(2\mathrm i)$. The angular equation
+in the proof of Proposition~\ref{prop:gain} reads
+\[
+  \mathrm i Q^*\dot Q=\int_0^1 H^{1-s}\Im(DQ)H^s\,\dd s .
+\]
+Let $\theta=\arccos r$ and $Qv=\e^{\mathrm i\theta}v$,
+$\|v\|=1$. The derivative of the cosine of this eigenangle
+is $\sin\theta\,v^*(\mathrm i Q^*\dot Q)v$. At a multiple
+angle the same lower bound for all such $v$ gives the bound
+for $r$: compress the derivative to the extremal eigenspace
+of $\sym Q$. The blocks between the conjugate eigenvalues
+vanish there, since $\dot Q=Q(Q^*\dot Q)$ and $Q^*\dot Q$
+is skew-Hermitian. The other diagonal block is conjugate.
+At $r=1$ the angular velocity vanishes and $Q$ stays $I$.
+
+To include obtuse angles, set $\mu=\sin\theta/h$ and
+$J=(Q-r_+I)/(\mathrm i\mu)$, where $r_+=\max(r,0)$.
+For $r\ge0$ the shift centers the spectral arc:
+$|\e^{\mathrm i\phi}-r|\le\sin\theta$ when $|\phi|\le\theta$.
+For $r<0$ we use $Q$ itself and $\mu=1$. Thus in both cases
+\[
+ \|J\|\le1,\quad (\Re J)v=hv,\quad
+          \Im(DQ)=c\mu\Re((I+B)J).
+\]
+Apply Lemma~\ref{lem:sector-powers} with $K=H/a$ and write
+$\alpha=\alpha_s$, $\beta=\alpha_{1-s}$. The mixed terms
+between $v$ and $v^\perp$ for $\Re J$ vanish. Bounding
+$\|\Re(BJ)\|\le\delta$ gives
+\begin{align*}
+ \operatorname{Re}\big((K^{1-s}v)^*\Re((I+B)J)K^s v\big)
+ &\ge L(h\cos\alpha\cos\beta-\sin\alpha\sin\beta-\delta)\\
+ &\ge L\big((1+h)\cos^2((\alpha+\beta)/2)-1-\delta\big)\\
+ &\ge (1+h)\frac{(L+\sqrt z)^2}{(1+\sqrt z)^2}-(1+\delta)L .
+\end{align*}
+The second inequality uses $(h-1)\cos(\alpha-\beta)\ge h-1$.
+Minimizing the last quadratic over $L\ge1$ gives exactly
+$F_\delta(\sqrt z,h)$. Integrate in $s$ and use
+$\mu\sin\theta=(1-r^2)/h$ to conclude. Importantly, this
+minimization retains the size of the two powered vectors;
+bounding their angles alone loses information when $z$ is large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polar-sector}]
+We give the general barrier criterion first. For a row with
+$r_0\ge r_{\min}$ let $p$ be positive and increasing on
+$[r_{\min},r_1]$. Require
+\begin{equation}\label{eq:sector-endpoints}
+ \max(1,M)\le p(r_{\min})^2,\quad p(r_1)^2\le Z,\quad
+ (r_1-\delta)p(r_1)^2>1+\delta .
+\end{equation}
+Write $f=F_\delta(p(r),h(r))$. Suppose throughout the interval
+\begin{equation}\label{eq:sector-barrier}
+ f>0,\qquad 2p p'\frac{1-r^2}{h(r)}f>
+                         1+\delta-(r-\delta)p^2 ,
+\end{equation}
+where $p'$ denotes differentiation in $r$. Then $r$ is
+nondecreasing and $z\le p(\min(r,r_1))^2$. Indeed
+$F_\delta$ decreases in its first argument and increases in
+its second. On the curved boundary \eqref{eq:sector-barrier}
+gives $(z-p^2)'<0$ by Proposition~\ref{prop:sector-comparison}.
+For $r\ge r_1>0$ the last test in \eqref{eq:sector-endpoints}
+keeps $z$ below the constant cap, where $f$ remains positive.
+This also covers starts beyond $r_1$ and on either boundary.
+It follows that $a\ge M/Z$. Each logarithmic mean in the
+predictor equation is at least $a^2$, proving
+\eqref{eq:polar-sector-rate}.
+
+\paragraph{Explicit barriers.}
+Here are polynomials satisfying the criterion. Each list gives the
+coefficients of $p$ in \emph{increasing} powers of $r-r_{\min}$;
+the decimals are exact rationals.
+\[
+\begin{array}{c|ccc|l}
+ &\delta&r_{\min}&r_1&\text{coefficients}\\\hline
+ \mathrm A&1/3&-7/10&.57&1.225,\ 4.465,\ -5.26,\ 4.48,\ -1.555\\
+ \mathrm B&1/2&-1/4&.71&1.225,\ 2.44,\ -2.14,\ 2.44,\ -1.185\\
+ \mathrm C&5/9&0&.8&1.265,\ 2.2,\ -1.14,\ .875\\
+ \mathrm D&3/5&2/3&7/8&2,\ 7/3\\
+ \mathrm E&2/3&.745&.97&1.291,\ 4.4,\ -8.65,\ 44.7
+\end{array}
+\]
+We specify the short rational check of \eqref{eq:sector-barrier}.
+For $r<0$ replace both $h$ and $(1-r^2)/h$ by their common
+lower bound $1-\gamma r^2$, with $\gamma=.59$ in row A
+and $.51$ in row B. This follows by squaring. For $r\ge0$
+use $h=1$ and the factor $1-r^2$ unchanged. Split each row
+at zero if needed, then each resulting interval into eight
+equal pieces. On each piece $[l,b]$ check $p'>0$ and the
+two strict inequalities in \eqref{eq:sector-barrier} after
+clearing the positive denominator $4(1+h)$. Use the full
+square in place of the positive-part square, or omit it
+if $2(1+h)-(1+\delta)(1+p)$ is certified positive there.
+For every check the resulting polynomial $P$ has positive
+coefficients in $(1+y)^{\deg P}P((l+by)/(1+y))$.
+The file \texttt{check\_polar\_sector.py} verifies these
+signs and \eqref{eq:sector-endpoints} exactly.
+
+\paragraph{The operator ball.}
+If $\|T-I\|\le2/3$, all singular values lie in $[1/3,5/3]$.
+For any unit eigenvector $v$ of $\pol T$ with eigenvalue
+$\e^{\mathrm i\theta}$, the number
+$v^*Tv=\e^{\mathrm i\theta}v^*|T|v$ belongs to the disk
+of radius $2/3$ about one. Thus $\cos\theta\ge\sqrt5/3>149/200$
+and row E applies.
+\end{proof}
+
+\paragraph{A limitation of the comparison.}
+Better barriers might enlarge the five sectors. There is, however,
+a range of spectral spreads for which no choice of barrier in these
+two inequalities can rule out collapse. Define $\delta_\circ$ by
+\[
+ F_{\delta_\circ}\left(\sqrt{\frac{1+\delta_\circ}{1-\delta_\circ}},1\right)=0,
+ \qquad
+ \kappa_\circ=\frac{1+\delta_\circ}{1-\delta_\circ}=5.35735\ldots .
+\]
+The left side decreases strictly from $1$ to $-\infty$ as the
+spread goes from zero to one.
+
+\begin{proposition}[Collapse allowed by the scalar bounds]
+\label{prop:sector-limit}
+Let $-1<r_0<1$, $z_0\ge1$. If either
+\[
+ \delta\ge\delta_\circ
+ \qquad\text{or}\qquad
+ r_0\le-\sqrt{1-\delta^2},
+\]
+there is a continuously differentiable pair satisfying \eqref{eq:sector-z} and
+\eqref{eq:sector-r} with these initial data, $z\ge1$, $|r|<1$
+and $z(u)\to\infty$.
+\end{proposition}
+\begin{proof}
+In both cases take equality in \eqref{eq:sector-z}. Under the
+second condition simply keep $r=r_0$: then $h\le\delta$, so
+$F_\delta\le0$, and $z$ grows at least linearly.
+
+Now let $\delta\ge\delta_\circ$. Put $r=\tanh w$ and prescribe
+\[
+ w'=F_\delta(\sqrt z,1).
+\]
+This satisfies the angular lower bound since $F_\delta(p,h)/h$
+is nondecreasing in $h>0$, directly from its formula.
+The solution exists for all $u\ge0$: $z$ stays above one and
+grows at most exponentially, so $w'$ is bounded on compact
+intervals. With $\kappa=(1+\delta)/(1-\delta)$ we have
+\[
+ z'\ge1+\delta-(1-\delta)z,\qquad
+ z\ge\kappa-(\kappa-1)\e^{-(1-\delta)u}.
+\]
+Since $F_\delta(\sqrt\kappa,1)\le0$, monotonicity and local
+Lipschitz continuity give $w'\le C\e^{-(1-\delta)u}$.
+Thus $r\le\bar r<1$ uniformly. Substituting $\bar r$ for $1$
+in the differential inequality for $z$ now gives
+$\liminf z>\kappa$, including when $\delta=\delta_\circ$.
+Consequently $w'$ is eventually bounded above by a strictly
+negative constant. Then $r\to-1$ and $z\to\infty$.
+\end{proof}
+
+These are paths of the comparison inequalities, not solutions of
+the matrix equation. In particular the proposition gives no
+exceptional targets. It shows why optimizing the polynomial
+barriers alone cannot settle the conjecture.

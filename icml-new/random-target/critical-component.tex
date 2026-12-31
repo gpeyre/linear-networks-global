@@ -1,0 +1,482 @@
+\subsection{Critical tilts: one exception on each transverse line}
+\label{sec:critical-component}
+
+The interval in \eqref{eq:ce-annulus} is the scale at which
+the weak rotation and the tilt of the strongest axis become
+visible at the same time. In dimension four we can now treat
+the whole interval. Even at fixed spectrum, the exceptional
+tilts have a simple description in the direction perpendicular
+to the weak rotation plane.
+
+Use the compact bounds of Theorem~\ref{thm:spike-shoot}:
+$\beta_1$ stays in a compact positive interval and
+$\rho=\beta_4/\beta_1$ in a compact subinterval of $(1,\infty)$.
+Write $L=\log(1/s)$, $e=e_4$, choose a unit $n\in\ker Z$,
+and put
+\[
+  \alpha=\alpha_\rho,\qquad
+  g=s^{-\alpha}h,\qquad q=n^\top g,\qquad
+  p=|g-qn|,\qquad \mu=|g| .
+\]
+When $p>0$, write $g=pj+qn$ with $j$ unit and orthogonal to $n$.
+
+\begin{theorem}[All directions at the critical scale]\label{thm:nb-all}
+In dimension four fix $0<m<M<\infty$ and $Q>0$.
+There are $s_0,\epsilon>0$ such that for
+$0<s<s_0$ and $\delta L<\epsilon$, at each fixed spectrum and $Z$:
+\begin{enumerate}
+\item Every target with $m\le\mu\le M$ and $|q|\ge Q$ is learned.
+\item Fix $m\le p\le M$ and $j$. Exactly one $q\in[-Q,Q]$
+fails. It is zero at $\delta=0$, and tends uniformly to zero
+as $s,\delta L\to0$.
+\end{enumerate}
+In particular almost every tilt in $m\le\mu\le M$ is learned.
+\end{theorem}
+
+For the last assertion apply the first part with $Q=m/2$;
+on the remaining set $p\ge m/2$, so the second part and
+Fubini in cylindrical coordinates apply with adjusted bounds.
+The tolerances can be chosen to satisfy all three assertions.
+
+\begin{corollary}[No restriction on the tilt]\label{cor:nb-all}
+For some $\eta>0$, almost every four-dimensional target
+sufficiently near total reversal with
+$0<s\ll1$ and $\delta\le s^{1-\eta}$ is learned.
+\end{corollary}
+\begin{proof}
+Outside a joint null set, \eqref{eq:ce-annulus} places every
+failure in a fixed compact interval of $\mu$. Since
+$s^{1-\eta}\log(1/s)\to0$ for $0<\eta<1$, the last assertion
+of Theorem~\ref{thm:nb-all} excludes positive measure there,
+by Fubini in $h$. Unlike the critical-scale theorem, this
+conclusion uses joint measure on the targets.
+\end{proof}
+
+We first derive the limiting equation and describe how to
+read off the angle left after two directions return. The
+proof of Theorem~\ref{thm:nb-all} in
+Section~\ref{sec:negative-barrier} then rests on two facts:
+a mixed tilt opens that angle, and the opening is of first
+order at $q=0$. The key estimate is a convexity property
+of one entry of a matrix logarithm.
+
+\paragraph{The limiting equation.}
+Normalize the target by $\beta_1$ as before, put $k=1/\beta_1$,
+$T=1/s$ and use $v=t/T$. Pass to limits in $k,\rho,g$ and
+$Z/s$ along a sequence with $s\to0$, $\delta L\to0$.
+There are positive factors $c_w(k),c_e(k,\rho)$ for which
+$\mathcal X(v)=\lim TX(Tv)$ solves
+\begin{equation}\label{eq:cc-entrance}
+ \mathcal X'=\K_{\mathcal X}(D_*),\qquad D_*=\diag(I_3,\rho),
+ \quad v\mathcal X\to-D_*^{-1}\quad(v\downarrow0),
+\end{equation}
+with incoming skew entries
+\[
+ (\skw(v\mathcal X))_{ww}=-c_w v\lim(Z/s)+o(v),\qquad
+ (\skw(v\mathcal X))_{we}=-c_e v^\alpha g+o(v^\alpha).
+\]
+Here $w$ indexes the weak coordinates. In higher dimensions
+replace $I_3$ by $I_{d-1}$ throughout the limiting equation. The factors simply fix the units of
+the incoming amplitudes. Replacing $\mathcal X(v)$ by
+$r\mathcal X(rv)$ multiplies these amplitudes by $r,r^\alpha$.
+
+We record the regularity used below. Convergence on compact
+positive $v$ intervals before the first pole holds with every
+fixed derivative in $g$, and the limit is real analytic in the
+two incoming skew blocks. To check this, repeat the weighted
+entry comparison following \eqref{eq:tail-entry} up to $cT$,
+choosing $c$ small for a bounded complex ball of amplitudes.
+An order-one bound on $g$ suffices there. In the diagonal
+linearization the weak and mixed skew multipliers at the scalar
+weak target are respectively
+$1+O(\log(\e+t)/t)$ and $\alpha+O(\log(\e+t)/t)$ in log time.
+Each finite-time scalar multiplier from a physical angle
+is strictly positive in the indicated sign convention
+(the initial derivative at $t=0$ is $-k$ in $X$).
+After division by $t,t^\alpha$ the multipliers in $tX$
+therefore have positive limits $c_w,c_e$.
+Perturbing the weak target costs $O(\delta L)$ in the
+weighted norms. In the limit the nonlinear corrections
+are $O(v^2+v^{2\alpha})$ on the diagonal blocks and
+$O(v^{1+\alpha})$ on the mixed block by reflection.
+These bounds also give uniqueness: in log time integrate
+from $-\infty$ after subtracting the specified growing
+modes. In the norms divided by $v,v^\alpha$, respectively,
+the two remainder integrals have Lipschitz bound
+$O(c+c^{2\alpha-1})$ on bounded balls. The symmetric
+rates are negative. Thus compactness and uniqueness identify
+the limit. Uniform bounds on the complex ball and Cauchy's
+formula give convergence of all fixed derivatives on smaller
+balls, followed by ordinary continuation. No derivatives in
+the ordered singular values are needed.
+
+\paragraph{Normal tilt: a deterministic test.}
+No sequence of failures with $\mu$ bounded above and away from
+zero can have $p/\mu,s,\delta L\to0$. This also holds in
+every fixed even dimension $d\ge4$ with $e=e_d$ and
+$\epsilon_Z\to0$ as defined in Section~\ref{sec:tail-angle}.
+Indeed, take subsequential limits.
+The weak rotation planes and the $(n,e)$ plane evolve separately.
+Each weak plane has solution
+$-\omega\cot(\omega v)I_2+\omega J_2$ in a suitable orientation,
+with $\omega=c_w/\sqrt{d-2}$. Its pole is $v_w=\pi/\omega$,
+where its polar factor tends to $I$. On $(n,e)$ the nonzero
+tilt gives the planar solution of \eqref{eq:first-pole};
+its polar angle decreases strictly from $\pi$ to zero at
+its first pole $v_e$ (reverse the orientation if necessary).
+
+If $v_w<v_e$, observe just before $v_w$. The weak radii
+in units of $1/T$ tend to infinity as the observation
+approaches $v_w$, with equal weights and mismatch tending
+to zero. The other radii stay in a compact positive range
+and their polar angle stays strictly between zero and $\pi$.
+Theorem~\ref{thm:tail-angle} gives a contradiction: its
+right hand side tends to zero while $\sum_N|p_j|^2$ has a
+strictly positive limit. Here one first passes to the
+sequence limit at a fixed observation strictly before the
+pole, then moves that observation. At equality $v_w=v_e$
+all directions approach alignment, exceeding the failure
+ceiling $\tr D-4\beta_1$.
+
+Suppose $v_e<v_w$. In dimension four there is a shortcut:
+the last plane contributes $\rho+1$ at the pole, while
+the weak plane contributes strictly more than $-2$.
+This exceeds the limiting failure ceiling $\rho-1$.
+In higher dimensions we follow the remaining weak directions
+past the first return. This step works even with unequal
+limiting positive weak frequencies provided the strong
+axis returns strictly before every weak plane.
+
+Indeed, at $v_e-h_0$ for small fixed $h_0>0$ the first
+scaled radius tends to a value diverging as $h_0\downarrow0$
+and $S_1(D)-m_1=o_{h_0\downarrow0}(1)+o_{T\to\infty}(1)$,
+where $S_j$ denotes the sum of the largest $j$ target values.
+The remaining block tends in the successive limits to the
+weak rotations at $v_e$ and the positive scalar
+$1/((\rho-1)v_e)$, by \eqref{eq:first-pole}. Its target
+tends to $I$ in the same frames. Thus the scalar continues
+as $1/(\rho v_e-v)$ until its pole $\rho v_e$, while the
+weak planes keep their cotangent solutions until their
+respective poles.
+
+For precision, this continuation uses only
+Lemma~\ref{lem:return-budget}. On any compact interval
+ending before the next pole, stop the remaining scaled
+matrix in a small tube about the stated invertible solution.
+The leading pairing stays positive by monotonicity, so its
+radius stays above the initial large multiple of $1/T$.
+The gap persists, the remaining radii have bounded ratio,
+and in horizontal frames the remaining target varies by at
+most a constant times the initial alignment deficit.
+Equation~\eqref{eq:return-slow} and continuous dependence
+close the tube, taking $T\to\infty$ before $h_0\downarrow0$.
+At the next pole all directions returning together have
+limiting pairing one. Adjoin them to the leading block:
+the enlarged partial alignment again approaches its maximum,
+since all remaining target values tend to one. Each leading
+pairing is bounded below by $m_j-S_{j-1}(D)$ for the new
+group size $j$. Repeat the same argument as in the proof
+of Theorem~\ref{thm:return-clock}, allowing tied poles.
+Just before the last pole the full alignment approaches
+its maximum, contradicting failure. This proves the
+normal-tilt test by compactness.
+
+\paragraph{The angle after two returns.}
+Return to dimension four. Fix the limiting $k,\rho$ and weak generator in \eqref{eq:cc-entrance},
+and vary the three entries of $g$. Let $\mathcal U$ be the set
+where the first pole is finite, exactly one radius diverges,
+the other three stay bounded above and away from zero, and
+the leading left and right vectors approach the same signed $e$.
+Write $W(g)$ for the limiting residual matrix in $e^\perp$
+after removing this line. We justify existence and analyticity
+below. Its determinant is positive. Define
+\begin{equation}\label{eq:cc-residual}
+                  F(g)=1+\tr\pol W(g)\ge0 .
+\end{equation}
+In dimension three a rotation has trace at least $-1$ with
+equality precisely at a half-turn. At the pole the full
+alignment tends to $\rho+\tr\pol W(g)$. Consequently any
+sequence of failures with limit in $\mathcal U$ requires
+$F(g)=0$, just by finite-time comparison. Near equality we will use a second
+observation to measure the angle itself.
+
+
+\begin{lemma}[The two limiting sections]\label{lem:cc-sections}
+On $\mathcal U$ the residual $W$ exists and is locally analytic.
+If $F(g)=0$, start the homogeneous three-dimensional equation
+with target $I$ at $W(g)$. It has a simple first pole with one
+aligned returning line. In a neighborhood of $g$ the matrix
+$V$ left on its complementary plane is analytic in local
+orthonormal frames, and
+\begin{equation}\label{eq:cc-detect}
+                      2-2\cos\Phi\ge F,\qquad
+      \pol V=-\exp(\Phi J_2),
+\end{equation}
+where $\Phi=0$ at the base point. For the nearby physical
+problems the two sections can be taken at small fixed physical
+radii. At the second section the two returning lines are
+aligned up to $o(1)$ and the complementary block in units of
+$1/T$ tends to $V$. Both statements hold in $C^1$ in the tilt.
+\end{lemma}
+
+\begin{proof}
+\emph{First section.}
+Near the first pole split off the leading line by the graph
+frames about $e$ in Lemma~\ref{lem:inverse-pass}. In those
+frames use its radius $a$ in scaled units, the two offsets
+$h_*$ and the remaining matrix $W_a$. Start at $a=M_0$
+large and fixed. Use $r=\log(\log a/\log M_0)$,
+$\lambda=\log a$, and $\omega=\lambda/a$. In this clock
+the homogeneous equations, by \eqref{eq:pass-h}--\eqref{eq:pass-y},
+satisfy
+\begin{align*}
+ h_*'&=(-N/\rho+O(|h_*|+1/\lambda))h_*,
+       &N&=\tfrac12\begin{pmatrix}\rho I&-I\\-I&\rho I\end{pmatrix},\\
+ |W_a'|&\le C(\omega+|h_*|^2),&
+ v'&=\omega/E_{11}.
+\end{align*}
+Here $E_{11}$ is the target pairing on the leading line.
+These estimates hold on a fixed compact invertible neighborhood
+of the possible residuals. Since $\int_0^\infty\omega\,\dd r=1/M_0$
+and $N\succ0$, the offsets decay exponentially in $r$.
+Starting with $M_0$ large keeps the residual in the neighborhood
+and proves convergence at finite $v$. It also proves openness:
+the crossing at $M_0$ is transverse and all subsequent bounds
+have slack. The same estimates hold on a small complex parameter
+ball. Indeed the graph frames and power integrals extend by
+transpose, the real part of the linear damping stays strictly
+positive, and all errors have the same bounds on that ball
+by the integral estimate in \eqref{eq:rec-vel}. Uniform
+convergence gives the analytic map $W$.
+
+In the physical equations the upper limit is $a=a_0 T$,
+with $a_0>0$ small and fixed. The denominator becomes
+$E_{11}-a/T$ and the residual equation has the extra
+intrinsic forcing $-W_a/T$ inside the mobility. Neither
+change affects the uniform bounds. The target still
+preserves the spike axis. On each bounded clock interval
+there is convergence, and the two integrable bounds control
+the tails uniformly. Thus the offsets tend to zero and
+the physically rescaled residual tends to $W$ in $C^1$,
+by Cauchy's formula on smaller balls.
+
+\smallskip\noindent\emph{The residual at a zero.}
+For a scalar target $I$, if $Q=\pol W$ is a half-turn,
+the polar factor stays $Q$: the polar equation has zero
+right hand side at every symmetric $Q$. Equivalently, writing
+the evolving matrix as $QH$ gives
+\[
+             H'=\K_H(Q),\qquad H\succ0,\qquad
+             \operatorname{spec} Q=(1,-1,-1)
+\]
+in elapsed scaled time. This equation has a finite pole.
+Indeed the reciprocal of each ordered radius has derivative
+bounded by one in absolute value. If there were no pole the
+least radius would be bounded below by $c/(1+v)$. The proof
+of Lemma~\ref{lem:partialalign} applies unchanged without
+the cubic term. It forces diagonalization in paired frames,
+so some limiting pairing is positive and its reciprocal
+reaches zero in finite time. At the pole only the largest
+radius can diverge: the sum of the two smallest reciprocals
+is nondecreasing since the trace of $Q$ on any two-plane
+is nonpositive. The leading pairing has a positive limit
+by monotonicity and the pole. It tends to one: otherwise
+its squared off-diagonal row norm stays positive, and
+its derivative dominates $ca/\log a$ by the first cut in
+Lemma~\ref{lem:partialalign}. This has infinite integral
+since $a'\le a^2$. Thus the leading eigenvector tends,
+up to sign, to the positive axis of $Q$.
+The remaining radii stay in a compact positive interval.
+
+\smallskip\noindent\emph{Second section.}
+We give the passage argument because the target now has a
+triple value. With $a$ again the diverging scaled radius,
+take the common direction $u$ of this line, its left-right
+offset $w$ and the two-dimensional block $V_a$ in a smooth
+common section of $u^\perp$. In the clock just used, for
+target $I$ and $a\ge M_0$,
+\begin{equation}\label{eq:cc-neutral}
+   |u'|\le C|w|,\qquad
+   w'=\big(-I+O(|w|+1/\lambda)\big)w,\qquad
+   |V_a'|\le C(\omega+|w|).
+\end{equation}
+In fact the line decouples at $w=0$ for every $V_a$.
+For the linear term take the difference of the cross
+velocities \eqref{eq:rec-vel}: the two cross target
+columns are $\mp 2w+O(|w|^2)$ and the clock divides by the
+leading pairing $1+O(|w|^2)$. The smooth section adds
+only a bounded multiple of the common velocity to the
+block equation and a frame rotation times $w$ to its row.
+The first-section argument now gives convergence and
+analyticity, leaving the common direction free. At a nearby
+input the limiting alignment of this residual problem is
+$1+\tr\pol V$. It is at least $\tr\pol W$ by monotonicity.
+This is \eqref{eq:cc-detect}. At the base point the residual
+polar factor stays a half-turn, so equality holds and
+$\pol V=-I_2$.
+
+\smallskip\noindent\emph{Between the physical sections.}
+Restart the elapsed clock at the first section by autonomy.
+On a fixed positive interval in scaled time up to entry at
+the second $M_0$, the old line approaches its target block
+with errors exponentially small in $T/\log T$ away from
+the initial endpoint. The remaining matrix converges to
+the homogeneous solution starting at $W$. Here and below
+the assertions include one tilt derivative. To check convergence
+through the initial transient, first wait a fixed physical
+time long enough for the scalar radius to approach $\rho$;
+its paired vectors already agree with $e$ up to $o(1)$.
+In this wait the scaled residual changes by $o(1)$, by the
+cross quotients and its intrinsic $O(1/T)$ speed. Then use
+the relaxation equations after Lemma~\ref{lem:inverse-pass}
+in the clock $t/\log T$. The two old offsets decay at
+rate bounded below, with prefactor $o(1)$. Their effect on
+the slow equation has integral bounded by the square of
+this prefactor. The intrinsic residual equation converges
+on compact intervals in elapsed scaled time. The same holds for
+one derivative: differentiating the offset coefficients costs
+a bounded factor times the decaying base offset. The radial
+convolution absorbs its factor $\log T$, so the derivative
+of the offsets still decays with a slightly smaller exponent.
+The transverse change to the next radius section costs at
+most powers of $T$ on exponentially small errors.
+
+On the second passage ignore the old line first. In
+\eqref{eq:cc-neutral} the principal damping is now divided by
+$1-a/T$ and each row has an additional $O(\delta)$ term
+from the weak target, uniformly on the same complex box.
+This costs $O(\delta(1+\log\log T))=o(1)$ in the integrated
+bounds: use the stable convolution in $w$ first. Thus
+bounded-clock convergence and the integrable tails again
+give $C^1$ convergence up to $a=a_0 T$. Restoring the old
+line does not change this conclusion. Indeed the estimate
+of Lemma~\ref{lem:inverse-pass} costs
+$\exp(C\sqrt T+CT/(M_0\log T))$ against the old exponential
+decay. Choose $M_0$ large after fixing the decay rate: one
+can first spend a fixed positive scaled interval in the
+relaxation regime, independently of this choice. The leading
+operator on the old offsets there uses just the fixed spike
+gap. On passage, differentiated coefficients cost at most
+powers of $T$ and multiply an old error, by invariance of the
+splitting. This leaves an exponentially small forcing in the
+residual rows, where Gronwall costs at most a power of
+$\log T$ in the passage clock.
+\end{proof}
+
+
+\paragraph{Identifying a simple first pole.}
+For a mixed tilt we can determine the returning axis from
+the sign of a single eigenvalue. Suppose $p>0$, set
+$j=(g-qn)/p$, and let $i$ complete $j$ in the weak rotation
+plane. Take $J$ equal to $+I$ on $(i,e)$ and $-I$ on $(j,n)$.
+As in Lemma~\ref{lem:ce-split}, the incoming skew modes
+anticommute with $J$, so uniqueness in \eqref{eq:cc-entrance}
+gives
+\[
+ Y=J\mathcal X=Y^\top,\qquad
+ Y'=\K_Y(B),\qquad B=JD_*=\diag(1,-1,-1,\rho)
+ \quad\text{in the order }(i,j,n,e).
+\]
+
+\begin{lemma}[Sign test for mixed tilts]\label{lem:cc-sign}
+For $p>0$ the first pole is finite. One has $g\in\mathcal U$
+if and only if exactly one eigenvalue of $Y$ diverges there
+and it tends to $+\infty$.
+\end{lemma}
+\begin{proof}
+Every reciprocal radius has derivative bounded by $\rho$
+in absolute value and starts at zero. Thus a finite endpoint
+must be a pole and the radii stay bounded away from zero there.
+If the solution existed for all $v$, the least radius would be
+at least $1/(\rho v)$. The homogeneous partial budget
+\eqref{eq:partial-budget} gives a sequence tending to infinity
+on which the target is asymptotically diagonal in paired frames.
+The diagonal entries have limits since each is a difference
+of two monotone partial alignments. Their moduli must be the
+target singular values. They cannot all be negative: the
+incoming weak rotation gives $m>-\tr D_*$ at small positive
+times, as $\mathcal X$ is not symmetric there. But a positive
+limiting pairing drives the corresponding reciprocal to zero
+in finite time, a contradiction.
+
+Necessity of the sign condition follows from $Je=e$ and the
+definition of $\mathcal U$. Conversely let $a\to+\infty$ be
+the only diverging eigenvalue and $u$ a continuous unit
+eigenvector near the pole $v_*$. The pairing $m_1=u^\top B u$
+increases to a positive limit since $(1/a)'=-m_1$.
+For any other eigenpair $(y_l,u_l)$,
+\[
+ u_l^\top u'=
+ \frac{\Lmean(a^2,y_l^2)}{a-y_l}\,u_l^\top B u .
+\]
+The multiplier is comparable to $a/\log a$ for either sign of
+$y_l$, since $|y_l|$ stays in a compact positive interval.
+The clock $\dd r=(a/\log a)\,\dd v$ has infinite length
+since $a'\le\rho a^2$. In this clock $u$ has bounded speed
+and $\dd m_1/\dd r\ge c\|(B-m_1 I)u\|^2$. The squared norm
+is uniformly continuous and integrable, hence tends to zero.
+Both positive eigenspaces of $B$ are lines, so $u$ approaches
+a signed $i$ or $e$.
+
+To exclude $i$, consider $K=\log|Y|$. The divided difference
+for $\tfrac12\log(Y^2)$ cancels the logarithmic mean in the
+field:
+\begin{equation}\label{eq:cc-log}
+        K'=(YB+BY)/2,\qquad K_{ij}=K_{in}=0,\qquad
+               K_{ei}'=\tfrac{\rho+1}{2}Y_{ei}.
+\end{equation}
+The identity extends to coincident moduli by continuity.
+Both zero entries have zero derivative and zero incoming
+limit by $vY\to-JD_*^{-1}$.
+
+Suppose $u\to i$ up to sign and put $\lambda=\log a$,
+$z=K_{ei}$. Then $z$ cannot vanish sufficiently near the pole.
+Otherwise $i$ would be an eigenvector of $K$ with nonzero
+projection onto its simple top line, hence equal to that
+line up to sign. This would decouple $i$ in $Y$ and $B$
+and thus also backwards in time, contrary to the incoming
+weak rotation.
+Then $K=\lambda uu^\top+O(1)$ and the compression
+$K_\perp$ to $i^\perp$ has norm $o(\lambda)$. Since
+$K_{\perp i}=z e$, the eigenvector equation yields
+\[
+      u_\perp=z u_i(\lambda I-K_\perp)^{-1}e,\qquad
+      u_e=(1+o(1))z u_i/\lambda .
+\]
+This is a relative estimate even if $z$ tends to zero.
+The bounded part $Y-auu^\top$ annihilates $u$, hence its
+$i$ column is $O(|u_\perp|)=O(|z|/\lambda)$. It follows that
+$Y_{ei}=(1+o(1))a z/\lambda$. Now $\lambda'=a u^\top B u$
+and \eqref{eq:cc-log} give
+\[
+           \frac{\dd\log |z|}{\dd\log\lambda}
+                       \longrightarrow \frac{\rho+1}{2}>1.
+\]
+But $|z|\le\|K\|_{\op}=O(\lambda)$. This contradiction
+forces the first line to approach $e$. On returning to
+$\mathcal X$, the two vectors agree there since $Je=e$.
+\end{proof}
+
+\begin{lemma}[In-plane tilts]\label{lem:cc-plane}
+Every $g$ with $q=0$ and $p>0$ belongs to $\mathcal U$.
+\end{lemma}
+\begin{proof}
+The line $n$ stays decoupled with eigenvalue $1/v$ in $Y$.
+In the remaining block $(i,j,e)$ write $B_0=\diag(1,-1,\rho)$
+and denote the eigenvalues of $Y$ by $a,-b,-c$, where
+$a>0$, $b\ge c>0$. Near zero $va,vb\to1$ and $vc\to1/\rho$.
+For a unit eigenvector $u_c$ of $-c$, the homogeneous form of
+\eqref{eq:ce-trace} gives almost everywhere
+\[
+           (1/b-1/a)'=\tr B_0-u_c^\top B_0u_c\ge0 .
+\]
+At a tie take a basis diagonalizing the compressed derivative.
+Initially the difference tends to zero, and it is strictly
+positive for every $v>0$: equality on an initial interval
+would make $e$ an eigenvector there, contrary to the nonzero
+mixed mode. Thus after any fixed positive time $b,c$ are
+bounded. Only $a$ can diverge, so Lemma~\ref{lem:cc-sign}
+applies.
+\end{proof}
+
+

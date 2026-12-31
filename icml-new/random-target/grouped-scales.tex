@@ -1,0 +1,614 @@
+\subsection{Learning a positive fraction of the directions together}
+\label{sec:grouped-scales}
+
+The preceding argument separates the leading singular values one
+at a time. We now allow them to coincide, and their number to grow
+linearly with dimension. The reason is geometric: for a Haar rotation
+the image of a sufficiently small fraction of the axes is nearly
+perpendicular to their span. At exact perpendicularity the leading
+directions learn in mutually orthogonal planes. After this first
+stage, the rotation left on the other axes has a particularly simple
+law, even when the planes interact.
+
+Split the axes into the first $r$ directions $F$ and the remaining
+$n=d-r$ directions $S$. Write
+\begin{equation}\label{eq:group-data}
+ D=b_1(A\oplus\rho B_S),\qquad
+ aI\preceq A\preceq I,\qquad
+ \rho=b_{r+1}/b_1,\qquad 0\prec B_S\preceq I .
+\end{equation}
+Here $A,B_S$ are diagonal, both of norm one. The departure of the
+second group from a scalar is measured in Frobenius norm.
+
+\begin{theorem}[Two groups, one spectral gap]\label{thm:grouped-scales}
+Fix $a>0$ and $M<\infty$. There are $c_0,c,C>0$, depending only
+on $a,M$, such that for $b_1\le M$, $1\le r\le c_0d$ and
+$R$ Haar on $\SO(d)$, writing $\epsilon=\sqrt d\,\rho+\|B_S-I\|_F$,
+\begin{equation}\label{eq:group-prob}
+ \Pr\{\text{failure at }(D,R)\}
+ \le C\e^{-cd}+Cd\sqrt{\epsilon}\log(\e+1/\epsilon).
+\end{equation}
+In particular, conditional success tends to one if
+$\rho+1-b_d/b_{r+1}=o(d^{-5/2}/\log^2 d)$. No internal gap in the first
+group is required.
+\end{theorem}
+
+For example, one can take $\lfloor c_0d\rfloor$ arbitrary singular
+values in $[1/2,1]$ and all the others in
+$d^{-3}[1-d^{-3},1]$, using the constants for $a=1/2,M=1$.
+Both groups can have densities. The failure bound is then
+$O(d^{-1/4}\log d)$. This gives success probability tending to
+one, a stronger conclusion than zero cost on the $d^2$ scale, under
+a quantitative separation hypothesis. The exponent in
+\eqref{eq:group-prob} is only sufficient. The estimate concerns the
+rotations at a given spectrum; it gives no improvement to the volume
+bound for an unconditioned Gaussian spectrum.
+
+\begin{corollary}[Arbitrarily slow separation]\label{cor:group-cost}
+Under the same bounds on $a,M,r$, suppose only that
+$\rho+1-b_d/b_{r+1}\to0$ as $d\to\infty$. Then
+\[
+       -d^{-2}\log\Pr\{\text{success at }(D,R)\}\longrightarrow0 .
+\]
+Thus the zero-cost conclusion of
+Corollary~\ref{cor:successive-scales-cost} extends to a growing
+group, without any separation inside that group.
+\end{corollary}
+
+\paragraph{The rotation left by a singular target.}
+Use \eqref{eq:stage-ode} with $x=b_1\e^\tau$, $y=\rho x$, so its
+target is $xA\oplus yB_S$. Superscript $0$ denotes the solution
+from the same $R$ with the second target block replaced by zero,
+keeping the first clock $x$ unchanged. The following limit is taken
+only for this auxiliary flow:
+\begin{equation}\label{eq:group-V}
+                    V=\lim_{x\to\infty} Q^0_{SS}(x).
+\end{equation}
+In contrast to \eqref{eq:scale-elimination}, we will not need
+a formula for $V$.
+
+\begin{proposition}[Transfer to the second group]\label{prop:group-transfer}
+For fixed $a,M$ there is $\delta>0$ such that
+$\|R_{FF}\|\le\delta$ implies existence of \eqref{eq:group-V}
+with $V\in\SO(n)$. Given $0<\eta\le 1/d$, the full target is
+learned provided
+\begin{equation}\label{eq:group-test}
+ \gamma(V)\ge\eta,\qquad
+ \sqrt d\,\rho+\|B_S-I\|_F\le c\,\frac{\eta^2}{\log^2(\e/\eta)} ,
+\end{equation}
+where $c>0$ depends only on $a,M$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grouped-scales} given the proposition]
+Condition on the first $r$ columns of $R$. On the event
+$\|R_{FF}\|\le\delta$ the conditional law of $V$ is exactly Haar
+on $\SO(n)$. Indeed the remaining columns are invariant in law
+under $R\mapsto R(I\oplus O)$, $O\in\SO(n)$. The truncated target
+is fixed by this right action, so \eqref{eq:flow} sends the limiting
+rotation to $VO$. This argument uses no independence assumption
+on the evolving blocks of the full flow.
+
+For fixed unit vectors $u,v$ in $F$, $\ip u{Rv}$ is a coordinate
+of a uniform point on the sphere. Its tail beyond $\delta/2$ in
+absolute value is at most $C\e^{-c\delta^2d}$ by writing the point
+as a normalized Gaussian. Two $1/4$-nets of size at most $9^r$
+therefore give
+$\Pr\{\|R_{FF}\|>\delta\}\le C9^{2r}\e^{-c\delta^2d}$.
+Take $c_0$ small enough to absorb the net sizes.
+
+For a Haar $V$, $\Pr\{\gamma(V)<\eta\}\le Cn\eta$.
+Indeed the Weyl density used in Theorem~\ref{thm:sector-volume}
+for the $p=\lfloor n/2\rfloor$ angles on $[0,\pi]$ is a squared
+determinant of orthonormal functions, divided by $p!$.
+For even $n$ use the normalized $\cos(j\theta)$, $0\le j<p$;
+for odd $n$ use the normalized $\sin((j+1/2)\theta)$, obtained
+by multiplying polynomials in $\cos\theta$ by $\sin(\theta/2)$.
+Expanding the determinant and integrating $p-1$ variables gives
+the sum of the squared functions as the one-point intensity,
+bounded by $2p/\pi$. The event requires an angle within
+$2\arcsin(\eta/2)$ of $\pi$. The case $n=1$ is immediate.
+Take $\eta=C_1\sqrt\epsilon\log(\e+1/\epsilon)$ with $C_1$
+sufficiently large. If $\eta>1/d$ the claimed bound is trivial;
+otherwise $\log(\e/\eta)\le C\log(\e+1/\epsilon)$, so
+\eqref{eq:group-test} applies whenever $\gamma(V)\ge\eta$.
+\end{proof}
+
+\paragraph{Keeping the first group aligned.}
+We prove the proposition in three steps. First we bound all errors
+touching $F$ in operator norm, independently of the size of either
+group. Then we identify the initial data for the second stage to
+first order in $\rho$. Finally we allow the second group enough
+time to recover even when $V$ has angles close to $\pi$.
+
+Use the following blocks of the polar variables in \eqref{eq:stage-ode}:
+\[
+ \begin{aligned}
+ Z&=Q_{SS},\qquad H=C_{SS},\qquad g=\e^H,\\
+ W&=(Q_{FF}-I,C_{FF}-\log(xA),Q_{FS},C_{FS}),\qquad w=\|W\|.
+ \end{aligned}
+\]
+The norm of a tuple is the maximum of the operator norms.
+For $w<1/2$, the unlisted block
+$Q_{SF}=-ZQ_{FS}^*(Q_{FF}^*)^{-1}$ is $O(w)$. The equations
+on $S$ have the form
+\begin{equation}\label{eq:group-slow}
+ \begin{aligned}
+ Z'&=y Z\Lambda_g\skw(Z^*B_S)+E_Z,\\
+ H'&=I-g^2+y\sym(gZ^*B_S)+E_H .
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Stability of a whole group]\label{lem:group-fast}
+Fix $K\ge 4$. One can choose $U>M$ arbitrarily large, then
+$\delta$ and an upper bound on $\rho$ sufficiently small, so that
+for both flows $w(U)\le U^{-12}$ and $\|H(U)\|$ is arbitrarily
+small. Their difference at $U$ is $O_U(\rho)$. Starting there,
+as long as
+\begin{equation}\label{eq:group-window}
+       \|g^{\pm1}\|\le K(1+y),\qquad x\ge L(1+y)^2
+\end{equation}
+with $L=L(a,K)$ sufficiently large, we have
+\begin{equation}\label{eq:group-fast}
+ w(x)\le C w(U)(U/x)^{12},\qquad \|(E_Z,E_H)\|\le C x^2w^2 .
+\end{equation}
+Use $y=0$ for the truncated flow. Constants in these estimates
+are independent of $r,n,U$.
+\end{lemma}
+\begin{proof}
+If $R_{FF}=0$, the first $r$ columns of $R$ form an orthonormal
+frame in $S$. Rotate the $r$ coordinate vectors to these columns
+by quarter-turns in disjoint planes. The resulting matrix differs
+from $R$ by a right factor $I\oplus O$, which can be removed for
+the truncated target. We now have $r$ independent instances of
+Lemma~\ref{lem:scale-one}, with clocks $xA_{ii}\ge ax$, and
+identity on the unused axes. The lemma gives $w(U)=O(\e^{-cU})$
+and $H(U)=o(1)$ in operator norm, also after restoring the right
+factor.
+
+For $\|R_{FF}\|\le\delta$ project the frame onto $S$ and take
+its polar factor. The resulting frame differs by $O(\delta)$
+in operator norm, since the projected Gram matrix is within
+$\delta^2$ of $I$. An orthogonal change of size $O(\delta)$
+maps one frame to the other: for their projections $P,P'$ take
+the polar factor of $P'P+(I-P')(I-P)$, then align the two frames
+within the new range. Both changes are close to $I$. Up to $x=U$
+the continuous dependence bound of Lemma~\ref{lem:scale-stage}
+with no fast axes costs $C_U(\delta+\rho)$, uniformly even as
+$b_1\downarrow0$. Comparing the two flows from the very same frame
+costs only $C_U\rho$. This proves the assertions at $U$.
+
+To prove stability expand at $Q=I\oplus Z$ and
+$C=\log(xA)\oplus H$, keeping $Z,H$ at their current values.
+All terms of degree at least two in $W$ are $O(x^2w^2)$:
+in \eqref{eq:scales-simplex} the products of powers cost at
+most $x^q$ for total exponent $q\le2$, and a target factor
+comes with at most one power. The formula for $Q_{SF}$ has a
+uniformly convergent expansion. In the slow block every path
+visiting $F$ has two off-diagonal factors, proving the second
+bound in \eqref{eq:group-fast}.
+
+In the first two components of $W$ the linear operator is
+entrywise multiplication by
+\[
+     -\tfrac12 x^2(A_{ii}+A_{jj})\Lmean(A_{ii},A_{jj})
+\]
+as in \eqref{eq:scales-triangular}: the symmetric part of
+$Q_{FF}-I$ is $O(w^2)$ by orthogonality. On either mixed block
+the leading term on row $i$, with $z=A_{ii}$, is right
+multiplication by
+\begin{equation}\label{eq:group-row}
+              -D_z=-\tfrac12 xz\,\Lmean(xz,g).
+\end{equation}
+All omitted linear terms have norm at most $C x(1+y)w$.
+Indeed the angular term comes from $-xA Q_{FS}/2$ inside
+$\Lambda$; differentiating $\Lambda$ against the slow skew
+costs $O(xy w)$. In the radial equation the first variation
+$P_{FS}$ of the exponential has rows
+$(C_{FS})_{i,:}\Lmean(xz,g)$, and the terms containing $xAP_{FS}$
+combine to $-xAP_{FS}/2$. Every remaining term contains either
+a slow target or $g$ in place of one large factor.
+
+Here it matters that row estimates hold in operator norm. Set
+$m=x^2$ for the square block and $m=x^2/\log x$ for the mixed
+block. In both cases the damping on row $z\in[a,1]$ satisfies
+$D_z\succeq cmI$ and $\|\partial_z D_z\|\le Cm$. For
+\eqref{eq:group-row} use \eqref{eq:group-window} in
+$\Lmean(xz,p)=(xz-p)/\log(xz/p)$ for eigenvalues $p$ of $g$;
+the logarithm is comparable to $\log x$. For the square block
+the row operator is diagonal with the displayed positive rates.
+Thus the row propagator has norm at most $\e^{-cJ}$ and its
+$z$ derivative at most $CJ\e^{-cJ}$, where $J=\int m\,\dd\tau$
+over the propagation interval. The latter follows by variation
+of constants and needs no commutation in time. Integrating in
+$z$ as in \eqref{eq:scales-mult} gives a bound $C\e^{-cJ/2}$
+on the entire block: the integrand is a row projection on the
+left and a common derivative operator on the right.
+
+Multiplying by $(x/U)^{12}$ adds $12$ to the generator, absorbed
+for large $U$. The remaining forcing divided by $m$ is bounded
+by
+\[
+ C\left((1+y)\frac{\log x}{x}+w\log x\right)w .
+\]
+The first coefficient is uniformly small by \eqref{eq:group-window};
+the second is small while $(x/U)^{12}w\le U^{-6}$. The integral of
+$m$ against the propagator bound is uniformly bounded. Duhamel's
+formula thus bounds the weighted supremum by $Cw(U)$ plus half
+itself, closing the estimate by continuity.
+\end{proof}
+
+\paragraph{Matching the second group.}
+Simply discarding the off-diagonal blocks at $U$ would leave
+a fixed error, however small $\rho$ becomes. We subtract the
+entire remaining motion of the truncated solution instead.
+This yields an error proportional to $\rho$.
+
+\begin{lemma}[First-order matching]\label{lem:group-match}
+Under the smallness conditions of Lemma~\ref{lem:group-fast}
+the limit \eqref{eq:group-V} exists in $\SO(n)$. Start the
+isolated slow equations \eqref{eq:group-slow} with $E_Z=E_H=0$,
+$B_S=I$, $(Z_*,H_*)=(V,0)$ at $x=U$. Put
+\[
+               y_0=\rho U,\qquad u=(y^2-y_0^2)/2 .
+\]
+The full flow satisfies \eqref{eq:group-window} until $u=1$,
+and at that time
+\begin{equation}\label{eq:group-match}
+ \|Z-Z_*\|_F+\|H-H_*\|_F
+      \le C\big(\sqrt d\,\rho+\|B_S-I\|_F\big).
+\end{equation}
+Here $U$ is fixed sufficiently large as a function of $a,M,K$.
+\end{lemma}
+\begin{proof}
+For $y=0$ the term $I-\e^{2H}$ gives damping at least $3/2$
+near zero, by expansion at zero in operator norm. By
+\eqref{eq:group-fast} and the initial smallness of $H^0$, this
+keeps $H^0$ small forever. The angular derivative is integrable.
+In particular
+\begin{equation}\label{eq:group-tail}
+         \|H^0\|+\|Z^0-V\|\le C_U x^{-3/2}.
+\end{equation}
+Indeed the forcing is $O(x^{-22})$, and $Q^0\to I\oplus V$
+by the fast estimate. This proves the assertion about $V$.
+For $0\le y\le y_c$ with $y_c>0$ a sufficiently small constant,
+the same argument keeps $H$ small: the additional forcing is
+$O(y)$ while $H$ is small. This verifies the window there,
+also for every intermediate target ratio in $[0,\rho]$.
+
+We first check that the errors in \eqref{eq:group-slow} satisfy
+\begin{equation}\label{eq:group-diff}
+     \int_{U\le x,\ y\le y_c}\|E-E^0\|\,\dd\tau\le C_U\rho,
+          \qquad E=(E_Z,E_H).
+\end{equation}
+Differentiate at fixed $x$ with respect to the ratio $\rho$,
+temporarily allowing any intermediate value. Write
+$f=\|\partial_\rho W\|$, $b=\|\partial_\rho(Z,H)\|$. These
+are bounded at $U$ by the finite-interval estimate in
+Lemma~\ref{lem:group-fast}. Differentiating the same expansions
+as in that lemma gives
+\begin{align*}
+ \|\partial_\rho E\|&\le C x^2\big(w f+w^2(b+x)\big),\\
+ D^+ b&\le C y b+Cx+\|\partial_\rho E\| .
+\end{align*}
+The first inequality uses the two off-diagonal factors;
+differentiating a slow coefficient costs at most $C(b+x)$.
+The second uses $D(I-\e^{2H})=-2\,\mathrm{Id}+O(\|H\|)$,
+absorbing the error in the radial component. In the fast
+equations the terms multiplying $\partial_\rho W$ have the
+same leading operators as before, with remainders bounded by
+$C(x(1+y)+x^2w)f$. The new source is bounded by
+$Cx^2w(b+x)$, since the fast equations vanish at $W=0$
+for all $Z,H,y$. These differentiated bounds follow term by
+term from \eqref{eq:scales-simplex}: marking one factor costs
+at most a linear factor in the degree, summable for small $w$.
+
+On any initial subinterval set $F_*=\sup f$, $B_*=\sup b/x$.
+The fast propagator estimate, absorbing the same small terms
+and dividing the source by $m$, gives
+\[
+ F_*\le C_U+C\sup(xw\log x)(1+B_*).
+\]
+Integrate the slow inequality using $\int y\,\dd\tau\le y_c$
+and $\int_U^x z\,\dd\log z\le x$. With $w\le Cx^{-12}$,
+\[
+ B_*\le C_U+C U^{-10}(F_*+B_*).
+\]
+Choosing $U$ large bounds both suprema by $C_U$. Integrating
+the first differentiated bound in time and then in the parameter
+proves \eqref{eq:group-diff}.
+
+Let $(Z_b,H_b)$ be the isolated slow solution from $(V,0)$
+at $U$ with target $yB_S$. By \eqref{eq:stage-compact},
+$\|H_b\|+\|Z_b-V\|\le Cy$ up to $y_c$. Compare the full pair
+to
+\[
+             (Z_b+Z^0-V,\ H_b+H^0).
+\]
+At $U$ the discrepancy is $O_U(\rho)$. In the equations
+without $E$, the defect of adding the two motions is bounded
+by $Cy(\|H^0\|+\|Z^0-V\|)$: terms with the target already
+contain $y$, and the cross term of $\exp(2H)$ costs at most
+$C\|H_b\|\|H^0\|$ by its bounded second derivative near zero.
+This defect integrates to $O_U(\rho)$ by \eqref{eq:group-tail}.
+The other defect is $E-E^0$. As in the inequality for $b$,
+the upper derivative of the discrepancy is bounded by $Cy$
+times itself plus these defects. Gronwall and
+\eqref{eq:group-diff} give discrepancy $O_U(\rho)$ at $y_c$.
+The truncated tail itself is then $O_U(\rho^{3/2})$.
+
+From $y_c$ to $u=1$ the remaining $\tau$ interval is bounded,
+$y\le2$, and the isolated solution stays in
+\eqref{eq:stage-compact} with $x$ replaced by $y$. Ordinary
+continuous dependence and $E=O(x^{-22})$ keep the full pair
+within $O_U(\rho)$ of the isolated pair. This closes the window
+by continuity. Finally replacing $B_S$ by $I$ in the isolated
+solution costs $C\|B_S-I\|_F$ in Frobenius norm: up to $y_c$
+use the same damped comparison with source $Cy\|B_S-I\|_F$,
+then the bounded-interval estimate. All product estimates allow
+one Frobenius factor. This proves \eqref{eq:group-match}.
+\end{proof}
+
+\paragraph{Recovery of the second group.}
+The time spent near a lost plane can diverge as $\gamma(V)$
+decreases. A direct Lipschitz bound over that interval would
+require exponentially small spectral ratios. The scalar-target
+variational estimate \eqref{eq:weighted-prop} gives a polynomial
+bound instead.
+
+We isolate the estimate used here. It improves the time dependence
+of the predictor comparison in Lemma~\ref{lem:finite}; we do not
+need the derivative with respect to the initial rotation.
+
+\begin{lemma}[Stability during recovery]\label{lem:group-recovery}
+Let $P_*$ solve \eqref{eq:flow} with target $I$ in time $u$ from
+$P_*(0)=\ell V$, $\ell\ge1$, $V$ orthogonal. On $[1,T_0]$ suppose
+\[
+  \dot P=\K_P(I+G-P)+E,\qquad
+  \nu=\|P(1)-P_*(1)\|_F+\|G\|_F+\int_1^{T_0}\|E\|_F\,\dd u ,
+\]
+where $G$ is constant. If $\nu T_0^2\log^2(\e T_0)\le c$, then
+\begin{equation}\label{eq:group-recovery}
+ \|P-P_*\|_F+\|P_*^{-1}(P-P_*)\|_F\le C u^2\nu
+               \qquad(1\le u\le T_0).
+\end{equation}
+The constants are absolute. The conclusion also holds up to any
+earlier stopping time with the same bound on the accumulated forcing.
+\end{lemma}
+\begin{proof}
+In a fixed unitary eigenbasis of $V$ the diagonal entries $p_i$
+of $P_*$ solve $\dot p_i=|p_i|^2(1-p_i)$. For $u\ge1$ put
+$a_i=|p_i|$, $q_i=u a_i$ and $\Lambda=\log(\e T_0)$.
+Comparison with $\dot a=a^2(\pm1-a)$ gives $c\le q_i\le Cu$.
+We use the pair estimates in the proof of Lemma~\ref{lem:finite}
+before taking any maximum over indices. This order of operations
+avoids a dimension factor.
+
+\emph{The pair norms.}
+Call an index small when $a_i<1/4$ and large otherwise. For
+a path $J$ in the fixed basis let
+\[
+ h_{ij}(J)=\frac{\max(|J_{ij}|,|J_{ji}|)}{q_iq_j},
+ \qquad b_{ij}(J)=
+ \begin{cases}
+ h_{ij}(J)&\text{both large},\\
+ |J_{ij}-\overline{J_{ji}}|/(q_iq_j)&\text{one large},\\
+ 0&\text{both small}.
+ \end{cases}
+\]
+On a running interval $[1,t]\subset[1,T_0]$, form nonnegative
+matrices
+\[
+ M_{ij}(J)=\sup h_{ij}(J)+\Lambda^{-2}\int b_{ij}(J)\,\dd u,
+ \qquad N_{ij}(J)=\int h_{ij}(J)\,\dd u .
+\]
+Write $\mathcal F(P)=\K_P(I-P)$ and $\mathcal L=D\mathcal F(P_*)$.
+For $\dot J=\mathcal L J+\K_{P_*}(G)+Y$ the linear estimate is
+\begin{equation}\label{eq:group-linear}
+ \|M(J)\|_F\le C\big(\|J(1)\|_F+\|G\|_F+\|N(Y)\|_F\big).
+\end{equation}
+Indeed, \eqref{eq:weighted-prop} and \eqref{eq:mixed-damping}
+hold for each pair separately. The latter bounds $\int b_{ij}$
+by $C\Lambda^2\sup h_{ij}$ plus $C\Lambda$ times the integral
+of the weighted forcing. The $G$ forcing on the pair is
+$\Lmean(a_i^2,a_j^2)$ times its two entries of $G$. Its weighted
+multiplier is at most $C/u$, enough for the integral estimate.
+For the supremum, while both radii are small the bound
+$C(a_i+a_j)/u$ is integrable by \eqref{eq:scalar-clock}.
+While one radius is large the unweighted propagator is bounded
+by the mixed and large pair estimates preceding \eqref{eq:weighted-prop},
+and at the end of each such interval $q_iq_j\ge cu$ absorbs
+its length. There are boundedly many intervals per pair.
+Squaring and summing these bounds proves \eqref{eq:group-linear}.
+
+\emph{Integrating the nonlinear terms.}
+Put $J=P-P_*$, abbreviate $M=M(J)$ within this proof and
+put $m=\|M\|_F$. For $T_0^2m$ sufficiently
+small we claim
+\begin{align}
+ &\|N(\mathcal F(P)-\mathcal F(P_*)-\mathcal L J)\|_F
+       \le C T_0^2\Lambda^2 m^2,\label{eq:group-nonlinear}\\
+ &\|N((\K_P-\K_{P_*})(G))\|_F
+       \le C T_0^2\|G\|_F m .\label{eq:group-cross}
+\end{align}
+Here the important point is to integrate along a fixed path of
+matrix indices before summing the paths. We give the details.
+
+For a degree $k\ge2$ term of $\mathcal F$, a path
+$i=i_0,\ldots,i_k=j$ in \eqref{eq:weighted-series}, divided by
+$q_i q_j$, costs at most
+\begin{equation}\label{eq:group-path}
+ C^k u^{2k-2}
+ \prod_{\ell=1}^{k-1}a_{i_\ell}
+ \prod_{\ell=1}^k h_{i_{\ell-1}i_\ell}(J).
+\end{equation}
+Indeed \eqref{eq:weighted-dd} leaves one radius at each internal
+node after cancelling adjacent weights. The complementary power
+in $\K(I)$ absorbs the endpoint loss; if both powers vary their
+shared node has two radii and loses at most one. For the cubic
+term this follows by direct multiplication. The two signs of
+each doubled index cost only $C^k$. For a term of degree $k\ge1$
+in $(\K_P-\K_{P_*})(G)$ insert the matrix with entries
+$|G_{ij}|+|G_{ji}|$ at any position and drop the internal radii.
+One unmatched
+endpoint costs at most $Cu$ as in \eqref{eq:weighted-series}.
+The resulting time factor $u^{2k-1}$ integrates to at most
+$T_0^{2k}$. Replacing $h$ by $M$, summing the paths by matrix
+multiplication and using Frobenius submultiplicativity proves
+\eqref{eq:group-cross} by a geometric series.
+
+For \eqref{eq:group-nonlinear}, every path of degree $k\ge3$
+has two consecutive internal indices. At times when one of
+these is small its radius integrates to at most $C\Lambda$
+by \eqref{eq:scalar-clock}. When both are large, their common
+edge satisfies $h=b$ and integrates to at most $\Lambda^2$
+times the corresponding entry of $M$. Bound all other edges
+by $M$ and all other radii by a constant. Thus the integrated
+bound, summed over paths, is entrywise at most
+\begin{equation}\label{eq:group-int}
+           C^k T_0^{2k-2}\Lambda^2 (M^k)_{ij}.
+\end{equation}
+This saves one power of time even for the cubic remainder.
+
+At degree two a small internal index or a large--large edge
+gives the same bound. The remaining triples $i,l,j$ have small
+endpoints and large middle index. As in \eqref{eq:weighted-second},
+the skew-Hermitian part of either mixed edge is controlled by
+$b$. For two Hermitian edges the coefficient in
+\eqref{eq:group-path} gains a factor
+\[
+                  C(a_i+a_j+|1-p_l|).
+\]
+To see this locally, represent the Hermitian mixed part as
+$[\Omega,P_*]$ up to an error of relative size at most
+$a_i+|1-p_l|$ on edge $il$ and $a_j+|1-p_l|$ on edge $jl$.
+Here $\Omega$ is skew-Hermitian with its small--large block
+equal to that Hermitian part's small--large block. The identity
+\[
+ D^2\mathcal F(P_*)[[\Omega,P_*],[\Omega,P_*]]
+  =[\Omega,[\Omega,\mathcal F(P_*)]]
+             -\mathcal L[\Omega,[\Omega,P_*]]
+\]
+follows by unitary conjugation. In entry $ij$ the contribution
+through $l$ in the first term has the asserted gain since
+$\mathcal F(P_*)_{kk}=a_k^2(1-p_k)$. In the second term the
+pair operator on $ij$ costs $C(a_i+a_j)$ by the variational
+equation before \eqref{eq:weighted-prop}. One may restrict
+$\Omega$ to the single large index $l$, so this cancellation
+precedes summation. The gain integrates to $C\Lambda$ on these
+times by \eqref{eq:scalar-clock}. This proves \eqref{eq:group-int}
+also for $k=2$. Summing in Frobenius norm now proves
+\eqref{eq:group-nonlinear}. The expansions converge in this
+regime since $\|P_*^{-1}J\|_F\le Cu^2m$ and the path majorants
+form convergent series.
+
+Finally $\|N(E)\|_F\le C\int\|E\|_F$ since $q_i\ge c$.
+Applying \eqref{eq:group-linear} gives
+\[
+       m\le C\nu+C T_0^2\Lambda^2 m^2+C T_0^2\nu m .
+\]
+Continuity yields $m\le 2C\nu$. Both norms in
+\eqref{eq:group-recovery} are bounded by $Cu^2m$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:group-transfer}]
+Use $u,y_0$ of Lemma~\ref{lem:group-match}. Write
+$\widehat Z=\pol Z$, $P=\widehat Zg/y$ and
+$P_*=Z_*\exp(H_*)/y$. Since $\dd u/\dd\tau=y^2$, the reference
+$P_*$ solves \eqref{eq:flow} in time $u$ with target $I$ and
+initial matrix $\ell V$, $\ell=1/y_0\ge1$.
+For an eigenvalue $z$ of $V$ the corresponding scalar solution
+has the form $p=1-v+\ell zv$, $\dot v=-|p|^2v$, $v(0)=1$.
+The time for $\xi=\ell v/(1-v)$ to reach $1/2$ is
+\[
+ \int_{1/2}^{\infty}\frac{1+\xi/\ell}{\xi|1+\xi z|^2}\,\dd\xi
+ \le C/\eta,\qquad
+ |1+\xi z|^2=(1-\xi)^2+\xi|1+z|^2 .
+\]
+Thereafter $|p|\ge1/3$. Thus with $T_0=C_0/\eta$ and an
+absolute $C_0$ sufficiently large,
+\begin{equation}\label{eq:group-scalar}
+     \|P_*(T_0)-I\|\le C\e^{-cT_0}.
+\end{equation}
+
+Set $\epsilon=\sqrt d\,\rho+\|B_S-I\|_F$. On $1\le u\le T_0$,
+$y\asymp\sqrt u$, $x=y/\rho$ and $\rho\le c\eta^2$, so
+$x\ge L(1+y)^2$ for the required small constant in
+\eqref{eq:group-test}. Work while the other condition of
+\eqref{eq:group-window} holds. We claim
+\begin{equation}\label{eq:group-forcing}
+ \|\dot P-\K_P(B_S-P)\|_F\le C\sqrt d\,x^{-22}.
+\end{equation}
+Indeed $Z^*Z=I+O(w^2)$, so $\|\widehat Z-Z\|=O(w^2)$ and
+the polar derivative is uniformly bounded there by the power
+series for $(Z^*Z)^{-1/2}$. Moreover
+$D\pol_Z[Z\Omega]=\widehat Z\Omega$ for skew $\Omega$ by right
+equivariance. Thus $(\widehat Z,H)$ satisfies the isolated
+equations up to errors $O(x^2w^2)$: replacing $Z$ by
+$\widehat Z$ inside their coefficients costs only $O(y\|g\|w^2)$.
+Differentiating $\widehat Z\exp(H)/y$ and dividing by $y^2$
+preserves this bound since $\|D\exp_H\|\le\|g\|\le Cy$ here.
+Now use \eqref{eq:group-fast} and pass to Frobenius norm.
+
+The right hand side of \eqref{eq:group-forcing} integrates to
+$O(\sqrt d\,\rho^{22})$. Lemma~\ref{lem:group-match} controls
+the discrepancy at $u=1$, so $\nu\le C\epsilon$ in
+Lemma~\ref{lem:group-recovery} with $G=B_S-I$.
+Condition \eqref{eq:group-test} ensures
+$\nu T_0^2\log^2(\e T_0)$ is sufficiently small. In particular
+$\|P_*^{-1}(P-P_*)\|\le1/2$, so $\|P\|\le C$ and
+$\|P^{-1}\|\le Cu$ by the scalar radial bounds. Since
+$g=y(P^*P)^{1/2}$, this gives $\|g^{\pm1}\|\le C(1+y)$,
+strictly inside the window for $K$ chosen large in advance.
+This proves continuation up to $T_0$.
+
+At $u=T_0$ the full rescaled predictor $Qh$ differs from
+$xA\oplus\widehat Zg$ by $O(xw)$ in operator norm by the
+exponential expansion. Since $X/b_{r+1}=Qh/y$, we obtain
+\[
+ \frac{\|X-D\|_F}{b_{r+1}}
+ \le C\sqrt d\, xw/y+CT_0^2\epsilon+
+                C\sqrt d\,\e^{-cT_0}+\|B_S-I\|_F < 1/2 .
+\]
+Here $T_0\ge C_0d$; increase $C_0$ first and then decrease the
+constant in \eqref{eq:group-test}. Since $b_d/b_{r+1}>1/2$,
+the loss is below that of every singular predictor. By
+\eqref{eq:flow} it is nonincreasing, so the least predictor
+singular value stays bounded away from zero. The same equation
+then gives exponential convergence to $D$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:group-cost}]
+Fix $0<\eta<1$ independently of dimension. We show that
+$\|R_{FF}\|\le\delta$ and $\gamma(V)\ge\eta$ suffice eventually.
+The Frobenius estimate \eqref{eq:group-match} has the operator
+norm counterpart $C(\rho+\|B_S-I\|)$, by the very same comparison
+before passing to Frobenius norm. This tends to zero.
+On any fixed interval $1\le u\le T_0$, the isolated reference
+satisfies $\|\exp(\pm H_*)\|\le1+y$ by \eqref{eq:stage-compact}.
+Thus $(Z,H)$ stays $o(1)$ from $(Z_*,H_*)$ in operator norm:
+the right hand side of \eqref{eq:group-slow} without $E$ has
+dimension-independent Lipschitz constants on this bounded set
+by \eqref{eq:scales-simplex}, and \eqref{eq:group-fast} makes $E$
+uniformly $o(1)$. This also closes \eqref{eq:group-window}.
+
+Take $T_0$ sufficiently large depending on $\eta$. By the scalar
+calculation in \eqref{eq:group-scalar}, at $u=T_0$,
+\[
+      \|Z_*-I\|+\|H_*-(\log y)I\|\le C\e^{-cT_0}.
+\]
+Indeed $P_*$ is diagonal in the fixed unitary basis, and the
+polar phase and logarithm of its modulus are Lipschitz near one.
+To apply the restart criterion preceding \eqref{eq:stage-restart},
+split $F$ into at most $1+\lceil\log_2(1/a)\rceil$ bands and
+keep $S$ as one band. Entries touching $F$ contribute
+$O(x^4w)=o(1)$. The weighted slow discrepancy is at most
+$C(1+T_0)^2\e^{-cT_0}+o(1)$ since $\|\log B_S\|=o(1)$.
+Choose $T_0$ first, then $d$, to obtain convergence.
+
+By conditional Haar invariance the probability of this event
+is at least $(1-C\e^{-cd})\Pr_{\SO(n)}\{\gamma\ge\eta\}$.
+The angular calculation in Theorem~\ref{thm:sector-volume}
+therefore bounds the limsup of the cost by
+$-\tfrac14\log(1-\eta^2/4)$, since $n\le d$ and $n\to\infty$.
+Let $\eta\downarrow0$.
+\end{proof}

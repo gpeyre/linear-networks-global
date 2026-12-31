@@ -1,0 +1,354 @@
+\subsection{Averaging the angular equation before estimating it}
+\label{sec:joint-sector}
+
+The comparison in Proposition~\ref{prop:sector-comparison}
+estimates the effect of the target separately at every depth.
+In fact, the same polar rotation and the same target act on
+all the vectors $H^s v$. We keep their joint contribution as
+a single matrix. This gives convergence beyond the condition
+number cutoff $\kappa_\circ$ of Proposition~\ref{prop:sector-limit}.
+
+\begin{theorem}[Four additional polar sectors]\label{thm:joint-sector}
+With the notation of Theorem~\ref{thm:polar-sector}, each row
+implies the bounds \eqref{eq:polar-sector-rate} from zero:
+\[
+\begin{array}{c|ccc|c}
+ & M/m & M & r_0 & \sqrt Z\\ \hline
+ \mathrm F&\le7/2&\le8/5&\ge-1/4&3\\
+ \mathrm G&\le4&\le8/5&\ge0&11/4\\
+ \mathrm H&\le17/3&\le17/10&\ge357/500&5/2\\
+ \mathrm I&\le6&\le7/4&\ge17/20&5/2
+\end{array}
+\]
+In particular every target with $\|T-I\|\le7/10$ is learned.
+Under the three laws of Theorem~\ref{thm:opvolume}, the fraction
+passing at least one of the nine tests A--I is
+$\exp(-(I_{\mathrm F}+o(1))d^2)$, where
+\[
+ I_{\mathrm F}=\tfrac12\log(9/5)-\tfrac{14}{81}
+                 +\tfrac14\log(8/5)=0.23855\ldots .
+\]
+\end{theorem}
+
+Row F combines the angle allowance of B with the spectral
+allowance of C. Rows H and I both exceed $\kappa_\circ$.
+The key estimate below is sharp at fixed spectral weight:
+the most adverse interaction of the extreme angle plane with
+the singular directions can be realized using two rotation
+planes. This sharpness concerns instantaneous velocities;
+the adverse configuration need not persist along a training path.
+
+\paragraph{A bound at fixed spectral weight.}
+Retain the notation of Proposition~\ref{prop:sector-comparison}.
+Suppose $0\le r<1$ and let $v$ be a unit eigenvector for
+$\e^{\mathrm i\theta}$, $\cos\theta=r$. Now $Jv=v$,
+$\|J\|\le1$ and $K=H/a$ satisfies $I\preceq K\preceq zI$.
+Put
+\[
+ W=\int_0^1 K^s vv^*K^{1-s}\,\dd s,\qquad
+ w=\frac{v^*Kv-1}{z-1},\qquad
+ R=z+1-2\frac{z-1}{\log z}.
+\]
+Here $z>1$; the scalar case $K=I$ follows by continuity.
+The Hermitian matrix $W$ need not be positive. Its trace
+$1+(z-1)w$ records the stretch of this particular extremal
+direction. In the following table the first two columns are
+upper bounds, and the last two are constants used in the proof:
+\begin{equation}\label{eq:joint-ranges}
+\begin{array}{cc|cc}
+ z&\delta&\tau&C\\ \hline
+ 9&5/9&2.20&18\\
+ 8&3/5&2.08&21\\
+ 25/4&5/7&1.84&37
+\end{array}
+\end{equation}
+
+\begin{proposition}[Averaged angular velocity]\label{prop:joint-angle}
+In any range of \eqref{eq:joint-ranges}, for every Hermitian
+$B$ with $\|B\|\le\delta$,
+\begin{equation}\label{eq:joint-bound}
+ \tr\big(W\Re((I+B)J)\big)
+ \ \ge\ (1-\delta)(1+(z-1)w)-2R\,w(1-w).
+\end{equation}
+For any $w\in[0,1]$ equality is possible in real dimension four.
+Consequently, for $p=\sqrt z$ and $c_1=34/25$,
+\begin{equation}\label{eq:joint-comparison}
+ \frac{r'}{1-r^2}\ \ge\
+ 1-\delta-\frac{\big(c_1(p-1)-(1-\delta)(p+1)\big)_+^2}{4c_1}.
+\end{equation}
+\end{proposition}
+
+The former bound \eqref{eq:sector-r} for $r\ge0$ has the
+same form with $2$ in place of $34/25$. To obtain the smaller
+constant we first separate the rotation from the depth powers.
+
+\begin{lemma}[Two matrix bounds suffice]\label{lem:joint-trace}
+Write $P=I-vv^*$. Suppose $Y\succeq0$, $Yv=0$ and
+\begin{equation}\label{eq:joint-sandwich}
+             PWP\preceq Y,\qquad -\delta W\preceq Y.
+\end{equation}
+Then the left side of \eqref{eq:joint-bound} is at least
+$(1-\delta)\tr W-2\tr Y$.
+\end{lemma}
+\begin{proof}
+We may take $J$ unitary: enlarge the space, extend $W,B,Y$
+by zeros, and complete the isometry
+$x\mapsto(Jx,(I-J^*J)^{1/2}x)$ to a unitary. It still fixes $v$.
+Put $L_\pm=(I\pm J)/2$, $E_\pm=L_\pm^*L_\pm$ and
+$W_\pm=L_\pm W L_\pm^*$. Then $E_++E_-=I$, $L_-v=0$ and
+$\Re(JW)=W_+-W_-$. The desired trace is bounded below by
+\[
+ \tr W-2\tr W_- -\delta(\|W_+\|_*+\|W_-\|_*).
+\]
+For a Hermitian $A\preceq Z$ with $Z\succeq0$, the trace
+of its positive part is at most $\tr Z$. Apply this to
+$-\delta W_+$ and $W_-$ using \eqref{eq:joint-sandwich}:
+\[
+ \delta\|W_+\|_*\le\delta\tr W_++2\tr(E_+Y),\qquad
+ \|W_-\|_*\le 2\tr(E_-Y)-\tr W_- .
+\]
+Substitute and use $\tr W_-\le\tr(E_-Y)$ to conclude.
+\end{proof}
+
+\paragraph{The scalar estimates.}
+Set $d_s=z^s-1$, $A=\int_0^1 d_s\,\dd s$ and note that
+$R=\int_0^1 d_s d_{1-s}\,\dd s$. For $1\le k\le z$ write
+\[
+ u_s=\frac{k^s-1}{d_s},\quad x=u_1,\quad
+ y=u_0=\frac{\log k}{\log z},\quad
+ f=\frac{\int_0^1 d_s u_s\,\dd s}{A},\quad
+ g=\mathbb E_\nu u_s,\qquad
+ \nu(\dd s)=\frac{d_s d_{1-s}}{R}\,\dd s .
+\]
+The ratio $u_s$ decreases with $s$: it is the mass of $[0,y]$
+under a density proportional to $z^{s t}$ on $0\le t\le1$.
+Thus $x\le f\le g\le y$, since the extra factor $d_{1-s}$
+favors smaller $s$.
+
+\begin{lemma}[Scalar power estimates]\label{lem:joint-scalar}
+In each range of \eqref{eq:joint-ranges} one has
+\begin{align}
+ 2R&\le \tfrac{34}{25}(\sqrt z-1)^2,\qquad
+ \frac{\delta A^2}{R}\le\frac{C(1+\delta)}{C+1+\delta},
+ \label{eq:joint-numeric}\\
+ \mathbb E_\nu u_s^2+C(g-f)^2&\le x.
+ \label{eq:joint-power}
+\end{align}
+\end{lemma}
+We give a finite rational verification below. The term $C(g-f)^2$
+controls the change of averaging measure in the off-diagonal
+block of $W$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:joint-angle}]
+Apply the functions $u_s,x,f,g$ to $K$ by spectral calculus.
+In particular $w=v^*xv$. Write $\ell_s=v^*K^s v$,
+$a_0=\int \ell_s \ell_{1-s}\,\dd s$ and $b_{\rm mix}=\int d_s \ell_{1-s}\,\dd s$,
+with all depth integrals over $[0,1]$. Define the scalar function
+\[
+         g_*=\frac{1}{b_{\rm mix}}\int d_s \ell_{1-s}u_s\,\dd s .
+\]
+It satisfies $f\le g_*\le g$. Indeed $\ell_{1-s}$ decreases
+in $s$, whereas $\ell_{1-s}/d_{1-s}$ increases, since
+$\ell_s/d_s=1/d_s+v^*u_sv$ decreases. The same monotone
+reweightings give
+\[
+ \frac{a_0}{\int \ell_s\,\dd s}\ge \frac{b_{\rm mix}}{A},
+ \qquad
+ \int \ell_s\,\dd s\ge\frac{b_{\rm mix}}A,\qquad
+ \frac{(b_{\rm mix})^2}{a_0}\le A^2.
+\]
+For the first inequality compare the averages of $\ell_{1-s}$
+under weights $\ell_s$ and $d_s$; for the second compare uniform
+weight with $d_s$.
+
+Let $\xi_s=P u_s v$, $\xi=Pgv$, $e=P(g_*-g)v$ and
+$Z_0=\mathbb E_\nu(\xi_s-\xi)(\xi_s-\xi)^*$. In the splitting
+$v\oplus v^\perp$, the off-diagonal column of $W$ is
+$PWv=b_{\rm mix}(\xi+e)$ and $v^*Wv=a_0$. Symmetry of $\nu$ gives
+\[
+        -Z_0\preceq R^{-1}PWP-\xi\xi^*\preceq Z_0 .
+\]
+Indeed the middle expression is the cross moment of the
+centered vectors at $s$ and $1-s$.
+We claim that \eqref{eq:joint-sandwich} holds for
+\[
+                 Y=R(\xi\xi^*+Z_0+Cee^*).
+\]
+The first inequality is immediate. For the second, take the
+Schur complement at $v$ in $Y+\delta W$ (the case $\delta=0$
+is immediate). It suffices that
+\[
+ \frac{\delta A^2}{R}(\xi+e)(\xi+e)^*
+           \preceq (1+\delta)\xi\xi^*+Cee^* .
+\]
+This follows by weighted Cauchy--Schwarz and
+\eqref{eq:joint-numeric}. Finally
+\begin{align*}
+ \tr Y/R
+ &\le v^*\big(\mathbb E_\nu u_s^2+C(g-f)^2\big)v
+                    -\mathbb E_\nu(v^*u_sv)^2\\
+ &\le w-w^2 ,
+\end{align*}
+by \eqref{eq:joint-power} and $u_s\ge x$. This proves
+\eqref{eq:joint-bound} by Lemma~\ref{lem:joint-trace}.
+
+To see equality, take the direct sum of rotations through
+$\theta$ and $-\theta$, $0<\theta\le\pi/2$, and set
+$B=\diag(-\delta I_2,\delta I_2)$. Take $v$ in the first
+plane with eigenvalue $\e^{\mathrm i\theta}$ and let
+$K=(I_2+(z-1)ll^\top)\otimes I_2$ with
+$l=(\sqrt w,\sqrt{1-w})^\top$. On the span of $v$ and its
+copy in the other plane, $J=\diag(1,-1)$, and the second
+diagonal entry of $W$ is $Rw(1-w)$. This gives equality.
+
+The angular equation used in Proposition~\ref{prop:sector-comparison}
+identifies the left side of \eqref{eq:joint-bound} with the
+cosine derivative in the clock $u$, divided by $1-r^2$,
+on each extremal eigenvector. The bound holds also at ties.
+Use \eqref{eq:joint-numeric} and minimize the resulting quadratic
+in $w\ge0$ to obtain \eqref{eq:joint-comparison}.
+\end{proof}
+
+\paragraph{Can the largest angle increase?}
+The equality construction also explains a difficulty with
+further extensions. It gives the following statement for the
+predictor equation \eqref{eq:flow} with a general initial matrix.
+
+\begin{corollary}[Angular expansion at matching singular values]
+\label{cor:joint-expansion}
+For every $\kappa\ge7$ there are real $4\times4$ predictors
+and targets with the same singular values $1,1,\kappa,\kappa$
+and arbitrarily small positive largest relative polar angle
+whose largest angle is strictly increasing initially.
+\end{corollary}
+\begin{proof}
+In the equality construction take $z=\kappa$,
+$\delta=(z-1)/(z+1)$, $H=K$, $D=(I+B)/(1-\delta)$,
+$X=QH$ and $w=1/(1+\sqrt z)$. The evaluation on $v$ is
+an identity for every $z>1$, independently of the ranges
+in \eqref{eq:joint-ranges}. Dividing it by $v^*Kv$ gives
+\[
+               \frac{2}{1+z}-\frac{2R}{(1+\sqrt z)^2}.
+\]
+This is strictly negative already at $z=7$. The first term
+decreases and the second term being subtracted increases,
+since $R/(\sqrt z-1)^2$ increases as shown below. Thus the
+right derivative of the smallest cosine, which is at most
+the derivative on $v$, is negative.
+\end{proof}
+
+This example does not start from the zero profile. In fact,
+for $M>1$ the predictor from zero satisfies $\|X_t\|<M=b$
+at every finite time by scalar comparison from $1$. Thus if
+$w>0$ the spectral measure of $v$ charges $(1,z)$ and
+$v^*u_sv>w$ for $0<s<1$ in the proof above. The trace bound
+is then strict. Quantifying this difference along the actual
+trajectory would require controlling the position of the
+extreme angle plane relative to the singular spaces over time.
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint-sector}]
+Use the barrier argument of Theorem~\ref{thm:polar-sector}.
+For $r<0$ we use \eqref{eq:sector-r}; for $r\ge0$ we use
+\eqref{eq:joint-comparison}. More precisely, substitute
+\[
+ f_c=h-\delta-\frac{(c(p-1)-(h-\delta)(p+1))_+^2}{4c}
+\]
+for $f$ in \eqref{eq:sector-barrier}, with $c=2$ on the
+negative part and $c=34/25$ on the nonnegative part.
+The former substitution weakens the old bound since $2\ge1+h$
+and $f_c$ decreases in $c$. On the latter part we use
+\eqref{eq:joint-ranges} with ceilings $9,8,25/4,25/4$
+respectively. The barriers below stay strictly below these
+ceilings in $z$, including at their final constant height.
+Thus the new estimate applies up to any putative first exit.
+
+On each interval $[l,b]$ the listed coefficients give $p$ in
+ascending powers of $(r-l)/(b-l)$. The two pieces in F agree
+at zero. As before all decimals are exact.
+\[
+\begin{array}{c|cc|l}
+ &l&b&\text{coefficients}\\\hline
+ \mathrm F&-.25&0&1.2651,\ .7045,\ -.137,\ .0335,\ .0078\\
+          &0&.75&1.8739,\ 1.6402,\ -.8976,\ 1.2345,\ -.8833\\
+ \mathrm G&0&.85&1.2651,\ 2.3107,\ -1.7883,\ 2.4011,\ -1.4567\\
+ \mathrm H&.714&.99&1.304,\ 1.2071,\ -.2548,\ .2422\\
+ \mathrm I&.85&.995&1.323,\ 1.0212,\ .1542
+\end{array}
+\]
+The positive-coefficient check following \eqref{eq:sector-barrier}
+applies with 32 equal subdivisions per piece and $1-.51r^2$
+as a lower bound for $h$ and $(1-r^2)/h$ on the negative part.
+The checks are given in \texttt{check\_joint\_sector.py}.
+They yield \eqref{eq:polar-sector-rate}. For the ball, the
+disk argument in Theorem~\ref{thm:polar-sector} gives
+$r_0\ge\sqrt{51}/10>357/500$, so row H applies.
+
+For the volume apply Theorem~\ref{thm:sector-volume} to F with
+$\delta=5/9$. The other new rows have costs $0.26869\ldots$
+or higher. By Corollary~\ref{cor:sector-cost} the five earlier
+rows have higher cost as well. The union has the cost of F.
+\end{proof}
+
+\paragraph{Verification of the scalar inequalities.}
+Only a one-dimensional polynomial check is needed. We include
+the details to separate the numerical thresholds from the
+matrix argument.
+
+\begin{proof}[Proof of Lemma~\ref{lem:joint-scalar}]
+Put $t=\log z\le\tau$. Both $A^2/R$ and $R/(\sqrt z-1)^2$
+increase with $t$. Indeed $R/A^2$ is the integral of the
+product of the density $d_s/A$ and its reflection. As $t$
+increases, the density shifts to larger $s$ in the sense of
+increasing likelihood ratio: for $t_2>t_1>0$ the function
+$(\e^{s t_2}-1)/(\e^{s t_1}-1)$ is increasing. Replacing
+first the density and then its reflection decreases the
+integral, since the two factors have opposite monotonicities
+in $s$. For the other ratio put $u=t/2$ and use
+\[
+ \frac{R}{(\sqrt z-1)^2}
+ =\frac{\cosh u-\sinh(u)/u}{\cosh u-1}.
+\]
+The ratios of coefficients of $u^{2j}$ are $2j/(2j+1)$,
+increasing for $j\ge1$. Thus \eqref{eq:joint-numeric} need
+only be checked at $\tau$ and the largest $\delta$ in each row.
+Use $A=(\e^t-1)/t-1$, $R=\e^t-1-2A$ and bound $\e^t$
+by the sum through degree 20 with error between zero and
+$2t^{21}/21!$. The same bounds verify the log ceilings.
+
+For \eqref{eq:joint-power}, since $x\le u_s\le y$, it
+suffices by the variance bound on an interval to prove
+\begin{equation}\label{eq:joint-polynomial}
+ x-g^2-\tfrac14(y-x)^2-C(g-f)^2\ge0.
+\end{equation}
+Regard $y\in[0,1]$ as fixed. In the following three series,
+divide each sum by its value at $y=1$:
+\[
+ \begin{array}{c|c}
+ x&\displaystyle\sum_{n\ge0} t^n y^{n+1}/(n+1)!\\[2pt]
+ f&\displaystyle\sum_{n\ge0} t^n y^{n+1}/(n+2)!\\[2pt]
+ g&\displaystyle\sum_{n\ge0}\frac{t^n}{(n+3)!}
+                                      \sum_{j=1}^{n+1}y^j
+ \end{array}
+\]
+These follow by expanding the exponentials in the defining
+integrals; for $g$ integrate $s^j(1-s)^k$ with $j,k\ge1$.
+All three normalized series decrease with $t$, since the
+normalized coefficient at each order decreases with $n$.
+The truncations $x_N,f_N,g_N$ keeping $0\le n<N=20$
+therefore bound the respective values from above. Their errors
+are at most $\epsilon y(1-y)$ for $\epsilon=10^{-6}$:
+the normalized value at order $n$ differs from $y$ by at
+most $ny(1-y)$, and after division by the constant coefficient
+the weights are at most $3t^n/n!$. Thus the tail multiplier is
+at most $6(N+1)(2.2)^N/N!<\epsilon$.
+
+Split $[0,\tau]$ into 64 equal intervals. On each $[l,b]$
+use $\underline x=x_N(b)-\epsilon y(1-y)$,
+$\underline f=f_N(b)-\epsilon y(1-y)$ and $\bar g=g_N(l)$.
+These substitutions lower the left side of
+\eqref{eq:joint-polynomial} since $x\le y$ and $f\le g$.
+For each resulting polynomial divide out $y(1-y)$; every
+quotient $P$ has positive coefficients in
+$(1+v)^{\deg P}P(v/(1+v))$. The exact arithmetic for all
+three ranges is in \texttt{check\_joint\_sector.py}.
+\end{proof}

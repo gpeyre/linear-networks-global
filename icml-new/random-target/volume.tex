@@ -1,0 +1,291 @@
+\section{How much of target space is certified?}\label{sec:volume}
+
+Theorem~\ref{thm:ray} gives full measure among orientation-preserving
+targets in dimension three. In higher dimensions this remains
+conjectural. Here we measure only the coverage of selected explicit
+sufficient tests, to compare how they scale. In particular,
+Theorem~\ref{thm:upper} covers a neighborhood of each $(a,b,b)$,
+but gives no radius from which to compute the additional volume.
+For $d\ge3$ define
+\[
+ p_d=\Pr\{b_{\rm eff}(T)<\beta_1+\beta_3\mid\det T>0\},
+ \qquad T_{ij}\ \text{independent }N(0,1).
+\]
+Write $p_d^{\rm old}$ and $p_d^{\rm pair}$ for the same probability with
+$b$ and $b_{\rm pair}$ in place of $b_{\rm eff}$, respectively.
+All three tests are homogeneous in $T$, and a standard Gaussian
+has uniform direction in the Frobenius metric. Thus the probabilities
+are exactly the respective volume fractions inside \emph{any} Frobenius
+ball centered at zero, restricted to positive determinant. Relative to
+all nonsingular matrices in the ball the fractions are half as large:
+reflection exchanges the two signs and singular matrices have zero
+volume.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{coverage.pdf}
+ \caption{Fraction of positive-determinant targets covered by selected tests.
+ In dimension one the predictor solves $\dot P=P^2(T-P)$ from $P_0=1$
+ and converges monotonically to every $T>0$. In dimension two use
+ Theorem~\ref{thm:plane}. For $d\ge3$ the bars use the pairwise test
+ of Theorem~\ref{thm:pair-gain}. The curves compare three alignment
+ tests on the same draws. These are sufficient conditions, not
+ observed training success rates. The separate proof of
+ Theorem~\ref{thm:ray} gives full measure in dimension three.}
+ \label{fig:coverage}
+\end{figure}
+
+\paragraph{Finite dimensions.}
+For $d=4,5,6$, replacing the scalar correction by the pairwise one
+increases the estimated coverage from $24.64\%$ to $30.24\%$,
+from $2.21\%$ to $3.82\%$ and from $0.056\%$ to $0.158\%$,
+respectively. At $d=6$ the latter estimate has standard error
+$0.00079$ percentage points. The relative improvement grows over
+the range plotted, but the next result shows that the leading
+large-dimension asymptotic is unchanged.
+
+\begin{theorem}[Volume of the alignment tests]\label{thm:volume}
+There are absolute constants $c,C>0$ such that, for $m=d(d-1)/2$,
+\[
+ \left(\frac{c}{\sqrt d}\right)^m
+ \le p_d^{\rm old}\le p_d\le p_d^{\rm pair}\le
+ \left(\frac{C}{\sqrt d}\right)^m .
+\]
+In particular, for any of the three probabilities,
+\[
+ \log p_d=-\tfrac14 d^2\log d+O(d^2).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{A fixed angular radius.}
+Write $T=UDV^\top$, $R=U^\top V$ as before. Conditional on the singular
+values and positive determinant, the relative rotation can be taken
+Haar on $\SO(d)$ by left invariance. More precisely one may independently
+left-rotate the target before choosing the singular frames as in
+Section~\ref{sec:cap}. Put $a_i=2(1-R_{ii})\in[0,4]$. Then
+\[
+ 4b=\sum_i\beta_i a_i,\qquad
+ \norm{\skw T}_F^2\le\norm{(R^\top-I)D}_F^2
+     =\sum_i\beta_i^2 a_i\le4\beta_d b .
+\]
+Consequently $b_{\rm eff}\ge b/2$. On the corrected test,
+\[
+ \beta_3\norm{R-I}_F^2
+ \le 4b+4(2\beta_3-\beta_1-\beta_2)
+ <16\beta_3+4(\beta_1-\beta_2)\le16\beta_3.
+\]
+Thus the scalar correction requires Frobenius distance at most
+four from the identity. For the pairwise correction,
+\eqref{eq:pair-sandwich} instead gives
+\[
+ \norm{R-I}_F^2\le 8+4b/\beta_3
+ <8+32=40 .
+\]
+This is still a dimension-independent radius.
+Conversely, if $\beta_d\le3\beta_1$, every rotation
+within distance one passes even the original test, since
+$4b\le\beta_d\norm{R-I}_F^2$.
+
+\emph{Haar balls.}
+Let $H_d(r)=\Pr\{\norm{R-I}_F\le r\}$ for Haar $R$. We claim
+\begin{equation}\label{eq:haarballs}
+ (1+2\pi\sqrt d/r)^{-m}\le H_d(r)\le(Cr/\sqrt d)^m,\qquad r>0 .
+\end{equation}
+For the lower bound, every rotation has a skew logarithm of Frobenius norm at
+most $\pi\sqrt d$ by its real rotation planes. The exponential is
+$1$-Lipschitz on skew matrices in Frobenius norm: integrate
+$e^{(1-s)A}(A-B)e^{sB}$ from zero to one. The ball of skew matrices
+has an $r$-net of size at most $(1+2\pi\sqrt d/r)^m$, by packing disjoint
+balls of radius $r/2$ about a maximal separated set. Exponentiating and
+using Haar invariance proves the lower bound.
+
+For the upper bound expose columns $u_i$ of $R$ in order, omitting
+the last. Given the earlier columns, $u_i$ is uniform on the sphere
+of the remaining $k=d-i+1$ dimensional space. Uniformly in the earlier
+columns, for the $i$th coordinate vector $e_i$,
+\[
+ \Pr\{|u_i-e_i|\le x\mid u_1,\ldots,u_{i-1}\}\le(Cx)^{k-1}.
+\]
+Indeed for $x<1$ projecting $e_i$ and normalizing can only enlarge
+the cap, and its polar angle is then at most $2\arcsin(x/2)$.
+Integrating $\sin^{k-2}$ over this interval and comparing to its
+integral over $[\pi/3,2\pi/3]$ gives the bound. The case $x\ge1$
+is immediate. Integrating the cap bound against $2s x e^{-s x^2}\dd x$
+gives a conditional bound on $\mathbb E e^{-s|u_i-e_i|^2}$ of
+$C^{k-1}\Gamma((k+1)/2)s^{-(k-1)/2}\le(C\sqrt{d/s})^{k-1}$.
+Iterating conditional expectations and using Markov's inequality yields
+$H_d(r)\le e^{sr^2}(C\sqrt{d/s})^m$. Take $s=m/(2r^2)$.
+
+\emph{The cost of a well-conditioned spectrum.}
+It remains to lower bound the probability of $\beta_d\le3\beta_1$
+by $e^{-Cd^2}$. For a standard Gaussian matrix $G$,
+$\Pr(\norm G_{\op}\le8\sqrt d)\ge1/2$. Indeed a $1/4$-net on the
+unit sphere of size at most $9^d$ bounds the norm by twice the maximum
+of $|x^\top Gy|$ over net pairs, and the union bound gives failure
+probability at most $2\cdot9^{2d}e^{-8d}$. Translating this symmetric
+event by $M=16\sqrt d\,I$ costs at most a factor $e^{\norm M_F^2/2}$
+in probability: by symmetry the exponential tilt in the Gaussian
+density averages to $\cosh\ip MG\ge1$. The translated matrices have
+positive determinant by the straight path from $M$, and singular
+values between $8\sqrt d$ and $24\sqrt d$. Hence
+\[
+ \tfrac12 e^{-128d^2}H_d(1)\le p_d^{\rm old}\le p_d\le p_d^{\rm pair}\le H_d(\sqrt{40}).
+\]
+Equation~\eqref{eq:haarballs} proves the assertion.
+\end{proof}
+
+\paragraph{Implication for the proof strategy.}
+Even a hypothetical certificate $b_{\rm eff}<C_0\sum_{i=1}^{k}\beta_i$
+would force $\norm{R-I}_F^2<(8C_0+4)k$: bound the contribution of
+the first $k$ terms to $\sum_i a_i$ by $4k$, and the rest by $4b/\beta_k$.
+Its volume is therefore at most $(C_1\sqrt{k/d})^m$. For $k=o(d)$
+this still tends to zero. A proof covering typical high-dimensional
+targets must go beyond controlling the cost of losing a few directions.
+The gap is particularly clear at fixed $D=I$: the actual success
+probability is one by Section~\ref{sec:polar}, yet the same upper bound
+$H_d(4)$ applies to the corrected test.
+
+\paragraph{Reproducibility.}
+The script \texttt{coverage.py} generates Figure~\ref{fig:coverage}
+and \texttt{coverage.csv}, including Monte Carlo standard errors.
+It evaluates \eqref{eq:pair-weights} in both singular frames and
+keeps the larger correction for each sample.
+For $d=3,4$ it reflects one row of each negative-determinant draw.
+For $d\ge5$ direct sampling would miss most rare events. Decompose
+a standard Gaussian into independent orthogonal components
+$G=tI/\sqrt d+S+A$ with $S$ symmetric trace-free and $A$ skew.
+Sample $X=(t+\mu)I/\sqrt d+\sqrt{v_s}S+\sqrt{v_a}A$ with the
+fixed parameters in the script. For each test average its indicator
+at $X$ times
+\[
+ 2\mathbf 1_{\det X>0}\,
+ v_s^{(d^2-1-m)/2}v_a^{m/2}
+ \exp\left(-\mu t-\frac{\mu^2}{2}
+       +\frac{1-v_s}{2}\norm S_F^2+\frac{1-v_a}{2}\norm A_F^2\right).
+\]
+This is twice the original-to-proposal density ratio on positive
+determinants, so the estimator is unbiased. We used $10^6$ samples per
+dimension. At $d=5,6$, independent direct sampling with $10^6$ draws
+gave $3.8474\%$ and $0.1556\%$ for the pairwise test, consistent
+with the tilted estimates.
+
+\begin{table}[htbp]
+ \centering
+ \renewcommand{\arraystretch}{1.15}
+ \begin{tabular}{rcccc}
+ \hline
+ $d$ & Original & Scalar & Pairwise & Pairwise std.\ error \\
+ \hline
+ 3 & $0.8154$ & $0.8500$ & $0.8698$ & $0.00034$ \\
+ 4 & $0.1788$ & $0.2464$ & $0.3024$ & $0.00046$ \\
+ 5 & $0.01019$ & $0.02213$ & $0.03825$ & $0.00012$ \\
+ 6 & $1.380\times10^{-4}$ & $5.572\times10^{-4}$ & $1.585\times10^{-3}$ & $7.9\times10^{-6}$ \\
+ 7 & $4.16\times10^{-7}$ & $3.61\times10^{-6}$ & $1.96\times10^{-5}$ & $1.5\times10^{-7}$ \\
+ 8 & $2.56\times10^{-10}$ & $5.40\times10^{-9}$ & $6.97\times10^{-8}$ & $1.2\times10^{-9}$ \\
+ 9 & $3.05\times10^{-14}$ & $1.91\times10^{-12}$ & $6.69\times10^{-11}$ & $2.1\times10^{-12}$ \\
+ 10 & $7.45\times10^{-19}$ & $1.55\times10^{-16}$ & $1.58\times10^{-14}$ & $1.3\times10^{-15}$ \\
+ \hline
+ \end{tabular}
+ \caption{Estimated fractions, not percentages. All tests are evaluated
+ on the same samples. The last column refers to the pairwise test.
+ Standard errors are empirical, not rigorous bounds
+ on the integration error. For comparison with future proofs the target
+ distribution is fixed; no integration of the training flow is required.}
+\end{table}
+
+\subsection{How long before alignment can certify convergence?}
+
+One could let the network train for a while before applying the
+alignment test. With unlimited time this procedure detects every
+success. We quantify the obstruction to using only a short initial
+trajectory. As in Section~\ref{sec:pair-gain} use the clock
+$u(t)=\beta_d\int_0^t \sigma_{\max}(X_s)\,\dd s$. Define
+\[
+ B(u)=\tfrac12(\tr D-m(t(u))),\qquad
+ \tau_d=\inf\{u\ge0:B(u)<\beta_1+\beta_2\},
+\]
+with $\inf\varnothing=+\infty$. By monotonicity and \eqref{eq:limit},
+$\tau_d<\infty$ is equivalent to success. We use the uncorrected
+threshold here because a predictor at positive time need no longer
+have equal singular values.
+
+\begin{proposition}[A lower bound on the certification time]\label{prop:pair-time}
+At every fixed spectrum, for Haar initial rotation and $U\ge0$,
+\[
+ \Pr\{\tau_d\le U\mid D\}\le H_d\big(\sqrt{8+8e^{2U}}\big).
+\]
+For Gaussian targets conditioned on positive determinant, every
+deterministic $U_d\ge0$ with $U_d=o(\log d)$ satisfies
+\[
+ \log\Pr\{\tau_d\le U_d\}=-(1/4+o(1))d^2\log d .
+\]
+Moreover, $\Pr\{\tau_d<\log d-L_d\}\to0$ for every $L_d\to\infty$.
+This last bound also holds with $\beta_1+\beta_3$ as the threshold.
+\end{proposition}
+\begin{proof}
+In the angular clock, $m'\le |G|^2/\beta_d\le4B$ by the polar
+equation and the Frobenius estimate in Theorem~\ref{thm:volume},
+applied at $Q(t)$ instead of $R$. Hence
+\[
+ B(u)\ge e^{-2u} b(T).
+\]
+If $\tau_d\le U$, continuity gives $b(T)\le2e^{2U}\beta_2$.
+Bounding the first two diagonal deficits separately as before gives
+$\norm{R-I}_F^2\le8+4b(T)/\beta_2$, proving the conditional bound.
+Apply \eqref{eq:haarballs} for the upper asymptotic. For the lower
+bound, the same event $\beta_d\le3\beta_1$, $\norm{R-I}_F\le1$ used
+in Theorem~\ref{thm:volume} already passes at time zero:
+$b(T)\le3\beta_1/4$.
+
+The necessary condition $b(T)\le 2e^{2U}\beta_3$ for either
+threshold is homogeneous, even though the trajectory need not be.
+To bound its probability use Gaussian entries of variance $1/d$. With probability tending to one, $b(T)\ge c d$ for an
+absolute $c>0$: use $\sum\beta_i\ge\norm T_F^2/\beta_d$,
+$\norm T_F^2/d\to1$ in probability, the net bound $\beta_d\le8$
+with high probability, and bounded variance of $\tr T$. We show below
+that $d\beta_3$ is bounded in probability. Together these estimates
+give the claim, since entry before $\log d-L_d$ requires
+$2d\beta_3\ge c e^{2L_d}$ on the event $b(T)\ge cd$.
+Conditioning on positive determinant costs at most a factor two in
+all exceptional probabilities.
+
+Here is an elementary verification of the small singular value bound.
+Write $\sqrt d\,T=[A\ Y]$ with $Y$ the last three columns and put
+$C=(A^\top A)^{-1}A^\top Y$. For each fixed unit $v\in\R^3$,
+\[
+ |Cv|^2\ \stackrel{\rm law}{=}\ \chi^2_{d-3}/\chi^2_4
+\]
+with independent variables. Indeed, conditional on $A$ this norm
+squared has the law of $g^\top(A^\top A)^{-1}g$ with $g$ an
+independent standard Gaussian vector. Rotate its direction to the
+first coordinate using right invariance of $A$. By the Schur
+complement, the reciprocal first diagonal entry of $(A^\top A)^{-1}$
+is the squared distance of the first column to the span of the
+others, a chi-square variable with four degrees of freedom.
+
+Consequently $\norm C_{\op}/\sqrt d$ is bounded in probability
+by testing the three basis vectors. Also $\sigma_{\min}(C)/\sqrt d$
+is bounded away from zero in probability. Indeed, on
+$\norm C_{\op}\le M\sqrt d$, a minimum below $\epsilon\sqrt d$
+gives a vector on an $\epsilon/M$-net of the unit sphere with
+$|Cv|\le2\epsilon\sqrt d$. At fixed $M,\epsilon$ the limiting
+union bound is at most
+$(1+2M/\epsilon)^3\Pr\{\chi^2_4\ge1/(4\epsilon^2)\}$,
+which tends to zero as $\epsilon\downarrow0$. Finally
+$Y-AC$ is the orthogonal projection of $Y$ onto a three-dimensional
+space independent of $Y$, so its norm is bounded in probability.
+Testing $T$ on the three-dimensional graph $(-Cv,v)$ gives
+\[
+ \beta_3\le\frac{\norm{Y-AC}_{\op}}
+                   {\sqrt d\sqrt{1+\sigma_{\min}(C)^2}},
+\]
+as claimed.
+\end{proof}
+
+For variance $1/d$, $u(t)\le64t$ with probability tending to one,
+since $\sigma_{\max}(X_s)\le\max(1,\beta_d)$. Thus even in training
+time a fixed observation window misses almost all targets under this
+test. The proposition bounds the time to cross an alignment level;
+it gives no lower bound on the time to reach a fixed relative loss
+and does not imply any positive probability of failure.

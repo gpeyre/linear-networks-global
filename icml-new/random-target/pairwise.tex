@@ -1,0 +1,217 @@
+\section{A pairwise test for a random target}\label{sec:pair-gain}
+
+The scalar correction in Proposition~\ref{prop:gain} charges every
+rotation at the speed of the largest singular direction. We can do
+better by keeping the target frame fixed. The same rotation that
+increases alignment must eventually remove the skew part of the
+residual. Estimating both effects together gives a lower bound on
+the final alignment, with a different coefficient for each pair of
+target directions.
+
+\subsection{A test using only the target}
+
+Let $T=UDV^\top$, $K=\beta_d$ and $Z=\skw T$. Put
+\begin{equation}\label{eq:pair-weights}
+ q_{ij}=\frac{\beta_i^2+\beta_j^2}{2K^2},\qquad
+ w(q)=\frac{3/8}{1-\delta(1-q)},\qquad
+ \delta=\frac12-\frac{\log 2}{3}.
+\end{equation}
+For a skew matrix $G$ define
+\begin{equation}\label{eq:pair-gain}
+ J_D(G)=\frac1K\sum_{i<j} w(q_{ij})G_{ij}^2,\qquad
+ b_{\rm pair}(T)=b(T)-\max\{J_D(V^\top ZV),J_D(U^\top ZU)\}.
+\end{equation}
+The weights are constant on each pair of singular subspaces, so
+the test is independent of basis choices at ties. The two terms
+correspond to training on $T$ and on its transpose.
+
+\begin{theorem}[Pairwise alignment certificate]\label{thm:pair-gain}
+For every $d\ge2$ and $k>0$, start \eqref{eq:flow} at $X_0=kR$
+in target singular coordinates. The sum of the singular values
+lost on failure is at most $b_{\rm pair}(T)$.
+Consequently:
+\begin{enumerate}
+\item Every target with $b_{\rm pair}(T)<\ell_1=\beta_1+\beta_2$ is learned.
+\item For $d\ge3$ and any fixed spectrum, Haar-almost every relative
+rotation with $b_{\rm pair}(T)<\ell_2$ succeeds, where $\ell_2$ is the
+second distinct lost sum of Theorem~\ref{thm:cap}. For a target law
+with a density the threshold is $\beta_1+\beta_3$.
+\end{enumerate}
+The new deficit obeys
+\begin{equation}\label{eq:pair-sandwich}
+ \tfrac14 b(T)\le b_{\rm pair}(T)
+ \le b(T)-\frac{3}{16K}\norm{\skw T}_F^2 .
+\end{equation}
+\end{theorem}
+
+Even the smallest weight $3/8$ improves on
+$4\log 2-5/2=0.27258\ldots$ in \eqref{eq:gain-slack}. The gain in
+coverage is strict for each simple spectrum in $d\ge3$. Indeed,
+rotate in the $(2,3)$ plane from angle zero to $\pi$.
+The scalar deficit, even with the coefficient in
+\eqref{eq:gain-slack}, goes from zero to $\beta_2+\beta_3$,
+crossing both $\ell_1$ and $\ell_2$ with nonzero skew part.
+At either crossing the new deficit is strictly below the threshold.
+Thus an open set passes the new test and misses the old one.
+
+\subsection{The cost of removing a skew component}
+
+We use the notation $Q,G,M,a$ of Proposition~\ref{prop:gain}, in
+particular $G=\skw(Q^\top D)$. With dimensionless angular time
+$u=K\int_0^t M(s)\,\dd s$, set
+\[
+ x=\tfrac12 e^{-u},\qquad r=\frac{x}{1-x},\qquad
+ p=(1-x)(1-x/2),\qquad h=r-pr^2 .
+\]
+Primes denote $u$-derivatives. The bound $M/a\le2e^u-1$ gives
+$a/M\ge r$. Write $g_{ij}=\sqrt2\,G_{ij}$ for $i<j$ so that
+$\sum g_{ij}^2=|G|^2$, with Frobenius norms throughout.
+
+\begin{lemma}[Simultaneous cost of rotation and decay]\label{lem:pair-cost}
+Along the whole trajectory,
+\begin{equation}\label{eq:pair-cost}
+ K m'\ \ge\
+ \sum_{i<j}\left(hg_{ij}^2+\frac{p}{q_{ij}}(g_{ij}')^2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $W=KQ^\top Q'$. On skew matrices we have $W=\mathcal B G$,
+where $\mathcal B$ is self-adjoint: in the current right singular
+basis of $X$ it multiplies entries by
+$\Lmean(\sigma_i,\sigma_j)/M$. These numbers lie in $[r,1]$.
+For any $0<p\le 1/(1+r)$, with $h=r-pr^2$,
+\[
+ \lambda-h-p\lambda^2=(\lambda-r)(1-p(\lambda+r))\ge0
+ \qquad(r\le\lambda\le1).
+\]
+Our $p$ satisfies this bound. Hence $K m'=\ip WG\ge h|G|^2+p|W|^2$.
+To estimate the last term, return to the \emph{fixed} target frame.
+Since $G'=-\skw(WQ^\top D)/K$, every skew matrix $Y$ satisfies
+\[
+ |\ip{G'}Y|
+ \le |W|\,|YD|/K
+ = |W|\left(\sum_{i<j}2q_{ij}Y_{ij}^2\right)^{1/2}.
+\]
+Duality gives $\sum_{i<j}(g_{ij}')^2/q_{ij}\le |W|^2$.
+No derivative of a singular frame occurs.
+\end{proof}
+
+\begin{lemma}[One comparison curve for all pairs]\label{lem:pair-opt}
+For every bounded locally absolutely continuous scalar $g$ and
+$0<q\le1$,
+\[
+ \int_0^\infty \left(hg^2+\frac pq (g')^2\right)\,\dd u
+ \ge w(q)g(0)^2 .
+\]
+For $q=1$ the constant is optimal in this scalar inequality,
+even if $g$ must tend to zero.
+\end{lemma}
+\begin{proof}
+Use the lower speed bound $r$ to choose a comparison curve
+$\phi'=-r\phi$, $\phi(0)=1$. Thus $\phi=1/(2(1-x))$.
+We chose $p$ so that $\phi$ solves $(p\phi')'=h\phi$:
+indeed $(pr)'=-x(1-x)=2pr^2-r$.
+Since $p\phi'$ tends to zero and $-p(0)\phi'(0)=3/8$,
+integration by parts gives
+\[
+ \tfrac38 g(0)=\int_0^\infty(h\phi g+p\phi' g')\,\dd u .
+\]
+It suffices to consider finite energy, so the integral converges
+by Cauchy--Schwarz. With $g=\phi$ we obtain the total energy $3/8$.
+Its derivative term is
+\[
+ \int_0^\infty p(\phi')^2\,\dd u
+ =\tfrac14\int_0^{1/2}\frac{x(1-x/2)}{(1-x)^3}\,\dd x
+ =\tfrac3{16}-\tfrac18\log 2=\tfrac38\delta .
+\]
+Cauchy--Schwarz in the identity now gives the claim, since the
+dual cost $\int(h\phi^2+qp(\phi')^2)\,\dd u$ is
+$\tfrac38(1-\delta(1-q))$. At $q=1$ equality holds for $\phi$.
+Tapering it linearly to zero from $u=L$ to $2L$ changes its
+cost by $O(1/L+e^{-L})$. This sharpness concerns the scalar
+comparison alone.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair-gain}]
+By the two lemmas and $G(0)=V^\top ZV$,
+$m_\infty\ge m(0)+2J_D(V^\top ZV)$.
+Applying the same argument to the transposed trajectory gives the
+other correction, since the initial skew matrix then equals
+$-U^\top ZU$ and $m$ is unchanged. Equation~\eqref{eq:limit}
+now bounds the lost sum.
+
+For the almost-sure claim, the enlarged set must still be connected.
+For one correction its defining score is
+$f(R)+2J_D(\skw(R^\top D))$, where $f(R)=\ip RD$.
+Along $\nabla f=RG$ with $G=\skw(R^\top D)$, put
+$H=-\skw(GR^\top D)$. The same dual estimate as in
+Lemma~\ref{lem:pair-cost} gives
+$\sum_{i<j}2H_{ij}^2/q_{ij}\le K^2|G|^2$.
+Since $\delta<1/2$, $\sqrt q\,w(q)$ increases up to $3/8$.
+Consequently
+\[
+ \left|\dd(2J_D(G))[\nabla f]\right|
+ =\frac4K\left|\sum_{i<j}w(q_{ij})G_{ij}H_{ij}\right|
+ \le\tfrac34|G|^2.
+\]
+Thus the score increases strictly along $\nabla f$ away from
+critical points. At critical points the correction vanishes and
+is nonnegative nearby. The proof of Lemma~\ref{lem:superlevel}
+applies. The other superlevel is its transpose, so their union
+is connected since both contain $I$. Throughout this open set
+only the smallest lost sum is possible, with the same multiplicities
+even at ties. The analytic zero-set argument of Theorem~\ref{thm:cap}
+applies on the union, followed by averaging over left rotations.
+
+Finally, $w(q)\ge3/8$ gives the upper bound in
+\eqref{eq:pair-sandwich}. For the lower bound write
+$p_{ij}=(\beta_i+\beta_j)/2$. At time zero,
+$G=\skw((R^\top-I)D)$, so for skew $Y$,
+\[
+ |\ip GY|\le |(R^\top-I)D^{1/2}|\,|YD^{1/2}|
+       =2\sqrt{b(T)}\left(\sum_{i<j}2p_{ij}Y_{ij}^2\right)^{1/2}.
+\]
+Thus $\sum_{i<j}2G_{ij}^2/p_{ij}\le4b(T)$.
+Since $p_{ij}/K\le\sqrt{q_{ij}}$ and
+$\sqrt q\,w(q)\le3/8$, we have $J_D(G)\le3b(T)/4$.
+The same bound holds for the transpose.
+\end{proof}
+
+\subsection{Extending across the second level}
+
+\begin{corollary}[Uniform extension for the pairwise test]\label{cor:pair-buffer}
+Under the hypotheses of Theorem~\ref{thm:buffer}, there exists
+$\theta=\theta(d,M_0,\gamma)>0$ such that Haar-almost every relative
+rotation with $b_{\rm pair}(T)<\beta_1+\beta_3+\theta\beta_d$
+succeeds. The same holds for any target law with a density.
+\end{corollary}
+\begin{proof}
+We verify the extra slack needed in the proof of
+Theorem~\ref{thm:buffer}. Whenever $q\le 1-\epsilon$, the inequality
+of Lemma~\ref{lem:pair-opt} holds with $w(q)+c_\epsilon$ for some
+$c_\epsilon>0$. Indeed normalize $g(0)=1$ and put
+$\lambda=1/(1-\delta(1-q))$. The difference between the energy
+and $w(q)$ is exactly
+\[
+ \int_0^\infty \left(h(g-\lambda\phi)^2+
+              \frac pq (g'-q\lambda\phi')^2\right)\,\dd u .
+\]
+If this tended to zero along a sequence with $q\to q_0\le1-\epsilon$,
+then on $[0,1]$ the functions $g/\lambda$ would converge in $L^2$
+to $\phi$ and their derivatives to $q_0\phi'$. This contradicts
+uniqueness of the distributional derivative, since $\phi'\ne0$.
+
+The separation condition gives $q_{ij}\le(1+(1-\gamma)^2)/2<1$.
+Thus for the score $F=\tr D-2b_{\rm pair}(T)$ we have
+$m_\infty-F\ge c_\epsilon\mathcal J(R)/K$ uniformly in the initial
+scale. This replaces \eqref{eq:gain-slack} in the proof of
+Theorem~\ref{thm:buffer}. More explicitly, on normalizing $K=1$,
+the enlarged superlevel $F>m_*-2\theta$ is connected as above,
+and for $\theta<\gamma$ only losses of $\{1,2\}$ or $\{1,3\}$
+are possible. A sequence of the latter type with $\theta\downarrow0$
+has $\mathcal J(R)\to0$ and hence approaches the signed reversal
+of $1,3$ after taking a subsequence of spectra. The uniform rank-two
+estimate at that reversal and the connectedness argument after removing
+this codimension-two set are exactly those of
+Theorem~\ref{thm:buffer}.
+\end{proof}

@@ -1,0 +1,230 @@
+\clearpage
+\guidegroup{Further estimates at fixed spectra}
+\section*{Guide to the extended notes}
+
+The preceding sections form the \href{zero-init.pdf}{shorter draft}.
+We keep the additional arguments here because they address distinct
+parts of the higher-dimensional question. They are not prerequisites
+for the proof in dimension three.
+
+\paragraph{The geometry of a possible boundary.}
+Theorem~\ref{thm:ordered} strengthens the comparison of sums in
+Theorem~\ref{thm:interval-wall} to a comparison of individual lost
+singular values. The response and adjoint tests of
+Sections~\ref{sec:response} and~\ref{sec:target-response} quantify
+the loss of rank required of the analytic equations at such a boundary.
+Sections~\ref{sec:selection}--\ref{sec:improper} follow
+the equations defining failure as the missing directions change.
+For example, Theorem~\ref{thm:jets-tube} gives neighborhoods of
+almost-sure learning at any simple spectrum when the relative
+rotation mixes the two weakest directions and one other axis,
+fixing the rest.
+For the first two failure levels, Corollary~\ref{cor:wall-moments}
+and Theorem~\ref{thm:switch-tail} give contrasting predictions
+for successful runs near a change of pair. A separating boundary
+would force every positive moment of the fitting time to diverge.
+At a transverse intersection the mean is finite and the final
+pair determines the exact tail exponent.
+Theorem~\ref{thm:isolated-rays} gives a stronger test along
+analytic curves. Even a sequence of failures approaching the
+first exchange forces one fast symmetry to every order. In
+dimension three this yields finitely many failed angles on
+every rotation circle (Corollary~\ref{cor:finite-turns}).
+
+\paragraph{One test per connected component.}
+Theorem~\ref{thm:component} propagates the symmetry from one
+point through singular intersections of branches, in the
+rotation group and in joint target space.
+Section~\ref{sec:component-test} uses this to prove local
+almost-sure learning near entire components of the set
+losing a pair. The key new test uses one decoupled coordinate:
+when its target is large, the second variation supplies every
+symmetric initial direction missing from the first variation
+(Theorem~\ref{thm:strong-rank}). A counterexample at the first
+exchange requires a separate component on which the equations
+are deficient in rank and no coordinate ever decouples.
+
+\paragraph{Separated leading values.}
+Section~\ref{sec:dominant-axes} allows the strongest direction to
+mix with all the others. Each successive diverging target value
+introduces one random singular value in the remaining problem.
+This yields a probability tending to one even with an arbitrary
+fixed positive block of up to half the dimension, rounded up
+(Theorem~\ref{thm:dominant-axes}). For a generic block one
+can save a direction: the fast symmetry above is incompatible
+with any family of starts of codimension at most two
+at a separating pair of cost at most three
+(Theorem~\ref{thm:dominant-codim} and Corollary~\ref{cor:dominant-two}).
+Theorem~\ref{thm:finite-separation} then proves a null-set
+result at finite gaps on a prescribed region of rotations.
+It follows three rotation derivatives through every large
+direction and rules out the required symmetry on the final
+three axes.
+Sections~\ref{sec:reversal-delay} and~\ref{sec:short-delay}
+follow a nearly reversed leading direction. Matching the
+angle at the end of the delay gives a bound in terms of
+$r/(1+\beta_{d-1})$. In dimension four this yields
+a failure probability at most $C\exp(-cr/\log r)$ for
+almost every spectrum with large leading value $r$ and the
+other three values in a fixed compact positive interval.
+For the largest value alone Theorem~\ref{thm:all-time-polar}
+eliminates the cap entirely. At a sufficiently large spectral
+ratio only exact reversal loses this value, at every scale.
+The key estimate is the logarithmic angular identity
+\eqref{eq:at-id}, which controls rotation of the smaller
+block even when its condition number diverges.
+Theorem~\ref{thm:group-loss} treats simultaneous loss of an
+entire group above a gap. The differential version,
+Proposition~\ref{prop:group-differential}, also bears on
+the loss of \emph{smaller} values. In dimension four it
+excludes a positive probability of failure near reversal of
+the leading axis, away from total reversal, for almost every
+nearby spectrum (Theorem~\ref{thm:spike-tube}).
+When the three smaller values approach equality,
+Theorem~\ref{thm:inner-tilt} gives a two-sided restriction
+even near total reversal. The lower bound measures how long
+the largest axis can stay reversed while two weaker directions
+recover, and the upper bound treats the opposite order.
+Theorem~\ref{thm:tail-angle} controls the angle of the last pair
+without requiring simultaneous recovery in the other directions.
+Applied near total reversal, it confines every failed tilt to a
+shrinking belt of directions in the intermediate range of sizes
+(Theorem~\ref{thm:tail-belt}). The latter result applies in
+dimension four and, for nearly equal weak rotation frequencies,
+in all higher even dimensions.
+In dimension four, with $\beta_4/\beta_1$ in a compact subinterval of $(1,\infty)$,
+Theorem~\ref{thm:spike-shoot} goes beyond the volume estimate.
+For a weak spectral spread of order $s$, it excludes positive
+volume up to a logarithmic factor from the critical tilt.
+The proof varies the target to control the two return times
+separately and uses reflection in the first returning line
+to estimate the motion of the other directions during the delay.
+Theorem~\ref{thm:critical-end} removes this logarithmic loss.
+In the additional range a reflection identifies the first
+returning line, and varying just the tilt perpendicular to
+the weak rotation plane gives exactly one failure on each
+of the segments \eqref{eq:ce-line}. Together the estimates
+reduce the remaining amplitudes to \eqref{eq:ce-annulus}.
+Theorem~\ref{thm:nb-all} treats that whole interval for every
+fixed ratio $\beta_4/\beta_1>1$. Its proof uses a
+fractional-power comparison to prove strict convexity of
+a mixed logarithmic entry. The last angle then opens to
+first order, giving one exceptional tilt on each transverse
+line. Corollary~\ref{cor:nb-all} removes the tilt restriction
+under the same spread bound.
+Theorem~\ref{thm:fr} uses a different diagonal comparison to
+pass from four dimensions to every even dimension. A mixed
+tilt on a fastest weak plane advances its first pole strictly.
+Once the strong axis has returned, separate alignment tests
+on the remaining blocks suffice even at simultaneous returns.
+Measuring each initial skew entry in its own units also handles
+coalescing singular values without a restriction on their
+rate of approach.
+
+\paragraph{Multiple reversals.}
+For a positive multiple of a rotation, precisely the $-1$ eigenspace
+of that rotation is lost. The same count holds when one singular
+value differs sufficiently little from a common value of all the others
+(Theorem~\ref{thm:repeated-side}). In dimensions four and higher the
+polar eigenvalue $-1$ is in general neither necessary nor sufficient
+for failure (Theorem~\ref{thm:crossed}). Theorem~\ref{thm:weak-cone} gives
+a local criterion when the reversed block consists of minimum
+singular directions and its complement is learned. For even $q$,
+loss of exactly $q$ directions is possible to first order if and
+only if the angular perturbation on the block has nullity at
+least $q$. Corollary~\ref{cor:weak-volume}
+bounds the volume of such failures. A vanishing fraction in
+shrinking balls still allows thinner open sets accumulating
+at the center.
+
+\paragraph{Large dimension.}
+Sections~\ref{sec:volume}--\ref{sec:planar-limit} ask how much of
+target space is covered by sufficient tests as the dimension
+grows. These estimates concern the tests themselves; they do not
+measure the probability of failure.
+
+\input{three}
+\input{alignment}
+\guidegroup{Tests for an open set of failures}
+\input{pairwise}
+\input{angular-map}
+\input{response}
+\input{order}
+\input{target-response}
+\input{switching}
+\input{reflection}
+\input{multi-reflection}
+\input{two-plane}
+\guidegroup{Changes of the missing subspace}
+\input{transport}
+\input{ray-extension}
+\input{selection}
+\input{interactions}
+\input{fast-symmetry}
+\input{switch-delay}
+\input{switch-tail}
+\input{isolated-rays}
+\input{successive}
+\input{jet-transport}
+\guidegroup{Multiple exchanges and coupled blocks}
+\input{lower-insertion}
+\input{two-clocks}
+\input{anchor}
+\input{log-transfer}
+\input{intervening}
+\input{connected}
+\input{transport-loss}
+\input{first-exit}
+\input{singular}
+\input{reversed}
+\input{improper}
+\input{component-test}
+\input{dominant-axes}
+\input{finite-separation}
+\input{reversal-delay}
+\input{short-delay}
+\input{all-time-polar}
+\input{leading-groups}
+\input{large-spike}
+\input{inner-tilt}
+\input{tail-angle}
+\input{spike-shoot}
+\input{critical-tilt}
+\input{critical-component}
+\input{negative-barrier}
+\input{first-return}
+\guidegroup{Interactions between two returning planes}
+\input{crossed}
+\input{recovery}
+\input{last-offset}
+\input{offset-variation}
+\input{frame-selection}
+\input{second-order-return}
+\input{ritz}
+\input{late-exit}
+\input{power-planes}
+\input{pinning}
+\input{second-column}
+\input{measured-split}
+\input{delayed}
+\input{cluster}
+\input{target-shooting}
+\guidegroup{Volume and the limit of large dimension}
+\input{volume}
+\input{operators}
+\input{continuum}
+\input{gaussian-limit}
+\input{planar-limit}
+\guidegroup{Perturbations of a reversed subspace}
+\input{angular-transport}
+\input{radial-transport}
+\input{quadratic-opening}
+\input{fixed-spectrum}
+\input{recentered}
+\input{recovery-clock}
+\input{angular-clocks}
+\guidegroup{Several reversals in arbitrary dimension}
+\input{through-returns}
+\input{successive-tilts}
+\input{repeated-side}
+\input{weak-block}

@@ -1,0 +1,606 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\skw}{\operatorname{skew}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\title{Which singular directions survive at large dimension?\\[3pt]
+\large A signed spectral limit for training from zero}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\begin{abstract}
+We take dimension to infinity before training time for Gaussian targets
+of a linear neural ODE. We prove that the entire predictor has a weak
+limit. A single function of the target singular value determines this
+limit, the limiting training loss and the exact coefficient of
+logarithmic volume contraction. The proof uses a dimension-independent
+estimate for the inverse predictor, partial alignments, and an elementary
+calculation on words. Whether the loss vanishes remains open. We give
+bounds on the opposite order of limits and identify the additional
+obstruction to inferring exact recovery at finite dimension.
+\end{abstract}
+
+\section{The limit and the unresolved question}
+
+For $T_d$ a $d\times d$ real matrix of independent $N(0,1/d)$ entries,
+conditioned on positive determinant, train
+\begin{equation}\label{flow}
+ \dot P_{d,t}=\K_{P_{d,t}}(T_d-P_{d,t}),\qquad P_{d,0}=I,\qquad
+ \K_P(E)=\int_0^1(PP^*)^{1-s}E(P^*P)^s\,\dd s .
+\end{equation}
+This is the predictor equation for squared loss and a zero initial
+depth profile. We use \emph{normalized} norms:
+$\tau_d=d^{-1}\tr$, $\norm B_2^2=\tau_d(B^*B)$, and
+$\norm B_{\op}$ is the operator norm. A loss of two directions can
+vanish in this normalization.
+
+\paragraph{The operator at fixed time.}
+On the Hilbert space with orthonormal basis $e_w$ indexed by finite
+words in $1,2$, including the empty word $\varnothing$, put
+\[
+ S_i e_w=e_{iw},\qquad C=S_1+S_2^*,\qquad
+ \tau(B)=\ip{e_\varnothing}{B e_\varnothing},\qquad D=|C|=(C^*C)^{1/2}.
+\]
+Write $P_t$ for the flow \eqref{flow} with target $C$. We use the
+fixed-time result from \href{research-notes.pdf}{\emph{The operator limit
+for the volume ensemble}}: almost surely normalized traces of
+polynomials in $T_d,P_{d,t}$ and their adjoints converge at each
+fixed time to the corresponding traces for $C,P_t$. This includes
+continuous spectral functions on common compact spectral intervals.
+The targets are eventually bounded in operator norm; at each finite
+time the predictors are uniformly invertible. The functional $\tau$ is a trace
+on the generated algebra, and the law of $D$ is
+\[
+                \nu(\dd x)=\pi^{-1}\sqrt{4-x^2}\,
+                          \mathbf 1_{[0,2]}(x)\,\dd x .
+\]
+We use the trace Hilbert space with norm
+$\norm B_2^2=\tau(B^*B)$; weak convergence below is in this space.
+Bounded measurable functions of $D$ are defined by spectral calculus.
+
+\begin{theorem}[A loss profile for Gaussian targets]\label{profile}
+There is a measurable function $0\le\rho\le1$, unique up to $\nu$-null
+sets, such that as $t\to\infty$,
+\begin{align}
+  P_t&\rightharpoonup C\big(I-\rho(D)\big),\label{weak}\\
+  L:=\lim_t\tfrac12\norm{C-P_t}_2^2
+       &=\tfrac12\int x^2\rho(x)\,\nu(\dd x),\label{loss}\\
+  \lim_t\frac{-\tau(\log|P_t|)}{\log t}
+       &=\int\rho(x)\,\nu(\dd x)=:q .\label{log}
+\end{align}
+Convergence in \eqref{weak} is strong precisely when $\rho$ is an
+indicator function up to a $\nu$-null set. In fact
+\begin{equation}\label{variance}
+ \lim_t\norm{P_t-C(I-\rho(D))}_2^2
+     =\int x^2\rho(x)(1-\rho(x))\,\nu(\dd x).
+\end{equation}
+\end{theorem}
+
+Here $\rho(x)$ is the fraction assigned the negative sign near singular
+value $x$ in a limiting signed distribution. At finite dimension with
+simple spectrum the assignment is binary. A weak limit of such
+assignments need not be binary. In particular squaring the weak limit
+of the error would give $\rho^2$ in \eqref{loss}, which is unjustified.
+
+\section{Reconstruction independently of dimension}
+
+The first step is the following estimate in finite dimension. It
+strengthens the reconstruction bound of
+\href{inverse-predictor.pdf}{\emph{What the inverse predictor remembers}}
+by removing the dimension dependence in normalized units.
+
+\begin{theorem}[Uniform estimate]\label{uniform}
+In \eqref{flow} let $T$ be any real matrix with $\norm T_{\op}\le M$,
+$M\ge1$. Write $P=P_t$, $E=T-P$ and
+$R=E+t^{-1}P^{-*}$, where $P^{-*}=(P^{-1})^*$. Then
+\begin{equation}\label{budget}
+  \int_1^\infty \norm R_2^2\,\frac{\dd t}{t}
+  +\TV_{[1,\infty)}\!\left(\norm R_2^2\right)\le100M^2 .
+\end{equation}
+The same bound holds for the limiting operator flow with any common
+eventual bound $M$ on the finite targets. In either case
+$\norm{P_t-t^{-1}P_t^{-*}-T}_2\to0$.
+\end{theorem}
+
+\begin{proof}
+Use $u=\log t$ and primes for $u$-derivatives. All finite-dimensional
+pairings in this proof are normalized. Let $P=U\diag(p_i)V^*$,
+$Q=UV^*$, $a=\ip QT$, and write a tilde for matrices in the paired
+frames $U,V$. The singular equations
+$\dot p_i=p_i^2(\widetilde T_{ii}-p_i)$ give
+\[
+  (1+2Mt)^{-1}\le p_i\le M .
+\]
+At ties choose the basis diagonalizing the symmetric velocity in that
+block, as usual for one-sided singular derivatives. The reduced
+dissipation $D_E=\ip E{\K_P E}$ satisfies
+$\int_1^\infty D_E\,\dd t\le\tfrac12\norm{I-T}_2^2\le2M^2$.
+
+\paragraph{The apparent negative term.}
+Write $l_{ij}=\int_0^1p_i^{2(1-s)}p_j^{2s}\,\dd s$ and
+$b_{ij}=l_{ij}/(p_i p_j)\ge1$. Define
+$\mathcal B_P Z=P^{-*}(\K_P Z)^*P^{-*}$.
+In the paired frames it transposes and multiplies entrywise by $b$.
+In particular $\mathcal B_P(P^{-*})=P^{-*}$. Differentiating the
+inverse and then $R$ gives
+\[
+ (t^{-1}P^{-*})'=-\mathcal B_P R,\qquad
+ R'=-t\K_P E-\mathcal B_P R .
+\]
+With $S=\sym\widetilde R$, $W=\skw\widetilde R$ and
+$\norm Z_b^2=d^{-1}\sum b_{ij}|Z_{ij}|^2$, we obtain
+\begin{equation}\label{identity}
+ \tfrac12(\norm R_2^2)'=-tD_E-\ip PE-\norm S_b^2+\norm W_b^2 .
+\end{equation}
+Indeed $\K_P(P^{-*})=P$. The skew term has the wrong sign for
+dissipation, but its time integral is controlled separately.
+
+\paragraph{Polar alignment pays for the skew term.}
+Since $W=\skw\widetilde T$, the polar derivative gives
+\[
+ a'=\frac1d\sum_{i,j}\frac{2t l_{ij}}{p_i+p_j}|W_{ij}|^2
+      \ge \frac1{1+2M}\norm W_b^2,\qquad t\ge1 .
+\]
+To see the equality, differentiate $P=Q|P|$ and subtract the
+transpose in $Q^*\dot P$; the angular entries in the $V$ basis
+are $2l_{ij} W_{ij}/(p_i+p_j)$. The inequality follows from
+$2t p_i p_j/(p_i+p_j)\ge t\min_i p_i$. Thus
+$\int_0^\infty\norm W_b^2\,\dd u\le2M(1+2M)\le6M^2$.
+Also $|\ip PE|\le\sqrt{D_E}$ by Cauchy--Schwarz in the metric
+$\K_P$, since $\ip P{\K_P^{-1}P}=1$. Consequently
+\[
+ \int_0^\infty|\ip PE|\,\dd u
+ \le\left(\int_1^\infty D_E\,\dd t\right)^{1/2}
+      \left(\int_1^\infty t^{-2}\,\dd t\right)^{1/2}\le 2M .
+\]
+At $u=0$, $\norm R_2\le 1+4M\le5M$. Integrating \eqref{identity}
+bounds $\int(tD_E+\norm S_b^2)\,\dd u$ by $21M^2$.
+Hence the integral of $\norm R_2^2$ is at most $27M^2$ and the
+variation is at most $58M^2$, proving \eqref{budget} with room to spare.
+
+For the operator flow, pass first to any finite time partition and
+any finite integration interval using fixed-time trace convergence
+and the uniform bounds. Taking suprema yields \eqref{budget}. A
+nonnegative function with finite variation and finite integral on
+the logarithmic half-line tends to zero.
+\end{proof}
+
+\section{Selecting a signed distribution}
+
+Put $H_t=|P_t|$, $Q_t=P_tH_t^{-1}$ and
+$Z_t=H_t-t^{-1}H_t^{-1}$. These symbols apply in finite dimension
+as well. Theorem~\ref{uniform} gives
+\begin{equation}\label{selfadjoint}
+  \norm{C-Q_t Z_t}_2\to0,\qquad
+  \norm{D^2-Z_t^2}_2\to0 .
+\end{equation}
+The second assertion follows by taking products, since all factors
+are bounded uniformly in operator norm for $t\ge1$. Thus the law
+of $|Z_t|$ approaches $\nu$. To determine the signs we need one
+additional monotonicity property.
+
+\begin{lemma}[Convergence of signed laws]\label{signed}
+The spectral law of $Z_t$ under $\tau$ converges weakly to a unique
+probability measure $\mu$ on $[-2,2]$. It has the representation
+\begin{equation}\label{signed-law}
+  \int f\,\dd\mu=\int_0^2
+       \big[(1-\rho(x))f(x)+\rho(x)f(-x)\big]\,\nu(\dd x)
+\end{equation}
+for a measurable $0\le\rho\le1$ and every continuous $f$.
+\end{lemma}
+
+\begin{proof}
+Order the finite-dimensional singular values $p_i$ decreasingly.
+The partial alignments
+$m_k(t)=\sum_{i\le k}\widetilde T_{ii}(t)$, with the largest sum
+chosen at a tie, are nondecreasing. To recall why, when $p_i>p_j$
+the contribution of the pair to the derivative of
+$\widetilde T_{ii}$ is
+\[
+ \frac{l_{ij}}{2}
+ \left(\frac{(\widetilde T_{ji}+\widetilde T_{ij})^2}{p_i-p_j}
+       +\frac{(\widetilde T_{ji}-\widetilde T_{ij})^2}{p_i+p_j}\right).
+\]
+This follows by solving for the two frame velocities in the
+differentiated SVD. In the derivative of $\widetilde T_{jj}$ only
+the first term changes sign. Persistent ties have zero symmetric
+off-diagonal compression, and reordering at a crossing gives only
+upward jumps, by the singular derivative formula. See also the
+partial alignments lemma in \href{zero-init.pdf}{the longer note}.
+
+For each real $a$, compare the two functions
+\[
+  F_{d,t}(a)=\tau_d((Z_t-aI)_+),\qquad
+  G_{d,t}(a)=d^{-1}\max_{0\le k\le d}(m_k(t)-ka),\quad m_0=0 .
+\]
+The second is nondecreasing in $t$. The first is the same maximum
+with diagonal sums of $\widetilde T$ replaced by sums of the
+largest $k$ values of $p_i-1/(tp_i)$, in precisely the same order.
+Cauchy--Schwarz gives
+$|F_{d,t}(a)-G_{d,t}(a)|\le\norm{R_t}_2$.
+Thus for $1\le s\le t$, passing to the dimension limit at these
+two fixed times yields
+\begin{equation}\label{ramp}
+ F_t(a)\ge F_s(a)-\norm{R_s}_2-\norm{R_t}_2,\qquad
+ F_t(a)=\tau((Z_t-aI)_+).
+\end{equation}
+Here $R_s=C-Q_sZ_s$ in the limit. Taking first the lower limit in
+$t$ and then the upper limit in $s$ proves convergence of every
+$F_t(a)$. The laws have uniformly bounded support and the functions
+$(x-a)_+$ determine them, by piecewise linear approximation.
+This proves uniqueness. By \eqref{selfadjoint}, folding $\mu$ by
+$x\mapsto |x|$ gives $\nu$. The negative half, reflected onto
+$[0,2]$, is dominated by $\nu$; its density relative to $\nu$ is
+$\rho$. Since $\nu$ has no atom at zero this gives \eqref{signed-law}
+unambiguously.
+\end{proof}
+
+\paragraph{Loss and volume.}
+Write $y_+=\max(y,0)$ and $y_-=\max(-y,0)$. The exact inverse
+$p_t(y)=(y+\sqrt{y^2+4/t})/2$ satisfies
+\[
+ H_t=p_t(Z_t),\qquad 0\le p_t(y)-y_+\le t^{-1/2}.
+\]
+It follows from \eqref{selfadjoint} that
+$\norm{C-P_t}_2^2\to\int y_-^2\,\mu(\dd y)$ and
+$\norm{P_t}_2^2\to\int y_+^2\,\mu(\dd y)$.
+This gives \eqref{loss}. On the common bounded spectral interval,
+$-\log p_t(y)/\log t$ is uniformly bounded for $t\ge2$ and tends
+to $\mathbf 1_{\{y<0\}}$ uniformly away from zero. The laws of $Z_t$
+put asymptotically arbitrarily little mass near zero by
+Lemma~\ref{signed}. This proves \eqref{log}.
+
+\section{Weak convergence of the predictor itself}
+
+Spectral convergence alone does not determine the position of a
+matrix relative to its target. The two-shift representation supplies
+the additional piece: the only trace Hilbert space vectors commuting
+with $C^*C$ are functions of $C^*C$. We give the argument explicitly.
+
+\begin{lemma}[Commuting vectors]\label{commute}
+In the trace Hilbert space generated by $C,C^*$, if $D^2 B=B D^2$
+then $B=f(D)$ for some $f\in L^2(\nu)$.
+\end{lemma}
+\begin{proof}
+Identify a polynomial $B$ with $B e_\varnothing$. These vectors span
+the finite words by induction on word length, so the trace Hilbert
+space is the word space. Left multiplication by $D^2=C^*C$ is
+\[
+ I+S_2 S_1+(S_2 S_1)^*+S_2 S_2^* .
+\]
+It adds or deletes the prefix $21$ and multiplies the word by
+$1+\mathbf 1_{\{\text{starts with }2\}}$ in its diagonal term.
+Right multiplication adds or deletes the suffix $21$, with diagonal
+$1+\mathbf 1_{\{\text{ends with }1\}}$. Indeed, if $R_i$ appends $i$,
+right multiplication by $C$ is $R_1+R_2^*$: it agrees on the empty
+word and commutes with the two left generators $C,C^*$, as checked
+on words (the two empty-word corrections cancel). Right multiplication
+by $C^*$ is its adjoint.
+
+The span of the words $(21)^j$, $j\ge0$, is generated by polynomials
+in $D^2$ applied to the empty word, by the three-term recurrence.
+Every other word uniquely has the form $(21)^j w(21)^k$ with
+$w$ nonempty and having neither prefix nor suffix $21$. For each
+fixed core $w$, left and right multiplication act on the two indices
+separately by half-line tridiagonal matrices. Both have unit
+off-diagonals and diagonal $2$ except at index zero, where it is
+either $1$ or $2$.
+
+Neither matrix has an eigenvector in $\ell^2$. For eigenvalue
+$\lambda\in[0,4]$ the recurrence has oscillatory or affine
+(up to sign) solutions. Outside $[0,4]$ an $\ell^2$ solution must
+be proportional to $r^j$ with $|r|<1$ and
+$\lambda=2+r+r^{-1}$. The boundary equation would give
+$r^{-1}\in\{-1,0\}$, impossible. A commuting vector on the core
+would be a Hilbert--Schmidt matrix $K$ intertwining the two
+tridiagonal operators. Then $KK^*$ is compact and commutes with
+the first. If nonzero, a positive eigenvalue of $KK^*$ gives a
+finite-dimensional invariant space and hence an eigenvector of
+the first operator. This contradiction leaves only the closed span
+of the powers of $21$, precisely the functions of $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{profile}, completed]
+By \eqref{selfadjoint},
+\[
+  \norm{C^*P_t-(Z_t)_+^2}_2\to0 .
+\]
+Indeed $C^*P_t$ is close to $Z_t H_t$ and
+$H_t-(Z_t)_+$ tends to zero in operator norm. In particular
+$[D^2,C^*P_t]\to0$ in $\norm{\cdot}_2$ by the second
+part of \eqref{selfadjoint}. For any weak cluster point $P$ of
+$P_t$, Lemma~\ref{commute} gives $C^*P=f(D)$. For every continuous
+$g$ on the common spectral interval,
+\[
+ \tau(g(D)C^*P)
+  =\lim_{t\to\infty}\tau(g(|Z_t|)(Z_t)_+^2)
+  =\int g(x)x^2(1-\rho(x))\,\nu(\dd x).
+\]
+Here $g(D)-g(|Z_t|)\to0$ in $\norm{\cdot}_2$ by polynomial
+approximation in the squared variable. Thus
+$C^*P=D^2(I-\rho(D))$. Left multiplication by $C^*$ is injective:
+if $S_1^*v=-S_2v$, norm equality forces $v=S_1 S_1^*v$ and hence
+$v=-S_1 S_2v$, impossible for a nonzero word-space vector.
+This identifies every weak cluster point, proving \eqref{weak}.
+Subtract the squared norm of the weak limit from the limiting
+squared norm of $P_t$ to obtain \eqref{variance}.
+\end{proof}
+
+\section{Returning to finite matrices}
+
+Take training time to infinity first at each finite $d$. Almost surely
+the singular values $\beta_{d,i}$ of $T_d$ are positive and distinct.
+Write $J_d$ for the indices lost by the flow and $q_d=|J_d|$.
+The following comparison is one-sided: a finite network can still
+recover after a delay diverging with $d$.
+
+\begin{theorem}[Comparison of the two orders of limits]\label{compare}
+Almost surely, every subsequential weak limit of
+$d^{-1}\sum_{i\in J_d}\delta_{\beta_{d,i}}$ is of the form
+$\rho_{\rm f}\nu$, with $0\le\rho_{\rm f}\le1$. For every real $a$,
+\begin{equation}\label{tails}
+ \int w_a(x)\rho_{\rm f}(x)\,\nu(\dd x)
+ \le \int w_a(x)\rho(x)\,\nu(\dd x),\qquad
+ w_a(x)=(x-a)_+-(-x-a)_+ .
+\end{equation}
+In particular
+\begin{equation}\label{fraction}
+ \limsup_d\frac{q_d}d
+ \le\min\left\{
+   \sqrt{\frac4\pi\int x\rho(x)\,\nu(\dd x)},\
+   \left(\frac{24L}{\pi^2}\right)^{1/3}\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Domination by the full empirical law gives the density bound.
+For fixed $d$ the limiting signed law of $Z_t$ consists of the
+$\beta_{d,i}$ with precisely the lost ones negated. This follows
+directly from Theorem~\ref{uniform}: for fixed dimension
+$\norm{T_d-Q_t Z_t}_{\op}\to0$, so the absolute eigenvalues of
+$Z_t$ eventually match the distinct $\beta_{d,i}$ continuously.
+Their signs stabilize, and the formula for $p_t$ identifies the
+lost indices. In particular $G_{d,\infty}(a)=F_{d,\infty}(a)$
+in the notation of Lemma~\ref{signed}.
+
+For any fixed $s$,
+$F_{d,\infty}(a)\ge F_{d,s}(a)-\norm{R_s}_2$ by partial alignment.
+Take the subsequence limit in $d$, then $s\to\infty$.
+The resulting ramp inequality is
+\[
+  \int(x-a)_+\,\nu(\dd x)-\int w_a\rho_{\rm f}\,\dd\nu
+     \ge \int (y-a)_+\,\mu(\dd y).
+\]
+Using \eqref{signed-law} gives \eqref{tails}. It suffices to do this
+on a countable dense set of $a$ and integer $s$.
+Take $a=0$ for the first moment and integrate over $a\ge0$ for
+the second. Since $\rho_{\rm f}\nu$ has Lebesgue density at most
+$2/\pi$, mass $p$ has first and second moments at least
+$\pi p^2/4$ and $\pi^2p^3/12$, respectively: fill the interval
+$[0,\pi p/2]$ at maximum density. This proves \eqref{fraction}.
+\end{proof}
+
+\paragraph{A bound at any finite time.}
+Let $a(t)=\Re\tau(Q_t^*C)$ and put
+\[
+ B(t)=\tfrac12\left(\int x\,\nu(\dd x)-a(t)\right),\qquad
+ \int_0^{z(t)}x\,\nu(\dd x)=B(t) .
+\]
+Then for every $t\ge0$,
+\begin{equation}\label{certificate}
+  \max\{q,\limsup_d q_d/d\}\le\nu([0,z(t)]) .
+\end{equation}
+Indeed $a$ increases by polar alignment, and \eqref{selfadjoint}
+and \eqref{signed-law} give $B(t)\downarrow\int x\rho(x)\,\nu(\dd x)$.
+The same first moment bound holds for every $\rho_{\rm f}$ by
+\eqref{tails}. Among densities relative to $\nu$ taking values in
+$[0,1]$ with this moment budget, the largest mass is obtained by
+filling the lowest singular values first. This follows by integrating
+$(x-z(t))(\rho(x)-\mathbf 1_{[0,z(t)]}(x))\ge0$, and likewise
+for $\rho_{\rm f}$. Hence the bound improves monotonically with time.
+It tends to zero if and only if $L=0$.
+
+\paragraph{A numerical bound from an analytic estimate.}
+For completeness, one can bound the lost fraction strictly below
+$0.70$ in both orders of limits without computing a trajectory.
+Use the alignment gain in the longer note, in its slightly sharper
+form with $c_0=4\log 2-5/2$. We explain the operator version so that
+the constant uses $\norm C_{\op}\le2$, without needing sharp spectral
+edge convergence of the random matrices.
+
+Let $G=\skw(Q_t^*C)$, where the skew part
+now uses the adjoint, and put $b=\norm{P_t}_{\op}$,
+$l=\norm{P_t^{-1}}_{\op}^{-1}$, $v=\int_0^t b(s)\,\dd s$.
+Then for $K=2$,
+\[
+ \dot a\ge l\norm G_2^2,\quad
+ \norm{\dot G}_2\le K b\norm G_2,\qquad
+ \frac{\dd}{\dd v}(b/l)\le K(b/l+1).
+\]
+Indeed $Q_t^*\dot Q_t=\int_0^1 H_t^{1-s}G H_t^s\,\dd s$ by the
+polar derivative (multiply by $H_t$ on the two sides and add).
+On the trace Hilbert space the positive left and right multipliers
+commute, giving the first two bounds. For the third, at differentiability
+times $\dot b\le b^2(K-b)$ and $\dot l\ge l^2(-K-l)$.
+These follow by testing $\partial_t(P^*P)$ on unit vectors approaching
+the spectral endpoints: for $H$ self-adjoint, vectors whose Rayleigh
+quotients approach an extremum $z$ satisfy $\norm{(H-zI)v}\to0$.
+Apply this to $H_t$ and use the integral formula for $\dot P$.
+In detail, in the Rayleigh quotient of $P^*\dot P$, replacing
+$H_t$ by $z$ on these vectors gives
+$z^3\Re\ip{Q_t v}{Cv}-z^4$ after taking real parts, up to $o(1)$.
+Near-extremizers at $t+h$ with error $o(h)$ are also near-extremizers
+at $t$, giving the stated derivative bounds by comparison.
+In particular $v\to\infty$ by the reciprocal lower bound for $l$.
+
+Thus $b/l\le2\e^{Kv}-1$ and
+$\norm G_2\ge\e^{-Kv}\norm{G(0)}_2$. Since $\tau(C)=\tau(C^2)=0$
+and $\tau(C^*C)=1$, we have $a(0)=0$ and $\norm{G(0)}_2^2=1/2$.
+Integrating the gain yields
+\[
+ \lim_t a(t)\ge\frac{\norm{G(0)}_2^2}{K}
+   \int_0^1\frac{x^2}{2-x}\,\dd x=\frac{c_0}{4}.
+\]
+Consequently
+\[
+ \int x\rho(x)\,\nu(\dd x)\le \frac4{3\pi}-\frac{c_0}{8}
+ =:b_* .
+\]
+Solving $\int_0^{x_*}x\,\nu(\dd x)=b_*$ in \eqref{certificate} gives
+\[
+ x_*=\sqrt{4-(8-3\pi b_*)^{2/3}},\qquad
+ \max\{q,\limsup_d q_d/d\}\le\nu([0,x_*])<0.696 .
+\]
+This last numerical bound uses only the first moment and leaves
+considerable room for improvement.
+
+\paragraph{What remains.}
+The macroscopic question is now whether the negative part of the
+signed law vanishes. By \eqref{loss} and \eqref{log}, this is equivalent
+to $\rho=0$ almost everywhere. A proof would imply $q_d/d\to0$
+almost surely. Even $q_d=2$ for every $d$ would be compatible with
+that conclusion. To settle the original random-target conjecture,
+one must also control losses of rank invisible to a normalized trace.
+\section{A new test: energy in long words}
+
+The loss profile gives a concrete obstruction in the original word
+basis. Let $p_w(t)=\ip{e_w}{P_t e_\varnothing}$. For every integer
+$n\ge1$ put
+\[
+  A_n=\lim_{t\to\infty}\sum_{|w|>n}|p_w(t)|^2 .
+\]
+This limit exists by weak convergence and convergence of the total
+squared norm, since there are finitely many words of length at most $n$.
+
+\begin{proposition}[A lower bound on the tail under failure]\label{tail}
+If $L=0$, then $A_n=0$ for every $n\ge1$. If $L>0$, then either
+$\lim_n A_n>0$ or $A_n\ge c/n$ for some $c>0$ and all sufficiently
+large $n$. In particular, to prove $L=0$ it suffices to show
+\[
+ \liminf_{t\to\infty}\sum_w |w|\,|p_w(t)|^2<\infty .
+\]
+\end{proposition}
+\begin{proof}
+If $L=0$, $P_t e_\varnothing\to e_1$ in norm.
+Otherwise, writing $P_\infty=C(I-\rho(D))$ for the weak limit, we have
+\[
+ A_n=\int x^2\rho(x)(1-\rho(x))\,\nu(\dd x)
+      +\sum_{|w|>n}|\ip{e_w}{P_\infty e_\varnothing}|^2
+\]
+by \eqref{variance}. Unless $\rho$ is an indicator the first term
+is positive. If $\rho$ is an indicator, both values occur on sets
+of positive measure: $L>0$ excludes zero almost everywhere and
+the positive alignment bound excludes one almost everywhere.
+
+Put $h=1-\rho$. The vector $C h(D)e_\varnothing$ is supported
+on $1(21)^j$, $j\ge0$. Indeed $D^2$ acts on the powers of $21$
+by the recurrence in Lemma~\ref{commute}, while $C$ sends
+$e_{(21)^j}$ to $e_{1(21)^j}+e_{1(21)^{j-1}}$, omitting the second
+term for $j=0$. The coefficient of the highest word in each
+$C(D^2)^j e_\varnothing$ is one. Hence, with $k=\lfloor(n-1)/2\rfloor$,
+\begin{equation}\label{best}
+ A_n=\inf_{\deg p\le k}\int x^2|h(x)-p(x^2)|^2\,\nu(\dd x).
+\end{equation}
+Use $x=2\cos(\theta/2)$, $0<\theta<\pi$.
+Then $x^2\nu(\dd x)$ becomes $(2/\pi)\sin^2\theta\,\dd\theta$.
+Up to a fixed factor, \eqref{best} is the squared Fourier tail
+above order $k+1$ of the odd periodic extension of
+$f(\theta)=\sin\theta\,h(2\cos(\theta/2))$: multiplying polynomials
+in $\cos\theta$ by $\sin\theta$ spans precisely those sine modes.
+
+Here is a direct lower bound, even for an arbitrary measurable
+indicator. Choose an interior compact interval on which both values
+of $h$ in this parametrization occupy positive measure, and
+$\sin\theta\ge b>0$. For $m=k+1$, let $F_j$ be the Fej\'er kernel
+with multipliers $(1-|l|/j)_+$, using normalized circle measure.
+The polynomial $g=(2F_{2m}-F_m)*f$ preserves frequencies through $m$
+and has multipliers between zero and one. Its squared error is bounded
+above by the squared tail. Also $\norm g_\infty\le3$ and
+$\norm{g'}_\infty\le6m$ by Bernstein's inequality. Since $g\to f$
+in $L^2$, on the chosen interval $g$ takes a value below $b/4$
+and a value above $3b/4$ for every large $m$. In between it spends
+length at least $b/(12m)$ in $[b/4,3b/4]$, where its distance to
+$f$ is at least $b/4$. This proves the claimed lower bound.
+
+Finally $\sum_w |w|\,|p_w(t)|^2$ sums all the squared tails starting
+at length cutoff zero. Fatou's lemma and divergence of the harmonic
+series prove the sufficient condition.
+\end{proof}
+
+\subsection{Two correlated Gaussian targets}
+
+There is a way to test this obstruction without computing any word
+coefficients. In the word model with four letters, set
+\[
+ C'=S_3+S_4^*,\qquad C_r=rC+\sqrt{1-r^2}\,C',\qquad 0<r<1 .
+\]
+Train from the identity on $C$ and $C_r$. Write $P_t(C_r)$ for the
+second predictor, and measure
+\[
+ V(r)=\lim_{t\to\infty}\tfrac12\norm{P_t(C)-P_t(C_r)}_2^2 .
+\]
+At fixed $r,t$ this is the dimension limit of the corresponding
+experiment with two Gaussian targets having entrywise correlation
+$r$, before the time limit. Indeed, take independent Gaussian
+matrices $T,T'$ with entry variance $1/d$, and use
+$T,rT+\sqrt{1-r^2}\,T'$. The moment proof in the longer note applies
+with two colors: Gaussian pairings must join like colors, exactly as
+in the four-letter evaluation. The same operator bounds and polynomial
+approximation pass the two flows to the limit. Conditioning the first
+target on positive determinant preserves almost-sure fixed-time
+convergence since it at most doubles the deviation probabilities.
+There is no need to condition the second target for this experiment.
+
+\begin{corollary}[Sensitivity to a Gaussian perturbation]\label{corr}
+The limit $V(r)$ exists. If $L=0$, then $V(r)=1-r$.
+If $L>0$, then for some $c>0$ and all $r$ sufficiently close to one,
+\[
+             V(r)\ge c(1-r)\log\frac1{1-r}.
+\]
+In particular, a bounded ratio $V(r)/(1-r)$ along a sequence $r\uparrow1$
+would imply $L=0$.
+\end{corollary}
+\begin{proof}
+Rotate the first two letters respectively towards the third and fourth,
+with cosine $r$, and apply that rotation to every position of a word.
+The induced unitary fixes the empty word, conjugates $C$ to $C_r$,
+and therefore conjugates the first flow to the second. The projection
+of a rotated word $w$ in the first two letters back onto their word
+space is exactly $r^{|w|}e_w$. Consequently
+\[
+ \tfrac12\norm{P_t(C)-P_t(C_r)}_2^2
+   =\sum_w(1-r^{|w|})|p_w(t)|^2
+   =(1-r)\sum_{n\ge0}r^n\sum_{|w|>n}|p_w(t)|^2 .
+\]
+Pass to the limit by domination, with $A_0$ defined as for $A_n$.
+The answer is $(1-r)\sum_{n\ge0}r^n A_n$. On success $A_0=1$
+and $A_n=0$ for $n\ge1$. Otherwise Proposition~\ref{tail} and
+$\sum_{n\ge1}r^n/n=-\log(1-r)$ prove the lower bound.
+\end{proof}
+
+This suggests studying perturbations of the target spread over all
+entries. The unresolved estimate is a bound on the late-time response
+as $r$ approaches one, after taking dimension to infinity. A bound for
+each fixed training time with a constant growing in time would not
+suffice. Even a successful argument here would address normalized loss,
+leaving the question of an isolated lost pair at finite dimension.
+\end{document}

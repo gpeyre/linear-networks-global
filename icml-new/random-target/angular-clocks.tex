@@ -1,0 +1,475 @@
+\section{Different clocks for different angular entries}
+\label{sec:entry-clocks}
+
+When $\delta^2\log R$ is of order one, even a small difference
+between angular growth rates changes the answer. We give first
+the result at total reversal, where the coordinates are explicit.
+Then we treat a reversed subspace in the presence of learned
+directions. The latter requires tracking the subspace selected
+before the first recovery.
+
+\begin{theorem}[All time scales at total reversal]
+\label{thm:all-clocks}
+Let $d$ be even, $U^*=-\exp\Gamma$, and express $\Gamma$ in
+the singular axes of the positive factor of the target. Suppose
+$\beta_i\to a>0$ for every $i$ and $R\to\infty$ at any rate.
+If
+\begin{equation}\label{eq:all-clocks}
+    R^{\alpha_{ij}}\Gamma_{ij}\longrightarrow J_{ij},
+    \qquad
+    \alpha_{ij}=\frac{\sinh(\log(\beta_i/\beta_j))}
+                         {\log(\beta_i/\beta_j)}
+\end{equation}
+with quotient one at equality, then \eqref{eq:return-staircase}
+holds with $K=-J/(1+a)$, in time normalized by $\beta_d^2$.
+Eventually $q(T)\le\dim\ker J$. In particular invertible $J$
+implies learning. No simplicity or spacing of the spectrum is
+required.
+\end{theorem}
+
+The distinction between initial direction and effective direction
+is already visible with four coordinates. Let the original positive
+factor be $a(I+\delta B)$ with $B=\diag(-1,-2/3,-1/3,0)$ and
+$\delta^2\log R\to l>0$. If $R\Gamma\to H$, the effective matrix is
+\begin{equation}\label{eq:critical-filter}
+ J=\mathcal E_l H,\qquad
+ (\mathcal E_l H)_{ij}
+       =\exp\!\big(l(B_{ii}-B_{jj})^2/6\big)H_{ij},
+\end{equation}
+by Taylor expansion of $\sinh(x)/x$. Take the skew matrix $H$
+with upper entries $H_{12}=H_{34}=H_{13}=H_{24}=1$ and the
+others zero. It has rank two, whereas
+$\operatorname{Pf}(\mathcal E_l H)=\e^{l/27}-\e^{4l/27}\ne0$.
+Thus this \emph{singular} direction succeeds. Conversely,
+there are actual failures with $R\Gamma\to\mathcal E_l^{-1}H$,
+an \emph{invertible} direction, as proved below.
+
+\begin{corollary}[All loss strata in the rescaled coordinates]
+\label{cor:all-clock-cone}
+Fix a sequence of spectra and time scales as in
+Theorem~\ref{thm:all-clocks}. For each even $2\le q\le d$,
+the finite limits in \eqref{eq:all-clocks} along starts losing
+exactly $q$ directions are the skew matrices of nullity at
+least $q$. In particular, a single absolutely continuous draw
+of the rescaled entries, used for the entire sequence, gives
+eventual learning almost surely.
+\end{corollary}
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm:all-clocks}.
+For the converse apply the proof of
+Corollary~\ref{cor:recentered-cone} in the rescaled entries.
+Indeed \eqref{eq:all-clocks} is an invertible linear change
+of coordinates, and the proof below gives \eqref{eq:return-germ}
+uniformly on compact sets of these entries. The same argument
+applies to the coordinates \eqref{eq:clocks-test} of
+Theorem~\ref{thm:proper-clocks} below, with $2\le q\le m$.
+The probability statement follows since the singular skew
+matrices in even size have measure zero. Taking the effective
+limit $H$ in the preceding example proves the claim about
+failures approaching an invertible unscaled direction.
+\end{proof}
+
+\subsection{The spectrum selected by a proper reversed subspace}
+
+Use the normalization and complementary gap of
+Theorem~\ref{thm:return-subcritical}. For $m<d$ suppose
+\begin{equation}\label{eq:clocks-selection}
+ D=I+\delta B_\delta,\qquad B_\delta\to B,\qquad
+ \lambda_m(B)<\lambda_{m+1}(B),\qquad
+ \Pi_-|_W:W\longrightarrow W_-\ \text{invertible},
+\end{equation}
+where eigenvalues are increasing, $W_-$ is the bottom $m$-space
+of $B$, and $\Pi_-$ its orthogonal projector. The projection
+condition holds almost surely for random relative axes: its
+determinant in frames is analytic and nonzero for aligned spaces.
+There is no gap requirement inside either group.
+
+Starting with the complementary and reversed bases in that order,
+let $F_*(v)$ be the horizontal orthogonal frame solving
+\begin{equation}\label{eq:clocks-frame}
+ \partial_v F_*=\tfrac12 F_* J\big((F_*^* B F_*)_{ca}\big).
+\end{equation}
+Here $J(\cdot)$ is the off-diagonal skew embedding in
+Section~\ref{sec:tube}. Its last columns converge to a frame
+$F_{-,\infty}$ of $W_-$; write $B_-=F_{-,\infty}^* B F_{-,\infty}$.
+For $m=d$ take $B_-=B$ with no selection condition.
+
+\begin{theorem}[Angular transfer with learned directions]
+\label{thm:proper-clocks}
+Under \eqref{eq:clocks-selection}, set $E=\Gamma-\mathcal Z$.
+There are a positive definite matrix $C_{\rm sel}$ on $W$ and an invertible
+linear map $\mathcal L$ on its skew matrices, determined on the
+whole-cluster trajectory and independent of $R,E$, such that
+\begin{equation}\label{eq:clocks-data}
+ C_{\rm sel}=I+\delta(B_-+o(1)),\qquad
+ \mathcal L=c_a^0 I+o(1).
+\end{equation}
+The eigenvalues of $C_{\rm sel}$ are the bottom $m$ eigenvalues of
+the normalized target. Whenever $R\to\infty$ and
+\begin{equation}\label{eq:clocks-test}
+             R^{\mathcal A_{C_{\rm sel}}}\mathcal L E\to J ,
+\end{equation}
+the recovery law of Theorem~\ref{thm:return-clock} holds with
+$K=-J$. The power means the exponential of $\log R$ times the
+operator in \eqref{eq:return-rate}.
+
+In particular, at $\delta^2\log R\to l<\infty$ and $RE\to H$,
+the explicit answer is
+\begin{equation}\label{eq:clocks-critical}
+       K=-c_a^0\exp\!\big((l/6)\operatorname{ad}_{B_-}^2\big)H,
+       \qquad \operatorname{ad}_{B_-} Z=B_-Z-ZB_- .
+\end{equation}
+All statements also hold for $m=d$, with $C_{\rm sel}=D$ and
+$\mathcal L$ diagonal on the skew entries in target eigenbases.
+\end{theorem}
+
+Thus at a finite critical scale a random direction with a density
+still succeeds almost surely along the sequence: the filter in
+\eqref{eq:clocks-critical} is invertible as a linear map on skew
+matrices, although it need not preserve matrix rank. For unbounded
+$\delta^2\log R$ one must keep the actual response in
+\eqref{eq:clocks-test}; replacing it by a limit before magnifying
+the entries would generally lose information.
+
+\subsection{Selection and the linear response}
+
+We prove both theorems together. Work at a sufficiently late fixed
+entry in the midpoint coordinates of \eqref{eq:pair}, with initial
+bases chosen smoothly and equal to the specified ones at the scalar
+base. Use the horizontal frame thereafter. Superscript $0$ denotes
+the trajectory with $\Gamma=\mathcal Z$. On it $\zeta^0=0$ at
+every later entry. Define
+\begin{equation}\label{eq:clocks-limits}
+ C_{\rm sel}=\lim_{t\to\infty} C_0^0(t),\qquad
+ \mathcal L=-\lim_{t\to\infty} t^{-\mathcal A_{C_{\rm sel}}}
+                   \partial_\Gamma\zeta^0(t),
+\end{equation}
+where the derivative varies $\Gamma$ through the graph point
+with the other initial parameters fixed. In particular this is
+the derivative in the transverse angle, not a derivative along
+the graph.
+
+\begin{lemma}[Selection of the slow space]\label{lem:clocks-lock}
+The first limit in \eqref{eq:clocks-limits} exists and has the
+claimed spectrum and expansion. For $m<d$ on the reference path,
+once $u\ge v_0/\delta$ for a fixed sufficiently large $v_0$,
+\begin{equation}\label{eq:clocks-lock}
+        |b|+|w|+|a_{\rm sk}|\le C\delta\,\e^{-c\delta u},
+       \qquad |C_0-C_{\rm sel}|\le C\delta\,\e^{-c\delta u}.
+\end{equation}
+The first estimate continues to hold, with a shifted origin
+and the entry size as prefactor, for nearby paths starting
+in the selected region as long as they remain in the entry box.
+\end{lemma}
+\begin{proof}
+In the notation of Lemma~\ref{lem:pair}, write $v_f$ for the
+frame velocity denoted there by $v$. The cross equations give
+\[
+ v_f=b/2+O(\rho(|b|+|w|)),\quad
+ b'=G_{cc}v_f-v_fG_{aa},\quad
+ |G_{aa}'|+|G_{cc}'|\le C|b||v_f|,
+\]
+for box radius $\rho$ and $1/\log t\le\rho$. The error coefficient
+in the first formula tends to zero as the block deviations,
+$\delta,1/\log t$ tend to zero.
+On the reference path the odd variables decay exponentially in
+$u$ by Lemma~\ref{lem:decays}. Also
+$\int_0^\infty |w|\,\dd u=o(1)$ as $\delta\to0$:
+at scalar target $w=0$, so use dominated convergence. The retained
+deviation tends to zero for $\delta\to0$, $u\to\infty$, by the
+stable retained equation. The same holds for the small symmetric
+deviation, by \eqref{eq:return-symmetric} and the tail bound
+$\lim_{t_0\to\infty}\limsup_{\delta\to0}
+\int_{u(t_0)}^\infty A^2\,\dd u=0$ from the entry loss estimate.
+Consequently on every bounded interval of $v=\delta u$ the
+frame tends uniformly to \eqref{eq:clocks-frame}. Indeed the
+integrated error tends to zero there since $|b|\le C\delta$;
+apply Gronwall in $v$.
+
+The first columns of $F_*(v)$ span $\exp(v B/2)W^\perp$,
+as follows by projecting their derivatives normally to this
+space. In the top and bottom splitting, the initial leading
+space is a graph over the top space by \eqref{eq:clocks-selection}.
+Its graph matrix decays exponentially by the spectral gap.
+Hence the horizontal speed is integrable and the frame converges.
+
+Choose $v_0$ far enough along this limiting motion. At $u=v_0/\delta$
+the two compressed blocks $G_{aa},G_{cc}$ have ordered separation
+at least $c_0\delta$ and $|b|/\delta$ is as small as desired.
+While half this separation holds, the displayed equation for
+$b$ gives
+\[
+ (|b|)'\le -c\delta|b|+C\rho\delta |w|,
+ \qquad
+ (|w|)'\le -c|w|+C\rho |b| .
+\]
+Here and below $\rho$ is chosen small compared with the limiting
+gap. A weighted sum $|b|+c_1\delta|w|$ contracts at rate
+$c_2\delta$, and forward integration of the second inequality
+bounds $|w|$ with the same exponential and prefactor
+$C(|b_{\rm in}|+|w_{\rm in}|)$. Use \eqref{eq:pz} for
+$a_{\rm sk}$. The change of either diagonal block is at most
+$C(|b_{\rm in}|+|w_{\rm in}|)^2/\delta$, so the separation
+persists. These estimates apply also at later entries.
+The remaining frame length is at most
+$C(|b_{\rm in}|+|w_{\rm in}|)/\delta$. Taking $v_0$ large
+after passing to the limit at fixed $v_0$ proves convergence of
+the terminal frames to the stated ones. Their cross block vanishes
+and the compressed blocks stay ordered, proving the claims.
+\end{proof}
+
+\begin{lemma}[Renormalized derivative]\label{lem:clocks-response}
+The second limit in \eqref{eq:clocks-limits} exists and satisfies
+\eqref{eq:clocks-data}. With $t_*=\delta^{-3/2}$ and
+$\mathcal A_*=\mathcal A_{C_{\rm sel}}$, for some $\nu>0$,
+\begin{equation}\label{eq:clocks-tail}
+ |P^0(t)|+\|t^{-\mathcal A_*}\partial_\Gamma\zeta^0(t)
+                  +\mathcal L\|
+       \le C(t_*/t)^\nu,\qquad t\ge t_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate the exact subtracted equation in
+Lemma~\ref{lem:relative-block}. Its right side is identically
+zero at $\zeta=0$ for every other state, so the variation
+$Z=\partial_\Gamma\zeta^0$ solves a closed equation. By
+\eqref{eq:return-rate-bound},
+\[
+      Z'=(h\mathcal A_*+N)Z,\qquad
+ \|N\|\le C\big[h(t^{-1}+|P^0|+
+       \|\mathcal A_{C_0^0}-\mathcal A_*\|)+(A^0)^2\big].
+\]
+Conjugation by $t^{\mathcal A_*}$ costs at most $t^{C\delta^2}$.
+Up to $t_*$ this is $1+o(1)$, and the difference of the two
+operators is $O(\delta^2)$. The integral of the remaining terms
+from a late fixed $t_0$ is small in the successive limits
+$\delta\to0$, $t_0\to\infty$ by \eqref{eq:return-symmetric}
+and the entry loss bound.
+
+Beyond $t_*$, \eqref{eq:clocks-lock} is smaller than every
+fixed power of $1/t$ uniformly for small $\delta$, since
+$u\asymp t/\log t$. For $m=d$ these errors are zero.
+Integrating \eqref{eq:return-symmetric} with $\zeta^0=0$ gives
+$|P^0(t)|\le C(|P^0(t_*)|+t_*^{-1/2})(t_*/t)^{2\nu}$
+for a sufficiently small fixed $\nu>0$. In particular the
+conjugated remainder has integrable norm with tail bounded by
+$C(t_*/t)^\nu$, and total integral after $t_*$ tending to zero.
+Variation of constants proves existence and \eqref{eq:clocks-tail}.
+At fixed $t_0$ the renormalized derivative tends to
+$-\sigma(t_0)\exp(\int_0^{t_0}\sigma)I$ by the scalar calculation
+in \eqref{eq:relative-entry}. Let $t_0\to\infty$ to obtain
+$\mathcal L\to c_a^0 I$. At total reversal, conjugation by
+diagonal signs in any eigenbasis fixes the reference trajectory.
+The derivative therefore acts separately on each skew entry.
+\end{proof}
+
+\subsection{Passing from the derivative to the trajectory}
+
+When $R$ is extremely large, an $o(1)$ relative error in the
+unscaled initial direction need not stay small after applying
+$R^{\mathcal A_*}$. We first linearize only to a short power of
+$R$. This leaves a power saving for the remaining amplification.
+
+\begin{lemma}[Polynomial bounds after selection]\label{lem:clocks-der}
+Suppose $\delta^2\log R\ge c_0>0$ and $|E|\le C/R$.
+There is a fixed $\mu\in(0,1)$ such that at $t_b=R^\mu$,
+in the horizontal frames of the respective trajectories,
+\begin{align}
+ \zeta(t_b)&=\partial_\Gamma\zeta^0(t_b)E+O(R^{-3/2}),
+      \label{eq:clocks-taylor}\\
+ |C_0(t_b)-C_0^0(t_b)|+|P(t_b)-P^0(t_b)|
+       &\le C R^{-1/2},\qquad A(t_b)\le C R^{-1/2}.
+ \label{eq:clocks-entry}
+\end{align}
+\end{lemma}
+\begin{proof}
+Up to $t_*=\delta^{-3/2}$ the first two derivatives of the
+entry flow in $\Gamma$ are bounded by $\exp(Ct_*)=R^{o(1)}$:
+in physical time the chart equations have bounded derivatives
+through order two, and entry is at a fixed time. These estimates
+hold along the segment of initial angles by continuation about
+the reference trajectory. At $t_*$ the reference lies strictly
+in the selected region with exponentially small mixed terms
+by Lemma~\ref{lem:clocks-lock}.
+
+We detail why subsequent derivative growth is at most polynomial.
+Use $G$ instead of $F$ in the state since all frame equations
+for the blocks involve $F$ only through $G$. The entry graph
+likewise depends on $G$ in these coordinates, by rotating the
+midpoint frame to the identity. Write
+\[
+        x=(b,w),\qquad y=(G_{aa},G_{cc},Y),\qquad p=B_{\rm ret}-I ,
+\]
+where $B_{\rm ret}$ denotes the full retained predictor block.
+Let $Y_1,P_1$ be norms of first variations of $y,p$, and use
+$X_1=|\partial b|+c_1\delta|\partial w|$ as in
+Lemma~\ref{lem:clocks-lock}.
+On the segment up to a first exit from the small box,
+Lemma~\ref{lem:clocks-lock} gives
+$|x|\le\chi(t)=C t^{-4}$ for $t\ge t_*$. Indeed the reference
+entry error there is smaller than every inverse power of $t_*$,
+the perturbation is $R^{-1+o(1)}$, and subsequent decay is
+exponential in $\delta(u-u_*)$. We have
+\begin{align*}
+ X_1'&\le C\chi(Y_1+P_1),\\
+ P_1'&\le L(-cP_1+C(X_1+Y_1)),\\
+ Y_1'&\le C h(X_1+Y_1+P_1).
+\end{align*}
+For the first line, with the other variables held fixed, the
+linearized $b,w$ inequalities in the proof of
+Lemma~\ref{lem:clocks-lock} hold for variations with additional
+$O(\chi/\delta)X_1$ terms. This follows by linearizing at $x=0$
+and using bounded second derivatives. The weighted damping
+$c\delta X_1$ absorbs these errors. The forcing from $y,p$
+is $O(\chi)$ times their variations since $x'=0$ at $x=0$.
+For the other two lines, the diagonal frame terms, the changes
+of $G_{aa},G_{cc}$ per unit $u$, and the corrections to the two
+diagonal target blocks are all quadratic in $x$. Their variation
+in $x$ costs $C(\chi/\delta)X_1\le Ch X_1$ since $t\ge t_*$.
+The retained equation is strictly stable after division by $L$,
+and the intrinsic term in the $Y$ equation has prefactor $h$.
+
+Integrate the retained inequality with its fast kernel, and
+the other two directly. For the running supremum $M_1$ of
+$X_1+Y_1+P_1$ the resulting bound is
+\[
+ M_1(u)\le C M_1(u_*)+C\int_{u_*}^u h M_1(v)\,\dd v .
+\]
+Since $h\,\dd u=\dd t/t$, the bound is polynomial in $t$.
+Converting to unweighted norms costs at most $C/\delta\le Ct$.
+Second variations
+obey the same linear inequalities with additional forcing
+bounded by $CL t^2 M_1^2$ in each row. Its integral is polynomial
+since $L\,\dd u=\dd t$. For $m=d$ only the $Y$ equation is
+needed. Thus the first two derivatives are bounded by
+$R^{o(1)}t^C$, also for $\zeta$ by the uniform graph bounds.
+Choosing $\mu$ with $C\mu<1/4$ keeps the segment strictly
+inside the box through $t_b$ by the first derivative estimate.
+Taylor's formula gives \eqref{eq:clocks-taylor} and
+\eqref{eq:clocks-entry}, using the reference decay.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:proper-clocks} and
+\ref{thm:all-clocks}]
+The frame and derivative lemmas prove \eqref{eq:clocks-data}.
+The power series in \eqref{eq:return-rate} gives
+\[
+ \mathcal A_*=I+\tfrac{\delta^2}6\operatorname{ad}_{B_-}^2
+                   +o(\delta^2),
+\]
+so \eqref{eq:clocks-critical} follows from the transfer statement.
+For $m=d$, the diagonal action of $\mathcal L$ commutes with
+$R^{\mathcal A_*}$; hence \eqref{eq:all-clocks} gives
+\eqref{eq:clocks-test} with limit $c_a^0J$.
+
+It remains to justify the transfer for any sequence in
+\eqref{eq:clocks-test}. Along subsequences with
+$\delta^2\log R\to0$, we have $RE\to J/c_a^0$ and can invoke
+Theorem~\ref{thm:return-subcritical}. Otherwise pass to a
+subsequence with $\delta^2\log R\ge c_0>0$.
+Since $\mathcal A_*\succeq I$ and $\mathcal L$ is uniformly
+invertible, $|E|=O(1/R)$. At the intermediate time of
+Lemma~\ref{lem:clocks-der}, put
+\[
+          V(t)=(R/t)^{\mathcal A_*}\zeta(t).
+\]
+Then $V(t_b)\to-J$. In fact the two errors from
+\eqref{eq:clocks-tail} and \eqref{eq:clocks-taylor}
+are bounded after rescaling by
+$C R^{C\delta^2}((t_*/t_b)^\nu+R^{-1/2})=o(1)$.
+
+For $t_b\le t\le Rs$ with $s>0$ small and fixed, bootstrap
+$|V|\le C_1$ with $C_1>2(1+|J|)$. Thus $|\zeta|\le C_1 t/R$.
+By \eqref{eq:clocks-entry} and the persistence estimate in
+Lemma~\ref{lem:clocks-lock}, throughout the box
+\[
+ \int_{u_b}^{u} A^2\,\dd v\le C R^{-1}/\delta,\qquad
+ \sup |C_0-C_{\rm sel}|\le C R^{-1/2}.
+\]
+Here $\delta^{-1}=O(\sqrt{\log R})$ and the reference compression
+error at $t_b$ is smaller than any power of $R^{-1}$.
+Equations~\eqref{eq:return-symmetric} and \eqref{eq:clocks-tail}
+then yield, for some fixed $\nu_1>0$,
+\[
+       |P(t)|\le C R^{-\nu_1}+C C_1^2(t/R)^2 .
+\]
+The retained block remains close to identity by its stable
+equation. In \eqref{eq:return-rate-bound} replace
+$\mathcal A_{C_0}$ by $\mathcal A_*$ with error $O(R^{-1/2})$.
+In the equation for $V$ the right-hand error is multiplied by
+at most $(R/t)^{C\delta^2}$ relative to $|V|$.
+The integrated terms involving negative powers of $R$, including
+the integral of $A^2$, remain $o(1)$ even after multiplication
+by $R^{C\delta^2}\log R$. For the nonlinear terms use
+\[
+       \int_{t_b}^{Rs}(R/t)^{C\delta^2}(t/R)\,\frac{\dd t}{t}
+          \le\frac{s^{1-C\delta^2}}{1-C\delta^2}.
+\]
+Hence $\limsup |V(Rs)+J|\le C_{C_1}s$, with the same bound
+for the variation from $t_b$ up to $Rs$. This closes the
+bootstrap for small $s$ and keeps all variables inside the box.
+Since $s^{\mathcal A_*}\to sI$ for fixed $s$, we obtain
+$Y(Rs)=-I-sJ+O(s^2)+o(1)$ in the sense of
+\eqref{eq:return-germ}. The small frames see a target tending
+to identity and the retained block is aligned. Apply
+Theorem~\ref{thm:return-clock}.
+\end{proof}
+
+\subsection{Conditional probability in arbitrarily thin shells}
+
+The different expansion rates matter even for the choice of a
+neighborhood in which to measure volume. For example, an ordinary
+ball at a very small radius can map almost entirely into a thin
+neighborhood of the fastest rotation plane. The following
+statement uses shells adapted to the measured rates.
+
+\begin{corollary}[Uniformity in the shell thickness]
+\label{cor:clock-shell}
+Under the assumptions of Theorem~\ref{thm:proper-clocks},
+including total reversal, let $E$ have a density continuous
+and positive at zero, fixed in the skew coordinates. For small
+$E\ne0$, define $r(E)>1$ by
+\[
+          \|r(E)^{\mathcal A_*}\mathcal L E\|_F=1 .
+\]
+For any $R_0\to\infty$ as $\delta\to0$, the conditional
+probability of failure given $r(E)\in I$ tends to zero
+uniformly over intervals $I\subset [R_0,\infty)$ of positive
+length. The same holds for any family of densities bounded
+above and below by fixed positive constants near zero.
+At total reversal one can use the explicit coordinates
+$\mathcal L=I$ in this statement.
+\end{corollary}
+\begin{proof}
+Use $E=\mathcal L^{-1}r^{-\mathcal A_*}J$ with $|J|_F=1$.
+The radius is unique because all rates are positive. With
+respect to $\dd r$ and sphere area the volume factor is
+\[
+ |\det\mathcal L|^{-1}r^{-1-\tr\mathcal A_*}
+                  \ip{J}{\mathcal A_*J}.
+\]
+Indeed factor out the linear map from all columns of the
+differential; only the normal component of the radial derivative
+contributes. The last factor lies between one and $1+C\delta^2$.
+Thus, conditionally on any such interval, the angular density
+is bounded uniformly relative to sphere area.
+
+For each fixed $h>0$ all directions with $s_1(J)\ge h$ succeed
+for all $r\ge R_0$ eventually. Otherwise pass to a subsequence
+of failures with converging $J$ and apply
+Theorem~\ref{thm:proper-clocks}, or Theorem~\ref{thm:all-clocks}
+for the explicit coordinates. The sphere area of $s_1(J)<h$
+tends to zero with $h$, proving the assertion.
+\end{proof}
+
+\paragraph{What remains at fixed spread.}
+The conclusion is uniform over delays as the spectrum becomes
+scalar. It gives no zero-measure conclusion at a \emph{fixed}
+nonscalar spectrum. In the new coordinates the outstanding case
+is a sequence tending to a singular $J$. The return law accounts
+for the nonzero frequencies, but on its time scale a zero
+frequency represents both a permanent loss and a much later
+return. To iterate on the kernel one needs to control the
+dependence of the next angular displacement on the original
+target through the preceding returns. The alignment budget
+controls values through these passages, not their derivatives.

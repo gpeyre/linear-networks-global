@@ -1,0 +1,155 @@
+\subsection{Counting constraints with several learned coordinates}
+\label{sec:several-axes}
+
+For a single added coordinate the span in
+\eqref{eq:strong-rank} is a statement about coefficients.
+Several independent coordinates turn this span into a bound
+on the dimension of the loss set. We include prescribed values
+where the coefficient test itself may lose rank.
+
+\begin{theorem}[One additional constraint per coordinate]
+\label{thm:several-axes}
+Let the old split have $k$ equations and joint differential
+rank $\ell$ in rotation and spectrum. Append $h$ coordinates
+starting at one, with arbitrary distinct target values above
+the largest lost value and different from the old spectrum.
+Put $m=\min(h,k-\ell)$ and let $n$ be the enlarged joint
+dimension. At this start the count of Section~\ref{sec:jets}
+satisfies
+\begin{equation}\label{eq:several-count}
+                   H_{\mathcal E}(N)=O((N+1)^{n-\ell-m}).
+\end{equation}
+In particular for a lost pair $I=\{i,j\}$, $i<j$, one has
+$k=i+j-2$. If $h\ge k-\ell$ and either $i\le2$, $j\le4$
+or $\mathsf E(1,j)$ of \eqref{eq:transport-spectrum} holds,
+almost every target in a full neighborhood is learned.
+\end{theorem}
+
+For example, if the old block loses $\{1,j\}$, appending
+$j-1$ positive coordinates above the larger lost value always
+suffices, irrespective of the spectral spread or of the old
+rotation rank. All entries of the resulting target may vary
+in the neighborhood. The original block diagonal target
+still fails.
+
+\begin{proof}
+\textit{Reducing to independent quadratic terms.}
+The number of equations is unchanged by the insertions.
+Use a common late entry and fixed frames. If some new axes
+are left unmixed, the defining graph on this subspace is
+the old graph with those axes omitted. Indeed their scalar
+trajectories stay in the stable box independently, and
+uniqueness of the graph identifies its unstable entries.
+Thus the old differential and the quadratic coefficient from
+mixing just one new axis are independent of all other new
+target values. This uses the unstable-entry equations
+themselves, before any parameter-dependent row operations.
+
+Keep $\ell$ old input coordinates $x$ giving independent
+columns and $m$ new axes. For axis $i$ let $t_i$ be the change
+of its scalar target and mix it with the old block in a
+fixed direction $v_i$ with amplitude $y_i$, as in
+\eqref{eq:strong-rotations}. Use simultaneous frame exponentials
+with these columns, keeping the old perturbation in the
+middle block. The input coordinates are independent. Reflection
+of each new axis makes every equation even in its own $y_i$.
+No equation changes with $t$ alone. The linear part in
+$(x,y_1^2,\ldots,y_m^2)$ therefore has the form
+\[
+             Lx+\sum_{i=1}^m b_i(t_i)y_i^2 .
+\]
+Modulo $\operatorname{ran}L$, choose the directions $v_i$
+so the indicated columns are generically independent.
+Indeed select one nearby regular scalar value per axis by
+Theorem~\ref{thm:strong-rank}. At each such value the
+rank-one inputs span the quotient, so choose the directions
+successively. Project onto $\ell+m$ output rows by constant
+linear combinations, with the first $\ell$ coordinates of
+$Lx$ equal to $x$ and its last $m$ zero. The last $m$ rows of
+the columns then have a determinant which is a nonzero analytic
+germ, though it may vanish at the prescribed point.
+
+Solve the first $\ell$ equations for $x$ by the implicit
+function theorem. The remaining $m$ equations are
+\[
+    \sum_{i=1}^m b_i(t_i)y_i^2+O(|y|^4)=0,
+       \qquad b_i(t_i)\in\R^m ,
+\]
+now using $b_i$ for the projected columns. The error is analytic
+in $t$ and of degree at least four in $y$: the eliminated
+$x$ is $O(|y|^2)$ and its linear coefficient in these rows
+vanishes identically in $t$. If $m=0$ the ordinary rank
+bound already suffices.
+
+\paragraph{Separating exceptional scalar values.}
+We show that a weighted scaling of the equations leaves
+the $m$ monomials $t_i^{a_i}y_i^2$, one on each disjoint
+pair of variables. Write $b_i(t_i)=\sum_{a\ge0}b_{ia}t_i^a$.
+Choose positive rationally independent weights $\omega_i$.
+Among tuples for which the $b_{i a_i}$ form a basis, minimize
+$\sum_i\omega_i a_i$. Such tuples exist by the determinant
+expansion. Use the minimizing basis as output coordinates.
+
+For $i\ne j$ put an edge $i\to j$ if a coefficient of $b_i$
+has nonzero $j$-th coordinate. Give the edge weight
+$d_{ij}=\omega_i(a-a_i)$ for the least such $a$.
+Every directed cycle has strictly positive total weight.
+Indeed, otherwise choose a simple cycle of minimum mean
+weight $\lambda\le0$, and among these one of shortest length.
+Equality to zero is impossible by rational independence:
+no chosen off-diagonal exponent equals $a_i$. For $\lambda<0$,
+subtract $\lambda$ from every weight and add a potential
+difference to make all weights nonnegative. This is possible
+by taking shortest path distances from an extra source
+with zero edges to all vertices, since there is no negative
+cycle after subtraction. On the chosen cycle all resulting
+weights are zero.
+
+Replace each basis column on this cycle by the coefficient
+realizing its outgoing edge. The restricted determinant on
+the cycle has a nonzero permutation term along the cycle.
+Any other nonzero term would have the same total original
+cost when computed with the chosen exponents. Each of its
+edges has nonnegative adjusted cost, since using a later
+exponent can only increase cost. This also holds for a
+diagonal entry: its exponent is at least $a_i$ by minimality
+of the basis, giving strictly positive adjusted cost.
+Thus the other permutation could use only zero-cost edges.
+Any extra such edge between vertices of the cycle closes
+a shorter zero-cost cycle along the original edges, a
+contradiction. The determinant is nonzero, contradicting
+minimality since the original cycle had negative cost.
+
+Consequently there are numbers $\gamma_i$ with
+$\gamma_i+d_{ij}>\gamma_j$ on every edge: first decrease
+the costs slightly, preserving nonnegative cycle sums,
+then take shortest path distances. Scale
+\[
+     t_i\mapsto\epsilon^{\omega_i}t_i,\qquad
+     y_i\mapsto\epsilon^{(\gamma_i-\omega_i a_i)/2}y_i,
+     \qquad \text{row }j\mapsto\epsilon^{-\gamma_j}\text{row }j .
+\]
+Add one sufficiently large constant to all $\gamma_i$ so
+the input weights are positive and every term of degree
+at least four in $y$ disappears in the limit. The strict
+inequalities remove all off-diagonal entries. In each
+diagonal entry the leading coefficient is one. This proves
+the asserted monomial limit at every fixed jet order.
+
+\paragraph{Counting and transport.}
+The quotient for the limiting equations has dimension
+$O((N+1)^m)$ through degree $N$: in each pair either the
+$t_i$ exponent is below $a_i$ or the $y_i$ exponent is
+below two. Rank can only drop at the limit of finite jets,
+so the same upper bound holds before scaling. Restoring
+the eliminated coordinates adds no free variables. Restoring
+the $n-\ell-2m$ coordinates frozen at the start by
+\eqref{eq:jets-plane} gives \eqref{eq:several-count}.
+For a pair under the stated conditions,
+\eqref{eq:transport-list} holds for every destination.
+Corollary~\ref{cor:jets-count} with defect zero bounds the
+nearby sets by countably many manifolds of codimension at
+least the number of equations at each destination, hence
+at least one. Theorem~\ref{thm:ordered} leaves no other
+failure type.
+\end{proof}

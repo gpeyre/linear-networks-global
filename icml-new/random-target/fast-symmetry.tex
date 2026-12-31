@@ -1,0 +1,771 @@
+\section{A fast symmetry at a boundary of failures}
+\label{sec:fast}
+
+We continue with the exchange $\{1,3\}\to\{1,2\}$, but no longer
+work near a block-diagonal reference. The aim is to determine what
+can replace the three-axis obstruction when all axes interact.
+The next result restricts the predictor itself, including all its
+finite-order responses to changes of the initial rotation.
+
+Recall that $X_t(R)$ denotes the predictor in singular coordinates
+of a fixed target $D$, starting from the orthogonal matrix $R$.
+Keep $a=\beta_1,b=\beta_2,c=\beta_3$ and set
+\[
+           \mu=\Lmean(b^2,\beta_4^2)>0 .
+\]
+This is a rate in training time $t$, not the exchange time
+$u=\int_T^t\dd s/\log s$. Let $\mathfrak G$ consist of the maps
+\[
+ gX=JXJ\quad\text{or}\quad gX=JX^\top J,\qquad
+ J=\diag(\epsilon_1,1,1,\epsilon_4,\ldots,\epsilon_d),\qquad
+ \epsilon_i\in\{-1,1\}.
+\]
+The two switching axes $b,c$ are given the same sign. The sign of
+the angular variable in \eqref{eq:interaction-charges} is
+$\chi_0(g)=\epsilon_1$ in the first case and $-\epsilon_1$ in
+the second. We use multiplicative signs when evaluating characters.
+
+\begin{theorem}[A necessary fast symmetry]\label{thm:fast-symmetry}
+Let $d\ge4$. For almost every ordered positive spectrum the following
+holds. Suppose $R$ loses $\{1,3\}$ and, in analytic rotation
+coordinates centered at $R$, a nonempty open cone of straight rays
+loses $\{1,2\}$ for all sufficiently small positive displacements
+along each ray. There is a \emph{single} $g\in\mathfrak G$ with
+$\chi_0(g)=-1$ such that for every $j\ge0$ and $0<\delta<\mu$,
+\begin{equation}\label{eq:fast-symmetry}
+    \big\|(I-g)\,\dd_R^j X_t(R)\big\|
+           =O_{j,\delta}\big(\exp(-(\mu-\delta)t)\big).
+\end{equation}
+Here $j=0$ denotes the predictor itself. The derivatives are taken
+in any fixed local analytic rotation chart and the norm is the
+multilinear operator norm.
+\end{theorem}
+
+Every solution losing this pair approaches a signed diagonal
+\emph{polar factor}. This fact alone gives no such fast agreement
+of predictors and certainly no agreement of their derivatives:
+a mixed unstable variation can grow exponentially in $u$.
+The conclusion is uniform over the directions of differentiation
+at the point, not over orders $j$ or over a neighborhood of $R$.
+
+There are three steps. We show that every remaining slow product
+of Section~\ref{sec:interactions} has a nonzero connection coefficient
+at generic spectra. This leaves only the fast rates in the active
+block. A finite sign argument then extracts one symmetry valid
+simultaneously for all derivatives.
+
+\subsection{The complete list of slow rates}
+
+In addition to \eqref{eq:interaction-low} we have the following
+products, where $r,s>c$ denote extra values. Write
+\[
+ E_r^-=p_r z_r,\quad E_r^+=u_r v_r,\qquad
+ F_r^a=p_r u_r,\quad F_r^c=z_r v_r,\qquad
+ J_r^\pm=r^2\pm r(a+c)/2 .
+\]
+The superscript on $F$ refers to the missing row at entry.
+By \eqref{eq:interaction-list}, the rest of the list is exactly
+\begin{equation}\label{eq:fast-list}
+\begin{array}{c|c|c}
+  \text{product}&\text{decay rate at entry}&\text{indices}\\ \hline
+  \widetilde T_r=p_r v_r &\widetilde\omega_r=r(2r+c-a)/2 &\\
+  x F_r^i &\alpha+r^2 & i=a,c\\
+  E_r^\pm w_2 &J_r^\pm+\nu_f &\\
+  E_r^\pm F_s^i &J_r^\pm+s^2 &i=a,c,\ r\ne s .
+\end{array}
+\end{equation}
+For an equal index in the last row there is a repeated factor,
+hence the product is not minimal. There is no higher degree.
+For distinct rate expressions from the two tables we exclude rational
+differences in units of $\lambda=b(c-b)/2$. These are proper
+polynomial exclusions: compare the coefficients of $r^2$, $ra$,
+$rc$ and the analogous terms in each extra index first, then the
+coefficients involving only $a,b,c$. The only repeated expressions
+are the choices $i=a,c$ in a factor $F_s^i$ with the rest of the
+product fixed.
+
+We will compute in the limiting system of
+Lemma~\ref{lem:interaction-lift}. The rows containing $y$ vanish
+identically on solutions initialized with all these rows zero:
+in the limiting equation no unweighted term feeds $y'$.
+With these rows zero, the degree-preserving substitutions in
+the charged coordinates along the arc are diagonal except for
+$W$ feeding $\Phi$, as follows from
+\eqref{eq:ray-xy} and \eqref{eq:interaction-diag}. A minimal
+product containing either $W$ or $\Phi$ consists of just that
+factor. In particular a column of degree three or four can feed
+only lower degrees besides itself. The repeated rates in
+\eqref{eq:fast-list} have independent leading coordinates.
+
+\subsection{A cubic formula at the initial split}
+
+The new poles can mostly be detected at order zero of the
+connection problem. Use the active diagonal $B_0=\diag(b,\beta_4,
+\ldots,\beta_d)$ and the missing diagonal $C_0=\diag(a,c)$.
+Here $B_0$ denotes a matrix, unrelated to the rate cutoff in
+Proposition~\ref{prop:interaction-decay}. Write $L_1,L_2$ for the
+graphs of the left and right active spaces over the active axes.
+Put $S=(L_1+L_2)/2$ and $Q=(L_1-L_2)/2$. In this subsection $Q$
+denotes a tilt, not a polar factor.
+
+\begin{lemma}[Cubic couplings]\label{lem:fast-cubic}
+In the limiting unweighted common and difference equations near
+the initial split, the graph equation is
+\begin{equation}\label{eq:fast-graph}
+ 2L_1'=(C_0 L_2-L_1 B_0)(I+L_2^\top L_2)^{-1}
+                    (B_0+L_2^\top C_0 L_1)
+\end{equation}
+and the other equation interchanges the graphs. For missing $i$ and
+active $j$, the cubic term of $2L_1'$ in entry $ij$ is
+\begin{equation}\label{eq:fast-cubic}
+ \sum_{k,h}
+ [(i-k)S_{ik}-(i+k)Q_{ik}]
+ (S_{hk}-Q_{hk})
+ [(h-j)S_{hj}+(h+j)Q_{hj}],
+\end{equation}
+where $k$ is active and $h$ missing. Its even and odd parts in $Q$
+give the cubic terms of $2S'$ and $2Q'$. At a resonance where the
+three input decay rates sum to the output rate, the coefficient
+is unchanged in the adapted midpoint coordinates.
+\end{lemma}
+
+\begin{proof}
+For orthonormal active frames $\mathsf U,\mathsf V$, tracking of
+the active matrix at $\mathsf U^\top D\mathsf V$ gives the left
+normal velocity
+$(I-\mathsf U\mathsf U^\top)D\mathsf V\mathsf V^\top
+D\mathsf U/2$ by the cross formula preceding \eqref{eq:switch-W}.
+Replace $\mathsf U$ by the graph basis $(I;L_1)$, subtract the
+vertical basis change by left multiplication by $(-L_1,I)$, and
+insert the graph formula for the right orthogonal projector. This
+gives \eqref{eq:fast-graph}. The cubic term is
+$(C_0 L_2-L_1 B_0)L_2^\top(C_0 L_1-L_2 B_0)$,
+which gives \eqref{eq:fast-cubic}.
+
+To first order $S$ has columns $(x,\theta)^\top,(p_r,z_r)^\top$
+and $Q$ has columns $(W,w_2)^\top,(u_r,v_r)^\top$.
+Both coordinate systems change sign under simultaneous reflection
+of the two missing axes, so the change tangent to the identity
+has no quadratic terms. In a diagonal linearization a cubic change
+alters a cubic coefficient by its own coefficient times the
+difference between the output rate and the sum of input rates.
+This proves invariance at equality. All these assertions use the
+full mixed coordinates at the split, including $\theta$, before
+evaluating the coefficients at $\theta=0$.
+\end{proof}
+
+\paragraph{Continuation in an extra value.}
+Two computations below evaluate a coefficient at a \emph{negative}
+auxiliary $r$. We detail why this tests the coefficient for positive
+spectra. On rows without $y$, the limiting field and its derivatives
+are polynomial in the signed entries of $D$: the two normal
+velocities just used are quadratic, and the leading angular velocity
+comes from changes of frame only. The charts and their inverses
+do not involve $D$. After clock conversion the only divisor is
+$gA/2$, independent of the extra values. Thus all entries are
+analytic in $r$ across zero, and analytic in $l=\tan\theta$ near
+zero and in $1/l$ near infinity.
+
+The initial series of Section~\ref{sec:interaction-connection}
+continues meromorphically. For the other endpoint put $z=1/l$ and
+write $z\partial_z M=B(z)M$ for the no-$y$ system. The angle
+column of $B$ vanishes. At a physical spectrum all eigenvalues
+of $B(0)$ other than the simple zero are positive. Take the row
+solution
+\[
+      z\partial_z q=-qB(z),\qquad
+      q(0)B(0)=0,\qquad q_\Phi(0)=1 .
+\]
+Its recursion at order $n\ge1$ divides on the right by
+$nI+B(0)$. Together with the initial linear equations this gives
+meromorphic continuation in the extra values by the same locally
+normal power-series argument as at entry. Pair the two solutions
+at $l=1$, continuing them to that point through a compact real
+interval. The pairing is the connection coefficient since it is
+constant and at infinity the nonangular components decay. This
+defines a single meromorphic continuation even through parameters
+where the actual terminal integral would diverge. In particular a
+nonzero residue on a signed slice suffices. At the signed tests
+below $|r|>b$ and any further spectator used there also has modulus
+larger than $b$. Thus the terminal nonangular diagonal rates are
+strictly decaying: at this end the missing values are $a,b$ and
+each mixed spectator rate is of the form $r(r\pm i)/2$,
+$i=a,b$. No terminal pole intervenes there.
+
+\subsection{The remaining connection coefficients}
+
+\begin{lemma}[Visibility at every slow rate]\label{lem:fast-poles}
+For almost every ordered positive spectrum, each column in
+\eqref{eq:fast-list} has nonzero connection coefficient. At a
+repeated rate we prescribe one unit coordinate and zero in the
+other coordinate of that rate, as in
+Lemma~\ref{lem:interaction-poles}.
+\end{lemma}
+
+\begin{proof}
+We use the pole argument of Lemma~\ref{lem:interaction-poles}.
+In addition to positive orders of the initial series, one can use
+order zero: if the incoming and receiving diagonal rates agree
+simply, a nonzero coupling forces a pole in the leading eigenvector
+itself. The residue then propagates as a nonzero multiple of the
+receiving column. At entry, with $y$ absent, there are no quadratic
+terms in the mixed equations by the reflection in
+Lemma~\ref{lem:fast-cubic}. Thus at order zero a cubic mixed
+substitution in a product row cannot be cancelled by two successive
+quadratic mixed substitutions. The angle only receives and never
+feeds these rows.
+
+\paragraph{The second direct product.}
+For $\widetilde T_r=p_r v_r$, the $W$ forcing in
+\eqref{eq:interaction-w} is $-(a-r)d_\theta\widetilde T_r/2$.
+Indeed $\mathsf d_{1r}=(a-r)p_r$ multiplies $v_rd_\theta$;
+the linear change of active basis and the active off-diagonal
+entry both involve $z_r$, not $p_r$. Take the positive root
+\[
+           r(2r+c-a)=b(a+c),\qquad a<r<b .
+\]
+Then $\widetilde\omega_r=\nu+\lambda$, with nonzero forcing at
+order one since $d_\theta=g l+O(l^3)$. Only $W$ and $\Phi$ are
+downstream. The $W$ coefficient is nonzero generically by
+\eqref{eq:ray-beta}, and one avoids integral $\nu/\lambda$.
+The direct terminal rate $r(2r+b-a)/2$ is positive throughout
+the continuation from $r>c$. This proves nontriviality for
+$\widetilde T_r$.
+
+\paragraph{The two products with $x$.}
+For $xF_r^a$ set $r^2=ab$, giving $\alpha+r^2=\nu$.
+In \eqref{eq:fast-cubic} take $i=h=a,j=b,k=r$. The two ways of
+inserting the odd factor $u_r$ give the coefficient
+$-a(a-b)$ in $W'$, nonzero. Thus the pole at order zero is
+detected by $W$. At $r=\sqrt{ab}$ the only other possible
+downstream poles are avoidable: the differences from
+$\omega_r,\widetilde\omega_r$ in units of $\lambda$ are
+\[
+          \frac{b-a}{g}\ \pm\ \frac{\sqrt{ab}(c-a)}{bg},
+\]
+neither identically integral, and $D_*>\nu$. Take $a$ close enough
+to $b$ that $2\sqrt{ab}>b-a$. Both direct terminal rates are then
+positive throughout this continuation; this open subregion suffices.
+
+For $xF_r^c$ set $r^2=bc$, giving $\alpha+r^2=D_*+\lambda$.
+The $X=xw_2$ row receives $-C d_\theta xF_r^c$ by the same
+$w_2$ calculation as in \eqref{eq:interaction-y}. Replacing $x$
+in the product instead would leave a $w_2$ factor. Neither direct
+product feeds $X$ in degree two and $Y=0$ on this column. The
+order-one resonance therefore gives the $X$ coefficient, nonzero
+by \eqref{eq:ray-beta}. The differences to the direct rates are
+$(b-a)/g\pm\sqrt{bc}(c-a)/(bg)$ in units of $\lambda$.
+These and the differences to $W,\Phi$ are generically nonintegral.
+Here $r>b$, so the terminal rates remain positive.
+
+\paragraph{The products with $w_2$.}
+For $E_r^-w_2$ use $r=t_*$, and for $E_r^+w_2$ use $r=-t_*$,
+where $t_*$ is the larger root of
+\[
+           2t_*^2-(a+c)t_*+b(c-a)=0 .
+\]
+For fixed $0<a<b$ and sufficiently large $c$ the root is simple
+and $t_*=c/2+O(1)>b$. Both input rates then equal $\nu$.
+In \eqref{eq:fast-cubic} take $i=a,h=c,j=b,k=r$.
+The coefficients in $W'$ are $(a-r)(c+b)/2$ for the minus
+product and $(a+r)(c+b)/2$ for the plus product. Both are nonzero
+at the prescribed tests. The two direct rates, in some order,
+are $J_{t_*}^-+at_*$ and $J_{t_*}^-+ct_*$. The difference of
+$\nu$ from the first, divided by $\lambda$, tends to $1-a/b$;
+the second rate exceeds $\nu$. Also $D_*>\nu$ and
+$0<\nu/\lambda<1$ for large $c$. This isolates the order-zero
+pole in $W$.
+
+\paragraph{Two different extra axes.}
+The last row of \eqref{eq:fast-list} has degree four. Fix $t_*>c$
+large, take $r=t_*$ for the minus sign and $r=-t_*$ for the plus
+sign. For $E_r^\pm F_s^i$ choose $s=\sqrt{i t_*}$, $i=a,c$.
+At these tests the two input rates are $J_{t_*}^-+it_*$.
+The following table gives the receiving product and the coefficient
+in its derivative in the $u$ clock:
+\begin{equation}\label{eq:fast-quartic}
+\begin{array}{c|c|c|c}
+ \text{input}&\text{receiving product}&\text{entry differentiated}
+       &\text{coefficient}\\ \hline
+ E_r^-F_s^a&T_r&u_r&-a(a-r)\\
+ E_r^-F_s^c&\widetilde T_r&v_r&-c(c-r)\\
+ E_r^+F_s^a&\widetilde T_r&p_r&-a(a+r)\\
+ E_r^+F_s^c&T_r&z_r&-c(c+r)
+\end{array}
+\end{equation}
+For example, the first row keeps $z_r$ and replaces $u_r$ by
+the $p_r p_s u_s$ term of \eqref{eq:fast-cubic}. Generally take
+$h=i$, $j=r$, $k=s$, and the output row $i$ there. The first
+two factors give $-2i S_{is}Q_{is}$, and the last gives
+$(i-r)S_{ir}$ or $(i+r)Q_{ir}$. This proves the table. The other
+differentiation would leave a factor absent from the input.
+Since the unchanged factor occurs on both sides, equality of
+the product rates is exactly the cubic resonance required in
+Lemma~\ref{lem:fast-cubic}.
+
+In each row the receiving rate equals the input rate and the
+coefficient is nonzero. There is a simple crossing in $s$.
+The receiving coefficient is nonzero for generic $a,b,c,t_*$
+by the two direct tests and continuation in the signed $r$.
+This use of genericity is legitimate because the receiving
+column is independent of $s$. Other downstream resonances can
+be avoided: the other direct rate in column $r$ differs by
+$t_*(c-a)$ up to sign, and the rates involving only column $s$
+are $O(t_*)$ whereas the input rate is $t_*^2+O(t_*)$.
+For degree-three rows in column $r$, subtracting the rates in
+\eqref{eq:fast-list} gives nonconstant affine functions of $t_*$
+with slopes among $\pm a,\pm c,\pm(c-a)/2$. The three-axis
+rates are fixed. Hence no extra integral coincidence is forced
+on the test surface. The other column at the same input rate
+is set to zero and never feeds the prescribed input. This proves
+nontriviality for all four columns.
+
+In these tests additional indices can be omitted: a substitution
+in a monomial leaves all its other factors in place, and the
+mixed equations with unused extra columns set to zero preserve
+that restriction. The meromorphic coefficients are therefore
+nontrivial on the physical parameter region, also if the extra
+values there are ordered differently than at a test point.
+Excluding their zeros and poles proves the lemma.
+\end{proof}
+
+\subsection{From the exchange clock to training time}
+
+\begin{proposition}[No finite leading rate]\label{prop:fast-all}
+For almost every spectrum, on an analytic family as in
+Proposition~\ref{prop:ray-higher}, the entire product vector satisfies
+\[
+  \limsup_{u\to\infty}\frac1u\log
+      |\partial_h^j\mathcal M(u,0)|=-\infty
+                      \qquad(j=0,1,\ldots).
+\]
+\end{proposition}
+\begin{proof}
+Repeat the normalization of Proposition~\ref{prop:interaction-decay}
+with an arbitrary finite cutoff. The only use of its original cutoff
+was to identify the rate $k=\rho-j\sigma$ of the first nonzero
+Taylor coefficient. We explain the two changes at higher rates.
+First the complete tables \eqref{eq:interaction-low} and
+\eqref{eq:fast-list} have no distinct expressions differing by a
+rational multiple of $\lambda$ at the spectra under consideration.
+Second every repeated expression has the form $B F_s^a,B F_s^c$
+for the same factor $B=y,x$ or $E_r^\pm$. In the actual solutions
+\[
+           (B F_s^a)(B F_s^c)=B^2 T_s\widetilde T_s .
+\]
+On each compact translated interval $B\to0$, and $T_s,\widetilde T_s$
+are both controlled by the product normalization. The two limiting
+analytic entries therefore have zero product. At most one can be
+nonzero. This also handles the repeated eigenvalue at the level of
+the leading eigenvector: no other product of that rate enters and
+the two coordinates have independent diagonal equations within
+their degree.
+
+Consequently any finite record rate would still select one column
+by the two-sided Taylor argument following
+\eqref{eq:interaction-collision}. Its angle would have to decay at
+the far end, whereas Lemmas~\ref{lem:ray-powers},
+\ref{lem:interaction-poles} and~\ref{lem:fast-poles} give a nonzero
+terminal coefficient (and the angle column itself is constant).
+Thus $\rho=+\infty$. Cauchy's estimate over one more unit of time
+costs only $\exp(j\sigma u+o(u))$ for each fixed $j$, as claimed.
+\end{proof}
+
+The conclusion of the proposition concerns products, not arbitrary
+entries. We next use products of \emph{all} sign types as auxiliary
+variables. This also avoids assuming that each individual coordinate
+has a well-defined asymptotic rate.
+
+\paragraph{A common rate gap.}
+For each nontrivial character $\chi$ of $\mathfrak G$ form
+$\mathcal M_\chi$ by the same minimal-product rule, so that
+$\mathcal M_{\chi_0}=\mathcal M$. For the trivial character use
+the constant $1$. On the reference trajectory write $J_j Z$ for
+the homogeneous degree-$j$ Taylor polynomial of $Z$ in the initial
+rotation coordinates, evaluated at displacement zero in the sense
+of taking its coefficients. All statements below are at a fixed
+reference rotation. We call such an array \emph{fast} if it is
+$O_\delta(\exp(-(\mu-\delta)t))$ for each $0<\delta<\mu$.
+For any finite $j$ the state derivatives, including unscaled
+$K_{12}$, are at most $\exp(o(t))$ in the sense of upper growth.
+Indeed the slow rows have bounded derivatives in the $u$ clock
+and the fast rows have derivatives $O(L)$ with strict damping
+after division by $L$. In physical time the limiting linearization
+has zero slow block and strictly stable fast block, using $P$
+as in Lemma~\ref{lem:interaction-lift}. Its forward norm from $s$
+to $t$ is at most $C_\epsilon\exp(\epsilon(t-s))$ for any
+$\epsilon>0$ on a late tail, by variation of constants about the
+limiting matrix. Induct on $j$ using the higher-order variational
+equations and smaller $\epsilon$ for lower orders. These estimates
+remain true under changes between the physical matrix and the
+normalized chart: any powers of $t$ or $\log t$ from rescaling
+the small block have subexponential growth.
+
+\begin{lemma}[First nonfast derivative]\label{lem:fast-jet}
+Suppose $J_i\mathcal M_\chi$ is fast for $0\le i<j$, with no
+condition if $j=0$. Then $J_j\mathcal M_\chi$ is either fast or,
+for some $C>0$, has norm at least $\exp(-Cu)$ at all sufficiently
+late times.
+\end{lemma}
+\begin{proof}
+The statement for the trivial character is immediate. The proof of
+Lemma~\ref{lem:interaction-lift} applies to any other character:
+minimality, bounded division by $y$ and fast triangularity did
+not use the two specific sign bits. On the limiting split the
+diagonal of $D_f$ consists of sums of active logarithmic means
+$\Lmean(i^2,k^2)$, one per charged fast factor. Diagonal entries
+of $P$ are neutral, so $i\ne k$ and each such mean is at least
+$\mu$ by monotonicity. There is no need to know the slow eigenvalues.
+
+Differentiating \eqref{eq:interaction-lift} in physical time gives
+for the slow and fast parts $s,f$ of the order-$j$ array
+\[
+ \dot s=L^{-1}(A_s s+B_s f)+b_s,\qquad
+ \dot f=C_f s-D_f f+b_f .
+\]
+The two forcing terms are fast by the lower-order assumption and
+the subexponential coefficient derivatives just proved. The
+fixed-order derivative bounds in the factorization of
+Lemma~\ref{lem:interaction-lift} apply at every order, since one
+only divides the odd dependence on $K_{12}$ once in each
+substitution. The matrices act separately on each coefficient of
+the polynomial. Choose first a fast norm with limiting damping
+greater than $3\mu/4$, by triangular rescaling.
+
+Set $p=|s|$, $q=|f|+\exp(-\mu t/2)$. On a late tail their norm
+inequalities include
+\[
+      |\dot p|\le C(p+q)/L,\qquad
+      \dot q\le-(\mu/3)q+o(1)p .
+\]
+The artificial last term in $q$ absorbs the forcing. The cone
+$p\ge q$ is forward invariant since $\dot p-\dot q>0$ at equality.
+If it is entered, $\dot p\ge-2Cp/L$ gives the lower bound.
+If it is never entered, both parts decay at some positive physical
+exponential rate.
+
+In the latter case we improve the rate to every $\gamma<\mu$,
+$\gamma>0$. In a possibly different fast norm the damping is
+eventually at least $(\mu+\gamma)/2$. For a weight
+$\exp(\gamma(t-t_0))$ integrate the slow equation from infinity
+with zero terminal data and the fast equation forward from $t_0$.
+In this norm the slow integral on the unknown has norm at most
+$C/(\gamma L(t_0))$ and the fast cross integral has norm at most
+$2\sup_{t\ge t_0}\|C_f(t)\|/(\mu-\gamma)$. They give a contraction
+for late $t_0$, and the forcing integrals are finite. To identify
+its solution with the given one, use the same contraction at a
+smaller positive exponent below the already known rate and below
+$\gamma$. Both solutions belong to this weaker space with the
+same fast data at entry, proving equality. Empty slow or fast
+blocks simply omit the corresponding integral.
+\end{proof}
+
+\subsection{One symmetry for all derivatives}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fast-symmetry}]
+By Proposition~\ref{prop:fast-all} the Taylor polynomials of
+$\mathcal M_{\chi_0}$ decay faster than every exponential in $u$.
+Indeed along each ray in the cone we know this for all orders;
+at a fixed degree finitely many evaluations on an open cone
+determine a homogeneous polynomial, since no nonzero polynomial
+vanishes on the cone. The constants need not be uniform in the
+degree. Induction using Lemma~\ref{lem:fast-jet} proves that all
+these arrays are fast in physical time.
+
+Call a character visible if some Taylor polynomial of its product
+vector is not fast. The trivial character is visible and $\chi_0$
+is not. We claim the visible characters form a subgroup. For two
+such characters take their first nonfast degrees $i,j$ and form
+the tensor product of their product vectors, evaluated at the
+same displacement. In degree $i+j$ its leading contribution is
+\[
+                 (J_i\mathcal M_\chi)\otimes
+                 (J_j\mathcal M_{\chi'}) .
+\]
+All other terms are fast, since one of their orders is lower and
+the other factor is subexponential in $t$. The norm of the
+displayed polynomial is bounded below by a fixed positive multiple
+of the product of the two polynomial norms. This follows by
+compactness of the two coefficient unit spheres: the tensor
+product of two nonzero polynomial maps is not identically zero,
+as one may multiply a nonzero component of each. By
+Lemma~\ref{lem:fast-jet} the term therefore has norm at least
+$c\exp(-Cu)$ eventually, which dominates every fast error since
+$u=o(t)$. Each component monomial of the tensor product contains
+a minimal product of character $\chi\chi'$. If all derivatives
+of that character were fast, the product rule would give only
+fast terms, a contradiction. This proves closure.
+
+The visible characters are thus an $\mathbb F_2$ subspace missing
+$\chi_0$. Choose $g$ annihilating the subspace with
+$\chi_0(g)=-1$, by finite-dimensional duality. Every charged
+coordinate negated by $g$ is itself a minimal product for its
+character, so all of its Taylor polynomials are fast. This holds
+also for $K_{12}=Ly$ because multiplication by $L$ costs no
+physical exponential rate. The chart reconstructing $X$ is
+equivariant under $\mathfrak G$. Subtract its evaluations at the
+state and its image by $g$, integrating the derivative along the
+segment in the small box. Each derivative of the difference
+has a fast factor; the other factors are subexponential in $t$.
+This proves \eqref{eq:fast-symmetry}.
+\end{proof}
+
+\input{components}
+
+\subsection{One symmetry along a family of boundary points}
+\label{sec:fast-continuation}
+
+\begin{corollary}[Continuation of the symmetry test]\label{cor:fast-continuation}
+Suppose the joint graph of Theorem~\ref{thm:interval-wall} has
+$C_*=\{1,3\}$ and $C=\{1,2\}$. On the entire connected component
+of $\mathcal C_{\{1,3\}}$ containing a connected graph patch,
+one $g\in\mathfrak G$ with $\chi_0(g)=-1$ satisfies
+\begin{equation}\label{eq:continued-fast}
+       \|(I-g)\dd_{(R,D)}^j X_t(R,D)\|=O_j(\e^{-\gamma t})
+                  \qquad(j\ge0)
+\end{equation}
+locally uniformly for some local $\gamma>0$. This includes
+points where the split equations lose rank and spectra where
+the exchange rates are resonant.
+\end{corollary}
+\begin{proof}
+These are the two smallest lost sums. By the last part of the
+proof of Theorem~\ref{thm:interval-wall}, after shrinking the
+box the whole upper side loses $\{1,2\}$. At a generic spectrum
+in the box the graph therefore gives an open cone of such rays
+in the rotation variables. Theorem~\ref{thm:fast-symmetry}
+supplies $g$ at one point. Theorem~\ref{thm:component} gives
+joint agreement there and propagates it to the whole component.
+\end{proof}
+
+\subsection{Which fast rate could occur?}
+
+For starts away from eigenvalue $-1$ the symmetry in
+Theorem~\ref{thm:fast-symmetry} cannot hold exactly. We can
+nevertheless identify the exponential rate of the discrepancy.
+
+\begin{corollary}[Quantized rate of the discrepancy]\label{cor:fast-rate}
+In Theorem~\ref{thm:fast-symmetry} suppose additionally that
+$-1\notin\operatorname{spec}R$. For the same $g$,
+$X_t-gX_t\ne0$ at every finite time and for some distinct
+$i,k$ in the active set $\{2,4,\ldots,d\}$,
+\begin{equation}\label{eq:fast-rate}
+     \lim_{t\to\infty}-\frac1t\log\|X_t-gX_t\|_F
+                       =\Lmean(\beta_i^2,\beta_k^2).
+\end{equation}
+For pure sign conjugation one must have $J_{ii}\ne J_{kk}$.
+In dimension four the only possible rate is
+\[
+              \frac{\beta_4^2-\beta_2^2}
+                   {\log(\beta_4^2)-\log(\beta_2^2)} .
+\]
+\end{corollary}
+\begin{proof}
+Equality at any finite time gives equality at initialization by
+uniqueness. For pure sign conjugation $\chi_0(g)=-1$ separates
+the two lost axes into distinct blocks, each forced to have
+positive initial determinant yet negative limiting polar determinant.
+For transposed conjugation it gives the same positive $J$ sign
+to both lost axes, contradicting the inertia argument of
+Lemma~\ref{lem:interaction-pairing}.
+
+Use the original chart state with $K_{12}$ unscaled. Its nonzero
+$g$-odd part $v=(S-gS)/2$ satisfies a homogeneous linear equation:
+subtract the two equivariant equations and integrate their
+derivative along the segment joining the states. The averaged
+derivative preserves the odd subspace, since applying $g$ interchanges
+the endpoints. In physical time it tends to the direct sum of
+zero on the slow entries and $-\K_{D_a}$ on the odd active error,
+where $D_a$ is the retained diagonal. Indeed all slow derivatives
+are $O(1/L)$, and in the fast equation $P\to0$ and
+$B\to D_a$. This is a self-adjoint limit in Euclidean slow and
+Frobenius active coordinates. Its nonzero rates are exactly the
+active logarithmic means on odd entries: an active diagonal entry
+is always even. For pure conjugation an odd entry must connect
+opposite signs.
+
+For completeness, write the equation as $\dot v=(A+o(1))v$,
+$A=A^\top$. For $e=v/|v|$ the Rayleigh quotient $h=e^\top A e$
+satisfies
+\[
+       \dot h=2|(A-hI)e|^2+o(1),\qquad
+       \partial_t\log|v|=h+o(1).
+\]
+On every closed interval disjoint from the spectrum, $\dot h$ is
+eventually bounded below by a positive constant whenever $h$ lies
+there. Thus each nonspectral level can eventually be crossed only
+upwards. Boundedness and finiteness of the spectrum imply convergence
+of $h$ to an eigenvalue. Its limit is strictly negative by the fast
+coordinate bounds in the preceding proof. Integration gives the
+rate. Reconstructing the predictor and passing back to the chart
+changes the discrepancy by at most polynomial factors in either
+direction: the active and missing singular clusters have a uniform
+gap, their projectors and local frame choices have bounded
+derivatives, and the small block is multiplied by $t$ before taking
+its polar decomposition and logarithm on a fixed compact set.
+This proves \eqref{eq:fast-rate}.
+\end{proof}
+
+For example, in dimension four write $J=\diag(\epsilon_1,1,1,\epsilon_4)$.
+The candidate symmetries off the $-1$ locus reduce to three:
+pure conjugation with $(\epsilon_1,\epsilon_4)=(-1,-1)$, or
+transposed conjugation with $(\epsilon_1,\epsilon_4)=(1,\pm1)$.
+A pure reflection of the first axis alone has no odd active entry.
+Thus an adjacent boundary point can be excluded by ruling out
+exponential agreement with these three transforms, even if none
+of the angular Jacobians used earlier is known to have full rank.
+
+\subsection{A test on a single late state}
+\label{sec:fast-entry}
+
+It is possible to avoid estimating a limiting exponent. We give
+the test for a reference already known to lose $\{1,3\}$. As in
+the proof of Corollary~\ref{cor:fast-rate}, use the state $S$ with
+$K_{12}$ unscaled, and write
+\[
+      (s_g,f_g)=\tfrac12(S-gS),\qquad f_g=\tfrac12(P-gP)
+\]
+for its slow and fast parts. Write $\partial$ for a directional
+derivative in the initial rotation at fixed spectrum, in one
+local chart. The estimates below apply separately to every direction.
+
+\begin{proposition}[A uniform necessary estimate]\label{prop:fast-entry}
+Near any simple reference losing $\{1,3\}$, there are a late entry
+time $T$ and a constant $C$ such that at every point satisfying
+the hypotheses of Theorem~\ref{thm:fast-symmetry}, the same $g$
+as in that theorem satisfies, for every $t\ge T$,
+\begin{equation}\label{eq:fast-entry}
+ \begin{aligned}
+    |s_g(t)|&\le \frac C{\log t}|f_g(t)|,\\
+    \|\partial s_g(t)\|&\le\frac C{\log t}
+    \left(\|\partial f_g(t)\|+|f_g(t)|\,\|\partial S(t)\|\right).
+ \end{aligned}
+\end{equation}
+The estimates pass to any limit of such points losing $\{1,3\}$,
+including a resonant reference, after taking a constant subsequence
+of the finitely many $g$.
+\end{proposition}
+\begin{proof}
+Choose the common late box using the alignment ceiling as in the
+proof of Theorem~\ref{thm:selection-tube}. The odd difference
+equation of Corollary~\ref{cor:fast-rate} takes the form
+\[
+ \dot s_g=L^{-1}(A s_g+B f_g),\qquad \dot f_g=E s_g-F f_g.
+\]
+Here $A,B,E$ are bounded, $E$ can be made arbitrarily small, and
+$F$ has symmetric part at least $4\gamma I$ for a fixed sufficiently
+small $\gamma>0$. All four matrices are functions of the full
+state with uniformly bounded first derivatives, by the averaged
+equation. Choose $4\gamma$ strictly below the local infimum of
+$\mu$. For $t$ fixed let $\|z\|_\zeta=\sup_{v\ge t}
+\exp(\zeta(v-t))|z(v)|$. These norms at $2\gamma$ for the
+difference and at $\gamma$ for its first variation are finite
+by the proof of Theorem~\ref{thm:fast-symmetry}. Integrate the
+slow equation backwards and the fast equation forwards to get
+\[
+ \|s_g\|_{2\gamma}\le \frac{C}{L(t)}
+   (\|s_g\|_{2\gamma}+\|f_g\|_{2\gamma}),\qquad
+ \|f_g\|_{2\gamma}\le |f_g(t)|+C\|s_g\|_{2\gamma}.
+\]
+Absorb for large $T$. For the differentiated equation use
+$\|\partial S(v)\|\le C\exp(\gamma(v-t))\|\partial S(t)\|$,
+which follows by comparison with the limiting dissipative matrix
+in the full chart on a sufficiently small late box. The weighted
+forcing at $\gamma$ is then at most $C|f_g(t)|\,\|\partial S(t)\|$
+in the fast row and this quantity divided by $L(t)$ in the slow
+row. The same integrations and absorption prove the second bound.
+All constants come from the box and real damping estimates, not
+the connection coefficients. Finite-time continuity proves the
+limit assertion.
+\end{proof}
+
+\paragraph{A local consequence for target measure.}
+Suppose successful rotations accumulate at a reference losing
+$\{1,3\}$ at the same fixed simple spectrum. If for every $g$ with
+$\chi_0(g)=-1$ either inequality
+in \eqref{eq:fast-entry} fails at some time in the common late
+box, almost every target in a neighborhood succeeds. Here the
+constants and the entry box are those of
+Proposition~\ref{prop:fast-entry}; they are not universal. For
+example it suffices that for every candidate the first ratio
+$|s_g|/|f_g|$ stays bounded away from zero along an unbounded
+sequence, with positive numerator. In the case $f_g=0$ the
+inequality is read without division.
+
+Indeed the adjacent cone points at generic spectra cannot
+accumulate at the reference. Choose a product neighborhood
+excluding them, with a connected rotation ball and one analytic
+description of the middle split. Choose one successful
+rotation in that ball at the reference spectrum. It remains
+successful as the spectrum varies in a smaller neighborhood.
+At each such spectrum the middle split is consequently a proper
+analytic zero set in the rotation ball. Positive measure of
+bottom-pair failures at a generic spectrum would now give the
+excluded cone by the tangent-ball argument of
+Theorem~\ref{thm:selection-tube}. Fubini gives the claim.
+
+\paragraph{A dimension test at an exact symmetry.}
+At a reference with $gR=R$, $f_g=s_g=0$, so the second estimate
+in \eqref{eq:fast-entry} still matters. For a variation in the
+$(-1)$-eigenspace of $g$ on the rotation tangent space, the full
+state variation is odd by equivariance. The proof of the estimate
+applies to each variation separately. If the fast projection of
+such a variation vanishes at entry, its slow projection must
+vanish too. Invertibility of the finite-time linearized equation
+then forces the initial variation to vanish. Consequently a
+necessary condition for this candidate to persist is
+\[
+  \dim\ker((I+g)|_{T_R\SO(d)})\le
+               \dim\ker((I+g)|_{\text{active matrices}}).
+\]
+For example, at a symmetric reference losing two directions one
+can exclude plain transposition in every dimension. The initial
+involution has two negative signs by conservation of inertia.
+The odd rotation tangents are the skew variations within the two
+sign spaces, of dimension $1+\binom{d-2}{2}$, whereas only
+$\binom{d-2}{2}$ active skew entries are available. This excludes
+one candidate, not all the sign-conjugated alternatives.
+
+\paragraph{A slow path joining the missing axes.}
+There is a useful version of Lemma~\ref{lem:interaction-pairing}
+that also tests limits of the candidate boundaries. Make an even
+edge $ij$ if the entry $(\sym X_t)_{ij}$ or one of its first
+rotation derivatives is not $O(\exp(-\epsilon t))$ for any
+$\epsilon>0$. Use $\skw X_t$ for odd edges, and include the
+additional even edge $23$ since the signs there agree. An odd
+walk from $1$ to $3$ rules out accumulation of adjacent cone
+points at generic spectra.
+
+Indeed at any such limit, \eqref{eq:fast-entry} holds on a whole
+tail for one $g$. Substitution in the fast equation gives
+$\partial_t|f_g|\le-3\gamma|f_g|$ on a sufficiently late tail, so
+$s_g$ has the same exponential upper bound. In the first variation
+the additional fast forcing is bounded by
+$C(|f_g|+|s_g|)\|\partial S\|=O(\exp(-2\gamma t))$.
+Use the second bound of \eqref{eq:fast-entry} to absorb the slow
+variation in the fast equation, obtaining exponential decay of
+both variations. Reconstruction preserves a positive exponential
+rate. Thus all the indicated entries must be even under $g$.
+For pure conjugation this forces equal vertex signs along every
+edge, impossible since $\epsilon_1=-1$ and $\epsilon_3=1$.
+For transposed conjugation only odd edges reverse signs, again
+impossible since now $\epsilon_1=\epsilon_3=1$.
+
+At a symmetric reference the simpler condition that the graph of
+slow symmetric entries alone be connected also suffices. It forces
+all vertex signs to agree, leaving only plain transposition, which
+the preceding dimension test excludes. With the accumulation of
+successes at fixed spectrum used above, either graph criterion
+therefore gives local almost-sure convergence. The distinction
+from the finite-time pairing lemma is essential: a nonzero edge
+may decay exponentially fast.
+
+\paragraph{What the rate test leaves open.}
+The results above apply to a fully coupled predictor, not just
+a perturbation of a direct sum. They reduce this particular
+boundary problem to differences on the active relaxation scale.
+A nonzero exponentially decaying difference is compatible with
+uniqueness at finite times. We have not excluded its occurrence
+together with all the derivative bounds in
+\eqref{eq:fast-symmetry}. Other exchanges, and a change in the
+number of lost directions, also require separate arguments.

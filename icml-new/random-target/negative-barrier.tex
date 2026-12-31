@@ -1,0 +1,520 @@
+\subsection{Mixed tilts: convexity of a logarithmic entry}
+\label{sec:negative-barrier}
+
+We prove Theorem~\ref{thm:nb-all} in three steps. A comparison
+between the negative eigenvalues of the reflected equation
+fixes the sign of the leading line until the mixed entry
+$z=(\log|Y|)_{ei}$ vanishes. A fractional-power inequality
+then makes $z$ strictly convex, preventing such a zero for
+every $\rho>1$. Finally we track the weak projection that
+measures the last angle. This also gives its first variation
+at an in-plane tilt.
+
+\paragraph{Signed radii.}
+Consider the limiting equation \eqref{eq:cc-entrance}, with
+$p>0$, $q\ne0$ and $\rho>1$. Use the
+reflection of Lemma~\ref{lem:cc-sign} and write
+\[
+ B=-I+2ii^\top+2H ee^\top,\quad H=(\rho+1)/2,\qquad
+ \operatorname{spec}Y=\{a,d,-b,-c\},\quad
+ a\ge d>0,\quad b\ge c>0 .
+\]
+Here $d$ is a radius, not the ambient dimension. Write $u_l$
+for the eigenvector indexed by its radius $l$, with
+$I_l=\langle i,u_l\rangle$, $E_l=\langle e,u_l\rangle$,
+$B_{lr}=u_l^\top B u_r$ and $\lambda_l=\log l$. In a tie
+between opposite signs the labels still refer to the signed
+eigenvalues. Put $K=\log|Y|$, $x=K_{ii}$ and $z=K_{ei}$
+in the fixed frame. The zeros in \eqref{eq:cc-log} give
+\begin{equation}\label{eq:nb-lanczos}
+ (K-xI)i=z e,\quad
+ (\lambda_l-x)I_l=z E_l,\quad
+ \sum_l I_l^2(\lambda_l-x)^2=z^2 .
+\end{equation}
+In particular the four numbers $\lambda_l$ with weights $I_l^2$
+have mean $x$ and variance $z^2$.
+
+There is no proper nonzero common invariant subspace of
+$Y(v)$ and $B$ at any positive time before the pole.
+Otherwise its orthogonal projector would commute with $Y$
+also backwards by uniqueness, since the field preserves the
+splitting. Commutation with $B$ first separates the lines
+$i,e$ from the plane $(j,n)$. The incoming weak mode then
+requires $j$ to have the same projector eigenvalue as $i$;
+the mixed mode couples $e$ to $p j+q n$ and forces all four
+eigenvalues to agree. Consequently, when $z\ne0$ every $I_l$
+is nonzero: a zero gives a common eigenvector by
+\eqref{eq:nb-lanczos}. The signed eigenvalues are then simple
+as well, since any repeated eigenspace contains a vector
+orthogonal to $i$.
+
+\begin{lemma}[Barrier for the leading sign]\label{lem:nb-order}
+Until the first pole or the first zero of $z$, whichever
+comes first, one has
+\begin{equation}\label{eq:nb-order}
+   a>b,\qquad z\ne0,\qquad
+   P:=z^2+H(\lambda_b-x)(\lambda_c-x)>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Reciprocals.}
+The homogeneous radial equations give the exact identities
+\begin{align}
+ 1/b-1/a+1/c-1/d&=(\rho-1)v,\label{eq:nb-trace}\\
+ (1/b-1/a)'&=B_{aa}+B_{bb}
+   =2H(E_a^2+E_b^2)-2(I_c^2+I_d^2).\label{eq:nb-gap}
+\end{align}
+The first follows by taking the trace of $B$ and using zero
+incoming reciprocals.
+
+\smallskip\noindent\emph{Entrance signs.}
+Orient the initial axes so that in $vY$ the $ij$ entry is
+$\omega v+o(v)$ and the $je$ entry is $P_0v^\alpha+o(v^\alpha)$,
+where $\omega,P_0>0$ and $\alpha=\alpha_\rho>1$. Choose the
+unit vectors $u_a,u_d,u_b,u_c$ near $j,n,i,e$, respectively.
+The only small same-sign gap is between $va$ and $vd$.
+At zero mixed amplitude the former is
+$\omega v/\sin(\omega v)=1+\omega^2 v^2/6+O(v^4)$
+and the latter is one. Turning on the mixed modes changes
+the weak diagonal block by $O(v^{2\alpha})$ and the mixed
+column by $O(v^\alpha)$, with $ie$ entry $O(v^{1+\alpha})$.
+These estimates follow from the entry expansion above
+by reflection in $e$ and the decoupling of $i$ when the
+weak mode is zero. Eliminating the separated $e$ coordinate
+therefore perturbs the weak eigenvalue problem by
+$O(v^{2\alpha})$. The rotation within the positive pair is
+$O(v^{2\alpha-2})$. More explicitly, the $i$ row in the
+unperturbed problem couples only to $j$ with size $O(v)$,
+so the resulting $i$ component of $u_d$ is
+$O(v^{2\alpha-1})$. The separated rows give
+\[
+ I_a\sim\omega v/2,\quad
+ E_a\sim P_0v^\alpha/(1+1/\rho),\quad
+ E_d=O(v^\alpha),\quad I_c,E_b=O(v^{1+\alpha}).
+\]
+In particular \eqref{eq:nb-gap} is strictly positive initially,
+so $a>b$ and $a$ is largest. The $a$ row of
+\eqref{eq:nb-lanczos} gives $z>0$ and the $c$ row gives
+$I_c<0$ since $\lambda_c<x$.
+
+To check the last sign in \eqref{eq:nb-order} without
+subtracting small quantities, differentiate $B_{bc}$. Writing
+$L(r,l)=\Lmean(r,l)$ gives
+\begin{align}
+ B_{bc}'={}&-\frac{\Lmean(b^2,c^2)}{b-c}
+             (B_{cc}-B_{bb})B_{bc}\notag\\
+ &-\frac12\sum_{l=a,d}
+        \big(L(b,l)+L(c,l)\big) B_{bl}B_{lc}.
+ \label{eq:nb-cross}
+\end{align}
+Indeed the rotation coefficient between a negative and a
+positive eigenvector is $-L(b,l)/2$ in the negative row.
+At entry $B_{cc}-B_{bb}\to\rho-1>0$,
+$B_{ba}\sim\omega v$, $B_{ac}\sim 2H E_a$,
+$B_{bd}=o(v)$ and $B_{dc}=O(v^\alpha)$. Both mean weights
+are comparable to $1/v$. Thus the forcing is negative and
+$B_{bc}\to0$ at the incoming end. Integration with the
+damped scalar kernel gives $B_{bc}<0$. Since
+$B_{bc}=2I_b I_c P/z^2$ and $I_b>0>I_c$, we have $P>0$.
+
+
+\smallskip\noindent\emph{The barrier points inward.}
+As long as $a\ge b$ and $z\ne0$, set
+$r_l=\sqrt H(\lambda_l-x)/|z|$. With weights $I_l^2$ these
+numbers have mean zero and variance $H>1$. If $a=b$,
+\eqref{eq:nb-trace} gives $c<d$, so the extremes are
+$r_a,r_c$. At such a contact
+\begin{equation}\label{eq:nb-variance}
+ -r_a r_c\ge H,
+\end{equation}
+by averaging $(r_a-r_l)(r_l-r_c)\ge0$. This already excludes
+$a=b$ while $P\ge0$. At a putative first zero of $P$ we
+have $r_b r_c=-1$, so $r_b>0>r_c$. We need not assume
+that $c$ is smallest here. Put
+\[
+ A_l=I_l^2(1+r_b r_l)(1+r_c r_l),\qquad l=a,d .
+\]
+Then $A_a<0$ since $r_a>r_b$, and
+$A_a+A_d=1-H<0$ by the two moments, since the omitted terms
+at $b,c$ are zero. The coefficient $L(b,l)+L(c,l)$ increases
+with $l$. Thus \eqref{eq:nb-cross} yields at this zero
+\[
+ (P/z^2)'=\frac{B_{bc}'}{2I_b I_c}
+       =-\sum_{l=a,d}\big(L(b,l)+L(c,l)\big)A_l>0 .
+\]
+This rules out first contact from above, with no ordering
+assumption on $b$ versus $d$.
+\end{proof}
+
+\paragraph{Convexity of the mixed logarithmic entry.}
+There is a way to control $z$ without ordering the two
+smallest radii. Its derivative is $H Y_{ei}$ by
+\eqref{eq:cc-log}. We show that the latter entry increases
+while the leading eigenvalue is positive and $z>0$.
+The key is to view the squared projections of $i$ as a
+probability law on the logarithms of the radii.
+
+\begin{lemma}[A fractional-power comparison]\label{lem:nb-power}
+Let $Y$ be real symmetric and invertible, $i,e$ orthonormal,
+$B=-I+2ii^\top+2H ee^\top$, $2H=1+\rho$, $\rho>1$.
+Suppose $(\log|Y|)i=xi+ze$ with $z>0$. Let $a=\|Y\|_{\op}$,
+$\tau=\sigma_{\min}(Y)/a$ and let $\Pi$ project onto the
+top eigenspace of $|Y|$. If some unit $u_a\in\operatorname{ran}\Pi$
+satisfies
+\begin{equation}\label{eq:nb-weight}
+            u_a^\top B u_a\ge-\rho\tau ,
+\end{equation}
+then in any dimension
+\[
+ e^\top\K_Y(B)i\ \ge\ \tfrac{\rho}{2}\tau^2 e^\top Y^2 i
+        \ \ge\ \rho a^2\tau^4 z>0 .
+\]
+\end{lemma}
+\begin{proof}
+Put $M=|Y|/a$. For $0\le t\le2$ write
+\[
+ f(t)=i^\top M^t i,\qquad
+ g(t)=e^\top M^t i,\qquad k(t)=e^\top M^t e.
+\]
+The power integral defining the field gives
+\begin{equation}\label{eq:nb-power}
+ \frac{e^\top\K_Y(B)i}{a^2}
+   = -g(2)+\int_0^2 g(2-t)\big(f(t)+H k(t)\big)\,\dd t .
+\end{equation}
+Indeed the identity part contributes $-M^2$, and the two
+rank-one terms give the two convolutions after changing
+the integration variable from $[0,1]$ to $[0,2]$.
+
+Give $U=\log(a/l)$ probability $I_l^2$ in an orthonormal
+eigenbasis of $Y$, counting multiplicities. Then
+\[
+ f(t)=\mathbb E[\exp(-tU)],\qquad
+ z g(t)=\operatorname{Cov}(U,1-\exp(-tU)).
+\]
+This follows directly from \eqref{eq:nb-lanczos}; in particular
+$\operatorname{Var}(U)=z^2>0$. On $[0,\log(1/\tau)]$
+the derivative of $1-\exp(-2U)$ is at least $2\tau^2$,
+so $g(2)\ge 2\tau^2 z$ by the covariance inequality for
+increasing functions. For $0\le t\le2$,
+\begin{equation}\label{eq:nb-tilted}
+          \frac{g(t)}{g(2)}\ge\frac{1-f(t)}{1-f(2)} .
+\end{equation}
+To see this, weight the law by $1-\exp(-2U)$ and normalize it.
+The ratio $(1-\exp(-tU))/(1-\exp(-2U))$ is increasing in
+$U>0$ by concavity of $r\mapsto r^{t/2}$ on $[0,1]$.
+Its covariance with $U$ under the weighted law is nonnegative,
+which gives \eqref{eq:nb-tilted} upon clearing denominators.
+
+Write $w=\|\Pi i\|^2$, $h=\|\Pi e\|^2$, and for $s=2-t$ put
+$A=1-f(t)$, $C=1-f(s)$ and
+$D=\mathbb E[(1-\exp(-tU))(1-\exp(-sU))]$.
+The mass at $U=0$ is $w<1$. Conditional on $U>0$ the two
+factors in $D$ are increasing, so
+\[
+ D\ge AC/(1-w),\qquad 1-f(2)=A+C-D.
+\]
+Since $A,C\le1-w$, this implies
+\begin{equation}\label{eq:nb-cost}
+       2AC-D\le(1/2-w)_+(A+C).
+\end{equation}
+Indeed for $w<1/2$ use $2AC\le(1-w)(A+C)$, and for
+$w\ge1/2$ the left hand side is nonpositive.
+
+We bound the $k$ term in \eqref{eq:nb-power} using the
+leading space. Since $1-f$ is increasing and $k$ decreasing,
+\[
+ C k(t)+A k(s)\ge (A+C)\frac{k(t)+k(s)}{2}
+           \ge (A+C)\big(h+(1-h)\tau\big).
+\]
+Here each radius ratio $r$ satisfies $(r^t+r^s)/2\ge r$.
+By
+\eqref{eq:nb-weight}, $w+Hh\ge(1-\rho\tau)/2$. Thus
+\[
+ H\big(h+(1-h)\tau\big)\ge(1/2-w)_++\rho\tau^2/2 .
+\]
+For $w\ge1/2$ use $H\tau\ge\rho\tau^2/2$;
+otherwise use
+$w+H(h+(1-h)\tau)=(1-\tau)(w+Hh)+\tau(w+H)$.
+Combining with \eqref{eq:nb-cost} and $A+C\ge 1-f(2)$ gives
+\[
+ C\big(f(t)+H k(t)\big)+A\big(f(s)+H k(s)\big)
+      \ge (1+\rho\tau^2/2)(1-f(2)).
+\]
+Integrating the paired inequality over $0\le t\le1$ and
+using \eqref{eq:nb-tilted} in \eqref{eq:nb-power} proves
+the claim.
+\end{proof}
+
+\begin{corollary}[No zero of the mixed entry]\label{cor:nb-nozero}
+For every mixed tilt and every $\rho>1$, $z$ is strictly
+increasing and strictly convex up to the first pole.
+In particular $a>b$ throughout.
+\end{corollary}
+\begin{proof}
+Work before a first zero of $z$, with the entrance signs of
+Lemma~\ref{lem:nb-order}. The top modulus $a$ is simple
+and positive. Its pairing $m_1=B_{aa}$ is nondecreasing by
+Lemma~\ref{lem:partialalign}, also for the homogeneous equation.
+Consequently
+\[
+       1/a=-\int_0^v m_1(u)\,\dd u\ge -v m_1(v).
+\]
+Every reciprocal radius starts at zero and has derivative
+at most $\rho$, so $\tau\ge1/(\rho av)$.
+Thus $m_1\ge-1/(av)\ge-\rho\tau$, exactly
+\eqref{eq:nb-weight}. Lemma~\ref{lem:nb-power} gives
+$z''=H e^\top\K_Y(B)i>0$. Since $z(0+)=0$ and $z$ starts
+positive, convexity gives $z'(v)\ge z(v)/v>0$, excluding a
+first zero. No estimate on the gap between $c$ and $d$ is
+needed.
+\end{proof}
+
+\begin{lemma}[The first pole on a candidate failure]\label{lem:nb-pole}
+Assume $z$ never vanishes before the first pole.
+Then either $g\in\mathcal U$ or at some time strictly before
+the pole the alignment of $\mathcal X$ exceeds $\rho-1$.
+\end{lemma}
+\begin{proof}
+Write $v_*$ for the first pole, finite by Lemma~\ref{lem:cc-sign}.
+By Lemma~\ref{lem:nb-order}, $a$ diverges there. All reciprocals
+have limits. We first treat the possibility $d\to\infty$.
+
+\smallskip\noindent\emph{Both positive radii diverge.}
+At a sequence of times approaching $v_*$ both positive
+eigenvectors become target eigenvectors up to vanishing errors.
+Here are the details. In the proof of Lemma~\ref{lem:partialalign},
+keep the mean in each pair contribution to the sum of the cut
+derivatives. For a pair involving a diverging radius $l$, this
+bounds the time integral of
+$\Lmean(l,r)|B_{lr}|^2$ by a constant: in signed eigenframes
+the two target entries are equal up to signs, and the cut
+between the radii controls their squares with this weight.
+The same bound holds at persistent ties by the difference
+quotient for opposite signs. Each diverging radius is at least
+$1/(\rho(v_*-v))$ and all radii are bounded below. Hence these
+weights have a common lower bound comparable to
+$1/((v_*-v)|\log(v_*-v)|)$ near the pole. This is not
+integrable, giving a simultaneous sequence with vanishing
+off-diagonal entries in the two rows.
+
+The pairings $B_{aa},B_{dd}$ have limits: for $a$ this is
+$m_1$ and for $d$ use
+$B_{aa}+B_{dd}=(m+\tr B)/2$ with $m$ the full alignment.
+Neither limit can be negative, since the corresponding
+reciprocal tends to zero with derivative minus that pairing.
+On the sequence just constructed the two orthogonal vectors
+therefore exhaust the positive eigenspace of $B$. Thus
+$m\to2(\rho+1)-\tr B=\rho+3$, giving the strict test.
+
+\smallskip\noindent\emph{A positive and a negative radius diverge.}
+Suppose $d$ stays bounded. If $b$ diverges alongside $a$,
+then $1/c-1/d\to(\rho-1)v_*>0$ by \eqref{eq:nb-trace}.
+In particular $c<d$ near the pole, so $c$ is bounded too.
+Moreover $\lambda_a-\lambda_b=O(1)$. Indeed
+$m_1=B_{aa}$ increases to a strictly positive limit, so
+$1/a\gtrsim v_*-v$, while $1/b\le\rho(v_*-v)$.
+The variance estimate and $P>0$ imply
+\[
+ H(\lambda_b-x)(x-\lambda_c)
+   < z^2\le(\lambda_a-x)(x-\lambda_c).
+\]
+Since $x>\lambda_c$, we obtain
+$(H-1)(\lambda_a-x)<H(\lambda_a-\lambda_b)$.
+In particular $x=\lambda_a+O(1)\to\infty$.
+
+Put $E^2=E_a^2+E_b^2$ and $I_*^2=I_c^2+I_d^2$.
+The mean identity gives $I_*^2=O(1/x)$.
+To compare the two projections even when $E$ is small,
+use \eqref{eq:nb-lanczos} on the bounded pair and
+$\langle i,e\rangle=0$:
+\[
+ I_*\le\frac{|z|\sqrt{1-E^2}}{x-\lambda_d},
+ \qquad
+ E\ge |I_a E_a+I_b E_b|
+ = |z|\sum_{l=c,d}\frac{E_l^2}{x-\lambda_l}
+ \ge \frac{|z|(1-E^2)}{x-\lambda_c}.
+\]
+Thus $E>0$ and $\limsup I_*/E\le1$: on any subsequence
+with $E\to0$ divide the two inequalities, and elsewhere
+use $I_*\to0$. Since $H>1$, \eqref{eq:nb-gap} is strictly
+positive near the pole. But the strictly positive difference
+$1/b-1/a$ would have to tend to zero. This excludes the
+simultaneous divergence.
+
+We are left with $a$ alone, which gives $g\in\mathcal U$
+by Lemma~\ref{lem:cc-sign}.
+\end{proof}
+
+
+\paragraph{A mixed tilt opens the residual angle.}
+We next show that the residual in \eqref{eq:cc-residual}
+cannot be a half-turn for a mixed tilt. The same calculation
+measures the opening to first order at an in-plane tilt.
+All eigenvectors below are in the fixed reflected coordinates.
+
+\begin{lemma}[Survival of the weak projection]\label{lem:nb-projection}
+For $p>0$, whenever $g\in\mathcal U$,
+\[
+                 F(g)=4\lim_{v\uparrow v_*} I_d(v)^2 .
+\]
+This is strictly positive if $q\ne0$. At each $p>0$, for all
+sufficiently small $|q|$, the first pole belongs to the same
+simple-pole chart and $F(pj+qn)\ge c_0 q^2$ for some $c_0>0$.
+\end{lemma}
+\begin{proof}
+The diverging line tends to $e$. In its complement the
+limiting signed block $J|_{e^\perp} W$ is symmetric with
+one positive and two negative eigenvalues. Its positive line
+is the limit of the $d$ line: the other two eigenvalues
+are separated from it by sign, and the residual converges in
+the graph frames of Lemma~\ref{lem:cc-sections}. If $u$ spans
+that positive line, then
+\[
+  \pol W=(2ii^\top-I_3)(2uu^\top-I_3).
+\]
+Taking the trace gives the formula.
+
+\smallskip\noindent\emph{No loss of projection at the pole.}
+For a mixed tilt $I_d$ never vanishes before the pole by
+\eqref{eq:nb-lanczos} and Corollary~\ref{cor:nb-nozero}.
+It remains to prevent it from tending to zero there.
+Write $y_l$ for the signed eigenvalue of radius $l$ and
+$\lambda=\log a$. The eigenvector equation yields
+\begin{equation}\label{eq:nb-log-id}
+ (\log|I_d|)'=
+ 2\sum_{l\ne d}\frac{\Lmean(d^2,l^2)}{d-y_l}
+       \left(I_l^2+H I_l E_l\,\frac{\lambda_d-x}{z}\right).
+\end{equation}
+The three bounded radii stay in a compact positive interval.
+For large $\lambda$, we have
+$x=\lambda I_a^2+O(1)$ and $E_a^2\to1$.
+Since $z$ is increasing and
+$zE_a=(\lambda-x)I_a$, this gives
+\[
+ \left|\frac{\lambda_d-x}{z}\right|\le C,\qquad
+ |I_a E_a|\left|\frac{\lambda_d-x}{z}\right|
+         \le C\big(I_a^2+1/\lambda\big).
+\]
+Indeed $\lambda-x\ge\lambda/2$ eventually, so
+$\lambda |I_a|\le 2z$ there. The $b,c$ coefficients in
+\eqref{eq:nb-log-id} are bounded even at a tie with $d$,
+and the $a$ coefficient is $O(a/\lambda)$. Thus
+\[
+  \big|(\log|I_d|)'\big|
+       \le C+C\frac a\lambda\big(I_a^2+1/\lambda\big).
+\]
+The right hand side is integrable. In the first-section clock
+$\dd r=\dd\lambda/\lambda$, one has
+$(a/\lambda)\dd v=\dd r/B_{aa}$, with $B_{aa}\to\rho$,
+and $I_a$ decays exponentially in $r$ by the offset bound
+in Lemma~\ref{lem:cc-sections}. This proves strict positivity.
+
+\smallskip\noindent\emph{Uniformity near $q=0$.}
+At $q=0$ the line $n$ is decoupled with positive eigenvalue
+$1/v$, and Lemma~\ref{lem:cc-plane} gives a simple first
+pole on $e$. The other positive eigenvalue satisfies $a>1/v$:
+its pairing is at least $-1$ and strictly greater near zero
+by the incoming weak rotation. Hence the positive pair is
+separated on any compact pre-pole interval away from zero.
+Fix a sufficiently small $v_0>0$. At that time the entrance
+expansion in Lemma~\ref{lem:nb-order} gives, with a choice
+of signs,
+\[
+  E_d(v_0)= q\,v_0^\alpha
+       \left(\frac{c_e}{1+1/\rho}+o_{v_0\downarrow0}(1)\right).
+\]
+Indeed the mixed $ne$ entry of $vY$ has leading coefficient
+$\pm c_e q$, and the $j$ component of $u_d$ costs
+$O(|q|v^{2\alpha-2})$ by the same positive-pair gap.
+The error estimates retain the factor $q$: reflection in
+$n$ makes these entries odd, and the block perturbation
+bounds also hold after one $q$ derivative by the analytic
+entry expansion. Equivalently, on a fixed complex disk in
+$q$ the weak perturbation is $O(v^{2\alpha})=o(v^2)$
+after eliminating $e$, so the simple $d$ projection extends
+there with the same bounds.
+
+At $q=0$ we have $z(v_0)>0$ by the same entrance signs
+($I_a,E_a>0$ and $a$ strictly largest). Thus
+\eqref{eq:nb-lanczos} implies $|I_d(v_0)|\ge c_1|q|$
+in a neighborhood. On the compact interval from $v_0$
+to the first large-radius section, the right side of
+\eqref{eq:nb-log-id} is uniformly bounded for nearby
+nonzero $q$, since $z\ge z(v_0)$ and the positive pair
+stays separated. The integrable passage estimate above is
+uniform there as well, by the open first-section bounds.
+Consequently the lower bound survives up to the pole.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nb-all}]
+First consider a sequence with $s,\delta L\to0$, $\mu$
+in a compact positive interval and limiting $q\ne0$.
+Pass to subsequences in all compact data. The normal-tilt
+test covers limiting $p=0$. Otherwise, by
+Corollary~\ref{cor:nb-nozero} and Lemma~\ref{lem:nb-pole},
+either the limiting alignment exceeds $\rho-1$ before the
+first pole or $g\in\mathcal U$. In the latter case the
+alignment tends to $\rho-1+F(g)>\rho-1$ by
+Lemma~\ref{lem:nb-projection}. In either case a fixed pre-pole
+observation contradicts the failure ceiling for the physical
+solutions. This proves the first assertion by compactness.
+
+Now let $p$ stay in a compact positive interval and vary
+$q\in[-Q,Q]$. Any failed parameters must tend to zero.
+At the limiting $q=0$ the reversed $n$ line gives $F=0$.
+In the second section of Lemma~\ref{lem:cc-sections},
+\[
+        \Phi(0)=0,\qquad
+        \Phi(q)^2\ge 2-2\cos\Phi(q)\ge F(pj+qn)\ge c_0q^2 .
+\]
+Thus $\Phi'(0)\ne0$. Choose a small fixed interval about
+zero on which the derivative has constant sign and is
+bounded away from zero.
+
+For clarity we detail how this transverse zero transfers to
+the physical equations. After the second section join the
+two returning directions and wait a fixed time until their
+block is as close to its compression as required. Reset time
+to $T$ in the autonomous equation. In the midpoint coordinates
+of Section~\ref{sec:pair-bounds}, the even data $(A,C,b,H,p)$
+stay bounded in $C^1$ in the parameter $q$, the tilt and active
+skew $(w,a)$ tend to zero in $C^1$, and the small angle
+$\phi$ tends in $C^1$ to $\Phi$, up to a common choice of sign.
+Indeed the limiting returned lines are aligned, with diagonal
+active block, and the scaled small block tends to $V$.
+The fixed wait preserves these statements by the bounded
+cross quotients and the $O(1/T)$ intrinsic speed of the
+scaled small block.
+
+The remaining compression tends to $I_2$ and the active one
+has least eigenvalue at least $1-o(1)$. Thus the weighted
+comparison \eqref{eq:switch-weighted} applies uniformly,
+as in the proof of Theorem~\ref{thm:critical-end}. Two
+failures would satisfy
+\[
+    c_2|q_1-q_2|\le|\phi(q_1)-\phi(q_2)|
+                    \le o(1)|q_1-q_2|.
+\]
+Here the small factor on differences of the even data comes
+from $W_1(0)=o(1)$ in that comparison.
+
+For existence take the two ends of the small interval.
+Their small angles have opposite signs and are bounded
+away from zero, whereas $|w|+|a|=o(1)$. The winding argument
+at the end of the proof of Theorem~\ref{thm:critical-end}
+applies verbatim: deform the section arc to diagonal active
+data and a pure small rotation, retaining the angle.
+The two ends stay successful by \eqref{eq:switch-decay}
+throughout the deformation. Closing by their training paths
+then gives one full turn in the small plane, impossible if
+the whole arc succeeded. This proves existence and uniqueness
+along each sequence, hence uniformly by compactness.
+For $\delta=0$, the line $n$ at $q=0$ stays reversed, locating
+the unique exception.
+\end{proof}
+
+The ratio $\rho$ may be arbitrarily close to one but stays
+in a fixed compact subinterval of $(1,\infty)$ in the uniform
+result. The argument does not address coalescence with the
+fourth singular value, nor arbitrary weak spectral spreads.

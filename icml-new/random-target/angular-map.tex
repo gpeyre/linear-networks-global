@@ -1,0 +1,389 @@
+\section{A finite-time obstruction to an open collapse basin}\label{sec:angular-map}
+
+Fix the target spectrum and vary only the initial rotation. If some
+open set of rotations loses a plane, the polar factors at late times
+must do more than approach a saddle. They must cover nearby rotations
+with opposite orientations. This gives a test for the conjecture
+using only the finite-time equation and its first variation. It does
+not require identifying the limiting plane of a perturbed trajectory.
+
+Throughout this section $D$ has simple positive entries. Write
+\[
+ F_t(R)=\pol X_t(R),\qquad f(Q)=\ip QD,\qquad m_t=f\circ F_t,\qquad
+ j_t(R)=\det \dd F_t(R).
+\]
+The determinant uses oriented orthonormal frames obtained by left
+translation from the same basis of skew matrices. We use $m_t$ as
+a function on $\SO(d)$, rather than the alignment of one trajectory.
+List the distinct critical values of $f$ in increasing order as
+\[
+ \lambda_0<\dots<\lambda_p=\tr D .
+\]
+The critical rotations are precisely the diagonal sign matrices of
+determinant one: if $Q^\top D$ is symmetric, it squares to $D^2$
+and hence is diagonal. By \eqref{eq:limit}, $m_\infty$ takes values
+in this list. The least value is attained at a unique rotation, and
+the largest is equivalent to success. We allow coincidences between
+different signed sums.
+
+\subsection{Which components count?}
+
+For $1\le i<p$ pick any $h_i\in(\lambda_{i-1},\lambda_i)$. Form the
+open set $\{m_t>h_i\}$ and retain just those connected components
+$V$ on which $\sup_V m_t\le\lambda_i$. Denote their union by $B_i(t)$.
+The connectivity requirement is essential: a trajectory that has
+not yet reached $\lambda_i$ may already be connected to the identity
+through rotations with alignment above $h_i$.
+
+\begin{theorem}[Finite-time characterization]\label{thm:components}
+For every simple spectrum and normalized Haar measure $\mu$,
+\begin{equation}\label{eq:component-volume}
+ \mu\{\text{failure}\}=\lim_{t\to\infty}
+                 \sum_{i=1}^{p-1}\mu(B_i(t)).
+\end{equation}
+If this probability is positive, then for some $i$, some fixed open
+ball of positive radius lies in $B_i(t)$ for every sufficiently large
+$t$. Conversely this last property implies positive probability.
+The limit is independent of the choices of the $h_i$.
+\end{theorem}
+\begin{proof}
+Put $U_i=\{m_\infty>h_i\}=\bigcup_t\{m_t>h_i\}$. This is open by
+monotonicity. On $U_i$ the level set $E_i=\{m_\infty=\lambda_i\}$
+is relatively closed and locally an analytic zero set at each of
+its points by Lemma~\ref{lem:local}. Indeed there the ceiling at
+$\lambda_i$ selects exactly the given split. On each connected
+component of $U_i$, either $E_i$ is the whole component or it is
+null, by the analytic argument of Theorem~\ref{thm:cap}. There are
+only countably many components.
+
+If $R$ belongs to a whole component of failures at this level, then
+as soon as $m_t(R)>h_i$, its finite-time component stays within that
+same component of $U_i$. Thus $R\in B_i(t)$ thereafter. In fact a
+small connected ball about $R$ already satisfies the strict inequality
+at one finite time and works forever. Conversely, if $m_\infty(R)$
+is higher than $\lambda_i$, then $m_t(R)>\lambda_i$ eventually;
+if lower, it never exceeds $h_i$. This proves almost-everywhere
+convergence of the respective indicators. The lowest level contributes
+only its minimizing rotation. Integration proves \eqref{eq:component-volume}.
+\end{proof}
+
+\paragraph{A monotone volume certificate.}
+The counting formula has a one-sided version. Start with
+$g_t(R)=\max\{F_D(R),m_t(R)\}$, where $F_D$ is the corrected
+alignment in Section~\ref{sec:cap}. Thus $g_t$ increases to
+$m_\infty$. For each $1\le i<p$ let $V_i(t)$ be the union of the
+components of $\{g_t>\lambda_{i-1}\}$ meeting $\{g_t>\lambda_i\}$.
+Set
+\[
+ S_t=\bigcap_{i=1}^{p-1}V_i(t).
+\]
+Then $S_t$ increases, $S_0$ is precisely the corrected angular test
+$F_D>\lambda_{p-2}$ when $p\ge2$, and
+\begin{equation}\label{eq:monotone-volume}
+ \mu(S_t\cap\{\text{failure}\})=0,\qquad
+ \mu(S_t)\uparrow\mu\{\text{success}\}.
+\end{equation}
+Indeed a path witnessing membership of $V_i(t)$ still works at any
+later time. It lies in $U_i=\{m_\infty>\lambda_{i-1}\}$ and reaches
+a point above $\lambda_i$. The analytic argument on that component
+therefore excludes a positive-measure basin at level $\lambda_i$.
+The minimum level is already null. Every successful rotation eventually
+has $g_t>\lambda_{p-1}$, so belongs to all the $V_i(t)$.
+The initial equality follows from Lemma~\ref{lem:superlevel}.
+One can certify a point by exhibiting paths, without computing
+all the components. No uniformity in $d$ of this exhaustion is claimed.
+
+\subsection{Why orientation must reverse}
+
+The crucial distinction is between a critical rotation of $f$ and a
+critical point of $m_t$. A trajectory cannot reach a critical rotation
+of $f$ in finite time unless it started there. Indeed
+\begin{equation}\label{eq:angular-pinning}
+ F_t^{-1}(\{J\})=\{J\}\quad\text{for every signed critical rotation }J .
+\end{equation}
+To see this, write $X=QH$ and $G=\skw(Q^\top D)$. The polar equation is
+$\dot Q=Q\mathcal L_H G$, where
+$\mathcal L_H G=\int_0^1 H^{1-s}G H^s\,\dd s$.
+Along the given positive path $H(t)$ the constant $Q=J$ solves this
+equation, so backwards uniqueness applies, and the converse follows
+by forward uniqueness.
+
+\begin{proposition}[Opposite orientations in each component]\label{prop:fold}
+Let $V$ be a component counted in $B_i(t)$. Then
+\begin{enumerate}
+\item $m_t$ attains a maximum in $V$, with value in $(h_i,\lambda_i]$.
+At each maximizer $R$,
+\[
+   \dd F_t(R)^*\,\nabla f(F_t(R))=0,\qquad
+                  \nabla f(F_t(R))\ne0 .
+\]
+\item For almost every $Q\in F_t(V)$, the numbers of positive and
+negative Jacobian preimages in $V$ agree and are nonzero. In every
+nonempty open subset of $F_t(V)$ there are such values.
+In particular $j_t$ takes both signs on $V$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The boundary of $V$ is contained in $\{m_t=h_i\}$. No critical
+rotation of $f$ belongs to $F_t(V)$. The only candidate has value
+$\lambda_i$, and \eqref{eq:angular-pinning} would put that same
+rotation $J$ in $V$. But $J$ has at least two negative signs. Perturb it
+by rotating within their plane: $f$ strictly increases, and
+$m_t\ge f$ on initial rotations. Such perturbations would belong to
+$V$ and contradict its ceiling. Compactness of $\overline V$ and
+the chain rule now prove the first assertion.
+
+The map $F_t:V\to\{f>h_i\}$ is proper: the boundary maps to the
+excluded level. The target is connected, since every component of
+this superlevel contains a local maximum of $f$ and the identity
+is its only local maximum. The oriented degree is constant across
+this target and equals zero at the identity, which has no preimage
+in $V$. At any regular value the degree is the signed count of the
+finitely many preimages. Sard's theorem gives the second assertion
+once the image has nonempty interior. Indeed $j_t$ is analytic
+and cannot vanish on an open set: on the whole group $F_t$ is
+homotopic to the identity via $F_s$, $0\le s\le t$, so has degree
+one. Thus every open subset of $V$ contains a regular point and its
+image contains an open set.
+\end{proof}
+
+The argument needs neither global injectivity nor positive determinant
+at all rotations. It is enough to rule out orientation reversal over
+small neighborhoods of finitely many signed rotations. We make the
+size of these neighborhoods precise.
+
+\begin{theorem}[Localization at a failed sign pattern]\label{thm:fold}
+If failure has positive Haar probability, there is a critical
+rotation $J\ne I$, constants $c,C>0$ and an open component $U$
+consisting of failures with the same split such that, at every
+sufficiently large time, there are $R_+,R_-\in U$ satisfying
+\begin{equation}\label{eq:double-cover}
+ F_t(R_+)=F_t(R_-)=Q,\quad j_t(R_+)>0>j_t(R_-),\quad
+ 0<\|Q-J\|_F\le C\exp(-ct/\log t).
+\end{equation}
+The starts in $U$ stay a fixed positive distance from $J$.
+Consequently, for almost-sure convergence it suffices to show
+nonnegativity of $j_t$ over the inverse images of balls of radius
+$t^{-1}$ about the nonidentity critical rotations along any unbounded
+sequence of times. The condition may be checked separately for each
+fixed simple spectrum.
+\end{theorem}
+\begin{proof}
+Take a component $U$ of $U_i$ contained in $E_i$ as in
+Theorem~\ref{thm:components}. The split is locally constant there
+by Lemma~\ref{lem:local}, hence constant. Denote the limiting polar
+rotation by $J$, positive on the retained indices and negative on the
+missing ones. The sign start $J$ has a neighborhood disjoint from $U$:
+by Lemma~\ref{lem:signs} its split has empty interior there, and
+$U$ is open.
+
+Fix a point of $U$. On a sufficiently small ball $W$ about it,
+all trajectories enter the same chart \eqref{eq:chart} at one fixed
+late time and obey the same ceiling. By Lemmas~\ref{lem:graph}
+and~\ref{lem:local} the cross block is uniformly $O(\e^{-\gamma u})$
+and the retained error $p$ satisfies the same estimate, reducing
+$\gamma$ if necessary, by the stable equation for $p$.
+Here $u=\int_{t_0}^t\dd s/\log s$. The ceiling in
+\eqref{eq:ceiling-local} gives $|\skw Z|\le C(|p|+|x_-|)$.
+Since $Y$ stays near a negative definite matrix,
+$\|\pol Y+I\|_F\le C|\skw Z|$ by comparison with $\sym Y$.
+Thus $F_t(W)$ is in the indicated ball about $J$. For all sufficiently
+large $t$, shrinking $W$ once, it is the image of a subset of one
+counted component $V\subset U$. The image contains an open set by
+analyticity and degree one. Choose a regular value there and use
+Proposition~\ref{prop:fold}. The strict lower bound on distance follows
+from \eqref{eq:angular-pinning}.
+\end{proof}
+
+\subsection{One regular level per interval suffices}
+
+There is a second way to use the same obstruction. It involves no
+asymptotic rates or Jacobian determinants. Fix a regular value $h$
+of $f$ and consider the first passage time
+\[
+ \tau_h(R)=\inf\{t:m_t(R)\ge h\}
+ \qquad\text{on }\{f<h<m_\infty\}.
+\]
+This domain is open, and $\tau_h$ is analytic there: at a crossing
+$\partial_t m_t>0$ by \eqref{eq:align} since $h$ is regular.
+
+\begin{proposition}[A necessary local minimum]\label{prop:passage}
+If failure has positive probability then for some $1\le i<p$ and
+\emph{every} $h\in(\lambda_{i-1},\lambda_i)$, $\tau_h$ has an
+interior local minimum. Equivalently, a sufficient test for the
+conjecture at this spectrum is to rule out such minima at just one
+chosen regular level in each interval below the highest failure value.
+\end{proposition}
+\begin{proof}
+Use the component $U$ from Theorem~\ref{thm:fold}.
+On $\partial U$ one has $m_\infty\le\lambda_{i-1}$, since components
+of the open set $U_i$ are relatively closed there. In fact
+$f\le\lambda_{i-1}$ throughout $U$: otherwise a maximum over the
+closure would give an interior local maximum of $f$ other than the
+identity. Thus all of $U$ is in the domain of $\tau_h$, and $\tau_h$
+tends to infinity on approaching the boundary. Indeed bounded hitting
+times along such a sequence imply $m_T\ge h$ at a boundary point for
+some finite $T$, by monotonicity and continuity. Hence the minimum
+on $U$ is attained inside it.
+\end{proof}
+
+At such a minimum, with $t=\tau_h(R)$, differentiation of
+$m_{\tau_h(R)}(R)=h$ gives the finite-time necessary conditions
+\begin{equation}\label{eq:passage}
+ m_t(R)=h,\qquad \nabla_R m_t(R)=0,\qquad
+ \nabla_R^2 m_t(R)\preceq0,\qquad \partial_t m_t(R)>0 .
+\end{equation}
+Thus it would even suffice to find one direction of strictly positive
+second variation at each stationary crossing of the selected levels.
+By Theorem~\ref{thm:middle} the first interval can be omitted.
+
+\subsection{A finite-dimensional test for the sign}
+
+The following representation avoids differentiating any singular
+vectors. Along one trajectory put $H=(X^\top X)^{1/2}$ and solve,
+for each initial skew direction $A$,
+\begin{equation}\label{eq:polar-variation}
+ \dot Y_A=\dd\K_X[Y_A](D-X)-\K_X Y_A,\qquad Y_A(0)=RA .
+\end{equation}
+Then the sign of $j_t$ is the sign of the determinant of the
+linear map on skew matrices
+\begin{equation}\label{eq:jac-test}
+ A\longmapsto \skw(Q^\top Y_A).
+\end{equation}
+Indeed $Q^\top\dd F_t[RA]=\Omega_A$ solves
+$H\Omega_A+\Omega_AH=2\skw(Q^\top Y_A)$, and the Sylvester
+operator on the left has positive determinant. At each critical
+start $J$, $j_t(J)>0$ for every finite time. In the polar equation
+the derivative with respect to $H$ vanishes there since $G=0$.
+The angular variation therefore solves a homogeneous linear
+equation on skew matrices starting from the identity map, with
+positive determinant by Liouville's formula. The obstruction in
+Theorem~\ref{thm:fold} concerns other preimages approaching $J$.
+
+\subsection{Two cases with a positive angular Jacobian}
+
+\begin{proposition}[No reversal in the plane or at a conformal target]
+\label{prop:angular-positive}
+If $d=2$ with arbitrary positive spectrum, or if $D=cI$ in any
+dimension, $F_t$ is an orientation-preserving diffeomorphism at
+every finite time.
+\end{proposition}
+\begin{proof}
+In the plane write $D=cI+\delta\diag(1,-1)$, $c>|\delta|$.
+Let $Q=R_\theta$ be rotation by $\theta$. In the frame
+$S=R_{-\theta/2}$ the symmetric part of $Q^\top D$ is diagonal,
+with entries $C_\pm=c\cos\theta\pm\delta$. This frame also
+diagonalizes the polar radius $H$. Indeed, with $h=\log H$ and
+$\Omega=Q^\top\dot Q$, the log-radius identity in the proof of
+Lemma~\ref{lem:qframes} gives, in any dimension,
+\[
+ \dot h+[\Omega/2,h]
+    =\tfrac12(H\sym(Q^\top D)+\sym(Q^\top D)H)-H^2 .
+\]
+Since $\dot S=-\Omega S/2$, the left side in this frame is
+$\partial_t(S^\top hS)$. Diagonality follows by uniqueness from
+$h(0)=0$. Thus the two diagonal entries $\sigma_\pm$ of $S^\top H S$
+and $W=\Lmean(\sigma_+,\sigma_-)$ satisfy
+\[
+ \dot\sigma_i=\sigma_i^2(C_i-\sigma_i),\qquad
+ \dot\theta=-cW\sin\theta .
+\]
+For $0\le\theta_0\le\pi$ set $v_i=-\partial_{\theta_0}\log\sigma_i$
+and $w=\partial_{\theta_0}\theta$. Then
+\[
+ \begin{aligned}
+ \dot v_i&=\sigma_i(C_i-2\sigma_i)v_i+c\sigma_i\sin\theta\,w,\\
+ \dot w&=-cW\cos\theta\,w+
+       c\sin\theta\sum_{i=\pm}\sigma_i(\partial_i W)v_i .
+ \end{aligned}
+\]
+The angle remains in $[0,\pi]$ and both partial derivatives of the
+logarithmic mean are positive. All off-diagonal coefficients are
+nonnegative. Starting from $(0,0,1)$ we get $v_i\ge0$ and $w>0$ by
+variation of constants. Reflection gives an analytic circle
+diffeomorphism with analytic inverse, respecting complex conjugation.
+
+For $D=cI$ in any dimension the initial rotation planes are preserved
+and undergo the same scalar circle map. Applying this map and its inverse by matrix
+functional calculus gives inverse smooth maps even at repeated
+eigenvalues (extend the analytic circle functions to an annulus).
+Thus $j_t>0$ everywhere in this model.
+\end{proof}
+
+\paragraph{A numerical check of the stronger sign condition.}
+The script \texttt{angular\_map.py} integrates \eqref{eq:polar-variation}
+for a basis of all skew directions. It uses first divided differences
+of the logarithmic mean in squared singular values. For example, in
+singular frames put $x_i=\sigma_i^2$, $E=U_X^\top(D-X)V_X$ and
+$Y=U_X^\top Y_A V_X$. With
+\[
+ B_{ikj}=\frac{\Lmean(x_i,x_j)-\Lmean(x_k,x_j)}{x_i-x_k}
+\]
+extended continuously at ties, the $ij$ entry of
+$U_X^\top(\dd\K_X[Y_A](D-X))V_X$ equals
+\[
+ \sum_k B_{ikj}(Y_{ik}\sigma_k+\sigma_iY_{ki})E_{kj}
+ +\sum_k B_{jki} E_{ik}(\sigma_kY_{kj}+Y_{jk}\sigma_j).
+\]
+This follows by differentiating each power in \eqref{eq:flow}.
+The script checks this derivative by centered differences at simple
+and repeated singular values and checks the exact answer
+$\dd F_t(I)=\e^{-t}\mathrm{Id}$ at $D=I$.
+
+Using seed $730$, we alternated Haar rotations and perturbations of
+signed rotations, with singular values sampled independently and
+uniformly on the log scale in $[10^{-2},1]$ before dividing by their
+maximum. We used 25 trials in each dimension $3,4,5,6$ and 10 in
+each dimension $8,10$, at times $2^j$ for $-3\le j\le6$.
+Of 1200 evaluations, 1160 gave a positive determinant and 40 were
+unresolved; none gave a resolved negative determinant. We discarded
+cases where the smallest singular value of the angular differential
+was no larger than twenty times the difference between two numerical
+resolutions or $10^{-10}\max(1,\|\dd F_t\|_{\op})$. These are
+diagnostics, not rigorous sign bounds. In fact a targeted experiment
+at later times gives a different answer.
+
+\paragraph{A sign reversal in dimension four (numerical).}
+Run \texttt{python angular\_map.py --stress} with
+\[
+ D=\diag(.05,.34,.67,1),\qquad
+ R=I-2B(B^\top B)^{-1}B^\top,\qquad
+ B^\top=\begin{pmatrix}2&3&2&-9\\2&9&-2&3\end{pmatrix}.
+\]
+The base predictor remains symmetric of inertia $(2,2)$, hence fails.
+The six variations split by transposition into two skew variations
+(rotations inside the two planes) and four symmetric variations
+(moving the planes). The angular determinant factors accordingly,
+using oriented frames with the negative plane first at both ends.
+To avoid losing a contracting direction, the script periodically
+orthonormalizes the \emph{full matrix} variations within each group
+by QR with positive triangular diagonal. This changes neither sign.
+We report the two determinants after this normalization and the
+unscaled Frobenius norm of the predictor response to unit angular
+speed in the initial negative plane.
+\begin{center}
+\begin{tabular}{rccc}
+\hline
+$t$ & Within planes & Between planes & Response\\
+\hline
+120 & $7.05\,10^{-4}$ & $1.17\,10^{-4}$ & $0.7100$\\
+147 & $8.84\,10^{-5}$ & $-3.80\,10^{-7}$ & $0.7232$\\
+180 & $7.64\,10^{-6}$ & $-2.73\,10^{-9}$ & $0.7427$\\
+240 & $1.06\,10^{-7}$ & $-1.97\,10^{-14}$ & $0.7813$\\
+\hline
+\end{tabular}
+\end{center}
+The displayed values agree at relative tolerances $10^{-9}$ and
+$10^{-12}$, with QR intervals three and one respectively. At $t=240$
+the polar factor is within $0.0025$ of $\diag(-1,-1,1,1)$, already
+inside the $1/t$ ball of Theorem~\ref{thm:fold}. This is evidence
+against unrestricted positivity. It establishes neither an asymptotic
+sign nor an open basin: the example is an involution and the reversal
+occurs in the directions moving the planes. Section~\ref{sec:response}
+instead tests for growth of one variation without taking a determinant.
+
+\paragraph{Scope.}
+The new criterion is sufficient, not an assertion that the polar
+map is always one-to-one. For a general spectrum one has to control
+the term $\dd\K_X[Y_A](D-X)$ in \eqref{eq:polar-variation}; positivity
+of $\K_X$ alone says nothing about the sign in \eqref{eq:jac-test}.

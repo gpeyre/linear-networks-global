@@ -1,0 +1,692 @@
+\section{Excluding an interval of failures in dimension three}
+\label{sec:ray}
+
+A change of surviving direction takes longer and longer as the
+initial rotation approaches a boundary between two splits. On this
+time scale the angle required for failure is given by an explicit
+integral. Its expansion in the initial perturbation contains fractional
+powers. For almost every spectrum these powers are incompatible with
+analyticity of the initial data. This argument permits arbitrary
+finite order of contact with the boundary.
+
+\begin{theorem}[Almost every spectrum in dimension three]\label{thm:ray}
+For Lebesgue-almost every $0<a<b<c$, set $D=\diag(a,b,c)$.
+For \emph{every} nonzero skew matrix $\Omega$ of size three,
+at most countably many rotations
+\[
+           R=\exp(s\Omega),\qquad 0<s\|\Omega\|_{\op}<\pi ,
+\]
+fail to learn $D$. In particular Conjecture~\ref{conj} holds in
+dimension three.
+\end{theorem}
+
+The exceptional set of spectra in this proof has no dependence on
+the ray. It is defined by a countable list of resonances and the
+zero set of one nontrivial analytic coefficient, specified in
+Lemma~\ref{lem:ray-powers}. The argument makes no assertion that
+all individual nonsymmetric targets are learned.
+
+\paragraph{Reduction to a single switch.}
+Fix a ray as in the theorem. The limit at a failure retains just
+one value. Retaining $a$ requires a half-turn by
+Theorem~\ref{thm:middle}, impossible on the ray. For either remaining
+split the set of its occurrences is locally an analytic zero set
+at each of its points, by Lemma~\ref{lem:local}. If it has no
+interior on the ray, its points are isolated within that set,
+and hence countable. Otherwise take a component of the interior
+for a fixed split and its left endpoint. This endpoint is positive
+by openness of success near the identity. It is a failure, and it
+cannot have the same split by the one-variable identity theorem.
+At the endpoint $m_\infty=\sup_t m(t)$ cannot exceed its
+right-hand limit by lower semicontinuity. Since the alignments
+$2b-\tr D$ and $2c-\tr D$ are distinct, the only possibility,
+writing $h$ for displacement to the right, is
+\begin{equation}\label{eq:ray-switch}
+       h=0:\ \text{retain } b,\qquad
+       0<h<h_0:\ \text{retain } c .
+\end{equation}
+We will exclude \eqref{eq:ray-switch} for any real analytic curve
+$R(h)$ with $-1\notin\operatorname{spec}R(0)$. This proves the
+ray assertion. Polar coordinates for the principal logarithm and
+Fubini then give Haar-nullity for each such $D$; local singular
+coordinates give the target assertion. The failure set is measurable
+since success is open.
+
+\paragraph{Plan of the proof.}
+We rescale $h$ at a late time just enough to see the surviving
+axis move. The first nontrivial motion is a rotation in the
+$(b,c)$ plane. Its speed follows from the common-subspace
+equation derived below. The variables that
+measure failure of symmetry are exponentially small. We retain
+their first nonzero contribution to the angle, including products
+with the tilt and shape of the small plane. On the limiting orbit
+these variables solve a triangular linear system. Analyticity at
+the start of the switch and decay at the end give incompatible
+boundary conditions for that system.
+
+\subsection{Coordinates at the middle split}
+
+Write $e_a,e_b,e_c$ for unit target axes, with signs chosen as
+needed. Take the late entry and clock of Section~\ref{sec:pair-bounds}:
+$u=\int_T^t\dd r/\log r$, $L=\log t$, and write $\epsilon_t=L/t$.
+Primes initially denote $\dd/\dd u$. The active midpoint axis is
+a unit vector $n$ near $e_b$ at entry. Use the following moving
+basis of its orthogonal complement:
+\[
+ \begin{aligned}
+ k&=\cos\theta\,e_b+\sin\theta\,e_c,&
+ f&=-\sin\theta\,e_b+\cos\theta\,e_c,\\
+ n&=\sqrt{1-x^2}\,k+x e_a,&
+ e&=\sqrt{1-x^2}\,e_a-xk .
+ \end{aligned}
+\]
+Put $N=(e,f)$ and $F=(n,N)$. Then
+\begin{equation}\label{eq:ray-frame}
+ v=N^\top n'=
+ \begin{pmatrix}x'/\sqrt{1-x^2}\\ \sqrt{1-x^2}\,\theta'\end{pmatrix},
+ \qquad
+ \Gamma=N^\top N'=\begin{pmatrix}0&x\theta'\\-x\theta'&0\end{pmatrix}.
+\end{equation}
+This change from a horizontal basis rotates the small block on
+both sides by the same basis change, preserving its polar angle.
+Use the midpoint representation
+\[
+ \begin{gathered}
+ U=F\exp J(w),\quad V=F\exp(-J(w)),\quad
+ X=U\diag(B,Y/t)V^\top,\\
+ Y=-S_\phi H S_\phi,\qquad S_\phi=\exp(\phi J_2/2),
+ \end{gathered}
+\]
+with $B>0$, $H$ symmetric positive definite, $w=(w_1,w_2)^\top$,
+and $J,J_2$ as in Section~\ref{sec:pair-bounds}. Put
+\[
+ A=n^\top Dn,\quad C=N^\top DN,\quad d=N^\top Dn,\quad
+ O=(w_1,w_2,\phi),\qquad K=\log H .
+\]
+Here $d$ is a column, not the dimension. The variables $O$ are odd
+under transposition. All others are even. For all the real failures
+in \eqref{eq:ray-switch}, $H$ and $H^{-1}$ are uniformly bounded
+and, by \eqref{eq:switch-decay} with scalar active block,
+\begin{equation}\label{eq:ray-decay}
+ |\phi(u)|\le C_0 |w(u)|,\qquad
+ |w(u)|\le C_0 \e^{-\kappa(u-v_0)}|w(v_0)|
+                       \quad (u\ge v_0\ge0).
+\end{equation}
+The estimates are invariant under the basis change; a local basis
+is needed only where the coordinates in \eqref{eq:ray-frame} are used.
+At $h=0$ the state
+\[
+        S=(\theta,x,w_1,w_2,\phi,K,B)
+\]
+tends to $S_*=(0,0,0,0,0,\log\diag(a^{-1},c^{-1}),b)$.
+
+\paragraph{Local equations.}
+Write $E=U^\top D V$, and denote its active entry by $E_{11}$.
+In the $u$ clock
+\begin{equation}\label{eq:ray-fast}
+     B'=L B^2(E_{11}-B),\qquad
+     E_{11}=A+O(|w|^2).
+\end{equation}
+The remaining equations have bounded holomorphic extensions with
+bounded derivatives of each fixed order on a fixed complex neighborhood
+of $S_*$, by the cross expansion of Section~\ref{sec:pair-bounds}.
+We use the same bounds on compact real pieces of the switch, with
+$H,H^{-1},B,B^{-1}$ bounded and $x,w,\phi$ small.
+The linearization at the reference solution has, on the slow
+variables, limiting diagonal entries
+\begin{equation}\label{eq:ray-rates}
+ \lambda=\tfrac12 b(c-b),\quad -\tfrac12 b(b-a),\quad
+ -\tfrac12 b(a+b),\quad -\tfrac12 b(b+c),\quad 0,\quad 0_{K}.
+\end{equation}
+Indeed the common motion is $v=Bd/2$ to leading order, the
+tilt satisfies $w'=-(B/2)(C+A I)w$ to first order at the split,
+and the small-block velocities are $O(\epsilon_t)$ plus frame
+terms quadratic in the tilts. The additional connection in
+\eqref{eq:ray-frame} is quadratic there as well. The linear
+couplings to and from $B$ tend to zero: in the fast row the
+factor $L$ multiplies exponentially small derivatives of $E_{11}$
+along the reference, by Lemma~\ref{lem:graph}. Its own diagonal
+coefficient is $-L(b^2+o(1))$. The odd rows vanish at $O=0$ by transposition symmetry.
+
+\subsection{Resolving the first growing perturbation}
+
+The following step allows a tangential crossing of any finite
+order. We complexify only the perturbation parameter, keeping
+training time real.
+
+\begin{lemma}[An analytic scale for the switch]\label{lem:ray-scale}
+Assume \eqref{eq:ray-switch}. There are an integer $m\ge1$ and
+positive scales $r(u)$ with $(\log r)'=-\lambda/m+o(1)$ such that
+for large $u$, $S(u,r(u)\xi)$ is holomorphic and uniformly bounded
+on $|\xi|\le 3$ in the local chart. Every sequence $u_j\to\infty$
+has a subsequence on which the states at $u_j+v$, with parameter
+$r(u_j)\xi$, converge locally uniformly for $v\le0$, $|\xi|<3$.
+In the limit $x=w=\phi=0$, $K=K_*$, $B=A$, and
+\begin{equation}\label{eq:ray-orbit}
+ \frac{\dd\theta}{\dd v}
+    =\tfrac12 A(c-b)\sin\theta\cos\theta,\qquad
+ A=b\cos^2\theta+c\sin^2\theta .
+\end{equation}
+At $v=0$, $\tan\theta=\delta\xi^m+O(\xi^{m+1})$ for some
+$\delta>0$, choosing the sign of $e_c$. For small positive
+$\xi$ the convergence extends to every fixed positive $v$ and
+$\theta(v)\to\pi/2$ as $v\to+\infty$.
+\end{lemma}
+
+\begin{proof}
+\textit{The first growing coefficient.}
+Expand the solution at each finite time in powers of $h$, writing
+$S_j(u)$ for the coefficient of $h^j$. Call a function subexponential
+if it is $O_\varepsilon(\exp(\varepsilon u))$ for every $\varepsilon>0$.
+As long as the preceding coefficients are subexponential, $S_j$
+satisfies the reference variational equation with subexponential
+forcing, by \eqref{eq:ray-fast}--\eqref{eq:ray-rates} and
+$L=\exp(o(u))$. Either it too is subexponential or its $\theta$
+component $a_j$ satisfies
+\[
+       |a_j|=\exp(\lambda u+o(u)),\qquad
+       a_j'/a_j\to\lambda,\qquad S_j/a_j\to e_\theta ,
+\]
+where $e_\theta$ denotes the coordinate vector.
+For detail, if a coefficient exceeds $\exp(2\varepsilon u)$
+arbitrarily late for some $0<2\varepsilon<\lambda$, divide the
+equation by $\exp(\varepsilon u)$. The forcing then tends to zero.
+Outside a large ball the cone in which the first component dominates
+the norm of the others is forward invariant and the first component
+grows there at rate at least $\lambda-\varepsilon-o(1)$. Outside
+this cone the norm of the others decreases whenever large, since
+its upper derivative is at most $(-\varepsilon+o(1))$ times that
+norm plus $o(1)$. Unboundedness therefore gives entry into the
+cone at large norm. The ratio of the other components to the first
+tends to zero by the same differential inequalities. The negative
+fast diagonal only strengthens these comparisons.
+
+\paragraph{Why some coefficient must grow.}
+Suppose all are subexponential. For every fixed $\sigma>0$ and all
+large $n$, the family $|h|\le \exp(-\sigma n)$ stays in a small
+complex neighborhood of the reference up to time $n$. Indeed the
+Taylor polynomial of any fixed degree $j$ stays close and has
+residual bounded by $|h|^{j+1}\exp(o(n))$ uniformly up to $n$,
+allowing constants depending on $j$. The upper growth bound for
+differences in this neighborhood is a fixed $K_0$ independent of
+$j,n$. To see this, use the maximum of the slow norm and the fast
+modulus. When the latter dominates, \eqref{eq:ray-fast} gives
+strict damping, since $\dd E_{11}$ is small; otherwise the slow
+row is bounded. An initial compact interval costs a fixed factor.
+Gronwall's inequality up to first exit proves the claim upon
+taking $(j+1)\sigma>K_0$.
+
+At any fixed order $k$, the odd coefficients then decay exponentially.
+Use a real forward difference at $0$ with mesh $\exp(-2\sigma n)$.
+The quotient is $O(\exp((2k\sigma-\kappa)n))$ by
+\eqref{eq:ray-decay}; the Taylor remainder after division is
+$O(\exp(-(j+1-2k)\sigma n))$ if the difference uses interpolation
+through degree $j\ge2k$, by Cauchy's bound on the larger disk.
+Choose $\sigma$ small enough that $2k\sigma<\kappa$. Here $n$
+can be any sufficiently large real time in the $u$ clock.
+The same argument applies to the odd
+coordinates in the fixed chart \eqref{eq:chart}, including
+$\skw Z$, since the changes of frame are analytic and preserve
+the even locus.
+
+At a fixed late entry, project the analytic family onto the graph
+of Lemma~\ref{lem:graph} by retaining its stable inputs. The actual
+and projected entry curves differ at a first finite order: equality
+of all orders would contradict \eqref{eq:ray-switch}. At that order
+their difference is a homogeneous variation with zero stable inputs
+and nonzero unstable input. It has subexponential growth and its
+skew small-block component decays exponentially, also for the
+projected family. Indeed the graph contraction gives a fixed
+complex disk with bounded states, and on its real diameter
+\eqref{eq:ceiling-local} gives exponential decay of $\skw Z$.
+The same interpolation applies.
+
+To see the contradiction directly, denote this homogeneous
+variation by $(P,V,W)=(\delta p,\delta x,\delta Z)$. Along the
+reference, $p,x$ decay exponentially in $u$ and $Z\to0$. In the
+linearization of \eqref{eq:split} the three diagonal blocks are
+\[
+ -M+o(1),\qquad (-N+o(1))/L,\qquad
+ (\mathcal A+o(1))/t .
+\]
+All couplings between blocks are exponentially small in $u$:
+at $x=0$ the two diagonal blocks evolve independently and the
+mixed equation vanishes; the diagonal equations are even in $x$.
+Hence for late entry
+\[
+ \frac{\dd}{\dd t}\left(
+ |V_+|^2+|\skw W|^2-|P|^2-|V_-|^2-|\sym W|^2\right)
+ \ge c\left(|P|^2+|V|^2/L+|W|^2/t\right).
+\]
+The expression in parentheses on the left starts strictly
+positive because the entry difference is vertical. Yet $V_+\to0$:
+in the $u$ clock the equation for $V$ is hyperbolic with
+coefficient $-N+o(1)$ and exponentially decaying forcing by
+subexponential growth of $P,W$. For clarity, write its stable
+integral forward and its unstable integral backward, which
+subexponential growth permits. On a sufficiently late tail the
+$o(1)V$ terms give a contraction both in the norm
+$\sup \e^{-\epsilon u}|V|$ and in $\sup \e^{\epsilon u}|V|$
+for small $\epsilon>0$. Uniqueness in the first norm gives decay
+in the second. Since $\skw W\to0$ as well, positivity cannot persist.
+
+\paragraph{The rescaled disk.}
+Let $m$ be the first growing order and put
+$r(u)=(\delta/|a_m(u)|)^{1/m}$ for a sufficiently small fixed
+$\delta>0$. Reverse $e_c$ if needed. The Taylor polynomial through
+degree $m$ has error at time $u$ bounded by
+\begin{equation}\label{eq:ray-remainder}
+      C\big(|h|\,|a_m(u)|^{1/m}\big)^{m+1},
+              \qquad |h|\le 3r(u).
+\end{equation}
+Here are details about the expanding time interval. Set
+$q(v)=|h|\,|a_m(v)|^{1/m}$, so $q'/q\to\lambda/m$ for $h\ne0$.
+On a fixed late tail the polynomial coefficients of order $j\le m$
+are bounded by $C|a_m|^{j/m}$. As long as $q$ is small its residual
+is bounded by $Cq^{m+1}$ in the slow rows and $CLq^{m+1}$ in the
+fast row, by analyticity. For any small $\varepsilon>0$, in a
+sufficiently small neighborhood of $S_*$ the errors $d_s,d_f$
+in slow and fast norms satisfy
+\[
+ \begin{aligned}
+ d_s'&\le(\lambda+\varepsilon)d_s+\varepsilon d_f+C q^{m+1},\\
+ d_f'&\le L(-c_0 d_f+\varepsilon d_s+C q^{m+1}).
+ \end{aligned}
+\]
+These are upper derivative inequalities using the limiting diagonal
+slow matrix and \eqref{eq:ray-fast}. Since
+$(m+1)\lambda/m>\lambda$, the common barrier $C_1q^{m+1}$
+works in both rows after taking $\varepsilon$ small, the tail
+late and $C_1$ large. It covers the Taylor error at the fixed
+start of the tail. Taking $\delta$ small closes the first-exit
+estimate and proves \eqref{eq:ray-remainder}, also for complex $h$.
+
+\paragraph{The limiting motion.}
+On compact translated intervals the fast row tracks $E_{11}$
+with error $o(1)$ by stable convolution, since $E_{11}'$ is bounded.
+The slow rows are equicontinuous and holomorphic on smaller disks.
+Their limits approach $S_*$ as $v\to-\infty$ at rate
+$O(\exp(\lambda v))$, by the polynomial and remainder bounds.
+For real positive $\xi$, \eqref{eq:ray-decay} gives $O=0$ in the
+limit. The common axis then solves
+$n'=\tfrac12 A(I-nn^\top)Dn$ with $A=n^\top Dn$. Its $a$ component
+is zero: its limiting scalar rate at $-\infty$ is strictly negative.
+This gives \eqref{eq:ray-orbit}; the connection vanishes and $K$
+is constant since $\epsilon_t\to0$. The conclusions extend to
+complex $\xi$ by analyticity. At $v=0$ the degree $m$ term is
+exactly $\delta\xi^m$ in the limit. For each small positive $\xi$,
+ordinary continuous dependence of the slow equations, using the
+same fast convolution, extends convergence along every compact
+forward interval of the displayed orbit. This orbit stays in the
+frame chart around the $(b,c)$ arc.
+\end{proof}
+
+\subsection{The angular information that survives rescaling}
+
+One cannot simply divide all the odd variables by their largest
+size. A tilt entirely in the switching plane would give zero angle
+in that limit. The following products retain the two possible
+sources of a smaller transverse tilt:
+\[
+      y=K_{12}/L,\qquad
+      \mathcal V=(w_1,\phi,xO,yO),\qquad
+      X=xw_2,\quad Y=yw_2,\quad W=w_1,\quad \Phi=\phi/2 .
+\]
+In this subsection and the next, $X,Y$ denote scalar products
+of coordinates. The factor $1/L$ in
+$y$ is essential. The shape acts on the tilt through the first
+correction to the logarithmic mean.
+
+\begin{lemma}[Transverse system]\label{lem:ray-system}
+Put $g=c-b$, $\ell=(b-a)/g$ and $p=(b+c)/g$, so that
+$\ell>0$ and $p>1+2\ell$. Under \eqref{eq:ray-switch}, there
+exist four functions $(X,Y,W,\Phi)$, analytic in $\xi$ on a disk
+about zero at $v=0$, not all identically zero, with the following
+property. For each small positive $\xi$, start at these four
+values and at $z=\tan\theta(0,\xi)$ from Lemma~\ref{lem:ray-scale}.
+With dots denoting $\dd/\dd\tau$, $\dd\tau/\dd v=g A/2$ and
+$\tau(0)=0$, the solution of
+\begin{equation}\label{eq:ray-system}
+ \begin{aligned}
+ \dot z&=z,\qquad f_0=\sqrt{1+z^2},\qquad
+      d_0=z/f_0^2,\qquad d_1=z^2/f_0^2,\\
+ \dot Y&=-pY,\\
+ \dot X&=-(p+\ell+d_1)X+d_0Y,\\
+ \dot W&=-(p-1-\ell+d_1)W-pY,\\
+ \dot\Phi&=d_0W+(\ell+d_1)X-d_0Y
+ \end{aligned}
+\end{equation}
+satisfies $\Phi(\tau)\to0$ as $\tau\to+\infty$.
+\end{lemma}
+
+\begin{proof}
+\textit{The cross equations to one more order.}
+In the notation of \eqref{eq:ray-frame}, write
+$b_\theta=(c-b)\sin\theta\cos\theta$ and
+$A_0=k^\top D k$. Direct multiplication gives
+\[
+ d_1^{\rm ax}=\sqrt{1-x^2}(a-A_0)x,\qquad
+ d_2^{\rm ax}=\sqrt{1-x^2}\,b_\theta,\qquad
+ C_{12}=-x b_\theta,\quad C_{22}=b+c-A_0 ,
+\]
+where $d_i^{\rm ax}$ are the entries of $d=N^\top Dn$.
+At $w=\phi=0$ the two cross velocities coincide. With
+$H=\exp K$, the matrix multiplying $d$ in $v$ is
+\[
+ \frac{L\,\Lmean(t^{-2}H^2,B^2I)}{BI+H/t}
+ =\frac B2 (I-H/(tB))
+       \left(I+\frac{(\log B)I-K}{L}\right)^{-1}.
+\]
+The quotient means multiplication by the inverse of the
+denominator. For the difference velocity, to first order in $w$
+at $\phi=0$, the same formula holds with $BI-H/t$ in the
+denominator, acting on $-(C+AI)w$. Indeed the first variations
+of the cross target blocks are $\mp(C+AI)w$ and the covariant
+tilt derivative is $w'+\Gamma w$. These formulas follow by
+adding and subtracting the two cross equations in
+the proof of Lemma~\ref{lem:chart} in the midpoint frames. In both signs the coefficient is
+\begin{equation}\label{eq:ray-logmean}
+ \frac B2\left[I+\frac{K-(\log B)I}{L}+O(L^{-2})\right].
+\end{equation}
+The remainder has the same bound in each fixed number of state
+derivatives. Its off-diagonal entry is $O(|K_{12}|/L^2)$
+by reflection. Dependence of the cross velocities on $\phi$
+is $O(1/L)$ in derivatives, as their leading part is independent
+of the small block. For the angle put $\Omega=U^\top U'$,
+$\Xi=V^\top V'$ and $Q_c=-\exp(\phi J_2)$, the polar factor
+of the rescaled small block. The planar polar equation in these
+frames is exactly
+\[
+  2\Phi'=(\Xi_{cc}-\Omega_{cc})_{21}
+   +\epsilon_t\Lmean(\lambda_1(H),\lambda_2(H))
+                         [\skw(Q_c^\top E_{cc})]_{21}.
+\]
+Indeed left and right changes of frame subtract and add their
+angular velocities, respectively, and scalar rescaling leaves
+the angle unchanged. To first order in the tilt,
+$\Omega_{cc}-\Xi_{cc}=2(wv^\top-vw^\top)$ by expanding the two
+frame exponentials. Thus the frame contribution to $\Phi'$ is
+$v_2w_1-v_1w_2$ to this order.
+
+\paragraph{Bounds with the product weights.}
+We record the error control explicitly. On the compact boxes
+under consideration put $P_0=|x|+|y|$ and $P_1=|w_1|+|\phi|$.
+Uniformly near the switching arc,
+\begin{equation}\label{eq:ray-product-bounds}
+ \begin{aligned}
+ |O'|&\le C_0 |O|,\qquad
+ |x'|+|y'|\le C_0(P_0+P_1),\\
+ |w_1'|+|\phi'|&\le C_0(P_1+P_0|O|),\qquad
+ |\mathcal V'|\le C_0|\mathcal V|.
+ \end{aligned}
+\end{equation}
+These bounds hold also on the small complex box. Here is a way
+to check the factors in them. Reflection of $e_a$ changes the
+signs of $(x,K_{12},w_1,\phi)$, leaving $w_2$ fixed.
+Transposition fixes $x,K$ and negates $O$. The $x,w$ equations
+have bounded state derivatives, with a factor $1/L$ on every
+derivative involving $K_{12}$, by the cross formulas. The same
+holds for the angle, whose additional physical term is
+$O(\epsilon_t)$ in derivatives. Thus in either transverse odd
+row a term not involving $w_1,\phi$ contains $w_2$ and either
+$x$ or $K_{12}/L$. This follows also by twice applying the
+fundamental theorem of calculus with the other variables fixed.
+The $K$ equation itself has bounded derivatives from smooth polar
+decomposition and the small-block equation. Dividing by $L$
+and using $L'/L=1/t$ gives the $y$ bound. This proves
+\eqref{eq:ray-product-bounds} by the product rule.
+
+As $L\to\infty$ and $x,O\to0$, keeping $K$ bounded, the same
+expansions give, with $o(1)$ uniform on the arc,
+\begin{align}
+ x'&=\tfrac B2[(a-A_0)x+b_\theta y]+o(1)(P_0+P_1),
+       &y'&=o(1)(P_0+P_1),\label{eq:ray-xy}\\
+ w_2'&=-\tfrac B2(b+c)w_2+o(1)|O|,\notag\\
+ w_1'&=-\tfrac B2[(a+A_0)w_1+(b+c)yw_2]+o(1)|\mathcal V|,\notag\\
+ \Phi'&=\tfrac B2[b_\theta w_1-(a-A_0)xw_2-b_\theta yw_2]
+                +o(1)|\mathcal V|.\notag
+\end{align}
+We detail two cancellations in these estimates. In $y'$ the
+derivative of $K'$ with respect to $K_{12}$ tends to zero:
+at $O=0$ the only terms are the physical term and the rotation
+by $\Gamma$, of size $O(\epsilon_t+|x|)$ in these derivatives.
+In $w_1'$ the term $B x b_\theta w_2/2$ from $-C_{12}$ cancels
+$-x\theta' w_2$ from the connection in \eqref{eq:ray-frame}.
+The remaining off-diagonal contribution is exactly the one from
+\eqref{eq:ray-logmean}. For the errors in the odd rows, expand
+first in $O$ at zero. The nonlinear remainder in a transverse
+row is bounded by $C_0|O|(P_1+P_0|O|)$ by the two reflections
+above. The linear coefficient of $\phi$ tends to zero in both
+rows. In the $x'$ row terms involving $O$ cost at most
+$C_0 |O|(P_1+P_0|O|)$ by evenness. These estimates justify
+\eqref{eq:ray-xy} even if $P_1$ is much smaller than $|O|$.
+
+\paragraph{A nonzero analytic limit.}
+At $h=0$ the vector $\mathcal V$ is nonzero at entry.
+Indeed $O=0$ would imply a symmetric predictor and hence a
+symmetric initial rotation by uniqueness backwards. Such a
+rotation without eigenvalue $-1$ is the identity. Otherwise
+$\mathcal V=0$ implies $w_1=\phi=x=K_{12}=0$. Then $e_a$
+is an isolated one-dimensional block of the predictor, with
+negative entry. Block diagonality persists backwards by reflection,
+and the sign cannot change. This too gives eigenvalue $-1$ at
+initialization.
+
+For large integers $n$ put
+\[
+    M_n=\max_{|\xi|\le1}|\mathcal V(n,r(n)\xi)|.
+\]
+By \eqref{eq:ray-product-bounds} at $h=0$, $M_n\ge c_0\e^{-C_0 n}$.
+Choose a fixed integer $l_0$ with
+$\exp(\lambda l_0/m)>3$. Take successive record indices $n$ for
+$\exp((C_0+1)n) M_n$, so that
+$M_{n-l_0}\le\exp((C_0+1)l_0)M_n$. Since
+$r(n-l_0)>2r(n)$ eventually, the product bound propagated over
+this fixed interval gives
+\[
+       \sup_{|\xi|\le2}|\mathcal V(n,r(n)\xi)|\le C_1 M_n .
+\]
+Lemma~\ref{lem:ray-scale} keeps the intervening states in the chart.
+By normality, a subsequence of $\mathcal V(n,r(n)\xi)/M_n$
+has a holomorphic limit on $|\xi|<2$,
+of maximum norm one on the closed unit disk. Because $x,y\to0$,
+the products of $x,y$ with $w_1,\phi$ disappear after division
+by $M_n$. The four remaining components give the asserted
+nonzero analytic data, with the factor $1/2$ on the angle.
+
+For real positive $\xi$ propagate on each finite forward interval.
+By \eqref{eq:ray-product-bounds} the normalized products stay
+bounded there. Using \eqref{eq:ray-xy}, the product rule and
+$B\to A_0$, the limiting equations are precisely
+\eqref{eq:ray-system}, since $b_\theta/g=d_0$,
+$(A_0-a)/g=\ell+d_1$ and $\dot\theta=d_0$.
+
+\paragraph{The terminal condition.}
+A bound on the original angle alone would not justify passing
+to the limit after division by $M_n$. Fix small real $\xi>0$
+and a sufficiently late, but fixed, translated time $v_0$.
+There the midpoint axis is as close to $e_c$ as desired for
+all large $n$. It stays close thereafter. Indeed the leading
+field $(B/2)(I-nn^\top)Dn$ is strictly attracting at $e_c$,
+and its error is $O(|d|/L+|O|)$ in the original clock $u$,
+with $B$ bounded below and $O$ uniformly small by
+\eqref{eq:ray-decay}. A small ball about $e_c$ is therefore
+forward invariant once the entry is late enough.
+
+On this tail write $s_0=n+v_0$ and use a freely small
+$\varepsilon>0$. By \eqref{eq:ray-xy}, for some fixed $\gamma>0$
+one has the upper derivative bounds
+\[
+ P_0'\le\varepsilon(P_0+P_1),\qquad
+ |w_1|'\le-\gamma |w_1|+
+             \varepsilon|\phi|+C_0 P_0 |O| .
+\]
+The first uses $a-A_0<0$ and small $b_\theta$. More precisely
+the angle equation gives
+\[
+        |\phi|'\ge c_0\epsilon_t|\phi|-
+                     \varepsilon |w_1|-C_0 P_0 |O| .
+\]
+To see the last sign, at $w=0$ the physical angular term is
+$\epsilon_t\Lmean(\lambda_1(H),\lambda_2(H))\tr C\,\sin\phi/2$
+by \eqref{eq:switch-angle}. The frame contribution vanishes
+there; the coefficient on $w_1$ is small near $e_c$ and the
+remaining forcing has the product bound above. Shrink the ball
+and take the entry later for the chosen $\varepsilon$.
+
+Choose $0<\sigma<\min(\gamma,\kappa)/3$ and write
+$\|j\|_\sigma=\sup_{u\ge s_0}\e^{\sigma(u-s_0)}|j(u)|$.
+For each trajectory $\|P_1\|_\sigma$ is finite by
+\eqref{eq:ray-decay}. Integration of the first inequality and
+that decay give
+\[
+ \|P_0|O|\|_\sigma\le C_2|O(s_0)|
+        \big(P_0(s_0)+\varepsilon\|P_1\|_\sigma\big).
+\]
+Integrate $|w_1|$ forward and $|\phi|$ backward, dropping the
+favorable physical term. Absorbing the small multiples of
+$\|P_1\|_\sigma$ gives
+\[
+       \|P_1\|_\sigma\le C_3(P_1(s_0)+P_0(s_0)|O(s_0)|)
+                      \le C_4|\mathcal V(s_0)|.
+\]
+The right side is $O_\xi(M_n)$ by propagation to $v_0$. This
+proves decay of the limiting angle and finishes the lemma.
+\end{proof}
+
+\subsection{The angle required at the start of the switch}
+
+The last step is a connection problem for a linear equation. We
+compute, as a function of $z$ near zero, the initial angle selected
+by the terminal condition at infinity.
+
+\begin{lemma}[Three incompatible powers]\label{lem:ray-powers}
+Outside a Lebesgue-null subset of
+$\{(\ell,p):\ell>0,\ p>1+2\ell\}$, the only analytic initial
+functions in Lemma~\ref{lem:ray-system} satisfying its terminal
+condition are the zero functions. This holds for every positive
+integer $m$ and every analytic $z=z(\xi)=\delta\xi^m+O(\xi^{m+1})$
+with $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+\textit{Solving the first three rows.}
+Use $z$ as the independent variable, so $\partial_\tau=z\partial_z$.
+Write $F(z)=(1+z^2)^{1/2}$ and set
+\[
+ \begin{aligned}
+ u(z)&=z^{-\ell}/F(z),&
+ U(z)&=u(z)\int_0^z \frac{t^\ell}{F(t)}\,\dd t,\\
+ v(z)&=z^{1+\ell}/F(z),&
+ V(z)&=-p\,v(z)\int_0^z t^{-\ell-2}F(t)\,\dd t .
+ \end{aligned}
+\]
+The last integral denotes the primitive with zero constant term
+at zero: integrate the convergent Taylor series of $F$ term by
+term, then continue along the positive real axis. We exclude
+rational $\ell$ and thus no logarithmic term occurs. Both $U,V$
+are analytic at zero. Direct differentiation gives
+\[
+ Y=z^{-p}c_y,\qquad X=z^{-p}(c_x u+c_y U),\qquad
+ W=z^{-p}(c_w v+c_y V),
+\]
+with constants along each orbit. Substituting these into the
+angle equation and integrating to infinity gives
+\begin{equation}\label{eq:ray-integrals}
+ -\Phi(z)=\int_z^\infty t^{-p}
+   \left[-c_x u'(t)+c_w\frac{v(t)}{F(t)^2}
+             +c_y\left(\frac{V(t)}{F(t)^2}-U'(t)\right)\right]\dd t .
+\end{equation}
+Here primes denote ordinary scalar derivatives. For example
+$\partial_\tau(z^pX)=-(\ell+d_1)z^pX+d_0 c_y$ gives both
+derivative terms. These integrals converge at infinity:
+$U=O(1)$, $U'=O(1/t)$ and $V=O(t^\ell)$ there.
+
+\paragraph{Constant terms of the integrals.}
+For each of the three kernels including $t^{-p}$, let $I_x,I_w,I_y$
+denote the constant term of its integral from $z$ to infinity
+as $z\downarrow0$. This means subtracting the powers from the
+primitive at zero; equivalently, split at any fixed $0<z_0<1$
+and integrate the convergent series on $(0,z_0)$ term by term.
+We exclude parameter lines that produce logarithms. For the first
+two constants integration by parts and the beta integral give
+\begin{equation}\label{eq:ray-beta}
+ I_x=-\tfrac p2\,
+     \mathrm B\left(-\tfrac{p+\ell}{2},\tfrac{1+p+\ell}{2}\right),
+ \qquad
+ I_w=\tfrac12\,
+     \mathrm B\left(\tfrac{2+\ell-p}{2},\tfrac{1-\ell+p}{2}\right).
+\end{equation}
+Indeed, for $I_x$ the boundary term from $-t^{-p}u'$ has no
+constant term. In both integrals substitute $r=t^2$ and use
+$\int_0^\infty r^{a-1}(1+r)^{-b}\dd r=\mathrm B(a,b-a)$
+first in the convergent strip. The series subtraction just described
+continues the identity meromorphically to the required parameters.
+These constants are nonzero away from poles since the gamma function
+has no zeros and the sums of the two arguments are fixed positive
+numbers.
+
+The third constant is also nonzero for almost every $(\ell,p)$.
+For clarity, $I_y$ is meromorphic in the parameters on the connected
+region $\ell>0,\ p>1+2\ell$, in the sense of locally convergent
+analytic quotients. The series for $V$ has denominators
+$2j-1-\ell$, and integrating the series in \eqref{eq:ray-integrals}
+adds denominators $2j+1-p$. Only finitely many can vanish on
+a compact parameter set. After clearing these factors the series
+converge locally normally at $z_0$, and so does the integral from
+$z_0$ to infinity on a small complex neighborhood of each parameter
+point, by the strict margin in the power bounds at infinity.
+It suffices to find one genuine pole. For $0<\ell<1$,
+\[
+ U(t)=\frac{t}{1+\ell}
+       -\frac{\ell+2}{(\ell+1)(\ell+3)}t^3+O(t^5),\qquad
+ V(t)=\frac p{1+\ell}-\frac p{1-\ell^2}t^2+O(t^4).
+\]
+At $p=3$ the coefficient of $t^2$ in $V/F^2-U'$ is
+\[
+           -\frac3{1-\ell^2}-\frac3{(\ell+1)(\ell+3)}\ne0 .
+\]
+It multiplies $z_0^{3-p}/(3-p)$ in the constant term. No other
+term has a pole there. Thus $I_y$ is not identically zero, and
+its zeros away from the pole lines form a null set by real
+analyticity and continuation across the lines after clearing
+denominators.
+
+\paragraph{Returning to the perturbation parameter.}
+At the starting value $z=z(\xi)$, the constants are
+\[
+   c_x=z^{p+\ell} F(z)(X-UY),\qquad
+   c_w=z^{p-1-\ell}F(z)(W-VY),\qquad c_y=z^pY .
+\]
+After substituting in \eqref{eq:ray-integrals}, all nonconstant
+powers from the three primitives give functions analytic in $\xi$:
+their exponents in $z$ before multiplication are respectively
+$-p-\ell+2j$, $2+\ell-p+2j$ and $1-p+2j$ for $j\ge0$.
+Consequently
+\begin{equation}\label{eq:ray-obstruction}
+ I_x z^{p+\ell} F(z)(X-UY)
+ + I_w z^{p-1-\ell} F(z)(W-VY)
+ + I_y z^p Y
+ \quad\text{is analytic in }\xi\text{ at }0 .
+\end{equation}
+Exclude the countably many lines on which one of
+$p+\ell,p-1-\ell,p$ or one of their pairwise differences is
+rational. The three exponents, multiplied by $m$, are then
+nonintegral and distinct modulo integers. Since
+$z/\xi^m$ is a positive analytic unit, every nonzero summand
+has a nonintegral leading order different from those of the
+others. The smallest such order cannot occur in an analytic
+function. Thus all three coefficients vanish identically.
+First $Y=0$, then $X=W=0$, and \eqref{eq:ray-integrals} gives
+$\Phi=0$. This contradicts the nonzero data in
+Lemma~\ref{lem:ray-system}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:ray}]
+The coordinates $(g,\ell,p)$ are nonsingular on $0<a<b<c$:
+$b=g(p-1)/2$, $a=b-g\ell$, $c=b+g$. Hence the exceptional
+parameters of Lemma~\ref{lem:ray-powers} give a null set of spectra.
+For every other spectrum, \eqref{eq:ray-switch} is impossible by
+Lemmas~\ref{lem:ray-scale}--\ref{lem:ray-powers}. The initial ray
+argument completes the proof.
+\end{proof}

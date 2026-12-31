@@ -1,0 +1,338 @@
+\section{A learned block with reversed directions}
+\label{sec:reverse-insert}
+
+A block that is learned can be arbitrarily far from the
+identity at initialization. We now keep this entire block
+fixed and reverse two additional directions. On the block
+diagonal family these starts always fail. We ask about
+perturbations that mix all the axes. The density estimate
+of Theorem~\ref{thm:switch-block} holds at the center for
+all spectra. To get nullity on a whole neighborhood, we
+will detect the mixed constraints one reversed axis at a
+time.
+
+Let $D_a=\diag(a_1,\ldots,a_p)$ with $0<a_1<\cdots<a_p$,
+and let $R_a\in\SO(p)$ be any successful start for $D_a$.
+No path of successful starts to the identity is assumed.
+Use $d=p+2\ge4$ and let
+\[
+       D=\diag(D_a,r_1,r_2),\qquad
+       R_*=\diag(R_a,-I_2),\qquad 0<r_1<r_2 ,
+\]
+with simple spectrum. Let $J_*=\{i_0,j_0\}$ be the positions
+of $r_1,r_2$ in increasing order in the full spectrum.
+
+\begin{theorem}[Finitely many exceptional values per learned block]
+\label{thm:reverse-insert}
+There is a finite set $E=E(D_a,R_a)\subset(0,\infty)$ such
+that if $r_1,r_2\notin E$, the $k_{J_*}$ trapping equations
+at $R_*$ have full rank in the rotation variables alone.
+In particular:
+\begin{enumerate}
+\item In every dimension, if $i_0\le 4$ or $j_0\le 8$,
+almost every target in a full neighborhood is learned.
+More generally it suffices to have \eqref{eq:singular-budget}.
+\item If $i_0\le2$, $j_0\le4$ or $\mathsf E(1,j_0)$ holds,
+then on \emph{each} sufficiently nearby spectral slice,
+almost every rotation in a common neighborhood is learned.
+In fact each nearby loss of a pair $J$ is locally a smooth
+submanifold of codimension $k_J$ on that slice.
+\end{enumerate}
+\end{theorem}
+
+For example, through dimension eight this gives full
+neighborhoods for almost every choice of the two reversed
+values, with the entire learned block prescribed in advance.
+The exceptional set concerns a differential test, not a
+list of basins. The conclusion on each spectral slice is
+stronger than the joint measure conclusion and uses the
+stronger transport criterion.
+
+\subsection{The linear equation for one extra axis}
+
+Write $M(t)$ for the successful predictor, with $M(0)=R_a$.
+It stays uniformly invertible: it is invertible at finite times
+and converges to $D_a$. Hence $\K_M$ is uniformly coercive
+and $|M-D_a|+|\dot M|\le C\e^{-ct}$ by the squared-error
+identity. For one extra value $r>0$ the two diagonal blocks are
+$M$ and $-z$, with $\dot z=-z^2(r+z)$, $z(0)=1$. This auxiliary
+problem with one reversed direction is used only to compute
+a variation in the full, orientation-preserving problem.
+
+Let $Y=(v,w)$ be the two columns formed by the upper right
+and transposed lower left blocks of a variation. Reflection
+of the scalar axis makes this an invariant linear sector.
+The initial rotations give the $p$-dimensional space
+\[
+                  \mathcal V=\{(v,w):v=R_a w\}.
+\]
+Define symmetric matrices and a tilt variable $H$ by
+\begin{equation}\label{eq:reverse-generator}
+ L=\begin{pmatrix}0&M\\M^\top&0\end{pmatrix},\qquad
+ D_0=\begin{pmatrix}0&D_a\\D_a&0\end{pmatrix},\qquad
+               Y=-(z I+L)H .
+\end{equation}
+This coordinate is used only where $z<\sigma_{\min}(M)$,
+always true at late times. Then
+\begin{equation}\label{eq:reverse-linear}
+ \dot H=K(t)(rI-D_0)H,\qquad
+ K(t)=(zI+L)^{-1}\Lmean(L^2,z^2 I).
+\end{equation}
+Indeed, for $H=(h,k)$ the variation is
+$G(h)X-XG(k)$, with $X=\diag(M,-z)$ and
+$G(h)=\left(\begin{smallmatrix}0&h\\-h^\top&0\end{smallmatrix}\right)$.
+Differentiating equivariance cancels the terms involving $\dot X$.
+The corresponding target variation has columns
+$(rh-D_a k,rk-D_a h)$, and $\K_X$ acts on these columns by
+$\Lmean(L^2,z^2 I)$. This gives \eqref{eq:reverse-linear}
+with the indicated sign.
+
+Put $u=\int_{t_0}^t\dd s/\log s$ on a late tail. Since
+$t z\to1/r$ and $M\to D_a$, the limiting operator in this
+clock is $D_0(rI-D_0)/2$. Its eigenvalues on the equal and
+opposite columns of axis $i$ are, respectively,
+\begin{equation}\label{eq:reverse-rates}
+          a_i(r-a_i)/2,\qquad -a_i(r+a_i)/2 .
+\end{equation}
+There are $k(r)=\#\{i:a_i<r\}$ growing modes. For $r$ away
+from the $a_i$, the bounded solutions in this sector are
+exactly the kernel of the $k(r)$ mixed graph equations in the
+ambient variation space. Indeed the graph tangents decay in
+this sector by Lemma~\ref{lem:graph}; the bounded data have
+codimension $k(r)$ by the exponential splitting below. The
+other reversed scalar is decoupled throughout.
+
+\subsection{All mixing directions grow for large values}
+
+The main point is to initialize \eqref{eq:reverse-linear}.
+At time zero all singular values coincide and the change of
+coordinates is singular. Orthogonality specifies precisely
+the data for which this singularity is removable.
+
+\begin{lemma}[A growing cone]\label{lem:reverse-large}
+For all sufficiently large $r$, every nonzero $Y(0)\in\mathcal V$
+has $|Y(t)|\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $\Pi_\pm(t)$ be the positive and negative spectral
+projectors of $L(t)$. They have bounded derivatives of size
+$O(\e^{-ct})$ by the uniform gap at zero. Put $H_\pm=\Pi_\pm H$.
+We first check that for large $r$ the coordinates exist at
+all positive times. Each singular value $\sigma$ of $M$ lies
+in a fixed interval $[m,B]\subset(0,\infty)$ with
+$|\log\sigma|\le Ct$ near zero. Also
+\[
+            1+rt\le 1/z(t)\le 1+(r+1)t .
+\]
+Choose $C_0$ with $(1+C_0)^{-1}<m/2$. For $0<t\le C_0/r$
+we have $\log(\sigma/z)\ge\log(1+rt)-Ct\ge c_0rt$ for
+large $r$. Afterwards $z<m/2$.
+
+\paragraph{The entry condition.}
+At zero $\mathcal V$ is the positive space of $L(0)$,
+so $\Pi_-(t)Y(t)=O(t)$. The negative denominators $z-\sigma$
+vanish only to first order. Hence $H$ is bounded at zero
+for fixed large $r$ and extends analytically there: the
+inverse matrix is meromorphic in time and the singularity
+is removable. We have $H_+(0)=-Y(0)/2$. Along the initial
+orthogonal variation $\dot Y(0)=-Y(0)$, because $\K_X$
+is the identity on the orthogonal group. Since
+$\dot L(0)=D_0-L(0)$, differentiating
+\eqref{eq:reverse-generator} and projecting to the negative
+space gives
+\[
+ \Pi_-(0)(rI-D_0)H(0)=0,\qquad
+ |H_-(0)|\le \frac{\|D_0\|_{\op}}{r-\|D_0\|_{\op}}|H_+(0)|.
+\]
+
+\paragraph{Forward invariance.}
+On the two spaces $K$ has eigenvalues $k_+(\sigma)$ and
+$-k_-(\sigma)$, where
+\[
+ k_+(\sigma)=\frac{\sigma-z}{2\log(\sigma/z)},\qquad
+ k_-(\sigma)=\frac{\sigma+z}{2\log(\sigma/z)} .
+\]
+Write $m_\pm$ for the minima within each sign. Uniformly
+for large $r$ one has
+\[
+ \max_\sigma k_\pm(\sigma)\le C m_\pm,\qquad
+ m_\pm\ge\frac{c}{1+\log(1+(r+1)t)} .
+\]
+Indeed on $0<t\le C_0/r$ the logarithms are comparable to
+$rt$, so $k_+$ is comparable to one and $k_-$ to $1/(rt)$.
+Afterwards $\sigma/z\ge2$ and $\sigma\in[m,B]$ give both
+bounds. No comparison of the two signs near zero is needed.
+
+Set $U=|H_+|$, $V=|H_-|$. Differentiating the squared norms
+using \eqref{eq:reverse-linear} yields
+\[
+ \begin{aligned}
+ \tfrac12(U^2)'&\ge r m_+ U^2-
+               C(m_++\e^{-ct})U(U+V),\\
+ \tfrac12(V^2)'&\le-r m_- V^2+
+               C(m_-+\e^{-ct})V(U+V).
+ \end{aligned}
+\]
+Here primes denote physical time. Since
+$\sup_{t\ge0}\e^{-ct}/m_\pm=O(1+\log r)$, the derivative
+of $U^2-V^2$ is strictly positive on $U=V>0$ for large $r$.
+The initial data lie in $U>V$, and both components cannot
+vanish together. Inside the cone $(U^2)'\ge r m_+ U^2$.
+The integral of $m_+$ diverges and $zI+L$ has uniformly
+bounded inverse at late times. This proves the claim.
+\end{proof}
+
+\subsection{Continuing through each spectral crossing}
+
+We must continue a rank statement although the number of
+positive rates changes. When a rate crosses zero from above,
+we follow the other growing modes first.
+
+\begin{lemma}[One reversed axis]\label{lem:reverse-axis}
+For fixed successful $(D_a,R_a)$ the rank on $\mathcal V$ of
+the $k(r)$ mixed equations is $k(r)$ for all $r>0$ except
+the ties and a finite set.
+\end{lemma}
+\begin{proof}
+\textit{Analytic subspaces.}
+At any $r_0>0$ take a real $\gamma$ different from all
+rates in \eqref{eq:reverse-rates}. The initial data of
+solutions with $H=O(\e^{\gamma u})$ at infinity form an
+analytic family of subspaces near $r_0$, of codimension
+the number of rates above $\gamma$. For clarity, $H$ here
+is used only on a common late tail. On that tail the
+coefficients in the $u$ clock converge uniformly to the
+displayed limiting operator also for $r$ in a small complex
+disk. Indeed $w=1/z$ satisfies $\dot w=r+1/w$ with $w(0)=1$.
+For $\Re r>0$, $\Re w\ge1+t\Re r$, so
+$w=rt+O(\log(2+t))$ locally uniformly. The powers in
+\eqref{eq:reverse-linear} thus use the analytic logarithm
+near the positive ray on a sufficiently small disk.
+
+Multiply the solution by $\e^{-\gamma u}$. Use the constant
+shifted limit at $r_0$ as principal operator. Integrate the
+negative modes forward with free initial data and the positive
+ones backwards from infinity. On a sufficiently late tail
+and small disk the error times the sum of the two exponential
+kernel masses is less than one. This contraction on bounded
+paths gives the claimed analytic subspace. Pull it back
+to time zero in $Y$ coordinates using the ordinary finite-time
+linearization, which is nonsingular even when $z$ coincides
+with an old singular value. Two shifts in the same gap
+give nested spaces of the same dimension and hence agree.
+
+\paragraph{Descending induction.}
+On each interval between consecutive $a_i$, use $\gamma=0$.
+The projection of $\mathcal V$ to the quotient by the bounded
+space has full rank except at isolated values as soon as it
+does so at one point: in local analytic frames take maximal
+minors and use the identity principle. This starts above $a_p$
+by Lemma~\ref{lem:reverse-large}.
+
+At $a_j$ the only zero rate is that for axis $j$. For $j>1$
+choose a small positive shift below every strictly positive
+rate there. Near the crossing this selects the $j-1$ upper
+modes. Just above $a_j$, full rank for all $j$ growing modes
+implies full rank onto this smaller quotient, by nestedness.
+The analytic rank test therefore holds generically just
+below $a_j$, where this quotient tests precisely the $j-1$
+growing modes. Continue down to $a_1$, below which there
+are no equations. Finally a small \emph{negative} shift at
+$a_j$ continues the $j$-mode test from above across the
+crossing. Thus the isolated exceptional values cannot
+accumulate on either side of any tie. There are none for
+large $r$, proving finiteness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reverse-insert}]
+Reflections in the two reversed axes distinguish the two
+mixing sectors from each other and from the angle between
+those axes. In each sector both the variational equation
+and the boundedness test are independent of the other
+reversed value, by direct sums. The angle itself gives one
+independent equation by Proposition~\ref{prop:block-response}.
+Off the same finite set $E$ from Lemma~\ref{lem:reverse-axis}
+the rank is therefore
+\[
+           1+k(r_1)+k(r_2)=1+(i_0-1)+(j_0-2)=k_{J_*}.
+\]
+Apply Theorem~\ref{thm:budget-regular} for the first assertion.
+For the second, \eqref{eq:transport-list} holds for every
+destination by the index criterion or inheritance of the
+spectral tests on subintervals. Now apply
+Corollary~\ref{cor:transport}.
+\end{proof}
+
+\paragraph{More than two reversed axes.}
+The same rank computation works for $\diag(R_a,-I_q)$ with
+any even $q$: for simple spectrum and reversed values outside
+the same $E$ the rank is
+$\binom q2+\sum_{\ell=1}^q k(r_\ell)$. Indeed each mixing
+sector has a distinct reflection character and each internal
+angle changes sign under precisely its two axis reflections.
+This gives codimension for persistence of that split. It does
+not control perturbations recovering only some of the $q$
+directions.
+
+\subsection{What can be retained at an exceptional value?}
+
+A drop by one in a mixed rank can be repaired in the joint
+count by varying its own singular value. This gives a
+conclusion even at some prescribed exceptional values.
+
+\begin{corollary}[Prescribed reversed values]\label{cor:reverse-exception}
+In the two-axis setting let $s_\ell$ be the actual rank on
+$\mathcal V$ for $r_\ell$ and put
+\[
+       p_{\rm loss}=\sum_{\ell=1}^2
+                      \max\{0,k(r_\ell)-s_\ell-1\}.
+\]
+If $p_{\rm loss}+B(J_*,J)\le k_J-2$ at every
+$J\preceq J_*$ of cost at least four, almost every target
+in a full neighborhood is learned. This holds for
+\emph{every} choice of the learned block and the two
+distinct reversed values at simple spectrum when $i_0\le2$
+and $j_0\le5$, or when $j_0\le4$.
+\end{corollary}
+
+\begin{proof}
+In sector $\ell$ keep $m_\ell=\min(k(r_\ell),s_\ell+1)$
+independent rows generically, omitting sectors with no
+equations. More precisely choose an $m_\ell$-square minor
+of rank at least $m_\ell-1$ at the base and determinant
+not identically zero as $r_\ell$ varies. Start with a
+nonsingular $s_\ell$-minor. If the rank drops at the base,
+some extension by one row and column works by
+Lemma~\ref{lem:reverse-axis} and elimination using this
+minor. This includes rank zero.
+
+Vary each retained value by $w_\ell$ and use the corresponding
+$m_\ell$ mixing columns as rotation parameters, exponentiating
+the sum of their skew generators on the right. Include the
+angle between the two reversed axes as a free coordinate.
+At zero angle and zero mixing, the selected matrix in each
+sector depends only on $w_\ell$. Reflection of that axis
+negates its rows and fixes the other mixing parameters at
+zero angle. Thus on the disk
+$t_\ell=\epsilon(\xi_\ell,w_\ell)$ of \eqref{eq:below-minor},
+the selected rows divided by $\epsilon$ have a limit in
+jets: they vanish for zero mixing even at nonzero angle,
+by reflection of the \emph{whole} reversed plane.
+The limiting angle equation is a unit times the angle, by
+Proposition~\ref{prop:block-response} and decoupling. Modulo
+that equation, the other limiting rows are exactly the
+selected matrices applied to $(\xi_\ell,w_\ell)$.
+By \eqref{eq:below-minor} their quotient has uniformly
+bounded dimension over all truncation orders. As in
+\eqref{eq:jets-plane}, semicontinuity on the disk gives
+\eqref{eq:jets-defect} with defect
+$k_{J_*}-1-\sum_\ell m_\ell=p_{\rm loss}$.
+
+A nonzero small change of the internal angle succeeds by
+Theorem~\ref{thm:plane}. The angular derivative grows by
+Proposition~\ref{prop:block-response} and is odd under every
+candidate negating the angle. Proposition~\ref{prop:budget-local}
+therefore applies. In the stated index ranges the budget
+is zero by \eqref{eq:transport-list}, and even putting
+$s_1=s_2=0$ gives $p_{\rm loss}\le2$.
+\end{proof}

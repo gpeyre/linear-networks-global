@@ -1,0 +1,973 @@
+\section{Exact learning near arbitrary rotations}\label{sec:radial-transport}
+
+Theorem~\ref{thm:turn-smoothed} leaves open whether a single pair can
+collapse as dimension grows. We give a quantitative answer for small
+noise, uniformly over the rotation. The difficulty is that the rotation
+may already have angles within the noise scale of $\pi$, and the noise
+both displaces these angles and changes the singular values of the
+target. We work in the polar frame of the \emph{perturbed} target.
+In this frame the forcing is symmetric. We use this symmetry twice:
+to control the time spent out of alignment, and to propagate a test
+of the initial angles. At fixed dimension and scale, if the singular
+values lie in an interval of small width $\omega$, failure requires
+an angle within $O(\omega^2)$ of reversal.
+
+\subsection{The probability of losing even one pair}
+
+\begin{theorem}[Uniform exact recovery with Gaussian noise]
+\label{thm:radial-noise}
+Fix $a>0$, $L<\infty$ and let $G$ have independent real $N(0,1/d)$
+entries. For $0<\epsilon<\epsilon_0(a,L)$,
+\begin{equation}\label{eq:radial-noise}
+ \sup_{O\in\SO(d),\,\|B\|\le L}
+ \Pr\{aO+\epsilon(B+G)\text{ is not learned}\}
+ \le C d^2\epsilon .
+\end{equation}
+Here $C>0$ depends only on $a,L$. In particular exact learning
+holds with probability tending to one if
+$d^2\epsilon_d\to0$.
+\end{theorem}
+
+The bound concerns the original training problem at zero initialization.
+It allows dense perturbations and requires no lower bound on the angular
+gaps of $O$. In particular $\epsilon_d=d^{-2-\nu}$ suffices for
+every fixed $\nu>0$, even at total reversal in even dimension.
+The condition is sufficient; it gives no evidence that larger noise
+would prevent learning. For arbitrary vanishing noise,
+Theorem~\ref{thm:turn-smoothed} still controls the fraction lost.
+
+The same calculation gives the time to fit the last directions.
+Here the noise couples all coordinates, in contrast with the
+two-block model in Corollary~\ref{cor:plane-gaussian}.
+
+\begin{theorem}[Time to fit a dense perturbation]\label{thm:radial-time}
+Under the assumptions of Theorem~\ref{thm:radial-noise}, put
+$T=aO+\epsilon(B+G)$ and
+\[
+ \mathcal T=\inf\{t\ge0:\|P_t-T\|_F\le a/8\}
+ \qquad(\inf\varnothing=\infty).
+\]
+Uniformly in $O,B$, for $t\ge1$,
+\begin{equation}\label{eq:radial-time-upper}
+ \Pr\{\mathcal T>t\}\le
+ C\left(\frac{d}{\epsilon t}+d^2\epsilon\right).
+\end{equation}
+For even $d$, $O=-I$ and $B=0$, throughout the range
+$1\le t\le c/(d\epsilon^2)$,
+\begin{align}
+ \Pr\{\mathcal T>t\}&\asymp\min\{1,d/(\epsilon t)\},
+                      \label{eq:radial-time-tail}\\
+ \Pr\{\mathcal T\le t\}&\le \exp\big(-c d^2/(\epsilon t)^2\big)
+                           +C\e^{-cd} .\label{eq:radial-time-small}
+\end{align}
+All constants depend only on $a,L$.
+\end{theorem}
+
+In particular, at total reversal, if $d^2\epsilon_d\to0$,
+then for each $p\in(0,1)$ the $p$-quantile of $\mathcal T$
+is of order $d/\epsilon_d$. The estimate concerns an unnormalized
+Frobenius tolerance. It does not determine the tail beyond the
+stated range or the mean fitting time.
+
+Our deterministic statement uses only the target. Write $T=UD$
+with $U=\pol T$, $D=|T|$ and set
+\[
+ M=\|D\|\in[m_-,m_+]\subset(0,\infty),\qquad
+ \delta=\|MI-D\|_2,\qquad \omega=\|MI-D\| ,
+\]
+where $\|Z\|_2^2=\tau(Z^*Z)$ and $\tau=d^{-1}\tr$. Thus $\delta$
+measures the root mean square deviation from the largest singular
+value, whereas $\omega$ measures the full spread. Define
+$L_r=\log(\e/r)$ for $0<r\le1$. Recall the angular weight
+$F_r$ in \eqref{eq:turn-f}, equal to one at reversal and concentrated
+on angles within order $r$ of reversal.
+
+\begin{theorem}[Narrow angular test]\label{thm:radial-window}
+For every $T\in\GL^+(d)$ and $0<r\le1$,
+\begin{equation}\label{eq:radial-window}
+ \frac{q(T)}d\le 2 F_r(U)+C\min\left\{
+       \frac{\omega^2}{r},\,
+       \frac{\delta^2 L_r^2}{r^{8/5}}\right\}.
+\end{equation}
+The constant depends only on $m_-,m_+$. In particular if
+$\mathbb E F_r(U)\le C_0 r$ for a random polar factor at fixed
+spectrum, then, for $0<\omega<1/2$,
+\begin{align}
+ \mathbb E q(T)/d&\le C\min\{\omega,
+                       \delta^{10/13} L_\delta^{10/13}\},
+ \label{eq:radial-average}\\
+ \Pr\{\text{failure}\}&\le C\min\{d^2\omega^2,\,
+                             d^{13/8}\delta^{5/4} L_\delta^{5/4}\}.
+ \label{eq:radial-haar}
+\end{align}
+In the last two estimates $C$ may also depend on $C_0$.
+\end{theorem}
+
+Haar rotations meet the angular hypothesis by
+Corollary~\ref{cor:turn-haar}. Thus $d\omega\to0$
+suffices for exact learning with high probability. The estimate in
+$\delta$ remains useful for a few outlying singular values and holds
+on its own whenever $0<\delta<1/2$, without a restriction on $\omega$.
+The deterministic test also constrains individual failures.
+
+\begin{corollary}[Necessary angular proximity]\label{cor:radial-near}
+For $0<\omega<1/2$, every failure satisfies
+\[
+ \sigma_{\min}(I+U)\le C\min\{d\omega^2,\,
+                                   d^{9/8}\delta^{5/4} L_\delta^{5/4}\}.
+\]
+There is no restriction on the number of near reversals.
+\end{corollary}
+
+At fixed dimension the first bound agrees with
+the quadratic scale in Theorem~\ref{thm:last-offset}, without
+isolating a pair of angles.
+
+\begin{proof}[Derivation of the probability and angular bounds]
+For the mean use the two tests with $r=\omega$ and
+$r=\delta^{10/13}L_\delta^{10/13}$, respectively. For a single
+pair take $r=A d\omega^2$ or
+$r=A d^{5/8}\delta^{5/4}L_\delta^{5/4}$. With $A$ large, the error
+in the bound on $q$ is at most one. Since failure loses at least
+two directions, it requires
+$d F_r(U)\ge1/2$. Apply Markov's inequality for the probability
+bound. For the deterministic bound in $\delta$ use
+$F_r(U)\le4r^2/\sigma_{\min}(I+U)^2$ from \eqref{eq:turn-weight}
+when $I+U$ is invertible. For the sharper bound in $\omega$,
+apply \eqref{eq:radial-fast} below with $r=A d\omega^2$;
+failure requires $\sigma_{\min}(I+U)<2r$. If a proposed $r$
+exceeds its allowed range the claim follows by increasing $C$.
+\end{proof}
+
+\begin{proposition}[Fast and slow angular tests]\label{prop:radial-time}
+Fix $0<e<m_-/2$ and let $\mathcal T(e)$ be the first time the
+Frobenius error is at most $e$. Suppose $0<r\le r_0$ and
+\begin{equation}\label{eq:radial-budget}
+             d\omega^2\le c r .
+\end{equation}
+Then
+\begin{align}
+ \sigma_{\min}(I+U)\ge 2r
+   &\quad\Longrightarrow\quad
+       T\text{ is learned},\quad \mathcal T(e)\le C(r^{-1}+\log d),
+                         \label{eq:radial-fast}\\
+ \sigma_{\min}(I+U)\le c r
+   &\quad\Longrightarrow\quad \mathcal T(e)\ge c_1/r .
+                         \label{eq:radial-slow}
+\end{align}
+Here $c,c_1,r_0,C>0$ depend only on $m_-,m_+,e$.
+\end{proposition}
+
+Thus, writing $s=\sigma_{\min}(I+U)$, whenever
+$C_0 d\omega^2\le s\le c_0$ with $0<\omega<1/2$,
+\[
+        c'/s\le\mathcal T(e)\le C'(1/s+\log d).
+\]
+Indeed use $r=s/2$ for the upper bound and $r=s/c$ for the lower.
+The angle closest to reversal determines the time scale when
+$s\log d\le 1$. We first give the probabilistic application.
+
+\begin{lemma}[Inverse tail on large norm events]\label{lem:radial-tail}
+For a fixed even-dimensional subspace $V$ of dimension $j\ge2$,
+let $Z$ be the compression of $\sqrt2\skw(O^*G)$ to $V$ in
+orthonormal coordinates. For any deterministic skew matrix $A_0$
+on $V$ and $N\ge0$, $y>0$,
+\[
+ \Pr\{\|(A_0+Z)^{-1}\|_F>y\sqrt{jd},\ \|G\|\ge N\}
+       \le C \e^{-cN^2}/y .
+\]
+\end{lemma}
+\begin{proof}
+Repeat the argument for \eqref{eq:turn-inverse} with a fixed unit
+vector $x\in V$. Given the compression of $A_0+Z$ to $V\cap x^\perp$,
+let $v$ be a unit kernel vector (the nullity is one almost surely).
+In coordinates adapted to $x,V$, the
+strict upper entries of $Z$ are independent Gaussian coordinates
+of $O^*G$ with variance $1/d$, by orthogonality for the Frobenius
+pairing. Reveal all the other coordinates except the skew row
+from $x$ to $V\cap x^\perp$, then reveal the part of this row
+perpendicular to $v$. The remaining coordinate
+$g=\sqrt d\,x^*Zv$ is conditionally standard normal, independent
+of the revealed data. Removing it from $G$ gives a revealed matrix
+$G_0$ with $\|G-G_0\|\le |g|/\sqrt d$. Hence
+$\Pr\{\|G_0\|\ge N/2\}\le C\e^{-cN^2}$ by the Gaussian norm bound
+(two sphere nets as in Section~\ref{sec:operators}).
+
+The event $\|(A_0+Z)^{-1}x\|>y\sqrt d$ puts $g$ in an interval
+of length $2/y$ with revealed center. On $\|G_0\|\ge N/2$ use
+the bounded normal density. Otherwise $\|G\|\ge N$ requires
+$|g|\ge N\sqrt d/2$, where the density is at most $C\e^{-cN^2}$.
+This proves the claimed joint bound for the vector test. Average
+over an independent uniform $x$ as in Lemma~\ref{lem:turn-skew}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radial-noise} and
+  \eqref{eq:radial-time-upper} given Proposition~\ref{prop:radial-time}]
+Use $m_-=a/2$, $m_+=2a$, $e=a/8$ and put $E=B+G$.
+On $n-1\le\|G\|<n$, $n\ge1$ integer, set
+$\eta=n\epsilon$ and $r=A(d\eta^2+1/t)$.
+We bound the probability of failure or $\mathcal T>t$ on this event by
+$C\e^{-cn^2}d r/\epsilon$. This follows from the norm tail alone
+if $d r/\epsilon\ge1$. Otherwise $\eta$ is small for $\epsilon$
+small, the target preserves orientation, $M\in[m_-,m_+]$ and
+$\omega\le C\eta$.
+A sufficiently large $A$ gives
+\eqref{eq:radial-budget} and $C(1/r+\log d)\le t$, since $dr<\epsilon$.
+Thus by \eqref{eq:radial-fast}
+the event in question requires
+\begin{equation}\label{eq:radial-inverse}
+             r\|(I+U)^{-1}\|>1/2 ,
+\end{equation}
+with infinity allowed on the right.
+
+We reduce this inverse to a shifted Gaussian skew matrix. Put
+$J=\skw(O^*E)/a$. Expansion of the inverse square root in the polar
+decomposition gives $U=O(I+\epsilon J)+\mathcal O(\eta^2)$ in operator
+norm uniformly in dimension. Right multiplication by an orthogonal
+matrix gives the useful symmetric placement of the perturbation:
+\[
+ (I+U)\exp(-\epsilon J/2)
+    = I+O+\tfrac{\epsilon}{2}(O-I)J+\mathcal O(\eta^2).
+\]
+Split off the spectral space $V$ of $|I+O|$ for $[0,1]$.
+Its dimension $j$ is even. The complementary block has inverse
+norm at most two and both off-diagonal blocks are $\mathcal O(\eta)$.
+Consequently the Schur complement on $V$, multiplied on the left
+by $2(O_V-I)^{-1}$, is
+\begin{equation}\label{eq:radial-schur}
+ 2(O_V-I)^{-1}(I+O_V)+\epsilon J_{VV}+\mathcal O(\eta^2)
+       =\frac{\epsilon}{a\sqrt2}(A_0+Z)+\mathcal O(\eta^2).
+\end{equation}
+Here $O_V$ is the restriction, $\|(O_V-I)^{-1}\|\le1/\sqrt3$,
+and the first term is skew by orthogonality. Thus $A_0$ is deterministic
+and skew, while $Z$ has independent upper entries $N(0,1/d)$ by
+Gaussian invariance. We use this law before restricting to the norm
+event; no independence of the remainder is needed.
+
+If $\|(A_0+Z)^{-1}\|\le c_0\epsilon/r$ with $c_0$ sufficiently
+small, the inverse of the leading term in \eqref{eq:radial-schur}
+has operator norm at most $C c_0/r$. The remainder changes this
+bound by at most a factor two, since $\eta^2/r\le1/(Ad)$.
+Undoing elimination gives
+$\|(I+U)^{-1}\|\le C+C c_0/r$. This contradicts
+\eqref{eq:radial-inverse} since $r\le\epsilon$.
+For $j=0$ the complementary bound alone suffices.
+Since the Frobenius norm dominates the operator norm,
+Lemma~\ref{lem:radial-tail} now bounds the exceptional probability
+on this event by $C\e^{-cn^2}\sqrt{jd}\,r/\epsilon$.
+Summing over $n$ gives \eqref{eq:radial-time-upper} even for the
+union with failure. Letting $t\to\infty$ gives \eqref{eq:radial-noise}.
+\end{proof}
+
+\subsection{Time spent out of alignment}
+
+Set $X=U^*P=QH$, $A=\log H$ and $S=\skw Q$. In this frame
+$D=MI+B$ with $B=B^*$, $\|B\|_2=\delta$ and $\|B\|=\omega$.
+The estimates of Lemma~\ref{lem:turn-logs} apply to
+$R=A-QAQ^*$ and $\mathcal I=\tau(R(H^2-QH^2Q^*))$.
+Write $\ell(t)=\log(\e+t)$. The bound \eqref{eq:turn-logs} charges
+the perturbation at every time, including when $X$ is symmetric.
+In fact only $\skw X$ drives the difference of the two logarithms.
+To exploit this observation we estimate
+\[
+ Y=\tau(H-X)=\tau\big(H(I-\sym Q)\big),\qquad
+ W=\tau\big(H^2(I-\sym Q)\big)=\tfrac12\|(I-Q)H\|_2^2 .
+\]
+The weight $H^2$ matters: a direction that stays reversed with
+radius of order $1/t$ contributes only order $1/t^2$ to $W$.
+
+\begin{lemma}[Accumulated misalignment]\label{lem:radial-lag}
+For any fixed $A_0>0$, if $\omega$ is sufficiently small and
+$\omega^2 u\le A_0$, then
+\begin{align}
+ \int_0^u\sqrt{W(t)}\,\dd t &\le C\ell(u),\label{eq:radial-lag}\\
+ \sup_{t\le u}\|R_t\|_2^2+\int_0^u\mathcal I(t)\,\dd t
+     &\le C\omega^2\ell(u)^2 .\label{eq:radial-energy}
+\end{align}
+Constants may depend on $A_0,m_-,m_+$, independently of dimension.
+\end{lemma}
+\begin{proof}
+Denote the two left sides by $Z(u)$ and $E(u)$, respectively. Symmetry of
+$B$ turns the equation in Lemma~\ref{lem:turn-logs} into
+\[
+ \dot R=[B,\skw X]-(H^2-QH^2Q^*).
+\]
+Since $\|\skw X\|_2\le\sqrt{2W}$ and $R_0=0$, pairing with $R$
+and integrating to any time up to $u$ gives
+\begin{equation}\label{eq:radial-lag-feedback}
+ E(u)\le C\omega\sqrt{E(u)}Z(u),\qquad
+ E(u)\le C\omega^2 Z(u)^2 .
+\end{equation}
+We close this estimate using the derivative of $Y$.
+
+\paragraph{The scalar part.}
+Use the normalized Frobenius pairing. The derivative of $\tau H$
+is $\ip Q{\dot X}$, so $\dot Y=\ip{Q-I}{\dot X}$.
+With $\K_H Z_0=\int_0^1 H^{2-2s}Z_0H^{2s}\,\dd s$,
+we have $\dot X=Q\K_H(Q^*D-H)$. Consequently
+\begin{align*}
+ \dot Y
+ &=-MW-\tau\big(H^3(I-\sym Q)\big)
+   +M\big(\tau H^2-\ip{Q^*}{\K_H Q^*}\big)
+   +\tau\big(BQ\K_H(I-Q^*)\big).
+\end{align*}
+The difference in parentheses is at most $C\mathcal I$.
+Indeed, in an $H$ basis it is the average with weights
+$|Q_{ji}|^2/d$ of
+$(h_i^2+h_j^2)/2-\Lmean(h_i^2,h_j^2)$, bounded by
+$C(h_i-h_j)^2$ by Taylor expansion for comparable radii and
+the arithmetic mean bound otherwise. Apply \eqref{eq:turn-comm}.
+
+\paragraph{Cancellation of the perturbation.}
+Set $V=I-Q$. In the last trace, $\tau(B\K_H V^*)$ sees only
+$\sym V=VV^*/2$. Pair the integrands at $s$ and $1-s$.
+For $a=2-2s$, $b=2s$, this gives the exact identity
+\begin{equation}\label{eq:radial-lag-cancel}
+ \tau(BQ\K_H V^*)=\int_0^{1/2}
+ \tau\big(B(H^aV[V^*,H^b]-VH^aV^*H^b)\big)\,\dd s .
+\end{equation}
+Indeed the first contribution is $H^aVV^*H^b$ under the trace,
+and the two subtracted terms are $VH^aV^*H^b$ and its counterpart
+with $a,b$ exchanged. Transposing the latter gives $H^aVH^bV^*$.
+As $a\ge1$ and $\|H\|\le C$, we have
+$\|H^aV\|_2\le C\sqrt W$ and
+$\|[V^*,H^b]\|_2\le C\|R\|_2$ by the uniform Lipschitz bound
+on $z\mapsto\e^{bz}$ for $z\le\log C$, $0\le b\le1$.
+For the other product factor out $VH$ and use
+\[
+ \|H^{1-b}V^*H^b\|_2^2
+ \le (1-b)\|HV^*\|_2^2+b\|V^*H\|_2^2=2W .
+\]
+This follows entrywise by weighted arithmetic--geometric means,
+since $VV^*=V^*V$. Thus \eqref{eq:radial-lag-cancel} costs at most
+$C\omega(W+\sqrt W\|R\|_2)$. In particular no term linear in
+$\sqrt W$ alone remains.
+
+\paragraph{Closing the two estimates.}
+For sufficiently small $\omega$, Young's inequality gives
+\[
+ \dot Y\le -c_1 W+C\mathcal I+C\omega^2\|R\|_2^2 .
+\]
+Since $0\le Y\le\sqrt{2W}$, comparison with $\dot y=-c_1 y^2/2$
+gives $Y(t)\le C/(1+t)+C_{A_0}E(t)$: the homogeneous solution
+from $Y(0)$ plus the integral of the two error terms is a supersolution.
+Integrating the inequality for $\dot Y$ from $s$ to $t$ now gives
+\[
+ \int_s^t W\le C/(1+s)+C_{A_0}\omega^2 Z(t)^2 .
+\]
+On dyadic intervals $N\le1+t\le2N$ this bounds the integral of
+$\sqrt W$ up to $u$ by $C+C_{A_0}\omega\sqrt N Z(u)$ per interval.
+The geometric sum gives $Z(u)\le C\ell(u)+C_{A_0}\omega\sqrt{1+u}Z(u)$.
+Absorb the last term up to $u_0=c_{A_0}/\omega^2$.
+Beyond $u_0$, on each interval of length at most
+$c_{A_0}/\omega^2$, the same integral bound gives
+$Z(t)-Z(s)\le C_{A_0}+\tfrac12 Z(t)$ if $c_{A_0}$ is small enough.
+Only a bounded number of such intervals is needed. The case
+$\omega=0$ follows directly from the dyadic bound.
+\end{proof}
+
+\subsection{Radial accuracy near reversal}
+
+For a scalar target $M$ the log-radius $z$ and the angle $\theta$
+obey
+\begin{equation}\label{eq:radial-characteristics}
+     \dot z=M\e^z\cos\theta-\e^{2z},\qquad
+     \dot\theta=-M\e^z\sin\theta .
+\end{equation}
+All initial radii are one, so at fixed time, near $\theta=\pi$,
+the scalar log-radius is a function of the \emph{current} angle.
+We will need this graph only on a fixed arc.
+
+\begin{lemma}[Scalar graph]\label{lem:radial-graph}
+On a fixed arc $|\theta-\pi|\le 3\alpha$ modulo $2\pi$, the scalar
+solutions from $z=0$ give a smooth even graph $z=b(t,\theta)$.
+If $p'=-p^2(M+p)$, $p(0)=1$, then $b-\log p$ and its first
+three angular derivatives are uniformly bounded. On this arc
+\begin{equation}\label{eq:radial-graph}
+ b_t=M\e^b(\cos\theta+b_\theta\sin\theta)-\e^{2b},
+ \qquad \cos\theta+b_\theta\sin\theta\le-1/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In time $\dd u=Mp\,\dd t$, put $\psi=\pi-\theta$,
+$y=z-\log p$, $\nu=p/M$. Then
+\[
+ \psi'=\e^y\sin\psi,\qquad
+ y'=1-\e^y\cos\psi+\nu(1-\e^{2y}).
+\]
+On $0\le\psi\le3\alpha$ with $\alpha$ small,
+$0\le y\le-\log\cos(3\alpha)$ by the boundary signs.
+The slope $w=\partial_\psi y$ along a characteristic satisfies
+\[
+ w'=\e^y\sin\psi-(2\e^y\cos\psi+2\nu\e^{2y})w
+                        -\e^y\sin\psi\,w^2 .
+\]
+Starting from zero it stays in $[0,C\alpha]$. Hence the derivative
+of $\psi$ with respect to its starting value stays positive, with
+logarithmic derivative $\e^y(\cos\psi+w\sin\psi)$. This proves
+continuation of the graph; every final angle in the arc has its
+preimage there since the motion is outwards. Differentiating the
+slope equation once and twice in $\psi$ gives linear equations for
+the highest derivative with bounded lower-order forcing: the
+coefficient at order $j=1,2$ is the derivative of the displayed
+right side in $w$ minus $j\e^y(\cos\psi+w\sin\psi)$, uniformly
+negative. This proves the bounds. Reflect to the other half of the
+arc and use \eqref{eq:radial-characteristics} to obtain
+\eqref{eq:radial-graph}.
+\end{proof}
+
+\paragraph{A joint average without simultaneous diagonalization.}
+Take orthonormal eigenbases $Au_i=z_i u_i$, $Qv_j=\e^{\mathrm i\theta_j}v_j$
+over the complex numbers. Use the probability average
+\[
+ [F]_t=\frac1d\sum_{ij}|u_i^*v_j|^2 F(z_i,\theta_j).
+\]
+In particular $[f(z)g(\theta)]_t=\tau(f(A)g(Q))$, where $g(Q)$
+means angular functional calculus. This is independent of basis
+choices. Write $h=\e^z$ and let $\mathcal L$ be the scalar
+transport operator
+\[
+ \mathcal L F=F_t+(Mh\cos\theta-h^2)F_z-Mh\sin\theta\,F_\theta .
+\]
+
+\begin{lemma}[Weak scalar transport]\label{lem:radial-weak}
+Let $F=\sum_{j=0}^2 z^j g_j(t,\theta)$ with smooth, real, even
+periodic coefficients satisfying
+$\|g_j(t,\cdot)\|_{C^3}\le C_0\ell(t)^{2-j}$. Then
+\begin{align}
+ \left|\frac{\dd}{\dd t}[F]_t-[\mathcal L F]_t\right|
+ &\le C\ell(t)^2\big(\sqrt{\mathcal I}\|R\|_2+
+                    \delta(\sqrt{\mathcal I}+\|R\|_2)\big)
+       \notag\\
+ &\qquad +C\delta [h(|F_z|^2+|F_\theta|^2)]_t^{1/2}.
+ \label{eq:radial-weak}
+\end{align}
+Here $C$ may also depend on $C_0$. The last term retains the
+derivatives of the whole test, which vanish to first order on the
+scalar graph for the squared-distance test below.
+\end{lemma}
+
+\begin{proof}
+Use the normalized real Frobenius pairing. We give the details of
+the commutator estimates, since a first-order error in place of
+the product $\sqrt{\mathcal I}\|R\|_2$ would not suffice.
+For a summand $f(z)g(\theta)$, write $Y_f=f(A)$, $C_Q=\sym Q$,
+$G=\mathrm i g'(Q)$ (angular derivative), and use $g$ also for
+$g(Q)$. All these matrices are real; $G$ is skew.
+We suppress the explicit time derivative, common to both sides.
+We have $|z_i|\le C\ell(t)$; the products of the relevant norms
+of $f,f',f''$ on this interval with $\|g\|_{C^3}$ are bounded by
+$C\ell(t)^2$. Throughout, for a smooth angular function $k$,
+\[
+ \|[A,k(Q)]\|_2\le C\|k'\|_\infty\|R\|_2,\qquad
+ \|[H,k(Q)]\|_2\le C\|k'\|_\infty\sqrt{\mathcal I}.
+\]
+These follow from the chord-distance bounds of
+Proposition~\ref{prop:turn-transfer}. Put
+$\mathcal A_H Z=(HZ+ZH)/2$ as there.
+
+\emph{Radial derivative.}
+Since $f$ is quadratic or of lower degree, the radial contribution
+is exactly $\tau(\sym(f'(A)g)\dot A)$. First take
+$\dot A=M\sym(HQ^*)-H^2$, reserving the $B$ term.
+In the $A$ basis, with $h_i=\e^{z_i}$, the $ij$ entry of
+$\sym(HQ^*)$ is
+\[
+ \frac{h_i+h_j}{2}(C_Q)_{ij}-\frac{h_i-h_j}{2} S_{ij}.
+\]
+In the cosine term the product of the averages of $f'$ and $h$
+differs from the average of $f'h$ by at most
+$C\|f''\|_\infty |z_i-z_j||h_i-h_j|$.
+In the skew term replace
+$(f'(z_i)+f'(z_j))(h_i-h_j)/2$ by
+$\int_{z_j}^{z_i}f'(v)\e^v\,\dd v$ with the same error.
+The replacement gives the pairing of $g$ with a commutator
+$[J(A),S]$, where $J'(v)=f'(v)\e^v$, hence zero since $gS=Sg$.
+Both errors after summation are bounded by
+$C\ell^2\sqrt{\mathcal I}\|R\|_2$, by pairing the radial
+difference on $C_Q$ or $S$ with the log difference on $g$.
+This proves the claimed accuracy for the scalar radial term.
+
+\emph{Angular derivative.}
+Let $\Omega=Q^*\dot Q=-M\Lambda_H S+\Lambda_H\skw(Q^*B)$.
+The derivative of $g(Q)$ in the $Q$ basis multiplies $\Omega_{ij}$
+by
+\[
+ \frac{q_i(g_i-g_j)}{q_i-q_j}
+ =-\mathrm i\,\frac{g'_i+g'_j}{2}+\frac{g_i-g_j}{2}
+       +O(\|g\|_{C^3}|q_i-q_j|^2),\qquad
+ q_i=\e^{\mathrm i\theta_i}.
+\]
+This follows by expanding the cotangent of half the angle
+difference, with the continuous value at ties. The divided
+difference formula itself follows first for Laurent polynomials
+and then by smooth approximation. Pairing with $Y_f$ gives
+\begin{equation}\label{eq:radial-two-terms}
+ \left\langle \frac{Y_f G+G Y_f}{2},\Omega\right\rangle
+       +\tfrac12\tau(Y_f[g,\Omega])
+\end{equation}
+up to $C\|g\|_{C^3}\|[Q,Y_f]\|_2\|[Q,\Omega]\|_2$.
+Here $\|[Q,Y_f]\|_2\le\|f'\|_\infty\|R\|_2$ and
+$\|[Q,\Omega]\|_2\le C(\sqrt{\mathcal I}+\delta)$:
+the latter follows upon replacing $\Lambda_H S$ by
+$\mathcal A_H S$ at cost $C\|[H,S]\|_2$ and using $[Q,S]=0$.
+
+For the scalar forcing in the second term of
+\eqref{eq:radial-two-terms}, commute $Y_f$ through $\Lambda_H S$
+under the trace. In the $A$ basis replace
+$(f(z_i)-f(z_j))\Lmean(h_i,h_j)$ by
+$\int_{z_j}^{z_i} f'(v)\e^v\,\dd v$.
+The error is at most
+$C\|f''\|_\infty |z_i-z_j||h_i-h_j|$, since the logarithmic
+mean is the interval average of $\e^v$ and the difference is
+the covariance of $f'$ and $\e^v$ times the interval length.
+Again the primitive commutator pairs to zero with $g$.
+The $B$ contribution here costs at most
+$C\delta\|[Y_f,g]\|_2\le C\ell^2\delta\|R\|_2$.
+
+In the first term replace $\Lambda_H S$ by $\mathcal A_H S$.
+As in Proposition~\ref{prop:turn-transfer} the error is bounded by
+$C\|Y_f\|\|[A,G]\|_2\|[H,S]\|_2$. After the replacement the scalar
+term is $M\tau(Y_f HGS)$ up to a constant times
+$\|[Y_f,S]\|_2\|[G,H]\|_2$: indeed the two orderings
+$\tau(Y_f GHS)$ and $\tau(Y_f HGS)$ differ by
+$-\tau([Y_f,S][G,H])/2$. This gives exactly the desired scalar
+contribution $[-Mh\sin\theta\,f g']_t$ within the stated errors.
+
+\emph{Remaining forcing.}
+Sum the terms before using Cauchy--Schwarz. For the radial part set
+$Z=\sum f'(A)g(Q)$ and for the angular part set
+$Y=\sum f(A)\mathrm i g'(Q)$. By cyclicity
+\[
+ \|H^{1/2}Z\|_2^2=[h|F_z|^2]_t,\qquad
+ \|H^{1/2}Y\|_2^2=[h|F_\theta|^2]_t .
+\]
+The radial forcing is the pairing of $\sym Z$ with $\sym(HQ^*B)$,
+bounded by $\delta\|H\sym Z\|_2$. The angular one pairs
+$\skw Y$ with $\Lambda_H\skw(Q^*B)$ and is bounded by
+$C\delta\|H^{1/2}\skw Y\|_2$ by $\Lambda_H\le\mathcal A_H$
+in Frobenius geometry. Replacing $\sym Z,\skw Y$ by $Z,Y$ in
+these bounds costs at most $C\delta\ell^2\|R\|_2$ by the
+commutator estimates. This proves \eqref{eq:radial-weak}.
+\end{proof}
+
+\begin{proposition}[Radial error on a fixed arc]\label{prop:radial-arc}
+Let $\chi$ be a smooth even cutoff, equal to one for
+$|\theta-\pi|\le\alpha$ and zero for $|\theta-\pi|\ge2\alpha$
+modulo $2\pi$, nondecreasing on $[0,\pi]$, with
+$|\chi'|^2\le C\chi$. Measure the errors in log-radius and radius by
+\[
+ \Phi(t)=[\chi(z-b)^2]_t,\qquad
+ \Psi(t)=[\chi(z-b)(h-\e^b)]_t .
+\]
+Then for every $u\ge0$,
+\begin{equation}\label{eq:radial-arc}
+ \sup_{t\le u}\Phi(t)+\int_0^u\Psi(t)\,\dd t
+ \le C\delta^2(1+u)^{3/2}\ell(u)^3 .
+\end{equation}
+Under the assumptions of Lemma~\ref{lem:radial-lag}, one has the
+stronger time dependence
+\begin{equation}\label{eq:radial-arc-sharp}
+ \sup_{t\le u}\Phi(t)+\int_0^u\Psi(t)\,\dd t
+ \le C_{A_0}\omega^2\sqrt{1+u}\,\ell(u)^4 .
+\end{equation}
+Only the values of $b$ on the arc matter.
+\end{proposition}
+\begin{proof}
+Use $F=\chi(\theta)(z-b(t,\theta))^2$, extended by zero off the
+arc, in Lemma~\ref{lem:radial-weak}. The scalar transport of $\chi$ is
+nonpositive. Writing $y=z-b$, the other contribution is
+\[
+ 2\chi y\big(M(h-\e^b)(\cos\theta+b_\theta\sin\theta)
+                          -(h^2-\e^{2b})\big)
+ \le -c\chi\big(h y^2/\ell(t)+y(h-\e^b)\big).
+\]
+Indeed $y(h-\e^b)\ge c h y^2/(1+|y|)$ and $|y|\le C\ell(t)$.
+Also $|F_z|^2+|F_\theta|^2\le C\ell^2\chi y^2$.
+Absorb the last term of \eqref{eq:radial-weak} by Young's inequality
+at cost $C\delta^2\ell^3$. The initial error is zero. With
+$E=\sup_{t\le u}\|R_t\|_2^2+\int_0^u\mathcal I\,\dd t$,
+Cauchy--Schwarz gives
+\[
+ \sup_{t\le u}\Phi(t)+\int_0^u\Psi\,\dd t
+ \le C\ell(u)^2\big(\sqrt u E+\delta(\sqrt u+u)\sqrt E\big)
+          +C\delta^2 u\ell(u)^3 .
+\]
+Substitute $E\le C\delta^2 u\ell(u)$ from \eqref{eq:turn-logs}
+for the first assertion.
+
+\paragraph{Localizing the perturbation.}
+For the second assertion we re-estimate only the terms linear in
+$B$. The point is to keep one power of $H$ next to every commutator
+with a log-radius. Write $\|\cdot\|_1=\tau(|\cdot|)$ and use
+$Z,Y_F$ for the two derivative matrices denoted $Z,Y$ at the end
+of Lemma~\ref{lem:radial-weak}, reserving $Y=\tau(H-X)$.
+For $f(z)=z^j$, $j\le2$, and a smooth angular function $k$,
+\begin{equation}\label{eq:radial-weighted-comm}
+ \|H[f(A),k(Q)]\|_2+\|[f(A),k(Q)]H\|_2
+ \le C\ell(t)^j\|k'\|_\infty\sqrt{\mathcal I}.
+\end{equation}
+Indeed $(h_i+h_l)|z_i-z_l|\le C\ell(t)|h_i-h_l|$ in the $A$
+basis. Use the mean value bound for $f$ followed by the estimate
+on $[H,k(Q)]$. Thus the radial forcing is bounded by
+$\omega\|HZ\|_1+C\omega\ell^2\sqrt{\mathcal I}$, by removing
+the symmetrization with \eqref{eq:radial-weighted-comm}.
+
+For the angular forcing we claim the analogous bound with $Y_F$.
+To see this directly, differentiate a Fourier monomial $Q^n$
+in $\tau(f(A)Q^n)$ with $\dot Q=Q\Omega_B$, where
+$\Omega_B=\Lambda_H\skw(Q^*B)$. Under the trace the coefficient
+of $\Omega_B$ is a signed sum of $|n|$ terms $Q^a f(A) Q^{n-a}$
+with $|a|\le |n|$. Moving $f(A)$ to the front costs at most
+$C |n|\ell^j\sqrt{\mathcal I}$ per term in the norm
+$\|H\,\cdot\,\|_2+\|\,\cdot\,H\|_2$, by
+\eqref{eq:radial-weighted-comm} and
+$\|[H,Q^{n-a}]\|_2\le |n-a|\sqrt{\mathcal I}$.
+This norm controls $\|\Lambda_H(\cdot)\|_2$ by the arithmetic
+mean bound. The sum of $n^2$ times the absolute Fourier
+coefficients of $g_j$ is at most $C\|g_j\|_{C^3}$ by
+Cauchy--Schwarz and Parseval. The leading coefficient after
+summation is $-Y_F$ under the trace. Since
+$\|\Lambda_H Y_F-HY_F\|_2\le\|[H,Y_F]\|_2
+\le C\ell^2\sqrt{\mathcal I}$, the claim follows.
+
+Choose a smooth angular cutoff $k$ equal to one on the support of
+$\chi$ and supported away from zero. For $V=Z,Y_F$ we have $Vk=V$
+and $\|H[k,V]\|_2\le C\ell^2\sqrt{\mathcal I}$ by
+\eqref{eq:radial-weighted-comm}. Hence
+\[
+ \|HV\|_1\le \|H^{1/2}k\|_2\|H^{1/2}V\|_2+
+ C\ell^2\sqrt{\mathcal I}.
+\]
+Here the product bounds $\|kHV\|_1$; commuting $k$ past $H$
+costs at most $\|[H,k]\|_2\|V\|$. Crucially,
+$\|H^{1/2}k\|_2^2\le C Y$ because $k^2\le C(1-\cos\theta)$.
+By the two squared-norm identities of Lemma~\ref{lem:radial-weak},
+the total forcing is therefore at most
+\[
+ C\omega\ell^2\sqrt{\mathcal I}
+ +C\omega\sqrt Y\,\ell [h\chi y^2]_t^{1/2}.
+\]
+Absorb the second term into the scalar dissipation at cost
+$C\omega^2\ell^3 Y$. Since $\int_0^u Y\le C_{A_0}\ell(u)$ by
+\eqref{eq:radial-lag}, integration gives
+\[
+ C\ell(u)^2\sqrt u\,(E+\omega\sqrt E)
+            +C_{A_0}\omega^2\ell(u)^4
+\]
+as a bound on the left of \eqref{eq:radial-arc-sharp}. Apply
+\eqref{eq:radial-energy} to conclude.
+\end{proof}
+
+\subsection{Propagation of the narrower window}
+
+On the arc about reversal, the scalar radius is a function of $Q$,
+so it commutes with every angular test. Subtracting it before
+estimating a commutator saves one power of the angular width.
+The two errors in Proposition~\ref{prop:radial-arc} control different
+terms in the angular velocity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:radial-window}]
+Use the lower bound $l(t)$ on the least radius from
+Proposition~\ref{prop:turn-transfer}. Start at $\rho(0)=r$ and run
+$\dot\rho/\rho=M(1-\xi(t))l(t)$ until $\rho(v)=1$, now reserving
+$\xi(t)=1/(2\ell(t)^2)$ for the perturbation. Since
+$\int_0^\infty \xi(t)l(t)\,\dd t\le C$, we still have
+$\rho(t)\asymp r(1+t)$ up to $v$, and $1+v\le C/r$. Put
+$G=\mathrm i f'_{\rho}(Q)$, $J=\tau(HG^*S)$.
+The two commutator estimates are
+\begin{equation}\label{eq:radial-save}
+ \begin{aligned}
+ \|[A,G]\|_2&\le C\big(\|R\|_2+\rho^{-1}\sqrt\Phi\big),\\
+ \|[H,G]\|_2&\le C\big(\sqrt{\mathcal I}+\rho^{-1}\sqrt\Psi\big).
+ \end{aligned}
+\end{equation}
+Indeed split $G$ with a smooth cutoff supported where $\chi=1$
+and equal to one on a smaller arc about $\pi$. The outer part has
+uniformly bounded angular derivative, so \eqref{eq:turn-comm} applies.
+On the inner part subtract $b(t,Q)$ from $A$ and $\exp b(t,Q)$
+from $H$. Use $\|G\|\le C/\rho$ on both sides of each commutator:
+indeed $\|(A-b(t,Q))\sqrt{\chi(Q)}\|_2^2=\Phi(t)$, and
+$\|(H-\exp b(t,Q))\sqrt{\chi(Q)}\|_2^2\le C\Psi(t)$ by the
+Lipschitz bound for the exponential on an interval bounded above.
+
+\paragraph{The polar frame matters.}
+The error in replacing $\Lambda_H S$ by $\mathcal A_H S$ in
+\eqref{eq:turn-der} is at most $C\sqrt{\mathcal I}\|[A,G]\|_2$.
+For the remaining perturbation use $B=B^*$ to write
+\[
+ \ip G{\Lambda_H\skw(Q^*B)}
+       =\ip B{\sym(Q\Lambda_H G)} .
+\]
+Replacing $\Lambda_H G$ by $\mathcal A_H G$ costs at most
+$C\delta\|[H,G]\|_2$ since $|(x+y)/2-\Lmean(x,y)|\le |x-y|$. Now
+\[
+ \sym(Q\mathcal A_H G)
+   =-\mathcal A_H(G^*S)+\tfrac12\sym([Q,H]G).
+\]
+The first term has norm $\|\cdot\|_2$ at most $C\sqrt J$:
+$0\preceq G^*S\preceq CI$ by the scalar formula for $f_\rho$.
+The second costs $C\rho^{-1}\sqrt{\mathcal I}$.
+The clock leaves $M\xi J$ available to absorb $C\delta\sqrt J$,
+at cost $C\delta^2\ell(t)^2$. Substituting \eqref{eq:radial-save}
+gives
+\begin{equation}\label{eq:radial-propagate}
+ \frac{\dd}{\dd t}F_{\rho(t)}(Q_t)
+ \le C\left(\sqrt{\mathcal I}\|R\|_2+
+ \frac{\sqrt{\mathcal I\Phi}+\delta\sqrt\Psi+\delta\sqrt{\mathcal I}}{\rho}
+       +\delta^2\ell(t)^2\right).
+\end{equation}
+
+\paragraph{Full spread: a summable error.}
+We give a two-sided estimate that also allows restarting the
+test at any time $u$. Put $w=G^*S$, so $J=\tau(Hw)$. Instead
+of applying Young's inequality, replace $\mathcal A_H w$ by
+$H^{1/2}wH^{1/2}$. The difference has norm $\|\cdot\|_2$ at most
+$\|[H,w]\|_2/2\le C\rho^{-1}\sqrt{\mathcal I}$:
+use $(\sqrt x-\sqrt y)^2\le |x-y|$ and the scalar derivative bound
+$\|\partial_\theta(\sin\theta\,f_\rho')\|_\infty\le C/\rho$.
+The new matrix is positive with trace average $J$, so pairing
+with $B$ costs at most $\omega J$. For any clock this gives
+\begin{align}
+ \left|\frac{\dd}{\dd t}F_{\rho(t)}(Q_t)-
+           \big[(\dot\rho/\rho-Mh)w\big]_t\right|
+ &\le\omega J+\mathcal E(t),\label{eq:radial-both}\\
+ \mathcal E(t)&=C\left(\sqrt{\mathcal I}\|R\|_2+
+ \frac{\sqrt{\mathcal I\Phi}+\delta\sqrt\Psi+\delta\sqrt{\mathcal I}}{\rho}
+ \right).\notag
+\end{align}
+Here $w$ in the joint average denotes the scalar function.
+Suppose $\omega^2/r\le A_0$ for any fixed $A_0$, $\omega$ small,
+$\rho(t)\asymp r(1+t)$ and $1+v\le C/r$ on the interval $[u,v]$.
+Then
+\begin{equation}\label{eq:radial-tail-cost}
+ \int_u^v\left(\mathcal E(t)+\frac{\Psi(t)}{\sqrt{\rho(t)}}\right)
+     \dd t \le C_{A_0}\frac{\omega^2}{r}\,
+             \frac{\ell(u)^3}{(1+u)^{1/4}} .
+\end{equation}
+Indeed on any part of $N\le1+t\le2N$, the integrals of
+$\mathcal I,\Phi,\Psi$ are at most $C_{A_0}\omega^2$ times
+$\ell(N)^2,N^{3/2}\ell(N)^4,N^{1/2}\ell(N)^4$, respectively,
+by \eqref{eq:radial-energy} and \eqref{eq:radial-arc-sharp}.
+Thus Cauchy--Schwarz bounds the integral of
+$\sqrt{\mathcal I\Phi}/\rho$ by
+$C_{A_0}\omega^2 r^{-1}N^{-1/4}\ell(N)^3$. The other terms
+obey the same bound, using $rN\le C$ and
+$\ell(N)\le C N^{1/4}$ for the last term. Sum geometrically
+starting at $N=1+u$.
+
+Write $\alpha_M(t)=\exp(M\int_0^t p(s)\,\dd s)\asymp1+t$,
+where $p$ is the reversed radius of Lemma~\ref{lem:radial-graph}.
+Indeed $\log\alpha_M=-\log p-\int_0^t p^2$.
+For the full-spread bound start at $u=0$ and use
+$\dot\rho/\rho=(M-\omega)p$ from $r$ to one.
+This clock is comparable to $r(1+t)$ up to its stopping time:
+on $t\le C/r$ the factor $\exp(-\omega\int_0^t p)$ tends to
+one uniformly as $\omega\to0$, and $C$ can be chosen large
+enough to reach one. Since $h\ge p$, the upper bound in
+\eqref{eq:radial-both} leaves only $\mathcal E$. Thus
+$F_1(Q_v)\le F_r(U)+C\omega^2/r$ by \eqref{eq:radial-tail-cost}.
+It suffices here to use $A_0=1$, since $q/d\le1$ otherwise.
+
+\paragraph{Root mean square spread.}
+Return to the first clock of \eqref{eq:radial-propagate}.
+Without a restriction on $\omega$, take a dyadic interval
+$N\le1+t\le2N$ up to $v$. By \eqref{eq:turn-logs} and
+\eqref{eq:radial-arc}, the integrals of $\mathcal I,\Phi,\Psi$
+are bounded respectively by $C\delta^2$ times
+$N\ell(N),N^{5/2}\ell(N)^3,N^{3/2}\ell(N)^3$.
+Using Cauchy--Schwarz and $\rho\asymp rN$ in
+\eqref{eq:radial-propagate}, the increase over any part of the
+interval is at most $C\delta^2 r^{-1}N^{3/4}\ell(N)^2$.
+Here $N^{3/2}\le C r^{-1} N^{3/4}$ since $N\le C/r$.
+Sum on dyadic intervals until $u=\min(v,r^{-4/5})$.
+If $u<v$, use the original estimate \eqref{eq:turn-transfer}
+starting at $(u,\rho(u))$. Its additional cost is bounded by
+$C\delta^2 r^{-2}(1+u)^{-1/2}\ell(u)$. At the chosen splitting
+time both costs are at most $C\delta^2 r^{-8/5} L_r^2$.
+
+\paragraph{Counting lost directions.}
+At either terminal time $v'$ with final width one, the normalized
+alignment deficit is
+$\tau(D(I-\sym Q_{v'}))\le2M F_1(Q_{v'})$.
+At most $4d\delta^2/M^2$ target singular values are below $M/2$;
+each other lost direction costs at least $M/d$ in this deficit.
+Since $Q_0=U^*$ this proves \eqref{eq:radial-window}.
+\end{proof}
+
+\subsection{How long the last pair takes to turn}
+
+\begin{proof}[Proof of Proposition~\ref{prop:radial-time}]
+We use \eqref{eq:radial-budget} with a sufficiently small constant.
+In particular $D\succeq 3m_- I/4$ and the estimates
+\eqref{eq:radial-energy} and \eqref{eq:radial-arc-sharp}
+hold up to times of order $1/r$ with the fixed constants below.
+To distinguish the last pair, replace the rational test by one that
+vanishes identically outside the initial window. Take a smooth nonincreasing cutoff
+$j:[0,\infty)\to[0,1]$ equal to one on $[0,1/2]$ and zero on
+$[1,\infty)$. Put
+\[
+ g_\rho(\theta)=j\big(|\cot(\theta/2)|/\rho\big),\qquad
+ \mathcal G_\rho(Q)=\tau(g_\rho(Q)).
+\]
+The test vanishes near angle zero. As for $f_\rho$,
+$w=\rho\partial_\rho g_\rho=\sin\theta\, g_\rho'(\theta)$
+lies in $[0,C]$, and $\|g_\rho'\|_\infty\le C_K/\rho$ for
+$0<\rho\le K$ with $K$ fixed. Away from the arc about $\pi$
+the first two derivatives are uniformly bounded, since the support
+misses this region for small $\rho$. Thus \eqref{eq:radial-save}
+applies with $G=\mathrm i g_\rho'(Q)$. The trace derivative
+\eqref{eq:turn-der} follows also for this smooth test, by approximation
+in $C^1$ by trigonometric polynomials.
+
+\paragraph{Upper bound.}
+Run $\dot\rho/\rho=(M-\omega)p$ from $r$ until $\rho(v)=K$
+for a large fixed $K$, then hold $\rho$ constant for an additional
+$A_0/r$ units of time. We specify $A_0$ below. The upper estimate
+from \eqref{eq:radial-both} holds for $\mathcal G$ on both intervals,
+since $\|\partial_\theta w\|_\infty\le C_K/\rho$ and
+stopping the clock only removes a nonnegative derivative term.
+Throughout, $\rho(t)\asymp r(1+t)$ with constants depending on
+$K,A_0$. Under \eqref{eq:radial-fast}, every initial angle satisfies
+$|\cot(\theta/2)|\ge|1+\e^{\mathrm i\theta}|/2\ge r$.
+Hence $\mathcal G_r(U^*)=0$. The full-spread integral estimate gives
+\[
+ \sup_{v\le t\le v+A_0/r}d\mathcal G_K(Q_t)
+ \le C_{K,A_0}d\omega^2/r<1 .
+\]
+No angle can be in the plateau. Thus $|\cot(\theta/2)|>K/2$
+for every angle, so $\|Q_t-I\|\le4/K$ on this entire interval.
+
+Fix a small $\zeta>0$ depending only on $m_-,m_+$. Choose $K$
+large, then $\omega$ small, so that
+$\sym(Q_t^*D)\succeq (M-\zeta/2)I$.
+The least radius starts at $h_{\min}(v)\ge c_K r$ and satisfies
+$\dot h_{\min}\ge h_{\min}^2(M-\zeta/2-h_{\min})$ almost everywhere.
+Until it reaches $M-\zeta$, its reciprocal decreases at speed
+at least $\zeta/2$. Also $\|H_t\|\le M+C\e^{-ct}$. Thus a fixed
+$A_0=A_0(K,\zeta)$ suffices for $\|H-MI\|\le\zeta$ at the final
+time. This choice precedes the small constant in \eqref{eq:radial-budget}.
+
+At that time $\|X-D\|\le C\zeta$, taking $4/K,\omega\le\zeta$.
+This is a dimension-independent neighborhood of exponential
+convergence. Indeed, while $\|X-D\|\le 2C\zeta$, both Gram matrices
+are within $O(\zeta)$ of $M^2 I$ in operator norm. The scalar
+mean value bound for their powers of orders in $[0,1]$ in the
+integral defining $\K_X$ gives
+\[
+ \|(\K_X-M^2\mathrm{Id})Z_0\|\le C'\zeta\|Z_0\|
+\]
+and the same bound in Frobenius norm. Apply variation of constants
+to $\dot X=-\K_X(X-D)$ with scalar part $-M^2(X-D)$.
+For $C'\zeta<m_-^2/2$ both errors decay at rate at least
+$m_-^2/2$, so the neighborhood cannot be left. From a Frobenius
+error at most $C\sqrt d$, another $C_e\log(2d)$ time suffices.
+
+\paragraph{Lower bound.}
+Use the scalar reversed radius $p$ of Lemma~\ref{lem:radial-graph}
+and the faster clock
+\[
+ \dot\rho/\rho=p(t)\big(M(1+4\sqrt\rho)+\omega\big),\qquad
+ \rho(0)=r,\qquad \rho(v)=\rho_0 ,
+\]
+where $\rho_0$ is fixed sufficiently small and $r\le r_0\ll\rho_0$.
+We have $\rho(t)\asymp r(1+t)$ and $v\asymp 1/r$.
+Indeed $p\asymp(1+t)^{-1}$ and
+$\int_0^t Mp=-\log p(t)-\int_0^t p^2$; the clock correction has
+bounded integral by changing variables to $\rho$.
+On the support of $g_\rho$ we have $\chi=1$, $\cos\theta<0$ and
+\[
+ \e^b\le p(1+C\rho^2)\le p(1+\sqrt\rho/2).
+\]
+This follows from evenness about $\pi$, $b(t,\pi)=\log p(t)$
+and the bounded second derivative of the graph.
+
+Use \eqref{eq:radial-both} with $k=\sqrt\rho$ to obtain
+\[
+ \frac{\dd}{\dd t}\mathcal G_{\rho(t)}(Q_t)
+ \ge \big[w\big(4Mkp+(M+\omega)(p-h)\big)\big]_t-\mathcal E(t).
+\]
+
+The bracket can be negative only if $h>\e^b(1+c_2 k)$, hence
+$z-b\ge c_3 k$. There its negative part is bounded in average by
+$C\Psi(t)/k$, since the excess over the clock is at most
+$(M+\omega)(h-\e^b)$. This is why we retained the radial dissipation
+in \eqref{eq:radial-arc-sharp}. By \eqref{eq:radial-tail-cost},
+\[
+ d\mathcal G_{\rho_0}(Q_v)\ge
+ d\mathcal G_r(U^*)-C d\omega^2/r>0 .
+\]
+Indeed the hypothesis in \eqref{eq:radial-slow} puts at least one
+angle in the plateau of $g_r$. For a corresponding unit eigenvector
+$x$ of $Q_v$ in the final support, $\Re(x^*X_vx)=
+\cos\theta\,x^*H_v x\le0$. Hence $\|X_v-D\|_F\ge3m_-/4>e$.
+Monotonicity of the loss proves \eqref{eq:radial-slow}.
+\end{proof}
+
+\paragraph{The smallest angular displacement.}
+At total reversal the linearized angular displacements come from
+a single Gaussian skew matrix. We need the probability that at
+least one pair moves by much less than the typical spacing.
+
+\begin{lemma}[Gaussian skew spacing]\label{lem:radial-spacing}
+For even $d$, put $Z=\sqrt2\skw G$ and $s_*=\sigma_{\min}(Z)$.
+For $u>0$,
+\[
+ \Pr\{s_*>u\}\le\e^{-d^2u^2/4},\qquad
+ \Pr\{s_*\le u,\ \|G\|\le K\}\ge c\min(1,du)
+\]
+for an absolute constant $K$ large enough.
+\end{lemma}
+\begin{proof}
+Write $d=2m$. In orthogonal coordinates $Z$ consists of blocks
+$\lambda_i J_2$ with $J_2$ a quarter-turn and $\lambda_i>0$,
+distinct almost surely. The joint density, up to normalization, is
+\[
+ \exp\left(-\tfrac d2\sum_i\lambda_i^2\right)
+       \prod_{i<j}(\lambda_i^2-\lambda_j^2)^2 .
+\]
+Indeed the independent upper entries have variance $1/d$. In the
+orthogonal change of variables, an infinitesimal rotation mixing
+planes $i,j$ acts on its $2\times2$ block $Y$ by
+$Y\mapsto\lambda_j YJ_2-\lambda_i J_2Y$. The commuting and
+anticommuting subspaces each have dimension two, giving the displayed
+Jacobian. Within-plane rotations stabilize the blocks, and the
+remaining radial derivatives have constant lengths.
+
+In $x_i=\lambda_i^2$ the Jacobian adds $\prod_i x_i^{-1/2}$.
+Translate all $x_i$ by $u^2$ in the integral over $x_i>u^2$:
+the differences are unchanged, the extra factors decrease and
+the exponential gains $\e^{-dmu^2/2}$. This proves the first bound.
+The density of $s_*$ on the positive half-line is nonincreasing.
+Indeed set $\lambda_1=s_*$ and $x_j=s_*^2+y_j$ for $j>1$.
+The dependence of the integrand on $s_*$ is through
+$\e^{-dms_*^2/2}\prod_{j>1}(s_*^2+y_j)^{-1/2}$ alone.
+Thus the probability below $u\le1/d$ is at least $du$ times
+the probability below $1/d$, which is at least $1-\e^{-1/4}$.
+Finally Lemma~\ref{lem:radial-tail} on the full space bounds
+$\Pr\{s_*\le u,\ \|G\|>K\}$ by $C\e^{-cK^2}du$.
+Apply this at $\min(u,1/d)$ to obtain the second bound.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:radial-time-tail} and
+  \eqref{eq:radial-time-small}]
+On $\|G\|\le K$, the polar expansion at $-aI$ gives
+\[
+ \sigma_{\min}(I+U)\le \epsilon s_*/(a\sqrt2)+C_K\epsilon^2,
+ \qquad \omega\le 2K\epsilon .
+\]
+Take $r=b_0/t$ with $0<b_0<\min(r_0,c_1)$ from
+Proposition~\ref{prop:radial-time}. Taking the constant in the
+upper endpoint of the stated time range
+small ensures \eqref{eq:radial-budget} and $C_K\epsilon^2\le cr/2$
+with $c$ as in \eqref{eq:radial-slow}. Thus
+\[
+ \{s_*\le c_4/(\epsilon t),\ \|G\|\le K\}
+           \ \subset\ \{\mathcal T>t\}.
+\]
+Lemma~\ref{lem:radial-spacing} proves the lower tail estimate
+in \eqref{eq:radial-time-tail} and, with
+$\Pr\{\|G\|>K\}\le C\e^{-cd}$, also \eqref{eq:radial-time-small}.
+For the matching upper bound use \eqref{eq:radial-time-upper}:
+in this range $d^2\epsilon\le C d/(\epsilon t)$.
+\end{proof}

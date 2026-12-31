@@ -1,0 +1,340 @@
+\section{Two interacting rotation planes}
+\label{sec:two-plane}
+
+The first possible partial recovery occurs in dimension four:
+one plane can return while the other remains reversed. We give
+the answer for one exceptional singular value and isolate two
+estimates used to study more general spectra. The first describes
+the dynamics near total reversal. The second tests a trajectory
+after one pair has begun to recover.
+
+\begin{theorem}[Four dimensions with one exceptional value]
+\label{thm:two-plane}
+Let $d=4$. If the singular values are $a,b,b,b$ with
+$|a/b-1|$ sufficiently small, then exactly $\dim\ker(I+R)$
+directions are lost. For each such spectrum Haar-almost every
+rotation succeeds.
+\end{theorem}
+
+\begin{corollary}[Splitting the singular values]\label{cor:tp-open}
+Fix a spectrum as in Theorem~\ref{thm:two-plane}. For every
+$\eta>0$, at each sufficiently close spectrum Haar-almost every
+$R$ with $\|R+I\|_F\ge\eta$ succeeds. Near each original failure
+other than $-I$, the failures form a $C^1$ graph in one rotation
+coordinate, with the other rotation coordinates and the spectrum
+free.
+\end{corollary}
+
+\begin{proof}[Proof of both statements]
+On each of two orthogonal rotation planes choose a $b$-axis.
+This is possible since the $b$-eigenspace has codimension at
+most one. Their span $E$ gives the reflection representation
+of Corollary~\ref{cor:multi-spike}:
+\begin{equation}\label{eq:tp-data}
+ J=I-2P_E,\qquad R=J(I-2P_F),\quad
+ \dim E=\dim F=2,\qquad D|_E=bI .
+\end{equation}
+Theorem~\ref{thm:repeated-side} gives the count, proved for
+any number of planes in Section~\ref{sec:repeated-side}.
+The analytic function $\det(I+R)$ is nonzero at $I$, so its
+zero set is Haar-null. At a failure other than $-I$ exactly
+one plane is reversed. Apply Corollary~\ref{cor:repeat-open},
+using $\|I+R\|_F\le2s_4(I+R)$ in dimension four.
+\end{proof}
+
+\subsection{The dynamics near total reversal}
+
+For the estimates below assume only \eqref{eq:tp-data} and
+$\delta=\|D/b-I\|_{\op}$ small. The other two singular values
+need not coincide.
+
+An exactly reversed $b$-axis has predictor $-z$, where
+$\dot z=-z^2(b+z)$ and $z(0)=1$. Make this a unit radius by
+setting $Y=JX/z$, $B=JD/b$ and $u=\int_0^t bz(s)\,\dd s$. Then $u$
+ranges from zero to infinity and primes in this section denote
+$u$-derivatives. Symmetry of $Y$ persists, with two eigenvalues
+of each sign. Direct substitution gives
+\begin{equation}\label{eq:tp-ode}
+ Y'=Y+\K_Y(B)+\nu(Y-Y^3),\qquad
+ \nu=z/b=\frac1{(1+b)\e^u-1},\qquad Y(0)=I-2P_F .
+\end{equation}
+In particular $B=-I$ on $E$, $\norm{B-J}_{\op}=\delta$ and
+$B+I$ has rank two. By \eqref{eq:align}--\eqref{eq:limit},
+on any failing trajectory
+\begin{equation}\label{eq:tp-ceiling}
+ \tr(B\operatorname{sign}Y)=m(t)/b\le4\delta .
+\end{equation}
+Indeed at most two directions survive, each worth at most
+$1+\delta$, and at least two are lost, each worth at least
+$1-\delta$.
+
+\paragraph{Principal planes.}
+In principal bases of $E,F$, the initial involution has one
+block per plane,
+\[
+ Y_i=r_i\begin{pmatrix}\cos\phi_i&\sin\phi_i\\
+                      \sin\phi_i&-\cos\phi_i\end{pmatrix},
+ \qquad r_i(0)=1,\quad 0\le\phi_i(0)\le\pi .
+\]
+The angles $\phi_i$ measure displacement from reversal. When
+$B=J$ the blocks evolve independently by
+\begin{equation}\label{eq:tp-planes}
+ \phi_i'=r_i\sin\phi_i,\qquad
+ r_i'=r_i-r_i^2\cos\phi_i+\nu r_i(1-r_i^2).
+\end{equation}
+The normalized alignment is $-2(\cos\phi_1+\cos\phi_2)$.
+A reversed block stays at $(0,1)$, with derivative of the
+angle in its initial offset equal to $\e^u$.
+
+\paragraph{The limiting return.}
+Starting at radius one, a nonzero offset reaches angles
+arbitrarily close to $\pi$ with arbitrarily large radius.
+For $b<\infty$ in the limiting equation, including $b=0$,
+the positive cubic damping coefficient rules out blowup on
+compact intervals away from zero. The radius stays at least
+one, so the angle tends to $\pi$; since $\nu\to0$, eventually
+the radial derivative is positive and bounded below on any
+fixed interval of radii $[1,M]$. If $b=\infty$ then $\nu=0$.
+For $0<\phi_i(0)<\pi$ one has
+$r_i\sin\phi_i=\e^u\sin\phi_i(0)$ and hence
+$\phi_i=\phi_i(0)+(\e^u-1)\sin\phi_i(0)$ up to its pole at
+$\pi$. For initial angle $\pi$ use $r_i'=r_i+r_i^2$.
+
+\paragraph{Finite-time dependence, including the extreme scales.}
+We allow $b$ to tend to $0$ or $\infty$ in \eqref{eq:tp-ode}.
+The latter limit simply has $\nu=0$. For the former, the
+coefficient is singular at zero, but only in a contracting
+radial equation. In a local orthonormal frame of the two sign
+spaces use the coordinates
+\[
+ Q=\operatorname{sign}Y,\qquad L=I-Y^{-2}
+\]
+where $L$ is recorded by its two symmetric diagonal blocks in
+that frame. These determine $Y=Q(I-L)^{-1/2}$ after returning
+to fixed coordinates. The polynomial $Y-Y^3$ changes no sign
+space and its contribution to $L'$ is exactly $-2\nu L$.
+Thus the equations in a chart of $Q$ have the form
+\begin{equation}\label{eq:tp-regular}
+ Q'=f(Q,L;B),\qquad L'=-2\nu L+g(Q,L;B)
+\end{equation}
+with smooth $f,g$ independent of $b$ except through $B$.
+At zero $L=0$. The integral equation for $L$ uses the kernel
+$\exp(-2\int_v^u\nu)$, between zero and one and convergent
+pointwise for $0<v\le u$ at either extreme scale. This proves
+continuous dependence, also for first derivatives in initial
+sign coordinates, on every fixed interval where the limiting
+solution stays finite and invertible. To see uniform convergence
+near zero, discard the part $v<\rho$ of the integral at cost
+$O(\rho)$ for bounded integrands, and use uniform convergence of
+the kernels for $v\ge\rho$. The integral equations are contractions
+on a short common interval, also giving bounded first variations.
+Thereafter use ordinary smooth dependence in successive charts.
+
+\paragraph{The sign graph.}
+Near $Y=-J$, use the $E,E^\perp$ ordering and take the
+off-diagonal block $W=Q_{E,E^\perp}$ as coordinate:
+\[
+ Q=\begin{pmatrix}
+ (I-WW^\top)^{1/2}&W\\
+ W^\top&-(I-W^\top W)^{1/2}
+ \end{pmatrix}.
+\]
+The two sign frames can be chosen by orthonormalizing the
+projections of the two coordinate frames with the positive
+inverse square root of the Gram matrix. This construction is
+equivariant under block orthogonal changes of basis.
+
+\begin{lemma}[Uniform graph at exit]\label{lem:tp-exit}
+For a fixed sufficiently small $\rho>0$, a trajectory starting
+near $-J$ with $W(0)\ne0$ reaches $\norm W_F=\rho$.
+At any end time $U>0$ up to this exit the radial data are
+a $C^1$ function of the terminal $W$, on a ball containing
+$\norm W_F\le\rho$. If $U\to\infty$ and $\delta\to0$, this
+graph in $Y$ coordinates converges in $C^1$, independently of
+the scale $b$, to the following graph. In singular bases of
+$W$, put $\phi_i=\arcsin\sigma_i(W)$. On each paired plane
+the terminal matrix is
+\begin{equation}\label{eq:tp-graph}
+ \begin{pmatrix}\phi_i\cot\phi_i&\phi_i\\
+                 \phi_i&-\phi_i\cot\phi_i\end{pmatrix},
+ \qquad \phi_i\cot\phi_i=1\ \text{at }\phi_i=0 .
+\end{equation}
+For every finite $U$, if a row of $W$ vanishes in an orthonormal
+basis of $E$, that axis is a decoupled scalar throughout the
+trajectory, and the initial rotation reverses it.
+\end{lemma}
+\begin{proof}
+At $B=J$, the linearization of $Y+\K_Y(J)$ at $-J$ is
+$+I$ on off-diagonal blocks and $-I$ on diagonal blocks.
+Indeed at a symmetric involution the derivative of
+$\K_Y(J)$ in the direction $H$ is
+$\{YH+HY,J\}/2$, where braces denote the anticommutator.
+Thus \eqref{eq:tp-regular} becomes
+\[
+ W'=W+f_1(W,L),\qquad L'=-(1+2\nu)L+g_1(W,L)
+\]
+where $f_1(0,L)=0$ by block invariance, $g_1(0,0)=O(\delta)$,
+and both first derivatives are $O(\rho+\delta)$ on a ball
+of radius $4\rho$. These estimates are uniform over the allowed
+$B$. In particular $\norm W_F$ grows at logarithmic rate
+between $1/2$ and $2$ while the solution stays there. The radial
+integral equation gives $\norm L_F\le C(\delta+\rho^2)$ up to
+exit, closing the continuation for small $\rho$ and then
+sufficiently small $\delta$.
+
+For prescribed $W(U)=W_*$ of norm at most $2\rho$ and $L(0)=0$,
+solve
+\begin{align*}
+ W(u)&=\e^{u-U}W_*-\int_u^U\e^{u-v}f_1(W,L)(v)\,\dd v,\\
+ L(u)&=\int_0^u\e^{v-u-2\int_v^u\nu}\,g_1(W,L)(v)\,\dd v .
+\end{align*}
+Both kernels have integral at most one. These equations contract
+on the same ball in the supremum norm, with first derivatives
+in $W_*$ uniformly bounded by differentiating the contraction.
+Conjugation by reflection of an axis in $E$ fixes $B$.
+If its row in $W_*$ vanishes, uniqueness makes the whole
+trajectory invariant under this reflection. That axis is
+positive for $Y$ and hence reversed for $X$ initially.
+
+Translate the end time to zero. On every bounded past interval
+$\nu$ tends uniformly to zero since $\nu(u)\le1/(\e^u-1)$.
+The limit equations have $B=J$, $\nu=0$ and lower radial
+integration limit $-\infty$. The same contraction proves
+uniqueness among small bounded histories. Convergence of the
+terminal values and derivatives follows by iterating the
+contractions: for each fixed iterate one passes to the limit
+on compact past intervals, with the remaining tails bounded by
+the exponential kernels. The iteration error tends uniformly
+to zero also for the derivatives, by the uniform contraction
+and bounded second derivatives of $f_1,g_1$.
+For the limit history at time $v\le0$, replace $\phi_i$ in
+\eqref{eq:tp-graph} by $\e^v\phi_i$. Direct substitution solves
+$Y'=Y+\K_Y(J)$, with the prescribed terminal sign and within
+the small ball. This identifies the limit. The calculation in
+singular bases only evaluates the graph; no derivatives of
+these bases are needed.
+\end{proof}
+
+\subsection{A test after one plane starts to recover}
+
+The following criterion uses only data at an intermediate
+time. The two large radii need not be comparable. The repeated
+value on $E$ supplies the rank constraint that keeps the
+remaining angular displacement from vanishing.
+
+Order the eigenvalues of $Y$ as $(h,k,-l,-s)$ with $h>k>0$
+and $s>l>0$. In the corresponding orthonormal eigenbasis write $m_i=B_{ii}$ and
+\[
+ x=B_{12},\quad v=B_{13},\quad w=B_{14},\quad
+ Z=B_{23},\quad d_0=B_{24},\quad y=B_{34}.
+\]
+Thus $Z$ is the coupling between the two small radii. For
+$i<j$ put $K_{ij}=\Lmean(\lambda_i^2,\lambda_j^2)/
+(\lambda_i-\lambda_j)$, $K_{ji}=-K_{ij}$ and abbreviate
+\[
+ p=K_{12},\quad \bar p=K_{13},\quad
+ q=K_{34},\quad \bar q=K_{24},\quad
+ a_0=K_{14},\quad b_0=K_{23}.
+\]
+
+\begin{lemma}[Exclusion after the first return]\label{lem:tp-cone}
+For a sufficiently small absolute $\varepsilon>0$, assume
+$\delta\le\varepsilon$ and at some time
+\begin{equation}\label{eq:tp-entry}
+ \begin{gathered}
+ \nu\le1/10,\qquad h,s>4,\qquad 1/2<k,l<2,\\
+ m_1>1-\varepsilon,\qquad m_4<-1+\varepsilon,\qquad
+ Z\ne0,\qquad |x|\le\varepsilon |Z| .
+ \end{gathered}
+\end{equation}
+Then the target is learned.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that the trajectory fails. Differentiating
+the eigenvectors in \eqref{eq:tp-ode} gives
+\begin{align}
+ \lambda_i'&=\lambda_i+\lambda_i^2m_i+\nu(\lambda_i-\lambda_i^3),
+ \qquad m_i'=2\sum_{j\ne i}K_{ij}B_{ij}^2,\label{eq:tp-rad}\\
+ B_{ij}'&=K_{ij}(m_j-m_i)B_{ij}
+ +\sum_{n\ne i,j}(K_{in}+K_{jn})B_{in}B_{jn}.\label{eq:tp-frame}
+\end{align}
+Hence $m_1$ increases and $m_4$ decreases. The ceiling
+\eqref{eq:tp-ceiling} reads $m_1+m_2-m_3-m_4\le4\delta$.
+Since $|m_i|\le1+\delta$, the diagonal remains within
+$O(\varepsilon)$ of $(1,-1,1,-1)$. Every off-diagonal entry
+is $O(\sqrt\varepsilon)$ by $\sum_j B_{ij}^2\le(1+\delta)^2$.
+The scalar equations \eqref{eq:tp-rad} point strictly into
+the radial bounds at their endpoints, since $\nu$ decreases.
+Thus the gaps and all these bounds persist by continuation.
+
+The logarithmic mean gives uniformly
+\begin{equation}\label{eq:tp-weights}
+ p\asymp\bar p\asymp\frac h{1+\log h},\qquad
+ q\asymp\bar q\asymp\frac s{1+\log s},\qquad
+ b_0\asymp1,\qquad p+q\le C a_0 .
+\end{equation}
+For the last bound use $2a_0=\Lmean(h,s)$ and monotonicity.
+The two extreme diagonal equations imply, integrating from entry,
+\begin{equation}\label{eq:tp-diss}
+ \mathcal D=p(x^2+v^2)+q(y^2+d_0^2)+a_0 w^2,\qquad
+ \int\mathcal D\,\dd u\le C\varepsilon .
+\end{equation}
+Crucially, neither $p/q$ nor $a_0/(p+q)$ has to stay bounded.
+
+\paragraph{Eliminating the fourth coupling.}
+The principal block $L=(B+I)_{\{1,3\},\{1,3\}}$ is close to
+$2I$. The vanishing Schur complement of this block gives
+\begin{equation}\label{eq:tp-schur}
+ d_0=(x,Z)L^{-1}(w,y)^\top,\qquad
+ |d_0|\le C(|x|+|Z|)(|w|+|y|).
+\end{equation}
+This identity uses the repeated value on $E$. Up to a first
+zero of $Z$ or a first contact with $r=1$, put $r=|x/Z|$.
+The equations for these two entries are
+\begin{align*}
+ x'&=-p(m_1-m_2)x+(\bar p+b_0)vZ+(a_0+\bar q)w d_0,\\
+ Z'&= b_0(m_3-m_2)Z-(p+\bar p)xv+(\bar q+q)d_0 y .
+\end{align*}
+Consequently, almost everywhere on this interval,
+\begin{align}
+ (\log|Z|)'&\ge b_0-Cp|v|r-C\mathcal D,\label{eq:tp-log}\\
+ r'&\le -p r+Cp|v|+C\mathcal D+C a_0|wy|.\label{eq:tp-ratio}
+\end{align}
+Indeed $|d_0/Z|\le C(|w|+|y|)$, so the term in $q$ in the
+first inequality is charged to \eqref{eq:tp-diss}.
+In the second inequality $p|v|r^2\le p|v|$.
+
+\paragraph{A correction for unequal speeds.}
+In general $\mathcal D$ does not control $a_0|wy|$ pointwise.
+Instead \eqref{eq:tp-frame} gives
+\begin{align*}
+ (|w|)'&\le-a_0|w|+C(p+q)(|x d_0|+|vy|),\\
+ (|y|)'&\le-q|y|+Ca_0|wv|+Cq|Z d_0|.
+\end{align*}
+With $V=|v|+|x|+|w|$ this yields
+\[
+ (|wy|)'\le-a_0|wy|+C\mathcal D+CpV .
+\]
+In fact the terms with $q$ are bounded by a constant times
+$q(d_0^2+y^2+w^2)$, the term $a_0w^2|v|$ by $C\mathcal D$,
+and the remaining products have a factor $p|x|$ or $p|v|$.
+For a fixed sufficiently large $K$, the corrected ratio
+$R_0=r+K|wy|$ therefore satisfies
+\[
+ R_0'\le-pR_0+CpV+C\mathcal D,\qquad
+ \int pV^2\,\dd u\le C\varepsilon .
+\]
+Here $p|wy|\le CpV$. While $r\le1$ we have $R_0\le2$
+for small $\varepsilon$, so multiplying by $2R_0$ and using
+Young's inequality gives
+\[
+ \sup R_0^2+\int p r^2\,\dd u\le C\varepsilon,
+\]
+since $R_0$ starts at $O(\varepsilon)$. This excludes contact
+with $r=1$. By Cauchy--Schwarz, the two errors in
+\eqref{eq:tp-log} have total integral $O(\varepsilon)$.
+Thus $Z$ cannot vanish at finite time and must grow without
+bound since $b_0$ is bounded below. This contradicts boundedness
+of $B$ and proves the lemma.
+\end{proof}

@@ -1,0 +1,427 @@
+\section{Rotations in a plane containing a strong singular direction}
+\label{sec:reflection}
+
+A plane of rotation need not be invariant under the target for
+training to succeed. Here we allow one of its two axes to mix
+\emph{all} the other singular directions. The main step is to
+reflect the predictor on the left. The polar angle then becomes
+the angle of a single negative eigenvector, even in high dimension.
+A logarithmic energy controls that vector through all crossings
+of the positive eigenvalues.
+
+Write $R_E(\theta)$ for rotation through $\theta$ in an oriented
+two-plane $E$, acting as the identity on $E^\perp$. We call such
+rotations simple. Work in the singular coordinates of
+\eqref{eq:flow}, with $D\succ0$ and $X_0=R$.
+
+\begin{theorem}[A plane with one prescribed axis]\label{thm:reflection}
+Let $d\ge3$. Suppose $E$ has an orthonormal basis $e,w$ such that
+\begin{equation}\label{eq:reflection-axis}
+ De=ce,\qquad w^\top Dw\le c .
+\end{equation}
+Then $R_E(\theta)$ succeeds for every $\theta\ne\pi$ modulo $2\pi$.
+This conclusion persists for every sufficiently nearby pair of
+spectrum and plane, without imposing \eqref{eq:reflection-axis}
+on the perturbed data. The half-turn always fails.
+At the original half-turn, the polar derivative satisfies
+\begin{equation}\label{eq:reflection-growth}
+ \left\|\left.\partial_\theta\pol X_t(R_E(\theta))
+                  \right|_{\theta=\pi}\right\|_F
+ \ \ge\ \sqrt2\,e^{-7/2}\big(1+(1+c)t\big)^{c/(2(1+c))}.
+\end{equation}
+\end{theorem}
+
+In particular the plane can contain a largest singular direction
+and an arbitrary orthogonal vector. There is no bound on the ratio
+of singular values or on their multiplicities. Even with simple
+spectrum, $w$ may have a nonzero component on every other axis, in
+which case no smaller coordinate block contains the dynamics.
+The neighborhood assertion is uniform in the angle, including
+angles arbitrarily close to reversal.
+
+\begin{corollary}[One smaller singular value]\label{cor:reflection-spike}
+Fix $0<a\le b$ and $D_*=\diag(a,b,\ldots,b)$ in any $d\ge3$.
+\begin{enumerate}
+\item For every spectrum in a neighborhood of $D_*$, the only
+failing simple rotations are the half-turns. In dimension three
+this characterizes \emph{all} failures, including at the nearby
+simple spectra.
+\item In every dimension there are neighborhoods of $D_*$ and
+of the set of simple rotations in the full group $\SO(d)$
+such that for each spectrum in the first, almost every rotation
+in the second succeeds. Near each simple half-turn the failures
+lie in one Lipschitz graph with the angle as dependent variable.
+At $D_*$ itself the exceptions in this neighborhood of the simple
+rotations are exactly the rotations having eigenvalue $-1$.
+\end{enumerate}
+\end{corollary}
+
+The second assertion permits perturbations of all rotation planes
+at once. It does not characterize arbitrary large simultaneous
+rotations in several planes.
+
+\subsection{Reflection and ordering of the radii}
+
+Put $J=I-2ee^\top$, $B=JD$ and $Y=JX$. Since $J$ commutes with
+$D$ and reverses the orientation of $E$, both $B$ and $Y_0$ are
+symmetric. By equivariance, $\dot Y=\K_Y(B-Y)$, so symmetry
+persists. The sole negative target eigenvalue is $-c$, with
+eigenvector $e$. At every finite time $Y$ has exactly one negative
+eigenvalue, by inertia. Write
+\[
+ Y=UHU^\top-snn^\top,\qquad
+ H\succ0,\quad s>0,\quad |n|=1,\quad
+ x=e^\top n,\quad y=n^\top Bn .
+\]
+Choose $n$ continuously and transport the orthonormal complement
+$U$ horizontally, $U^\top\dot U=0$. Thus
+$\pol X=J(I-2nn^\top)$ and $|x(0)|=|\cos(\theta/2)|$.
+In this subsection and the next, use the abbreviations
+\[
+ C=U^\top BU,\qquad g=U^\top Bn,\qquad v=U^\top e,\qquad
+ W=\Lmean(H,sI),\qquad k=\lambda_{\min}(H).
+\]
+Here $\Lmean$ acts by spectral calculus. For scalar expressions
+diagonalize $H$ at the time of evaluation, with eigenvalues
+$h_1\ge\cdots\ge h_m=k$, $m=d-1$, and $W_i=\Lmean(h_i,s)$.
+
+\begin{lemma}[One-sided radial comparison]\label{lem:reflection-radii}
+Under \eqref{eq:reflection-axis}, $y$ and $y+C_{mm}$ are
+nonincreasing, using the smallest compression of $C$ on the
+bottom eigenspace of $H$ at a tie. Moreover $y+C_{mm}\le0$.
+As long as $y>0$,
+\begin{equation}\label{eq:reflection-radii}
+ \frac1{1+(1+c)t}\le k\le s,\qquad
+ 0\le \ell:=\log(s/k)\le\log(c/y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The negative eigenvector equation and the logarithmic mean
+identity in Proposition~\ref{prop:gain} give
+\begin{equation}\label{eq:reflection-kin}
+ 2\dot n=-UWg,\quad
+ \dot y=-g^\top Wg,\quad
+ 2\dot v=x Wg,\quad 2\dot x=-v^\top Wg,\quad
+ \dot s=-s^2(y+s).
+\end{equation}
+Indeed the coefficient in the equation for $\dot n$ is
+$-\Lmean(h_i^2,s^2)/(h_i+s)=-W_i/2$.
+In the horizontal frame $\dot H=\K_H(C-H)$, so
+$\dot h_i=h_i^2(C_{ii}-h_i)$ almost everywhere.
+
+For each positive eigenvalue separated from $k$, rotation of
+its eigenvector contributes a nonpositive term to $\dot C_{mm}$.
+More precisely, in the moving eigenbasis, off crossings,
+\[
+ \dot C_{mm}=W_m g_m^2-
+  \sum_{h_i>k}\frac{2\Lmean(h_i^2,k^2)}{h_i-k}C_{im}^2 .
+\]
+The term from $n$ follows from \eqref{eq:reflection-kin}; the
+others follow by differentiating the eigenvectors of $H$.
+This proves the second monotonicity. At persistent ties the
+compression of $C$ is scalar, and at isolated crossings the
+outgoing smallest branch minimizes $C_{mm}$, producing only
+downward jumps, as in Lemma~\ref{lem:partialalign}.
+At time zero the unit vector in $E$ perpendicular to $n(0)$
+is an admissible test for $C_{mm}$ since $H(0)=I$. Thus
+$y(0)+C_{mm}(0)\le\tr(B|_E)=w^\top Dw-c\le0$, where the trace
+is that of the compression.
+
+Set $p=1/k$, $q=1/s$. Then $p'=k-C_{mm}$ and $q'=s+y$
+in physical time. Since $-C_{mm}\ge y$, comparison gives
+$p\ge q$. Also $k\le1$ while $y>0$, so $p'\le1+c$.
+Fix an end time $t$ with $y(t)>0$. Throughout $[0,t]$ we have
+$p'\le s+c\le(c/y(t))q'$ by monotonicity of $y$ and $y(0)\le c$.
+Integration proves \eqref{eq:reflection-radii}.
+\end{proof}
+
+\subsection{An angular estimate independent of dimension}
+
+We show that a nonzero overlap with the negative target direction
+must grow, up to a fixed factor, while the moving negative line is
+still pointing towards the positive spectrum. In contrast with a
+bound on the worst ratio of radii, the estimate below remains
+effective as $y$ approaches zero.
+
+\begin{lemma}[Growth of the overlap]\label{lem:reflection-overlap}
+If $x(0)>0$, then for as long as $y(t)>0$,
+\begin{equation}\label{eq:reflection-overlap}
+ x(t)\ge x(0)\exp\left(-\tfrac72+\tfrac c2\int_0^t k(r)\,\dd r\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work before a first zero of $x$ and write $z=v/x$. Measure the
+components away from the smallest positive radius by
+\[
+ Z=z^\top(\log H-(\log k)I)z=\sum_{i<m}\xi_i z_i^2,
+ \qquad \xi_i=\log(h_i/k).
+\]
+In particular $Z(0)=0$ regardless of how small $x(0)$ is.
+The logarithm avoids any inverse gaps in the estimate.
+All identities below hold almost everywhere across crossings.
+
+\paragraph{The energy identity.}
+Let the subscript $p$ denote the first $m-1$ positive directions.
+The relation $Be=-ce$ gives
+$(C+cI)v=-xg$ and $v^\top g=-(y+c)x$. Consequently
+\begin{equation}\label{eq:reflection-x}
+ 2\dot x/x=W_m(y+c)-\sum_{i<m}(W_i-W_m)z_i g_i .
+\end{equation}
+In the horizontal frame we have
+$\partial_t\log H=(HC+CH)/2-H^2$, by cancellation of the
+logarithmic divided differences against $\K_H$. Differentiating
+$x^2 Z$ gives
+\[
+ (x^2 Z)'=-\sum_i(ch_i+h_i^2+kC_{mm}-k^2)v_i^2
+              -x\sum_i(h_i-\xi_i W_i)v_i g_i .
+\]
+The two terms at $i=m$ together equal
+$k v_m C_{mp}v_p=-k v_p^\top(C_{pp}+cI)v_p-kx v_p^\top g_p$.
+Thus
+\begin{align}
+ \dot Z&=-z_p^\top A z_p-W_m(y+c)Z
+          -\sum_{i<m}\big(P_i-Z(W_i-W_m)\big)z_i g_i ,
+          \label{eq:reflection-energy}\\
+ A&=cH_p+H_p^2-k^2 I+k(C_{pp}+(C_{mm}+c)I)\succeq cH_p,
+          \nonumber\\
+ P_i&=h_i+k-\xi_i W_i=s+k-\ell W_i .\nonumber
+\end{align}
+For the matrix inequality, the trace of $B$ on any two-plane
+is at least $-c$ since there is just one negative eigenvalue.
+Apply this to the bottom direction and any unit vector in the
+first $m-1$ directions. The last identity uses
+$W_i\log(h_i/s)=h_i-s$.
+
+\paragraph{Radii smaller than $s$.}
+The useful damping in \eqref{eq:reflection-energy} includes the
+term $-cW_m Z$. Put $d_i=h_i+\xi_i W_m$ and $M=\max(2,\ell)$.
+We claim
+\begin{equation}\label{eq:reflection-coeff}
+ |P_i|\le M\sqrt{d_iW_i},\qquad
+ 0\le W_i-W_m\le\sqrt{d_iW_i}.
+\end{equation}
+For $h_i\ge s$, use $s\le W_i\le h_i$, $k\le s$ and
+$P_i=s+k-\ell W_i$. For $k\le h_i<s$, we have $0\le\xi_i<\ell$ and
+\[
+ \frac{W_m}{W_i}\ge1-\frac{\xi_i}{\ell},\qquad
+ d_i\ge k+\frac{\xi_i}{\ell}(s-k)
+        \ge\frac{\xi_i}{\ell}W_i .
+\]
+The first inequality follows by taking the ratio of
+$(s-k)/\ell$ and $(s-h_i)/(\ell-\xi_i)$.
+It follows that $W_i-W_m\le(\xi_i/\ell)W_i\le\sqrt{d_iW_i}$
+and $\xi_i W_i\le\ell\sqrt{d_iW_i}$.
+Use $P_i=h_i+k-\xi_i W_i$ and $h_i\le W_i$ to finish.
+This second case is why the damping from the overlap itself
+cannot simply be discarded.
+
+\paragraph{Charging the error to the decrease in $y$.}
+Set $F=\sum_{i<m}d_i z_i^2$. Cauchy--Schwarz,
+\eqref{eq:reflection-coeff} and \eqref{eq:reflection-kin} give
+\[
+ \dot Z\le-cF+(M+Z)\sqrt{F(-\dot y)}
+       \le \frac{(M+Z)^2}{4c}(-\dot y).
+\]
+Since $M+Z\le M(2+Z)/2$, Lemma~\ref{lem:reflection-radii} yields
+\[
+ \frac{Z}{2+Z}\le \frac1{8c}\int_0^t M^2(-\dot y)\,\dd r
+ \le\frac18\int_0^1\max(2,\log(1/u))^2\,\dd u
+ =\frac{4+6e^{-2}}8<\frac23 .
+\]
+Hence $Z\le4$. Retaining half the damping instead gives
+$c\int_0^t F\,\dd r\le 9(4+6e^{-2})<49$, since $M+Z\le3M$.
+Thus the integral of the absolute value of the sum in
+\eqref{eq:reflection-x} is at most
+\[
+ \int_0^t\sqrt{F(-\dot y)}\,\dd r
+ \le\left(c\int_0^t F\,\dd r\right)^{1/2}<7 .
+\]
+Now $W_m\ge k$, so integration of \eqref{eq:reflection-x}
+proves \eqref{eq:reflection-overlap} and rules out a first zero.
+\end{proof}
+
+\subsection{Excluding collapse and passing to nearby planes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reflection}]
+On failure $Q=\pol X$ tends to $I-2P$, where $P$ projects onto
+the lost subspace, has even rank at least two, and commutes with
+$D$; see \eqref{eq:profile}. Since $JQ=I-2nn^\top$, the limit
+$J(I-2P)$ must be a symmetric reflection with just one negative
+direction. Thus $P$ commutes with $ee^\top$. Counting signs shows
+that $P$ has rank two and contains $e$ in its range. The limiting
+negative line of $Y$ is the other direction of this plane, on
+which $B$ is positive. Consequently $y$ has a strictly positive
+limit on failure, and by monotonicity stays positive throughout.
+For $\theta\ne\pi$ choose $x(0)>0$. Lemmas~\ref{lem:reflection-radii}
+and~\ref{lem:reflection-overlap} now contradict $|x|\le1$.
+
+At the half-turn $X_0$ is symmetric with two negative eigenvalues,
+so exactly two directions are lost by inertia and the polar limit.
+The line $\R e$ decouples and $x(t)=0$ for every $t$.
+For any fixed finite $t$, positivity of $y$ up to $t$ persists
+for nearby angles. Apply \eqref{eq:reflection-overlap} to these
+angles, divide by $|\pi-\theta|$ and take the limit. The negative
+eigenline is smooth on finite intervals, and
+$|x(0)|=|\cos(\theta/2)|$. Hence
+\[
+ |\partial_\theta x(t)|_{\theta=\pi}\ge
+ \tfrac12 e^{-7/2}\big(1+(1+c)t\big)^{c/(2(1+c))}.
+\]
+Since $\|\partial_\theta Q\|_F=2\sqrt2\,|\partial_\theta n|$,
+this proves \eqref{eq:reflection-growth}.
+
+\paragraph{Uniformity up to reversal.}
+Near the reference half-turn, every failing trajectory satisfies
+for one fixed late $T$ and constants $C_0,\alpha>0$
+\begin{equation}\label{eq:reflection-decay}
+ \norm{\skw Q(t)}_F\le C_0 \norm{\skw R}_F
+              \exp\left(-\alpha\int_T^t\frac{\dd r}{\log r}\right)
+              \qquad(t\ge T).
+\end{equation}
+Indeed, use the common late entry in Section~\ref{sec:switch}.
+The odd coordinates $w,a,\phi$ there vanish for symmetric starts.
+At time $T$ they are bounded by $C_T\norm{\skw R}_F$ by smooth
+dependence: the symmetric orthogonal matrix
+$\operatorname{sign}(\sym R)$ is within this distance up to a
+constant near a half-turn, as seen on each rotation block.
+At later times $\skw Q$ is bounded by the sum of the odd sizes,
+by the midpoint polar formula and compactness of the entry bounds.
+Now apply \eqref{eq:switch-decay}. This estimate is uniform over
+nearby spectra and does not prescribe which pair is eventually lost.
+
+Suppose a sequence of nearby spectra and planes admitted failing
+angles other than $\pi$. Along a subsequence the angles must approach
+$\pi$, by openness of success and the first part of the proof.
+For each fixed $t\ge T$, divide \eqref{eq:reflection-decay} by
+$|\theta-\pi|$ and pass to the limit. The numerator on the left
+vanishes at $\pi$ for \emph{each} plane and spectrum. Moreover
+transposition sends $\pi+h$ to $\pi-h$, so the limiting derivative
+is entirely skew. We obtain exponential decay in the displayed
+clock for $\partial_\theta Q(t)$ at the reference half-turn,
+contradicting \eqref{eq:reflection-growth}.
+\end{proof}
+
+\subsection{Allowing rotations in the other planes}
+
+We now allow arbitrary rotations close to a reference half-turn.
+Use a smooth local frame for its perturbed plane $E'$ and the
+orthogonal complement. In these coordinates the two rotation
+blocks are $R_{E'}(\pi+h)$ and $\exp A$ with $A$ skew and small.
+These are smooth coordinates on the full group: the two blocks
+correspond to the separated spectral clusters near $-1$ and $1$.
+
+\begin{corollary}[A tangent restriction without spectral gaps]
+\label{cor:reflection-tangent}
+At every reference half-turn satisfying \eqref{eq:reflection-axis},
+nearby failures satisfy
+\[
+ |h|=o(\norm A_F)
+\]
+as the spectrum, plane and rotations tend to the reference.
+Here $h=0$ if $A=0$ sufficiently near the reference.
+In particular the failure set has density zero there, both on
+the fixed rotation slice and jointly in spectrum and rotation.
+\end{corollary}
+\begin{proof}
+For fixed $t$, differentiate $\skw Q(t)$ at the reference in
+the variables $(h,A)$, calling the linear map $L_t$.
+Conjugating by $J$ at the reference spectrum and plane sends
+$(h,A)$ to $(-h,A)$ and commutes with training. Thus $L_t(1,0)$
+and $L_t(0,A)$ belong to orthogonal eigenspaces of this conjugation.
+The first grows without bound by \eqref{eq:reflection-growth}
+and transposition symmetry. No combination with a nonzero first
+coefficient can tend to zero.
+
+Along any sequence of failures with $(h,A)\ne0$, pass to a limit
+$v$ of $(h,A)/(|h|+\norm A_F)$. Divide \eqref{eq:reflection-decay}
+by this denominator and let the sequence tend to the reference
+at fixed $t$. The numerator vanishes at $(0,0)$ for every spectrum
+and every plane, so finite-time smoothness gives
+$|L_t v|\le C\exp(-\alpha\int_T^t\dd r/\log r)$.
+Thus the first component of $v$ vanishes. Compactness gives
+$|h|=o(|h|+\norm A_F)$, as required. In a ball of radius $\epsilon$ the
+resulting slab has thickness $o(\epsilon)$, which proves the
+density statements in smooth coordinates.
+\end{proof}
+
+To pass from density zero at the reference to nullity in a
+neighborhood, we use the comparison of two failing trajectories
+in Section~\ref{sec:switch}.
+
+\begin{proposition}[A graph near a moving half-turn]\label{prop:reflection-graph}
+At a half-turn satisfying \eqref{eq:reflection-axis}, suppose
+the lost pair satisfies \eqref{eq:switch-test}. In a neighborhood
+in rotation and spectrum variables all failures lie in a single
+Lipschitz graph over the remaining coordinates, with the angle
+in the nearly reversed plane as dependent variable.
+\end{proposition}
+\begin{proof}
+Use the conjugation coordinates of Theorem~\ref{thm:switch-block}
+about $E^\perp\oplus E$, with the rotation on $E^\perp$ near $I$.
+These are coordinates on the initial rotation group even though
+$D$ need not be block diagonal in this splitting.
+
+Suppose the graph conclusion fails. There are then pairs of failing
+data tending to the reference, with nonzero angle differences
+$\Delta\theta$ and differences of all other parameters
+$o(|\Delta\theta|)$. Otherwise the angle would be a well-defined
+Lipschitz function on the projection, admitting a Lipschitz
+extension. For each fixed sufficiently late entry time $t$,
+divide \eqref{eq:switch-weighted} by $|\Delta\theta|$ and pass to
+the limit. In the midpoint coordinates of that section,
+\[
+ |\partial_\theta\phi(t)|
+ \le C_0\big(|\partial_\theta w(t)|+|\partial_\theta a(t)|\big).
+\]
+Here the entry factor multiplying the even differences vanishes at
+the symmetric reference. The constant is independent of sufficiently
+late entry times. Equivalently one can use \eqref{eq:switch-lip}
+since the even coordinates have zero angular derivative by
+transposition in a common midpoint section.
+
+Along the symmetric reference the linear odd equations give,
+with $u=\int_T^t\dd r/\log r$, $L=\log t$ and
+$W_*=\max(|\partial_\theta w|,\epsilon_0|\partial_\theta a|)$,
+\[
+ \frac{\dd W_*}{\dd u}\le
+ (-\beta_1^2+\zeta+C_0|b|^2)W_*
+      +\frac{C_0}{L}|b|\,|\partial_\theta\phi|.
+\]
+This is the linearization at zero odd variables of the local
+velocity bounds proving \eqref{eq:switch-W}; it uses no assumption
+that the perturbed angles themselves fail. It also follows by
+applying those differential bounds on any fixed finite interval
+and passing to a difference quotient. The norms of the odd
+derivatives are unchanged by a different common orthonormal frame
+at entry, since their base values are zero. Since $b\to0$, taking
+$\zeta<\beta_1^2/2$ gives exponential decay of $W_*$ in $u$ on
+a late tail. Hence $\partial_\theta\phi$ decays as well. The
+midpoint formula then forces the skew part of $\partial_\theta Q$
+to decay. This is the entire derivative by transposition,
+contradicting \eqref{eq:reflection-growth}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:reflection-spike}]
+Every two-plane intersects the $b$-eigenspace. Thus
+\eqref{eq:reflection-axis} always holds at $D_*$. Compactness
+of the Grassmannian and Theorem~\ref{thm:reflection} give the first
+assertion. For the second, the switch test holds for every possible
+pair at $D_*$. For a pair $(a,b)$ all remaining values equal $b$
+so $\mu=0$. For $(b,b)$ with $a$ retained,
+$\mu=a(b-a)/2<a(b+a)/2=\lambda$, in the notation of
+\eqref{eq:switch-rates}. These inequalities are strict also at
+$a=b$. Lemma~\ref{lem:switch-comparison} only requires this strict
+margin, since its compactness argument uses sublists with
+multiplicities. No separation within the $b$-eigenspace is needed.
+
+Apply Proposition~\ref{prop:reflection-graph} at each half-turn
+and openness of success elsewhere. A finite cover of the compact
+set of simple rotations gives common neighborhoods as stated.
+Each graph has Haar-null sections at every fixed nearby spectrum.
+At $D_*$ any rotation with eigenvalue $-1$ reverses at least
+two directions, hence reverses a vector in the $b$-eigenspace.
+This scalar block stays negative and collapses. In each half-turn
+chart, angle $\pi$ therefore already gives a failure at every
+choice of the other rotation parameters. Uniqueness on the graph
+excludes all other exceptions there.
+\end{proof}

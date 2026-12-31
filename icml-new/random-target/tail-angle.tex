@@ -1,0 +1,567 @@
+\section{An angle test independent of the order of recovery}
+\label{sec:tail-angle}
+
+The size of the tilt does not determine the angle left in the
+last two directions. A tilt in the weak rotation plane can separate
+the two return times. A tilt perpendicular to that plane rotates
+the last pair directly. We first prove a test for this second
+rotation which allows the other singular values to recover at
+arbitrarily different times.
+
+\subsection{Two small singular values in any dimension}
+
+Consider \eqref{eq:flow} at any time, now called time zero,
+with $\det X>0$. Use decreasing singular order and set
+\[
+ X=U\diag(\sigma_i)V^\top,\qquad
+ p_i=(U_i+V_i)/2,\quad z_i=(U_i-V_i)/2,\quad
+ P=\{1,\ldots,d-2\},\quad N=\{d-1,d\}.
+\]
+Write $\xi^2=\sum_{i\in P}|z_i|^2$. The scalar $\psi$ is the
+lower left entry of $\skw(U_N^\top V_N)$. Its absolute value is
+independent of the choice of paired singular frames. For a continuous
+sign, transport oriented left and right frames $Q_l,Q_r$ of the
+small spaces and write $O=\pol(Q_l^\top X Q_r)$. Then use the
+same entry of $\skw(Q_l^\top Q_r O^\top)$: this matrix differs
+from the first one by orthogonal conjugation. This convention
+works also at a tie.
+
+\begin{theorem}[Angle test across separated return times]\label{thm:tail-angle}
+Fix $d\ge3$, compact positive bounds on the target spectrum,
+an upper bound on the initial radii and $0<c_0<C_0$. Suppose
+at entry, for a scale $T>0$,
+\[
+ c_0\le T\sigma_j\le C_0\ (j\in N),\qquad
+ \ell_i=\log(T\sigma_i),\quad L=\min_{i\in P}\ell_i,\qquad
+ H_0^2=\frac1L\sum_{i\in P}\ell_i z_i^\top D z_i .
+\]
+Here $L$ is fixed at entry, while $\ell_i(t)=\log(T\sigma_i(t))$ varies.
+There are uniform constants $L_*,\epsilon_*,K>0$ such that if
+$L\ge L_*$ and $H_0\le\epsilon_*$,
+then
+\begin{equation}\label{eq:tail-test}
+             \text{failure}\quad\Longrightarrow\quad
+             |\psi(0)|+\Big(\sum_{j\in N}|p_j(0)|^2\Big)^{1/2}\le K H_0 .
+\end{equation}
+There is no gap condition within $P$, and no restriction on
+which singular directions would be lost. In particular we need
+not assume that the small plane is initially close to reversal.
+\end{theorem}
+
+The estimate compares the small-plane angle to a weighted
+left-right mismatch in the returning block. In particular there
+is no additive error depending only on the ratio of the radii.
+The proof keeps the scale $T$ fixed even as the leading radii grow.
+
+\begin{proof}
+Assume failure and work while $\xi$ is small.
+In the midpoint coordinates of Section~\ref{sec:pair-bounds},
+$|w|\le C\xi$ by the distance between the two leading subspaces.
+The overlap of the two small frames is symmetric, equal to
+$I+O(|w|^2)$, and $O=-\exp(\phi J_2)$ in these frames.
+Indeed both polar blocks have positive determinant since
+the leading one is near $I$ and $\det X>0$. The alignment
+ceiling on failure excludes angles near $\pm\pi$:
+with $A,C$ the two common compressions,
+\[
+ \tr A-\cos\phi\,\tr C+O(\xi)=m
+       \le\tr A+\tr C-4\beta_1 .
+\]
+Thus $1+\cos\phi$ is bounded below and
+$1-\cos\phi\le C_0'\sin^2\phi$. It follows that
+\begin{equation}\label{eq:tail-mid}
+ |\psi|=(1+O(\xi^2))|\sin\phi|,\qquad
+ \sum_N|p_j|^2\le C(\xi^2+\psi^2).
+\end{equation}
+Indeed, for a symmetric two by two matrix $G$ the skew part of
+$G\exp(-\phi J_2)$ is $-\tfrac12\tr(G)\sin(\phi)J_2$.
+For the second bound use
+$\sum_N|p_j|^2=1-\cos\phi+O(|w|^2)$.
+
+\paragraph{Duration and alignment.}
+Put $C_{ik}=U_i^\top D V_k$, $c_i=C_{ii}$ and
+$\mathcal D_i^2=\sum_{k\ne i}(C_{ik}^2+C_{ki}^2)$.
+On $P$ we have $c_i\ge c>0$. By
+$(1/\sigma_i)'=\sigma_i-c_i$, all returning radii reach a small
+fixed lower bound $a_0>0$ in time at most $C T\e^{-L}$ and
+then stay above it. Allow a further fixed waiting time specified
+below. Since $T\e^{-L}$ is bounded below, the total time is still
+at most $C T\e^{-L}$. Throughout, $\ell_i(t)\ge L-C$ on $P$,
+and $\sigma_j\asymp 1/T$ on $N$ by the same reciprocal equation.
+These estimates apply up to any earlier exit from the small chart.
+
+The cuts in the proof of Lemma~\ref{lem:partialalign} give
+\[
+ \int\sum_{i<k}\Lmean(\sigma_i,\sigma_k)
+         (C_{ik}^2+C_{ki}^2)\,\dd t\le C .
+\]
+Indeed one keeps the logarithmic mean in each crossing term
+instead of replacing it by $\sigma_d$. For $i\in P$ this mean
+is at least $c\sigma_i/\ell_i$ for every $k$, by monotonicity
+and the lower bound on $T\sigma_k$. Consequently
+\begin{equation}\label{eq:tail-cost}
+       \int\sum_{i\in P}(\sigma_i/\ell_i)\mathcal D_i^2\,\dd t\le C .
+\end{equation}
+
+\paragraph{A truncated angular identity.}
+Let $\mathcal F=\sum_{i\in P}\ell_i z_i^\top D z_i$.
+Apply the calculation of Lemma~\ref{lem:at-id} with target $D$,
+using just the rows in $P$. With $S=\skw C$, $A=\sym C$,
+$G=-S$, $L_{ik}=\Lmean(\sigma_i,\sigma_k)$ and
+$k^\pm_{ij}=(\sigma_i\pm\sigma_j)/(2\log(\sigma_i/\sigma_j))$
+for $i\in P,j\in N$, it gives
+\begin{align*}
+ \dot{\mathcal F}
+ &=-\sum_{i\in P}\sigma_i\big(|Dz_i|^2+\sigma_i z_i^\top D z_i\big)
+   -\sum_{i<k\in P}(\ell_k L_{ik}-\sigma_k)S_{ik}^2+\mathcal R,\\
+ \mathcal R
+ &=\sum_{i\in P,j\in N}
+   \big[(2\ell_i k^+_{ij}-\sigma_i)A_{ij} z_i^\top D z_j
+       +(2\ell_i k^-_{ij}-\sigma_i)G_{ij} z_i^\top D p_j\big].
+\end{align*}
+Indeed the two entries of the negative part of the dilation are
+$z_i^\top D z_j$ and $z_i^\top D p_j$. Completing row $i$
+subtracts $\sigma_i$ from both cross coefficients. The internal
+differences of weights are unchanged and $T$ is constant.
+The sum is locally absolutely continuous also at internal ties,
+as in that lemma.
+
+Both cross coefficients are $O(\sigma_i/\ell_i)$ since
+$\ell_j=O(1)$. The important point is that
+\[
+ |A_{ij}|=|p_i^\top D p_j-z_i^\top D z_j|
+       \le C |z_i|+\mathcal D_i|p_j|.
+\]
+To see this, write $p_i=V_i+z_i$, expand $DV_i$ in the left
+frame and use $U_i^\top p_j=z_i^\top V_j$. Since
+$\ell_k L_{ik}\ge\sigma_k$ for $i<k$ in $P$, absorption and
+Young's inequality yield
+\[
+ \dot{\mathcal F}+c\sum_{i\in P}\sigma_i |z_i|^2
+ \le C\sum_{i\in P}\frac{\sigma_i}{\ell_i^2}
+                      \mathcal D_i^2(\xi^2+\psi^2).
+\]
+With stars denoting suprema on the interval under consideration,
+\eqref{eq:tail-cost} therefore gives
+\begin{equation}\label{eq:tail-angular-energy}
+ L\xi_*^2+\int\sum_{i\in P}\sigma_i|z_i|^2\,\dd t
+       \le C\big(LH_0^2+(\xi_*^2+\psi_*^2)/L\big).
+\end{equation}
+
+\paragraph{Transport of the angle.}
+Choose the small frames horizontal, so $Q_l^\top\dot Q_l=
+Q_r^\top\dot Q_r=0$. The components of their velocities along
+$U_i,V_i$, $i\in P$, have size at most
+$C(\sigma_i/\ell_i)\mathcal D_i$, by the two gap quotients
+in Lemma~\ref{lem:partialalign}. In the derivative of their
+overlap these multiply $U_i^\top Q_r$ or $V_i^\top Q_l$,
+of norm at most $2|z_i|$. The remaining term comes from
+$\dot O$. In horizontal frames the small block obeys its own
+equation with target $Q_l^\top D Q_r$. Its polar speed is bounded
+by $C T^{-1}\|\skw C_{NN}\|_F$, by the sum-of-radii quotient.
+Writing $U_j=-V_j+2p_j$ bounds the latter skew norm by
+$C(\xi+|\psi|)$. Thus
+\[
+ |\dot\psi|\le C\sum_{i\in P}\frac{\sigma_i}{\ell_i}
+               \mathcal D_i|z_i|+\frac C T(\xi+|\psi|).
+\]
+Cauchy--Schwarz, \eqref{eq:tail-cost} and \eqref{eq:tail-angular-energy}
+give, after absorbing $C/L$ terms,
+\begin{equation}\label{eq:tail-change}
+ \xi_*+\sup|\psi-\psi(0)|\le C\big(H_0+|\psi(0)|/L\big).
+\end{equation}
+This closes the continuation for $\xi$, since $|\psi(0)|\le1$.
+
+\paragraph{After recovery.}
+Once all leading radii exceed $a_0$, take horizontal frames also
+on $P$. They move at speed $O(1/L)$. The leading block $B$ has
+velocity $\K_B(E-B)$ with $E$ the target in those frames.
+Since $\dot E=O(1/L)$ and $\K_B\succeq a_0^2 I$, a fixed
+additional time makes $\|B-E\|_F$ as small as required, for
+large $L$. In midpoint frames $E$ differs from the common
+compression by $O(\xi)$, and $\|\skw B\|_F\le C\xi$ since
+the paired leading frames differ by $2z_i$.
+
+Reset the time at this endpoint to $T$ in the autonomous equation.
+The entry estimates in the proof of Proposition~\ref{prop:pair-decay}
+now apply: the rescaled small radii lie in a fixed compact positive
+interval, the leading error and $w$ are small, and failure
+gives the alignment ceiling $m\le\tr D-4\beta_1$. These are all
+the entry conditions used there: the radius estimate
+\eqref{eq:switch-budget} holds on the entire allowed angle
+interval, and the proof first uses $|\phi|\le\pi$ in
+\eqref{eq:switch-W}. No bound on the off-diagonal
+compression other than boundedness is needed. Thus
+\eqref{eq:switch-decay} at entry gives
+$|\psi_{\rm end}|\le C(|w_{\rm end}|+\|\skw B_{\rm end}\|_F)
+\le C\xi_{\rm end}$. Inserting this in \eqref{eq:tail-change}
+and absorbing $C|\psi(0)|/L$ proves the bound for $|\psi(0)|$.
+Apply \eqref{eq:tail-mid} at entry to conclude.
+\end{proof}
+
+\subsection{The direction of the tilt near total reversal}
+
+In dimension four use $Z,h,s,f,\delta$ from
+Section~\ref{sec:inner-tilt}. More generally let $d\ge4$ be even,
+write
+\[
+ R=-\exp\begin{pmatrix}Z&h\\-h^\top&0\end{pmatrix},\qquad
+ Z^\top=-Z\in\R^{(d-1)\times(d-1)},\quad
+ s=\|Z\|_F,\quad f=|h|,\quad
+ \delta=(\beta_{d-1}-\beta_1)/\beta_1,
+\]
+and suppose $\ker Z$ is a line spanned by a unit vector $n$.
+The relative spread of the rotation frequencies on $n^\perp$
+is measured by
+\[
+ \epsilon_Z=\left\|\frac{(Z^\top Z)^{1/2}}s
+                -\frac{I-nn^\top}{\sqrt{d-2}}\right\|_{\op}.
+\]
+In dimension four $\epsilon_Z=0$ identically. Put
+\[
+ \rho=\beta_d/\beta_1,\qquad
+ \alpha_\rho=\frac{\sinh(\log\rho)}{\log\rho},\qquad
+ \mu=s^{-\alpha_\rho}f,\qquad \lambda_\rho=(1+\rho)/2 .
+\]
+Here $\mu$ is the size of the tilt amplified up to the weak
+return. The exponent $\lambda_\rho$ comes from the subsequent
+decay of the \emph{difference} of the two leading subspaces.
+To see why the direction matters, take an exactly scalar weak
+target block. A tilt in $n^\perp$ leaves $n$ decoupled and
+reversed for all time. A tilt along $n$ instead opens the angle
+in the last plane, with the other rotation planes evolving
+independently. The next estimate quantifies how much of this
+distinction survives perturbing the target and mixing the planes.
+
+\begin{theorem}[Directional restriction near total reversal]\label{thm:tail-belt}
+Fix even $d\ge4$. Let $\beta_1$ and $\rho$ range over compact
+subintervals of $(0,\infty)$ and $(1,\infty)$, respectively.
+Fix $0<\nu<1$. There exist $C,\mu_0>0$ such that whenever
+\begin{equation}\label{eq:tail-range}
+ 0<s<1,\qquad 0<\mu\le\mu_0,\qquad
+ s+\delta\log(\e/s)+\epsilon_Z\le\mu^{1+\nu},
+\end{equation}
+every failure satisfies
+\begin{equation}\label{eq:tail-belt}
+       \frac{|n^\top h|}{f}\le
+            \frac{C}{(\log(1/\mu))^{\lambda_\rho}} .
+\end{equation}
+The test holds at each such spectrum, including repeated weak values.
+\end{theorem}
+
+In dimension four this gives a directional test throughout the
+open half-power interval in Theorem~\ref{thm:inner-tilt} when
+$\delta=O(s)$. In particular, in
+Corollary~\ref{cor:inner-arc}, if the vanishing order is strictly
+larger than $\alpha$, the first nonzero coefficient of $h$ must
+belong to the image of $Z'(0)$. Indeed $\mu=x^{p+o(1)}$ for
+some $0<p\le1/2$ and $\delta=O(x)$. The restriction still
+allows an open set inside the shrinking belt and does not
+address $\mu$ of order one. In dimension at least six the
+frequency condition is a further restriction: the early part
+of the return must be nearly simultaneous.
+
+\begin{proof}
+Write $T=1/s$, $D=\diag(D_w,\rho)$ in the normalized variables,
+$X_0=kR$, $k=1/\beta_1$. Choose coordinates on the weak space
+adapted to $n^\perp,n$, and write $e$ for the last axis.
+Thus $\|D_w-I\|_{\op}\le\delta$, without requiring that it
+remain diagonal in this basis. Constants can depend on $d$,
+the compact intervals and $\nu$.
+
+\paragraph{Entry with comparable returning radii.}
+Let $J_0$ be minus the orthogonal polar factor of $Z$ on
+$n^\perp$; it satisfies $J_0^2=-I$. For the reference, take
+$D_w=I$, $h=0$ and replace $Z$ on this space by
+$-sJ_0/\sqrt{d-2}$. The change in $Z$ is $O(s\epsilon_Z)$.
+On $n^\perp$ the reference solution is a scalar radius $a$
+times $Q=\exp(\theta J_0)$, with
+$\theta(0)=\pi-1/(\sqrt{d-2}\,T)$.
+The scalar equations are
+\[
+ \dot a=a^2(\cos\theta-a),\qquad
+ \dot\theta=-a\sin\theta,\qquad
+ \frac{\dd}{\dd t}(a\sin\theta)=-a^2(a\sin\theta).
+\]
+Fix a large constant $M$ and take $t_0$ when $Ta=M$ on the
+increasing branch. Then $t_0\asymp T$, $\theta(t_0)=O(1/M)$,
+and the two reversed radii on $n,e$ are comparable to $1/T$.
+Indeed up to $\theta=2\pi/3$ we have $a\asymp(1+t)^{-1}$
+and $a\sin\theta\asymp T^{-1}$ by the last equation. This
+stage takes time comparable to $T$. While $a\le M/T$, the
+angle still decreases at speed comparable to $1/T$ for any
+further fixed multiple of $T$, so the stated crossing occurs.
+The two other radii follow the negative scalar equations.
+
+At this same time use midpoint coordinates for the actual
+solution with small block $Y/T$ and active block $B$.
+Choose the common frame $F$ smoothly from the reference
+frame by projection and orthonormalization. We claim
+\begin{align}
+ &\|B/a-Q\|_F=O_M(\mu^{1+\nu}),\qquad
+ |F-I|+|w|+|\phi|=O_M(\mu),\label{eq:tail-entry}\\
+ & |w_n|=O_M(\mu^{1+\nu}),\qquad
+ |\phi|\ge c_M T^{\alpha_\rho}|n^\top h|-C_M\mu^{1+\nu}.
+ \label{eq:tail-seed}
+\end{align}
+Here $w_n,w_e$ are rows in the transported basis, and the
+positive small radius matrix $H$ differs by $O_M(\mu)$ from
+its diagonal reference value.
+
+\paragraph{Uniformity of the entry expansion.}
+We give details since Taylor expansion at fixed time alone would
+not suffice. In the scaled tilt $v=T^{\alpha_\rho}h$ the map
+$v\mapsto TX(t_0)$ has uniformly bounded first two derivatives
+near zero. Replacing $D_w$ by $I$ changes its value by at most
+$C_M\delta\log(\e T)$. To verify both assertions, use $tX$
+in logarithmic time up to $cT$ for a small fixed $c>0$,
+subtracting the solution with $Z=h=0$ at the same target.
+In the original diagonal basis, group the deviations into
+diagonal blocks of sizes $d-1$ and one, and mixed blocks.
+The linear propagators from $u$ to $t$, starting at a fixed
+late time, are bounded by $C(t/u)$ and $C(t/u)^{\alpha_\rho}$,
+respectively. Indeed the limiting rates in
+Lemma~\ref{lem:inner-lag} are at most $1+C\delta$ and
+$\alpha_\rho+C\delta$ on these blocks. The diagonal reference
+has integrable coefficient error $O(\log(\e+t)/t)$ in log
+time, and $\delta\log T$ is bounded.
+
+For clarity, let $x,y$ denote the two block norms. At the fixed
+start they are $O(T^{-1}+|h|^2)$ and $O(|h|)$. Reflection in
+$e$ bounds the two nonlinear remainders by $C(x^2+y^2)$ and
+$C(xy+y^3)$. Variation of constants gives
+\[
+        x\le C t/T,\qquad y\le C |v|(t/T)^{\alpha_\rho}.
+\]
+Indeed after division by these weights the nonlinear integrals
+on a fixed bootstrap ball are $O(c+c^{2\alpha_\rho-1})$.
+The same estimates hold on a small complex ball of $v$: the
+power integral is analytic on a uniform neighborhood of the
+compact invertible reference segment in $tX$ coordinates,
+using transpose in its complexification. Cauchy estimates on a
+smaller ball give the asserted differentiability. For the target
+comparison the two deviation fields differ at the same state by
+$O(\delta(x+y^2))$ and $O(\delta y)$ respectively. The reference
+itself is uniformly Lipschitz in the diagonal target entries:
+the reciprocal radius solves $\dot q=\beta+1/q$, so
+$|\partial_\beta q|\le t$. In the same weighted norms the
+difference integrals thus cost $O(\delta\log(\e T))$, absorbing
+the nonlinear differences by the preceding small choice of $c$.
+Likewise the change of $Z$ costs $O(\epsilon_Z)$ in these
+norms by the same bounds on initial differences (the mixed
+difference is $O(|h|s\epsilon_Z)$ at the fixed start).
+From $cT$ to $t_0$ ordinary continuous dependence in $TX,t/T$
+suffices: the reference stays in a compact invertible set for
+fixed $c,M$.
+
+At $D_w=I$ and the reference $Z$, reflection in $e$ makes the active block and
+$w_n$ even in $v$. The derivative of $\phi$ on $n^\perp$
+vanishes, since $n$ stays decoupled for such tilts. Along $n$
+the active and small blocks evolve separately. At exact reversal the polar
+variation in the $n,e$ plane grows at rate
+\[
+ \tfrac12(1+\rho)\Lmean(\sigma_n,\sigma_e)
+   =\alpha_\rho/t+O(\log(\e+t)/t^2)
+\]
+for large $t$, by the polar equation. Its initial derivative
+in the physical tilt is of absolute value one. Therefore the
+absolute derivative in $v_n$ at $t_0$ is bounded below by
+$c_M>0$. Taylor's formula and \eqref{eq:tail-range} now give
+\eqref{eq:tail-entry}--\eqref{eq:tail-seed}. The active block
+estimate uses smoothness of the block, not differentiability
+of its individual singular values at a tie.
+
+\paragraph{A common part of the return.}
+From now on $a,\theta$ refer to the scalar reference only.
+Follow it up to $t_1$ defined by $Ta=\mu^{-1-\nu/2}$ and set
+\[
+ L=\log(Ta),\quad \dd u=a\,\dd t/L,\quad
+ u(t_0)=0,\quad \omega=L/(Ta),\quad m_a=\cos\theta-a.
+\]
+Write $L_1=L(t_1)=(1+\nu/2)\log(1/\mu)$. Primes denote
+$u$ derivatives. Then $L'/L=m_a$, $a\le\mu^{\nu/2}$
+and $|\theta|\le C\e^{-L}$ by the scalar equations. In
+particular $m_a$ stays near one and $t_1-t_0\le CT/M$.
+Below $g=C_M\mu L^C$ denotes a bound whose constants may
+increase from line to line. Any fixed power of $L_1$ costs
+less than any prescribed negative power of $\mu$ as $\mu\to0$.
+
+Write $\widehat B=B/a$ for the actual active block divided by
+the reference radius and put
+\[
+ F^\top D F=\begin{pmatrix}A&b^\top\\ b&C_c\end{pmatrix},
+ \qquad E=\exp(-J(w))F^\top D F\exp(-J(w)).
+\]
+Work while $\widehat B$ stays near $I$ and the planes stay
+near their initial positions. The two small radii remain
+comparable to $1/T$ by their reciprocal equations, with
+uniform constants for large $M$. The frame equations used
+in \eqref{eq:shoot-odd} read
+\[
+ \Omega_{ca}=\tfrac12 E_{ca}\widehat B^\top+
+       O((|b|+|w|)/L),\qquad
+ \Xi_{ca}=\tfrac12 E_{ac}^\top\widehat B+
+       O((|b|+|w|)/L),
+\]
+where $\Omega,\Xi$ are the left and right frame velocities.
+The remainders are linear in the cross compressions with
+coefficients smooth and $O(1/L)$ through first derivatives
+in $\widehat B,Y$; this is the expansion in the proof of
+Proposition~\ref{prop:pair-decay} with ratio $Ta$.
+In particular $|F'|+|w'|\le C(|b|+|w|)$ and within-block
+velocities are $O((|b|+|w|)|w|)$. Since
+$|b|\le C(\delta+|F-I|)$, Gronwall over $u=O(\log L)$ gives
+\[
+ |F-I|+|b|+|w|\le g,\qquad
+ E_{aa}=I+O(\delta+g^2),\qquad
+ E_{cc}=\diag(1,\rho)+O(g).
+\]
+The second estimate is quadratic in the plane motion because
+the projection of $e$ onto either active plane is $O(g)$ and
+the two active frames have overlap $I+O(|w|^2)$.
+
+\paragraph{Comparison of the active matrices.}
+In the variable $L$, homogeneity gives
+\[
+ \frac{\dd\widehat B}{\dd L}=\mathcal V_L(\widehat B)
+                    +O(\delta+g^2),\qquad
+ \mathcal V_L(B_0)=m_a^{-1}\K_{B_0}(I-aB_0)-B_0 .
+\]
+Indeed the within-block frame terms are $O(g^2/L)$ in this
+clock. The reference rotation $Q=\exp(\theta J_0)$ solves the
+unperturbed equation. At $a=0,m_a=1,B_0=I$ the derivative of
+$\mathcal V_L$ is $H\mapsto H^\top$: the variation of
+$\K_{B_0}(I)$ is $H+H^\top$. Hence $z=\|\widehat B-Q\|_F$
+satisfies
+\[
+ \frac{\dd z}{\dd L}\le
+ (1+C(a+|\theta|+z))z+C(\delta+g^2).
+\]
+As long as $\int z\,\dd L\le1$, integration gives
+\begin{equation}\label{eq:tail-lag}
+ z\le C_M\mu^{1+\nu}\e^L\le C_M\mu^{\nu/2}.
+\end{equation}
+Here $\int(a+|\theta|)\,\dd L$ is bounded, and the forcing
+is integrated with weight $\e^{-L}$. The first bound in
+\eqref{eq:tail-lag} has integral $O_M(\mu^{\nu/2})$, proving
+the bootstrap and continuation to $L_1$.
+
+The full error can grow, but its skew part satisfies a different
+estimate. Since $\mathcal V_L$ preserves symmetry and its limiting
+derivative is minus the identity on skew matrices, for
+$\zeta=\|\skw\widehat B\|_F$ we have
+\[
+ \frac{\dd\zeta}{\dd L}\le
+   (-1+C(a+|\theta|+z))\zeta+C(\delta+g^2).
+\]
+Thus
+\begin{equation}\label{eq:tail-theta}
+       \zeta\le C_M\e^{-L}+C_M\mu^{1+\nu}L^C .
+\end{equation}
+This comparison uses no choice of singular vectors at a multiple
+active radius.
+
+\paragraph{The two rows of the offset.}
+On the small plane \eqref{eq:switch-angle}, with the scale
+$T$ fixed, gives
+\[
+ \phi'=\tfrac12\omega\Lmean(x,y)\tr C_c\sin\phi+O(g^2),
+\]
+where $x,y$ are the eigenvalues of $H$. Indeed the first-order
+compression error is $O(|b||w|)$ there. Since
+$\int\omega\,\dd u\le C/M$, the angle stays $O_M(\mu)$ and
+\begin{equation}\label{eq:tail-survive}
+ |\phi(t_1)|\ge |\phi(t_0)|-C_M\mu^2 L_1^C .
+\end{equation}
+Also $H$ has off-diagonal entry $O(g)$: the intrinsic equation
+for $Y$ is $\omega\K_Y(E_{cc}-Y/T)$, with additional frame
+terms $O(g^2)$. At diagonal compression and diagonal $Y$ the
+intrinsic velocity is diagonal, so the estimate follows by
+Gronwall for the off-diagonal entries of $Y$, then by the
+smooth polar decomposition.
+
+In the row $n$ one has the stronger bound
+\begin{equation}\label{eq:tail-slow}
+                    |w_n|\le C_M\mu^{1+\nu}L^C .
+\end{equation}
+Indeed $|b_n|\le C(\delta+g^2)$ since the projections of $e$
+on the transported $n$ and on the active space are both $O(g)$.
+The $n$ rows of $E_{ca},E_{ac}^\top$ are consequently
+$O(|w_n|+\delta+g^2)$, by the expansion
+$b\mp(C_c w+wA)+O(|w|^2)$. At diagonal $Y$ the cross equations
+act on its two rows separately, by reflection of either small
+axis in both frames. Perturbing $Y$ thus adds at most $O(g^2)$
+to the $n$ row, by the smooth coefficient bound above. Passing
+to midpoint velocities costs $O(g^2)$ as well. Hence
+$|w_n'|\le C(|w_n|+\delta+g^2)$, proving \eqref{eq:tail-slow}
+from \eqref{eq:tail-seed} on the logarithmic $u$ interval.
+
+For the row $e$ the leading term in the half-difference of
+the two frame velocities is $-\lambda_\rho w_e$ at
+$\widehat B=I$, $A=I$, $C_c=\diag(1,\rho)$. Quantitatively,
+\[
+ |w_e|'\le\big[-\lambda_\rho+
+   C(1/L+|\theta|+z+g)\big]|w_e|
+    +C|b|(\zeta+|\phi|/L)+C(g^2+|w_n|).
+\]
+To check the forcing term, at $w=0$ the difference vanishes
+for symmetric $B,Y$ by transposition; only the remainder
+depends on the small polar angle. For the linear term in $w$,
+the half-difference contains $-(C_c w+wA)\sym(\widehat B)/2$,
+and the derivative of the remainder costs $O(1/L)$.
+The error in the coefficient and $|L'/L-1|$ have uniformly
+bounded $u$ integrals by \eqref{eq:tail-lag}--\eqref{eq:tail-theta}.
+Thus the forward kernel is bounded by
+$C_M(L(v)/L(u))^{\lambda_\rho}$ for $v\le u$.
+Integrating the forcing terms gives
+\[
+ |w_e(t_1)|\le C_M\mu L_1^{-\lambda_\rho}
+                   +C_M\mu^{1+\nu} L_1^C .
+\]
+In fact the transient part of $|b|\zeta$ is bounded by
+$C_M\mu L^C\e^{-L}$, integrable even after multiplication
+by $L^{\lambda_\rho}$, and the other terms are bounded by
+$C_M\mu^{1+\nu}L^C$.
+
+\paragraph{Completion without a lag estimate.}
+At $t_1$ all active log weights equal $L_1+o(1)$.
+The paired-frame discrepancy $\xi$ is bounded by
+$C(|w|+\zeta)$, since the polar map is Lipschitz near $I$
+and equals $I$ on the positive symmetric part. Therefore the $H_0$ of
+Theorem~\ref{thm:tail-angle} at this new entry is at most
+$C_M\mu L_1^{-\lambda_\rho}$, since $\e^{-L_1}=\mu^{1+\nu/2}$.
+By \eqref{eq:tail-mid}, failure forces the same bound on
+$|\phi(t_1)|$. Combining \eqref{eq:tail-survive} with
+\eqref{eq:tail-seed} gives
+\[
+ c_M T^{\alpha_\rho}|n^\top h|
+ \le C_M\mu L_1^{-\lambda_\rho}+C_M\mu^{1+\nu} L_1^C .
+\]
+Division by $\mu=T^{\alpha_\rho}f$ proves \eqref{eq:tail-belt}.
+\end{proof}
+
+\begin{corollary}[Volume including arbitrarily small tilts]\label{cor:tail-ball}
+In the setting of Theorem~\ref{thm:tail-belt}, fix $Z,D$ with
+$0<s<1$ and put $b_s=s+\delta\log(\e/s)+\epsilon_Z$.
+For $0<u\le\mu_0$ let $\mathcal B_u=\{h:|h|\le s^{\alpha_\rho}u\}$.
+The fraction of this ball leading to failure is at most
+\[
+ C\big(\log(1/u)\big)^{-\lambda_\rho}
+ +\min\left\{1,\left(\frac{b_s^{1/(1+\nu)}}u\right)^{d-1}\right\}.
+\]
+In particular, for $\delta+\epsilon_Z=O(s)$ and any fixed
+$0<p<1$, the fraction in $\mathcal B_{s^p}$ is
+$O((\log(1/s))^{-\lambda_\rho})$. The same order holds for
+Haar measure disintegrated in the local coordinates $(Z,h)$.
+\end{corollary}
+\begin{proof}
+Count the whole inner ball $\mu<b_s^{1/(1+\nu)}$ as possible
+failures. Outside it, the fraction on each sphere is bounded
+by the first term by \eqref{eq:tail-belt}, since the first
+coordinate on the unit sphere in $\R^{d-1}$ has bounded density
+near zero. Integrate in radius. For $u=s^p$, choose
+$\nu>0$ with $p(1+\nu)<1$; the inner fraction then decays
+faster than any inverse power of $\log(1/s)$. The Haar density
+in these coordinates is smooth and bounded above and below by
+positive constants near the origin.
+\end{proof}

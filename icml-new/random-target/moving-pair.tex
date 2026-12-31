@@ -1,0 +1,215 @@
+\section{Following a moving plane of collapse}\label{sec:pair-bounds}
+
+Suppose exactly two directions are lost. Nearby failed trajectories
+may lose a different pair. In particular, the local chart around
+one limiting projector need not contain the whole transition.
+We now let the leading spaces move. Their common motion can be
+large, but the difference between the left and right spaces decays
+uniformly. This is the estimate needed for the change of axis in
+dimension three. We give it for every $d\ge3$.
+
+\subsection{Midpoint coordinates}
+
+Fix a late entry time $T$. With $J$ as in \eqref{eq:chart}, write
+\[
+ X=U\diag(B,Y/t)V^\top,\qquad
+ U=F\exp J(w),\qquad V=F\exp(-J(w)).
+\]
+Here $w\in\R^{2\times(d-2)}$ and the leading columns of $F$
+span the midpoint of the two leading singular subspaces. Indeed
+the differential from midpoint and offset to the pair of subspaces
+is $(v,w)\mapsto(v+w,v-w)$ at $w=0$, so the representation is
+locally analytic after a choice of bases. We transport the bases
+with zero within-block velocity. Set
+$J_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and put
+\[
+ \begin{gathered}
+ L=\log t,\quad h=L/t,\quad u=\int_T^t\frac{\dd s}{\log s},
+ \qquad F'=FJ(v),\\
+ F^\top D F=\begin{pmatrix}A&b^\top\\ b&C\end{pmatrix},
+ \qquad B=A+p+a,\qquad Y=-S_\phi H S_\phi,\quad
+ S_\phi=\exp(\phi J_2/2),
+ \end{gathered}
+\]
+where $p$ is symmetric, $a$ skew and $H$ positive definite of size
+two. This is the polar decomposition in a midpoint basis:
+$\pol Y=-S_\phi^2$ and $H=S_\phi(Y^\top Y)^{1/2}S_\phi^\top$.
+In particular transposition preserves $H$ and reverses $\phi$.
+Using the right polar radius without this change of basis would
+invalidate that symmetry. A prime denotes $\dd/\dd u$. The actual
+small block is $Y/t$.
+At the reference failure, $w,p,a,\phi,b$ tend to zero and the
+eigenvalues of $H$ stay in a compact positive interval, by
+\eqref{eq:profile}. Choose the entry frames by a smooth local section.
+By finite-time continuity we have the same strict entry bounds for
+nearby data. We now assume the nearby trajectory fails, with no
+restriction on its eventual split.
+
+
+The estimates depend on $d$ and positive lower and upper bounds
+for the spectrum. For a pair of indices $J$, define
+\begin{equation}\label{eq:switch-rates}
+ \begin{aligned}
+ \lambda(J)&=\tfrac12\min_{i\notin J,\,j\in J}
+                      \beta_i(\beta_i+\beta_j),\\
+ \mu(J)&=\tfrac12\max_{i\notin J,\,j\in J}
+                      \beta_i(\beta_j-\beta_i)_+ .
+ \end{aligned}
+\end{equation}
+We use $\lambda(A,C),\mu(A,C)$ for the same formulas with
+$\beta_i$ ranging over the eigenvalues of $A$ and $\beta_j$
+over those of $C$, so that
+$\lambda(A,C)\ge\beta_1^2$. The second rate measures expansion
+of the common motion at a limiting split.
+
+\begin{proposition}[Uniform decay during a change of plane]\label{prop:pair-decay}
+Fix a reference failure losing two directions and choose
+$0<\zeta<\beta_1^2$. At sufficiently late entry, every nearby
+failed trajectory stays in the moving chart for all $u\ge0$.
+The matrices $B,H$ and their inverses remain uniformly bounded.
+For $W=\max(|w|,\epsilon_0|a|)$ with a small fixed $\epsilon_0>0$,
+\begin{equation}\label{eq:switch-decay}
+ |\phi(u)|\le K W(u),\qquad
+ W(u)\le K W(v)
+ \exp\left(-\int_v^u(\lambda(A,C)-\zeta)\,\dd z\right)
+ \quad (u\ge v),
+\end{equation}
+where $A,C$ in the integral are evaluated at $z$.
+In particular all these failures lose exactly two directions.
+\end{proposition}
+
+\begin{proof}
+\textit{Bounding the rescaled radius.}
+Work up to first exit from $|p|,|a|,|w|\le\rho$ and a fixed positive
+spectral interval for $H$ to be chosen. No smallness is imposed on
+$b$. Write $O=-\exp(\phi J_2)$, $E=U^\top D V$ in the moving frames.
+Monotonicity and failure give $m\le\tr D-4\beta_1$ throughout.
+On the other hand
+\[
+ m=\tr A-\cos\phi\,\tr C+O(\rho).
+\]
+Thus $|\phi|\le\pi-\epsilon$ for a uniform $\epsilon>0$, using the
+branch near zero. This also fixes the angular coordinate continuously.
+For an extremal eigenvalue $x$ of $H$, with a corresponding unit
+right singular vector $e$ of $Y$, the singular value equation reads
+\[
+ x'=h\big(x+x^2 e^\top O^\top E_{cc} e-x^3/t\big).
+\]
+Orthogonal transport does not enter this equation. It gives a
+strict positive lower barrier $x_-$ for both eigenvalues. Moreover
+$E_{cc}=C+O(\rho)$, so for $|\phi|\le\phi_0$ small,
+$\sym(O^\top E_{cc})\preceq-c I$. In particular the larger
+eigenvalue $x$ can increase above a fixed $M_0>1$ only when
+$\phi_0\le|\phi|\le\pi-\epsilon$.
+
+On this latter interval $|\skw(O^\top E_{cc})|\ge c>0$:
+for $C$ in place of $E_{cc}$ its norm is
+$|\sin\phi|\tr C/\sqrt2$. If $y$ denotes the other eigenvalue,
+the small-plane term alone in \eqref{eq:align} gives
+\[
+ m'\ge c h\Lmean(x,y)\ge c' h\,x/(1+\log x)
+ \qquad (x\ge M_0).
+\]
+The last bound uses $y\ge x_-$ and monotonicity of the logarithmic
+mean. Since $x'\le K h x^2$ above $M_0$, it follows that
+\begin{equation}\label{eq:switch-budget}
+ \big[\log(1+\log\max(x,M_0))\big]'\le K m'.
+\end{equation}
+This holds almost everywhere, including when $x$ decreases. The total
+increase of $m$ is at most $2\tr D$. Thus a finite upper barrier
+$x_+$ can be fixed \emph{before} estimating any cross velocities.
+The bound may be large. Its purpose is to allow angles at which
+$\sym(O^\top C)$ has a positive eigenvalue; a sign bound on this
+matrix along the whole orbit is unnecessary.
+
+\paragraph{The difference of the two subspaces.}
+Here and below $K,c>0$ may change from line to line. For any
+small tolerance $\zeta>0$, shrinking $\rho$ and taking
+$T$ sufficiently large gives
+\begin{align}
+ \int_0^u (|b|^2+|w|^2)\,\dd v&\le K,\label{eq:switch-diss}\\
+ W'&\le[-\lambda(A,C)+\zeta+K|b|^2]W+
+                        (K/L)|b|\,|\phi|,\label{eq:switch-W}\\
+ |p|'&\le L(-c|p|+K W^2)+K(|b|+|w|)^2,\label{eq:switch-p}\\
+ |\phi|'&\ge c h|\phi|-K(|b|+|w|)|w| .
+ \label{eq:switch-phi}
+\end{align}
+Norm inequalities hold almost everywhere. Constants in these estimates
+can be fixed independently of sufficiently late entry times.
+
+We give the details of the uniformity in $b$ and $\phi$. Differentiating $F^\top D F$ gives
+\begin{equation}\label{eq:openingG}
+ A'=b^\top v+v^\top b,\qquad C'=-bv^\top-vb^\top,\qquad
+ b'=Cv-vA .
+\end{equation}
+Put $\Omega=U^\top U'$ and $\Xi=V^\top V'$. On the compact
+spectral interval just proved the cross equations in the proof
+of Lemma~\ref{lem:chart}, multiplied by $L$, give
+\[
+ \Omega_{ca}=\tfrac12 E_{ca}B^\top+O((|b|+|w|)/L),\qquad
+ \Xi_{ca}=\tfrac12 E_{ac}^\top B+O((|b|+|w|)/L).
+\]
+The remainders are smooth linear maps of the two cross target
+blocks with coefficient norms $O(1/L)$ also in first and second
+derivatives in $B,H,\phi$. This follows from the same weighted
+integral expansion, now on $[x_-,x_+]$. The diagonal frame velocities
+are $O(|w|(|b|+|w|))$. To first order in $w$ the cross velocities
+are $v\pm w'$ with errors $O(|w|^2(|b|+|w|))$, by expanding the
+two exponentials (the first commutators are block diagonal).
+Also $E_{ca},E_{ac}^\top=b\mp(Cw+wA)+O(|w|^2)$. The cross loss
+dissipation therefore bounds $|b|^2+|w|^2$ from below up to a
+positive factor in the $u$ clock; integrate to obtain
+\eqref{eq:switch-diss}. In the difference equation the leading
+linear term in $w$ is $-(CwA+wA^2)/2$. At $w=0$ the difference
+vanishes for $a=\phi=0$, is linear in $b$, and depends on $\phi$
+only through the $O(1/L)$ remainder. Hence
+\[
+ |w|'\le[-\lambda(A,C)+K(\rho+1/L)]|w|
+                    +K|b|(|a|+|\phi|/L).
+\]
+For the large block subtract $A'$ from
+$B'=L\K_B(E_{aa}-B)-\Omega_{aa}B+B\Xi_{aa}$.
+The first-order target perturbation $w^\top b-b^\top w$ is skew.
+The operator $\K_{A+p}$ preserves symmetry and skew symmetry and
+is uniformly coercive. Taking symmetric and skew parts thus yields
+\eqref{eq:switch-p} and $|a|'\le L(-c|a|+K|w|)$: in the latter,
+the frame terms vanish at $w=0$, and in the former the first
+derivatives in $(w,a)$ at zero of the bracket's symmetric part vanish.
+Choose $\epsilon_0$ so that the maximum defining $W$ decreases at
+rate at least $cL/2$ when the $a$ term dominates. In the other case
+use $K|b|\le\zeta/2+K_\zeta |b|^2$ to obtain \eqref{eq:switch-W}.
+Finally the planar polar equation is
+\begin{equation}\label{eq:switch-angle}
+ \phi'=\tfrac12 h\Lmean(x,y)\tr C\,\sin\phi+
+                      O((|b|+|w|)|w|).
+\end{equation}
+Indeed the error in $E_{cc}$ and the two frame velocities have
+this size. The excluded neighborhood of $\pm\pi$ gives
+\eqref{eq:switch-phi}.
+
+\paragraph{Closing the estimates.}
+First use $|\phi|\le\pi$ and \eqref{eq:switch-diss} in
+\eqref{eq:switch-W}. The forward kernel is bounded by
+$K\exp(-c(u-v))$, so $\sup W\le K(W(0)+1/\log T)$.
+Then \eqref{eq:switch-p} bounds $\sup |p|$ by
+$|p(0)|+K(\sup W^2+1/\log T)$. These strict bounds rule out
+exit, with $T$ sufficiently large and entry errors sufficiently
+small. The two singular clusters remain separated. Since $B$ stays
+uniformly invertible and $Y/t\to0$, the limit has rank $d-2$.
+
+We will need more than this rank conclusion. On any tail $[s,\infty)$
+integrate \eqref{eq:switch-phi} backwards. The terminal term vanishes
+because $\phi$ is bounded and $\int h=\infty$. Dropping the remaining
+backward weight, and using Cauchy--Schwarz and \eqref{eq:switch-diss},
+gives
+\[
+ \sup_{u\ge s}|\phi(u)|\le K\|w\|_{L^2(s,\infty)}
+ \le K W(s)+\frac{K}{\log T}\sup_{u\ge s}|\phi(u)|.
+\]
+The last step is convolution in \eqref{eq:switch-W}, using
+$b\in L^2$. Absorb and substitute back into that equation. Taking the
+initial tolerance in \eqref{eq:switch-W} smaller than $\zeta$
+absorbs the resulting $O(1/\log T)$ term. The integral of
+$K|b|^2$ is bounded by \eqref{eq:switch-diss}. This proves
+\eqref{eq:switch-decay}.
+\end{proof}

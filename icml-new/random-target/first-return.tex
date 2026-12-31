@@ -1,0 +1,419 @@
+\subsection{Which plane returns first in higher dimensions?}
+\label{sec:first-return}
+
+In dimension four a mixed tilt leaves only two directions to
+recover after the first two returns. In higher dimensions other
+planes can intervene. We prove that the strong direction returns
+before any uncoupled plane if the tilt acts on a fastest weak
+plane. After that return, coincident poles are harmless. We also
+allow the singular values to approach each other arbitrarily slowly
+by measuring each initial angle in its own units.
+
+\paragraph{Coordinates at a long delay.}
+Fix even $d\ge4$. Write $R=-\exp A$ and normalize by $\beta_1$,
+so that $D=\diag(\beta_i/\beta_1)$ and the predictor starts at
+$kR$, $k=1/\beta_1$. For a time scale $T\to\infty$ put
+\begin{equation}\label{eq:fr-coords}
+  A_{ij}=T^{-\alpha_{ij}}G_{ij},\qquad
+  \alpha_{ij}=\frac{\sinh(\log(\beta_j/\beta_i))}
+                         {\log(\beta_j/\beta_i)},\qquad
+  G=\begin{pmatrix}Z_*&g\\-g^\top&0\end{pmatrix}.
+\end{equation}
+The quotient is one at equality. All matrices $A,G,Z_*$ are
+skew. Here $G$ is allowed to vary with $T$; in limit statements
+we use the same letters for its limits. At fixed spectrum and
+$T$ the change of variables on the skew entries is linear with
+constant Jacobian. In particular these coordinates describe
+full-dimensional sets of initial rotations.
+
+\begin{theorem}[A fastest weak plane in every even dimension]
+\label{thm:fr}
+Suppose $k$ stays in a compact positive interval,
+$D\to\diag(I_{d-1},\rho)$ with $1\le\rho<\infty$, and
+$G$ converges. Each of the following conditions on the limits
+implies that all sufficiently late targets are learned.
+\begin{enumerate}
+\item $\rho=1$ and $G$ is invertible.
+\item $\rho>1$, $\ker Z_*=\R n$ with $|n|=1$, and
+      $g=pj+qn$, where $p>0$, $q\ne0$, $|j|=1$ and
+      $|Z_*j|=\|Z_*\|_{\op}$.
+\item $\rho>1$, the nonzero frequencies of $Z_*$ coincide,
+      $\ker Z_*=\R n$ with $|n|=1$, and $n^\top g\ne0$.
+\end{enumerate}
+In the first two cases training reaches any fixed positive error
+tolerance in time $O(T)$ in the normalized equation.
+\end{theorem}
+
+For example, fix $Z_*$ with one-dimensional kernel and equal
+nonzero frequencies. For any absolutely continuous law of $g$
+in the coordinates \eqref{eq:fr-coords}, the probability of
+success tends to one, even if the weak frequencies merely
+converge to those of $Z_*$. Indeed $n^\top g=0$ has probability
+zero, and when $\rho=1$ this is precisely the singularity test
+for $G$. Apply dominated convergence, passing to subsequences
+in $k,\rho$ if necessary. In dimension four the frequency
+condition is automatic. In larger dimensions the second case
+allows slower planes of arbitrary positive frequencies. By
+compactness the conclusions persist in neighborhoods of compact
+families of admissible limiting data. This is a local result in
+the amplified variables, not a null-set assertion at fixed $T$.
+
+\begin{corollary}[Haar rotations and fitting time near reversal]
+\label{cor:fr-haar}
+Let $\varepsilon\downarrow0$, $k\to k_0>0$ and
+\[
+ \sqrt{\log(1/\varepsilon)}\log(\beta_i/\beta_1)\to b_i.
+\]
+Draw $R$ from Haar measure conditioned on
+$R=-\exp A$, $\|A\|_F<\varepsilon$ in the local chart.
+The probability of success tends to one. In normalized time,
+for $0<r<1$, the first time $\tau_r$ to reach Frobenius
+error below $r$ satisfies
+\begin{equation}\label{eq:fr-haar}
+ \varepsilon\tau_r\ \Longrightarrow\
+ \frac{\pi(1+k_0)}{k_0\,\sigma_{\min}(G_b)},\qquad
+ (G_b)_{ij}=\exp((b_i-b_j)^2/6)\,H_{ij},
+\end{equation}
+where $H$ is uniform in the unit Frobenius ball of skew matrices.
+The probability conclusion only needs boundedness of the
+displayed scaled log ratios.
+\end{corollary}
+
+In particular the spread of target singular values can be
+much larger than the radius of the rotation ball. In this
+regime a scalar rescaling of the original angles misses the
+entrywise factors in \eqref{eq:fr-haar}.
+
+\paragraph{The time comparison.}
+The essential estimate concerns the four-dimensional reflected
+problem in Section~\ref{sec:negative-barrier}. Let $\omega>0$
+be the incoming weak frequency in its limiting equation. With
+no tilt the weak radius is $\omega/\sin(\omega v)$, and its
+logarithm solves $x_0''=\exp(2x_0)$. We show that the logarithm
+in the fixed direction $i$ grows strictly faster. The comparison
+uses the same spectral law as Lemma~\ref{lem:nb-power}.
+
+\begin{lemma}[Diagonal fractional-power comparison]\label{lem:fr-diag}
+Under the assumptions of Lemma~\ref{lem:nb-power}, in any
+dimension,
+\[
+               i^\top\K_Y(B)i>\exp(2x),
+             \qquad x=i^\top(\log|Y|)i .
+\]
+\end{lemma}
+\begin{proof}
+Keep $U,f,g,w,h,\tau$ from that proof, so that
+$z^2=\operatorname{Var}U$, $w=\Pr(U=0)$,
+$h=w(\mathbb EU)^2/z^2$ and $2w+(1+\rho)h\ge1-\rho\tau$.
+Set $r=\exp(-U)$, $\gamma=\exp(-2\mathbb EU)$ and,
+for $0<t<2$, $s=2-t$, put
+$V=f(2)-f(t)f(s)=\operatorname{Cov}(r^t,r^s)>0$.
+After division by $a^2$ the desired left side is the average
+over $t\in[0,2]$ of
+\[
+             f(t)f(s)-V+(1+\rho)g(t)g(s).
+\]
+We compare its two positive terms separately.
+
+\smallskip\noindent\emph{The cost of replacing a geometric mean.}
+We claim
+\begin{equation}\label{eq:fr-jensen}
+ f(t)f(s)-\gamma\ \ge\
+             \min\{1,w/(1-w)\}\,V .
+\end{equation}
+By Cauchy--Schwarz $f(t)f(s)\ge f(1)^2$, so take $t=s=1$.
+For $L=1-r$ put $b=\mathbb E L^2/\mathbb E L$ and
+$p=(\mathbb E L)^2/\mathbb E L^2\le1-w$. Weighting by $L$
+and using convexity of $-\log(1-L)/L$ (its series has
+positive coefficients) gives $\mathbb EU\ge-p\log(1-b)$.
+Hence it suffices to check
+\[
+ (1-pb)^2-(1-b)^{2p}
+      \ge \min\{1,(1-p)/p\}\,p(1-p)b^2 .
+\]
+For $p\le1/2$ use the second-order Taylor upper bound for
+$(1-b)^{2p}$ at zero. For $p\ge1/2$ multiply
+$(1-b)^{2p-1}\le1-(2p-1)b$ by $1-b$.
+
+\smallskip\noindent\emph{How much of the covariance is seen by $e$.}
+Put $C=h/(1-w)\in[0,1]$. We prove
+\begin{equation}\label{eq:fr-proj}
+        \frac{g(t)g(s)}{V}\ge C+(1-C)\frac{2\tau}{1+\tau}.
+\end{equation}
+For an independent copy $U'$ use the probability law on pairs
+weighted by $(U-U')^2/(2z^2)$, with expectation $\mathbb E_*$.
+Let $L_t$ be the divided difference of
+$\phi_t(u)=(1-\exp(-tu))/t$ at $U,U'$.
+Then $m=\tau^t\le L_t\le1$, and the covariance identity gives
+\[
+ \frac{g(t)g(s)}{V}
+   =\frac{\mathbb E_*L_t\,\mathbb E_*L_s}
+          {\mathbb E_*(L_t L_s)} .
+\]
+Write $L_t=m+(1-m)P$, $L_s=l+(1-l)Q$ with $l=\tau^s$.
+For $p=\mathbb E_*P$, $q=\mathbb E_*Q$ we have
+\[
+       \mathbb E_*(PQ)\le\min\{p,q,pq/C\},
+\]
+omitting the last term when $C=0$. Indeed $P,Q$ are slopes of
+increasing concave functions $F,G$ vanishing at zero. For
+$C>0$ put $D_0=\operatorname{Cov}(F,G)/(\mathbb EF\,\mathbb EG)$,
+evaluating functions at $U$. Conditioning on $U>0$ gives
+$D_0\ge w/(1-w)$. Since $u/G(u)$ is increasing, weighting
+first by $G$ and then by $u/G$ increases the mean of $F$.
+Thus $\operatorname{Cov}(U,F)\ge D_0\mathbb EU\,\mathbb EF$,
+and likewise for $G$. Multiplying and using the lower bound on
+$D_0$ gives
+$\operatorname{Cov}(U,F)\operatorname{Cov}(U,G)
+\ge C z^2\operatorname{Cov}(F,G)$, as required.
+
+To finish, suppose $p\le q$ by interchanging the times. The
+reciprocal of the ratio in \eqref{eq:fr-proj} minus one is at most
+\[
+ \frac{\min\{p(1-q),(1/C-1)pq\}}
+      {(p+m/(1-m))(q+l/(1-l))}.
+\]
+At fixed $q$ this increases up to $p=q$, and for $p=q\le C$
+it increases up to $C$. For $p=q=u\ge C$ the denominator is
+at least $(u+\tau/(1-\tau))^2$ by $ml=\tau^2$.
+The maximum of $u(1-u)/(u+\tau/(1-\tau))^2$ on $[C,1]$
+is at $u=\max\{C,\tau/(1+\tau)\}$. Thus the original ratio
+is at least
+\[
+ \frac{(\tau+(1-\tau)u)^2}{\tau^2+(1-\tau^2)u}
+ \ \ge\ u+(1-u)\frac{2\tau}{1+\tau},
+\]
+where clearing denominators leaves a nonnegative multiple of
+$\tau^2(1-\tau)(1-u)$. This proves \eqref{eq:fr-proj}.
+
+If $w\ge1/2$, \eqref{eq:fr-jensen} already pays for $V$.
+Otherwise the right side of \eqref{eq:fr-proj} times $1+\rho$
+strictly exceeds $(1-2w)/(1-w)$: after multiplication by
+$(1-w)(1+\tau)$ the excess is at least
+$\tau[\rho(1-2w)+2w+\rho\tau]$ by the leading weight bound.
+Thus the integrand exceeds $\gamma$ in both cases.
+\end{proof}
+
+\begin{corollary}[Strict advance of the first pole]\label{cor:fr-pole}
+For a mixed tilt $p>0$, $q\ne0$ in the four-dimensional
+limiting equation, the first pole satisfies $v_*<\pi/\omega$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:cc-log}, $x'=Y_{ii}$. Corollary~\ref{cor:nb-nozero}
+and the leading weight estimate in its proof give
+$x''>\exp(2x)$ by Lemma~\ref{lem:fr-diag}.
+Write $x_b(v)=\log(b/\sin(bv))$. The entrance expansion in
+Lemma~\ref{lem:nb-order} gives
+\[
+  x=-\log v+\omega^2v^2/6+o(v^2),\qquad
+  x'=-1/v+\omega^2v/3+o(v).
+\]
+Indeed the mixed perturbation of the weak block in $vY$
+is $O(v^{2\alpha})$, and the off-block column enters
+$\log|vY|$ on the weak block only quadratically.
+For $0<b<\omega$, both $x-x_b$ and its derivative start
+positive and stay positive since $x_b''=\exp(2x_b)$.
+Let $b\uparrow\omega$. Strict comparison of second derivatives
+now makes both inequalities strict at any interior time.
+Starting there one can increase $b$ slightly above $\omega$
+and retain both inequalities. Hence $x$ cannot stay finite
+past $\pi/b<\pi/\omega$.
+\end{proof}
+
+\paragraph{Removing blocks without prescribing their order.}
+In the next lemma radii and predictor matrices are scaled by
+multiplication by $T$, and time by division by $T$.
+
+\begin{lemma}[Separate alignment tests after the spike]\label{lem:fr-blocks}
+Suppose at bounded scaled times the first $k$ scaled radii
+tend to infinity and $S_k(D)-m_k\to0$, allowing $k=0$.
+In frames on the remaining spaces suppose the compressed target
+tends to $I$, and the scaled predictor tends to a direct sum of
+invertible blocks $W_j$ of sizes $b_j$ such that
+\begin{equation}\label{eq:fr-block}
+       \det W_j>0,\qquad \tr\pol W_j>b_j-4
+       \quad\text{for each }j.
+\end{equation}
+Assume $D$ stays in a compact positive range with least value one.
+Then all sufficiently late targets are learned, reaching any fixed
+positive error tolerance in time $O(T)$.
+\end{lemma}
+\begin{proof}
+Up to the first pole, the remaining scaled predictor converges
+in horizontal frames to the independent solutions $W'=\K_W(I)$.
+Indeed every leading pairing is at least
+$m_k-S_{k-1}(D)\ge1-o(1)$ and the scalar radial equation keeps
+each leading scaled radius divergent. In a compact invertible
+tube around the remaining solution the gap persists, so
+Lemma~\ref{lem:return-budget} keeps the compressed target
+within $o(1)$ of $I$. Now \eqref{eq:return-slow} and continuous
+dependence close the tube on each compact pre-pole interval.
+
+Each block has a finite pole. Otherwise the reciprocals,
+whose speeds are at most one, give a least radius
+$\gtrsim 1/(1+v)$. The homogeneous partial budget
+\eqref{eq:partial-budget} gives a sequence with asymptotically
+diagonal target in paired frames. The ordered pairings have
+limits by monotonicity of the partial sums, so each tends to
+$1$ or $-1$. A positive limit forces a pole by the reciprocal
+equation. All negative limits are impossible by
+\eqref{eq:fr-block} for $b_j\ge2$ and by the determinant for
+$b_j=1$.
+
+At the earliest pole, remove all diverging radii together.
+Each has limiting pairing one. Indeed its reciprocal tends to
+zero and has derivative minus the pairing, so the limiting
+pairing is nonnegative. For a diverging radius $a$ the cut
+formula of Lemma~\ref{lem:partialalign} bounds the integral
+of $\Lmean(a,b)$ times the sum of squares of the two off-diagonal
+target entries for each other radius $b$. At persistent ties
+use the skew term as in that proof. Since $a\ge1/(v_*-v)$
+and $b$ stays bounded below, the weights dominate a common
+nonintegrable multiple of
+$1/((v_*-v)|\log(v_*-v)|)$. Along one sequence all these
+off-diagonal entries vanish. Orthogonality then gives the claim.
+
+The other radii have finite positive limits by the reciprocal
+bound. In each block take a subsequence of paired frames.
+The removed lines have matching left and right limits.
+On their complement choose common limiting coordinates.
+The remaining matrix still has positive determinant, since
+the removed polar block is the identity. Removing $r$ lines
+subtracts exactly $r$ from both the dimension and the limiting
+polar trace, so \eqref{eq:fr-block} persists by monotonicity.
+For the physical solutions take pre-pole times tending to the
+pole sufficiently slowly that the preceding compact-interval
+convergence still holds. The enlarged leading deficit tends
+to zero: the added pairings tend to one and the remaining
+target singular values tend to one by saturation of $S_k$ and
+the compression hypothesis. This restarts the argument, with
+subsequences permitted, at strictly smaller dimension.
+
+Once every line has returned, $m_d-\tr D\to0$ at the selected
+times. Every pairing stays above $1-o(1)$ by the full alignment.
+Within a further $O(T)$ all radii exceed $1/2$ by scalar
+comparison, after which \eqref{eq:flow} gives exponential decay
+at a uniform rate. The loss is bounded uniformly at the start
+of this last stage by the radial upper bound. The argument
+on subsequences suffices: apply it to any putative sequence of
+failures or of unbounded normalized fitting times.
+\end{proof}
+
+\paragraph{Entry with unequal angular rates.}
+The coordinates \eqref{eq:fr-coords} remove the need to bound
+$(\beta_{d-1}/\beta_1-1)\log T$. To see this, pass to a limit
+in $k$ and use the fully reversed diagonal solution as reference.
+We claim that the scaled predictor $TX(Tv)$ converges on compact
+positive intervals before the first pole to \eqref{eq:cc-entrance},
+with weak amplitude $-c_wZ_*$ and mixed amplitude $-c_e g$.
+When $\rho=1$ these constants coincide and the whole skew
+amplitude is $-c_wG$. In fact $c_w=k/(1+k)$ at the limiting
+scale: in a single weak plane the skew entry is multiplied by
+$\exp(-\int_0^t a^2)$ to first order, with
+$\dot a=-a^2(1+a)$, $a(0)=k$ on the reversed trajectory.
+Thus $\int_0^\infty a^2=\log(1+k)$.
+
+Here are the estimates at the singular endpoint. In $tX$, with
+time $\log t$ from a fixed late start, the linearization at the
+diagonal trajectory preserves each skew line by sign symmetry
+and transposition. Its rate is
+$\alpha_{ij}+O(\log(\e+t)/t)$ by the calculation in
+Lemma~\ref{lem:inner-lag}; the symmetric rates are negative.
+The error has a uniformly integrable tail. Thus the multiplier
+from $A_{ij}$ divided by $t^{\alpha_{ij}}$ has a continuous,
+strictly negative limit as $t\to\infty$ at each nearby spectrum:
+its initial sign is $-k$ in $X$, and the scalar linear equation
+preserves that sign. These limits give the constants above.
+
+Write $\alpha=\sinh(\log\rho)/\log\rho$ with value one at
+equality. Group the deviations into the two diagonal blocks
+and the mixed column and row, with norms $a,b$ respectively.
+For small fixed $\epsilon>0$ the two propagators from $u$ to
+$t$ are bounded by $C(t/u)^{1+\epsilon}$ and
+$C(t/u)^{\alpha+\epsilon}$. By reflection in the last axis
+the nonlinear remainders are bounded by $C(a^2+b^2)$ and
+$C(ab+b^3)$. With $v=t/T\le c$ the individual linear
+solutions are bounded by $Cv$ and $Cv^{\alpha-\epsilon}$
+by \eqref{eq:fr-coords}. The nonlinear errors at the fixed
+start are $O(T^{-2}+T^{-2\alpha+2\epsilon})$ and
+$O(T^{-1-\alpha+\epsilon}+T^{-3\alpha+3\epsilon})$
+by the same reflection. Integrating the two remainders
+in log time on a bootstrap ball $a\le Mv$,
+$b\le Mv^{\alpha-\epsilon}$ bounds the errors from the
+linear solutions by
+\[
+ C_M(v^2+v^{2\alpha-2\epsilon}),\qquad
+ C_M(v^{1+\alpha-\epsilon}+v^{3\alpha-3\epsilon}).
+\]
+Indeed both exponents in each sum exceed the corresponding
+propagator exponent for $\epsilon<1/4$. Choose $M$ large,
+then $c$ small. The bounds close and identify the claimed
+incoming terms in every subsequential limit. Uniqueness by
+the weighted integral equations following \eqref{eq:cc-entrance}
+and ordinary continuation prove the claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fr}]
+When $\rho=1$, the limiting solution splits into the cotangent
+planes \eqref{eq:return-cot}, with no stationary direction.
+At a small positive scaled time every plane has positive
+determinant and polar trace strictly above $-2$.
+Apply Lemma~\ref{lem:fr-blocks} with $k=0$.
+
+For $\rho>1$ and $p>0$, the plane generated by $j,Z_*j$
+is invariant under $Z_*$, since $j$ realizes its operator norm.
+Together with $n,e$ it forms the mixed four-dimensional block.
+All other planes are independent in the limit and have
+frequencies at most $\omega=c_w\|Z_*\|_{\op}$. By
+Corollary~\ref{cor:fr-pole} their first poles are strictly
+later than $v_*$. At $v_*$ each therefore gives an invertible
+block with polar trace strictly above $-2$.
+
+There are two possibilities in the proof of
+Lemma~\ref{lem:nb-pole}. If only $a$ diverges, its pairing tends
+to $\rho$ and the three-dimensional residual has positive
+determinant and polar trace $-1+F(g)>-1$ by
+Lemma~\ref{lem:nb-projection}. If both positive radii diverge,
+the four-dimensional alignment tends to $\rho+3$. The
+diverging group is then maximally aligned and contains the
+strong axis in the limit. Indeed saturation makes the two
+frames agree, and the off-diagonal estimate at the pole in
+that proof places the strong axis in the diverging positive
+space along a subsequence. Any remaining block has polar
+factor $I$ in common frames by saturation. In either case
+choose times approaching $v_*$ slowly as in
+Lemma~\ref{lem:fr-blocks}. The removed group saturates its
+partial alignment and the remaining target tends to $I$.
+That lemma proves the result.
+
+Finally suppose $g=qn$ in the third case. The $(n,e)$ plane
+and the equal-frequency weak planes are independent in the
+limit. If the strong axis returns first, its remaining
+positive scalar and the weak planes satisfy
+Lemma~\ref{lem:fr-blocks}, also at a tie after removing the
+weak planes. If all weak planes return first, apply
+Theorem~\ref{thm:tail-angle} just before their common pole
+as in the normal-tilt test following \eqref{eq:cc-entrance}.
+The returning radii have comparable scaled sizes tending to
+infinity with mismatch tending to zero. The remaining angle
+lies strictly between zero and $\pi$ in absolute value, in
+contradiction with \eqref{eq:tail-test} on a failed sequence.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fr-haar}]
+Take $T=1/\varepsilon$ and first fix $A=\varepsilon H$.
+Since $\sinh x/x=1+x^2/6+O(x^4)$, the matrix $G$ in
+\eqref{eq:fr-coords} tends to $G_b$. The change $H\mapsto G_b$
+is an invertible linear map on the skew matrices. Thus $G_b$
+is nonsingular for almost every $H$ in even dimension.
+The entry limit at $\rho=1$ gives the cotangent solutions with
+generator $-k_0G_b/(1+k_0)$. In particular their expansion at
+zero verifies \eqref{eq:return-germ} with no leading group.
+Theorem~\ref{thm:return-clock} therefore gives the stated
+first hitting time limit pointwise for such $H$, as well as
+eventual success. The Haar density in the rescaled chart
+converges uniformly to the uniform density, by smoothness
+and positivity at zero. Integration against bounded continuous
+test functions proves \eqref{eq:fr-haar}; a failed trajectory
+may be assigned infinite fitting time. For bounded scaled log
+ratios take a converging subsequence from every subsequence.
+\end{proof}

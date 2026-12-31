@@ -1,0 +1,185 @@
+\section{Two limits on \texorpdfstring{$L^2$}{L2}}\label{sec:continuum}
+
+A square-integrable kernel defines a compact Hilbert--Schmidt operator.
+A bounded multiplier also acts on $L^2$ but in general is not compact.
+The difference matters because the identity predictor has infinite
+Hilbert--Schmidt norm. We specify the approximation and the quantity
+that converges in each model. Both use the scalar formula
+\eqref{eq:normal-scalar}. A complex scalar can always be represented
+by its real two-by-two matrix of multiplication.
+
+\subsection{Square-integrable kernels and the identity background}
+
+Let $\mathcal H$ be an infinite-dimensional separable $L^2$ space.
+For a normal integral operator $T$ with square-integrable kernel, write
+$T=\diag(z_j)$ in an orthonormal eigenbasis, including its kernel.
+Then $\sum_j|z_j|^2<\infty$. Training on increasing finite spectral
+truncations from identity gives the same scalar paths on their common
+modes. Write $P_t=\diag(p(t,z_j))$ for their limit
+and $a(t)=p(t,0)=(1+2t)^{-1/2}$.
+
+\begin{proposition}[Compact normal targets]\label{prop:kernel}
+At finite $t$, $P_t-a(t)I$ is Hilbert--Schmidt, whereas $P_t-T$ is
+not. If $T_-$ is the restriction of $T$ to its strictly negative
+real eigenvalues, extended by zero, then
+\[
+ P_t-a(t)I\longrightarrow T-T_-
+ \quad\text{in Hilbert--Schmidt norm},\qquad
+ P_t\longrightarrow T-T_-\quad\text{in operator norm}.
+\]
+The estimates hold uniformly over all finite spectral truncations.
+\end{proposition}
+\begin{proof}
+For $z\notin(-\infty,0]$, the segment from $1$ to $z$ avoids zero,
+so $r(t,z)\to0$ in \eqref{eq:normal-scalar}. For real $z\le0$
+the solution decreases to zero without crossing it. For domination
+put $b=|p(t,z)|$. At finite time $b>0$, and
+\[
+ b^2(-|z|-b)\le\dot b\le b^2(|z|-b).
+\]
+The functions $(a-|z|)_+$ and $a+|z|$ are respectively a subsolution
+and a supersolution since $\dot a=-a^3$. Thus $|b-a|\le|z|$.
+Since $p=r+(1-r)z$ with $0\le r\le1$, we have
+$|p-r|\le |z|$ and $|b-r|\le|z|$, whence $|p-a|\le3|z|$.
+Dominated convergence of the squared errors proves the first limit;
+discarding terms only improves the bound. The second follows since
+$a(t)\to0$. A nonzero multiple of the identity is never
+Hilbert--Schmidt in this space.
+\end{proof}
+
+This is a limit of finite training problems. For a genuine finite
+Hilbert--Schmidt residual loss one can instead take $T=I+K$ with
+$K$ normal Hilbert--Schmidt. Then $|p(t,z)-z|\le|1-z|$ is square
+summable, so the same classification holds directly in residual norm.
+If $T$ is invertible and has no negative real eigenvalues, the only
+possible spectral accumulation point is $1$, giving a uniform segment
+gap and exponential convergence.
+
+\paragraph{A random compact example.}
+In a fixed real orthonormal basis grouped in pairs take independent
+blocks representing $z_j=w_j(g_j+i h_j)$, where $w_j>0$,
+$\sum_j w_j^2<\infty$, and $g_j,h_j$ are independent standard
+Gaussians. The sum of squared moduli is finite almost surely by its
+expectation. Almost surely no block has a real eigenvalue, so all
+paired truncations have positive determinant and converge, and
+Proposition~\ref{prop:kernel} gives recovery in operator norm.
+This law is supported on a commuting family. It has no density on
+the space of all real matrices at finite truncation.
+
+\subsection{Normalized loss and a continuous spectrum}
+
+Let $(\Omega,\mu)$ be a probability space and let $T$ multiply by a
+bounded function $z:\Omega\to\mathbb C$. Train multiplication operators
+with depth profiles $A(s,\omega)$, using the real $L^2(\dd s\,\dd\mu)$
+metric and loss $\tfrac12\int |P-z|^2\,\dd\mu$. The predictor multiplies
+by $P(\omega)=\exp(\int_0^1 A(s,\omega)\,\dd s)$. For bounded profiles,
+differentiation against bounded variations gives the gradient density
+$\overline P(P-z)$, independent of depth. Starting from zero the
+solution therefore remains constant in depth, and
+\[
+ \partial_t A=\overline P(z-P),\qquad
+ \partial_t P=|P|^2(z-P),\qquad P_0=1.
+\]
+These equations are well posed on bounded profiles at every finite
+time by \eqref{eq:normal-scalar}; no differentiability of the exponential
+on the whole of $L^2$ is needed. The same equations follow by training
+finite normal matrices with the full matrix gradient and normalizing
+both the loss and the metric by dimension.
+
+\begin{theorem}[Exact limiting loss]\label{thm:multiplier}
+Writing $\Delta(t)=\tfrac12\int|p(t,z)-z|^2\,\dd\mu$, one has
+\[
+ \lim_{t\to\infty}\Delta(t)
+ =\tfrac12\int_{\{z\in(-\infty,0)\}} |z|^2\,\dd\mu .
+\]
+In particular any bounded spectral law giving zero mass to the
+negative real axis is learned in mean square and in the strong
+operator topology. For the uniform law $z=\e^{i\theta}$,
+$-\pi\le\theta\le\pi$, the convergence is not in operator norm and
+\begin{equation}\label{eq:circle-rate}
+ \lim_{t\to\infty}t\Delta(t)=1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first assertions follow from pointwise convergence, the uniform
+bound $|p-z|\le|1-z|$, and dominated convergence, also after
+multiplication by any fixed $L^2$ vector. On the circle the error
+at $\theta=\pi$ is at least one, and for each finite time the
+error is continuous in the angle. Hence its essential supremum is
+at least one.
+
+To find the rate let $\delta=\pi-|\theta|$ and
+$h=\sin(\delta/2)$. At segment coordinate $r$ the squared speed
+factor is $|p|^2=h^2+(1-h^2)(2r-1)^2$. For $0<\delta\le\pi$,
+the time to reach $r=v\in(0,1)$ is
+\[
+ \tau_\delta(v)=
+ \int_v^1\frac{\dd r}{r[h^2+(1-h^2)(2r-1)^2]} .
+\]
+For $v>1/2$ this stays bounded as $\delta\downarrow0$.
+For $0<v<1/2$, the substitution $x=(2r-1)/h$ gives
+$h\tau_\delta(v)\to\int_\R(1+x^2)^{-1}\dd x=\pi$:
+the extra factor $1/(1+hx)$ is bounded by $1/(2v)$ on the
+integration interval. Thus for fixed $x>0$ and $\delta=x/t$,
+\[
+ r(t,\e^{i(\pi-x/t)})\longrightarrow
+ \begin{cases}
+  1/2,&0<x<2\pi,\\
+  0,&x>2\pi .
+ \end{cases}
+\]
+Indeed a level below $1/2$ has hitting time asymptotic to
+$2\pi t/x$. To pass to the integral, $\tau_\delta(1/4)\le C/\delta$
+uniformly by the same calculation and continuity away from zero.
+For $2C<x\le\pi t$ this level is reached by $t/2$; thereafter
+$|p|^2\ge1/4$, so $r(t,z)\le\e^{-t/8}\le\e^{-x/(8\pi)}$.
+Extending the integrand by zero beyond $\pi t$, dominated convergence
+now yields
+\[
+ t\Delta(t)=\frac{1}{2\pi}\int_0^{\pi t}
+   |1-\e^{i(\pi-x/t)}|^2 r(t,\e^{i(\pi-x/t)})^2\,\dd x
+ \longrightarrow \frac{1}{2\pi}\int_0^{2\pi}1\,\dd x=1 .
+\]
+\end{proof}
+
+\subsection{A random matrix limit and its scope}
+
+The uniform circle law describes a concrete random-target experiment
+in every dimension. The following order of limits is important.
+
+\begin{corollary}[Haar orthogonal targets]\label{cor:haar-limit}
+Let $T_d$ be Haar on $\SO(d)$, with any coupling across dimensions,
+and $\Delta_d(t)=\|P_t-T_d\|_F^2/(2d)$. Almost surely
+\[
+ \lim_{t\to\infty}t\lim_{d\to\infty}\Delta_d(t)=1,\qquad
+ \lim_{d\to\infty}\lim_{t\to\infty}t\Delta_d(t)=0 .
+\]
+\end{corollary}
+\begin{proof}
+For completeness, for fixed $k\ge1$ and $d>2k$,
+$\mathbb E|\tr T_d^k|^2\le C_k$. Expand the two cyclic products
+of entries. Invariance under changing two row signs forces every
+row index to occur an even number of times, since at least one index
+is unused. At most $k$ distinct indices occur, giving $O_k(d^k)$
+terms. Each is $O_k(d^{-k})$ by H\"older and the sphere moment
+$\mathbb E|T_{11}|^{2k}=(2k-1)!!/[d(d+2)\cdots(d+2k-2)]$,
+obtained by normalizing a Gaussian vector. Hence the normalized
+traces tend to zero almost surely by summability, simultaneously
+for all $k$. Trigonometric approximation gives weak convergence of
+the empirical spectral measures to uniform measure on the circle.
+At each finite time the integrand is continuous, proving the first
+limit by Theorem~\ref{thm:multiplier}. Almost surely no $T_d$ has
+eigenvalue $-1$: $\det(I+T_d)$ is nontrivial analytic on the connected
+group. Each finite spectrum therefore has a positive segment gap
+and exponential convergence, proving the second limit.
+\end{proof}
+
+\paragraph{What a large-dimensional limit can miss.}
+With $T_d=\diag(-I_2,I_{d-2})$, every dimension fails but
+$\lim_{t\to\infty}\Delta_d(t)=1/d$. Even the same limiting circle
+law can be obtained by adjoining this negative block to Haar targets.
+The normalized loss then has exactly the same fixed-time limit as
+above. Consequently convergence of a limiting spectral distribution
+cannot alone settle Conjecture~\ref{conj}. The missing estimate has
+to detect a single collapsing plane. In contrast,
+Theorem~\ref{thm:normal} controls every mode but requires a fixed gap.

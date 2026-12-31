@@ -1,0 +1,590 @@
+\section{Opening a reversal without changing the polar factor}
+\label{sec:quadratic-opening}
+
+Fix a rotation $U$ with $W=\ker(I+U)$ of dimension $m>0$.
+Consider perturbations of the form
+\begin{equation}\label{eq:opening-family}
+             T_\epsilon=U(aI+\epsilon B),\qquad B=B^*,\quad a>0.
+\end{equation}
+The polar factor stays exactly $U$. The first-order test in
+Theorem~\ref{thm:turn-tangent} is zero on all of $W$. Nevertheless
+the other rotation planes can open the missing angles at order
+$\epsilon^2$. We describe the resulting skew matrix, including its
+rank, and show that its nonsingularity suffices for exact learning.
+
+\begin{theorem}[Randomizing only the positive factor]\label{thm:opening-law}
+Fix $a>0$, an even $m\ge2$ and $U^*=(-I)_W\oplus Q_+$.
+Write $Q_+$ as $n$ nontrivial planar rotations of angles
+$0<\theta_j<\pi$ and an identity block of arbitrary size.
+Then for almost every symmetric $B$, for all sufficiently small
+$\epsilon>0$,
+\[
+       q(T_\epsilon)\le (m-2n)_+
+        =\big(\dim\ker(I+U)-\operatorname{rank}(\skw U)\big)_+ .
+\]
+In particular, if $2n\ge m$, the target is learned and the
+time to reach any fixed Frobenius error $0<e<a/4$ is of order
+$\epsilon^{-2}$, with constants allowed to depend on the draw.
+It suffices that the joint law of the blocks from the nontrivial
+planes to $W$ have a density; the other blocks may be fixed.
+\end{theorem}
+
+For example, one can reverse half the axes in dimension $4k$ and
+rotate the other half through the same prescribed angle in $(0,\pi)$
+in $k$ planes. Almost every symmetric direction then restores
+learning. In contrast, if $Q_+=I$, the initial predictor in target
+coordinates is symmetric and remains so: all $m$ directions are
+lost by inertia and the limiting sign rule. The theorem concerns
+almost every \emph{direction} with a direction-dependent threshold,
+not nullity at a fixed positive noise level.
+
+\begin{corollary}[Prescribed singular values, random axes]
+\label{cor:opening-spectrum}
+Suppose $2n\ge m$. Fix a real diagonal matrix $S$ and let $l$
+be the largest multiplicity of an eigenvalue of $S$. Draw $V$
+once from Haar measure on $\SO(d)$ and set $B=V S V^*$.
+Almost surely, for all sufficiently small $\epsilon>0$,
+\[
+ q\big(U(aI+\epsilon V S V^*)\big)
+          =2\left\lceil\frac{(m+l-d)_+}{2}\right\rceil .
+\]
+Thus exact learning occurs eventually if and only if $l\le d-m$.
+Equivalently one can keep the singular axes fixed and conjugate
+the prescribed rotation by a Haar matrix.
+\end{corollary}
+
+In particular a simple spectrum suffices, whatever the spacings.
+If $l>d-m$, dimension alone forces overlap with the reversed space.
+The conclusion says that generically this overlap and the parity of
+the loss account for \emph{all} missing directions.
+
+\subsection{Measuring a second-order displacement}
+
+Work in the polar frame with initial predictor $Q_0=U^*$ and
+positive target $D$. At $D=aI$ the polar matrix stays $-I$ on
+$W$ and has no eigenvalue $-1$ on $W^\perp$ at any finite time.
+Recall $\alpha_a(t)=\exp(a\int_0^t p(s)\,\dd s)\asymp1+t$, where
+$p'=-p^2(a+p)$, $p(0)=1$. This is the angular amplification at
+the scalar reversal, by \eqref{eq:radial-characteristics}.
+
+At each fixed $t$, follow the cluster of $m$ polar eigenvalues near
+$-1$ by orthogonally projecting $W$ onto its spectral space and
+orthonormalizing by the positive inverse square root of the Gram
+matrix. Call the resulting isometry $V_t$. In this frame use
+\[
+ Z_t=\log(-V_t^* Q_t V_t),\qquad
+ C_t(B)=\alpha_a(t)^{-1}[\epsilon^2]Z_t
+      \quad\text{for \eqref{eq:opening-family}} .
+\]
+The logarithm is the branch at the identity; $[\epsilon^2]$
+extracts the Taylor coefficient, including the factor $1/2$.
+These operations are real analytic in the data near the base
+point at each fixed time. We never assume separation of this
+cluster uniformly in time for a perturbed target.
+
+\begin{lemma}[Finite-time expansion]\label{lem:opening-finite}
+Allow the initial block on $W$ to be $-\exp\Gamma$ with
+$\Gamma^*=-\Gamma$. At $\Gamma=0$, $[\epsilon]Z_t=0$. In particular
+if $\Gamma=\epsilon^2 J+o(\epsilon^2)$, then
+\begin{equation}\label{eq:opening-expansion}
+ Z_t=\epsilon^2\alpha_a(t)(J+C_t(B))+o_t(\epsilon^2).
+\end{equation}
+The coefficient $C_t(B)$ is quadratic in the mixed block
+$B_{W,W^\perp}$ alone.
+\end{lemma}
+\begin{proof}
+For block diagonal $B$, the reversed block stays symmetric
+negative definite at every finite time, giving $Z_t=0$ at
+$\Gamma=0$. Changing the sign of the mixed block by conjugation
+leaves $Z_t$ unchanged. These observations eliminate the linear
+term and all quadratic terms except those in the mixed block.
+The derivative in $\Gamma$ is $\alpha_a(t)$ times the identity
+by the planar scalar equation, applied in the rotation planes of
+$\Gamma$.
+\end{proof}
+
+\paragraph{Why taking the time limit is legitimate.}
+We record precisely the restart property needed from
+Section~\ref{sec:radial-transport}. Suppose $\omega=O(\epsilon)$,
+$M\to a$, and at time $u$ start either angular test with width
+$\rho(u)=r\alpha_M(u)$, $r=b\epsilon^2$, $b>0$ fixed. Write
+\[
+                   H_0(u)=\ell(u)^3/(1+u)^{1/4}.
+\]
+For $u$ fixed and $\epsilon$ sufficiently small, the slow clock
+$\dot\rho/\rho=(M-\omega)p$ reaches width one at time $v\asymp1/r$,
+and
+\begin{equation}\label{eq:opening-restart}
+ \frac{M-\omega}{M}\frac{q(T)}d
+ \le F_1(Q_v)\le F_{\rho(u)}(Q_u)+C_b H_0(u).
+\end{equation}
+Indeed the first inequality is monotone alignment with each lost
+direction worth at least $M-\omega$. The second follows from
+\eqref{eq:radial-both}--\eqref{eq:radial-tail-cost}, since
+$\rho(t)\asymp r(1+t)$ and $\omega^2/r$ is bounded for fixed $b$.
+The same upper bound on the increase holds for $\mathcal G$ up
+to any fixed width $K$, including a subsequent interval of length
+$A_0/r$ with the clock stopped, as in \eqref{eq:radial-fast}.
+For the faster clock of \eqref{eq:radial-slow}, at any time $v$
+up to reaching the small width $\rho_0$,
+\begin{equation}\label{eq:opening-restart-lower}
+       \mathcal G_{\rho(v)}(Q_v)\ge
+       \mathcal G_{\rho(u)}(Q_u)-C_b H_0(u).
+\end{equation}
+The negative part in that proof is bounded by
+$C\Psi/\sqrt\rho+\mathcal E$, exactly the integrand in
+\eqref{eq:radial-tail-cost}. The constants are independent of $u$.
+In particular these are bounds along the original trajectory;
+one does not reset its radii to one at time $u$.
+
+\begin{proposition}[Quadratic angular correction]\label{prop:opening-shift}
+The limit $C_\infty(B)=\lim_{t\to\infty} C_t(B)$ exists. At fixed
+dimension and bounded $\|B\|$, the error is at most $C H_0(t)$,
+uniformly for $a$ in compact positive intervals and over complementary
+rotations without eigenvalue $-1$. Under \eqref{eq:opening-expansion},
+\[
+             \limsup_{\epsilon\downarrow0}q(T_\epsilon)
+                \le\dim\ker(J+C_\infty(B)).
+\]
+If $J+C_\infty(B)$ is invertible, the fitting time is
+$\Theta(\epsilon^{-2})$. If it is singular, then
+$\epsilon^2\mathcal T(e)\to\infty$, with infinite times allowed.
+\end{proposition}
+\begin{proof}
+\emph{Cauchy estimate.} Fix any finite $v>u$ and prescribe
+$\Gamma=-\epsilon^2 C_u(B)$. At time $u$ all $m$ angles are in
+the plateau of $g_{\rho(u)}$ for sufficiently small $\epsilon$,
+by \eqref{eq:opening-expansion}. On this fixed interval
+\eqref{eq:opening-restart-lower} has error at most $C H_0(u)/b$
+with $C$ independent of $b,u,v$. Indeed the proof of
+\eqref{eq:radial-tail-cost} uses only $\omega^2 v\le1$ for
+the energy estimates here, and
+$\rho(t)/(r\alpha_a(t))\to1$ uniformly on the fixed interval.
+Take $b=2Cd H_0(u)$, enlarging $C$ if needed. Then more than
+$m-1$ units of unnormalized test mass remain at $v$. The
+complementary angles are outside the support by fixed-time
+continuity. Hence all $m$ cluster angles satisfy
+$|\cot(\theta/2)|\le\rho(v)$. Divide their offsets by
+$\epsilon^2\alpha_a(v)$ and pass to the limit to obtain
+$\|C_v(B)-C_u(B)\|\le 2b$. This proves the claimed convergence.
+
+\emph{Counting.} For fixed $u,b$ the initial test on the right
+of \eqref{eq:opening-restart} satisfies
+\[
+ \lim_{\epsilon\downarrow0}dF_{\rho(u)}(Q_u)
+    =\sum_{j=1}^m\frac{4b^2}{4b^2+s_j(J+C_u(B))^2},
+\]
+where $s_j$ denote singular values. This uses
+$f_\rho=\rho^2/(\rho^2+\cot^2(\theta/2))$.
+Take $u\to\infty$ first and then $b\downarrow0$.
+
+\emph{Time.} For an invertible corrected matrix choose $b$ small
+enough that at all large fixed $u$ the cluster lies outside the
+support of $g_{\rho(u)}$ for small $\epsilon$. Choose such a $u$
+with $dC_b H_0(u)<1/2$. The upper cutoff argument in
+Proposition~\ref{prop:radial-time} now gives the upper time bound:
+the least radius at width $K$ is still bounded below by $c_K r$.
+Conversely, for $b$ large all cluster angles start on the plateau
+at $u$. By \eqref{eq:opening-restart-lower} at least one remains in
+the final support, forcing $\mathcal T(e)\ge c/(b\epsilon^2)$.
+The constant $c$ is independent of fixed $b$: the integrated
+clock correction from $\sqrt\rho$ is bounded absolutely and
+$\omega\log(1/r)\to0$. In the singular case the plateau contains
+at least one angle for \emph{every} fixed $b>0$ after taking $u$
+large enough. Let $b\downarrow0$ in this lower bound.
+\end{proof}
+
+\subsection{Which planes contribute?}
+
+Let $J_2$ be the quarter-turn with $(J_2)_{12}=-1$ and use
+oriented bases in which the nontrivial blocks of $Q_+$ are
+$\exp(\theta_j J_2)$. Write $L_j$ for the $m\times2$ block of
+$B$ from plane $j$ to $W$.
+
+\begin{lemma}[A scalar transfer coefficient]\label{lem:opening-coefficient}
+There is a continuous odd function $c_a$ on $(-\pi,\pi)$,
+strictly positive on $(0,\pi)$, such that
+\begin{equation}\label{eq:opening-form}
+               C_\infty(B)=\sum_{j=1}^n
+                      c_a(\theta_j)L_j J_2 L_j^* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first identify the possible quadratic forms by symmetry.
+The sign of their coefficient is determined by a single scalar
+differential inequality.
+
+\paragraph{Reduction to four axes.}
+First work at fixed time. Reflection of both axes of any plane
+leaves the base point unchanged, so there are no cross terms
+between planes. Reflections on $W$ show that an off-diagonal entry
+of $C_t$ uses one row of $L_j$ from each of its two indices.
+Exchanging the indices makes the bilinear form alternating.
+It is a multiple of $J_2$, with the same coefficient for all
+pairs by permutation equivariance. A single fixed axis contributes
+zero. By setting all other entries to zero and using block
+separation, this coefficient is determined in dimension four by
+\[
+ Q_0=\diag(\exp(\theta J_2),-I_2),\qquad
+ D_\epsilon=\begin{pmatrix}aI_2&\epsilon I_2\\
+                        \epsilon I_2&aI_2\end{pmatrix}.
+\]
+Write $C_t=c_{a,t}(\theta)J_2$ there. Reflecting the second axis
+in both blocks shows oddness. Proposition~\ref{prop:opening-shift}
+gives uniform convergence at rate $O(H_0(t))$, hence continuity.
+
+\paragraph{A symmetric complex matrix of size two.}
+Identify each real plane with $\mathbb C$. The predictor now has
+size two over $\mathbb C$, starts at $\diag(\e^{\mathrm i\theta},-1)$,
+and has real target with diagonal $a$ and off-diagonal $\epsilon$.
+It stays complex symmetric, since the flow commutes with transpose
+(exchange the two powers in $\K_X$). Its polar factor is symmetric
+unitary: transposing a polar decomposition transposes its polar
+factor. The real and imaginary parts are commuting real symmetric
+matrices. Thus at each fixed time, for small $\epsilon$, write
+\[
+ Q=O E^2 O^\top,\qquad
+ E=\diag(\e^{\mathrm i\vartheta/2},\e^{\mathrm i\varphi/2}),
+ \qquad O^\top\dot O=\xi J_2 ,
+\]
+with $O$ real orthogonal starting at the identity and the phases
+starting at $\theta,\pi$. These coordinates are smooth on every
+fixed finite interval for small enough $\epsilon$ because the
+unperturbed phases are distinct. The matrix
+$H_r=E O^\top H O E^*$ is real symmetric: it is Hermitian and
+also equals $E^* O^\top X O E^*$. Put
+$A_r=\log H_r$ and $D_r=E^* O^\top D_\epsilon O E^*=C-\mathrm i F$
+with $C,F$ real symmetric. Conjugating the polar and log-radius
+equations gives
+\begin{equation}
+ \begin{pmatrix}
+ \dot\vartheta & -2\xi\sin((\varphi-\vartheta)/2)\\
+ -2\xi\sin((\varphi-\vartheta)/2)&\dot\varphi
+ \end{pmatrix}
+ =-\Lambda_{H_r}F,\label{eq:opening-polar}
+\end{equation}
+\begin{equation}
+ \dot A_r=\tfrac12(H_r C+C H_r)-H_r^2
+       -\xi\cos((\varphi-\vartheta)/2)[J_2,A_r].
+ \label{eq:opening-log}
+\end{equation}
+Indeed conjugating $Q^*\dot Q$ by $EO^\top$ gives diagonal entries
+$\mathrm i\dot\vartheta,\mathrm i\dot\varphi$ and off-diagonal
+entry $-2\mathrm i\xi\sin((\varphi-\vartheta)/2)$; the right hand
+side is $-\mathrm i\Lambda_{H_r}F$. For \eqref{eq:opening-log}
+take real parts after differentiating in this moving basis.
+
+\paragraph{First-order mixing.}
+At order zero let $H_r=\diag(x,p)$, $\varphi=\pi$, and write
+$\vartheta$ also for the unperturbed active angle. Thus
+\[
+ \dot x=x^2(a\cos\vartheta-x),\qquad
+ \dot\vartheta=-ax\sin\vartheta,\qquad
+ \dot p=-p^2(a+p).
+\]
+For $0<\theta<\pi$ we have $0<\vartheta<\pi$ and $x>p$ at positive
+times by comparison. Put $s=\sin(\vartheta/2)$,
+$c=\cos(\vartheta/2)$, $L=\Lmean(x,p)$ and $z=[\epsilon](A_r)_{12}$.
+The first variation of $H_r$ is off-diagonal with entry $Lz$ by
+differentiating the exponential. Both phases are even in $\epsilon$
+by the block sign symmetry. The first mixed entries of $C,F$ are
+$-s,c$, respectively, since $O^\top(aI)O=aI$.
+The mixed polar equation therefore gives
+\[
+       [\epsilon]\xi=L/2+a s Lz\,\frac{x-L}{x-p}.
+\]
+Here the derivative of the mean acting on $F_{11}=2asc$ uses
+$\int_0^1 x^\lambda(x^{1-\lambda}-p^{1-\lambda})/(x-p)
+\,\dd\lambda=(x-L)/(x-p)$. Substituting in
+\eqref{eq:opening-log} gives
+\begin{align*}
+ \dot z&=-\tfrac12(x+p)s-(a s^2+x+p)Lz
+              -s\log(x/p)[\epsilon]\xi\\
+       &=-xs-\big(a x s^2+(x+p)L\big)z ,
+\end{align*}
+using $L\log(x/p)=x-p$. In particular $w=-a s z$ satisfies
+\[
+       \dot w=ax s^2-\big(ax+(x+p)L\big)w,\qquad w(0)=0.
+\]
+The two boundary signs give $0<w<1$ at every positive time.
+
+\paragraph{The sign of the induced angle.}
+Write $b=[\epsilon^2](\varphi-\pi)$, so
+$c_{a,t}(\theta)=b(t)/\alpha_a(t)$. Define
+\[
+       C_1=\frac{L-p}{x-p},\qquad
+       C_2=\frac{x+p-2L}{(x-p)^2}.
+\]
+In the $22$ entry of $\Lambda_{H_r}F$, the diagonal input
+$F_{22}$ contributes $-apb$ at order two. The two mixed inputs
+give $2cLz C_1$, and $F_{11}$ gives $2asc(Lz)^2 C_2$.
+Indeed the first mixed derivative of $H_r^\lambda$ is
+$Lz(x^\lambda-p^\lambda)/(x-p)$. Integrating its product with
+$p^{1-\lambda}$ or with the complementary divided difference
+gives the two coefficients above. They extend continuously at
+$x=p$. Thus
+\begin{equation}\label{eq:opening-sign}
+       \frac{\dd}{\dd t}\frac{b}{\alpha_a}
+       =\frac{2cL(-z)}{\alpha_a}\big(C_1-w L C_2\big)>0 .
+\end{equation}
+To check the last sign, $C_2\ge0$ and
+\[
+ (x-p)^2(C_1-L C_2)=2L(L-p)-p(x-p)>0
+\]
+by $L\ge\sqrt{xp}$ and $x>p$. The coefficient starts at zero
+and has a finite limit by Proposition~\ref{prop:opening-shift}.
+This proves strict positivity without any exclusion of angles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:opening-law}]
+The rank of \eqref{eq:opening-form} is at most $\min(m,2n)$.
+By Lemma~\ref{lem:opening-coefficient} this bound is attained
+by sending $\min(m/2,n)$ planes to disjoint coordinate pairs in
+$W$ and setting the remaining mixed blocks to zero. If $n=0$
+the bound is immediate. Otherwise a maximal minor is a nonzero
+polynomial in the mixed entries, and the bound is attained almost
+surely. Apply Proposition~\ref{prop:opening-shift} with $J=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:opening-spectrum}]
+Any $l$-dimensional eigenspace of $B$ meets $W$ in dimension at
+least $(m+l-d)_+$. Each common axis is a negative scalar block
+with positive scalar target in the polar frame, so it is lost.
+Since $q$ is even this gives the lower bound for every $V$.
+
+For the upper bound put $k=2\lfloor\min(m,d-l)/2\rfloor$.
+For $k=0$ use Proposition~\ref{prop:opening-shift} directly.
+Otherwise $2k\le d$. In the sorted list of eigenvalues of $S$,
+pair index $i$ with $d-k+i$ for $1\le i\le k$. The two values
+in each pair differ since $d-k\ge l$. Place the first member on
+an axis of $W$ and the second on an axis in one of $k/2$ distinct
+nontrivial rotation planes, using both axes of each such plane.
+Mix each pair by an angle $\pi/4$. The resulting mixed block
+has $k$ nonzero matched entries and no others. By
+\eqref{eq:opening-form} and strict positivity, the correction has
+rank $k$. The axes can be chosen oriented since a column sign of
+$V$ has no effect on $B$. A $k$-minor is consequently a nontrivial
+analytic function on the connected group $\SO(d)$, so it is
+nonzero almost surely. Proposition~\ref{prop:opening-shift}
+gives $q\le m-k$, exactly the lower bound.
+\end{proof}
+
+\subsection{Angles approaching reversal at different speeds}
+
+The correction can also be used without prescribing the relative
+sizes of the initial angles. All statements below are at fixed
+dimension. For a sequence approaching $aU$, choose orthogonal
+coordinates converging to the reference ones in which
+\begin{equation}\label{eq:opening-moving}
+ Q_{0,\epsilon}=(-\exp\Gamma_\epsilon)\oplus Q_{+,\epsilon},
+ \qquad D_\epsilon=a_\epsilon I+\epsilon B_\epsilon ,
+\end{equation}
+where $\Gamma_\epsilon\to0$ is skew, $Q_{+,\epsilon}\to Q_+$
+has limit without eigenvalue $-1$, $a_\epsilon\to a>0$ and
+$B_\epsilon\to B$ is symmetric. Such coordinates on the initial
+cluster are obtained by the same spectral projection as before.
+No angular gap is required inside it.
+
+\begin{theorem}[Necessary quadratic cancellation]\label{thm:opening-mixed}
+On any sequence \eqref{eq:opening-moving} losing at least $q>0$
+directions, $q\le m$ and, with singular values in increasing order,
+\begin{equation}\label{eq:opening-mixed}
+            s_q\big(\Gamma_\epsilon+\epsilon^2 C_\infty(B)\big)
+                        =o(\epsilon^2).
+\end{equation}
+In particular, at total reversal the uncorrected offset must be
+$o(\epsilon^2)$ even if other pairs turn much earlier. If
+$\Gamma_\epsilon=\epsilon K+\epsilon^2 J+o(\epsilon^2)$, then
+the number lost is eventually at most the nullity of the
+compression of $J+C_\infty(B)$ to $\ker K$.
+\end{theorem}
+\begin{proof}
+Pass to subsequences and converging orthogonal bases putting
+$\Gamma_\epsilon$ in planar blocks with frequencies $\gamma_i$.
+Split the cluster as $N\oplus L$: on $N$ the ratios
+$\gamma_i/\epsilon^2$ have finite limits, giving the limiting
+skew matrix $J_N$, and on $L$ their absolute values diverge.
+Matrices below are expressed in the corresponding limiting bases.
+We show that at any fixed $t$ the singular values of $Z_t$
+divided by $\epsilon^2\alpha_a(t)$ have finite part exactly the
+singular values of
+\[
+              J_N+C_t(B)_{NN}.
+\]
+All remaining ratios diverge.
+
+Expand $Z_t$ in the perturbation of $D$ about $a_\epsilon I$,
+holding the initial angles fixed. At order zero the scalar flow
+preserves the blocks and has multiplier
+$\alpha_{a_\epsilon}(t)+o(1)$ on each vanishing frequency.
+The coefficient of $\epsilon$ on blocks $i,j$ is
+$O_t(|\gamma_i|+|\gamma_j|)$. Indeed set both frequencies to zero:
+the first derivative compressed to these axes then vanishes.
+In the full cluster chart this follows by differentiating the
+polar equation at the scalar base: on the reversed axes $Q=-I$,
+$H=pI$, and the first forcing from symmetric $B_\epsilon$ is
+zero there. The derivative of $\Lambda_H$ acting on $\skw Q$
+also vanishes in this compression since the base is block
+diagonal and $\skw Q$ vanishes on those axes. Frame variations
+cancel there, and the logarithm has its ordinary scalar derivative.
+Smooth dependence at fixed time gives the stated bound. The
+coefficient of $\epsilon^2$ tends to $\alpha_a(t) C_t(B)$
+by continuity, and the remainder is uniformly $O_t(\epsilon^3)$.
+
+For the separation argument put $D_i'=\max(\epsilon^2,|\gamma_i|)$
+on each block. After dividing block $ij$ by $\sqrt{D_i'D_j'}$
+the first-order term tends to zero, since
+\[
+ \frac{\epsilon(|\gamma_i|+|\gamma_j|)}{\sqrt{D_i'D_j'}}
+       \le 2\sqrt{\max(D_i',D_j')}.
+\]
+Thus the $LL$ block in these weighted coordinates has bounded
+inverse, and the weighted mixed block tends to zero. In the
+original coordinates eliminating $L$ changes the $NN$ block by
+$o(\epsilon^2)$ and uses triangular factors $I+o(1)$: the mixed
+block times the inverse on $L$ costs at most
+$o(1)\epsilon/\min_{i\in L}\sqrt{D_i'}$. The least singular
+value on $L$ divided by $\epsilon^2$ diverges. The singular
+value min--max inequalities now prove the assertion, including
+the cases of empty blocks by omission.
+
+Apply \eqref{eq:opening-restart} at fixed $u$ as before. Only the
+finite ratios enter the limit of $d F_{\rho(u)}$, so
+$q\le\dim\ker(J_N+C_\infty(B)_{NN})$. The identical elimination
+for $\Gamma_\epsilon+\epsilon^2 C_\infty(B)$ gives
+\eqref{eq:opening-mixed}. For the stated two-term expansion one
+can instead eliminate $(\ker K)^\perp$ directly: its inverse costs
+$O(\epsilon^{-1})$ and the mixed blocks are $O(\epsilon^2)$.
+\end{proof}
+
+For example, conditional on any fixed singular first-order skew
+matrix $K$, an absolutely continuous second-order skew perturbation
+on $\ker K$ suffices for eventual success. This remains true if
+the radial perturbation is fixed. The kernel has even dimension,
+and translation by the fixed correction does not change the
+nullity-zero conclusion for a random skew matrix.
+
+\subsection{The limiting set of failures}
+
+There are two distinct questions about cancellation. A prescribed
+curve with zero corrected angle may still succeed because of
+higher-order terms. We can nevertheless determine exactly which
+quadratic coefficients arise as limits of failures, even keeping
+the entire positive factor fixed at each perturbation size.
+
+\begin{theorem}[Exact second-order failure set]\label{thm:opening-set}
+Fix $a,B,W,Q_+$ as in \eqref{eq:opening-family}. Let
+$\mathcal F_\epsilon$ consist of the skew matrices $J$ on $W$
+for which training fails with
+\[
+ Q_0=(-\exp(\epsilon^2 J))\oplus Q_+,\qquad
+ D=aI+\epsilon B .
+\]
+Then the limiting set in these coordinates is
+\begin{equation}\label{eq:opening-set}
+   \mathcal F_0=\{J:\det(J+C_\infty(B))=0\}.
+\end{equation}
+Precisely, every finite limit of $J_\epsilon\in\mathcal F_\epsilon$
+along a sequence $\epsilon\downarrow0$ belongs to $\mathcal F_0$.
+Conversely, for each $J\in\mathcal F_0$ and all sufficiently small
+$\epsilon$ there are $J_\epsilon\in\mathcal F_\epsilon$ with
+$J_\epsilon\to J$ and exactly two directions lost.
+\end{theorem}
+\begin{proof}
+The first inclusion follows from Theorem~\ref{thm:opening-mixed}.
+Put $C=C_\infty(B)$. Suppose first that $K=J+C$ has nullity two,
+and let $L$ be a quarter-turn generator on its kernel, zero on
+the complement. Fix $h>0$. We claim that for every sufficiently
+small $\epsilon$ the segment $J+xL$, $-h\le x\le h$, contains
+a failure.
+
+Complete the segment to a loop of targets, using the coordinates
+$T=Q_0^*D$. From each endpoint go to the scalar spectrum by
+decreasing $s$ from one to zero along
+\[
+ D(s)=aI+s\epsilon B,\qquad
+ Q_0(s)=\big(-\exp(\epsilon^2(K\pm hL-s^2 C))\big)\oplus Q_+ .
+\]
+Both paths consist entirely of successes for all sufficiently small
+$\epsilon$. Otherwise pass to a subsequence $s\to s_0$ and apply
+Theorem~\ref{thm:opening-mixed}: since $C_\infty(s_0 B)=s_0^2 C$,
+the limiting corrected matrix would be the invertible $K\pm hL$.
+At $s=0$ the two polar matrices have no eigenvalue $-1$. Join them
+through the identity by scaling their principal skew logarithms to
+zero. This part is learned by the scalar equation.
+
+The loop is noncontractible. Indeed remove the shift $C$ continuously
+on the segment and the side paths, multiplying it by the same
+factor from one to zero. This homotopy is in target space and
+need not preserve learning. Retract the positive factor to $aI$.
+The side paths are now constant. In the initial rotation the
+segment crosses a half-turn once on $\ker K$, with all other
+blocks fixed. The principal-logarithm return completes a full
+turn in this plane and retraces the other blocks. This loop is
+noncontractible in $\SO(d)$, as in Section~\ref{sec:switch}
+(in dimension two use winding number). Transposition does not
+change noncontractibility.
+
+If all targets on the loop were learned, the predictor paths
+from $I$ would contract it inside $\GL^+(d)$. Indeed convergence
+is uniform on a compact family of successes: at a finite time
+each error is below half the smallest target singular value,
+and a finite cover, loss monotonicity and the resulting uniform
+lower bound on predictor singular values give uniform exponential
+decay. This contradiction proves the claim. Any sequence of
+failures on the segment has $x\to0$, by the first inclusion and
+invertibility off the crossing. It eventually loses exactly two
+directions by Theorem~\ref{thm:opening-mixed} and parity.
+
+For a larger kernel approximate $K$ by skew matrices with
+two-dimensional kernel, putting small nonzero rotations on all
+but one of its null pairs. Apply the preceding result to each
+approximation and take decreasing thresholds in $\epsilon$.
+This yields the asserted choice for all sufficiently small
+$\epsilon$.
+\end{proof}
+
+\paragraph{One test without choosing a cluster.}
+There is a coordinate-free version of the necessary condition.
+Define $f_a(Q)$ by the skew spectral multiplier
+$\mathrm i c_a(\theta)$ at $\e^{\mathrm i\theta}$, taking value zero
+at both $1$ and $-1$. This multiplier is jointly continuous for
+$a>0$ and angles on the circle. Indeed at each fixed time the
+integral in \eqref{eq:opening-sign} tends to zero as
+$\theta\to\pi$: the active angle stays near $\pi$ on the finite
+interval, the divided differences stay bounded and $c=\cos
+(\vartheta/2)$ tends uniformly to zero. The same holds at
+$-\pi$ by oddness. The uniform error in
+Proposition~\ref{prop:opening-shift} passes continuity to the limit.
+
+\begin{corollary}[Corrected polar test]\label{cor:opening-polar}
+Write $T=UD$, $M=\|D\|$, $B_0=D-MI$, $\omega=\|B_0\|$. At fixed
+dimension, uniformly over rotations and $M$ in a compact positive
+interval, any failure losing at least $q$ directions satisfies
+\[
+ s_q\!\left(I+U^*\exp\big(B_0 f_M(U^*) B_0\big)\right)
+                          =o(\omega^2)\qquad(\omega\downarrow0).
+\]
+\end{corollary}
+\begin{proof}
+Pass to a convergent subsequence of $U^*,M,B_0/\omega$ with
+limits $Q_0,a,B$. The limit must have a reversed space since
+success is open. In the coordinates of \eqref{eq:opening-moving}
+with $\epsilon=\omega$, the compression of the exponent to $W$
+is $\omega^2 C_\infty(B)+o(\omega^2)$ by \eqref{eq:opening-form}.
+The complementary block of the tested matrix has bounded inverse
+and its mixed entries are $O(\omega^2)$. Elimination therefore
+changes the small block by $O(\omega^4)$ using factors tending to
+the identity. The resulting block equals
+$I-\exp(\Gamma_\epsilon+\epsilon^2 C_\infty(B))+o(\epsilon^2)$
+since $\Gamma_\epsilon=o(1)$. Now use \eqref{eq:opening-mixed}
+and $|1-\e^{\mathrm i x}|\le |x|$. The subsequence argument gives
+uniformity.
+\end{proof}
+
+The limiting set \eqref{eq:opening-set} is a translated algebraic
+hypersurface and has zero volume. In particular on any bounded
+set of $J$ the failure volume tends to zero by dominated convergence.
+Convergence of these sets does not exclude thin open components at
+a fixed positive spread. Ruling out such components is the remaining
+issue for the conjecture in this regime.

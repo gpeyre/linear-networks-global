@@ -1,0 +1,619 @@
+\section{A finite separation result in every dimension}
+\label{sec:finite-separation}
+
+The probability limits of Section~\ref{sec:dominant-axes} allow a
+small open set of failures to move with the spectrum. Here we
+exclude such open sets on a prescribed region of rotations at
+\emph{finite} gaps. We need to separate only the values above
+the bottom three. The new ingredient is to follow the response
+to rotations of these three axes through all the earlier stages.
+
+\subsection{The region and the conclusion}
+
+For $R\in\SO(d)$ start with $Y_d=R$ and successively set
+\begin{equation}\label{eq:finite-eliminations}
+ c_j=e_j^\top(\pol Y_j)e_j,\qquad
+ Y_{j-1}=\mathcal D_j(Y_j),\qquad j=d,\ldots,4 ,
+\end{equation}
+where $e_j$ is the last coordinate vector in $\R^j$ and
+$\mathcal D_j$ is the limiting block of
+Lemma~\ref{lem:dominant-pure}. Stop if $c_j=-1$. For $0<\kappa<1$
+let $\mathcal U_\kappa$ consist of rotations for which all these
+steps are defined and $c_j>-1+\kappa$ at every step. This open
+set depends only on the rotation. Its closure lies in the domain
+of all the maps in \eqref{eq:finite-eliminations}.
+
+\begin{theorem}[Almost-sure learning at finite gaps]
+\label{thm:finite-separation}
+Fix $d\ge4$, $0<a<b<\infty$ and $0<\kappa<1$. There is
+$\epsilon>0$ such that for Lebesgue-almost every ordered spectrum
+satisfying
+\begin{equation}\label{eq:finite-region}
+      a\le\beta_1\le\beta_3\le b,\qquad
+      \max_{4\le j\le d}\frac{\beta_{j-1}}{\beta_j}<\epsilon ,
+\end{equation}
+Haar-almost every $R$ in $\mathcal U_\kappa$ learns $D$.
+The complement of $\mathcal U_\kappa$ has Haar measure at most
+$C_d\kappa^{3/2}$.
+\end{theorem}
+
+In dimension four the sole condition on the rotation is
+$R_{44}>-1+\kappa$. For instance, for almost every sufficiently
+large fourth value and almost every triple in the prescribed
+range, failure has measure zero throughout $R_{44}>-1/2$.
+There is no gap requirement within the triple. The proof does
+not give a threshold in \eqref{eq:finite-region} uniform as
+$\kappa\downarrow0$. Thus one cannot take a countable union
+in $\kappa$ at a fixed spectrum to settle Conjecture~\ref{conj}.
+
+\paragraph{Measure and invariance of the region.}
+Under Haar measure, conditionally on the previous tests, the
+law of $Y_j$ is invariant under left and right rotations. This
+follows by induction from equivariance under the two subgroups
+fixing the last axis. Its polar factor is therefore Haar.
+A spherical cap gives
+$\Pr(c_j\le-1+\kappa)\le C_j\kappa^{(j-1)/2}$ conditionally
+on reaching this test, by integrating the density proportional
+to $(1-x^2)^{(j-3)/2}$. Summing gives the stated bound.
+Also, multiplying the first three rows of $R$ by any
+$O\in\SO(3)$ leaves all tests unchanged and replaces $Y_3$
+by $OY_3$.
+
+\paragraph{Proof idea.}
+After the large directions have been learned, failure can only
+lose a pair from the bottom three. At a boundary between two
+such failures the earlier exchange results force a sign symmetry
+to exponential accuracy, for the predictor and its first
+variations. The large directions themselves can carry exponentially
+decaying discrepancies. To isolate their effect we remove them
+one by one, keeping track of the first variations and of the
+small forcing left in the equation. In the last three dimensions
+the sole surviving radius is invariant under every candidate
+symmetry. The other coordinates move on the slower clock
+\[
+           u(t)=\int_0^t\frac{\dd v}{\log(\e+v)} .
+\]
+This allows us to integrate the symmetry defect backwards,
+even when the lost plane changes. At entry the resulting
+symmetry is incompatible with the three left rotation variations.
+
+\subsection{Removing a direction together with its first variations}
+
+We always differentiate at fixed physical times. Use three
+variations, generated initially by left multiplication on the
+first three rows by a basis of $\mathfrak{so}(3)$. Denote their
+tuple by $\partial$. Write
+$V_X(t)=1+\sup_{0\le v\le t}\|\partial X(v)\|$.
+When the current dimension is $j$, the equation and its
+variations have the form
+\begin{equation}\label{eq:finite-forcing}
+       \dot X=\K_X(A+E-X),\qquad A=\diag(B,r),
+\end{equation}
+and the equation obtained by differentiating it, with $A$
+fixed. In particular $E$ may depend on the initial rotation.
+Constants may depend on compact sets of limiting initial
+data, on the dimension and on the fixed exponent $k$ below.
+The estimates are along sequences; $r$ tends to infinity and
+$\|B\|=o(r)$. We allow a power of $\log r$ in the waiting
+time after each crossing. The larger exponents at earlier
+stages leave room for the growth of variations at the next
+stage, without a prescribed rate for $\|B\|/r\to0$.
+
+\begin{lemma}[Transfer of the first variations]
+\label{lem:finite-transfer}
+Let $X(0)\to Y\in\GL^+(j)$, $m(Y)>-1$ and
+$\partial X(0)\to Z$. Put $\ell=\log r$ and fix $k\ge4$.
+Suppose
+\begin{equation}\label{eq:finite-input}
+ \|E(t)\|+\frac{\|\partial E(t)\|}{V_X(t)}
+       \le \exp(-\ell^{k+1}-r u(t)).
+\end{equation}
+There are entry times $t_0=O(1/r)$ after which the frames
+of \eqref{eq:dominant-frame} separate the last direction.
+Its radius tends to $r$ and the frames to the identity.
+In time $t$ measured from entry the complementary block $M$
+satisfies
+\begin{align}
+  &\dot M=\K_M(B+F-M),\qquad
+       M(0)\to\mathcal D_j(Y),\quad
+       \partial M(0)\to\dd\mathcal D_j(Y)[Z],
+                                         \label{eq:finite-jet}\\
+  &\|F(t)\|+\frac{\|\partial F(t)\|}{V_M(t)}
+             \le\exp(-\ell^{k-2}-r u(t)).     \label{eq:finite-output}
+\end{align}
+The entry time is frozen for the variations, even though its
+choice uses the reference solution.
+\end{lemma}
+
+\begin{proof}
+\textit{Entry for the unforced equation.}
+First take $E=0$. Stop at the first crossing of $z=r/2$,
+then wait $\ell^k/r^2$ in physical time. We justify differentiating
+this construction before returning to fixed times.
+The crossing time is analytic locally in the start, with
+value and derivative $O(1/r)$. At the end of the wait, writing
+$y=z/r$ and $h$ for the two tilts as in
+\eqref{eq:dominant-log}, we have
+\begin{equation}\label{eq:finite-entry}
+   |h|+|y-1|\le C\exp(-c \ell^{k-1}),\qquad
+                  M\longrightarrow\mathcal D_j(Y)
+\end{equation}
+with the same estimates and convergence in $C^1$ in the
+start (the limiting map is evaluated at that start).
+
+Here are details of uniformity in this assertion. In time
+$v=rt$ choose a fixed large $q_0$ and enter at $q=\log z=q_0$
+on the final increasing branch of the limiting equation
+\eqref{eq:dominant-pure}. The crossing is transverse, so the
+entry state and fast time converge analytically on a small
+complex neighborhood of $Y$. Up to $q=\log(r/2)$ put
+$\rho=\|B\|/r$. The equations in the proof of
+Lemma~\ref{lem:dominant-pure} give
+\begin{align*}
+ \frac{\dd h}{\dd q}
+   &=-\frac{h}{2q(1-z/r)}
+       +O\left((q^{-1}+\rho+|h|^2)|h|/q\right),\\
+ \left|\frac{\dd M}{\dd q}\right|
+   &\le C\big(|h|^2/q+(\rho+1/r)\e^{-q}\big),\qquad
+ \left|\frac{\dd v}{\dd q}\right|\le C\e^{-q}.
+\end{align*}
+Indeed the mixed target columns divided by $r$ are
+$-h+O(\rho|h|+|h|^3)$ and
+$\dd q/\dd v=z(1-z/r+O(|h|^2))$.
+The same Hermitian norm estimate as in
+\eqref{eq:dominant-log} keeps $M$ in a fixed complex
+neighborhood of a compact invertible set and gives
+$|h(q)|\le |h(q_0)|(q_0/q)^{1/4}$. The integrable bounds
+and convergence on fixed $q$ intervals give convergence
+of $M$ and bounded crossing time in $v$, locally uniformly
+in the complex starts.
+
+During the wait write $\tau=r^2(t-t_{\rm cross})$.
+Uniformly near the real interval $1/2\le y\le1$,
+\begin{align*}
+ \partial_\tau y&=y^2(1-y+O(|h|^2)),\\
+ \partial_\tau h&=-\frac{y}{2\ell}h+
+                 O\left((\ell^{-1}+\rho+|h|^2)|h|/\ell\right),\\
+ |\partial_\tau M|&\le C(|h|^2/\ell+(1+\|B\|)/r^2).
+\end{align*}
+On a fixed initial interval $y$ follows the scalar solution
+from $1/2$ to a small neighborhood of one. There the real
+part of $y^2$ is bounded below, and the second equation gives
+$|h(\tau)|\le C|h(0)|\exp(-c\tau/\ell)$.
+Variation of constants for $1-y$ gives the same exponential
+bound with a constant numerator. These strict estimates keep
+$y$ in the indicated neighborhood, and $M$ moves by at most
+$C(|h(0)|^2+\ell^k(1+\|B\|)/r^2)=o(1)$.
+Cauchy estimates on a smaller neighborhood now give the
+derivative assertions, including the crossing time bound.
+Freezing the physical entry time subtracts the final velocity
+times the derivative of the crossing time. This costs
+$O((1+\|B\|)/r)=o(1)$ in $M$ and at most a polynomial in
+$r$ times the exponential in $h,y-1$.
+
+\paragraph{Comparing at this same time with the forced solution.}
+Use the preceding entry time for the unforced solution with
+the same initial data. To see the cost of the comparison write
+$X=Q\exp H$, $H$ symmetric. The polar and logarithm identities
+in Lemmas~\ref{lem:align} and~\ref{lem:qframes} give, with
+$G=Q^\top(A+E)$,
+\[
+ Q^\top\dot Q=\int_0^1\e^{(1-s)H}\skw(G)\e^{sH}\,\dd s,
+       \qquad \dot H=\sym(\e^H G)-\e^{2H}.
+\]
+In a unit tube about the unforced coordinates the field
+and its first two state derivatives are bounded by $Cr z$,
+where $z$ is the unforced top radius. Indeed the norms of
+$\e^{sH}$ and its first two derivatives are bounded by
+$C\exp(s\lambda_{\max}(H))$ for $0\le s\le2$, by the
+integral formula for the exponential. On the fixed initial
+fast interval the radii stay in a compact positive range;
+on the increasing branch $\int rz\,\dd t=O(\ell)$ by the
+$q$ equation; during the wait the cost is $O(\ell^k)$.
+Thus the total integrated bound is $O(\ell^k)$.
+
+Gronwall's inequality first bounds the state difference by
+$\exp(-\ell^{k+1}+O(\ell^k))$, closing the tube. For the variation,
+$V_X$ is at most $Cr$ times one plus the running maximum of
+the coordinate variations. The extra linear forcing from
+$\partial E$ is therefore absorbed into the same integrated
+bound, giving variations bounded by $\exp(O(\ell^k))$.
+Subtracting the two variational equations and using the second
+derivative bound gives a difference at most
+$\exp(-\ell^{k+1}+O(\ell^k))$. At entry the top gap is of order $r$,
+so conversion to the separated frames and their derivatives
+costs at most polynomial factors in $r$. This proves
+\eqref{eq:finite-jet} at entry. It also gives
+\[
+ |h|+|y-1|+|\partial h|+|\partial y|
+                       \le C\exp(-c \ell^{k-1}).
+\]
+
+\paragraph{All later times.}
+Reset time to zero at entry. The scalar comparison and
+\eqref{eq:dominant-barrier} give $z\in[r/2,2r]$,
+$\|M\|_{\op}\le r/8$ and
+$\|M^{-1}\|_{\op}\le Cr(1+t)$. We record why the stronger
+decay in \eqref{eq:finite-output} is preserved, including
+for the variations. In this paragraph $\mathcal P$ denotes
+a bound $C(r(1+t))^C$, allowed to increase from line to line.
+The right sides in the separated coordinates, and the
+conversion between these coordinates and $X$, cost at most
+$\mathcal P$ through two derivatives. This follows from
+\eqref{eq:dominant-frame}, the gap and the bounds on the
+radii: differentiating the resolvent formula for the
+logarithm costs powers of the inverse spectral minimum,
+and the exponential bounds above apply to the matrix powers.
+The same is true of $\K_M^{-1}$ by its lower eigenvalue bound.
+
+Let $H_f=(h,y-1)$. In the absence of forcing the row for
+$H_f$ vanishes at $H_f=0$ for every $M$. Its linearization
+there is
+\[
+  \diag(-rK(M,r)D_0,-r^2),\qquad
+  D_0=I-r^{-1}\begin{pmatrix}0&B\\B^\top&0\end{pmatrix},
+\]
+where $K(M,r)$ is \eqref{eq:dominant-frame} at $z=r$.
+The metric $\diag(D_0,1)$ is uniformly equivalent to the
+Euclidean one. In this metric the row contracts at rate
+at least $c r^2/\log(Cr^2(1+t))$, hence at least
+$10r u'(t)$ for large $r$. The remainder in the row is
+bounded by $\mathcal P(|H_f|^2+\|E\|)$, with derivative in
+$H_f$ bounded by $\mathcal P(|H_f|+\|E\|)$ and derivative
+in $M$ by the same bound.
+
+For explicit comparisons put $b_r=\exp(-c_0 \ell^{k-1})$ with
+$c_0>0$ sufficiently small. In the following estimates any
+fixed power of $\mathcal P$ times $b_r\e^{-ru(t)}$ is
+$o(u'(t))$ uniformly on $t\ge0$, since
+$u(t)\ge t/\log(\e+t)$. The time shift can only improve
+the input exponential. The barrier $b_r^3\e^{-6ru(t)}$
+for $|H_f|$ follows by comparison at first equality with
+the preceding damping and remainder bounds.
+For the differentiated row use
+\[
+ V_X(t_0+t)\le \exp(O(\ell^k))+
+   \mathcal P\left(V_M(t)+\sup_{0\le v\le t}|\partial H_f(v)|\right).
+\]
+Here the first term accounts for the interval before entry.
+Compare $|\partial H_f(t)|$ to
+$b_r^2\e^{-4ru(t)}V_M(t)$. Up to first contact its running
+maximum is at most $b_r^2 V_M(t)$ because $V_M$ is
+nondecreasing. Thus the forcing in the differentiated row
+is bounded by
+\[
+ \mathcal P\big((|H_f|+\|E\|)V_M(t)+\|\partial E\|\big)
+             =o\big(r u'(t)b_r^2\e^{-4ru(t)}V_M(t)\big)
+\]
+by \eqref{eq:finite-input}. This excludes contact; both
+comparisons start strictly by the choice of $c_0$.
+
+Finally $F$ is obtained by target compression and absorption
+of the frame velocities as in \eqref{eq:dominant-error}.
+It vanishes identically in $M$ when $H_f=E=0$. Hence
+\[
+ \|F\|+\frac{\|\partial F\|}{V_M}
+ \le\mathcal P\left(|H_f|+\|E\|+
+              \frac{|\partial H_f|+\|\partial E\|}{V_M}\right),
+\]
+which implies \eqref{eq:finite-output}. The convergence of
+the removed direction also follows from the first barrier.
+\end{proof}
+
+\paragraph{Iteration down to three dimensions.}
+Consider a sequence with $\delta_3(D)\to0$ as defined in
+Section~\ref{sec:dominant-axes}, the bottom triple in $[a,b]$
+and starts converging in $\overline{\mathcal U_\kappa}$.
+Pass to a subsequence so that the triple converges.
+Use $k_j=4+3(j-4)$ in dimension $j$.
+Since $k_j-2=k_{j-1}+1$ and $\beta_j\ge\beta_{j-1}$, the
+output of each step is an admissible input to the next.
+All starts converge to \eqref{eq:finite-eliminations}.
+The total time removed is $o(1)$.
+By equivariance the three limiting variations at every stage
+are precisely the infinitesimal left rotations on the first
+three rows. In particular the final three-dimensional equation
+has target $B$ tending to $B_*>0$ and satisfies
+\begin{equation}\label{eq:finite-last}
+ \begin{gathered}
+  \dot X=\K_X(B+E-X),\qquad
+  X(0)\to Y_3,\qquad \partial_A X(0)\to A Y_3
+                \quad(A\in\mathfrak{so}(3)),\\
+  \|E(t)\|+\|\partial E(t)\|/V_X(t)
+         \le \epsilon_i\e^{-r_i u(t)},\qquad
+         \epsilon_i\to0,\quad r_i\to\infty .
+ \end{gathered}
+\end{equation}
+Here $i$ indexes the sequence and we have reused $X,E$ for
+the last block and its error. The states and variations converge
+on compact time intervals by ordinary continuous dependence,
+using Gronwall with the running maximum for the latter.
+Each removed direction is learned at every sufficiently late
+member of the sequence, by the all-time estimates. Consequently
+any failure at a simple spectrum loses a pair among the three
+remaining indices by Proposition~\ref{prop:profile}.
+
+\subsection{Excluding a boundary in the last three dimensions}
+
+We work along a sequence of failures in \eqref{eq:finite-last}
+arising by the preceding reduction. Write $Q=\pol X$ in these
+three dimensions. The last block tends to the rank-one limit
+of the retained direction, and its polar factor tends to the
+diagonal rotation reversing the two lost directions. This
+follows by compression of the original limits, since the
+removed frames tend to identity. In particular
+\begin{equation}\label{eq:finite-ceiling}
+   \lim_{t\to\infty}\ip QB\le\tr B-4a .
+\end{equation}
+
+\begin{lemma}[One surviving radius]\label{lem:finite-tail}
+After passing to a subsequence there are fixed $T,c,C>0$
+such that for all large $i$ and $t\ge T$, the ordered radii
+of the last block satisfy
+\[
+ c\le \sigma_1(t)\le C,\qquad
+              c\le t\sigma_3(t)\le t\sigma_2(t)\le C .
+\]
+The two small radii need not have fixed singular directions.
+\end{lemma}
+\begin{proof}
+The unforced limit from $Y_3$ fails. Otherwise the trapping
+ball argument at the end of Theorem~\ref{thm:dominant-axes}
+gives success for all late members. In dimension three the
+limiting failure loses two directions by
+Proposition~\ref{prop:profile} and Lemma~\ref{lem:local},
+also for a nonsimple limiting triple. We can therefore enter
+the moving chart of Proposition~\ref{prop:pair-decay} at a
+common large $T$, with the entry errors arbitrarily small.
+We detail the bounds needed to use that chart in the
+presence of $E$. Use its notation locally, denoting the
+target by $B$ and the scalar retained radius by $\sigma$.
+The active skew error is absent.
+
+The radii are uniformly bounded above by scalar comparison.
+Completing squares in the polar identity
+\eqref{eq:align} gives
+\[
+ \dot m\ge\tfrac12\mathcal J_B-C\|E\|^2,\qquad
+ m=\ip QB ,
+\]
+where $\mathcal J_B$ is the nonnegative right side of
+\eqref{eq:align} for $B$. Indeed the error quadratic form is
+bounded by $C\|E\|^2$ since the logarithmic means of the
+radii are bounded. Hence $\int_T^\infty\mathcal J_B\,\dd t$
+is uniformly bounded, and $m\le\tr B-4a+o(1)$ by
+\eqref{eq:finite-ceiling}. Until the midpoint offset $w$ or
+the scalar error $p=\sigma-A$ exits a small box, the same
+trace estimate as in Proposition~\ref{prop:pair-decay}
+keeps $|\phi|\le\pi-\epsilon$ for a fixed $\epsilon>0$.
+Here $A$ is the compression of the target to the common line.
+For an eigenvalue $x$ of the scaled radius on the small plane,
+the error in its physical time equation is at most
+$x^2\|E\|/t$. Thus the positive lower barrier persists. Above
+a fixed large threshold $x$ can grow only where
+$|\sin\phi|\ge c_0>0$. There $\mathcal J_B\ge
+c x/(t(1+\log x))$ by the small-plane term, and
+$\dot x\le C x^2/t$. Integration of the double logarithm as
+in \eqref{eq:switch-budget} bounds $x$ from above.
+
+On this compact range the cross and scalar equations of
+Proposition~\ref{prop:pair-decay}, in time $u$ with
+$L=\log(\e+t)$, give
+\[
+ \frac{\dd |w|}{\dd u}\le-c|w|+C/L+C\|E\|,\qquad
+ \frac{\dd |p|}{\dd u}\le -cL|p|+CL(|w|^2+\|E\|)+C .
+\]
+Indeed the cross velocities depend linearly on the target
+columns with bounded coefficients in this clock. Their
+difference has leading damping $(C_{\rm plane}wA+wA^2)/2$,
+where $C_{\rm plane}$ is the positive compression to the
+common plane. The scalar target compression has no first
+order term in $w$. Replacing $\log t$ by $L$ changes the
+clock ratio by $1+O(1/(t\log t))$. These two inequalities
+close the box by first bounding $w$ and then $p$.
+\end{proof}
+
+Let $g$ act by $X\mapsto JXJ$ or $X\mapsto JX^\top J$ with
+$J$ a diagonal sign matrix. Call the action nontrivial if it
+is not the identity on the space of matrices.
+
+\begin{lemma}[No exponentially symmetric first variation]
+\label{lem:finite-odd}
+Along the preceding sequence there cannot be a fixed nontrivial
+$g$ with
+\begin{equation}\label{eq:finite-exp}
+ \|(1-g)X(t)\|+\|(1-g)\partial X(t)\|
+                    =O_i(\exp(-\nu_i t)),\qquad \nu_i>0 ,
+\end{equation}
+on every member. Neither the rates nor the constants in this
+hypothesis need to be uniform in $i$.
+\end{lemma}
+
+\begin{proof}
+\textit{Coordinates adapted to the symmetry.}
+Let $\sigma=\sigma_1$, $P=l_1 r_1^\top$, and
+$S=(P,t(X-\sigma P))$ in the last block.
+The scalar $\sigma$ is unchanged by $g$ and $g$ acts linearly
+on both entries of $S$. On the compact range furnished by
+Lemma~\ref{lem:finite-tail}, in the clock $u$,
+\begin{equation}\label{eq:finite-slow}
+ S'=f(t,S,\sigma)+f_E,\qquad
+ (1/\sigma)'=L(\sigma-\ip PB-\ip PE).
+\end{equation}
+The unforced $f$ is equivariant and uniformly bounded with
+two bounded state derivatives. The term $f_E$ is linear in
+$E$ with the same coefficient bounds. To see this, take
+local orthonormal complements of $l_1,r_1$ and write the
+small block as $Y/t$. In \eqref{eq:dominant-frame} the
+mixed velocity coefficient is
+\[
+ L(\sigma\,\mathrm{Id}+\mathcal L_Y/t)
+ \big(2\log(t\sigma)\,\mathrm{Id}-\log\mathcal L_Y^2\big)^{-1}
+\]
+in this clock, uniformly smooth since $Y,Y^{-1}$ are bounded.
+The small block equation has radial and target terms
+$(L/t)(Y+\K_Y(B_{cc}+E_{cc}-Y/t))$ plus the frame rotations.
+These are bounded smooth functions on the same compact set.
+A finite atlas suffices; for differences one can extend the
+coefficients off the coordinate manifold in a small tubular
+neighborhood and average under $g$.
+
+\paragraph{Growth of the full variation.}
+For a constant $C_0$ independent of $i$, we have
+\begin{equation}\label{eq:finite-growth}
+       |\partial S|+|\partial(1/\sigma)|+V_X(t)
+                                    \le C_0 \e^{C_0 u(t)}
+             \qquad(t\ge T).
+\end{equation}
+In fact the derivative of the scalar equation in $1/\sigma$
+has coefficient $-L\sigma^2$. Its forward kernel integrated
+against $L\,\dd u$ is bounded by $c^{-2}$. Thus its variation
+up to time $t$ is bounded by a constant times one plus the
+running suprema of $|\partial S|$ and $\|\partial E\|$.
+Reconstruction of $X$ has bounded derivatives and the
+variations up to $T$ are bounded. By \eqref{eq:finite-last}
+the last supremum costs at most $\epsilon_i V_X(t)$ and can
+be absorbed. Gronwall in the slow row proves
+\eqref{eq:finite-growth}.
+
+\paragraph{Integrating the two differences backwards.}
+Set $s=(1-g)S$ and $s_1=(1-g)\partial S$.
+The scalar row cancels from the differences, because the two
+scalar values and their variations coincide. The derivative
+bounds for the slow row give
+\begin{align*}
+ |s'|&\le C|s|+C\epsilon_i\e^{-r_i u},\\
+ |s_1'|&\le C|s_1|+C\e^{C_0u}|s|+
+                           C\epsilon_i\e^{-(r_i-C_0)u}.
+\end{align*}
+The second estimate follows by subtracting the linearizations
+at the two states, using \eqref{eq:finite-growth} and allowing
+$C_0$ to increase. For separated chart points the same
+Lipschitz bounds follow from compactness.
+By \eqref{eq:finite-exp} each difference tends to zero faster
+than every exponential in $u$ for each fixed $i$. Indeed the
+coordinate map has derivatives of at most polynomial growth
+in $t$ and $u(t)=o(t)$. Backward Gronwall from infinity first
+gives $|s|\le C\epsilon_i\e^{-r_i u}/(r_i-C)$ and then
+$|s_1|\le C\epsilon_i\e^{-(r_i-C_0)u}$ for all large $i$.
+In particular at $T$ both differences vanish in the limit.
+
+By reconstruction, the limiting unforced matrix and its
+variations are fixed by $g$ at $T$. Uniqueness backwards
+for the equation and its linearization gives
+\[
+             gY_3=Y_3,\qquad g(A Y_3)=A Y_3
+                           \quad(A^\top=-A).
+\]
+For ordinary conjugation, $J$ then commutes with every skew
+matrix, hence is scalar. For transposed conjugation,
+$H=Y_3J$ is symmetric and $AH+HA=0$ for every skew $A$.
+In an eigenbasis of $H$ every two eigenvalues sum to zero.
+In dimension three this gives $H=0$, contradicting
+invertibility. Both cases exclude a nontrivial $g$.
+\end{proof}
+
+\subsection{From the symmetry obstruction to nullity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-separation}]
+Consider simple spectra with the generic exchange properties of
+Theorems~\ref{thm:fast-symmetry} and~\ref{thm:connected}.
+They form a full-measure set. We argue by contradiction along
+a sequence with $\delta_3(D)\to0$ on which failures have positive
+measure in $\mathcal U_\kappa$. Compactness and the reduction
+\eqref{eq:finite-last} give two facts for all sufficiently late
+members of this sequence.
+
+First, throughout $\mathcal U_\kappa$ every failure loses a
+pair among the first three indices. Otherwise choose a violating
+rotation on a subsequence and pass to a limit in
+$\overline{\mathcal U_\kappa}$. The removal of every larger
+direction was proved in Lemma~\ref{lem:finite-transfer}.
+Second, every connected component of $\mathcal U_\kappa$
+contains a success. Indeed, if some components contained none,
+take representatives on a subsequence with a common limiting
+rotation and triple. In the limit choose $O=(\pol Y_3)^\top$.
+Multiplication on the first three rows by $O$ preserves each
+component by connectedness of $\SO(3)$. Yet the limiting
+three-dimensional start $OY_3$ is positive definite symmetric.
+It learns $B_*$: symmetry is preserved, and comparison with
+the least target value bounds all radii away from zero.
+Finite-time convergence and the trapping ball then give
+success on the subsequence, a contradiction.
+
+Take a component with positive measure of failures. There
+are only countably many components. By Lemma~\ref{lem:local}
+one pair has interior. As in the proof of
+Theorem~\ref{thm:dominant-codim}, an interior ball tangent to
+the boundary of this interior, within the component, supplies
+a contact with a strictly worse pair and an open cone of rays
+to the original pair. By Theorem~\ref{thm:ordered} the contact
+loses $\{1,3\}$ or $\{2,3\}$. In the first case apply
+Theorem~\ref{thm:fast-symmetry}, in the second
+Theorem~\ref{thm:connected}. We obtain a sign symmetry
+reversing the lost angle with exponential agreement in
+physical time at orders zero and one in the original rotation.
+Pass to a subsequence of contacts with convergent rotations
+and bottom triples, and with fixed signs and transpose choice.
+
+It remains to verify that this agreement reaches the last
+block. At a large separated singular value the direct rotations
+used in \eqref{eq:dominant-frame} make the complementary block
+map equivariant under sign conjugation and transposition:
+the last singular vectors transform by $J_{jj}J$, interchanging
+left and right in the transposed case. The map and its first
+two derivatives are bounded on a tail for each fixed member,
+by its top gap and the local frame formula. The original
+variations grow subexponentially in physical time by the
+linearization in Lemma~\ref{lem:chart}. Thus differentiating
+the equivariance identity preserves exponential agreement:
+the difference of the two block differentials costs a constant
+times the state discrepancy, multiplied by a subexponential
+variation. Every entry time was frozen for this calculation.
+After all the removals, \eqref{eq:finite-exp} follows for
+the restricted signs and the three left rotation derivatives.
+The restriction is nontrivial because it reverses the angle
+of a pair in the bottom three. This contradicts
+Lemma~\ref{lem:finite-odd}.
+\end{proof}
+
+\begin{corollary}[Exceptional targets in matrix coordinates]
+\label{cor:finite-target}
+In the open region of simple-spectrum targets $T=UDV^\top$
+with $a<\beta_1<\beta_3<b$, $\delta_3(D)<\epsilon$ and
+$U^\top V\in\mathcal U_\kappa$, failures are contained in a
+countable union of real analytic hypersurfaces in $\GL^+(d)$.
+In particular any target distribution with a density supported
+in this region gives almost-sure learning from zero.
+\end{corollary}
+\begin{proof}
+Changing the paired signs in the ordered singular frames
+conjugates $R$ by a diagonal sign matrix. This leaves every
+test in \eqref{eq:finite-eliminations} unchanged: the rank-one
+forcing is fixed and the direct rotations transform by
+conjugation, exactly as in the final step of the theorem.
+Thus the region is well defined. In local singular coordinates
+$(D,U,R)$ the change of variables is an analytic local
+diffeomorphism at a simple spectrum. Fubini and
+Theorem~\ref{thm:finite-separation} give a null set there.
+As in the proof of Corollary~\ref{cor:density}, each failure
+split is locally analytic jointly in the target entries.
+Consequently on each connected chart describing the split
+one defining function is not identically zero. At each zero
+of finite order $m$, some derivative of order $m-1$ vanishes
+with nonzero gradient. The regular zero sets of these derivatives
+give the claimed covering, using countably many charts and
+all derivative orders.
+\end{proof}
+
+\paragraph{Where a counterexample could concentrate.}
+For a sequence of generic spectra with the bottom triple in
+a compact positive range and $\delta_3(D)\to0$, a sequence
+of \emph{interior} failure points can only accumulate where
+some test in \eqref{eq:finite-eliminations} reaches $-1$.
+Indeed a limit passing every test lies inside a fixed
+$\mathcal U_\kappa$, contradicting the theorem for late
+members. This statement concerns interiors, not individual
+exceptional rotations. At an antipode the auxiliary direction
+used in Lemma~\ref{lem:dominant-pure} can shrink instead of
+growing; the uniform short entry argument then breaks down.

@@ -1,0 +1,1105 @@
+\section{A logarithmic neighborhood of total reversal}
+\label{sec:spike-shoot}
+
+The angle estimate of Section~\ref{sec:tail-angle} leaves a thin
+set of tilt directions. We now rule out positive volume in a
+range of sizes by varying the target. Three variations control changes of
+the returning radii and their principal axes. Two more control
+the turn towards the strongest target direction. This leaves a
+variation of the angle in the last plane, which is incompatible
+with an open set of failures.
+
+Write $R=-\exp\left(\begin{smallmatrix}
+Z&h\\-h^\top&0\end{smallmatrix}\right)$ near total reversal,
+where $Z$ is skew on the three weak axes. Recall
+\[
+ s=\|Z\|_F,\quad f=|h|,\quad
+ \delta=\beta_3/\beta_1-1,\quad \rho=\beta_4/\beta_1,\qquad
+ \alpha_\rho=\frac{\sinh(\log\rho)}{\log\rho}.
+\]
+
+\begin{theorem}[A logarithmic tilt bound]\label{thm:spike-shoot}
+In dimension four fix compact positive bounds for $\beta_1$
+and a compact subinterval of $(1,\infty)$ for $\rho$.
+There are $A>0$ and $0<s_0<1$ such that, up to a Lebesgue-null
+set of targets, training succeeds throughout
+\begin{equation}\label{eq:spike-shoot}
+ 0<s<s_0,\qquad
+ \left(\delta+\frac{f^2}{s^{2\alpha_\rho}}\right)
+           \left(1+\frac{\delta}{s}\right)<(\log(1/s))^{-A}.
+\end{equation}
+In particular the conclusion holds for Haar-almost every
+rotation in this region at almost every such spectrum.
+\end{theorem}
+
+For $\delta\le C s$ the theorem covers all tilts
+$f\le s^{\alpha_\rho}/(\log(1/s))^B$ for some finite $B$
+and sufficiently small $s$. This includes every fixed power
+$f\le s^{\alpha_\rho+p}$ with $p>0$, hence the whole open
+half-power interval of Theorem~\ref{thm:inner-tilt}. More generally
+one may take $\delta\le s^r$ and $f\le s^{\alpha_\rho+p}$
+whenever $p>0$ and $r>\max\{1/2,1-2p\}$.
+This proof gives neither a value of $A$ nor nullity at each
+fixed spectrum. We treat the lower end of the critical scale
+$f\asymp s^{\alpha_\rho}$ in Section~\ref{sec:critical-end}.
+
+\begin{corollary}[Contact with an open failure set]\label{cor:ss-contact}
+Consider a sequence of joint interior failures approaching
+$(D_*,-I)$ as in Theorem~\ref{thm:inner-tilt}, with $s>0$ and
+$\delta\le s^{1-o(1)}$. Then eventually $f>0$ and
+\[
+                       \frac{\log f}{\log s}\longrightarrow\alpha .
+\]
+In particular the analytic arcs of Corollary~\ref{cor:inner-arc}
+are excluded for every noninteger $\alpha$.
+\end{corollary}
+\begin{proof}
+The strict region \eqref{eq:spike-shoot} is open in target
+coordinates (the fourth singular axis is isolated). For every
+fixed $p>0$ one may choose $r<1$ as above. Hence eventually
+$f\ge s^{\alpha_\rho+p}$. The upper bound on $f$ in
+Theorem~\ref{thm:inner-tilt} gives the other inequality in the
+limit. Along the analytic arcs the limit must be the integer
+order of $h$.
+\end{proof}
+
+\subsection{The choice of observation times}
+
+If no $A,s_0$ work, there is a sequence of interior points
+of individual failure splits satisfying \eqref{eq:spike-shoot}
+with $A\to\infty$ and $s\to0$, by the local analytic argument
+of Corollary~\ref{cor:density}. We may
+take simple spectra and enlarge the compact intervals slightly.
+In polar coordinates we can vary the rotation and the positive
+symmetric target independently. Keep the normalizing factor
+$\beta_1$ of each base point fixed in all differentiations,
+so $X_0=kR$, $k=1/\beta_1$, $D=\diag(D_w,\rho)$ and the last
+axis $e$ stays fixed. All observation times below are those of
+the base point, \emph{held fixed} in the variations.
+
+Set $T=1/s$, $L=\log T$, $\mu=T^{\alpha_\rho}f$. Write
+$\mathcal E$ for a bound smaller than every inverse power of
+$L$ along the sequence. Thus we can multiply $\mathcal E$
+by any fixed power of $L$, or take any fixed positive power
+of $\mathcal E$, preserving this notation. Choose a scale $K$ with
+\begin{equation}\label{eq:ss-scales}
+ K\ge\sqrt T,\qquad
+ \frac KT+K\delta+\frac{T(\delta+\mu^2)}K\le\mathcal E,
+ \qquad r_0=\sqrt{K/T}.
+\end{equation}
+Indeed take the geometric mean of
+$\max\{\sqrt T,T(\delta+\mu^2)\}$ and $T/(1+T\delta)$.
+The ratio of the first quantity to the second is $\mathcal E$
+by \eqref{eq:spike-shoot}, using also
+$\sqrt T\delta\le\sqrt{T\delta(\delta+\mu^2)}$.
+Write $\mathcal M$ for a bound $r_0 L^C$ where $C$ is independent
+of the sequence index but may change between estimates. Then $\mathcal M\le\mathcal E$,
+$\mu/r_0+\delta/r_0^2\le\mathcal E$ and
+$\log(T/K)/\log L\to\infty$. Neither error class absorbs a
+factor $K$.
+
+The two returning radii are comparable at size $1/K$. From
+there they both reach fixed positive size within $O(K)$ time.
+The difficulty is that one can be macroscopic for most of this
+interval. Two observations avoid a loss proportional to $K$:
+\begin{enumerate}
+\item Prescribe each expanding radial variation at the return of
+\emph{that radius}. The backward scalar equation is damped.
+\item During the long part of a return the first line is nearly
+decoupled. Reflection in this line makes its effect on the other
+three directions quadratic. The integral of the coupling is
+small even when the time interval has polynomial length.
+\end{enumerate}
+
+\subsection{Six variations before the first return}
+
+Use the common plane frames $F=(F_a,F_c)$ of
+Section~\ref{sec:pair-bounds}, horizontal within each group, and
+the blocks $B,Y/T$ with $Y=-S_\phi H S_\phi$ as in
+Section~\ref{sec:tail-angle}. Put
+\[
+ P=F_a^\top e,\qquad z=F_c^\top e,\qquad
+ B=S_\theta\exp(G)S_\theta,\quad G=G^\top,\qquad
+ E_w=F^\top\diag(D_w-I,0)F .
+\]
+Thus $P$ has two entries, $|P|^2+|z|^2=1$ and $G$ is the
+logarithm of the positive radius in the half-angle frames.
+Transposition negates $w,\theta,\phi$, called the odd variables.
+The target in the common basis equals
+$I+(\rho-1)(P,z)(P,z)^\top+E_w$, with $(P,z)$ stacked.
+
+Use the scalar comparison of Theorem~\ref{thm:tail-belt} with
+the actual weak rotation, weak target $I$ and $h=0$. Let
+$a_r$ be its returning radius and $t_m$ its ascending crossing
+of $1/K$. Write $a\ge b$ for the actual returning radii.
+Let $t_a$ be the subsequent time at which $a$ reaches a small
+fixed $a_0$. Let $t_b$ be the first time at or after $t_a$
+with $b\ge a_0/4$.
+
+\begin{lemma}[Independent radius, plane and angle inputs]\label{lem:ss-lift}
+At $t_m$ both radii are asymptotic to $1/K$. There are six
+linear variations with freely prescribed
+\[
+           \partial G(t_m)=J,\quad \partial P(t_m)=v,\quad
+           \partial\phi(t_m)=j .
+\]
+For inputs of norm at most one, the target change is supported
+on the weak block, and at $t_m$
+\begin{equation}\label{eq:ss-lift}
+ |\partial D|+|\partial H|+|\partial z|+|\partial\theta|
+ \le\mathcal M,\qquad
+ |\partial w|\le L^C|v|+\mathcal E,\qquad |\partial F|\le L^C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first scale the inputs so that the radius at $t_m$ varies
+by at most a fixed factor, then invert the resulting differential.
+\paragraph{Six inputs.}
+Set $r_0=\sqrt{K/T}$. Use inputs $(u,S,V)$ in fixed small
+balls, replacing $Z$ by $(1+r_0^2 u)Z$,
+$S$ adds $r_0^2 S$ to the weak target on $n^\perp$ with
+$S$ symmetric traceless, and $T^{\alpha_\rho}h=r_0 V$.
+Take the origin at the scalar comparison: the actual weak
+target error $D_w-I$ can be included as an additional input
+$r_0^2 E$. The evaluation point has
+$|V|+|E|\le\mathcal E$. Use a fixed factor
+$T^{\alpha_\rho}$, including under changes of the weak target.
+
+At $t_m$ the maps of these inputs are analytic on a uniform
+smaller ball. There $B/a_r$ is bounded and close to $I$, and
+\begin{align}
+ |P|+|w|+|\phi|+|F-I|&\le r_0 L^C,\label{eq:ss-entry}\\
+ \|H-H_r\|+|z-z_r|+|\theta|&\le r_0^2 L^C .\nonumber
+\end{align}
+Subscripts $r$ denote comparison values. These bounds hold
+also for the first two derivatives on a smaller ball, with
+the comparison values subtracted. Here and below the common
+frame starts by polar projection of the fixed comparison
+frames.
+
+We justify the bounds, including the absence of a logarithmic
+loss in the size of the ball for $B/a_r$. At the fixed $M$
+entry of Theorem~\ref{thm:tail-belt}, the argument in log time
+there gives a bounded mixed response in $r_0 V$. For the weak
+target variation the weak-to-weak linear growth rates differ
+from one in the skew sector by $O(r_0^4)$, since
+$\sinh x/x=1+O(x^2)$. In fact the weak block at $V=0$
+changes by $O_M(r_0^2)$, without a logarithm. To see this,
+subtract the negative diagonal reference in the eigenbasis of
+the weak target. The linear part at that diagonal acts on each
+skew entry separately, and the difference from the scalar weak
+coefficient is
+\[
+ O(r_0^4)+O(r_0^2\log(\e+t)/t).
+\]
+The integrable term follows by differentiating the scalar
+reciprocal equation: $q=\beta t+O(\log(\e+t))$ and
+$\partial_\beta q=t+O(\log(\e+t))$. On symmetric entries the
+limiting linearization is minus the same multiplier (including
+$-1$ on the diagonal). Thus the weighted integral argument
+following \eqref{eq:tail-entry} costs $O(r_0^2+r_0^4 L)$
+on the weak block: the nonlinear difference has the additional
+integrable weight $t/T$. Equivalently one can use these linear
+bounds in a fixed basis, since the limiting operator at the
+identity has zero first derivative in every symmetric target
+direction. This last formulation also works on the complex
+ball, by analyticity of the negative equilibrium and of the
+power integral. Mixed changes affect both diagonal blocks to
+second order by reflection in $e$. On the scalar comparison
+the $n,e$ tilt changes the small block only in its skew part
+to first order; the two other mixed inputs change only the
+off-block entries. Thus $H,z$ have no first-order change in
+$r_0V$ at $M$ entry.
+
+Continue in $\ell=\log(Ta_r)$ as in
+\eqref{eq:tail-lag}--\eqref{eq:tail-theta}. For inputs of norm
+at most $\eta$ the frame and small-angle bounds are
+$C_M\eta r_0\ell^C$ by the same cross equations. The active
+matrix difference $d_B$ from the reference rotation in units
+of $a_r$ satisfies
+\[
+ \frac{\dd d_B}{\dd\ell}\le
+ (1+C(a_r+\e^{-\ell}+d_B))d_B+C_M\eta r_0^2\ell^C .
+\]
+Since $\e^\ell\le r_0^{-2}$, integration first under
+$\int d_B\,\dd\ell\le1$ gives $d_B\le C_M\eta r_0^2\e^\ell$
+and closes the bound for small fixed $\eta$. The skew and
+small-radius bounds follow from the skew damping and the
+small equation: its even part changes by $O(r_0^2\ell^C)$
+since the small target compression differs from the reference
+by that amount (the first variation of $F_c$ is into the
+active plane). Within-block frame terms are quadratic, and
+$\int \dd t/T$ is bounded. The same quadratic estimate for
+$z-z_r$ follows by horizontality. These arguments use norms of
+differences from the real comparison, with the linear part
+$\partial B\mapsto(\partial B)^\top$ in the scaled matrix
+equation. They apply on the complex ball by the same estimates
+on the separated blocks, so Cauchy estimates prove the derivative
+bounds. No ordered singular frames are differentiated at a tie.
+
+\paragraph{Cancelling the active radius.}
+At the comparison, the map $(u,S)\mapsto G(t_m)$ has uniformly
+invertible differential. Here is a direct check. On the active
+plane $a_r(0)=k$ and $\theta_r(0)=\pi-1/(\sqrt2 T)$.
+For a traceless target change $S$ before multiplication by
+$r_0^2$, the log-radius variation $J_S$ satisfies
+\[
+ \dot J_S=(a_r\cos\theta_r-2a_r^2)J_S+a_r S,\qquad
+ \frac{\dd}{\dd t}(J_S/a_r)=S-a_r^2(J_S/a_r).
+\]
+This follows from \eqref{eq:quadratic-polar}, using
+$S_\theta S S_\theta=S$. The angular variation vanishes.
+The integral of $a_r^2$ up to $t_m$ is bounded by the initial
+scalar decay, compact continuation in $t/T$ and integration
+on the increasing branch. Since $t_m\asymp T$, multiplication
+by $r_0^2$ gives a traceless multiplier bounded above and
+below by positive constants.
+
+For the scalar input, put $x=a_r\cos\theta_r$, $y=a_r\sin\theta_r$.
+They obey $\dot x=(x^2+y^2)(1-x)$, $\dot y=-(x^2+y^2)y$.
+Hence $y=c(1-x)$, $c=y(0)/(1-x(0))\asymp1/T$.
+Differentiating the flight time
+\[
+       \int_{x(0)}^{x(t_m)}
+         \frac{\dd z}{(1-z)(z^2+c^2(1-z)^2)}=t_m
+\]
+with respect to the relative frequency change before the
+factor $r_0^2$ gives a positive change of $x(t_m)$ comparable
+to $a_r(t_m)^2 T$. Indeed the derivative in $\log c$ of the
+integral with fixed endpoints is negative of order $1/c$,
+by scaling $z$ by $c$; the lower-end term is $O(T^{-2})$ and
+the derivative of $\log c$ tends to one. The contribution of
+$y$ to the log-radius derivative is lower order since
+$c/a_r(t_m)=O(K/T)$. This proves the scalar assertion.
+
+The bounded analytic estimate for $B/a_r$ keeps this three by
+three differential invertible at the actual inputs. For any
+unit change of the amplified tilt $T^{\alpha_\rho}h$, take
+$\partial V$ of size $1/r_0$ and choose $(\partial u,\partial S)$
+to set $\partial G(t_m)=J$. These corrections have size at most
+$C(1+|V|/r_0)$ since $G$ is even in $V$. In physical target units
+the change is $O(r_0^2+r_0|V|)$. By \eqref{eq:ss-entry}, all variations
+in its second line are $\mathcal M$; those in the first line
+differ from the linear responses at the comparison by at most
+$\mathcal E$, since $(|V|+|E|+r_0)L^C\le\mathcal E$.
+Also $B/a_r$ approaches $I$ at the evaluation point by
+the uniform analytic bound.
+
+\paragraph{The angular rank.}
+At the comparison the amplified tilt along $n$ changes only
+$\phi$ to first order, with multiplier bounded away from zero
+by \eqref{eq:tail-seed} and its proof (the additional polar
+rate costs $O(1/T)$ over a time $O(T)$). The in-plane
+tilts change only the two active-to-$e$ frame offsets,
+common and relative. Their common projection has a uniformly
+bounded right inverse. We give a direct argument that does
+not require a large ratio $\rho$.
+
+The $n$ axis decouples for these variations. On its complement
+the reference is $\diag(a_r Q,-c)$ with $Q=\exp(\theta_r J_2)$,
+$\dot c=-c^2(\rho+c)$ and $a_r>c$ for $t>0$ by scalar comparison.
+In horizontal frames let $l,r$ be the variations of the projections
+of $e$ on the left and right active planes in the reference bases.
+Put $m=(2\log(a_r/c))^{-1}$. The mixed target columns are
+$\rho r-l$ and $\rho l-r$. Solving the two cross equations gives
+\[
+ \dot l=m\big[a_r Q(\rho r-l)-c(\rho l-r)\big],\qquad
+ \dot r=m\big[a_r Q^\top(\rho l-r)-c(\rho r-l)\big].
+\]
+In particular $u_+=(l+r)/2$, $u_-=-J_2(l-r)/2$ obey
+\begin{equation}\label{eq:ss-coop}
+ \binom{\dot u_+}{\dot u_-}
+ =m\begin{pmatrix}
+  (\rho-1)(a_r\cos\theta_r-c)&(\rho+1)a_r\sin\theta_r\\
+  (\rho-1)a_r\sin\theta_r&-(\rho+1)(a_r\cos\theta_r+c)
+ \end{pmatrix}\binom{u_+}{u_-}.
+\end{equation}
+Both off-diagonal entries are positive. At the initial tie
+the frames extend analytically from the right: divide the
+Gram matrices minus $k^2I$ by $t$ and use the gap between
+$\cos\theta_r(0)$ and $-\rho$. The coefficients without $m$
+in \eqref{eq:ss-coop} must annihilate the initial pair since
+$m$ has a simple pole. Hence
+\[
+ u_+(0)=
+ \frac{(\rho+1)\sin\theta_r(0)}
+      {(\rho-1)(1-\cos\theta_r(0))}u_-(0).
+\]
+For a unit physical tilt $|u_-(0)|\asymp1$: the polar
+variation on $e$ has norm comparable to one by the logarithm
+chart and equals $l+Qr$ up to an overall sign, with $Q(0)$
+near $-I$. Project \eqref{eq:ss-coop} onto the unit direction
+of $u_-(0)$. Both scalar entries stay positive.
+
+At a fixed late time the second projection is bounded below
+uniformly, by continuity from the diagonal reversal (there the
+initial frame gap after division by $t$ is uniform).
+Up to $c_1T$ for small fixed $c_1>0$, its diagonal growth
+coefficient is
+\[
+ \frac1t\left(\alpha_\rho+
+             O\left(\frac{\log(\e+t)}t+\frac tT\right)\right).
+\]
+Indeed $t a_r=1+O(\log(\e+t)/t+t/T)$ and
+$t c=1/\rho+O(\log(\e+t)/t)$ by the scalar comparison at entry.
+On $[c_1T,2c_1T]$ the upper off-diagonal coefficient is
+at least $c'/T$ since $a_r\sin\theta_r\asymp1/T$.
+Thus the first projection reaches at least $c'T^{\alpha_\rho}$
+there. It loses at most a fixed factor before $t_m$: while
+$a_r\cos\theta_r<c$ after $2c_1T$ the radii are $O(1/T)$
+and their ratio stays separated from one, by the scalar
+comparison or the flight-time formula. Thereafter its diagonal
+coefficient is nonnegative. This proves the claimed lower
+bound in amplified units, since $u_+$ is exactly the common
+projection variation at the reference. The two-dimensional
+map is square.
+
+Thus after prescribing $J$, the differential to $(P,\phi)$
+has a bounded inverse on the three amplified tilts. The
+comparison response to a pure angle has zero tilt $w$; the
+frame bounds and the $\mathcal E$ error therefore give
+\eqref{eq:ss-lift}.
+\end{proof}
+
+\paragraph{Normalization of variations.}
+We take a nonzero combination of the six inputs and impose
+five homogeneous scalar conditions. If $b(t_a)<a_0/4$ use
+the ordered eigenbasis of $G$ at $t_a$ and impose
+\begin{equation}\label{eq:ss-radial}
+ (\partial G)_{11}(t_a)=(\partial G)_{12}(t_a)=0,\qquad
+                   \partial\log b(t_b)=0 .
+\end{equation}
+The first two entries are taken in the \emph{fixed base}
+eigenbasis, before varying that basis. If $t_a=t_b$ instead
+impose $\partial G(t_a)=0$. The other two conditions on
+the change of plane will be specified later.
+
+Normalize the maximum of the norms of the variations of
+\[
+           P,z,H,G,w,\theta,\phi,E_w
+\]
+on $[t_m,t_b]$ to one. Use the horizontal basis on $[t_m,t_a]$
+and the rotating eigenbasis on $(t_a,t_b]$, where $G$ is
+represented by its two diagonal entries. Include both limits
+at the change of basis. This is a norm on the six inputs
+by Lemma~\ref{lem:ss-lift}. We do not include the derivative
+of the ambient frame: only $E_w$ and the components of $e$
+enter the equations. In particular a long rotation within
+the weak space does not itself enlarge this norm.
+
+\begin{lemma}[Approach to the first fixed radius]\label{lem:ss-before}
+The time $t_a$ exists with $t_a-t_m\le CK$, $b(t_a)\ge c/K$,
+and $T\sigma_3,T\sigma_4$ stay in a compact positive interval.
+On $[t_m,t_a]$ we have
+\[
+ |P|+|w|+|\theta|+|\phi|\le\mathcal M,\qquad
+ |\partial H|+|\partial z|+|\partial\theta|+
+ |\partial E_w|+|\partial\phi-j|\le\mathcal M .
+\]
+For a normalized variation,
+\begin{align}
+ \sup|\partial G|&\le|\partial G(t_a)|+\mathcal M,\qquad
+ \sup|\partial P|\le L^C|\partial P(t_a)|+\mathcal M,\label{eq:ss-pre}\\
+ \sup|\partial w|&\le C L^C|\partial P(t_a)|+\mathcal E .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Both returning radii increase with reciprocal speeds bounded
+away from zero while the planes and angles stay close to the
+reference and $a\le a_0$. Thus the elapsed time costs $O(K)$,
+$\int a\,\dd t=O(\log K)$ and
+$\int a\,\dd t/\log(Ta)=O(\log L)$ by integration in
+$\log(Ta)$. The frame speeds are bounded by
+$Ca(|P|+|w|+\delta)/\log(Ta)$, since $x/\log(Tx)$
+increases on $[b,a]$ and $Tb\ge cT/K\to\infty$. The active angle is damped,
+with forcing from the skew compression and frame velocities.
+The latter two are quadratic in the plane errors, while
+the small intrinsic velocity costs $O(1/T)$. Gronwall in
+the frame rows followed by the angular bounds closes these
+estimates from \eqref{eq:ss-entry}; the small reciprocal
+equations give the claimed compact interval.
+
+The cross multipliers and their derivatives in log radii
+cost $Ca/\log(Ta)$, by the divided differences after
+\eqref{eq:inner-base}. Differentiating the orthogonal transport
+of $E_w$ thus costs $C\delta a/\log(Ta)$ in addition to homogeneous
+orthogonal transport. The $z$ row is a product of the common
+frame velocity with $P$. The small block costs $O(K/T)$
+intrinsically, and its frame terms are quadratic. The active
+compression is $I+O(\delta+(|P|+|w|)^2)$ with variation
+$\mathcal M$. The scalar angular equation therefore gives
+the stated $\partial\theta$ bound, retaining its nonpositive
+self derivative. These estimates use only the normalization,
+not smallness of $\partial G$.
+
+In the $G$ equation the principal field is $\exp G-\exp(2G)$
+by \eqref{eq:quadratic-polar}. Its derivative is positive
+semidefinite in the Frobenius inner product since the divided
+differences of $\e^x-\e^{2x}$ are nonnegative for $\e^x\le a_0<1/2$.
+All other differentiated terms cost $\mathcal M\,a$,
+including the frame commutators since $\|G\|=O(L)$.
+Backward integration gives the first estimate in
+\eqref{eq:ss-pre}. For $P$ the self coefficient costs
+$Ca/\log(Ta)$, and all other differentiated terms cost
+$\mathcal M\,a/\log(Ta)$: the common velocity is even in the odd
+variables, and derivatives in the radii multiply the small
+cross compression. Integrate backwards for $P$, then forwards
+for $w$, using \eqref{eq:ss-lift}. In the last row the pure
+angle forcing also carries the small cross compression.
+Each frame integration costs at most $\exp(C\log L)=L^C$,
+which proves \eqref{eq:ss-pre}.
+\end{proof}
+
+\subsection{The interval with one macroscopic radius}
+
+When $t_b>t_a$ rotate the active basis to diagonalize $G$
+in decreasing order. Denote the two components of $P$ by
+$x,y$ and the columns of $w$ by $w_a,w_b$. At $t_a$ there
+is a fixed log gap and the imposed off-diagonal condition
+in \eqref{eq:ss-radial} makes the derivative of this basis
+change zero. Keep the small basis horizontal. Let $t_d$
+be the first time $|P|=1/L$ on this interval, or $t_b$
+if there is no crossing. We distinguish it from the first
+crossing of a fixed small level $c_*>0$, denoted by $t_c$
+(with the same convention). Shooting at the earlier level
+keeps the inverse growth of the companion projection small.
+
+\begin{lemma}[Transport through the delay]\label{lem:ss-lag}
+We have $t_b-t_a\le CK$. During the delay the rescaled small
+radii stay in a compact positive interval, $y$ and the odd
+variables are $\mathcal M$, and $|\partial E_w|\le\mathcal E$.
+If $1/L$ is reached, then $|P(t_b)|\ge 1/(2L)$.
+Fix $C_*>0$ before taking $c_*$ sufficiently small.
+For a normalized variation satisfying \eqref{eq:ss-radial},
+suppose that at $t_d$
+\begin{equation}\label{eq:ss-bc}
+ |\partial P|\le C_* c_*(|\partial z|+|\partial B_+|)
+                         +\mathcal E,\qquad B_+=\sym B .
+\end{equation}
+Use the rotating basis, or the original one if $t_a=t_b$.
+Then over the whole normalized interval $[t_m,t_b]$,
+\begin{equation}\label{eq:ss-out}
+ |\partial(P,z,H,G,E_w)|\le\mathcal E,\qquad
+ |\partial(w,\theta)|+|\partial\phi-j|=o(1).
+\end{equation}
+In particular $|j|=1-o(1)$.
+\end{lemma}
+
+\begin{proof}
+For $t_b=t_a$ this follows from Lemma~\ref{lem:ss-before}
+and the three terminal conditions on $G$. Suppose $t_b>t_a$.
+We keep the weight $\ell_b=\log(Tb)$ in the estimates;
+it need not be comparable to $L$.
+
+\paragraph{The even equations.}
+Put $d_0=\rho-1$ and define
+\[
+ k_{ab}=\frac{a+b}{2\log(a/b)},\qquad
+ M_i=\frac{iI-H/T}{2\log(TiH^{-1})},\qquad i=a,b ,
+\]
+where the quotient is spectral calculus. For scalar weak target
+and zero odd variables the equations are exactly
+\begin{align}
+ \dot x &=d_0 x(k_{ab}y^2+z^\top M_a z),&
+ \dot y &=d_0 y(-k_{ab}x^2+z^\top M_b z),\label{eq:ss-proj}\\
+ \dot z &=-d_0(x^2 M_a+y^2 M_b)z,&
+ \dot{\log a}&=a(1+d_0 x^2-a),\qquad
+ \dot{\log b}=b(1+d_0y^2-b).\nonumber
+\end{align}
+Indeed for the symmetric predictor the rotation coefficient of
+two signed radii $r_i,r_j$ is
+$\Lmean(r_i^2,r_j^2)/(r_i-r_j)$ times the target entry.
+The two positive lines give $k_{ab}$, while pairing $i$ with
+a negative eigenvalue $-\lambda/T$ gives $M_i$. The identities
+for $x,y,z$ follow by projecting $e$.
+
+Until any proposed exit from $a\ge a_0$, $b\ge c/K$,
+bounded rescaled small radii with bounded inverses, and small
+odd variables, one has
+\[
+ c\,iI/\ell_i\preceq M_i\preceq C\,iI/\ell_i,\quad
+ \|\partial_H M_i\|\le Ci/\ell_i^2,\quad
+ |\partial_{\log i} M_i|\le Ci/\ell_i,\quad
+ k_{ab}\asymp 1/\log(1/b).
+\]
+Here $\ell_i=\log(Ti)$ and we take $a_0$ sufficiently small. In
+\eqref{eq:ss-proj} the errors are $O(\delta+|(w,\theta,\phi)|^2)$
+by transposition. In the log-radius rows they have the
+additional factor $a$ or $b$. These estimates have uniform
+Taylor constants by the cross quotients above, the two angle
+equations \eqref{eq:shoot-polar} and the separated gap;
+only logarithmic derivatives of $a,b$ are used.
+The radius equations preserve the lower bounds and give
+\[
+ t_b-t_a\le CK,\quad b\asymp(1+t_b-t)^{-1},\qquad
+ \int b\,\dd t\le C\log K .
+\]
+On a prefix one uses the same estimates with the terminal
+reciprocal $1/b$ in place of the constant one. The small
+radii obey the scalar reciprocal bound over this time.
+
+The frame quotients, their first two derivatives in the
+normalized coordinates and the generator of the ordered
+basis are bounded uniformly. Indeed $a/b\ge4$, the other
+log gaps are at least $\log(T/K)-O(1)$, and the only internal
+angle multiplier is $k_{ab}$ in \eqref{eq:shoot-polar}.
+This also follows column by column from the cross expansion
+in Section~\ref{sec:tail-angle}. Thus in the differentiated
+orthogonal transport of $E_w$ the inhomogeneous term costs
+$C\delta$ by normalization. Its total cost is $O(K\delta)$,
+proving $|\partial E_w|\le\mathcal E$.
+
+\paragraph{Reflection in the first line.}
+There are two regions where the long duration matters. At
+the beginning the first line is nearly in the weak space;
+at the end it may be nearly the strong axis. The intervening
+turn, if present, takes at most $O(L^2)$ time. Define the
+two lists of variables
+\[
+  U_-=(x,\theta,w_a),\qquad U_+=(y,z,\theta,w_a).
+\]
+Use $U_-$ while $|x|\le r_0$ up to the first exit, omitting
+this piece if $|x(t_a)|>r_0$. Use $U_+$ after $|x|\ge c_*/2$
+and $|z|$ has decreased to $r_0$ on the far side of the turn.
+On the first piece the remaining variables, apart from $a$
+and the transported weak error, are $y,z,w_b,\phi,H,\log b$;
+on the last they are $w_b,\phi,H,\log b$, with $x$ determined
+by the unit constraint and its sign.
+
+The following elementary property is crucial. On either piece
+the remaining equations are those for the residual three
+dimensional block alone, up to errors bounded by
+\begin{equation}\label{eq:ss-reflection}
+ C(|U_\pm|+\delta)^2
+ \quad\text{in value},\qquad
+ C(|U_\pm|+\delta)
+ \quad\text{in a normalized variation}.
+\end{equation}
+Here the residual equations use the target compressed to the
+last three coordinates in the rotating basis. To verify this,
+flip the first common basis vector. This negates $x,\theta,w_a$
+and the first off-diagonal row of $E_w$, leaving the remaining
+variables fixed. For the last piece also change the representative
+$e$ to $-e$ in the rank-one target: now $x$ is fixed and
+$y,z$ change sign. The residual components of the field are
+even in the negated variables. At zero the first line separates
+exactly by the block formula for $\K$; horizontal transport and
+the ordered basis also reduce to the three-dimensional equations.
+Taylor's formula gives \eqref{eq:ss-reflection}. One can use
+the entries of the stacked column as independent variables here:
+the target formula $I+d_0(P,z)(P,z)^\top+E_w$ and the projection
+equations extend smoothly without imposing the unit constraint.
+On the last piece the term $d_0(y,z)(y,z)^\top$ in the residual
+target can equivalently be included in the quadratic error.
+
+For the isolated residual system all velocities except the
+log-radius row, with first derivatives, cost
+$C(b/\ell_b+1/T)$. Indeed the single moving line has cross
+gap $\ell_b$, the small block has intrinsic scale $1/T$,
+and midpoint frame terms cost $O(b/\ell_b)$. Since
+$\dot b\ge c b^2$, integration in $\ell_b$ gives
+\begin{equation}\label{eq:ss-logcost}
+ \int b/\ell_b\,\dd t\le C\log L,\qquad
+ b/\ell_b^j\le C_j/L^j\quad(j=1,2).
+\end{equation}
+The second estimate uses monotonicity of $b/\ell_b^j$ for
+$\ell_b>j$.
+At $y=w_b=\phi=0$ and zero weak error the companion line
+is stationary in the frame and the small block is symmetric.
+In particular the odd rows vanish and the variation of $\phi$
+alone forces no tilt there, even for nonscalar $H$.
+On the last piece this uses the scalar residual target.
+These observations concern the instantaneous equations and
+do not assume that the compression is constant in time.
+
+\paragraph{Bounds on the two long pieces.}
+On each such piece $I_\pm$ we claim
+\begin{equation}\label{eq:ss-integral}
+ \sup_{I_\pm}|U_\pm|\le\mathcal M,\qquad
+ \int_{I_\pm} (|U_\pm|+\delta)\,\dd t
+       \le C L^C(\mathcal M+K\delta)\le\mathcal E .
+\end{equation}
+On the first piece the scalar $x$ equation has positive
+coefficient at least $c/L$. On the last the $y,z$ equations
+are damped at rate at least $c/L$, by \eqref{eq:ss-proj}
+with $|x|$ close to one and $a_0$ small. The fast odd components
+$\theta,w_a$ have damping at least $c/L$ on both pieces.
+For $\theta$ this follows from \eqref{eq:shoot-polar}, with
+coefficient $-\Lmean(a,b)\tr(A)/2$ at zero odd variables,
+where $A$ is the active compression. For $w_a$ the linear
+part at the decoupled line is
+$-a(C_c+A_{11}I)/(2\log(Ta))$ up to $O(1/L^2)$, with $C_c$
+the small compression. At the centers $y=w_b=\phi=0$
+on the first piece and $w_b=\phi=0$ on the last, there
+are no other linear couplings within $U_\pm$ at zero weak
+error. The mixed target vanishes there. By smoothness and
+the same reflection, perturbations of these equations cost
+\[
+ C\delta+C(|U_\pm|+|w_b|+|\phi|+|y|)|U_\pm| .
+\]
+In particular a small residual tilt alone cannot force the
+first line. These claims also follow by solving the two
+cross equations for column $a$ as below.
+
+Initially bootstrap the small variables at a bound
+$r_0^{1/2}$, much larger than $\mathcal M$ and much
+smaller than $1/L$. On the first piece use $|x|\le r_0$,
+integrating the $x$ equation backwards from the end of
+any prefix and the odd equations forwards. On the last
+piece integrate all these equations forwards from data
+of size $\mathcal M$. The kernels have mass $O(L)$, so
+the small linear errors absorb both in the supremum and
+in the integral norm. This proves \eqref{eq:ss-integral}.
+By \eqref{eq:ss-reflection} the total value error in the
+residual rows is at most $\mathcal M\mathcal E$ and the total
+variation error is $\mathcal E$. Gronwall with the residual
+weights costs at most $L^C$ and gives $|w_b|+|\phi|\le\mathcal M$ and, on
+the first piece, $|y|\le\mathcal M$. This closes the bounds
+on each long piece given its entry data.
+
+\paragraph{Duration of the turn.}
+Between the two long pieces use \eqref{eq:ss-proj}. Write
+$I_0$ for this middle interval, which can be empty or truncated
+at $t_b$. Bootstrap its length at $C_0 L^2$ and the odd
+variables and $y$ at $r_0^{3/4}$. The $y$ equation gives
+$|y|\le\mathcal M$ because its positive rate costs
+$Cb/\ell_b$, with integral $O(\log L)$, and the integrated error is $O(L^2(\delta+r_0^{3/2}))$.
+Until $t_c$, with $|x|\ge r_0$, we have
+$\partial_t|x|\ge c|x|/L$ since
+$\delta+r_0^{3/2}=o(r_0/L)$. After crossing, $|x|\ge c_*/2$
+by the same inward inequality on that boundary, and
+$\partial_t|z|\le-c|z|/L$ down to $r_0$. Thus $C_0$ can
+be chosen to give a strict length bound. With
+$\chi=|x||z|+|y|+\delta$, we obtain
+\begin{equation}\label{eq:ss-turn}
+ \int_{I_0}\chi\,\frac{\dd t}{L}\le C,\qquad
+ \int_{t_a}^{t_d}|x|\,\frac{\dd t}{L}\le C/L,\qquad
+ \int_{t_a}^{t_d} k_{ab} x^2\,\dd t\le C .
+\end{equation}
+The first long piece contributes only $\mathcal E$ to the
+last two integrals by \eqref{eq:ss-integral}. On $I_0$ up to
+$t_d$ use exponential growth of $|x|$ and $|x|\le1/L$.
+After reaching $1/L$, growth to the fixed threshold $c_*$
+takes at most $CL\log L$ time, or the interval ends sooner.
+In particular $|P|$ cannot fall below $1/(2L)$.
+Finally $\int_{I_0} b/\ell_b\,\dd t=O(\log L/L)$:
+on $b<L^{-3}$ use the length bound; otherwise
+$\ell_b\ge L-3\log L$ and $\int_{b\ge L^{-3}} b\,\dd t=O(\log L)$.
+
+\paragraph{Odd equations through the turn.}
+We record the estimates for the linearization in the odd
+variables at zero, evaluated at the current even state. Write
+$W,\Theta,\Phi$ for the norms of the tilt, active angle and
+small angle in this linear system. Then
+\begin{align}
+ \dot W &\le C(b/\ell_b+|y|+\delta)W+
+        C(\chi/L)(\Theta+\Phi/L),\label{eq:ss-odd}\\
+ \dot\Theta &\le -c k_{ab}\Theta+C k_{ab}\chi W,\nonumber\\
+ |\dot\phi_{\rm lin}|&\le C\Phi/T+C(\chi/L)W .\nonumber
+\end{align}
+Here the estimates apply also to the values with additive
+$O(|(w,\theta,\phi)|^2)$ remainders. To verify the first
+row use the two active-to-small columns in the frame equations
+separately. For column $i$, the leading velocity is
+$i/(2\log(Ti))$ times the cross target column. Its remainder
+and its first derivatives in the normalized small block cost
+$Ci/\ell_i^2$ times the cross norm, by the logarithmic quotients
+(or the expansion before \eqref{eq:tail-lag}). With the active
+angle zero, taking the half-difference gives the principal
+term
+\[
+ -\frac{i}{2\log(Ti)}\big((C_c+A_{ii}I)w_i+A_{ji}w_j\big)
+\]
+for the other index $j$. The self term absorbs its $O(i/\ell_i^2)$
+correction; $|A_{ji}|\le C(|y|+\delta)$. The rotating active
+basis adds a skew action, which cancels in the norm.
+Differentiation in the active angle costs $C\chi/L$, since
+the two half-angle bases rotate without differentiating the
+radii. The small angle enters only the remainder; use
+\eqref{eq:ss-logcost} for the companion column. For the
+second row the intrinsic damping uses
+$\Lmean(a,b)\asymp k_{ab}$ and the skew compression is
+$O(\chi W)$. The within-block frame differences cost
+$C\chi W/L$ in both angular rows by the midpoint expansion.
+This proves \eqref{eq:ss-odd}.
+
+On every subinterval of $I_0$, the supremum of $\Theta$
+is bounded by its incoming value plus $C\sup W$. Inserting
+this in the other two rows and using \eqref{eq:ss-turn}
+gives a bounded propagator by Gronwall. For the values the
+integrated quadratic error is $O(L^2 r_0^{3/2})$, giving
+the bound $\mathcal M$ and closing the bootstrap. This also
+supplies the entry data used above for the last long piece.
+For the linear system, data $(0,0,j)$ give
+$W+\Theta+|\phi_{\rm lin}-j|\le C|j|(1/L+L^2/T)$.
+Indeed the source in the first row costs one more factor
+$1/L$. No bound on $\int k_{ab}$ is needed.
+
+\paragraph{Even variations up to $t_d$.}
+We explain which errors can be integrated. On $I_0$ the
+pointwise errors in the differentiated projection and
+angular equations are $\mathcal E$ by the value bounds,
+normalization and the estimate on $\partial E_w$.
+They cost $\mathcal E$ also in integral since $|I_0|=O(L^2)$.
+On $I_-$ the fast equations have pointwise errors $\mathcal E$;
+in the slow equations use instead \eqref{eq:ss-reflection}.
+In detail, in the $y,z$ equations the derivative error from
+removing the first line has integral $\mathcal E$; restoring
+the terms involving $x^2$ in \eqref{eq:ss-proj} also costs
+at most $C\int_{I_-}|x|=\mathcal E$. The errors of the
+isolated three-dimensional rows relative to the scalar weak
+target are $O((b/\ell_b+1/T)\mathcal E)$ after differentiation:
+the weak error and its derivative are small, and linear
+odd-to-even terms vanish at zero odd variables.
+Thus the $y,z$ errors have integral $\mathcal E$ all the
+way to $t_d$. Similarly $\sup|\partial H|\le\mathcal E$
+on the entire delay. Indeed in the residual equations its
+intrinsic coefficients cost $O(1/T)$ and the frame terms
+are even and vanish with the odd variables, costing
+$O(\mathcal M b/\ell_b)$ after differentiation. On $I_+$ the
+same residual estimates apply to $H$.
+
+For $\log b$ use the \emph{terminal} condition in
+\eqref{eq:ss-radial}. Write $\dot{\log b}=b(C_b-b)$.
+Throughout, $C_b=1+d_0y^2+O(\delta+|(w,\theta,\phi)|^2)$
+and $|\partial C_b|\le\mathcal E$ by normalization.
+Since $C_b-2b\ge c>0$, backwards integration gives
+\[
+ |\partial\log b(t)|\le \sup|\partial C_b|
+ \int_t^{t_b}b(s)\exp\left(-c\int_t^s b(v)\,\dd v\right)\dd s
+ \le C\mathcal E .
+\]
+This removes a possible factor of order $K$ in the derivative
+of the second return time. In particular
+$|\partial G(t_a)|\le\mathcal E$. In the rotating basis,
+$|\partial B_+|\le C|\partial\log a|+\mathcal E$ since
+the effect of $\theta$ on the symmetric part is quadratic.
+
+Put
+$X_*=\sup|\partial x|$, $Z_*=\sup|\partial z|$ and
+$A_*=\sup|\partial\log a|$ up to $t_d$. The $a$ row,
+integrated forward, gives
+\[
+ A_*\le C c_* X_*+\mathcal E.
+\]
+Indeed $\dot a=a^2(1+d_0 x^2-a+O(\mathcal E))$ reaches
+$3/4$ in bounded time, unless the interval ends sooner,
+and then the log derivative $a(1+d_0 x^2-2a)$ is uniformly
+negative for small $c_*$. The $z$ row is dissipative and the
+$x$ row has positive self coefficient at least $c/L$ when
+holding $z$ fixed. Integrating the former forwards and the
+latter backwards yields
+\[
+ Z_*\le C c_* (X_*+A_*)+\mathcal E,\qquad
+ X_*\le C c_* (Z_*+A_*)+\mathcal E .
+\]
+Here the cross coefficients cost $C|x|/L$ up to $\mathcal E$
+and we used \eqref{eq:ss-turn}. The terminal term in the $x$ estimate uses \eqref{eq:ss-bc}.
+All constants in these last
+bounds can be chosen independently of small $c_*$. Absorption
+therefore bounds all three suprema by $\mathcal E$.
+Now \eqref{eq:ss-bc} gives $|\partial y(t_d)|\le\mathcal E$.
+Differentiate the $y$ equation backwards from $t_d$.
+The terms differentiating its multiplier have integral
+$\mathcal E$: besides the terms in $b/\ell_b$ multiplied by
+$\mathcal M$, they cost at most $C\mathcal M k_{ab}|x|$ by
+normalization, and $\int_{t_a}^{t_d}|x|\le C$.
+The inverse scalar propagator costs a bounded factor by
+\eqref{eq:ss-turn}. Hence $\sup|\partial y|+|\partial P(t_a)|\le\mathcal E$.
+
+\paragraph{After a crossing.}
+If $t_d<t_b$, integrate forward.
+Until $|z|$ is below a small fixed threshold the elapsed time
+is $O_{c_*}(L\log L)$ by the preceding growth estimate and the
+$z$ equation. On this piece the
+$\log a$ variation has bounded forward kernel and bounded
+gain from $\partial x$. In fact its self coefficient is
+$\dot a/a-a^2$, so the kernel is
+$(a(t)/a(s))\exp(-\int_s^t a^2)$, with $a\ge a_0$.
+On $I_0$ the $y$ variation remains $\mathcal E$ by forward
+integration, since its positive rate costs $O(b/\ell_b)$
+and the terms varying the coefficient are multiplied by $y$.
+The remaining $x,z$ rows have coefficients $O(1/L)$ up to
+$\mathcal E$. Gronwall up to the small $z$ threshold thus
+costs at most $\exp(C\log L)=L^C$, using the running maximum
+for the $a$ estimate. Once $|z|$ is small, use
+$|x|^2=1-y^2-|z|^2$. The $z$ row has damping at least $c/L$,
+and its forcing from $\partial\log a$ costs $C|z|/L$.
+The bounded gain in the $a$ row and smallness of $|z|$ close
+the two bounds on the whole remaining interval. On $I_+$ the $z,y$ errors
+need only be pointwise $\mathcal E$, as both rows are damped
+at rate at least $c/L$ there. Thus
+\eqref{eq:ss-bc} gives the same estimates on both pieces.
+
+Hence $\partial G,\partial P$ are $\mathcal E$ throughout
+by \eqref{eq:ss-pre}, and $\partial w(t_a)$ is $\mathcal E$.
+It remains to propagate a pure angle.
+
+\paragraph{Odd variations on the long pieces.}
+In the fast odd rows the forcing from all other variations
+costs $\mathcal E$ pointwise. This follows by linearizing at
+the decoupled center used for \eqref{eq:ss-integral}, since
+the normalized variation is bounded and the base deviations
+are $\mathcal E$. The damping of order $1/L$ therefore
+transports $o(1)$ incoming variations of $w_a,\theta$ to
+$o(1)$ throughout. In the slow rows use the integrated
+remainder in \eqref{eq:ss-reflection}. The residual tilt
+equation has \emph{damping} at least $c b/\ell_b$ on
+the tilt itself, by the column formula in \eqref{eq:ss-odd}
+with the other line removed. Its other differentiated terms
+cost $\mathcal E b/\ell_b$: at zero tilt the symmetric
+blocks give no forcing, and the $\phi$ derivative vanishes
+on a decoupled companion line. The angle row costs $O(1/T)$
+intrinsically and $O(b/\ell_b)$ times the base tilt or cross
+compression in the frame correction. Here one must retain the
+tilt damping: an arbitrary factor $L^C$ could amplify the
+$O(1/L)$ angle-to-tilt error from the turn. Dropping only
+the nonpositive self term and using \eqref{eq:ss-logcost}
+and $K/T=o(1)$ gives
+$|\partial w_b|+|\partial\phi-j|=o(1)$ from the same
+incoming bounds. On $I_0$ use the pure-angle estimate after
+\eqref{eq:ss-odd}, with an integrated $\mathcal E$ error.
+Applying these estimates successively proves \eqref{eq:ss-out}.
+\end{proof}
+
+\subsection{The end of the turn}
+
+After the three radial conditions at least three input directions
+remain. We now impose two more homogeneous conditions. The time at which we impose them depends on the base
+trajectory. The next argument also explains why the last two
+conditions cannot simply be imposed when the second radius
+recovers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spike-shoot}]
+Work along the proposed sequence of interior failures.
+Starting at $t_b$ use a horizontal common active frame, initialized
+in the basis at $t_b$ of Lemma~\ref{lem:ss-lag}. This convention
+matters for variations: when $t_b>t_a$ each nearby solution uses
+its own ordered basis at the fixed time $t_b$. Thus the symmetric
+active variation on entry is measured in precisely the basis of
+\eqref{eq:ss-bc}. Reset the time to $T$ at $t_b$ and use the small
+block $Y/t$ thereafter. The two active radii stay uniformly
+positive on a fixed wait, after which the block is as close
+to its target compression as desired. Indeed the odd variables
+are $\mathcal E$ on a fixed wait by transposition, the paired
+active target entries are bounded below and the frame speeds
+are $O(1/L)$. Apply the coercivity argument after
+\eqref{eq:tail-change}. The proof of
+Proposition~\ref{prop:pair-decay} then applies with uniform
+constants, also to nearby failures. In its clock
+$u=\int_T^t \dd v/\log v$, with the fixed wait included,
+\begin{equation}\label{eq:ss-late}
+ |w|+|B_-|+|\phi|\le \mathcal E \e^{-\lambda u},\qquad
+ B_-=\skw B,\quad B_+=\sym B,
+\end{equation}
+for fixed $\lambda>0$. The even blocks and their inverses
+remain bounded. At each individual base point all variations of these
+coordinates are bounded on the infinite tail, without any
+uniform bound in the sequence. Indeed we chose an open germ
+with fixed split at a simple spectrum. The analytic path
+norm in the proof of Lemma~\ref{lem:graph} and the joint
+parameter argument in Corollary~\ref{cor:density} give bounded
+derivatives of the rescaled blocks and exponentially decaying
+derivatives of the subspace offsets in the target eigenbasis.
+The common frame approaches the limiting plane with integrable
+$u$-velocity, also after differentiation in that basis. Passing
+to horizontal bases therefore preserves bounded derivatives:
+the within-block change of basis solves an orthogonal transport
+equation with integrable differentiated coefficient. The final
+constant change from the target eigenbasis is smooth at the
+individual simple spectrum.
+
+Let $U$ be the first $u\ge0$ with $|P|\ge c_*$, possibly
+zero or infinite. Choose the last two conditions as follows:
+\begin{itemize}
+\item If $|P|$ reached $1/L$ during the delay, impose
+$\partial P(t_d)=0$ in the rotating basis.
+\item Otherwise impose $\partial P(U)=0$ if $U<\infty$.
+For $U=\infty$ impose just $j=0$.
+\end{itemize}
+Together with \eqref{eq:ss-radial} (or its zero-length
+version) these are at most five homogeneous linear conditions
+on six inputs. Choose a nonzero solution and normalize it as
+above. In the first case Lemma~\ref{lem:ss-lag} already applies
+and $|P(0)|\ge1/(2L)$ in the new clock. In the second case
+we must transport the condition back with constants independent
+of $U$.
+
+\paragraph{Transport through a possibly long wait.}
+Write $E_w=F^\top\diag(D_w-I,0)F$ and $l=\log t$.
+The common-frame target is
+$I+d_0(P,z)(P,z)^\top+E_w$, with $(P,z)$ denoting the stacked
+column. In particular its cross block is $d_0 zP^\top+(E_w)_{ca}$.
+In the following bounds a subscript $1$ denotes a variation
+norm. Let
+\[
+ R_1=|\partial P|,\quad
+ Z_1=|\partial z|+|\partial H|,\quad
+ D_1=|\partial E_w|,\quad B_1=|\partial B_+|,\quad
+ O_1=|\partial(w,B_-,\phi)|.
+\]
+For a small fixed $\gamma>0$ denote the supremum of
+$\e^{-\gamma u}f(u)$ on $[0,U]$ by $[f]$.
+In the second case, for small $c_*$ we have
+\begin{equation}\label{eq:ss-back}
+ [R_1]\le C c_*(Z_1(0)+B_1(0))+\mathcal E .
+\end{equation}
+
+Here are the details of the backward estimate. In this clock
+the common frame speed is
+\[
+ V_c=\tfrac12(d_0 zP^\top+(E_w)_{ca})B_+
+        +O((|P|+\delta)/l)+O(|(w,B_-,\phi)|^2).
+\]
+The first error is a smooth linear multiplier of the cross
+block with norm $O(1/l)$ through first derivatives, and the
+second follows by transposition, as in the proof of
+\eqref{eq:switch-W}. Since $P'=V_c^\top z$, $z'=-V_c P$,
+the $P$ row has positive self derivative in symmetric part,
+bounded below by a fixed $\lambda_0>0$ for $|P|\le c_*$:
+its principal part is $d_0|z|^2B_+/2$. In particular the
+fixed initial wait costs no expanding backward factor.
+Use $\gamma<\min(\lambda_0,\lambda)/4$ and integrate this
+row backwards with zero terminal data. When $U=\infty$,
+the terminal term vanishes by the individual boundedness above.
+This gives
+\[
+ [R_1]\le C\big(c_*([B_1]+[Z_1])+[D_1]+\mathcal E[O_1]\big).
+\]
+For the other rows, writing $J_1=R_1+Z_1+B_1+D_1$, the
+forward estimates are
+\begin{align*}
+ [D_1]&\le C D_1(0)+C\delta([J_1]+[O_1]),\\
+ [Z_1]&\le C Z_1(0)+C(c_*+L/T)[J_1]+\mathcal E[O_1],\\
+ [B_1]&\le C(B_1(0)+[D_1]+c_*[R_1])+
+       O(1/L)[J_1]+\mathcal E[O_1],\\
+ [O_1]&\le C O_1(0)+\mathcal E[J_1].
+\end{align*}
+Indeed $E_w$ evolves by orthogonal conjugation, so only
+the variation of its generator costs $O(\delta)$.
+The $z$ estimate follows from its equation, and the intrinsic
+$H$ velocity and its derivatives cost $O(l/t)$; the frame
+corrections in this even row are quadratic in the odd variables.
+For $B_+$ use the fast equation divided by $l$: its target
+variation costs $O(c_* R_1+D_1)$, and frame terms cost $O(1/l)$.
+The fast propagator has bounded gain on the fixed physical
+wait, then is uniformly damped by coercivity and small tracking
+error. The same applies to $B_-$. In the odd rows
+\eqref{eq:switch-odd}, the sources from even variations are
+bounded by $C\mathcal E\e^{-\lambda u}J_1$, after division
+by $l$ for $B_-$. More explicitly, on the slow rows the
+tilt has fixed damping with coupling $O(c_*+1/L)$ from the
+other odd rows, while the angle has coefficients
+$O(c_*+1/L+L/T)$; the fast skew row has bounded gain from
+the tilt. Integrating with the weight $\e^{-\gamma u}$
+and absorbing for small $c_*$ gives the last bound.
+All constants can be fixed before decreasing $c_*$.
+At entry $D_1(0)+|\partial H(0)|\le\mathcal E$ by the
+estimates in Lemma~\ref{lem:ss-lag} obtained before using
+\eqref{eq:ss-bc}, and $O_1(0)\le C$ by normalization.
+Substitution and absorption prove \eqref{eq:ss-back}.
+
+Consequently \eqref{eq:ss-bc} holds also in the second case,
+with a fixed $C_*$ independent of small $c_*$. This choice is
+consistent: the bounds before the first crossing in
+Lemma~\ref{lem:ss-lag} have constants independent of $c_*$,
+and the late argument up to \eqref{eq:ss-back} uses only
+uniform spectral bounds. Apply that lemma to obtain
+\begin{equation}\label{eq:ss-pure}
+ |v|\le\mathcal E,\quad |j|=1-o(1),\quad
+ \partial\phi(0)=j+o(1),\quad
+ |\partial(w,B_-)(0)|=o(1).
+\end{equation}
+All even entry variations in the displayed frame coordinates
+are $\mathcal E$. In the second case we now also have
+$[J_1]\le\mathcal E$. This already excludes $U=\infty$:
+we imposed $j=0$ in that case.
+
+\paragraph{The angular constraint.}
+In the first case the same conclusion $[J_1]\le\mathcal E$
+holds by a forward estimate. Indeed $|P(0)|\ge1/(2L)$ and
+the common velocity formula gives
+$\partial_u|P|\ge c|P|-C(\delta+\mathcal E^2)$
+up to the fixed level $c_*$. Hence $U=O(\log L)$.
+Over this interval the slow variational coefficients are
+bounded and the fast equations have bounded gain. The
+variation of constants estimates above, now integrating the
+$P$ row forwards, cost at most $\exp(CU)\le L^C$.
+More explicitly, on intervals of unit $u$ length the fast
+kernel (including its factor $l$) controls the fast supremum
+by a constant times its initial size and the slow supremum.
+Substitution in the slow equations and Gronwall give bounded
+gain per unit interval. The fixed physical wait has the same
+bound. Thus all variations cost at most $L^C$, and the even
+ones remain $\mathcal E$ since they start at this size and
+their forcing from odd variations carries the factor
+$\mathcal E$ by \eqref{eq:ss-late}. This is the reason for
+using the intermediate level $1/L$: it allows forward
+transport here without a large inverse factor for $y$ in
+\eqref{eq:ss-turn}.
+
+Starting at $U$, the trajectory
+enters the regime of \eqref{eq:switch-weighted} within a
+bounded amount of $u$ time, uniformly in the sequence. To
+verify this, after the fixed initial wait the tracking error
+$B_+-A$ is $o(1)$ after a further $O(\log L)$ physical time
+by the fast equation, where $A=I+d_0 PP^\top+(E_w)_{aa}$.
+If this wait has not already elapsed by $U$, the remaining
+time costs $o(1)$ in $u$ and changes $P$ by $o(1)$. On bounded $u$ intervals the resulting equation is
+\[
+ (|P|^2)'=d_0(1-|P|^2)|P|^2(1+d_0|P|^2)+o(1).
+\]
+Since $|P(U)|\ge c_*$, the small compression therefore
+comes arbitrarily close to $I$. Its largest eigenvalue stays
+close to one thereafter by the compression estimate in the
+proof of \eqref{eq:switch-gap}. That proof gives a strict
+gap for the comparison, since the active compression is at
+least $I-o(1)$ and the missing one at most $I+o(1)$, with
+tolerances chosen small. The comparison applies to the present
+family of failures, independently of their final pair.
+
+In particular on pulling \eqref{eq:switch-weighted} back to
+$U$ we obtain
+\begin{equation}\label{eq:ss-terminal}
+ |\partial\phi(U)|\le C|\partial(w,B_-)(U)|
+       +C\mathcal E\e^{-\lambda U}J_1(U).
+\end{equation}
+For detail, on this bounded transition the fast rows have bounded
+gain as above. The tilt variation has forcing $O(1/L)$ from
+the angle, the active skew variation has the same bound after
+division by $l$, and even forcing of the odd rows costs
+$C\mathcal E\e^{-\lambda U}J_1$. The angle has bounded
+coupling from the tilt and self coefficient $o(1)$. Thus the
+terminal tilt and skew and the change in angle are bounded
+by the right side of \eqref{eq:ss-terminal} plus
+$o(1)|\partial\phi(U)|$. The even variations on the transition
+cost $C(J_1(U)+O_1(U))$. Use the extra factor $W_1$ in
+\eqref{eq:switch-weighted} and absorb. Differentiation of
+that comparison is legitimate: at each base point the input
+belongs to a germ of failures, and all comparison times are
+finite for that point.
+
+For $U=0$ this contradicts \eqref{eq:ss-pure} immediately.
+For $U>0$ we give the last backward integration since the
+weight in \eqref{eq:ss-back} alone would not control the
+angle on an arbitrarily long interval. In \eqref{eq:switch-odd}
+the even forcing now costs $\mathcal E\e^{-(\lambda-\gamma)u}$.
+Put $V_1=|\partial(w,B_-)|$. For some fixed
+$0<\xi<\lambda-\gamma$ smaller than the tilt damping rate, set
+$\|f\|_\xi=\sup_{0\le u\le U}\e^{\xi u}|f(u)|$. Then
+\[
+ \|V_1\|_\xi\le C V_1(0)+(C/L)\|\partial\phi\|_\xi+\mathcal E .
+\]
+This estimate follows directly by integrating the
+fast skew row with its kernel of mass $O(1)$ after division
+by $l$, and absorbing its $O(c_*+1/L)$ coupling in the
+damped tilt row. The fixed physical wait has bounded gain.
+The angle equation \eqref{eq:switch-angle} has nonnegative
+principal self derivative, with error $O(\mathcal E\e^{-\lambda u})$.
+Integrating backwards from \eqref{eq:ss-terminal} gives
+$\|\partial\phi\|_\xi\le C_\xi\|V_1\|_\xi+\mathcal E$.
+Absorbing $C_\xi/L$ shows $\partial\phi(0)=o(1)$, again
+contradicting \eqref{eq:ss-pure}. This rules out the proposed
+sequence and proves the theorem.
+\end{proof}

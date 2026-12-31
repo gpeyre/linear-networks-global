@@ -1,0 +1,520 @@
+\section{Matching the tilt at the end of the delay}
+\label{sec:short-delay}
+
+The smaller target acts throughout the delay before a nearly
+reversed leading direction turns. The comparison in
+Section~\ref{sec:reversal-delay} keeps the starting rotation
+fixed. Even a small change of growth rate can then produce a
+large change of angle. Here we compare paths with the same
+\emph{outgoing} tilt. The small parameter becomes the size of
+the perturbation times the duration of the delay.
+
+\begin{theorem}[A cap controlled by the leading value and the smaller block]
+\label{thm:short-cap}
+Write $D=\diag(B,r)$ with $B$ positive diagonal, and set
+\[
+             H=\frac{r}{1+\|B\|_{\op}} .
+\]
+For each $d\ge2$ there are $c_d>0$ and $H_d<\infty$ such that
+\begin{equation}\label{eq:short-cap}
+ H\ge H_d,\qquad 1+R_{dd}\ge\exp(-c_d H/\log H)
+\end{equation}
+imply learning of the last direction. No power law relating
+$\|B\|_{\op}$ to $r$ is required.
+
+In dimension four, fix $0<a<b$. There are $c>0$ and $r_0$ such
+that for almost every ordered spectrum with
+$a\le\beta_1\le\beta_3\le b$ and $\beta_4=r\ge r_0$, the whole
+target is learned for Haar-almost every rotation in
+$1+R_{44}>\exp(-cr/\log r)$. In particular
+\begin{equation}\label{eq:short-volume}
+ P_4(D)\le \frac{4\sqrt2}{3\pi}\exp\left(-\frac{3cr}{2\log r}\right).
+\end{equation}
+\end{theorem}
+
+We prove the estimates along sequences. Write $\rho=1/H$ and
+use the coordinates of \eqref{eq:delay-scaled}, including
+the two fixed basis changes that put the starting rotation
+in reflection form. It suffices to study
+\begin{equation}\label{eq:short-regime}
+ p_0\to0,\qquad N=1+\log(1/p_0),\qquad \rho N\log N\to0 .
+\end{equation}
+Indeed, if uniform thresholds did not exist, we could take
+the constants in the exponents tending to zero and the lower
+thresholds tending to infinity. Starts bounded away from
+reversal were treated in Section~\ref{sec:finite-separation}.
+In this section $V$ will denote a new stopping time and
+$L=\log(1+V)$.
+
+\subsection{Prescribing the growing component}
+
+We let $J$ vary within the upper block, always keeping $P=ee^\top$
+fixed, $e=e_d$. The variations used later have
+$\|\partial J\|\le C\rho$. We may choose the accompanying
+variation of the initial tilt: at a putative separating boundary
+the symmetry test holds in \emph{every} rotation direction.
+Only the trajectory at which we test it must be kept fixed.
+
+\begin{lemma}[Matching at exit]\label{lem:short-match}
+In the chart $(h,M,y)$ of Lemma~\ref{lem:delay-polynomial}
+write $h_\pm=(h_l\pm h_r)/2$ for the half-sum and half-difference
+of the two transverse components. Fix a sufficiently small
+$\tau>0$. The first crossing after $v=1$ of
+\[
+   \sqrt{\log(1+v)}\,|h_+(v)|=\tau
+\]
+occurs at $V\asymp N\log N$. There is a pure solution
+($J=0$, penalty zero) starting at a possibly different reflection,
+with the same $h_+(V)$, such that at $V$
+\[
+ \sqrt L\,|h-\bar h|+\|M-\bar M\|+|y-\bar y|
+                              \le C\rho V=o(1).
+\]
+Here bars refer to the pure solution. The estimate holds also
+under complex perturbations of $J$ of size $O(\rho)$, with $V$
+and $h_+(V)$ fixed and the initial reflection adjusted
+holomorphically. At the original parameter this adjustment
+recovers the original start.
+\end{lemma}
+
+\begin{proof}
+Parametrize the reflections by $I-2nn^\top$ with
+$n=(\xi,\sqrt{1-\xi^\top\xi})$; initially $|\xi|^2=p_0$.
+Put $\delta=\|J\|+|\nu|$, where $\nu$ is the coefficient of
+the penalty ($1/r$ in the actual equation). At $v=1$,
+\begin{align*}
+ h_+&=c_*\xi+O((\delta+|\xi|^2)|\xi|),&
+ h_-&=O(\delta|\xi|),\\
+ M&=I+O(\delta+|\xi|^2),&
+ y&=2+O(\delta+|\xi|^2).
+\end{align*}
+The fixed-time map is analytic since the small radius is
+separated there. Block diagonality at $\xi=0$, reflection
+symmetry in $\xi$ and the pure equation \eqref{eq:delay-plane}
+give these expansions with $c_*>0$. Thus $h_+(1)$ is a local
+analytic coordinate for $\xi$, uniformly in the parameters.
+
+Put $\ell_v=\log(1+v)$, $s=1/y$, $D_0=(M-I,y-1-v)$ and
+$\mathcal L_M=\left(\begin{smallmatrix}0&M\\M^\top&0\end{smallmatrix}\right)$.
+The mixed multiplier for the signed radius $-s$ is
+\[
+ -(\mathcal L_M-sI)(2\log y\, I+\log\mathcal L_M^2)^{-1}
+\]
+by \eqref{eq:dominant-frame}. The mixed target columns are
+$-h+O((\delta+|h|^2)|h|)$. Consequently, for $v\ge1$ and
+$h,D_0,\delta$ sufficiently small,
+\begin{equation}\label{eq:short-split}
+ \begin{aligned}
+ h_\pm'&=\pm a_\pm(v)h_\pm+f_\pm,\qquad
+          a_\pm(v)=\frac{1\mp(1+v)^{-1}}{2\ell_v},\\
+ |f_\pm|&\le C(\delta+|D_0|+|h|^2)|h|/\ell_v,\qquad
+ |D_0'|\le C(\delta+|h|^2).
+ \end{aligned}
+\end{equation}
+The last bound uses $y'=l^\top(P+J)k+\nu s$ for the two
+small vectors $l,k$, and the quadratic compression of $P$.
+These are analytic estimates on a uniform complex neighborhood:
+the inverse in the multiplier is $O(1/\ell_v)$ there, and
+the middle block stays near $I$. In particular the derivative
+of $D_0'$ in $D_0$ is $O(\delta+|h|^2)$, and in $h$ it is
+$O(|h|)$, by the same expansion. For complex arguments
+transposes in the equations remain bilinear; all bounds use
+ordinary Hermitian norms.
+
+For the real trajectory the cone $|h_-|\le |h_+|$ is inward
+pointing, and $(\log|h_+|)'\asymp 1/\ell_v$ inside it.
+Hence before the crossing
+\[
+           \int_1^v |h(w)|^2\,\dd w
+           \le C\ell_v |h_+(v)|^2\le C\tau^2 .
+\]
+Until $v=C_1 N\log N$ the drift of $D_0$ is thus at most
+$C(\tau^2+\rho C_1N\log N+p_0)$, closing the smallness
+assumption. Integrating the two logarithmic bounds, using
+$\int_1^v\dd w/\ell_w\sim v/\log v$, gives the asserted
+crossing for $C_1$ sufficiently large.
+
+For the comparison fix this $V$. Solve the $+$ equation
+backwards from its prescribed endpoint and the $-$ and $D_0$
+equations forwards from their values at $1$, expressed in terms
+of $h_+(1)$. Use the norms
+\[
+ \|h\|_w=\sqrt L\sup_{1\le v\le V}
+    \exp\left(\theta\int_v^V\frac{\dd u}{\ell_u}\right)|h(v)|,
+       \qquad \|D_0\|_\infty ,
+\]
+where $\theta>0$ is smaller than both the cone growth constant
+and $1/4$. The two scalar Green kernels in \eqref{eq:short-split}
+have bounded mass in $\dd v/\ell_v$ in this weight, since
+$a_\pm\ell_v\ge1/4$. Also $\int_1^V|h|^2\le C\|h\|_w^2$
+by $\ell_v\le L$. Thus on a ball of radius $b_0$ in the sum
+norm the integral map has size and Lipschitz constant bounded
+respectively by
+\[
+       C(\tau+V\delta+b_0^2),\qquad C(V\delta+b_0).
+\]
+Indeed the initial $-$ row costs $O(\delta)$ in operator
+norm, and the initial $D_0$ row costs $O(b_0)$; the integral
+terms follow from the preceding derivative bounds, with
+$|h|^2$ estimated in $L^1$ also for products of variations.
+Choose $b_0$ small, then $\tau$ and $V\delta$ small.
+The cone estimates put the actual solution in this ball.
+
+The fixed point is holomorphic for $\delta<c_0/V$ by uniform
+iteration. At zero parameters uniqueness and orthogonal
+symmetry give the planar solution in the plane selected by
+$h_+(V)$ (equivalently, solve the same contraction in this
+invariant plane). Cauchy's estimate between zero and parameters
+of size $O(\rho)$ proves the comparison.
+\end{proof}
+
+\subsection{Following the two extreme directions}
+
+We next show that an $o(1)$ error in the units of
+Lemma~\ref{lem:short-match} suffices. The nearly singular direction
+must be tracked separately: its angular speed involves
+$\log(z/s)$ rather than $\log z$. Throughout, statements for the
+perturbed paths are uniform for the adjusted starts in that lemma,
+including on a complex disk $J+w\partial J$, $|w|\le 2$.
+
+\begin{lemma}[Entry after a short physical delay]\label{lem:short-entry}
+Under \eqref{eq:short-regime} there is an entry time
+$v_{\rm in}=V+O(L)$ with the following properties. In the top
+chart of \eqref{eq:dominant-frame}, with $h_{\rm top}$ the two
+transverse components and $M_{\rm rem}$ the remaining block,
+\begin{align}
+ |h_{\rm top}|+|z/r-1|&\le C\exp(-c(\log r)^3),
+                                      \label{eq:short-fast}\\
+ M_{\rm rem}&=Y_V+o(1),\qquad \|M_{\rm rem}^{-1}\|_{\op}\le CV .
+                                      \label{eq:short-rem}
+\end{align}
+Here $Y_V$ is a partial isometry of rank $d-2$, independent
+of $w$. The derivatives at $w=0$, at fixed entry time, satisfy
+the same fast estimate and $\partial M_{\rm rem}=o(1)$.
+\end{lemma}
+
+\begin{proof}
+We use the small column as a coordinate until the growing
+radius separates. We then follow both columns and transport
+the other directions without choosing their singular vectors.
+
+\paragraph{Reaching a fixed large radius.}
+At $V$ the pure path has $p=\tau^2/L$, $1\le z\le1+C\tau^2$
+and $1/s=V+1/z$. Fix a large constant $q_0$ and let $Z=\exp q_0$.
+In time $(v-V)/L$ and variables $z,Lp$ the pure equations are
+\[
+  \dot z=z^2(Lp),\qquad
+  L\dot p=L\Lmean(z,s)(Lp)(1-p).
+\]
+Here $L\Lmean(z,s)=z+o(1)$ uniformly up to $Z$ on bounded
+time intervals. The crossing takes bounded rescaled time,
+is transverse, and the pure value $p_Z$ there satisfies
+\[
+            Lp_Z=\tau^2+\log(Z/z(V))+o(1).
+\]
+The full chart $(\sqrt L h,M,y/(1+V))$ has uniformly bounded
+field and first derivatives in this time on a fixed tube about
+the pure segment. Indeed the mixed multiplier above is $O(1/L)$,
+both mixed inputs are $O(1/\sqrt L)$, and the upper compression
+is $O(1/L+\rho)$. The change of field at fixed state is
+$O(L\rho)=o(1)$. Continuous dependence and the simple singular
+value at $Z$ therefore give $o(1)$ errors in these units
+at the corresponding crossing, holomorphic in $w$. For complex
+paths crossing means the local analytic continuation of the
+hitting time, by the implicit function theorem.
+
+\paragraph{Three blocks.}
+Use orthogonal frames with the top and small columns singled
+out and no internal rotation of the middle columns:
+\[
+ X=U\diag(z,M,-s)W^\top,\qquad
+ U^\top e=(x,m,a),\qquad W^\top e=(y,n,b).
+\]
+Here $M$ now has size $d-2$ and $y$ denotes a projection.
+For $d=2$ the middle rows are absent. Choose the top signs
+so $x,y$ are positive on the pure path. At $Z$ we have
+\begin{equation}\label{eq:short-start}
+ \begin{gathered}
+ x,y=\sqrt{p_Z}+o(L^{-1/2}),\quad |m|+|n|=o(L^{-1/2}),
+ \quad a,b=1+o(1),\\
+ M=I+o(1),\qquad s(1+V)=1+o(1).
+ \end{gathered}
+\end{equation}
+Indeed, the projection of $e$ off the small column has size
+$O(L^{-1/2})$, and within that complement the top line is
+$o(1)$ from the pure line by the fixed gap at $Z$.
+Choose the two middle frames $o(1)$ from the same pure frame
+$E$ in $e^\perp$ by orthogonal projection and normalization.
+
+Use $q=\log z$ up to $q_c=\log(\kappa r)$ for a small fixed
+$\kappa>0$. Put $\lambda=\log(1/s)$ and
+$\chi=xy+(U^\top JW)_{11}-z/r$, so $\dd v/\dd q=1/(z\chi)$.
+Let $A=(A_l,A_r)$ and $C=(C_l,C_r)$ denote the middle
+components of the derivatives of the top and small columns,
+respectively, in their own frames. Let $u=(u_l,u_r)$ denote
+the small components of the top derivatives. With primes in
+$q$, \eqref{eq:dominant-frame} gives
+\begin{align}
+ A&=\frac{I+\mathcal L_M/z}{2q I-\log\mathcal L_M^2}
+                   \frac{(my,nx)+j_A}{\chi},\nonumber\\
+ C&=-\frac{\mathcal L_M-sI}{2\lambda I+\log\mathcal L_M^2}
+                   \frac{(mb,na)+j_C}{z\chi},\nonumber\\
+ u&=\frac{I-(s/z)S}{2(q+\lambda)}
+                   \frac{(ay,bx)+j_u}{\chi},
+       \qquad S(\alpha,\beta)=(\beta,\alpha), \label{eq:short-mixed}\\
+ M'&=\frac{\K_M(mn^\top+J_{mm}-M/r)}{z\chi},\qquad
+ (1/s)'=\frac{ab+J_{ss}+s/r}{z\chi}.\nonumber
+\end{align}
+Here fractions of commuting matrices use inverse denominators.
+The $j$'s are the corresponding mixed columns of $U^\top JW$,
+and $J_{mm},J_{ss}$ its middle and last diagonal blocks.
+All are $O(\rho)$ for bounded frames. Since $Je=J^\top e=0$,
+$j_A,j_u$ are even $O(\rho |(m,n,a,b)|)$ near top alignment.
+Orthogonality gives
+\begin{equation}\label{eq:short-proj}
+ m'=-x A_l-a C_l,\quad x'=m^\top A_l+a u_l,\quad
+ a'=m^\top C_l-x u_l ,
+\end{equation}
+and the right counterparts. In deriving the middle row of
+\eqref{eq:short-mixed} we used the freedom to transport the
+middle frames with zero internal velocity.
+
+\paragraph{Until $q$ is comparable with $L$.}
+Fix $K$ large and put $q_*=\min(KL,q_c)$,
+$p_*(q)=q/(q+L)$. We claim that uniformly for $q_0\le q\le q_*$
+\begin{equation}\label{eq:short-track}
+ \begin{aligned}
+ x^2,y^2&=p_Z+(1-p_Z)\frac{q-q_0}{q+L}+o(p_*),\\
+ |(m,n)|&\le o(L^{-1/2})(q_0/q)^{1/4},\\
+ M&=I+o(1),\qquad \lambda=L+o(1).
+ \end{aligned}
+\end{equation}
+The first comparison function, denoted by $p_c$, solves
+$p_c'=(1-p_c)/(q+L)$ and is comparable to $p_*$. Work first
+with relative errors in the squared projections bounded by
+a small constant depending on $K$, $|(m,n)|\le L^{-1/2}$,
+$\|M-I\|+|\lambda-L|\le 1/4$, and bounded frames.
+The two projections use the positive square roots. Since
+$\rho(1+V)=o(1)$, $q_c-L\to\infty$; thus $p_*(q_c)\ge1/2$.
+The ratio $\e^q/(r p_*)$ is increasing, so for small $\kappa$
+we have $|\chi|\asymp p_*$ and $\Re(xy/\chi)\ge 9/10$.
+
+Write $m_0=|(m,n)|$. In the first row of \eqref{eq:short-proj}
+and its counterpart the principal term is
+$-xy(m,n)/(2q\chi)$. The multiplier error costs
+$C(q^{-2}+\e^{-q}/q)m_0$, including the $C$ row since
+$Lp_*\ge q/(1+K)$. Thus for $q_0$ sufficiently large,
+\[
+ m_0'\le-\frac{m_0}{3q}
+            +C\rho\left(\frac1{q\sqrt{p_*}}+
+                              \frac{\e^{-q}}{Lp_*}\right).
+\]
+This norm inequality also holds for complex paths by taking
+real parts. Integration proves the second row of
+\eqref{eq:short-track}, since $\rho L^j\to0$ for every fixed
+$j$. The last two rows of \eqref{eq:short-mixed} give
+\[
+ \int_{q_0}^{q_*}|M'|\,\dd q
+ \le C\int_{q_0}^{q_*}\frac{\e^{-q}}{p_*}(m_0^2+\rho)\,\dd q=o(1),
+ \qquad |\Delta(1/s)|+|\Delta v|\le CL .
+\]
+In particular $\lambda=L+o(1)$.
+
+For $X_1=x^2$ the contribution of the small column to $X_1'$
+is $(1-X_1-m^\top m)xy/((q+\lambda)\chi)$ up to terms from
+$j_u$ and $s/z$. Subtracting the scalar equation for $p_c$
+therefore gives
+\[
+ \left|X_1'-\frac{1-X_1}{q+L}\right|
+ \le C\left(\frac{m_0^2}{q}+\frac{|\lambda-L|}{(q+L)^2}
+       +\frac{\e^q}{rq}+L^2(\rho+\e^{-L})\right).
+\]
+The integrated first two errors are $o(1/L)$ and the last
+is exponentially small in $L$. The third integrates up to
+$q$ to at most $C\e^q/(rq)=o(p_*(q))$: split at $L/2$.
+The same proof for $y^2$ proves the first row of
+\eqref{eq:short-track}.
+
+For clarity, boundedness of the complex frames in this
+continuation argument follows from
+\[
+ \int_{q_0}^{q_*}(|A|+|C|)\,\dd q=o(1),\qquad
+ \int_{q_0}^{q_*}|u|\,\dd q
+       \le C\int_{q_0}^{KL}\frac{\dd q}{\sqrt{q(q+L)}}+o(1)
+       \le C_K .
+\]
+For the first bound use $|A|\le C(m_0/(q\sqrt{p_*})+
+\rho/(qp_*))$ and $|C|\le C\e^{-q}(m_0+\rho)/(Lp_*)$.
+The leading constants here are independent of the frame
+bound; terms from $J$ are $o(1)$ for any fixed bound.
+The frame equation thus closes a sufficiently large fixed bound
+by Gronwall. In particular both middle frames remain $E+o(1)$.
+This completes the continuation proof of \eqref{eq:short-track}.
+
+\paragraph{Longer growth intervals.}
+If $q_c>KL$, we cannot charge an $O(\rho/q)$ error on the
+whole remaining interval: $\log r$ has no upper bound in terms
+of $H$. Instead put $b_0=|(m,n,a,b)|$. At $KL$ this is
+$O(K^{-1/2})$ by \eqref{eq:short-track} and
+$a^2=1-x^2-m^\top m$, with the analogous identity for $b$.
+For small $b_0$, $x,y=1+O(b_0^2)$ and $\Re(xy/\chi)\ge 9/10$.
+The principal terms on $(m,n)$ and $(a,b)$ are respectively
+$-xy/(2q\chi)$ and $-xy/(2(q+\lambda)\chi)$ times those vectors.
+Using the improved bound on $j_A,j_u$ and the factor $1/z$
+in the $C$ row gives, for some $c_1>0$,
+\begin{align*}
+ b_0'&\le -c_1 b_0/q+C\rho\e^{-q}/L,\\
+ m_0'&\le -c_1 m_0/q+C\rho b_0/q+C\rho\e^{-q}/L.
+\end{align*}
+Indeed the remaining homogeneous errors in the first
+inequality cost $C(q^{-1}+\rho+q\e^{-q}/L)b_0/q$.
+For the second, the $C$ row costs at most
+$C\e^{-q}(m_0+\rho)/L$. Thus $\int b_0\,\dd q/q=O(K^{-1/2})$
+and $\int m_0\,\dd q/q=o(1)$ on this interval.
+The frame velocities have bounded integral, with
+$\int(|A|+|C|)\,\dd q=o(1)$, and the changes in $M,1/s,v$
+are $O(\e^{-KL})$. These estimates close the same frame
+and block bounds, taking $K$ large first. They also show that
+along subsequences the limiting projections at $q_c$ are real:
+if $q_c/L$ stays bounded, use \eqref{eq:short-track} with
+a larger fixed $K$ (the small projections take the positive
+roots there); if $q_c/L\to\infty$, the first inequality gives
+$b_0(q_c)=o(1)$ by its integrating factor.
+
+\paragraph{Relaxation at the top.}
+At $q_c$ we thus have, after extraction, $x,y\to x_*>0$,
+$a,b\to a_*\ge0$, with $x_*^2+a_*^2=1$ and $x_*^2\ge1/2$.
+Put $\ell=\log r$, $f=r/z$ and use time $\omega$ starting
+at this crossing, $\dd\omega/\dd v=z/\ell$. In
+\eqref{eq:short-mixed} replace $1/\chi$ by $\ell$ and take
+derivatives in $\omega$. The scalar equation is
+\[
+           \dot f=\ell\big(1-(xy+(U^\top JW)_{11})f\big),
+                        \qquad f(0)=1/\kappa .
+\]
+On bounded $\omega$ intervals $f$ stays in a fixed complex
+neighborhood of a compact positive interval. To see the
+simultaneous comparison, pass to $L/\ell\to\theta\in[0,1]$.
+As long as $f$ stays in this neighborhood, $q=\ell+O(1)$;
+the angular equations converge uniformly on compact sets
+to equations with $m=n=0$ invariant and, on the symmetric
+solution from $(x_*,a_*)$,
+\[
+   \dot x=\frac{a^2x}{2(1+\theta)},\qquad
+   \dot a=-\frac{x^2a}{2(1+\theta)},\qquad y=x,\quad b=a.
+\]
+Indeed $\ell/(q+\lambda)\to1/(1+\theta)$, $\ell/q\to1$
+and $\ell/z\to0$. The limiting equations for the projections
+are independent of $f$. Ordinary continuous dependence gives
+$o(1)$ errors, uniformly up to a first exit. In the scalar
+equation the coefficient of $f$ divided by $-\ell$ is then
+$o(1)$ from the real limiting $x^2\in[1/2,1]$. Comparison
+with that scalar real equation costs $o(1)$ by convolution
+with $\ell\exp(-\ell\omega/3)$, ruling out exit. Frame
+bounds follow as before, and the middle frames move by $o(1)$.
+
+After a sufficiently large fixed time $b_0$ is small and $f$
+is close to one. In the same equations the two principal
+damping coefficients for $(m,n)$ and $(a,b)$ now have real
+parts bounded below by a positive constant. With dots in
+$\omega$ they give
+\begin{align*}
+ \dot b_0&\le-c_2 b_0,\qquad
+ \dot m_0\le-c_2 m_0+C(\rho+\ell/r)b_0,\\
+ \frac{\dd}{\dd\omega}|f-1|
+          &\le -\ell |f-1|/2+C\ell b_0^2 .
+\end{align*}
+In the first inequality the $C$ row is multiplied by $a,b$
+or $m,n$; the top target error is $O(\rho b_0^2)$ because
+both top vectors are within $O(b_0)$ of $e$. Up to
+$\omega=\ell^3$ the changes of $M,1/s,v$ are $O(\ell^4/r)$
+and the additional integral of $|A|+|C|$ is $o(1)$.
+Thus the frame and scalar bounds persist. We obtain
+\eqref{eq:short-fast} and \eqref{eq:short-rem}: the middle
+columns still equal $E+o(1)$, the signed last radius has
+size $(1+o(1))/V$, and $Y_V$ is $EE^\top$ on $e^\perp$,
+transformed back to the original two bases. The top direct
+rotations differ from the identity by the fast error.
+
+Finally $v_{\rm in}-V=O(L)$ on the parameter disk, so its
+derivative is $O(L)$ by Cauchy's estimate. The same estimate
+gives the claimed state derivatives at moving entry, as
+$Y_V$ is independent of the perturbation. At entry the
+velocity in $v$ of the fast rows is bounded by a polynomial
+in $r$ times their exponentially small size, by the gap and
+$V=o(r)$. The remaining row has velocity
+$O(\rho)+O(\exp(-c' \ell^3))$ by target compression and the
+frame bound. Since $\rho L=o(1)$, freezing the time preserves
+all derivative estimates.
+\end{proof}
+
+\subsection{Consequences for the exceptional set}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short-cap}]
+For the first assertion take a sequence contradicting the
+claim as in \eqref{eq:short-regime}. Since $V=o(H)$ and $H\le r$,
+Lemma~\ref{lem:short-entry} supplies the entry data for the
+all-time argument of Lemma~\ref{lem:finite-transfer}, with
+$k=4$ and no incoming forcing. That argument only needs
+$\|B\|_{\op}=o(r)$, $\|M_{\rm rem}\|_{\op}\le 2$ and
+$\|M_{\rm rem}^{-1}\|_{\op}\le r$ besides the fast estimate.
+It proves learning of the last direction, a contradiction.
+
+For the second assertion suppose no uniform constants work.
+Take $r\to\infty$ and constants in the cap exponent tending
+to zero. As in the proof of Theorem~\ref{thm:delay-four},
+the allowed region is connected, contains the identity, and
+only a pair in the bottom triple can be lost. Positive measure
+of failures at generic spectra would give contacts with
+\eqref{eq:finite-exp} for a fixed nontrivial symmetry along
+a subsequence. Away from reversal the compact argument of
+Theorem~\ref{thm:finite-separation} already excludes such
+contacts. Otherwise $H\asymp r$ gives \eqref{eq:short-regime}.
+
+We verify the one change to the symmetry argument, namely
+which three derivatives to use. For each skew $3$-by-$3$
+matrix $A$, put $O(w)=\diag(\exp(wA),1)$. In the original
+bases replace $J$ by $O(w)^\top J$, and use
+Lemma~\ref{lem:short-match} in the fixed reflection bases
+to adjust the starting reflection. Denote the resulting
+start in original bases by $R(w)$. The path with initial
+rotation $O(w)R(w)$ and \emph{fixed} target is obtained by
+multiplying the adjusted solution on the left by $O(w)$.
+For real $w$ this is a curve of rotations through the contact:
+the reflection determinant is constant and $R(0)=R$.
+By Lemma~\ref{lem:short-entry} and equivariance of the direct
+rotations its derivative satisfies
+\[
+       \partial M_{\rm rem}=A M_{\rm rem}+o(1)
+\]
+and the fast rows have exponentially small derivatives.
+Here the Cauchy argument applies unchanged to the analytic
+family $O(w)^\top J$, uniformly $O(\rho)$ on a fixed disk.
+
+After extraction $Y_V\to Y$ of rank two. The all-time estimate
+above now gives exactly \eqref{eq:delay-data} for these three
+variations. The initial tangents may depend on the contact.
+This is legitimate: \eqref{eq:finite-exp} holds separately
+for every tangent at each contact, and its constants need
+not be uniform for the terminal terms to vanish. No earlier
+variation enters the forcing bound because the incoming
+forcing is zero. Lemma~\ref{lem:delay-window} and the backward
+comparison in Theorem~\ref{thm:delay-four} therefore imply
+$gY=Y$ and $g(AY)=AY$ for every skew $A$. As proved there,
+this contradicts nontriviality of $g$. Integrating the same
+last-coordinate density gives \eqref{eq:short-volume}.
+\end{proof}
+
+\paragraph{Where the argument stops.}
+For bounded smaller targets the result reaches delays of
+order a small constant in physical training time. It does
+not exclude open failure sets at a fixed spectrum inside
+the remaining cap. The obstruction in this proof is specific:
+when $\rho V$ is large, the middle block may already have
+evolved far from the identity by the time the tilt emerges.
+The matching argument only needs a small perturbation of
+that block, but does need it throughout the delay.
+Section~\ref{sec:all-time-polar} treats delays of arbitrary
+duration for the leading direction alone. The angular
+derivatives needed for the remaining triple are the reason
+for keeping the short-delay analysis here.

@@ -1,0 +1,676 @@
+\section{Can failures accumulate along a single curve?}
+\label{sec:isolated-rays}
+
+The interval in Theorem~\ref{thm:interval-wall} gives much more
+than a sequence of failures. We now show that, at the first
+exchange, even a sequence would force the fast symmetry of
+Theorem~\ref{thm:fast-symmetry} along the curve. The difficulty
+is that the times at which the surviving axis changes are no
+longer ours to choose. We therefore identify the dominant
+angular response at \emph{every} sufficiently late time.
+
+Use $a,b,c,\alpha,\beta$ as in Section~\ref{sec:switch-tail},
+$\lambda=b(c-b)/2$, and the full-measure set of spectra in
+Section~\ref{sec:fast}. In dimension three use just the
+three-axis exclusions: Lemma~\ref{lem:ray-powers} and the
+nonresonance of distinct rates in \eqref{eq:interaction-low}
+in units of $\lambda$. The lists involving extra axes are empty.
+In every dimension the exceptional spectra are independent of
+the curve.
+
+\begin{theorem}[Isolation or fast symmetry]\label{thm:isolated-rays}
+Let $R(h)$ be real analytic with $R(0)$ losing $\{1,3\}$,
+and suppose the curve does not identically lose that pair
+near zero. Exactly one of the following holds.
+\begin{enumerate}
+\item For some $C,p>0$, all sufficiently small $h\ne0$ satisfy
+$\tau_D(R(h))\le C|h|^{-p}$. In particular the failure at zero
+is isolated on the curve.
+\item One symmetry $g\in\mathfrak G$ reversing the missing angle
+($\chi_0(g)=-1$) satisfies, for every $j\ge0$,
+\begin{equation}\label{eq:ray-all-fast}
+       (I-g)\partial_h^j X_t(R(h))|_{h=0}
+                            =O_{j,\nu}(\e^{-\nu t})
+\end{equation}
+for every $0<\nu<\mu=\Lmean(b^2,\beta_4^2)$ if $d\ge4$.
+Moreover, writing $m$ for the order at zero of the vector
+$G(R(h))$ of Section~\ref{sec:switch-tail},
+\begin{equation}\label{eq:ray-long}
+ \liminf_{h\to0}\frac{\log(1+\tau_D(R(h)))}
+             {\log(1/|h|)\log\log(1/|h|)}
+       \ \ge\ \frac{m\mu}{\lambda\alpha}.
+\end{equation}
+In dimension three this alternative instead requires
+$gR(h)=R(h)$ identically and all nearby rotations on the curve fail.
+\end{enumerate}
+\end{theorem}
+
+In higher dimensions the second alternative is a necessary
+condition for accumulation. It allows very slow successful runs.
+It makes no assertion that the symmetry is exact at finite time.
+
+\begin{corollary}[Finitely many failed angles]\label{cor:finite-turns}
+For almost every spectrum in dimension three and \emph{every}
+nonzero skew matrix $\Omega$, only finitely many distinct
+rotations on the full circle $\exp(s\Omega)$ fail.
+\end{corollary}
+
+\begin{proof}
+It suffices to use the compact half-turn interval in each
+orientation. A failure losing $\{1,2\}$ is isolated there by
+Lemma~\ref{lem:local} and Theorem~\ref{thm:ray}, including at the
+endpoint by analyticity across it. At a failure losing $\{1,3\}$,
+the same theorem excludes a whole interval with that split.
+Theorem~\ref{thm:isolated-rays} therefore gives isolation, since
+its second alternative would again give a whole failed interval.
+The remaining failure, retaining only $a$, is the half-turn
+about $e_1$ by Theorem~\ref{thm:middle}. Its entire circle
+decouples and all other angles succeed by Theorem~\ref{thm:plane}.
+The failure set is closed, so isolation gives finiteness.
+\end{proof}
+
+\subsection{The time at which the axis changes}
+
+Work at a fixed late entry $t_0$ in the first chart. Keep
+$u=\int_{t_0}^t\dd s/\log s$ and $L=\log t$.
+A coefficient means a Taylor coefficient in $h$ at zero,
+at fixed time. The first growing order is the least one whose
+coefficient is not $O_\epsilon(\exp(\epsilon u))$ for every
+$\epsilon>0$.
+By the coefficient dichotomy in Lemma~\ref{lem:ray-scale} and
+the linearization in Proposition~\ref{prop:ray-higher}, if
+such an order $k$ exists, the corresponding common angle
+coefficient $a_k$ satisfies $a_k'/a_k\to\lambda$. Neither that
+dichotomy nor the polynomial remainder estimate
+\eqref{eq:ray-remainder} uses failure away from zero.
+
+\begin{lemma}[Departure without a failure hypothesis]\label{lem:free-ray}
+If there is no growing coefficient, the first alternative of
+Theorem~\ref{thm:isolated-rays} holds. Otherwise put
+\[
+  \sigma=\lambda/k,\qquad
+  r(u)=(\delta/|a_k(u)|)^{1/k},\qquad \delta>0\ \text{small}.
+\]
+On the disk $h=r(u)\xi$, $|\xi|\le 3$, the translated limits
+at time $u+v$ are the rotation arc of \eqref{eq:ray-orbit}.
+With the sign of the third axis chosen appropriately, in the
+analytic linearizing coordinate $q$ of \eqref{eq:selection-arc}
+they satisfy
+\begin{equation}\label{eq:free-arc}
+          q(\tan\theta(v,\xi))=\delta\e^{\lambda v}\xi^k .
+\end{equation}
+This holds while the right side is small; for either real
+sign the arc continues on every fixed forward interval.
+\end{lemma}
+
+\begin{proof}
+\textit{When the common tilt grows.}
+Apply the rescaled-disk proof of Lemma~\ref{lem:ray-scale}
+through \eqref{eq:ray-remainder}. There is no need to assume
+decay of the odd variables on a real interval. Indeed the
+limiting slow equations for the two subspaces have just one
+growing direction and the other transverse rates are strictly
+negative. The argument at the cut in
+Lemma~\ref{lem:passage-angle} places every backward limit on
+the common rotation arc. The scaled small block is constant in
+its rotating bases, hence equal to its value $-\diag(1/a,1/c)$
+at $v=-\infty$. This identifies the limits for real parameters
+of both signs, hence on the disk by analyticity. For each fixed
+$v$ the available parameter radius is at least $2\e^{-\sigma v}$
+by taking the disk at $u+v$. Thus the coefficient of degree $i$
+in the left side of \eqref{eq:free-arc} is $O_i(\e^{i\sigma v})$
+at both ends, but evolves at rate $\lambda$. Only $i=k$ remains,
+with the stated coefficient by the definition of $r$.
+This also gives uniqueness of the limit. The bounded forward
+continuation follows from the same fast convolution as in
+Lemma~\ref{lem:passage-angle}.
+
+\paragraph{When no coefficient grows.}
+We give details since a small angle might start recovering
+before the common tilt becomes appreciable. At every fixed
+order the coefficients of $x,p$ in \eqref{eq:chart} then
+decay exponentially in $u$. Indeed the $x$ equation vanishes
+at $x=0$. Induction leaves a hyperbolic linear equation with
+exponentially decaying forcing: terms involving the current
+$p,Z$ coefficients multiply the exponentially small reference
+$x$, and the other terms contain lower $x$ coefficients.
+Forward and backward convolution as in the proof of
+Lemma~\ref{lem:ray-scale} gives exponential decay, since
+subexponential growth permits the backward integral. The
+fast $p$ equation gives the same conclusion by stable
+convolution, using independence of $Z$ at $x=0$.
+
+Project the entry curve onto the graph with identical stable
+inputs. Through order $m-1$ the trajectories agree. At order
+$m$ the difference is a homogeneous variation with zero stable
+inputs and nonzero unstable input. The integrated cone estimate
+\eqref{eq:residence-cone}, applied to this variation, bounds
+its unstable norm below by $c(t/t_0)^\beta$. The common tilt
+coefficient decays, and the projected skew coefficient is
+bounded by the uniform analytic graph contraction. Hence
+$|[h^m]\skw Z|\ge c' t^\beta$ eventually. Lower skew
+coefficients decay exponentially in $u$: on the projected real
+family this follows from \eqref{eq:ceiling-local} and exponential
+decay of $p,x$, and for each derivative by interpolation on its
+fixed complex disk as in Lemma~\ref{lem:ray-scale}.
+
+Take $s$ given by $u(s)=B\log(1/|h|)$ with $B$ sufficiently
+large for all the preceding exponential errors through order
+$m$ to be $o(|h|^m)$. The Taylor remainder is also $o(|h|^m)$:
+the subexponential-coefficient argument in
+Lemma~\ref{lem:ray-scale} bounds the solution on every disk of
+radius $\exp(-\epsilon u)$ for large $u$, and one takes
+$(m+1)\epsilon B<1$. Consequently in the midpoint coordinates
+at $s$,
+\[
+                 W(s)=o(|h|^m),\qquad |\phi(s)|\ge c|h|^m .
+\]
+Indeed the change of frames differs by $O(|x|)$ from the one
+at zero tilt, where the skew part of $Y$ is proportional to
+$\sin\phi$ with multiplier bounded away from zero.
+
+For $s<S$ on a segment with the alignment gap used in
+Lemma~\ref{lem:slow-switch}, the finite-interval version of the
+moving-plane estimate is
+\begin{equation}\label{eq:finite-angle}
+       |\phi(s)|\le C W(s)+C(s/S)^\gamma
+\end{equation}
+for some $\gamma>0$. To verify it, weight $W,\phi$ by
+$(s/t)^\gamma$ on $[s,S]$ with $\gamma$ less than the positive
+coefficient in \eqref{eq:switch-phi}. The forward kernel of
+\eqref{eq:switch-W} only improves; the backward kernel for
+the angle remains bounded, with terminal term at most
+$\pi(s/S)^\gamma$. The same $L^2(\dd u)$ convolution and
+absorption as in Proposition~\ref{prop:pair-decay} then give
+\eqref{eq:finite-angle}. If $\tau_D>K(1+S)$, that gap holds
+through $S$ by the alignment argument of
+Lemma~\ref{lem:slow-switch}. Taking $S=s|h|^{-(m+1)/\gamma}$
+gives a contradiction. This proves the polynomial upper bound.
+\end{proof}
+
+\subsection{A dominant response at every late time}
+
+Suppose there is a growing order $k$. Use the coordinates,
+minimal products $\mathcal M=(\mathcal M_s,\mathcal M_f)$ and
+sign group of Section~\ref{sec:interactions}. In dimension three
+delete all extra columns: the product vector then consists of
+$W,\Phi,X,Y$ in Lemma~\ref{lem:ray-system}, with no fast entries.
+Here $W=w_1$, no longer the norm in \eqref{eq:finite-angle}.
+Call a Taylor coefficient fast if it decays at every positive
+physical rate below $\mu$; in dimension three use any one fixed
+positive cutoff instead. The first nonfast coefficient lemma
+applies on the single curve: its proof uses only the equations
+for the coefficients, with no assumption off the reference.
+In the absence of fast rows the same cone proof just omits them.
+
+\begin{lemma}[Full-time normalization]\label{lem:all-times}
+If some coefficient of $\mathcal M$ is not fast, there are
+$\rho>0$ and $B_*(u)>0$ with $(\log B_*)'=-\rho+o(1)$ such that
+from \emph{every} sequence $u_i\to\infty$ one can extract a limit
+\begin{equation}\label{eq:all-times}
+ \frac{\mathcal M(u_i+v,r(u_i)\xi)}{B_*(u_i)}
+       \ \longrightarrow\ (M(v,\xi),0),\qquad
+       |\xi|<\e^{-\sigma v},\quad v\in\R .
+\end{equation}
+The convergence is locally uniform, the limit is nonzero as an
+analytic family, and $\partial_v M=A_s^0(\theta)M$ with
+$|M(v,\xi)|\le C\e^{-\rho v}$ on this domain. For each sufficiently
+small fixed real $\xi\ne0$, the limit continues along the forward
+arc and its angular component has a \emph{nonzero} limit at
+$v=+\infty$.
+\end{lemma}
+
+\begin{proof}
+\textit{Low orders.}
+Use the rescaled coefficients
+$M_j(u)=r(u)^j[h^j]\mathcal M(u,h)$.
+By Lemma~\ref{lem:fast-jet} the first nonfast order $j_0$
+satisfies $|M_{j_0}|\ge\e^{-B u}$ eventually for some finite $B$.
+For any fixed $N\ge j_0$ let $S,F$ denote the slow and fast arrays
+through degree $N$. Put $\kappa=-(\log r)'=\sigma+o(1)$.
+Coefficient extraction in \eqref{eq:interaction-lift} gives
+\[
+  S'=A_N(u)S+B_N(u)F,\qquad
+  F'=L(C_N(u)S-D_N(u)F).
+\]
+Here the coefficient matrices act by truncated convolution
+in $\xi$; the diagonal corrections are $-j\kappa$ in the slow
+row and $-j\kappa/L$ inside the fast row. The matrices are bounded,
+$C_N\to0$, and $D_N$ has uniformly positive Hermitian part in
+a fixed equivalent norm. Indeed in a rescaled fast norm the
+constant coefficient has this property, and by making $\delta$
+small the sum of norms of the positive-degree coefficients of
+$D_f$ can be made arbitrarily small. For this last assertion
+use convergence on the disk of radius two to the arc near the
+split and Cauchy's estimates, as in Lemma~\ref{lem:interaction-lift}.
+All these series bounds on the unit disk are independent of $N$.
+
+For fixed $N$ we have $|F|=o(|S|)$. For every $\epsilon>0$
+the cone $|F|\le\epsilon|S|$ is eventually forward invariant,
+by the factor $L$ in the fast equation. Staying outside it
+forever would give $|F|'\le-c L|F|$ and contradict the lower
+bound at $j_0$. Consequently
+\[
+                  S'=A_N^\infty S+o(|S|).
+\]
+The limit is the triangular convolution by
+$A_s^0(\theta(0,\xi))$ from \eqref{eq:free-arc}, minus
+$j\sigma$ on the $j$th diagonal block. It is diagonalizable
+over the reals. In fact its decay rates are
+\[
+      d_0+j\sigma,\qquad 0\le j\le N,\qquad
+      d_0\ \text{in \eqref{eq:interaction-low} or \eqref{eq:fast-list}}.
+\]
+Distinct orders cannot collide by nonresonance. Within one
+order equal rates occur only in the two choices $F_r^a,F_r^c$
+with the same other factors, in the same degree. The
+degree-preserving linearization is diagonal there, and the
+strict triangular terms join different degrees only.
+In dimension three the four rates are distinct.
+
+Choose an inner product making $A_N^\infty$ self-adjoint.
+The Rayleigh quotient on $S/|S|$ has derivative twice the
+squared norm of its tangential image under $A_N^\infty$, plus
+$o(1)$. On any closed interval avoiding the spectrum this is
+eventually strictly positive whenever the quotient lies there.
+Thus the quotient converges to an eigenvalue $-\rho$, and
+$(\log |S|)'=-\rho+o(1)$. In particular $0\le\rho\le B$.
+We take $B_*(u)=|S(u)|$ in this inner product.
+
+\paragraph{Controlling the Taylor remainder.}
+We specify how large to take $N$. In the original coefficient
+norms write $s,f$ for the sums of slow and fast norms above $N$.
+The sum through $N$ is at most $C_N B_*(u)$ eventually.
+The diagonal drift and the bounded convolution norms give, for
+large $u$,
+\begin{align*}
+ D^+s&\le -((N+1)\sigma/2-C)s+C f+C_N' B_*,\\
+ D^+f&\le L(-c f+\epsilon s+C_N' B_*).
+\end{align*}
+Here $c,C$ are independent of $N$. In the second row absorb
+the nonconstant coefficients of $D_f$ as above; the coefficient
+of $s$ can be made arbitrarily small by $C_f\to0$ on the disk.
+The sums can first be stopped at any finite order since the
+convolution is triangular. Choose $N$ so that
+$(N+1)\sigma/2>2C+B+2$, then fix it in the low-order argument.
+For $\epsilon<c/2$, the inequalities for the larger of $s/B_*,f/B_*$
+give a uniform bound, since $|(\log B_*)'|\le B+1$ eventually.
+The initial sums are finite by holomorphy on the larger disk.
+This step controls the full series relative to $B_*$ even when
+$B_*$ itself is very small.
+
+\paragraph{Taking a limit.}
+At translated time $u_i+v$ the parameter is
+$r(u_i)\xi/r(u_i+v)\to\e^{\sigma v}\xi$ in the current disk,
+and $B_*(u_i+v)/B_*(u_i)\to\e^{-\rho v}$. The series bound gives
+local compactness for the slow rows by their differential
+equation. The fast rows tend to zero on compact subsets by
+convolution from a slightly earlier time, since $C_f\to0$.
+This proves \eqref{eq:all-times} after extraction. The first
+$N+1$ slow coefficients at $v=0$ have joint norm one, so the
+limit cannot vanish. If $\rho=0$, a nonzero leading coefficient
+would have to be the order-zero angle, by the list of rates.
+But at the reference this angle decays exponentially in $u$
+by \eqref{eq:switch-decay}, whereas $B_*=\exp(o(u))$. Hence
+$\rho>0$.
+
+\paragraph{The angular component.}
+The two-sided coefficient argument following
+\eqref{eq:interaction-collision} now applies without selecting
+record times. Indeed the first nonzero coefficient at order $j$
+evolves under $A_s^0(0)$ with bound $C_j\e^{(j\sigma-\rho)v}$
+at both ends, so it has decay rate $d_0=\rho-j\sigma$.
+Only one column is possible: in the repeated case the product
+identity in Proposition~\ref{prop:fast-all} forces one of the
+two entries to vanish identically in the normalized limit.
+The column solution multiplied by $\xi^j$ with the analytic
+factor prescribed by \eqref{eq:free-arc} determines the entire
+family. A first difference at a higher order would require a
+different decay rate separated by an integer multiple of
+$\sigma$, which is excluded. On compact forward intervals use
+bounded propagation of the products and fast convolution as in
+the proof of \eqref{eq:interaction-limit}. The column has a
+nonzero terminal angle by Lemmas~\ref{lem:ray-powers},
+\ref{lem:interaction-poles} and~\ref{lem:fast-poles}, or is
+the constant angle itself. For the other orientation of the
+arc reflect $e_3$; this multiplies coordinates by signs and
+does not affect nonvanishing. This proves the assertion for
+either sign of $\xi$.
+\end{proof}
+
+\subsection{Comparing with a trajectory that fails}
+
+We can measure the remaining angle at the time of departure,
+without assuming that the actual trajectory will fail. Keep a
+small fixed $\xi_0\ne0$, set $h=r(u)\xi_0$ and let $T$ be the
+physical time at clock value $u$. In the adapted frame at this
+cut, vary only $\Phi=\phi/2$, holding all other coordinates
+fixed, including $K=\log H$.
+
+\begin{lemma}[One angular correction]\label{lem:angular-correction}
+There is a unique nearby value $\Phi^\#$ leading to the
+bottom trapping graph. Write $\Delta_\phi(u)=\Phi-\Phi^\#$. Then
+\begin{equation}\label{eq:angular-correction}
+       \tau_D(R(h))\asymp T |\Delta_\phi(u)|^{-1/\alpha}.
+\end{equation}
+In the setting of Lemma~\ref{lem:all-times},
+$|\Delta_\phi(u)|\asymp B_*(u)$ for all sufficiently large $u$.
+\end{lemma}
+
+\begin{proof}
+The first assertion is the cut-to-fit argument of
+Lemma~\ref{lem:passage-angle}, now with data prescribed directly
+at the cut. For clarity, the cut states approach the arc at a
+fixed nonzero small tilt by \eqref{eq:free-arc}. The same
+compact forward passage and radial adjustment take them to the
+bottom box at a common time $\bar T\asymp T$, uniformly also for
+small complex changes of the cut data. The limiting small block
+at the start of \eqref{eq:passage-radius} is
+$-\exp(\Phi J_2)H\exp(\Phi J_2)$ up to basis signs, with
+$H=\diag(1/a,1/c)$ at the limit. Its derivative at zero is
+$-(\tr H)J_2$ up to sign. This skew derivative stays nonzero
+in the logarithmic-time adjustment. The final graph correction
+tends to zero in first derivatives as in
+Lemma~\ref{lem:passage-angle}. Thus the scalar graph error is
+uniformly comparable to $|\Delta_\phi(u)|$ by the implicit function theorem.
+Proposition~\ref{prop:angular-fit} applies to the actual solution.
+The corrected one need only be followed forward from the cut.
+
+The correction changes exactly one entry of $\mathcal M$, namely
+$\Phi$: it is itself a minimal product, and the other factors,
+including $P=B-E_{aa}$, are unchanged. Suppose first that
+$|\Delta_\phi(u_i)|/B_*(u_i)\to0$ on a sequence. Divide the corrected
+products by $B_*(u_i)$ and take the subsequence of
+Lemma~\ref{lem:all-times}. At the cut their limit is
+$M(0,\xi_0)$ with zero fast part. If instead
+$|\Delta_\phi(u_i)|/B_*(u_i)\to\infty$, divide by $\Delta_\phi(u_i)$: the limit is
+then just minus the unit angle vector. In either case the
+normalized products follow the limiting linear system on each
+compact forward interval, by \eqref{eq:interaction-lift} and
+fast convolution. Its angle has a nonzero terminal limit in
+the first case by Lemma~\ref{lem:all-times}, and is constantly
+$-1$ in the second.
+
+Both conclusions contradict the terminal estimate for the
+corrected orbit. To check uniformity, start that estimate a
+fixed large number $v_0$ of exchange-time units after the cut.
+The common space is then close to its final split, and remains
+so: the final mixed matrix $N$ is positive, the small shape
+stays in a compact positive set through the adjustment, and
+the trajectory is on the bottom graph thereafter. On the arc
+the charged entries tend to zero; choose $v_0$ large and then
+the cut late. In the adapted chart the tilt errors stay small
+by the same final contraction. The angle stays small through
+adjustment by convergence to the symmetric limiting solution,
+then by trapping. The unscaled $K_{12}$ need only be bounded.
+The three weighted estimates in the terminal-condition part of
+Proposition~\ref{prop:interaction-decay} thus give, for $v\ge v_0$,
+\[
+ |\Phi^\#(u_i+v)|\le C\e^{-\gamma(v-v_0)}
+                          |\mathcal M^\#(u_i+v_0)|.
+\]
+Here the weighted norms are finite for each corrected trajectory
+because it eventually lies on the bottom graph; every product
+has a transposition-odd factor. The constants after absorption
+are independent of when it enters that graph. Divide by the
+respective normalizations and pass to the limit at fixed $v$,
+then let $v\to\infty$. This excludes both sequences.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:isolated-rays}]
+Lemma~\ref{lem:free-ray} disposes of the case with no growing
+order. Otherwise $r(u)$ decreases eventually and, for either
+sign, the cut $h=r(u)\xi_0$ parametrizes the entire corresponding
+punctured interval. Write $L_h=\log(1/|h|)$; then
+\[
+        u\sim L_h/\sigma,\qquad
+        T\sim \sigma^{-1} L_h\log L_h .
+\]
+If any product coefficient is nonfast, the preceding two lemmas
+actually yield a logarithmic asymptotic:
+\begin{equation}\label{eq:ray-time-power}
+ \lim_{h\to0}\frac{\log(1+\tau_D(R(h)))}{\log(1/|h|)}
+       =\frac{\rho}{\sigma\alpha},\qquad
+ \rho=d_0+j\sigma>0 .
+\end{equation}
+The same normalization works for both signs. This proves the
+first alternative in this case.
+
+\paragraph{All coefficients fast.}
+Apply the visible-character argument of
+Theorem~\ref{thm:fast-symmetry} with Taylor series in the single
+parameter $h$. The open cone there was used only to obtain
+fast coefficients of $\mathcal M$, now given. For two visible
+characters their first nonfast coefficients have tensor product
+of size at least $\exp(-Cu)$ by Lemma~\ref{lem:fast-jet}, whereas
+all other terms at that order are fast. Hence the visible
+characters form a subgroup missing $\chi_0$. A single $g$
+annihilating it and reversing the angle gives
+\eqref{eq:ray-all-fast}. This reasoning includes dimension three:
+there are no charged fast entries in a scalar retained block,
+so the coefficient lemma with any fixed cutoff follows directly
+from its slow equation.
+
+We check $k=m$. Orders below $m$ agree with the bounded projected
+family, so $k\ge m$. If $k>m$, all $p,x$ coefficients through
+$m$ decay exponentially in $u$ as in Lemma~\ref{lem:free-ray}.
+The order-$m$ skew coefficient in the first chart would have
+magnitude at least $c t^\beta$ by the same vertical comparison.
+But the angle $\Phi$ and all its coefficients are fast.
+Changing to the fixed split frames adds only terms containing
+a tilt, whose coefficients through order $m$ decay exponentially
+in $u$; the remaining factors have subexponential growth. This
+is a contradiction.
+
+In $d\ge4$ use the shrinking-disk estimate of
+Lemma~\ref{lem:disk-decay} on $S-gS$ exactly as in
+\eqref{eq:wall-entry}. For each $\nu<\mu$ positive we can choose
+$|\xi_0|$ small enough to have $|S-gS|\le C_\nu\e^{-\nu T}$
+at the cut. The correction $\Delta_\phi$ changes sign under $g$, since
+the arc is fixed, the angle is negated and the bottom graph is
+invariant. It has a uniform Lipschitz bound in the cut data
+by the holomorphic estimates in Lemma~\ref{lem:angular-correction}.
+Hence $|\Delta_\phi|\le C_\nu'\e^{-\nu T}$.
+Equation~\eqref{eq:angular-correction}, $k=m$ and
+$\nu\uparrow\mu$ give \eqref{eq:ray-long}.
+
+In $d=3$ the odd part in the first chart has no retained
+component. Its homogeneous difference equation has norm
+$O(1/\log t)$ in physical time, by the averaged equation in
+the proof of \eqref{eq:wall-entry}. A nonzero solution cannot
+decay at a positive physical exponential rate. Thus the
+order-zero difference vanishes identically; inductively the
+same is true at each order since the lower-order forcing
+vanishes. Uniqueness at finite times and analyticity now give
+$gR(h)=R(h)$ near zero. For transposition this means the
+rotations are symmetric, with two negative eigenvalues by
+inertia. For sign conjugation the first axis is isolated and
+its sign must be negative since it is lost at zero. It stays
+negative by continuity. In either case all nearby rotations
+fail. This finishes the proof.
+\end{proof}
+
+\subsection{Consequences for the common factor}
+
+First, the single-curve result can be applied to all directions
+at once. It distinguishes isolation on typical lines from the
+stronger assertion of isolation in the whole rotation group.
+
+\begin{corollary}[A density test at a single rotation]\label{cor:ray-density}
+At a spectrum as in Theorem~\ref{thm:isolated-rays}, suppose
+$R_*$ loses $\{1,3\}$ and its split does not fill a neighborhood.
+If no single angle-reversing $g$ satisfies the fast estimate
+\eqref{eq:fast-symmetry} for all rotation derivatives at $R_*$,
+then on almost every line through $R_*$ in any fixed analytic
+rotation coordinates, failure is isolated and fitting times are
+polynomially bounded in inverse distance. In particular successes
+have density one at $R_*$. In dimension three use any fixed
+positive cutoff in the fast estimate.
+\end{corollary}
+
+\begin{proof}
+For each of the finitely many $g$, choose a failing derivative
+order. Evaluation on a repeated direction is a homogeneous
+polynomial, with coefficients in the finite-dimensional span
+of the time-dependent entries at that order. The fast functions
+in this span form a linear subspace. Modulo that subspace the
+polynomial is nonzero by polarization, so it vanishes on a null
+set of directions. Likewise, the first nonzero homogeneous part
+of $G$ rules out lines lying entirely in the split, except on a
+null set. Apply Theorem~\ref{thm:isolated-rays}, then integrate
+the indicators of failure on shrinking balls in polar coordinates
+by dominated convergence. No uniform radius along the lines is
+needed.
+\end{proof}
+
+\begin{theorem}[A neighborhood from one rotation]\label{thm:jet-neighborhood}
+Under the hypotheses of Corollary~\ref{cor:ray-density} with
+$d\ge4$, there is a neighborhood of $(D,R_*)$ in which almost
+every target succeeds. More precisely, for each nearby spectrum
+satisfying the same generic exclusions, almost every rotation in
+a common ball succeeds. It is enough to find, for each candidate
+$g$, one derivative order violating the fast bound at the
+reference. The orders need not coincide.
+\end{theorem}
+
+\begin{proof}
+\textit{Closure at every fixed order.}
+Suppose $(D_i,R_i)\to(D,R_*)$, all losing $\{1,3\}$, with one $g$
+satisfying the all-order fast estimates at each point, using
+its own spectral cutoff $\mu_i$. We claim that $g$ passes the
+same test at the limit. The issue is uniformity: none of the
+constants in those estimates were assumed bounded along the
+sequence.
+
+Use a common late box in \eqref{eq:chart}, as in
+Proposition~\ref{prop:fast-entry}, and put $V=S-gS$ for the
+chart state $S$. On the odd space $\dot V=A V$ with the
+averaged matrix of the proof of \eqref{eq:wall-entry}. For
+arbitrarily small $\epsilon>0$, by shrinking the box and
+increasing its entry time $T$ we have uniformly
+\[
+  \|A-\diag(-M_i,0)\|\le\epsilon,\qquad
+                   M_i\succeq\mu_i I
+\]
+on the fast and slow blocks respectively. This uses the
+absence of odd diagonal entries in the retained block. The
+full chart linearization is also within $\epsilon$ of a
+dissipative matrix, with bounded derivatives of each fixed
+order. Hence for any fixed $j$ and $\delta>0$ we can arrange
+\[
+        |\partial_R^\ell A(t)|\le C_{j,\delta}
+                 \exp(\ell\delta(t-T)),\qquad 1\le\ell\le j .
+\]
+Indeed the first state derivative grows at most at rate
+$\epsilon<\delta$, and induction by variation of constants
+bounds each product of lower state derivatives of total order
+$\ell$ by the indicated exponential. The initial bounds at $T$
+are uniform by finite-time continuity. These estimates also
+show that the fast bounds transfer between the physical matrix
+and the chart at any strictly smaller rate: derivatives of the
+coordinate changes at fixed order cost at most powers of $t$
+and the other state derivatives have arbitrarily small
+exponential growth.
+
+Fix $0<\nu<\nu'<\mu$ and choose $j\delta<\nu'-\nu$.
+Stack the weighted derivatives
+\[
+       W_\ell=\epsilon_1^\ell\e^{-\ell\delta(t-T)}
+                         \partial_R^\ell V,\qquad 0\le\ell\le j .
+\]
+Their equation is a small perturbation of the block diagonal
+system with generators $\diag(-M_i,0)-\ell\delta I$. Indeed
+every off-diagonal Leibniz term with $k$ derivatives on $A$
+costs $C_{j,\delta}\epsilon_1^k$. Take $\epsilon_1$ small
+after $T$ is fixed. For each large $i$ the norm
+$\sup_{t\ge T}\e^{\nu'(t-T)}|W(t)|$ is finite by hypothesis.
+Integrate the fast rows forward and the slow rows backward.
+The weighted kernel masses are at most
+$(\mu_i-\nu')^{-1}$ and $(\nu'-j\delta)^{-1}$, uniformly bounded.
+Absorption bounds this norm by a constant times $|W(T)|$
+independently of $i$. Undoing the weights and passing to the
+limit at finite times proves the rate $\nu$ for order $j$.
+Since both were arbitrary, the claim follows.
+
+\paragraph{Excluding a nearby open set.}
+There are finitely many $g$, so the claim excludes all points
+of Theorem~\ref{thm:fast-symmetry} in a product neighborhood.
+By Corollary~\ref{cor:ray-density} a successful point exists
+in an arbitrarily small rotation ball at $D$ and remains
+successful as the spectrum varies slightly. Use a connected
+ball with a single analytic description of the middle split.
+At each such spectrum this split is null in the ball since
+it misses the successful point. Positive measure of bottom
+failures would give an open subset. An interior ball tangent
+to its complement, as in the proof of
+Theorem~\ref{thm:selection-tube}, would give a middle failure
+with an open cone of bottom failures. This is impossible at
+the indicated generic spectra. Fubini gives the target statement.
+\end{proof}
+
+We finally replace the complex product
+\eqref{eq:passage-product} by an exact real test. Work in a
+small connected box $R(s,q)$ as in Section~\ref{sec:cut-test}
+with $G=s^m H$, $H$ nowhere zero. The only possible failures
+off $s=0$ lose $\{1,2\}$ by the alignment gaps. Consider the
+positive side, and use $s\mapsto R(s,0)$ as a reference line.
+If it has no growing order, or that order differs from $m$,
+the whole side succeeds almost everywhere. Indeed the proof of
+Theorem~\ref{thm:isolated-rays} gives successes on the line,
+and the bottom failure set is relatively closed and locally
+analytic on the connected side.
+
+\begin{proposition}[A real test at every multiplicity]\label{prop:real-cut}
+Suppose the first growing order on the reference line is $m$.
+For every sufficiently late cut $u$ there is an interval of
+small nonzero prescribed tilts $\theta_*$ and a real analytic
+branch of solutions
+\[
+        \theta(u,R(s,q))=\theta_*,\qquad s=s_u(q,\theta_*)>0 ,
+\]
+near the reference line. The interval can be fixed independently
+of $u$. Let $A_u(q,\theta_*)$ be the signed angular correction of
+Lemma~\ref{lem:angular-correction} for that cut state. Then
+\[
+ \begin{split}
+ \text{the whole positive side fails}
+ \quad\Longleftrightarrow\quad&
+ A_u\equiv0\ \text{on an open box for one such cut}\\
+ \quad\Longleftrightarrow\quad&
+ A_u\equiv0\ \text{for every such cut}.
+ \end{split}
+\]
+Otherwise almost every rotation on that side succeeds. The test
+on the other side uses $s\mapsto R(-s,q)$.
+\end{proposition}
+
+\begin{proof}
+Choose the sign of the third axis as in \eqref{eq:free-arc}.
+For $s=r(u)\xi$ on the reference line the angle at the cut
+converges on a small compact interval $0<\xi_1\le\xi\le\xi_2$
+to the analytic function given by \eqref{eq:free-arc} at $v=0$.
+Its derivative is strictly positive there, also for $m>1$.
+Convergence holds in first derivatives by the disk bound.
+Choose an interval strictly inside the limiting range.
+The implicit function theorem now supplies the indicated branch,
+with $\partial_{\theta_*} s_u\ne0$. The neighborhood in $q$
+may shrink with $u$. The cut states stay in the domain of the
+angular correction by compactness, after shrinking that
+neighborhood. For fixed $u$ this correction is real analytic:
+follow the solution for the finite time to the bottom box and
+use the analytic graph there with its nonzero skew derivative.
+
+On the branch, vanishing of the correction is exactly failure.
+Since $(q,\theta_*)\mapsto(s_u,q)$ has open image, an identity
+on one box gives an open subset of failures. Relative closedness
+and local analyticity propagate this to the connected side.
+The converse is immediate, and in the absence of an identity
+the same analytic zero-set argument gives nullity.
+\end{proof}
+
+This leaves a specific obstacle at a proposed separating patch.
+When the fast symmetry holds, a nonzero correction can be
+exponentially small in physical time. An upper bound of that
+size cannot decide the identity. To exclude the patch one needs
+a single nonzero real value on the proposed failed side, or a
+nonzero derivative of $A_u$ there.

@@ -1,0 +1,1115 @@
+\section{Angular transversality at arbitrarily late exits}
+\label{sec:locking}
+
+We return to dimension four and a fixed simple spectral shape
+$D=I+\delta S$, $\norm S_{\op}\le1$, with $S$ symmetric and
+$\delta\downarrow0$. The delay in Corollary~\ref{cor:ritz-scale}
+was bounded by a power of $1/\delta$. We remove this upper bound
+by observing the rotation planes when the predictor leaves a
+neighborhood of total reversal. The hypotheses on the planes
+remain important. We first prove local transversality, then
+compute the exit distribution and bound the angle required
+for collapse. The last two arguments have wider scope:
+Proposition~\ref{prop:lock-volume} applies in every even
+dimension, and the two-trace test of
+Theorem~\ref{thm:lock-test} works in every dimension $d\ge3$.
+Both are independent of the transversality argument.
+
+\subsection{The exit plane and the result}
+
+Use $X_0=kR$, $k\ge1/c_+$, as in Section~\ref{sec:quadratic-return}.
+For $\dot z=-z^2(1+z)$, $z(0)=k$, set
+\[
+ u=\int_0^t z(s)\,\dd s,\qquad
+ z^{-1}=(1+1/k)\e^u-1,\qquad W=\log(-\pol X).
+\]
+Use the logarithm near identity. Start near $-I$ and fix a
+sufficiently small constant $\rho>0$. At the first time $t_*$ at
+which $\norm W_F=\rho$, record
+\[
+ T=1/z(t_*),\qquad B=\text{the plane of the larger skew frequency of }W,
+ \qquad \ell=\log(1/\delta).
+\]
+Use only distinct frequencies in defining $B$. Along the failing
+sequences below the smaller one tends to zero, so the plane is
+unambiguous. Here $T$ is an observed radius scale; in earlier
+sections $T$ was the reciprocal initial angular offset.
+
+\begin{theorem}[No upper cutoff on the exit time]\label{thm:locking}
+Fix $\alpha\in[2,\infty]$, with $1/\infty=0$.
+For almost every plane $B_0$ there exist a neighborhood $\mathcal V$
+of $B_0$ and positive constants $\epsilon,\delta_0$ such that
+for $0<\delta<\delta_0$, every failure with
+\begin{equation}\label{eq:lock-test}
+ B\in\mathcal V,\qquad
+ \left|\frac{\ell}{\log T}-\frac1\alpha\right|<\epsilon
+\end{equation}
+lies locally on a Lipschitz hypersurface containing all nearby
+failures at this spectrum. In particular the failures in this
+region are Haar-null. For $\alpha=\infty$ the time condition
+is simply $T>\delta^{-1/\epsilon}$.
+\end{theorem}
+
+For finite $\alpha$, one can equivalently use the initial plane
+of the larger offset in the sequential version of this result.
+For $\alpha=\infty$ we give the test on the exit plane only.
+Even in this case the theorem is local in the original rotation
+variables, since the variations at exit will come from actual
+initial rotations.
+
+\paragraph{The plane test.}
+Let $(u_B,v_B)$ be the Ritz frame of $S$ on $B$, in descending
+order, and assume its compression is simple. Denote the unit
+eigenvectors of $S$ by $e_1,\ldots,e_4$ in increasing order.
+The following conditions suffice at $B_0$.
+\begin{enumerate}
+\item For finite $\alpha$, the first column of \eqref{eq:ritz-limit}
+with $r=\alpha/(\alpha-1)$ tends to $\pm e_4$.
+\item For $\alpha=\infty$, let
+\begin{equation}\label{eq:lock-transport}
+ u(x)=\frac{\exp(xS)u_B}{|\exp(xS)u_B|},\qquad
+ v'=-u(u')^\top v,\qquad v(0)=v_B .
+\end{equation}
+Require $u_B^\top e_4\ne0$ and $v(\infty)^\top e_3\ne0$.
+\end{enumerate}
+The second test is needed because an extremely long delay can
+allow the second column to turn by an order-one angle even
+after the first has settled.
+
+\begin{lemma}[Size of the exceptional sets]\label{lem:lock-planes}
+For each fixed $\alpha$ these tests hold for almost every plane.
+\end{lemma}
+\begin{proof}
+For finite $\alpha$ use Lemma~\ref{lem:ritz-escape}.
+For the second test, the simple Ritz frames with $Su$ not
+parallel to $u$ can be parametrized by $u$ on the unit sphere
+and $v$ on the unit circle in $\{u,Su\}^\perp$, restricted by
+$v^\top Sv<u^\top Su$. These are smooth local coordinates up
+to signs: the inverse takes the span, and the forward map uses
+a simple compression. The omitted eigenvector incidences and
+scalar compressions are null, by dimension and analyticity,
+respectively. Hence $u^\top e_4\ne0$ almost everywhere.
+
+Choose the sign with $u^\top e_4>0$. The motion in
+\eqref{eq:lock-transport} converges exponentially, with
+integrable velocity. Its parallel transport $P(u)$ from
+$u^\perp$ to $e_4^\perp$ is analytic on this hemisphere.
+Indeed in the ratios to the last component the evolution
+multiplies each ratio by a decaying exponential. Locally these
+formulas extend to complex data with the normalizing square
+root bounded away from zero, and the transport equation has
+uniformly integrable coefficients there. Its convergent Picard
+series gives the claim. Except on a null set of $u$, the
+projection of $P(u)^{-1}e_3$ onto $\{u,Su\}^\perp$ is nonzero:
+the Gram determinant of $u,Su,P(u)^{-1}e_3$ is analytic and
+positive for a nontrivial mixture of $e_2,e_4$ in the hemisphere,
+since transport then fixes $e_3$. For each remaining $u$, at
+most two points of the circle fail the second test.
+\end{proof}
+
+\paragraph{Proof strategy.}
+We differentiate the smaller signed angle at a fixed exit time.
+The two larger radii separate as before. During the long
+interval between their returns, a crude bound on the derivative
+of the first column grows exponentially in the duration.
+Instead we use a structural property of the column equations:
+once both first columns are the same target eigenvector, their
+velocities vanish for \emph{every} state of the other blocks.
+Near the top eigenvector this turns the errors in the variational
+equations into integrable terms. At the longest delays we apply
+this argument a second time in the orthogonal complement.
+
+\subsection{Prescribing an angle at exit}
+
+Argue along a sequence of putative exceptions with $\delta\to0$,
+$B\to B_0$ and $\ell/\log T\to1/\alpha$. We can take $T\to\infty$.
+All estimates below refer to this sequence. We write $P_\ell$
+for a bound $C(1+\ell)^C$, which can increase a fixed number of
+times. Constants may depend on $S,B_0,\alpha,c_+$. From here
+on $u$ will denote a unit column, not the initial clock.
+
+\begin{lemma}[An exit graph for general targets]\label{lem:lock-exit}
+At fixed exit time the six entries of the skew logarithm are
+smooth local coordinates on the image of the rotation slice.
+They can be varied in a ball of fixed size about zero. The
+normalized predictor $X/z$ on this graph has uniformly bounded
+derivatives through order three in the skew entries and $D$.
+On a failing sequence the smaller frequency tends to zero.
+\end{lemma}
+\begin{proof}
+The argument of Lemma~\ref{lem:tp-exit} works without reflection.
+In the clock $\int z$ put $M=X/z$. Then
+\[
+ M'=M+\K_M(D)+z(M-MM^\top M).
+\]
+Use $W=\log(-\pol M)$ and $L=I-(M^\top M)^{-1}$.
+The cubic term contributes only $-2zL$ to the radial equation.
+At $M=-I,D=I$ the differential of $M+\K_M(I)$ is negative
+transposition. Consequently the equations have the same
+linear parts $W$ and $-(1+2z)L$ and the same small derivative
+bounds as in that lemma. Symmetry gives $W'=0$ at $W=0$.
+The two integral equations there, with $L(0)=0$, apply with
+$z$ in place of $\nu$; they contract on a fixed ball and the
+derivatives through order three follow by successive
+differentiation, since all nonlinear terms have bounded
+derivatives there. The inverse map to the initial rotation
+is smooth, and composing with the forward map gives the
+identity. These are coordinates at a fixed time, without
+differentiating a hitting time.
+
+Here $t_*=T-1/k-\log((1+T)/(1+1/k))$, so $t_*/T\to1$.
+At $\delta=0$, the limiting solution in each complex plane
+at time $t/T=v$ has
+\[
+ TX_i(vT)=-\omega_i\cot(\omega_i v)+\mathrm i\omega_i ,
+ \qquad \omega_i=\text{signed offset at }v=1 .
+\]
+This follows from the translated contraction in
+Lemma~\ref{lem:tp-exit} or direct substitution in the limiting
+equation with the bounded incoming radial condition. The
+solution and its angular derivatives converge up to any fixed
+time strictly before the first pole. If both limiting frequencies
+were nonzero, the alignment would be strictly positive just
+before the first pole, contradicting the ceiling $O(\delta)$.
+\end{proof}
+
+For bounded $\log T/\ell$, the initial larger offset is comparable
+to $1/T$ and its plane tends to the exit plane along failures.
+Indeed on the graph before exit, with $s$ the initial clock,
+$|L|\le C(\delta+|W|^2)$ by the forward integral and growth of
+$|W|$ at rate at least $1/2$. For the scalar target the angular
+field preserves the planes. More precisely the radial graph
+is uniformly $C^1$ in $D$, so the angular field differs from
+the scalar one by $O(\delta|W|)$ by the mixed derivative bound.
+For the scalar field each frequency grows at logarithmic rate
+$1+O(|W|)$, with $\int |W|\,\dd s=O(\rho)$. Thus $|W(0)|\asymp
+T^{-1}$ when $\delta\log T=o(1)$. For the planes, run backwards
+in the normalized variable $\e^{s_*-s}W(s)$, where $s_*$ is
+the exit clock. The scalar field after subtracting the linear
+part has derivative $O(|W|)$; the integrated perturbation is
+$O(\delta s_*)$. Gronwall gives convergence to the scalar
+comparison with the same terminal data in this variable.
+Its leading plane is separated because the smaller frequency
+tends to zero. This also proves the claimed initial-plane
+version by taking subsequences.
+
+Thus in the finite exponent case we may restrict to
+$T\ge c\ell^2\delta^{-2}$ for a sufficiently small fixed $c>0$:
+shorter delays on the sequences under consideration are covered
+by Theorem~\ref{thm:quadratic-return}, since the initial $s_4$
+is comparable to $1/T$ and is at most $\delta^{9/10}$.
+We make the same restriction for the infinite exponent case,
+where it is automatic.
+
+\begin{lemma}[Separation before either return]\label{lem:lock-split}
+Use the two planes $B,C$ of the exit logarithm. Vary only the
+smaller signed entry of that logarithm at fixed $t_*$, calling
+this derivative $\partial$. There is a time $t_s\asymp T$
+at which the returning radii $a,b$ have ratio $K$ for a large
+fixed $K$, and
+\begin{equation}\label{eq:lock-data}
+ \begin{gathered}
+  a_s\asymp b_s\asymp(\delta T)^{-1},\qquad
+  (U_1,U_2)=(u_B,v_B)+o(1),\qquad |Q-I|\le C\delta,\\
+  |\partial U,\partial Q,\partial\log a,\partial\log b|
+        \le P_\ell\delta,\qquad
+  Y=-I+o(1),\qquad \partial Y=\gamma J_2+o(1)
+ \end{gathered}
+\end{equation}
+with $|\gamma|$ bounded above and away from zero. We use
+$X=U\diag(a,b,Y/t)V^\top$, $Q=U^\top V$ and horizontal
+last frames, as in Section~\ref{sec:quadratic-return}.
+The derivative here is taken at the fixed base time $t_s$.
+\end{lemma}
+\begin{proof}
+At a fixed scaled time just before the limiting first pole,
+take $Ta$ close to a sufficiently large fixed $M$. The
+estimates of Lemma~\ref{lem:quadratic-entry} hold here with
+$\partial$ as above. In fact Lemma~\ref{lem:lock-exit} gives
+bounded mixed derivatives directly, with no logarithmic loss.
+At the block diagonal compression of $D$ the first block is
+independent of the second offset, by uniqueness of the graph
+and blockwise evolution. Changing the sign of the off-diagonal
+target block conjugates the solution by $\diag(I_2,-I_2)$.
+Thus the mixed blocks and their variations are $O(\delta)$,
+and the change in each normalized diagonal block, also with
+one variation, is $O(\delta^2)$. This remains true in the
+direct singular frames by the fixed gap in scaled units.
+The limit of the last block and derivative follow from the
+complex formula above: the derivative of its imaginary part
+in $tX_C$ is $v$ and that of the real part vanishes at zero.
+
+For clarity, we check the time cutoffs in the comparable-radius
+argument. Stop first at $a/b=K$ or $Ta=L/\delta$ for a fixed
+large $L$. In the proof of Lemma~\ref{lem:quadratic-comparable}
+one now has
+\[
+ \int a\,\dd t=O(\ell),\qquad
+ \int\frac{a}{\log(ta)}\,\dd t=O(\log\ell)
+\]
+because $\dot a\ge c_1 a^2$ and $t\asymp T$.
+These are the only logarithmic costs there. In particular
+the prefix inequality for the normalized log-radius variation
+there gives
+$|\partial h|+|\partial\theta|\le P_\ell\delta^2 Ta$
+and $|\partial\theta|\le P_\ell\delta^2$.
+The frame derivatives cost $P_\ell\delta$, and
+$\partial E_{CC}=O(P_\ell\delta^2)$ for $E=U^\top D V$.
+The last-block equation over bounded log time therefore
+propagates the stated nonzero skew variation, since its limiting
+linearization is negative transposition.
+
+The direction and size of the split follow as in
+Lemma~\ref{lem:ritz-entry}. In the isolated two-plane problem
+the inverse gap solves $\dot d=\delta d_B-abd$ from $d=0$,
+where $d_B$ is the Ritz gap, bounded below here. At the fixed
+scaled entry the gap is comparable to $\delta T$ by integrating
+over a fixed fraction of that time where both radii are
+$O(1/T)$. The coupling changes it by $O(\delta^2 T)$ there.
+Afterwards the traceless log-radius equation has scalar
+homogeneous part and forcing in the direction
+$S_B^{\rm tf}+O(P_\ell\delta)$ times a positive scalar, as
+in that lemma. The inverse gap stays comparable to $\delta T$
+since $\int ab\,\dd t=O(1)$. Thus the ratio reaches $K$ first
+for large $L$. The change to paired singular frames costs only
+a fixed factor for derivatives by the log gap $\log K$;
+the common eigenbasis tends to the Ritz basis. This proves
+\eqref{eq:lock-data}.
+\end{proof}
+
+\subsection{An estimate independent of the time spent near the top}
+
+Here we give the estimates needed to follow a selected column
+for arbitrarily long times. They also apply with just one
+returning column and a last block of size two.
+
+\paragraph{Clocks and radial bounds.}
+Until $a=a_0$ use the first inverse-radius clock of
+\eqref{eq:quadratic-speed}; subsequently use the second, for
+$b$ up to $b_f=a_0/(2K)$. Thus one interpolates affinely in
+$1/a$ and then in $1/b$, fixing the end levels. We differentiate
+at equal interpolation parameter and integrate bounds in base
+physical time. Denote the relative speed variation by
+$\partial\log\lambda$ as in \eqref{eq:quadratic-speed}.
+On a prefix where $Q=I+o(1)$ and $Y=-I+o(1)$,
+\[
+ \dot a=a^2(E_{11}-a),\qquad \dot b=b^2(E_{22}-b)
+\]
+give the following bounds. On the first clock $b\asymp b_s$
+and $a/b\ge K$, choosing $a_0$ small and $K$ large.
+On the second $c\le a\le C$ and $a/b\ge K$.
+The whole duration is $O(\delta T)$ and the time from
+$a=a_0$ to $b=2b(t_a)$ is comparable to $\delta T$, where
+$t_a$ is the first clock's end. These statements follow by
+integrating the reciprocal equations, with $E_{ii}=1+o(1)$.
+In particular $Y=-I+o(1)$ persists since its log-time velocity
+is bounded. A clock can be subdivided at fixed base times for
+estimates; no moving subdivision point is differentiated.
+
+Here and below perform the estimates by continuation on any
+prefix with
+\[
+ |Q-I|\le\delta^{3/4},\quad
+ |\partial U|\le \delta^{-1/4},\quad |\partial Q|\le\delta^{3/4},
+ \quad |\partial Y|\le C_0
+\]
+for a sufficiently large fixed $C_0$. Under these bounds
+$|\partial E|\le C\delta^{3/4}$, since
+$E=(I+\delta U^\top SU)Q$. The clock calculation gives
+\begin{equation}\label{eq:lock-clock}
+ |\partial\log a,\partial\log b,\partial\log\lambda|
+ \le C\delta^{3/4},\qquad |\partial t|/t\le C\delta^{7/4}.
+\end{equation}
+Indeed this holds for the clock radius by affine interpolation
+and for the speed by \eqref{eq:quadratic-speed}. The free
+reciprocal $1/b$ on the first clock has damping and acquires
+an error at most $C\delta^{3/4}\delta T$, compared with
+$1/b\asymp\delta T$. On the second clock the free log-radius
+of $a$ has coefficient $a(E_{11}-2a)$, uniformly negative after
+bounded time; the clock error multiplies a bounded velocity.
+The $Y$ equation and its derivative therefore give
+\begin{equation}\label{eq:lock-last}
+ Y=Y(t_s)+O(\delta),\qquad
+ \partial Y=\partial Y(t_s)+O(\delta).
+\end{equation}
+Indeed the field for $Y$ in horizontal frames is
+$Y+\K_Y(E_{CC}-Y/t)$ in log time, smooth on this compact set,
+and the log-time increment is $O(\delta)$. We now improve
+the frame bounds to close the continuation.
+
+\paragraph{Separating one column.}
+Write $U=(u,H)$, $V=(\tilde u,\widetilde H)$, and
+\[
+ m=H^\top\tilde u/\delta,\qquad
+ R_0=\pol(H^\top\widetilde H),\qquad
+ g=H^\top Su,\qquad p=\frac a{2\log(ta)},\qquad
+ p_2=\frac b{2\log(tb)} .
+\]
+The remaining blocks are $b,Y/t$; if $b$ is absent put $p_2=0$.
+We first consider intervals where
+\begin{equation}\label{eq:lock-window}
+ a/b\to\infty,\quad
+ 1\le r=\log(ta)/\log(a/b)\le C,\quad
+ p_2/p=o(1),\quad \int p_2\,\dd t\le C .
+\end{equation}
+The first two conditions are omitted when there is no $b$;
+always $\log(ta)\to\infty$. Use the base clock
+$\dd x=\delta p\,\dd t$ and let $P=p_2/(\delta p)$.
+In particular $\int P\,\dd x\le C$. Denote by $M$ the
+diagonal operator on the remaining columns with entries
+$r,1,1$ (identity when $b$ is absent).
+
+\begin{lemma}[One selected column]\label{lem:lock-column}
+Suppose \eqref{eq:lock-window} holds. At entry assume
+$|m|\le C$, $|\partial m|+|\partial U|\le P_\ell$,
+$|R_0-I|+|\partial R_0|\le P_\ell\delta$.
+The frame bounds
+\begin{equation}\label{eq:lock-bounds}
+ |Q-I|+|\partial Q|\le P_\ell\delta,\qquad
+ |\partial U|\le P_\ell
+\end{equation}
+hold on every bounded $x$ interval. They hold to the end of
+an arbitrarily long interval if $u$ reaches a sufficiently small
+fixed neighborhood of a signed top eigenvector within bounded
+$x$ time. In that case, after this entrance at $x_0$,
+\begin{equation}\label{eq:lock-decay}
+ |u-e|+|m|+|\partial u|+|\partial m|
+ \le P_\ell\exp(-c(x-x_0))
+\end{equation}
+for the appropriate signed vector $e$. In the value estimate
+alone $P_\ell$ can be replaced by a constant.
+\end{lemma}
+
+\begin{proof}
+The following estimates are in base $x$ time, with the speed
+correction included in differentiated velocities. Put
+$A=|g|+|m|$, $J=|\partial U|+|\partial m|$.
+For a quantity $F$ let $|F|_1=|F|+|\partial F|$.
+With a uniform $\epsilon_1=o(1)$ we have
+\begin{align}
+ u'&=H[M(g+m)+e_1],&
+ \delta m'&=-2Mm+e_2,\label{eq:lock-fast}\\
+ |e_i|&\le\epsilon_1 A,&
+ |\partial e_i|&\le\epsilon_1(A+|\partial g|+|\partial m|),\nonumber\\
+ H'&=-u(u')^\top H+H\Omega,&
+ |\Omega|_1&\le CP\big(\delta(1+J)+|R_0-I|_1\big),\label{eq:lock-H}\\
+ |R_0'|_1&\le CP\big(\delta(1+J)+|R_0-I|_1\big)
+             +C\delta A(A+J).\label{eq:lock-R}
+\end{align}
+In the value versions of the last two bounds omit $J$ and
+derivatives. We detail the uniformity of these estimates, since
+a constant forcing of size $o(1)$ in the second equation of
+\eqref{eq:lock-fast} would not suffice.
+
+In $Q$ the first column is $(\sqrt{1-\delta^2|m|^2},\delta m)$,
+the first row off the diagonal is $-\delta m^\top R_0$,
+and the remaining block is $(I-\delta^2mm^\top)^{1/2}R_0$.
+Consequently the target inputs coupling column one to the
+others, divided by $\delta$, are $g+m$ and $g-m$ up to
+errors of the form in \eqref{eq:lock-fast}. For example the
+lower left input is
+$g\sqrt{1-\delta^2|m|^2}+(I+\delta H^\top S H)m$.
+All coefficient errors and their variations are $o(1)$
+by the prefix bounds, including $\delta|\partial m|=o(1)$.
+Apply \eqref{eq:rec-vel} separately to the two blocks; the
+normalized radial and speed variations in \eqref{eq:lock-clock}
+are $o(1)$, and the bounded variation of $Y$ costs
+$O(1/\log(ta))$ in the leading velocities. Thus their common
+leading weights are $M$, including when $Y$ is nonsymmetric.
+Subtracting the two velocities in the first column of
+$Q'=-\Omega_U Q+Q\Omega_V$ gives the second equation.
+The internal velocity of the complement multiplies $\delta m$
+there and costs $o(1)$ in the coefficient since
+$\delta P=p_2/p=o(1)$. The same cross formula inside the
+complement gives \eqref{eq:lock-H}, using the exact blocks
+of $Q$ above. In its lower right block the remaining products
+in $Q'$ each contain a first-column velocity times an overlap
+of size $O(\delta|m|)$. Applying the smooth polar map gives
+\eqref{eq:lock-R}. In these calculations one can first impose
+$|m|\le C_1$ with $C_1$ larger than its initial bound: the
+damping in \eqref{eq:lock-fast} immediately improves this
+by $|g|\le1$.
+
+On bounded $x$ intervals the integral kernel for the second
+equation has norm at most $\exp(-c(x-y)/\delta)$. Hence
+$\int |m|\,\dd x=o(1)$ there and
+$\sup|\partial m|\le C|\partial m(0)|+
+o(1)(1+\sup|\partial U|)$. These statements follow by
+differentiating \eqref{eq:lock-fast}, since
+$|\partial M|=o(1)$ by \eqref{eq:lock-clock}.
+Integrate the other three estimates, dividing the relative
+bound by $\delta$. Gronwall with measure $(1+P)\,\dd x$
+gives \eqref{eq:lock-bounds} on each such interval.
+In particular, on bounded intervals where $M$ converges in
+$L^1$ to $\diag(r_*,1,1)$, the first two columns converge
+to \eqref{eq:ritz-limit} with $r=r_*$ and their limiting
+initial values: $\int|\Omega|\,\dd x=o(1)$ and the term
+in $m$ has vanishing integral.
+
+\paragraph{After entry at the top.}
+In local coordinates $y$ on $e^\perp$ let
+$D_+=\lambda_{\max}(S)I-S|_{e^\perp}\succ0$ and use the norm
+$|y|_+=|D_+^{1/2}y|$. The projection of $HMg$ is
+$-M_+D_+y+O(|y|^2)$, where $M_+$ is the compression of
+$HMH^\top$ and is uniformly positive. Thus
+\[
+ |y|_+'\le-c|y|_++C|m|,\qquad
+ \delta |m|'\le-c|m|+\epsilon_1 C|y|_+ .
+\]
+The sum $|y|_++K\delta|m|$ decays exponentially for fixed
+large $K$, and the fast kernel then gives the same estimate
+for $|m|$. This proves confinement and the value bound.
+In the differentiated equations the dependence on the
+other columns is multiplied by $|y|+|m|$: indeed $g$ can
+be written $H^\top(S-\lambda_{\max}I)(u-e)$.
+With $s=x-x_0$, the resulting inequalities are
+\begin{align*}
+ |\partial y|_+'&\le-c|\partial y|_++C|\partial m|
+                  +C\e^{-cs}(1+|\partial H|),\\
+ \delta|\partial m|'&\le-c|\partial m|+o(1)|\partial y|_+
+                  +C\e^{-cs}(1+|\partial H|).
+\end{align*}
+We can decrease $c$ at any occurrence. The same weighted sum
+and fast kernel give, on every prefix ending at $x$,
+\[
+ |\partial u|+|\partial m|+|\partial u'|
+ \le C\e^{-c s}\big(P_\ell+\sup_{[x_0,x]}|\partial H|\big).
+\]
+Integrating \eqref{eq:lock-H}--\eqref{eq:lock-R} for
+$|\partial H|+|R_0-I|_1/\delta$ now costs Gronwall with
+measure $(\e^{-cs}+P)\,\dd x$ of bounded mass. This proves
+\eqref{eq:lock-bounds} and \eqref{eq:lock-decay}. The same
+proof works with an additional source of $L^1$ norm
+$o(\delta^j)$ for every fixed $j$ in these equations and their
+variations: divide by $\delta$ in the fast and relative rows
+and use the integral estimates above. In that case the decay
+bounds include the integrated source error.
+\end{proof}
+
+\subsection{Following both returns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:locking}]
+Use the entry of Lemma~\ref{lem:lock-split} and the two clocks
+above. We first verify the conditions for the first column and
+then distinguish whether $\log T/\ell$ stays bounded.
+
+\paragraph{Starting the first column.}
+Until $a/b=\delta^{-1/4}$, $b\asymp(\delta T)^{-1}$ and
+$\int(p_{21}+p_{C1}+p_{C2})\,\dd t=O(\log\ell)$, in the notation
+of \eqref{eq:quadratic-odd}. Indeed $\dot a\ge c a^2$ and
+integration of $1/(a\log(a/b))$ gives this bound, using
+$b\asymp b_s$ and $a/b\ge K$. This stop occurs before $a_0$.
+Under the prefix bounds, \eqref{eq:tp-ceiling} in its original
+form $m(t)\le4\delta$ gives $|\skw Y|\le C\sqrt\delta$:
+the first two paired singular vectors have alignment
+$2+O(\delta+|Q-I|^2)$ and $Y=-I+o(1)$.
+Apply \eqref{eq:quadratic-energy-raw}; the right side
+integrates to $O(\delta^3\log\ell)$, so $|Q-I|\le C\delta$.
+The frame velocities are bounded by $C\delta$ times the sum
+of the three rates. Differentiating \eqref{eq:rec-cross},
+the velocities including speed correction cost at most this
+sum times $C(\delta+|\partial U|+|\partial V|)$, by the
+clock bounds and the compact normalized last block.
+Gronwall gives $|\partial U,\partial V|\le P_\ell\delta$.
+Thus the first two left columns are still within $o(1)$ of
+the Ritz frame.
+
+From this stop through the first clock and until $b$ doubles
+from its value at $t_a$, \eqref{eq:lock-window} holds.
+Indeed $\log(tb)=\ell+O(1)$, $\log(a/b)\ge\ell/4$ on the
+first part and $\log(a/b)=\log(\delta T)+O(1)$ on the
+second. Also $\int p_2\,\dd t=O(1/\ell)$ by the duration
+bound. The $x$ length after $t_a$ is comparable to
+$\delta^2 T/\log T$, which tends to infinity.
+
+For finite $\alpha$, the first clock costs $O(\delta)$ in
+$x$ time, since $\int\dd a/(a\log(ta))=O_\alpha(1)$ on this
+part. After $t_a$, $r\to\alpha/(\alpha-1)$ uniformly up to the
+doubling. For $\alpha=\infty$ we have $r\to1$ in $L^1$ on
+bounded $x$ intervals. In fact $r-1=\log(tb)/\log(a/b)$.
+The part of the first clock where $\log(a/b)\le L\ell$
+costs $O_L(\delta)$ for any fixed large $L$, and elsewhere
+$r-1\le C/L$. Let $L\to\infty$.
+Consequently Lemma~\ref{lem:lock-column} gives the limiting
+motion \eqref{eq:ritz-limit}, or \eqref{eq:lock-transport} for
+infinite exponent, up to every fixed $x$. The assumed plane
+test gives entry near $\pm e_4$ at bounded $x$. We can apply
+the long-interval conclusion through the doubling.
+
+\paragraph{Finite exponent.}
+In fact \eqref{eq:lock-window} continues to hold until
+$b=\delta^{1/4}$. The ratio of logarithms is bounded by
+$C_\alpha$ there, $p_2/p=o(1)$, and
+\[
+ \int p_2\,\dd t\le C\int_{b(t_a)}^{\delta^{1/4}}
+       \frac{\dd b}{b\log(Tb)}=O_\alpha(1).
+\]
+Here and below $\log(tb)$ and $\log(Tb)$ differ by $O(1)$.
+So \eqref{eq:lock-bounds} holds to this stop. The last interval
+until $b_f$ has physical length $O(\delta^{-1/4})$ with all
+three rates bounded. On it \eqref{eq:quadratic-energy-raw}
+again gives $|Q-I|\le P_\ell\delta$ (the bootstrap first
+gives $|\skw Y|\le C\sqrt\delta$). For completeness the
+variation estimate \eqref{eq:quadratic-var-energy} gives here
+\[
+ \sup (|\partial Q|^2+\delta^2|\partial U|^2)
+       \le P_\ell\delta^{7/4}.
+\]
+Indeed its differential inequality has coefficient
+$C\delta\sum p_{ji}$ and source $P_\ell\delta^2\sum p_{ji}$.
+The same proof allows $|Q-I|\le P_\ell\delta$ and
+$|\skw Y|\le C\sqrt\delta$ by replacing the coefficient by
+$P_\ell\sqrt\delta\sum p_{ji}$. To check the latter change,
+the differentiated common input has size $O(\delta|\partial U|)$
+and in the difference equation carries the factor
+$|\skw Y|+O(|Q-I|+\delta)$; derivatives of coefficients multiply
+the unvaried inputs of size $O(P_\ell\delta)$. The skew
+dissipation and the estimate for the common velocity are
+otherwise unchanged. Both coefficients have vanishing integral.
+This improves the prefix bounds and finishes this case.
+
+\paragraph{Infinite exponent: decoupling the leading direction.}
+Now $T$ exceeds every fixed power of $1/\delta$. Write
+$X_*=\delta^2 T/\log T$. By the doubling,
+the first column, its relative tilt and their first variations
+are within $P_\ell\e^{-cX_*}$ of the fixed signed top vector
+and zero variations. Also $U_2$ tends to the vector $v(\infty)$
+in \eqref{eq:lock-transport}: first use convergence on a fixed
+interval, then the integrable exponential value estimate in
+\eqref{eq:lock-decay} and $\int|\Omega|\,\dd x=O(P_\ell\delta/\ell)$
+up to the doubling.
+
+We show that this decoupling lasts to $b_f$, without assuming
+$\int p_2\,\dd t$ bounded. Work on the same bootstrap prefix.
+Until $b=T^{-1/4}$ the ratio $r$ is bounded, $p_2/p=o(1)$,
+and $a/b\to\infty$. The two damped inequalities in the proof
+of Lemma~\ref{lem:lock-column} for $y,m$ use only these pointwise
+conditions. Their differentiated versions also apply, now
+inserting the bootstrap bound $|\partial H|\le\delta^{-1/4}$
+instead of integrating the equation of $H$. Starting the
+estimates anew at the doubling shows that the errors and
+derivatives remain $O(\e^{-c'X_*})$, decreasing $c'$ to absorb
+the polynomial factors. From $b=T^{-1/4}$ to $b_f$ the
+remaining physical duration is $O(T^{1/4})$. The exact first
+column equations vanish at $u=\tilde u=e$ for every choice
+of the remaining variables. In base physical time their
+coefficients and first derivatives in normalized variables
+are bounded by $C\delta^{-C}$, by \eqref{eq:rec-cross} and
+\eqref{eq:lock-clock}: $a$ stays bounded below and both gaps
+from $a$ are fixed. In particular derivatives with respect
+to the other variables cost the first-column error itself,
+by the same identity and bounded mixed derivatives of the
+power integrals. Gronwall costs at most
+$\exp(C\delta^{-C}T^{1/4})$, negligible against
+$\exp(c'X_*)$. This proves decoupling on the entire prefix.
+
+\paragraph{Infinite exponent: the second direction.}
+On the complement of the top vector we may now use
+Lemma~\ref{lem:lock-column} with one returning scalar, namely
+$b$, remaining target $S|_{e_4^\perp}$, rate $p_2$ and no
+further scalar. To justify this reduction, rotate each first
+column to $e$ by the smooth direct rotation close to identity.
+The changes in the complementary target and velocities, including
+the derivatives, are $O(\delta^{-C}\e^{-c'X_*})$ in base
+physical time. The cross coefficients with the first column
+are bounded as above, and those between $b$ and $Y/t$ cost
+$O(p_2)$ in normalized variables. Integrating over the remaining
+duration $O(\delta T)$ still gives a smaller error than any
+power of $\delta$. Thus these are admissible source errors in
+the column lemma. The inverse clock for $b$ is unchanged.
+At entry $|Q-I|\le C\delta$ is sufficient to bound the new
+$m$; we verify this minor refinement next.
+
+In the first application of the column lemma, the part of
+$Q$ on the complement at the doubling is $O(\delta)$ from
+identity. Indeed it starts $O(\delta)$ from identity and
+\eqref{eq:lock-R} without derivatives uses only
+$\int P\,\dd x=O(1/\ell)$ and $\int A^2\,\dd x=O(1)$,
+by the bounded initial interval and exponential decay.
+Also the new $|\partial m|$ costs at most $P_\ell$ by
+\eqref{eq:lock-bounds}. The new clock has length comparable to
+\[
+ \delta\int_{2b(t_a)}^{b_f}\frac{\dd b}{b\log(Tb)}
+ \asymp\delta\log\left(\frac{\log T}{\ell}\right).
+\]
+If it stays bounded the short-interval assertion suffices.
+Otherwise on bounded intervals the new direction follows
+normalized exponential ascent on $e_4^\perp$ started at
+$v(\infty)$. Its $e_3$ component is nonzero by hypothesis,
+so it enters the required top neighborhood in finite time.
+The long-interval assertion then gives \eqref{eq:lock-bounds}
+up to $b_f$. These arguments on prefixes close all the
+bootstrap estimates, also if an interval ends before a planned
+entry (use the bounded-time estimates up to that entry).
+
+\paragraph{Transversality on the original rotation slice.}
+In either case $|\partial Q|+\delta|\partial U|=o(1)$,
+$|Q-I|=o(1)$ and \eqref{eq:lock-last} holds at $b_f$.
+Wait a fixed time with horizontal frames on both planes.
+At the scalar limit the two positive radii then approach one
+and the normalized last block stays at $-I$. In the left
+frame the target is $I+\delta U^\top SU$ with vanishing
+variation, the relative frame has vanishing variation, and so
+does the positive block by \eqref{eq:lock-clock}. Thus on the
+fixed wait these conclusions persist and the normalized last
+variation is still $\gamma J_2+o(1)$. This uses the fixed
+gap and the smooth normalized cross formulas, as in the final
+wait of Lemma~\ref{lem:quadratic-variation}.
+
+Choose the wait long enough for strict entry in the comparison
+of Lemma~\ref{lem:switch-comparison}. By autonomy restart at
+the base observation time, as in the proof of
+Theorem~\ref{thm:quadratic-return}; \eqref{eq:lock-clock}
+makes the change in normalization negligible to first order.
+In the midpoint coordinates the last-angle derivative is bounded
+away from zero and all other entry derivatives are $o(1)$,
+using the left frame as ambient basis. The target variation
+from this choice is also $o(1)$. The comparison constant is
+uniform near a scalar target. Integrating \eqref{eq:switch-lip}
+on a small coordinate box as in Section~\ref{sec:quadratic-return}
+gives one local Lipschitz graph. The signed exit angle is a
+genuine rotation coordinate by Lemma~\ref{lem:lock-exit}, using
+the same fixed observation time on this box. The size of the
+box need not be uniform. This contradiction proves the local
+claim and a countable cover proves nullity.
+\end{proof}
+
+\subsection{The distribution of a late exit}
+
+Anisotropic growth favors the fastest mode when one samples in
+a small ball of initial rotations. When one samples at a
+\emph{given delay}, the determinant of the angular flow accounts
+for all modes at once. We can compute this distribution without
+assuming the spectrum is nearly scalar.
+
+In this subsection alone, take any even $d\ge2$ and $D\succ0$.
+The parity ensures that $-I\in\SO(d)$. Use the same definitions
+of $z,W,T$, draw $R$ from Haar measure on $\SO(d)$ restricted
+to $\norm{\log(-R)}_F<\rho$, and write $W=\rho\omega$ at exit.
+Let $\sigma$ be normalized surface measure on the sphere of
+skew matrices of unit Frobenius norm.
+
+\begin{proposition}[Exit law in even dimension]\label{prop:lock-volume}
+Let $\beta_i$ be the eigenvalues of $D$, and put
+\[
+ \Lambda(D)=\sum_{i<j}
+ \frac{\sinh(\log(\beta_i/\beta_j))}{\log(\beta_i/\beta_j)}
+\]
+with value one for a summand at equality. For $D$ in a compact
+set of positive definite matrices, $\rho$ sufficiently small
+and fixed, and $k\ge1/c_+$, every noncentral start exits and
+the joint law satisfies, uniformly for large $T$,
+\begin{equation}\label{eq:lock-volume}
+ \dd\Pr(T,\omega)\asymp
+          (1+T)^{-1-\Lambda(D)}\,\dd T\,\dd\sigma(\omega).
+\end{equation}
+For fixed $D,k$ the density ratio in \eqref{eq:lock-volume}
+converges uniformly in $\omega$ to a positive continuous
+function. In particular,
+$\Pr\{T>t\}\sim C(D,k,\rho)t^{-\Lambda(D)}$.
+The limiting conditional law of $\omega$ given $T$ is independent
+of $k$.
+\end{proposition}
+
+\begin{proof}
+Use $s$ for the initial clock $\int z$ and $s_*$ for its value
+at exit. We extend the angular graph of
+Lemma~\ref{lem:lock-exit} by centering at the exact orbit from
+$-I$ instead of a scalar matrix.
+
+\paragraph{The moving center.}
+In an eigenbasis of $D$, the central normalized predictor $M$
+is $-\diag(l_i)$, with $l_i(0)=1$. Its reciprocal entries obey
+\[
+ (1/l_i)'=\beta_i-1/l_i+z(l_i-1/l_i).
+\]
+They stay between $1$ and $\beta_i$. Since $z(s)\le1/(\e^s-1)$,
+integration from $s=1$ gives $1/l_i=\beta_i+O((1+s)\e^{-s})$.
+The polar equation in Lemma~\ref{lem:align} gives the angular
+linearization on entry $ij$ as
+\[
+ A_{ij}(s)=(\beta_i+\beta_j)\Lmean(l_i,l_j)/2 .
+\]
+Indeed the angular field vanishes on the whole negative
+symmetric slice, and the skew difference of
+$(-\exp W)^\top D$ varies by $(\beta_i+\beta_j)W_{ij}$.
+The angular rates are bounded below by a positive constant
+and their sum is $\Lambda(D)+O((1+s)\e^{-s})$.
+
+\paragraph{The graph at arbitrary spectra.}
+Subtract the central value from $L=I-(M^\top M)^{-1}$ and
+call the result $H$. The linearization is triangular:
+\[
+ W'=A(s)W,\qquad
+ H'=(B(s)-2zI)H+C(s)W .
+\]
+Apart from $-2zI$, the coefficients and higher derivatives
+are uniformly bounded. The radial propagator decays forward
+as $C_1\e^{-c(s-v)}$ for $s\ge v$. Indeed $B(s)$ converges
+uniformly to a diagonal operator on symmetric entries with
+strictly negative eigenvalues. To check this, at $M=-D^{-1}$
+the differential of $M+\K_M(D)$ is
+$Z\mapsto-\K_{D^{-1}}(DZ^\top D)$, using
+$\K_M(M^{-\top})=M$. On the symmetric subspace the change to
+$L$ rescales each entry separately. This proves decay after
+a fixed time, and the initial bounded interval costs a fixed
+factor since $-2zI$ is dissipative.
+
+Integrate the angular row backwards with $W(s_*)$ prescribed
+and the radial row forwards with $H(0)=0$. Both kernels have
+bounded integral. In the norm
+$\sup |W|+\epsilon\sup |H|$ first choose $\epsilon$ small
+to absorb the bounded linear coupling $C(s)W$, then choose
+the ball small to absorb the quadratic remainders. This gives
+a contraction for all sufficiently small terminal values with
+bounds through three derivatives as in Lemma~\ref{lem:lock-exit}.
+The graphs are consistent on prefixes by uniqueness. Substitution
+gives $W'=F_D(s,W)$ with $\partial_W F_D=A(s)+O(\rho)$
+on the exit ball. Hence every noncentral start exits and every
+terminal direction is possible at each prescribed $s_*>0$:
+the graph flow agrees with the original solution until exit,
+and backwards from its boundary
+$|W_D(s)|\le\rho\e^{-c(s_*-s)}$.
+
+\paragraph{Volume and limiting density.}
+Write $n=d(d-1)/2$. Liouville's formula for the backward angular
+flow gives the Jacobian from $\dd s_*\,\dd\sigma(\omega)$ to
+initial logarithms, up to the fixed surface area factor:
+\[
+ \rho^{n-1}\ip{\omega}{F_D(s_*,\rho\omega)}
+ \exp\left(-\int_0^{s_*}\operatorname{div}_W F_D(s,W_D(s))\,\dd s\right).
+\]
+Indeed variation of the terminal time pulls back the negative
+terminal velocity, whose normal component supplies the flux.
+The flux factor is comparable to $\rho^n$, and the Haar density
+in the initial logarithms is smooth and positive. Replacing
+$W_D(s)$ by zero in the divergence costs $O(\rho)$ in the
+exponent, regardless of $s_*$. The formula for the sum of the
+angular rates and $s_*=\log((1+T)/(1+1/k))$ now give
+\eqref{eq:lock-volume}.
+
+For the limit translate $s_*$ to zero. On every fixed terminal
+interval the coefficients converge to those with $z=0$ and
+center $-D^{-1}$. The graphs converge in $C^1$ to the graph
+obtained by the same contraction on $(-\infty,0]$, integrating
+the radial row from $-\infty$. Indeed each fixed Picard iterate
+converges on compact intervals by the exponential kernel bounds,
+and the contraction error is uniform. Uniform second derivative
+bounds give convergence of first derivatives on a slightly
+smaller ball. Thus the flux converges, as does the integral of
+the divergence minus its value at the center, by the integrable
+majorant $C\rho\e^{c(s-s_*)}$. Neither limit depends on $k$.
+The initial density tends to its central value, and the center
+divergence minus $\Lambda(D)$ has a convergent integral. Only
+a direction-independent factor can therefore depend on $k$.
+\end{proof}
+
+\paragraph{Application to the exit plane in dimension four.}
+Return to $d=4$ and $\norm{D-I}_{\op}\le\delta$. Orient $B$
+by the larger rotation and its orthogonal complement by the
+ambient orientation. Write $w$ for the smaller signed frequency
+of $W$, so the larger one is $\sqrt{\rho^2/2-w^2}$. Given
+$(T,w)$, the density of $B$ relative to the invariant probability
+on oriented planes is $1+O(\delta)$, uniformly for $|w|<\rho/2$.
+
+Indeed, factor out the exact center determinant, which depends
+only on the time. The remaining density differs from that for
+$D=I$ by a relative $O(\delta)$. By Lemma~\ref{lem:lock-exit},
+$F_D-F_I=O(\delta|W|)$ and backward contraction gives
+\[
+ |W_D(s)-W_I(s)|\le C\delta\rho(s_*-s)\e^{-(s_*-s)/2}.
+\]
+The two divergences, each centered at zero, consequently differ
+by at most $C(\delta|W_D|+|W_D-W_I|)$ by the mixed derivative
+bound. This integrates to $O(\delta)$, and the same relative
+estimate holds for the flux and the initial density. For $D=I$
+the joint law is invariant under simultaneous rotations. At
+each $|w|<\rho/2$ these act transitively on the oriented planes,
+so normalization gives the claimed density. The coordinates
+$(B,w)$ are smooth off the equal-frequency locus, including
+at $w=0$, by the spectral gap of $-W^2$.
+
+\subsection{Two traces and a necessary angle in every dimension}
+\label{sec:lock-traces}
+
+For the next result we allow arbitrary $d$ and $D\succ0$.
+Suppose the first $r$ directions have almost the best possible
+alignment with the target. Their radii may still be far from their
+final values. The remaining directions can all be lost only if
+their polar factor is very close to reversal. The alignment
+ceiling alone gives an angle of order $\sqrt h$ for a deficit
+$h$. The following test improves it to order $h$, and further
+when the leading left and right frames nearly coincide.
+
+At an observation time write
+\[
+ X=U\diag(a_1,\ldots,a_r,Y)V^\top,\qquad
+ E=U^\top D V,\quad Q=U^\top V,\quad r=d-q,\quad 2\le q<d .
+\]
+Here $a_1\ge\cdots\ge a_r$ are the leading singular values, the
+index $C$ denotes the remaining $q$ coordinates, and $Y$ is the
+actual small block, without time normalization. Define
+\begin{equation}\label{eq:lock-data-test}
+ h=\sum_{i=q+1}^d\beta_i-m_r,\qquad
+ b=\|U_{1:r}-V_{1:r}\|_F,\qquad
+ \psi=\|\pol Y+\pol E_{CC}\|_F ,
+\end{equation}
+where $U_{1:r},V_{1:r}$ denote the first $r$ columns and
+$\beta_1\le\cdots\le\beta_d$. These quantities are independent
+of the block bases. In particular $h$ measures the loss in
+partial alignment and $b$ measures the discrepancy between the
+two leading frames.
+
+\begin{theorem}[A test at one observation time]\label{thm:lock-test}
+Fix $K\ge1$ and let $D$ range over a compact set of positive
+definite matrices. There are constants $h_0>0$ and $C_0$ such
+that if
+\[
+ h\le h_0,\qquad \|Y\|_{\op}\le\min(a_r/2,\beta_1/4),
+ \qquad \|Y\|_{\op}\|Y^{-1}\|_{\op}\le K ,
+\]
+then $E_{CC}$ is invertible, and a loss of at least $q$ directions
+at the limit requires
+\begin{equation}\label{eq:lock-angle}
+                   \psi\le C_0 b\sqrt h\le C_0' h .
+\end{equation}
+In particular for $q=2$, violation of the first inequality
+certifies convergence. The constants require no internal
+singular gaps and no bound on the time until the next recovery.
+\end{theorem}
+
+\begin{proof}
+Shift the observation to time zero. We assume at least $q$
+directions are lost. By Lemmas~\ref{lem:partialalign}
+and~\ref{lem:align}, for all subsequent times
+\begin{equation}\label{eq:lock-caps}
+ m_r(t)\ge\sum_{i=q+1}^d\beta_i-h,\qquad
+ m(t)\le 2\sum_{i=q+1}^d\beta_i-\tr D .
+\end{equation}
+The first inequality and the variational bound on the traces
+of the two leading compressions of $D$ give
+\[
+ \tfrac12\|D^{1/2}(U_{1:r}-V_{1:r})\|_F^2
+  =\tfrac12\sum_{i\le r}(u_i^\top D u_i+v_i^\top D v_i)-m_r(t)
+  \le h .
+\]
+In particular $b\le C\sqrt h$ at entry. Choose the complementary
+frames there so that $E_{CC}(0)=D_0\succ0$ and $|Q(0)-I|\le Cb$.
+Indeed one can first match the complementary frames to within
+$Cb$ by projecting and orthonormalizing. The resulting target
+compression is within $Cb$ of a positive definite compression
+of $D$; its polar correction is $O(b)$. This also proves
+invertibility. Keep these last frames horizontal from now on,
+using paired singular frames on the leading block.
+
+\paragraph{The two budgets.}
+Write $y=\|Y\|_{\op}$, $P=\pol Y$ and $Z=|P+I|$. Initially
+$Z=O(\sqrt h)$: in fact, at every time,
+\begin{equation}\label{eq:lock-angle-cap}
+ \ip{P+I}{E_{CC}}=m-2m_r+\tr E\le2h,
+ \qquad
+ \tr D-\tr E=\tfrac12\|D^{1/2}(U-V)\|_F^2 .
+\end{equation}
+At entry the left pairing is at least $c Z^2$ by positivity
+of $D_0$. Work for now on a prefix with $Z$ small,
+$\sym E_{CC}$ uniformly positive, $a_r\ge2y$ and the aspect
+ratio of $Y$ bounded by a sufficiently large fixed $K'$.
+For $i\le r$ put
+\[
+ p_i=\frac{a_i}{2\log(a_i/y)},\qquad
+ x_i=E_{Ci},\quad y_i=E_{iC}^{\top},\quad d_i=x_i-y_i,\qquad
+ L_i=|x_i|+|y_i| .
+\]
+In the partial alignment formula the terms crossing to $C$
+bound $c\sum_i p_i L_i^2$ from below, by taking a singular
+basis of $Y$. Indeed both quotients
+$\Lmean(a_i^2,\sigma^2)/(a_i\pm\sigma)$ are comparable to
+$p_i$ for $y/K'\le\sigma\le y$. Thus
+\begin{equation}\label{eq:lock-budget}
+           \int\sum_i p_i L_i^2\,\dd t\le C h .
+\end{equation}
+Here integrals and suprema are taken on the prefix.
+
+For the second trace use $\tr E=m_r+\tr E_{CC}$, pairing the
+last frames with one another \emph{without} the polar factor
+of $Y$. Write $\Omega=U^\top\dot U$ and $\Xi=V^\top\dot V$.
+The cross equations give
+\begin{align}
+ |\Omega_{Ci}|+|\Xi_{Ci}|&\le C p_i L_i,\nonumber\\
+ \Omega_{Ci}-\Xi_{Ci}&=p_i\big(B_i d_i+O(Z L_i)\big),
+ \qquad cI\preceq B_i\preceq CI .\label{eq:lock-evenodd}
+\end{align}
+Indeed, replacing $Y=P|Y|$ by $-|Y|$ costs $O(p_i Z L_i)$:
+in \eqref{eq:rec-cross} rotate the last left basis by $-P$,
+which is within $Z$ of identity. For the resulting negative
+symmetric block diagonalize $|Y|$ in a common basis. The
+difference velocity on each entry has positive multiplier
+$\Lmean(a_i^2,\sigma^2)/(a_i-\sigma)$, and the sum has
+denominator $a_i+\sigma$. This proves both estimates.
+
+The internal leading pairs contribute nonnegatively to the
+trace derivative by the same calculation as for $m_r$.
+The remaining contribution is
+$\sum_i\ip{d_i}{\Omega_{Ci}-\Xi_{Ci}}$. By Young's inequality,
+\eqref{eq:lock-angle-cap} and \eqref{eq:lock-budget},
+\begin{equation}\label{eq:lock-twotraces}
+ \sup|Q-I|^2+\int\sum_i p_i |d_i|^2\,\dd t
+       \le C\left(b^2+h\sup Z^2\right).
+\end{equation}
+Both traces are continuous through leading ties, and the
+summed quadratic estimates hold in any paired basis at a tie,
+as in Lemma~\ref{lem:partialalign}.
+
+\paragraph{Persistence of the split.}
+The horizontal last frames give the identity
+\begin{equation}\label{eq:lock-last-target}
+ \dot E_{CC}=-\sum_i(\Omega_{Ci}y_i^\top+x_i\Xi_{Ci}^\top).
+\end{equation}
+Thus $|E_{CC}-D_0|\le Ch$ by \eqref{eq:lock-budget}.
+Equations \eqref{eq:lock-angle-cap} and
+$\ip{P+I}{D_0}\ge c Z^2$ give $Z\le C\sqrt h$.
+In particular $\sym(P^\top E_{CC})\preceq-cI$.
+Each last singular value $\sigma$ therefore satisfies
+$c\le(1/\sigma)^{\displaystyle\cdot}\le C$ almost everywhere,
+by the radial equation and $\sigma\le\beta_1/4$.
+The constants here can be chosen from the spectral bounds
+on $D$ alone once $h$ is small. This gives
+$\int_0^\infty y\,\dd t=\infty$ upon continuation and bounds
+the aspect ratio by $\max(K,C/c)$, so take $K'$ larger first.
+Also $E_{ii}\ge\beta_1-O(\sqrt h)$ on the leading block by
+the first trace deficit. Its radii stay above
+$\min(a_r(0),\beta_1/2)$ and $y$ decreases. This closes
+continuation, including an initial gap ratio of exactly two.
+
+\paragraph{The angle grows unless forced by the frames.}
+The skew part of each summand in \eqref{eq:lock-last-target}
+vanishes if $x_i=y_i$ and $\Omega_{Ci}=\Xi_{Ci}$. By
+\eqref{eq:lock-evenodd} its size is at most
+$Cp_i(L_i|d_i|+ZL_i^2)$. Cauchy--Schwarz in the two budgets
+and symmetry of $D_0$ give
+\begin{equation}\label{eq:lock-source}
+ \sup|\skw E_{CC}|\le C\big(b\sqrt h+h\sup Z\big).
+\end{equation}
+To see how this controls $Z$, let $J=\log(-P)$,
+$\mathcal H J=(JD_0+D_0J)/2$. The polar equation of
+Lemma~\ref{lem:align} on the last block reads
+\[
+ P^\top\dot P=\mathcal M_t\skw(P^\top E_{CC}),\qquad
+                     cyI\preceq\mathcal M_t\preceq yI ,
+\]
+where $\mathcal M_t$ multiplies skew entries in the right
+singular basis by $\Lmean(\sigma_i,\sigma_j)$. Horizontal
+transport ensures that no frame velocity enters this equation.
+Since $P=-\exp J$ and $E_{CC}=D_0+O(h)$, Taylor expansion gives
+\[
+ \dot J=\mathcal M_t\mathcal H J+
+ O\big(y(|\skw E_{CC}|+h|J|+|J|^2)\big).
+\]
+Thus $L=\ip{J}{\mathcal H J}^{1/2}\asymp Z$ satisfies
+$\dot L\ge cyL-Cy|\skw E_{CC}|$ wherever positive, by pairing
+with $\mathcal H J$. Boundedness and $\int_0^\infty y\,\dd t=\infty$
+imply $\sup Z\le C\sup|\skw E_{CC}|$ by backward integration.
+Absorb the last term of \eqref{eq:lock-source} and evaluate at
+entry to prove \eqref{eq:lock-angle}. For $q=2$ a failure
+loses at least two directions by orientation.
+\end{proof}
+
+\subsection{Conditioning on a late exit in dimension four}
+
+We return to $d=4$ and $D$ close to identity. The key gain
+in Theorem~\ref{thm:lock-test} is that $b$ can be much smaller
+than $\sqrt h$. The two frames here differ by $O(\delta)$
+when the partial alignment deficit is still of order $\delta$.
+
+\begin{proposition}[A necessary exit angle]\label{prop:lock-width}
+For every sufficiently small $\delta>0$ and
+$\norm{D-I}_{\op}\le\delta$, every failure with $T\ge\delta^{-2}$
+satisfies
+\begin{equation}\label{eq:lock-width}
+                         |w|\le C\delta^{3/2}.
+\end{equation}
+The constant can depend on $\rho,c_+$, but no gap in $D$ or
+in a compression of $D$ is required.
+\end{proposition}
+\begin{proof}
+Work along any sequence of failures with $\delta\to0$. By
+Lemma~\ref{lem:lock-exit}, $w=o(1)$, also for varying shapes.
+Use the fixed scaled entry time $t_0$ just before the first
+pole as in the proof of Lemma~\ref{lem:lock-split}. We use
+only the block comparison there, before taking a Ritz frame.
+In horizontal frames write the last block as $Y/t$ and put
+$Z=|\skw Y|$. At this entry,
+\begin{equation}\label{eq:lock-w-entry}
+         |w|\le C(Z(t_0)+\delta^2).
+\end{equation}
+Indeed on the block diagonal target the last skew part vanishes
+at zero offset, with derivative bounded away from zero along
+the intervening offsets, and restoring the coupling costs
+$O(\delta^2)$.
+
+\paragraph{Entry with two paired directions.}
+Let $a\ge b$ be the two leading radii. Stop when $Ta=c_0/\delta$
+for a sufficiently small fixed $c_0>0$. This stop precedes
+$a/b=K$: the estimate $1/b-1/a\le C\delta T$ in
+Lemma~\ref{lem:quadratic-comparable} excludes the ratio $K$
+if $c_0$ is small enough. The estimates there apply on this
+truncated interval for any $T\ge\delta^{-2}$, since
+$\int a\,\dd t=O(\ell)$ and $\int a/\log(ta)\,\dd t=O(\log\ell)$
+up to this stop, as in Lemma~\ref{lem:lock-split}.
+Denote the stop by $t_b$. The polar angle of the leading
+block is now $O(\delta)$. Use paired singular frames on it
+and keep the last frames horizontal. With $Q=U^\top V$,
+$E=U^\top D V$, at $t_b$ we have
+\[
+ |Q-I|\le C\delta,\qquad
+ |\skw E_{CC}|\le C\delta^2\log\ell,\qquad Y=-I+o(1).
+\]
+Apply Theorem~\ref{thm:lock-test} with $q=2$ at $t_b$.
+Indeed $m_2\ge 2-C\delta$ gives $h=O(\delta)$, the frame
+discrepancy is $O(\delta)$, and the actual last block $Y/t_b$
+has bounded aspect ratio and a gap ratio tending to infinity.
+Since $\pol E_{CC}=I+O(\delta^2\log\ell)$, the necessary
+angle gives $|\pol Y+I|\le C\delta^{3/2}$ at $t_b$, hence
+$Z(t_b)\le C\delta^{3/2}$. On $[t_0,t_b]$ the log-time
+length is bounded and $|\skw E_{CC}|\le C\delta^2\log\ell$
+by Lemma~\ref{lem:quadratic-comparable}. The normalized
+last equation is smooth and preserves symmetry for symmetric
+data. Integrating back to $t_0$ and using
+\eqref{eq:lock-w-entry} proves the assertion.
+\end{proof}
+
+\begin{corollary}[Conditioning on arbitrarily long delays]\label{cor:lock-prob}
+For fixed simple $S$, uniformly over measurable windows
+$I\subset[\delta^{-2},\infty)$ of positive measure,
+\[
+ \Pr\{\text{failure}\mid T\in I\}=o(\delta^{3/2}).
+\]
+More precisely, even after conditioning on any positive-probability
+event determined by $(T,w)$ with $T\ge\delta^{-2}$, the conditional
+probability of failure is $o(1)$ uniformly in the event.
+\end{corollary}
+\begin{proof}
+Fix $\varepsilon>0$. At each inverse exponent in $[0,1/2]$
+choose finitely many plane neighborhoods from
+Theorem~\ref{thm:locking} covering all but $\varepsilon$ of
+the invariant plane measure. They work on a common open
+interval about that exponent. Finitely many such intervals
+cover $[0,1/2]$; take the minimum of the finitely many spread
+thresholds. For each $(T,w)$ select the first interval
+containing $\ell/\log T$. Apart from a single Haar-null set
+of starts, failure then requires a plane in the corresponding
+exceptional set of measure at most $\varepsilon$. By
+Proposition~\ref{prop:lock-volume} this costs at most
+$(1+C\delta)\varepsilon$ conditionally, for almost every
+$(T,w)$. Finally the density of $w$ near zero given $T$ is
+uniformly bounded by \eqref{eq:lock-volume} and the smooth
+plane coordinates. Integrate over the necessary band
+\eqref{eq:lock-width} and let $\varepsilon$ decrease to zero.
+\end{proof}
+
+This estimate concerns the fraction of failures \emph{within}
+a delayed sample, including windows far smaller than any power
+of $\delta$. It does not improve the overall power bound in
+Theorem~\ref{thm:ritz}. To deduce almost-sure convergence at
+a fixed small spread one still has to exclude a basin whose
+exit planes approach the exceptional sets as the spread shrinks.

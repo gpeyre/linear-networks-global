@@ -1,0 +1,896 @@
+\section{Transport of the collapse equations across a switch}
+\label{sec:transport}
+
+The comparison in Section~\ref{sec:switch} controls a change of
+the missing plane by comparing two rates. We now give a different
+argument which allows the common subspace to move arbitrarily
+fast relative to the decay of the angular error. We use the
+\emph{whole} collection of collapse equations before the switch.
+Some equations can disappear during the switch. The question is
+whether those that remain can become invisible to perturbations
+of the target.
+
+\subsection{The rank bound}
+
+Work at simple positive spectra and write $J$ for a lost pair.
+Before restricting to any initialization, allow arbitrary initial
+predictors $X_0$ and positive diagonal targets $D$. Denote by
+$\mathcal T_J$ the tangent space to the extended trapping graph,
+pulled back to $(X_0,D)$ at a failure of this type. This is a
+linear subspace of the same Euclidean space at every point.
+Its codimension is
+\[
+ k_J=1+\#\{(i,j):i\notin J,\ j\in J,\ i<j\}
+      =r+s-2\qquad(J=\{r,s\},\ r<s).
+\]
+Indeed the graph is regular in the ambient predictor by
+Lemma~\ref{lem:graph} and invertibility at finite times. Its
+tangent is independent of the late entry time, by the graph
+characterization or by transporting the linearized graph.
+Only after forming this space do we restrict the equations to
+initial rotations, with either fixed or variable spectrum.
+Variable spectrum means the joint slice $(R,D)$, equivalently
+the target problem up to a simultaneous change of coordinates.
+
+For $r<j$ put $m=\beta_r^*$, $M=\beta_j^*$ and let
+$w_2$ be the smallest width of two bands covering the values
+on this interval:
+\[
+ w_2=\min_{r\le l<j}\max\{\beta_l^*-m,\ M-\beta_{l+1}^*\}.
+\]
+We write $\mathsf E(r,j)$ if the interval passes any of
+the following explicit tests:
+\begin{equation}\label{eq:transport-spectrum}
+ M\le256m\qquad\text{or}\qquad
+ M\le\tfrac85\beta_{r+1}^*\qquad\text{or}\qquad
+ w_2\le\frac{m^2}{8192 M(1+\log(M/m))}.
+\end{equation}
+All three tests pass to every subinterval with at least two indices.
+The second imposes no lower bound on the smallest singular
+value relative to the others. The third allows any number of
+values in each band and arbitrary separation, at the price
+of a smaller allowed width. We also include in $\mathsf E(r,j)$
+the open neighborhoods of spectra given by
+Theorem~\ref{thm:transport-endpoints} below. This last,
+qualitative test covers three tight clusters of any sizes,
+or two tight extreme clusters with distinct intermediate
+values satisfying the hypotheses of that theorem. The
+neighborhoods are chosen to work on every subinterval.
+
+\begin{theorem}[Tangent inclusion across a change of pair]
+\label{thm:transport}
+Let $(R_*,D_*)$ lose exactly $J_*=\{i_0,j_0\}$, $i_0<j_0$.
+Nearby failures also lose two directions by Theorem~\ref{thm:ordered}.
+Consider a sequence $(R_n,D_n)$ of such failures tending to
+$(R_*,D_*)$ with a fixed lost pair $J=\{r_0,s_0\}$, $r_0<s_0$.
+Suppose
+\begin{equation}\label{eq:transport-list}
+       \max(r_0+2,s_0)>\min(i_0,j_0-2)
+       \qquad\text{or}\qquad \mathsf E(r_0,j_0) .
+\end{equation}
+Then
+\begin{equation}\label{eq:transport-inclusion}
+       \mathcal T_{J_*}(R_*,D_*)\subset
+                          \lim_n\mathcal T_J(R_n,D_n)
+\end{equation}
+whenever the limit of subspaces exists. Thus every limit of unit
+normals to the nearby extended graphs is normal to the reference
+graph.
+\end{theorem}
+
+The index criterion holds for \emph{every} destination $J$ if $i_0\le2$
+or $j_0\le4$, irrespective of the spectral spread.
+Thus it covers all changes of pair in dimensions
+three and four, and whole families in arbitrary dimension.
+It also holds whenever $k_{J_*}-k_J<4$: failure of the strict
+inequality would require $r_0+2\le i_0$ and $s_0+2\le j_0$.
+The spectral criterion covers all pairs in every dimension under
+$\mathsf E(1,d)$. For example, fix any distinct upper singular
+values in $[1,8/5]$. The same test applies for every
+$0<\beta_1^*<1$, even as the condition number diverges.
+Only the interval $[r_0,j_0]$ matters for an individual switch.
+
+\begin{corollary}[Persistence of independent equations]
+\label{cor:transport}
+On either slice, let $r_*$ be the rank of the restricted graph
+equations at the reference point. At all sufficiently close
+failures of any type $J$ satisfying \eqref{eq:transport-list},
+their restricted rank is at least
+\begin{equation}\label{eq:transport-rank}
+                      k_J-(k_{J_*}-r_*).
+\end{equation}
+In particular if $r_*=k_{J_*}$, all these failures are regular
+for their own split and form a locally null set on the chosen
+slice. For the rotation test this holds at each nearby spectrum;
+for the joint test it holds for target laws with a density.
+\end{corollary}
+\begin{proof}
+The rank defect is the dimension of the space of ambient graph
+normals annihilating the slice. An orthonormal family of such
+normals passes to a subsequential orthonormal family at the
+reference point by \eqref{eq:transport-inclusion} and continuity
+of the slice tangents. This proves \eqref{eq:transport-rank}.
+For full rank, use the implicit function theorem and countably
+many neighborhoods for each of the finitely many splits.
+For the target assertion use local singular frames: varying the
+two frames gives every relative rotation and the remaining
+coordinates are the singular values.
+\end{proof}
+
+For example, by Lemma~\ref{lem:signs}, almost every rotation near
+a signed rotation losing $\{2,d\}$ succeeds, for any simple spectrum.
+At a middle-level failure, losing $\{1,3\}$, one needs two independent
+equations at the reference point. The conclusion then also covers
+all nearby losses of $\{1,2\}$, no matter how long the switch takes.
+The conclusion is about rank and measure, not a uniform Lipschitz
+constant for a single graph over all splits.
+
+\paragraph{Proof strategy.}
+A tangent at the limiting trajectory is a solution of a linear
+equation on a half-line. We approximate it by tangents on the
+nearby trajectories by solving a small inhomogeneous equation
+with \emph{free} initial value. Failure of a uniform bound for
+this correction would produce an adjoint solution localized near
+a late change of subspace. We identify the equation seen there
+and exclude such solutions. The time scale for the change is
+$u=\int_T^t\dd s/\log s$, and $T$ will be large but fixed.
+
+\subsection{The equation seen during a late change of subspace}
+
+Use the midpoint coordinates of Section~\ref{sec:switch}. Write
+$F=(U,N)$ for the horizontal frame, with $N$ spanning the common
+missing plane. Here $U,N$ are the two parts of the \emph{midpoint}
+frame. Put $A=U^\top D U$, $C=N^\top D N$, $b=N^\top D U$.
+Along the reference and all sufficiently close failures the
+estimates up to and including \eqref{eq:switch-decay} hold
+uniformly; none uses \eqref{eq:switch-test}. In particular the
+nearby failures lose precisely two directions. Write
+$L=\log t$, $h=L/t$. The odd variables are exponentially small
+in $u$, the rescaled radius $H$ and its inverse are bounded, and
+$\int_0^\infty |b|^2\,\dd u\le K$.
+Use as fast variable
+\[
+             P=B-E_{aa},\qquad
+ E=\exp(-J(w))F^\top D F\exp(-J(w)).
+\]
+Here $J(w)$ is the block skew matrix of \eqref{eq:pair}, and
+$E_{aa}$ is the active block. By \eqref{eq:pairp},
+\begin{equation}\label{eq:transport-fast}
+                P'=-L\K_B P+O(1).
+\end{equation}
+The remainder has uniformly bounded first derivatives in the
+state variables. Indeed $E_{aa}'$ involves only frame and tilt
+velocities, not $B'$. The cross equations after rescaling, with
+their first derivatives, are bounded as in the proof of
+\eqref{eq:switch-W}. Uniform coercivity gives $|P|=O(1/L)$,
+by comparison with $K/L$ and $L'=L/t$. Increase $K$ to cover
+the fixed entrance. The skew part of $P$ decays exponentially
+by \eqref{eq:switch-decay}.
+
+Translate by any sequence $u_n\to\infty$ along the nearby
+failures. On compact intervals in the translated time $v$,
+a subsequence of the frames converges to a complete solution of
+\begin{equation}\label{eq:transport-common}
+ U'=N b A/2,\qquad N'=-U A b^\top/2,\qquad
+ D=D_* .
+\end{equation}
+Here and in the limiting equations primes denote $\dd/\dd v$.
+This follows by compactness, since the midpoint cross velocity
+is $bA/2+o(1)$ and the diagonal velocities of $F$ vanish.
+In particular
+\begin{equation}\label{eq:transport-monotone}
+ A'=(A b^\top b+b^\top b A)/2,\qquad
+ C'=-b A b^\top,\qquad
+ \int_\R (|b|+|b|^2)\,\dd v\le K .
+\end{equation}
+For the integral pass to the limit on each compact interval
+in Proposition~\ref{prop:switch-length} and \eqref{eq:switch-diss}.
+Thus both frames have limits at both ends by
+\eqref{eq:transport-common}. These limits are invariant
+subspaces since $b$ is uniformly Lipschitz and integrable,
+hence tends to zero. For simple spectrum they are coordinate
+subspaces. The limiting pair compression satisfies
+\begin{equation}\label{eq:transport-C}
+       (\beta_m^*:m\in J)^\downarrow\le
+          \lambda^\downarrow(C(v))
+                        \le (\beta_m^*:m\in J_*)^\downarrow .
+\end{equation}
+For this last detail, in the unshifted equations
+$C'=-b A b^\top+O((|P|+|w|+|a|+1/L)(|b|^2+|w|^2))$
+by the cross expansion and \eqref{eq:openingG}. On every tail
+$u\ge u_0$ the integrated error is uniformly small as
+$u_0\to\infty$. First compare with the compression at $u_0$,
+pass to the limit in $n$ there by finite-time dependence, and
+then let $u_0\to\infty$ on the reference. For the lower bound,
+compare instead with the limit at $+\infty$ on the $n$-th
+trajectory itself, whose ordered compression eigenvalues are
+the singular values indexed by $J$ in $D_n$. The same error
+bound applies from $u_n+v$ to infinity.
+
+\paragraph{The limiting linearized equation.}
+For a tangent of the common subspace write $W=N^\top\delta U$.
+In horizontal bases the covariant linearization of
+\eqref{eq:transport-common} is
+\begin{equation}\label{eq:transport-jacobi}
+ W'=\mathcal L(v)W
+   :=\tfrac12\big[(CW-WA)A+b(W^\top b+b^\top W)\big].
+\end{equation}
+In fact the horizontal variations of $b,A$ are $CW-WA$ and
+$W^\top b+b^\top W$; within-block changes of basis cancel.
+At a coordinate splitting the signed rates are
+$\beta_i^*(\beta_j^*-\beta_i^*)/2$ for active $i$ and missing $j$.
+Choose $\alpha>0$ strictly smaller than the absolute values of
+all these rates for all splittings, decreasing it further below.
+We need the following property of this finite-dimensional equation.
+
+\begin{lemma}[Where a localized common adjoint could occur]
+\label{lem:transport-common}
+Write $J_-=\{i,j\}$, $i<j$, and $J_+=\{r,s\}$, $r<s$, for the
+missing pairs at the two ends of a complete limiting orbit.
+A nonzero solution on $\R$ of
+\begin{equation}\label{eq:transport-adjoint}
+             Z'= -\mathcal L(v)^*Z+\alpha Z
+\end{equation}
+with at most polynomial growth at both ends requires
+\begin{equation}\label{eq:transport-overlap}
+                   r+2\le s\le i\le j-2 .
+\end{equation}
+In particular it requires at least five distinct spectral positions
+between $r$ and $j$, inclusive.
+\end{lemma}
+\begin{proof}
+\textit{A spectral cut with no net exchange.}
+For a cutoff after index $k$ put $Q=\mathbf 1_{(\beta_k,\infty)}(D)$
+and $p=\tr U^\top Q U$, omitting the stars on the limiting spectrum.
+In an instantaneous eigenbasis of $A$ write $u_l$ for the active
+columns and $a_l$ for their Rayleigh values. Then
+\begin{equation}\label{eq:transport-cut}
+ p'=\sum_l a_l\sum_{m>k,\ n\le k}
+       (\beta_m-\beta_n)|(u_l)_m|^2 |(u_l)_n|^2\ge0 .
+\end{equation}
+Indeed differentiate the trace using $U'=(I-UU^\top)D U A/2$;
+the summand before expansion is
+$a_l(u_l^\top QD u_l-a_l u_l^\top Q u_l)$.
+If the number of active indices above the cut agrees at both
+ends, $p$ is constant. Every $a_l$ is positive, so each eigenvector
+column lies wholly on one side of the cut. The active projector
+commutes with $Q$ throughout, and the same holds for the missing
+projector. We may choose horizontal frames respecting this
+splitting since the horizontal equation preserves it.
+
+\paragraph{Perturbations across the cut.}
+Both within-side equations then decouple from the cross equations
+in \eqref{eq:transport-jacobi}. We show the latter cannot support
+a polynomially bounded adjoint. Denote the lower and upper sides
+by $l,h$, with $a=\beta_k<\beta_{k+1}=d_0$. Write $X=Z_{lh}$
+for the block from active high to missing low, and $Y=Z_{hl}$
+for the opposite block. The two diagonal operators on these
+blocks in the forward equation are
+\[
+ \begin{aligned}
+ 2L_{lh} X&=C_l X A_h-X A_h^2+b_l b_l^\top X,\\
+ 2L_{hl} Y&= C_h Y A_l-Y A_l^2+b_h b_h^\top Y .
+ \end{aligned}
+\]
+The remaining two operators are adjoints of each other,
+$Y\mapsto b_l Y^\top b_h/2$ and $X\mapsto b_h X^\top b_l/2$.
+In particular $\mathcal L$ is self-adjoint.
+
+The lower compression of $D^2\preceq aD$ on the low side gives
+$b_l b_l^\top\preceq a C_l-C_l^2$.
+In each column of an eigenbasis of $A_h$, with eigenvalue
+$x\ge d_0$, the upper bound for $2L_{lh}$ is thus
+\[
+       x C_l-x^2 I+a C_l-C_l^2\preceq -x(x-a)I .
+\]
+Indeed the scalar polynomial increases on $[0,a]$.
+Similarly $2L_{hl}$ is bounded below columnwise by $x(d_0-x)I$
+for $\beta_1\le x\le a$. Take $\alpha$ smaller than half the
+minimum of these positive margins over the finitely many cuts.
+In the adjoint derivative of $|X|^2-|Y|^2$ the two mixed terms
+cancel. It follows that
+\[
+          (|X|^2-|Y|^2)'\ge c(|X|^2+|Y|^2).
+\]
+A positive difference would grow exponentially forwards, a negative
+one exponentially backwards. Hence both blocks vanish. The argument
+also works with an empty block.
+
+\paragraph{A single missing direction.}
+On any separated block with one missing axis, let $n$ represent
+the moving missing line. Its induced equation is
+\[
+        n'=-\tfrac12(I-nn^\top)D(D-cI)n,\qquad c=n^\top D n ,
+\]
+where $D$ is restricted to that block. This follows by eliminating
+$U$ in \eqref{eq:transport-common}. Each component satisfies a
+scalar homogeneous equation, so the support is constant.
+At an axis of value $\beta_i$ the component rate for $j\ne i$
+is $\beta_j(\beta_i-\beta_j)/2$. At the negative end the limiting
+axis must therefore have the largest value in the support: a
+nonzero component with negative limiting rate cannot tend to
+zero there. All tangent rates inside the support are strictly
+positive at the negative end. The shifted adjoint has strictly
+negative symmetric part sufficiently far back, excluding polynomial
+growth there. These norm comparisons can be made in any smooth
+orthonormal frame near the limiting line; the velocity tends to zero.
+Identifying a line variation with its vector of tilt coefficients
+is isometric.
+
+Each axis outside the support gives a separate scalar tangent
+equation by reflection. If its forward rate is positive at the
+negative end the same argument applies. Otherwise it is negative
+also at the positive end, since $c$ is nonincreasing. This
+excludes that adjoint by growth at the positive end. The argument
+includes constant lines.
+
+\paragraph{The indices that remain.}
+The two ordered missing values can only decrease by
+\eqref{eq:transport-monotone}. Cut off all indices below $r$
+and above $j$. Their active counts agree at both ends and they
+have no within-side missing directions. If $i<s$, a cut after
+$i$ also has equal active counts and leaves one missing direction
+on each side. The two preceding arguments then exclude every
+adjoint component. Otherwise, in the remaining interval $[r,j]$,
+if $i=j-1$ both missing values start above all the active values.
+All forward rates are positive at the negative end. If $s=r+1$
+both end below all the active values, so all forward rates are
+negative at the positive end. Either alternative excludes a
+polynomially bounded adjoint. This proves \eqref{eq:transport-overlap}.
+\end{proof}
+
+\input{transport-energy}
+
+\paragraph{An alternative using only scalar inequalities.}
+For ratios up to eight there is a direct proof with the linear
+energy. The key point is that the same cross block $b$ occurs twice
+in the energy estimate. A large coupling in one term limits
+the possible size of the other. We keep this dependence by
+taking a Schur complement at a different shift in each row.
+
+\begin{proof}[Alternative proof for $\beta_j^*\le8\beta_r^*$]
+By the cut argument all components outside this interval vanish.
+Work inside it and divide the spectrum by $\beta_r^*$, rescaling
+time by $(\beta_r^*)^2$ and the shift inversely. Suppose therefore
+that $I\preceq D\preceq 8I$. The calculation below is independent
+of the number of columns of $N$. Put
+\[
+ P=ZA-CZ,\quad Q=\ip ZP,\quad T_0=Zb^\top .
+\]
+Here $P$ is unrelated to the fast variable of
+\eqref{eq:transport-fast}. By \eqref{eq:transport-monotone}
+and \eqref{eq:transport-adjoint}, in Frobenius norms,
+\begin{equation}\label{eq:transport-linear-energy}
+ \begin{aligned}
+ Q'-2\alpha Q
+   &=|P A^{1/2}|^2+|A^{1/2}b^\top Z|^2+|C^{1/2}T_0|^2\\
+   &\qquad+\ip{P}{(T_0-T_0^\top)b-b b^\top Z}.
+ \end{aligned}
+\end{equation}
+Indeed the $A'$ term is $\ip{ZA b^\top}{T_0}$; inserting
+$ZA=P+CZ$ yields the third square and the first mixed term.
+The $-C'$ term gives the second square. The remaining terms
+follow from $2(Z'-\alpha Z)=P A-b(Z^\top b+b^\top Z)$.
+
+\paragraph{Completing the two squares.}
+Diagonalize $C$ at this instant, with eigenvalues $c_i$.
+Let $p_i,b_i$ denote rows of $P,b$ and put $B_0=bA^{-1}b^\top$.
+Completing the square in $A^{1/2}b^\top Z$ costs at most
+$\ip P{B_0P}/4$. For each $i<j$, the coefficient of
+$(T_0)_{ij}-(T_0)_{ji}$ is $p_i b_j^\top-p_j b_i^\top$.
+Completing the two corresponding squares gives
+\begin{equation}\label{eq:transport-squares}
+ \begin{aligned}
+ 4(Q'-2\alpha Q)\ \ge\ &
+   4|P A^{1/2}|^2-\ip P{B_0P}\\
+ &-\sum_{i<j}(c_i^{-1}+c_j^{-1})
+                        (p_i b_j^\top-p_j b_i^\top)^2 .
+ \end{aligned}
+\end{equation}
+
+\paragraph{A row-dependent shift.}
+For $0\le t<1$ define
+\[
+ f_t(x)=\frac{(x-1)(8-x)}{9-x-t}.
+\]
+The following bound retains the dependence on $C$:
+\begin{equation}\label{eq:transport-shift}
+        b(A-tI)^{-1}b^\top\preceq f_t(C).
+\end{equation}
+Indeed on $[1,8]$ the chord of $(x-t)^{-1}$ gives the upper
+bound $(9-x-t)/((1-t)(8-t))$. Apply it to $D$, compress to
+the missing space and invert. The inverse of the compression
+on the left is $C-tI-b(A-tI)^{-1}b^\top$ by block inversion,
+which proves \eqref{eq:transport-shift}.
+
+Write $g=f_0$ and $W_i=4A-g(c_i)I$. Since
+$\max g=(\sqrt8-1)^2<4$, the matrices $W_i$ are uniformly
+positive. By the unshifted bound the first line on the right
+of \eqref{eq:transport-squares} dominates
+$\sum_i p_i W_i p_i^\top$. Now use \eqref{eq:transport-shift}
+at $t=g(c_i)/4$:
+\[
+ b W_i^{-1} b^\top\preceq\diag(h_{ij})_j,\qquad
+ h_{ij}=\frac{(c_j-1)(8-c_j)}{4(9-c_j)-g(c_i)} .
+\]
+Equivalently, by taking the norm of the transpose,
+$\sum_j (p_i b_j^\top)^2/h_{ij}\le p_i W_i p_i^\top$,
+omitting zero denominators whose numerators vanish.
+For each pair Cauchy--Schwarz gives
+\[
+ (p_i b_j^\top-p_j b_i^\top)^2
+ \le (h_{ij}+h_{ji})\left(
+       \frac{(p_i b_j^\top)^2}{h_{ij}}
+       +\frac{(p_j b_i^\top)^2}{h_{ji}}\right).
+\]
+Thus it suffices to prove a single strict scalar inequality:
+\begin{equation}\label{eq:transport-scalar}
+ (c_i^{-1}+c_j^{-1})(h_{ij}+h_{ji})<1
+                      \qquad(1\le c_i,c_j\le8).
+\end{equation}
+Each ordered summand is used only once, regardless of the
+dimension of the moving plane.
+
+\paragraph{An exact polynomial check.}
+For $x=c_i,y=c_j$ put $d(x)=9-x$, $e(x)=(x-1)(8-x)$
+and $a(x,y)=4d(x)d(y)-e(y)>0$. Clearing the positive
+denominators in \eqref{eq:transport-scalar} gives $p(x,y)>0$,
+where
+\[
+ \begin{aligned}
+ p(x,y)={}&xy\,a(x,y)a(y,x)\\
+ &-(x+y)\big[e(x)d(y)a(y,x)+e(y)d(x)a(x,y)\big].
+ \end{aligned}
+\]
+Here is a short certificate using integer arithmetic. For
+intervals $[l,r]$ and $[s,t]$ form the polynomial
+\[
+ (1+u)^5(1+v)^5\,p\left(\frac{l+ru}{1+u},
+                              \frac{s+tv}{1+v}\right).
+\]
+The minimum of its $36$ coefficients, indexed by the two
+intervals, is
+\[
+ \begin{array}{c|rr}
+       & [1,6]&[6,8]\\ \hline
+ {[1,6]} & 1376 & 872\\
+ {[6,8]} & 872 & 872
+ \end{array}
+\]
+For reproducibility, each monomial $x^i y^j$ contributes
+$(l+ru)^i(1+u)^{5-i}(s+tv)^j(1+v)^{5-j}$ times its
+coefficient. Positivity on the closed rectangles follows by
+homogenization, including the edges at infinity. This proves
+\eqref{eq:transport-scalar} without a numerical maximization.
+
+\paragraph{Excluding a localized adjoint.}
+By compactness the left side of \eqref{eq:transport-scalar}
+is at most $1-\delta$ with $\delta>0$. Hence
+\[
+ Q'-2\alpha Q\ge \tfrac{\delta}{4}\sum_i p_i W_i p_i^\top
+                      \ge c |P|^2 .
+\]
+A positive $Q$ would grow exponentially forwards, so $Q\le0$.
+At the negative end the two limiting spectra are disjoint,
+so $|P|^2\ge c'|Z|^2$ there. Taking $\alpha$ sufficiently
+small gives $Q'\ge c''|Z|^2$ on that tail. A negative value
+there would grow in absolute value exponentially backwards
+since $|Q|\le16|Z|^2$. Thus $Q=0$ on the tail, forcing $Z=0$
+there and hence everywhere.
+\end{proof}
+
+\paragraph{Scope beyond a pair.}
+For the common subspace equation~\eqref{eq:transport-common}
+alone, either of the first two tests in~\eqref{eq:transport-spectrum} on the full
+simple spectrum excludes nonzero polynomially bounded adjoints
+at sufficiently small positive shift, in \emph{any} subspace
+dimension. Apply Lemma~\ref{lem:transport-energy} or
+Corollary~\ref{cor:transport-outlier} below without the initial
+cut. At shift zero the corresponding energy is nondecreasing
+and its derivative is positive definite near the limiting
+splittings. A solution decaying at both ends must therefore
+vanish. In particular
+the unstable and stable manifolds of the two limiting coordinate
+planes meet transversely along every such connecting orbit.
+To see this last assertion, a covector annihilating both
+tangent spaces at one time solves the unshifted adjoint equation
+and decays at both ends, by hyperbolicity of the limiting
+splittings. Equivalently, at the positive end the annihilator
+of the forward stable space is the decaying adjoint space:
+the pairing is constant and the dimensions agree by the
+stable/unstable splitting. The negative end is identical
+with time reversed. This assertion concerns the limiting
+subspace motion; the passage from training trajectories to
+that motion in this section still assumes two lost directions.
+
+\input{transport-moments}
+\input{transport-witness}
+\input{transport-counter}
+\input{transport-bands}
+\input{transport-endpoints}
+
+\subsection{Correction on a half-line}
+
+We give the analytic step separately. Its purpose is to allow a
+small change in the initial value of a variation. Prescribing that
+value exactly would require a forward estimate for the expanding
+common directions.
+
+\begin{lemma}[A free initial value]\label{lem:transport-correction}
+Consider a sequence of continuous linear systems on $u\ge0$, with
+matrices
+\[
+  \mathcal B_n(u)=
+    \begin{pmatrix} B_n&E_n\\ G_n&-L(u)K_n+J_n\end{pmatrix}.
+\]
+All blocks are uniformly bounded, $\sym K_n\succeq c I$,
+$L>0$ is continuous and tends to infinity, and the dimensions
+are fixed. Suppose every sequence of translates $B_n(u_n+\cdot)$,
+$u_n\to\infty$ (also along subsequences), has a locally uniform
+sublimit $B_\infty$ whose adjoint equation
+$z'=-B_\infty^* z$ has no nonzero polynomially bounded solution
+on $\R$. Then for all sufficiently large $n$ and each $f\in L^2$
+there is a solution
+\begin{equation}\label{eq:transport-right}
+   y'-\mathcal B_n y=f,\qquad
+              \|y\|_{L^2}+|y(0)|\le C\|f\|_{L^2}
+\end{equation}
+on the half-line, with no prescribed initial value.
+\end{lemma}
+\begin{proof}
+It suffices to prove
+$\|v\|_2\le C\|v'+\mathcal B_n^*v\|_2$ for smooth tests supported
+in the open half-line. Indeed on the image of the test operator
+assign $v'+\mathcal B_n^*v\mapsto-\int\ip fv$.
+Bounded extension and Hilbert space duality give an $L^2$ solution
+in distributions, hence locally absolutely continuous. The trace
+estimate follows on $[0,1]$ from the equation and bounded coefficients.
+
+Otherwise choose tests $v_n=(z_n,w_n)$ of unit $L^2$ norm with
+residual $r_n=v_n'+\mathcal B_n^* v_n\to0$ in $L^2$. They tend
+uniformly to zero on compact intervals by the zero initial value.
+Pair the fast residual with $w_n$ and integrate. The derivative
+term integrates to zero, so $\int L |w_n|^2\le C$. Thus
+$\|w_n\|_2\to0$ by splitting at a large fixed time.
+The slow equation now gives
+\[
+      z_n'+B_n^*z_n=g_n,\qquad
+             \|g_n\|_2\to0,\qquad\|z_n\|_2\to1 .
+\]
+
+We explain how to extract a nonzero translated limit even when
+the mass spreads out. Extend by zero to the left. For $s\ge0$ put
+$M_n(s)=\int_{s-1}^{s+1}|z_n|^2$. For a function $a$ put
+$Q_a(s)=\int_{\R}(1+|u-s|)^{-3}|a(u)|^2\,\dd u$.
+Choose $b_n\to\infty$ slowly with $\int_{b_n}^\infty M_n\ge1$.
+Since $\int Q_a\le C\|a\|_2^2$, averaging yields $s_n\ge b_n$
+with $M_n(s_n)>0$ and
+\[
+  Q_{z_n}(s_n)\le K M_n(s_n),\qquad
+  Q_{g_n}(s_n)\le K\|g_n\|_2^2 M_n(s_n)
+\]
+(use the sum of the two normalized quantities, omitting a zero
+term). Translate by $s_n$ and divide by $\sqrt{M_n(s_n)}$.
+The slow fields have unit squared integral on $[-1,1]$,
+polynomial bounds on local $L^2$ norms and residual tending to
+zero on compact intervals. Their local $H^1$ bounds follow from
+the equation. Compactness gives a nonzero entire adjoint solution
+with polynomial pointwise growth, by the unit-interval Sobolev
+estimate. This contradicts the hypothesis.
+\end{proof}
+
+\subsection{Applying the correction to the variational equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}]
+Choose the entry $T$ as above. We describe the weights and
+verify the limit hypothesis of Lemma~\ref{lem:transport-correction}.
+Use the whole frame $F$, retaining also variations of the bases
+within the two subspaces. This introduces harmless extra directions
+and avoids local choices of coordinates during the switch.
+Represent a frame variation by $F^\top\delta F$, a skew matrix.
+Include the diagonal target variation as a constant variable.
+The variables in the linearization are grouped as follows:
+\[
+\begin{array}{c|c|c}
+       &\text{slow}&\text{fast}\\ \hline
+ \text{even}&F^\top\delta F,\ \delta D,\ \delta H
+                      &\sym\delta P\\
+ \text{odd}&\delta w,\ \delta\phi&\skw\delta P .
+\end{array}
+\]
+Multiply even variations by $\exp(-\alpha u)$ and odd ones by
+$\exp(\alpha u)$. Thus some growth of the common motion is allowed
+whereas the angular variation must decay. Take $2\alpha$ smaller
+than the uniform decay exponent in \eqref{eq:switch-decay} as
+well as choosing $\alpha$ below the spectral gaps specified after
+\eqref{eq:transport-jacobi}. We may decrease it further throughout
+this proof.
+
+\paragraph{The weighted coefficients.}
+All unweighted slow coefficients and their derivatives in the state
+are bounded uniformly on the box. In the fast linearization
+\eqref{eq:transport-fast} the only large term is
+$-L\K_B\delta P$, since $L|P|$ is bounded. Its part preserving
+symmetric and skew matrices separately is uniformly coercive
+before multiplication by $-L$, by the positive lower bound on
+the singular values of $B$. The parts mixing the two have coefficients
+$O(L|a|)$ after multiplication, since $\K_B$ preserves parity at
+symmetric $B$. More generally transposition fixes all even
+variables and negates all odd ones. Every coefficient between
+opposite parities is therefore bounded by
+$K(1+L)(|w|+|a|+|\phi|)$ before weighting, by the uniform
+second derivative estimates of the rescaled equations.
+After weighting these terms remain bounded and vanish on
+translates to infinity, since $L$ grows subexponentially.
+The diagonal weight shifts are $-\alpha$ and $+\alpha$,
+respectively. This gives precisely the block bounds in
+Lemma~\ref{lem:transport-correction}.
+
+\paragraph{Slow limits.}
+Freeze the fast variation at zero to read off the slow-to-slow
+block. Its translated limit is the linearization at $P=w=\phi=0$
+of the leading equations, with the two weight shifts. This follows
+in $C^1$ in the state variables from the cross expansion of
+Section~\ref{sec:switch}, since $1/L,h\to0$ and $B-E_{aa}\to0$;
+the fast variable itself is an independent coordinate here.
+We detail the diagonal blocks to check the adjoint condition.
+\begin{itemize}
+\item In the even system the target is constant, the common
+variation is \eqref{eq:transport-jacobi} with a possible forcing
+from the target, and the within-block frame rotations are driven
+by these variables. Indeed a pure within-block change is a
+constant right rotation of a horizontal frame, so contributes
+neither to the common variation nor to its own time derivative.
+The radius has zero limiting field on the even subspace:
+the physical small-block term is $O(h)$ and both diagonal frame
+velocities vanish at $w=0$. Thus the diagonal blocks are
+$\mathcal L-\alpha I$ and copies of $-\alpha I$, in triangular
+order. A polynomially bounded adjoint has zero components on
+the unforced adjoint scalar blocks with rate $+\alpha$, then
+zero common component by Lemmas~\ref{lem:transport-common}
+and~\ref{lem:transport-energy},
+Corollary~\ref{cor:transport-outlier} and
+Theorems~\ref{thm:transport-bands} and~\ref{thm:transport-endpoints}
+(or directly by
+Proposition~\ref{prop:transport-excursion} under the alternative
+hypothesis of Corollary~\ref{cor:transport-excursion}), and
+then zero remaining components. Indeed \eqref{eq:transport-C}
+gives $r_0\le r$, $s_0\le s$, $i\le i_0$, $j\le j_0$ for the
+two ends of the translated orbit. A nonzero common component
+would force $\max(r_0+2,s_0)\le s\le\min(i_0,j_0-2)$ and
+failure of $\mathsf E(r,j)$. Since $[r,j]\subset[r_0,j_0]$,
+this contradicts \eqref{eq:transport-list}.
+\item In the odd system the angle has no diagonal term before
+weighting and does not drive the tilt in the limit. In fact at
+$w=0$ it enters the cross velocities only in the $O(1/L)$
+remainder. The tilt block before weighting is
+\[
+       W\longmapsto -(CWA+WA^2)/2+O(|b|^2)|W| ,
+\]
+where the remainder denotes a linear map with the indicated
+bound. To see the error, at fixed $P$ the odd change in $B$
+from $E_{aa}$ costs $O(|b||W|)$ and is multiplied by another
+cross block. The two leading cross velocities differ through
+the entries $\mp(CW+WA)$, as in \eqref{eq:switch-W}.
+The angle may be forced by the tilt. In the adjoint, the angle
+component solves $z'=-\alpha z$ and hence vanishes. The adjoint
+tilt block is then strictly expanding at the positive end
+since $b\to0$ and $A,C$ are uniformly positive. Take $\alpha$
+smaller than this limiting margin. This excludes a polynomially
+bounded tilt component as well.
+\end{itemize}
+Thus every sequence of translates admits the required sublimit.
+Within-block frame derivatives can equivalently be obtained by
+differentiating $F'=FJ(v)$: the cross component of
+$[F^\top\delta F,J(v)]$ cancels the basis change in $\delta v$.
+The remaining diagonal components receive only the cross variation.
+
+\paragraph{Identifying the solutions on the half-line.}
+For each of the trajectories the initial values of weighted
+$L^2$ solutions of the homogeneous linearization project exactly
+onto the extended graph tangent. Here projection forgets the
+extra frame bases and pulls back by the finite-time flow to time
+zero. We justify both inclusions.
+
+First, a graph tangent admits such a lift. On a sufficiently late
+tail in the fixed chart the mixed coordinates and active errors
+and their derivatives decay exponentially in $u$, and the
+normalized small block and its derivatives are bounded. The skew
+part of that block and its derivative decay exponentially also,
+as in the proof of Proposition~\ref{prop:target-finite}.
+The exponents can be chosen uniformly over the finitely many
+limiting splits in a neighborhood of a simple spectrum by
+Lemma~\ref{lem:graph} and \eqref{eq:ceiling-local}; only the
+starting times and prefactors may vary. Passing to the midpoint
+description preserves these estimates. Indeed the midpoint
+plane is a smooth function of the two leading subspaces; its
+velocity and the variation of that velocity decay exponentially
+by the mixed equations. Horizontal lifting uses an integrable
+coefficient with integrable variation (for a projector $Q$ the
+ambient generator is $[Q',Q]$), so the frame variations stay
+bounded. The odd coordinates vanish when the two tilts and the
+two diagonal skew parts vanish. Smoothness therefore gives their
+exponential estimates, with $\alpha$ sufficiently small. Changes
+of the initial bases alone give bounded even variations and
+exponentially decaying odd ones.
+
+Conversely, an $L^2$ solution in weighted coordinates has bounded
+weighted components on a late tail. For slow variables this follows
+from the unit-interval $H^1$ bound; for fast variables use the
+uniformly stable convolution from \eqref{eq:transport-fast}.
+Subtract a lifted tangent with the same target variation, possible
+because the graph is parametrized also by the spectrum. In the
+fixed late chart for the actual limiting split, the remaining
+variation has size at most $K\e^{\alpha u}$ in
+$(\delta p,\delta x,\delta Z)$, and $\skw\delta Z$ decays
+exponentially. For the latter assertion, changing from horizontal
+frames to fixed graph frames involves smooth rotations on the
+two blocks separately. The skew part is zero on the even locus
+$w=a=\phi=0$. Its derivative in even variables thus carries the
+exponential decay of the base odd variables. All transformations
+here act on the small block \emph{after} rescaling it, without
+a factor of $t$.
+
+In the fixed chart the mixed variation satisfies
+\[
+ (\delta x)'=(-N_{\rm mix}+o(1))\delta x+
+         O(\e^{-c u})(|\delta p|+|\delta Z|),
+\]
+with $N_{\rm mix}$ the signed matrix of \eqref{eq:split} and
+$c>\alpha$, since the mixed field vanishes for $x=0$ and the
+base mixed coordinates decay exponentially. Thus $\delta x$
+decays exponentially. In detail the growth bound allows integration
+of its unstable part from infinity, since the unstable rates exceed
+$\alpha$. On a late tail the forward and backward kernels give
+a contraction both in the growth norm of exponent $\alpha$
+and in a sufficiently small exponential decay norm, with the
+same stable entry value and exponentially small forcing.
+Consequently the two solutions agree. In the notation of
+\eqref{eq:response-signed} we now have $U\to0$. This forces
+membership in the homogeneous graph tangent, proving the converse.
+
+\paragraph{Approximating every tangent.}
+Lift a tangent of the reference graph to a weighted $L^2$
+solution $y_*$ on the half-line. Choose entry bases continuously
+along the sequence. Let $\mathcal B_n$ and $\mathcal B_*$ denote
+the weighted matrices. On each fixed compact interval
+$\mathcal B_n\to\mathcal B_*$ by finite-time dependence.
+Cut off $y_*$ by a smooth function equal to one until $j$ and
+zero after $j+1$, with derivative bounded independently of $j$.
+The residual under $\partial_u-\mathcal B_n$ has $L^2$ norm
+at most $K\|y_*\|_{L^2(j,j+1)}+o_n(1)$ for fixed $j$.
+Choose $j\to\infty$ sufficiently slowly and use
+Lemma~\ref{lem:transport-correction} to subtract an exact solution
+of this residual equation with entry value $o(1)$. The resulting
+homogeneous solutions are weighted $L^2$ and their entry values
+tend to $y_*(0)$. Projecting away the bases and pulling back to
+time zero proves \eqref{eq:transport-inclusion}.
+\end{proof}
+
+\paragraph{What remains.}
+An example in the first undecided dimension is the switch in
+dimension five from $\{3,5\}$ to $\{1,3\}$ with
+none of the explicit tests in \eqref{eq:transport-spectrum}
+satisfied, for instance at
+$(1,2,3,4,300)$. The two moves overlap
+at index $3$, so no intervening cut separates them. A localized
+adjoint must involve all five axes. It would also require a
+nontrivial rotation of the shared line in horizontal coordinates,
+by \eqref{eq:transport-holonomy}. The proposed pointwise sign
+test fails in general (Proposition~\ref{prop:transport-counter}).
+Independently, even when \eqref{eq:transport-list} holds, a
+rank defect already present at the reference failure need not be
+excluded by transport. If failures of type $J$ have interior
+accumulating there, \eqref{eq:transport-rank} requires
+$r_*\le k_{J_*}-k_J$, since the restricted equations vanish on
+that interior.
+
+\subsection{What a counterexample would require on a family of target rays}
+\label{sec:transport-wall}
+
+Theorem~\ref{thm:interval-wall} finds a boundary of an open set
+$\mathcal U$ losing a fixed set $C$ of directions. We now relate its
+equations to the target derivatives. One can also choose an
+\emph{exterior} boundary, on $\partial\overline{\mathcal U}$, by
+allowing different limiting splits on exceptional radii. The two
+choices need not select the same graph.
+
+Use the coordinates $(s,y)$ of Theorem~\ref{thm:interval-wall}
+with $y=(\Omega,D)$. Write $\mathcal B_C$ for the split in this
+joint space, and $k(C)=\sum_{j\in C}(j-1)$, the count
+\eqref{eq:count} with retained set $C^{\rm c}$.
+
+\begin{theorem}[A necessary analytic boundary for an open basin]
+\label{thm:transport-wall}
+If Conjecture~\ref{conj} is false, there exist nonempty lost sets
+$C\prec C_*$ in the strict order of Corollary~\ref{cor:order-sharp}
+and a positive real analytic function $\rho(\Omega,D)$ on a
+nonempty open set of directions and spectra with the following
+properties.
+\begin{enumerate}
+\item The graph $s=\rho(\Omega,D)$ lies in $\mathcal B_{C_*}$
+and on the boundary of the closure of
+$\mathcal U=\operatorname{int}\mathcal B_C$.
+On the side $s>\rho$ sufficiently near the graph, every target
+fails and $\mathcal U$ is dense.
+\item There is a local vector of defining equations $G$ for the
+split $C_*$ on the joint slice such that
+\begin{equation}\label{eq:transport-factor}
+ G(s,\Omega,D)=(s-\rho(\Omega,D))^m H(s,\Omega,D)
+\end{equation}
+for a fixed integer $m\ge1$ and an analytic vector $H$ nonzero
+throughout a neighborhood of the graph.
+\item At every point of this graph, with $M$ as in
+Proposition~\ref{prop:target-dual}, one has
+\begin{equation}\label{eq:transport-wall-normal}
+       M(Z_0)=0\quad\Longleftrightarrow\quad
+       \ip{Z_0}{\Omega R}=0
+       \qquad(Z_0\in\mathcal S^\perp).
+\end{equation}
+In particular at least $k(C_*)-1\ge1$ independent ambient
+normals satisfy \emph{all} of \eqref{eq:target-obstruction}.
+\end{enumerate}
+\end{theorem}
+
+The order, factorization and normal test also hold on the graph of
+Theorem~\ref{thm:interval-wall}, without the exterior requirement.
+
+\begin{proof}
+\textit{Exterior boundary.}
+In the proof of Theorem~\ref{thm:interval-wall} use the first exit
+$r(y)$ from $V=\operatorname{int}\overline{\mathcal U}$ instead of
+$\mathcal U=\operatorname{int}\mathcal B_C$. Each exit is on
+$\partial\overline{\mathcal U}$. Its split is strictly worse than
+$C$ by Theorem~\ref{thm:ordered}: equality is impossible since
+the analytic equations for $C$ would vanish on a whole chart.
+Consequently $k(C_*)>k(C)$, since decreasing indices and deleting
+an even number of them strictly reduces the count. The same order
+holds for the original first exits.
+
+Here the graph for the exit split need not be disjoint from $V$.
+To keep it on the exterior boundary, use the dense set of continuity
+points of the upper semicontinuous function $r$ (Baire's theorem).
+Among these points choose one minimizing $k$ of the exit split.
+By continuity there and Theorem~\ref{thm:ordered}, all nearby
+continuity points have this same split $C_*$: any different split
+would have smaller $k$. Their exits lie in a single product chart
+for $G$, which is nontrivial since the chart meets $\mathcal U$.
+
+Choose a nontrivial component $g$. On an open subbox the radial
+order of $g$ at each of these exits is finite, by evaluation at
+one fixed radius as in Theorem~\ref{thm:interval-wall}. Take the
+smallest such order $l$ on the continuity set. Near a point attaining
+it, all continuity points have their exit on the implicit graph
+$\partial_s^{l-1}g=0$. By density and closedness the entire graph
+lies in $\partial\overline{\mathcal U}$ and satisfies $G=0$.
+Likewise the open region just above lies in $\overline{\mathcal U}$,
+hence consists of failures, with $\mathcal U$ dense there.
+
+\paragraph{The normal test.}
+Expand $G$ in the analytic variable $s-\rho(y)$ on this piece.
+The first coefficient not identically zero has some positive
+order $m$, since the chart meets $\mathcal U$. Shrink around
+a point where this coefficient is nonzero to obtain
+\eqref{eq:transport-factor}. Hence $\dd G$ has rank zero if $m>1$,
+and rank one detected by $\partial_s$ if $m=1$. The same rank
+holds for the full target equations: local singular coordinates
+project submersively to $(R,D)$, and the unused frame just changes
+coordinates. The physical target variation $\Omega D$ in base
+singular frames produces relative rotation derivative $-\Omega R$,
+the negative radial direction. Thus evaluation on $\Omega D$
+is injective on the range of $M$, by
+Proposition~\ref{prop:target-dual}. Equation~\eqref{eq:normal-rotation}
+now proves \eqref{eq:transport-wall-normal}. Finally
+$\dim\mathcal S^\perp=k(C_*)>k(C)\ge1$.
+\end{proof}
+
+In dimension three the only possible $C$ is $\{1,2\}$ by
+Theorem~\ref{thm:middle}; $C_*=\{1,3\}$ since the least aligned
+rotation has eigenvalue $-1$. Thus a counterexample would require
+the two middle-level equations to share a radial factor on an
+open set of axes \emph{and} spectra. In arbitrary dimension one
+can disprove such a boundary by finding, on every candidate
+patch, a point with an ambient normal annihilating the radial
+direction but detected by some other target variation. An isolated
+rank loss or a vanishing response to one chosen perturbation does
+not meet the necessary conditions.

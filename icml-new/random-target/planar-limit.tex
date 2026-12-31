@@ -1,0 +1,628 @@
+\section{Nonnormal targets in arbitrary dimension}\label{sec:planar-limit}
+
+Consider a target whose symmetric part is strictly negative. Every
+direction would collapse if we removed its skew part. How much coupling
+between the directions suffices to reverse this conclusion? For instance,
+let $a>b>0$ and consider
+\begin{equation}\label{eq:bipartite-target}
+ T(B)=
+ \begin{pmatrix}-a I_n&-B\\ B^*&-b I_n\end{pmatrix}.
+\end{equation}
+If $B$ is invertible, a singular value decomposition and
+Theorem~\ref{thm:plane} give learning in every dimension $2n$. Even
+when $\|B\|<(a-b)/2$, so that \emph{all} eigenvalues of $T(B)$ are
+real and negative, the same conclusion holds. Here and below $\|\cdot\|$
+is operator norm.
+
+We give a test that allows perturbations coupling all the planes,
+without specifying the planes or even their number. With uniform margins
+it gives exact learning and an exponential rate independent of dimension.
+In the large-dimensional problem the same test, applied in normalized
+mean square, admits a converse. In this second regime some directions
+can take arbitrarily long to learn. We compute this delay for
+\eqref{eq:bipartite-target} and its effect on the loss for Gaussian $B$.
+
+\subsection{Two commutators and two obstructions}
+
+Form the following symmetric matrices from $H=\sym T$ and $K=\skw T$:
+\begin{equation}\label{eq:plane-data}
+ \begin{aligned}
+ Y&=K^*K, & Z&=K^*H K,\\
+ F&=H_+^2+Y, & G&=Y^2+\sym(H Z).
+ \end{aligned}
+\end{equation}
+Here $H_+$ is the positive part by spectral calculus. For a matrix norm
+$|\cdot|$ define the defect
+\[
+ \mathcal D_{|\cdot|}(T)=|[H,Y]|+|[H,Z]|.
+\]
+We write $\mathcal D_{\op}$ for operator norm and $\mathcal D_2$ for
+$\|A\|_2^2=d^{-1}\tr(A^*A)$. These quantities are computed before
+training. To interpret them, write
+\[
+ L(x,x',k)=\begin{pmatrix}x&-k\\k&x'\end{pmatrix},\qquad k>0 .
+\]
+On such a plane $Y=k^2I$, $Z=k^2\diag(x',x)$ and
+$G=k^2\det(L)I$. Thus $G$ detects a reversal of orientation within a
+plane, which the sign of the full determinant can miss. On a scalar
+direction $x$ with $K=0$, $G=0$ and $F=x_+^2$ detects a nonpositive
+target.
+
+\begin{lemma}[Exact reduction]\label{lem:plane-data}
+The two commutators vanish exactly when $T$ is an orthogonal direct
+sum of real scalars and matrices $L(x,x',k)$. For nonsingular $T$ in
+this class, learning is equivalent to $F\succ0$ and $G\succeq0$.
+\end{lemma}
+\begin{proof}
+Split first into eigenspaces of $Y=-K^2$, which commutes with both
+$H$ and $K$. At zero diagonalize $H$. At $k^2>0$ put $J=K/k$.
+Then $J^*=-J$, $J^2=-I$, and $H$ commutes with $J^*HJ=Z/k^2$.
+For a joint unit eigenvector $v$ with eigenvalues $x,x'$, the vector
+$Jv$ is orthogonal to $v$ and has the exchanged eigenvalues.
+The plane spanned by $v,Jv$ reduces $H,K$; repeat on its orthogonal
+complement. The converse follows by inspection. The flow preserves
+orthogonal direct sums. A positive scalar is learned and a negative one
+collapses. Each nonsymmetric plane of positive determinant is learned
+by Theorem~\ref{thm:plane}, whereas continuity of the determinant
+precludes learning a plane of negative determinant.
+\end{proof}
+
+\begin{theorem}[Uniform learning without normality]\label{thm:plane-op}
+For $M\ge1$ and $0<h\le1$ there are $\varepsilon,c,C>0$, depending
+only on $M,h$, with the following property in every dimension. If
+\begin{equation}\label{eq:plane-op}
+ \|T\|\le M,\quad \sigma_{\min}(T)\ge h,\quad
+ F\succeq h^2I,\quad G\succeq-\varepsilon I,\quad
+ \mathcal D_{\op}(T)\le\varepsilon ,
+\end{equation}
+then for $t\ge0$
+\[
+ \|P_t-T\|\le C\e^{-ct},\qquad
+ \|P_t-T\|_F\le\e^{-ct}\|I-T\|_F .
+\]
+\end{theorem}
+
+The tolerance is existential, as in Theorem~\ref{thm:normal}.
+In particular, for fixed $a,b>0$ and all $B$ with singular values
+in a fixed compact subinterval of $(0,\infty)$, an entire operator
+ball about \eqref{eq:bipartite-target} is learned. Its radius is
+independent of $n$: the symmetric part bounds the least singular
+value below by $\min(a,b)$, $Y$ is uniformly positive, and $G$ and
+the commutators are polynomials. This includes targets with
+$\delta(T)=0$ in Theorem~\ref{thm:normal}, and with
+$\|[T^*,T]\|=2|a-b|\|B\|$ bounded away from zero.
+
+\paragraph{A full-dimensional random example.}
+Take any such sequence of centers (adjoining the scalar $1$ in odd
+dimension) and add $\sigma W_d$ with independent
+$N(0,1/d)$ entries in $W_d$. For a sufficiently small \emph{fixed}
+$\sigma>0$, the same rates hold with probability at least
+$1-C_1\e^{-c_1d}$, by the net bound in Theorem~\ref{thm:opvolume}.
+This gives eventual exact learning almost surely for any coupling in
+$d$. The noise has a density in the whole matrix space; its operator
+norm need not tend to zero. The statement concerns a translated
+ensemble, not the centered volume law of Section~\ref{sec:gaussian-limit}.
+
+\subsection{A necessary and sufficient test in the dimension limit}
+
+The next result needs neither a limiting spectral law nor a lower
+bound on singular values. A zero scalar target is learned, so we
+weight directions of small skew coupling by the size of their
+negative symmetric part. Write $D_-=(-D)_+$ for a symmetric matrix,
+$\tau_d=d^{-1}\tr$ and $\Delta_d$ for loss per dimension as in
+\eqref{eq:trace-limit}.
+
+\begin{theorem}[Learning in mean square]\label{thm:plane-trace}
+Let $T_d\in\GL^+(d)$ with $\sup_d\|T_d\|<\infty$ and
+$\mathcal D_2(T_d)\to0$. The following three conditions are equivalent:
+\begin{enumerate}
+\item The target statistics in \eqref{eq:plane-data} satisfy
+\begin{equation}\label{eq:plane-trace-test}
+ \lim_{u\downarrow0}\limsup_d
+ \tau_d\big((H_d)_-^2\,\mathbf 1_{[0,u]}(Y_d)\big)=0,\qquad
+ \|(G_d)_-\|_2\longrightarrow0 .
+\end{equation}
+\item $\displaystyle\lim_{t\to\infty}\limsup_{d\to\infty}\Delta_d(t)=0$.
+\item $\Delta_d(t_d)\to0$ for every sequence $t_d\to\infty$.
+\end{enumerate}
+Under these conditions $q_d/d\to0$ provided also
+$\lim_{u\downarrow0}\limsup_d d^{-1}\#\{i:\sigma_i(T_d)\le u\}=0$,
+where $q_d$ counts directions lost at infinite training time in
+dimension $d$.
+\end{theorem}
+
+The necessity is for learning on \emph{every} diverging time scale.
+For example $L(-1,-1,1/d)$ repeated in dimension $d$ even is learned
+at each finite dimension, but its fixed-time limit follows the negative
+scalar equation. Conversely a single negative scalar pair can go
+undetected by \eqref{eq:plane-trace-test}. This is why the conclusion
+on $q_d$ is a fraction rather than a probability of exact recovery.
+
+\paragraph{Robustness.}
+The hypotheses and test are unchanged by any perturbations of bounded
+operator norm tending to zero in $\|\cdot\|_2$, including arbitrary
+bounded perturbations of rank $o(d)$, provided the new targets remain
+in $\GL^+(d)$. Indeed telescope products, then approximate continuous
+functions on bounded real intervals by polynomials. The no-atom tests
+can equivalently use continuous cutoffs equal to one near zero
+with supports shrinking to zero. In contrast, perturbing a single
+plane can destroy the operator-norm test.
+
+\begin{corollary}[Negative symmetric part]\label{cor:plane-negative}
+Suppose $\sup_d\|T_d\|<\infty$, $\mathcal D_2(T_d)\to0$ and
+$H_d\preceq-hI$ for some fixed $h>0$. Then learning in the sense of
+Theorem~\ref{thm:plane-trace} is equivalent to
+\[
+ \lim_{u\downarrow0}\limsup_d
+ d^{-1}\#\{i:\sigma_i(K_d)\le u\}=0 .
+\]
+In this case $q_d/d\to0$.
+\end{corollary}
+\begin{proof}
+In the limiting evaluations below $x,x'\le-h$, so that
+$xx'+k^2>0$ on every plane and $G$ is nonnegative. Equivalently,
+in matrices $Z\preceq-hY$ and $H,Z$ commute in the trace quotient,
+so $HZ\succeq0$ there. Since $h^2I\preceq H_-^2\preceq\|T\|^2 I$,
+the first test reduces to the stated one. Finally
+$\sigma_{\min}(T_d)\ge h$ by Cauchy--Schwarz.
+\end{proof}
+
+\paragraph{Identical eigenvalues, different limiting losses.}
+Let $S_d$ be the upper shift with ones on the first superdiagonal
+and zeros elsewhere. In even dimensions take $a>1$ and compare
+$-aI$ with $-aI+S_d$. Both have only the eigenvalue $-a$.
+The first loses every direction and has limiting loss $a^2/2$ per
+dimension. For the second, $\Delta_d(t_d)\to0$ for every $t_d\to\infty$
+and $q_d/d\to0$. Indeed, adding one corner entry makes the shift
+cyclic. The modified target is normal, hence has zero defect, and its
+skew singular values are $|\sin(2\pi j/d)|$ for $0\le j<d$.
+Corollary~\ref{cor:plane-negative} applies with $h=a-1$ and the
+rank-one change preserves the normalized tests. The original targets
+are single Jordan blocks; no information on their eigenvectors is
+required.
+
+\paragraph{Why the centered Gaussian problem remains different.}
+For the volume ensemble of Section~\ref{sec:gaussian-limit} even the
+first commutator stays macroscopic:
+\[
+ \|[H,Y]\|_2^2
+ =2\tau_d(H^2Y^2-HYHY)\longrightarrow
+ 2(1/4-1/8)=1/4\qquad\text{almost surely}.
+\]
+Indeed in the noncrossing pairing formula of
+Theorem~\ref{thm:gaussian-limit}, mixed $H,K$ pairs have weight
+zero and same-letter pairs have weights $1/2,-1/2$, respectively.
+For $HHKKKK$ there are two admissible pairings; for $HKKHKK$ there
+is only one. Thus \eqref{eq:plane-trace-test} cannot by itself be
+used to infer a volume bound for centered Gaussian targets.
+
+\subsection{Proof of the two stability statements}
+
+The main point is to pass from small commutators to exact planar
+equations at each fixed time. Approximating all the matrices by
+simultaneously block diagonal ones in operator norm would require
+a separate stability theorem. Instead we reduce the words in the
+target that determine the solution.
+
+\begin{lemma}[Scalar and planar evaluations]\label{lem:plane-eval}
+Consider a bounded sequence of targets along which the defect tends
+to zero, either in operator norm or in normalized mean square.
+In the first case use the quotient of bounded matrix sequences by
+operator-norm null sequences. In the second use the quotient by
+$\|\cdot\|_2$-null sequences, passing to a subsequence on which the
+normalized traces of all words in $T,T^*$ converge. Denote the
+matrix classes by the same letters. The triple $H,Y,Z$ commutes in
+the quotient. For a point $\omega=(x,y,z)$ of its joint spectrum let
+\[
+ L_\omega=
+ \begin{cases}
+ L(x,z/y,\sqrt y),&y>0,\\
+ (x),&y=0 .
+ \end{cases}
+\]
+Let $p$ be any real polynomial in a matrix and its transpose, or
+the predictor, residual or inverse predictor at any fixed finite
+time, regarded as a function of the target. Then
+\begin{equation}\label{eq:plane-eval}
+ \|p(T)\|_{\rm quot}^2\le
+ 2\sup_\omega\|p(L_\omega)e_1\|^2,\qquad
+ \tau(p(T)^*p(T))=\int\|p(L_\omega)e_1\|^2\,\dd\mu(\omega).
+\end{equation}
+The second assertion is for the trace case: $\tau$ is the limiting
+normalized trace and $\mu$ the joint law of $H,Y,Z$ under $\tau$.
+On $y>0$ the joint spectrum and the law are invariant under
+$(x,y,z)\mapsto(z/y,y,xy)$. In particular the integrand there can
+be replaced in the integral by $\|p(L_\omega)\|_F^2/2$.
+\end{lemma}
+
+\begin{proof}
+Both null spaces are closed two-sided ideals in the supremum operator
+norm, since $\|ABC\|_2\le\|A\|\,\|B\|_2\,\|C\|$. In the trace case
+diagonal extraction suffices, and trace Cauchy--Schwarz gives a
+well-defined state on the generated algebra, first on words and
+then by continuity. The quotient is a $C^*$-algebra in either case.
+Since $Y=-K^2$ commutes with $K,H$, it is central, and $H$ commutes
+with $Z$. We use continuous functional calculus on the commuting
+triple. If $\|T_d\|\le M$, then $-MY\preceq Z\preceq MY$.
+
+Every word in $H,K$ containing an even number of $K$'s belongs to
+the commutative algebra of the triple. Indeed, the value of
+$-K H^j K$ is $y(z/y)^j$ for $y>0$ and zero at $y=0$.
+For $j=0$ this is $Y$. For $j\ge1$ use
+$Y^{j-1}(-K H^j K)=Z^j$, dividing first away from zero:
+the omitted part on $y\le u$ has norm at most $uM^j$, by centrality.
+Thus the rule extends continuously to zero. Pairing successive
+$K$'s proves the assertion and identifies the scalar value of each
+even word with the $11$ entry of its evaluation at $L_\omega$.
+It also gives, first for polynomials and then by continuity,
+\[
+ (-K f(H,Y,Z) K)(\omega)=y f(z/y,y,xy)\quad(y>0).
+\]
+More explicitly, a polynomial vanishing on the spectrum, or a
+continuous function on an enclosing box vanishing there, must
+therefore vanish at each exchanged point. This proves invariance of
+the spectrum. Taking traces gives invariance of $y\,\dd\mu$ and
+hence of $\dd\mu$ on $y>0$. Exchange conjugates $L_\omega$ by a
+quarter-turn.
+
+Split $p=p_e+p_o$ by parity in $K$. Both $p_e^*p_e$ and $p_o^*p_o$
+are even; their sum has value $\|p(L_\omega)e_1\|^2$, since the
+two columns obtained by applying $p_e,p_o$ to $e_1$ are orthogonal.
+Use $p^*p\preceq2(p_e^*p_e+p_o^*p_o)$ for the norm bound. The cross
+terms have trace zero: an odd word has the form $f K g$ with $f,g$
+real commuting symmetric elements, so cyclicity and transposition
+give $\tau(f K g)=-\tau(f K g)$.
+
+For the passage to the flow, all evaluation matrices have bounded
+norm (at most $2M$). Over $[0,t_0]$ their predictors, and those of
+the original targets, have singular values in
+$[(1+4Mt_0)^{-1},2M]$ for $M\ge1$. This bound uses only the
+singular value equation, even for singular or negative-determinant
+evaluation matrices. On a slightly enlarged interval the field is
+uniformly Lipschitz in operator norm as in Lemma~\ref{lem:oplocal}.
+Euler steps thus approximate the solution uniformly over these
+matrices on the fixed time interval. For a fixed number of steps,
+approximate the depth integral by a Riemann sum and its powers by
+polynomials on the enlarged interval of squared singular values.
+This gives uniform approximation by real words, also for the inverse
+via $(P^*P)^{-1}P^*$. Passing to the limit proves \eqref{eq:plane-eval}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane-op}]
+Suppose the tolerances in \eqref{eq:plane-op} tend to zero along a
+sequence. In the operator quotient every evaluation plane satisfies
+\[
+ xx'+k^2\ge0,\qquad x_+^2+k^2,\ (x'_+)^2+k^2\ge h^2 ,
+\]
+by $G,F$ and exchange. Moreover $\sigma_{\min}(L_\omega)\ge h$:
+for any nonnegative continuous cutoff $f$ supported below $h^2$,
+$f(T^*T)+f(TT^*)=0$. This sum is even in $K$, so the rule for
+even words and polynomial approximation give zero for the first
+diagonal entry of the corresponding sum on each plane. Exchange
+gives the other diagonal entry, and positivity proves the claim.
+The scalars satisfy $x\ge h$. The closure of this
+family of evaluation matrices consists entirely of learned targets:
+if $k$ tends to zero both diagonal entries are positive, and for
+$k>0$ the determinant is strictly positive.
+
+Learning on this compact family is uniform. Indeed, continuous
+dependence gives open sets of entry at a finite time into the
+attracting ball of Lemma~\ref{lem:oplocal}. A finite subcover and
+the local bound give a common time $t_0=t_0(M,h)$ by which all
+errors are smaller than one quarter of the entry radius for the
+original targets. By \eqref{eq:plane-eval} the limsup operator error
+at $t_0$ is at most $\sqrt2$ times that bound. Consequently some
+positive uniform tolerance guarantees entry, by contradiction.
+Apply the local lemma thereafter. Before entry the least predictor
+singular value is at least $(1+2Mt_0)^{-1}$ and afterwards at least
+$h/2$. Integrating Frobenius dissipation with the square of the
+smaller bound proves the claimed prefactor-one estimate.
+\end{proof}
+
+\begin{lemma}[Loss of a single plane, including singular targets]
+\label{lem:plane-loss}
+Let $k>0$, $m_0=(x+x')/2$, $\delta=(x-x')/2$ and
+$r=(m_0^2+k^2)^{1/2}$. For $L=L(x,x',k)$,
+\[
+ \lim_{t\to\infty}\|P_t(L)-L\|_F^2=(|\delta|-r)_+^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $R(\phi)$ for a rotation and $\psi=\arg(m_0+\mathrm i k)\in(0,\pi)$.
+The predictor has the form
+\[
+ P=R(\phi/2)\diag(p_1,p_2)R(\phi/2),\qquad
+ (p_1,p_2,\phi)(0)=(1,1,0).
+\]
+Indeed, in these moving left and right frames the target has diagonal
+$r\cos(\psi-\phi)\pm\delta$ and skew entry $r\sin(\psi-\phi)$
+in position $21$. Substitution in \eqref{eq:flow}, using
+$2\Lmean(p_1^2,p_2^2)/(p_1+p_2)=\Lmean(p_1,p_2)$, gives
+\begin{equation}\label{eq:plane-angle}
+ \dot\phi=r\Lmean(p_1,p_2)\sin(\psi-\phi),\qquad
+ (1/p_i)'=p_i-r\cos(\psi-\phi)\mp\delta .
+\end{equation}
+This verification includes ties. Since $p_i\ge c/(1+t)$, the
+angle increases to $\psi$. Comparison in each scalar equation
+with limiting forcing $r\pm\delta$ perturbed by $\pm\epsilon$
+gives $p_i\to(r\pm\delta)_+$. This proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane-trace}]
+On every moment-convergent subsequence the fixed-time limiting loss is
+\begin{equation}\label{eq:plane-trace-loss}
+ \int_{y=0}\frac{|p(t,x)-x|^2}{2}\,\dd\mu+
+ \int_{y>0}\frac{\|P_t(L_\omega)-L_\omega\|_F^2}{4}\,\dd\mu ,
+\end{equation}
+where $p(t,x)$ is \eqref{eq:normal-scalar}. By Lemma~\ref{lem:plane-loss}
+and bounded convergence, its limit as $t\to\infty$ is
+\[
+ \frac12\int_{y=0}x_-^2\,\dd\mu+
+ \frac14\int_{y>0}\left(
+ \frac{|x-z/y|}{2}-\sqrt{\frac{(x+z/y)^2}{4}+y}
+ \right)_+^2\,\dd\mu .
+\]
+The second term vanishes precisely when $y^2+xz\ge0$ almost
+everywhere, since this is $y\det L_\omega$ on $y>0$ and zero otherwise.
+This is the limiting spectral test on $G$. For the first term,
+the positive measures $f\mapsto\tau_d((H_d)_-^2 f(Y_d))$ converge
+on this subsequence to $f\mapsto\int x_-^2 f(y)\,\dd\mu$. The
+first test in \eqref{eq:plane-trace-test} excludes an atom at zero
+in every such limit: if it fails, extract a moment limit along
+shrinking intervals of mass bounded below and use continuous cutoffs
+at zero. The same cutoffs prove the converse. This proves necessity
+for assertion 2.
+For sufficiency, if $\Delta_{d_j}(t_j)$ stays positive uniformly
+along $d_j,t_j\to\infty$, extract a moment limit. Its loss at
+\emph{every fixed time} is at least the same positive constant by
+monotonicity, a contradiction. This proves assertion 3, which
+implies assertion 2 by a diagonal choice of dimensions and times.
+Finally the limiting residual contains the lost target singular
+values. Thus
+\[
+ q_d/d\le d^{-1}\#\{i:\sigma_i(T_d)\le u\}+2\Delta_d(\infty)/u^2
+\]
+for every $u>0$. Let $d\to\infty$ and then $u\downarrow0$.
+\end{proof}
+
+\subsection{Recovery times for weakly coupled directions}
+
+For \eqref{eq:bipartite-target}, a vanishing fraction of very small
+couplings is compatible with learning in mean square. The next
+result distinguishes the loss per dimension from the time
+required to fit even the weakest direction. Fix $a>b>0$ and set
+\begin{equation}\label{eq:plane-lambda}
+ m=\frac{a+b}{2},\qquad
+ \lambda=m\Lmean(1/a,1/b)
+ =\frac{a^2-b^2}{2ab\log(a/b)}
+ =\frac{\sinh(\log(a/b))}{\log(a/b)}>1 .
+\end{equation}
+This exponent measures the growth of a small angle while the two
+singular values of the predictor are close to $1/(at)$ and $1/(bt)$.
+
+\begin{theorem}[Two recovery times]\label{thm:plane-delay}
+Write $L_k=L(-a,-b,k)$ and $E_k(t)=\|P_t(L_k)-L_k\|_F^2$.
+There is a constant $s_1=s_1(a,b)>0$ such that, with
+$s_2=(a/b)s_1$, whenever $k\downarrow0$ and
+$tk^{1/\lambda}\to s\in(0,\infty)\setminus\{s_1,s_2\}$,
+\begin{equation}\label{eq:plane-steps}
+ E_k(t)\longrightarrow
+ a^2\mathbf 1_{\{s<s_1\}}+b^2\mathbf 1_{\{s<s_2\}} .
+\end{equation}
+For any $S>s_2$ and $K_0<\infty$ there are $C,c>0$ such that
+\begin{equation}\label{eq:plane-tail}
+ E_k(t)\le C\exp\big(-c(t-S k^{-1/\lambda})\big)
+ \qquad(0<k\le K_0,\ t\ge S k^{-1/\lambda}).
+\end{equation}
+\end{theorem}
+
+Thus a weakly coupled pair first recovers the larger target value
+and only later the smaller one. The delay between them is of the
+same order as the time already spent training. We first give the
+consequences for large random matrices.
+
+\begin{corollary}[From the coupling spectrum to the loss]\label{cor:plane-power}
+Suppose $\sup_n\|B_n\|<\infty$ and the empirical singular laws of
+$B_n$ converge weakly to a law $\nu$ with
+$\nu([0,u])\sim A u^\alpha$ as $u\downarrow0$, $A,\alpha>0$.
+For $T_{2n}=T(B_n)$, or any uniformly bounded perturbation thereof
+vanishing in normalized mean square, the fixed-time limiting loss
+exists and satisfies
+\begin{equation}\label{eq:plane-power}
+ \lim_{t\to\infty}t^{\alpha\lambda}\lim_{n\to\infty}\Delta_{2n}(t)
+ =\frac A4\left(a^2s_1^{\alpha\lambda}+b^2s_2^{\alpha\lambda}\right).
+\end{equation}
+In particular $\Delta_{2n}(t_n)\to0$ for every $t_n\to\infty$.
+For positive-determinant targets the lost fraction tends to zero.
+\end{corollary}
+\begin{proof}
+In a singular basis of $B_n$ the unperturbed target is a sum of
+$L_k$'s. At fixed time the limit is $\tfrac14\int E_k(t)\,\nu(\dd k)$
+by continuity. The polynomial approximation in Lemma~\ref{lem:plane-eval}
+and telescoping give the same answer for the perturbed targets.
+Since $\nu(\{0\})=0$, this limit tends to zero by bounded convergence.
+The limiting singular law of the perturbed targets is supported on
+$[b,\infty)$ by the same polynomial argument applied to $T^*T$.
+Thus monotonicity and the lost-direction bound of
+Theorem~\ref{thm:plane-trace} give the last two assertions.
+
+In the integral change variables to $s=tk^{1/\lambda}$. After
+multiplication by $t^{\alpha\lambda}$ the cumulative masses converge
+to $A s^{\alpha\lambda}$ on bounded intervals. The convergence in
+\eqref{eq:plane-steps} is uniform on compact intervals avoiding
+$0,s_1,s_2$, by its sequential formulation. Small neighborhoods of
+these points have arbitrarily small rescaled mass and the errors are
+bounded. For $s\ge 2S$, \eqref{eq:plane-tail} bounds the error by
+$C\e^{-ct/2}$. Integrating the two steps gives \eqref{eq:plane-power}.
+\end{proof}
+
+\begin{corollary}[Gaussian coupling and time to fit the whole matrix]
+\label{cor:plane-gaussian}
+Let $B_n$ have independent $N(0,1/n)$ entries. Almost surely the
+targets \eqref{eq:bipartite-target} are learned at every $n$ and
+\eqref{eq:plane-power} holds with $\alpha=1$, $A=2/\pi$.
+For a fixed $0<e<b$ define the time to reach an \emph{unnormalized}
+error tolerance by
+\[
+ \mathcal T_n(e)=\inf\{t:\|P_t(T(B_n))-T(B_n)\|_F\le e\}.
+\]
+Then for each $x>0$,
+\begin{equation}\label{eq:plane-hard-edge}
+ \lim_n\Pr\{\mathcal T_n(e)\le x n^{1/\lambda}\}
+ =\exp\left(- (s_2/x)^\lambda-\tfrac12(s_2/x)^{2\lambda}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each $B_n$ is invertible almost surely. The moment and norm bounds of
+Section~\ref{sec:gaussian-limit} give the limiting singular density
+$\pi^{-1}\sqrt{4-k^2}$ on $[0,2]$, with bounded norms almost surely.
+Put $k_n=\sigma_{\min}(B_n)$. By Proposition~\ref{prop:gap-volume},
+$n k_n$ converges in law to a positive variable $Z_0$ with
+$\Pr(Z_0>z)=\exp(-z-z^2/2)$ for $z\ge0$. In particular
+$k_n\to0$ and $k_n^{-1/\lambda}/\log n\to\infty$ in probability.
+
+For $s_1<S_-<s_2<S_+$ the weakest pair alone has squared error
+approaching $b^2$ in probability at $S_- k_n^{-1/\lambda}$.
+At $S_+ k_n^{-1/\lambda}$ apply \eqref{eq:plane-tail} with
+$s_2<S<S_+$. On a common norm bound the total squared error is at most
+$Cn\exp(-c(S_+-S)k_n^{-1/\lambda})$, tending to zero in probability.
+Consequently $k_n^{1/\lambda}\mathcal T_n(e)\to s_2$ in probability,
+which gives \eqref{eq:plane-hard-edge}.
+\end{proof}
+
+The limiting loss in this example is insensitive to bounded changes
+of rank $o(n)$. The fitting-time law is more fragile: replacing the
+least singular value of $B_n$ by zero makes that time infinite.
+The full-dimensional perturbations in Corollary~\ref{cor:plane-power}
+therefore concern the loss, not the law \eqref{eq:plane-hard-edge}.
+
+\subsection{Proof of the two recovery times}
+
+The useful variables during collapse are the inverse singular values
+divided by elapsed time. They stay of order one until a direction
+recovers. The angular equation determines when this happens first;
+afterwards the remaining inverse singular value follows a scalar
+linear equation on the logarithmic clock.
+
+\paragraph{The incoming trajectory.}
+In \eqref{eq:plane-angle} put $r=\sqrt{m^2+k^2}$,
+$\theta=\arctan(k/m)$, $\psi=\pi-\theta$ and $D=(a-b)/2$.
+Define
+\[
+ u=\log(1+t),\qquad v_i=\frac{\e^{-u}}{p_i},\qquad
+ w=\log\tan\frac{\phi+\theta}{2},\qquad
+ f(v)=\Lmean(1/v_1,1/v_2).
+\]
+With primes denoting $u$ derivatives, the exact equations are
+\begin{equation}\label{eq:plane-log-clock}
+ \begin{aligned}
+ v_i'&=d_i-r\tanh w-v_i+\e^{-u}/v_i,\qquad
+     (d_1,d_2)=(D,-D),\\
+ w'&=r f(v),\qquad v_i(0)=1,\qquad w(0)=\log(k/(m+r)).
+ \end{aligned}
+\end{equation}
+In particular $w$ increases. Each $v_i$ is uniformly bounded and
+uniformly Lipschitz for bounded $k$, since $\e^{-u}/v_i=p_i$ is
+bounded. Write $a_1=a$, $a_2=b$.
+
+\begin{lemma}[Selection on the logarithmic clock]\label{lem:plane-selection}
+Set $\ell_k=\lambda^{-1}\log(1/k)$. In the shifted time
+$z=u-\ell_k$ the solutions converge locally uniformly, up to the
+first zero of a limiting $V_i$, to the unique incoming solution
+\begin{equation}\label{eq:plane-incoming}
+ V_i'=d_i-m\tanh W-V_i,\qquad W'=m f(V),\qquad
+ V_i(-\infty)=a_i,\quad W(z)-\lambda z\to A_0\quad(z\to-\infty).
+\end{equation}
+Here $A_0$ is finite and depends only on $a,b$.
+\end{lemma}
+\begin{proof}
+Let $v_i^0$ solve $(v_i^0)'=a_i-v_i^0+\e^{-u}/v_i^0$ from one.
+It stays in a compact subinterval of $(0,\infty)$ and
+$|v_i^0-a_i|\le C(1+u)\e^{-u}$ by variation of constants. Thus
+\[
+ A_0=-\log(2m)+\int_0^\infty(m f(v^0(u))-\lambda)\,\dd u
+\]
+is well defined. Until $w$ reaches a fixed sufficiently negative
+level $-R$, the forcings $d_i-r\tanh w$ are at least $b/2$ for
+small $k$. Thus $v_i$ are bounded above and below and $c\le w'\le C$.
+Subtracting the scalar equations and using the decreasing term
+$\e^{-u}/v_i$ gives
+\[
+ |v_i(u)-v_i^0(u)|\le C\int_0^u\e^{s-u}(k^2+\e^{2w(s)})\,\dd s .
+\]
+Since $\int_0^u\e^{2w(s)}\,\dd s\le C\e^{2w(u)}$, integration of
+the angular equation yields
+\[
+ |w(u)-\lambda(u-\ell_k)-A_0|
+ \le C\big(k^2(1+u)+(1+u)\e^{-u}+\e^{2w(u)}\big).
+\]
+The hitting time of $-R$ is $O(\log(1/k))$ by the lower speed
+bound and hence is $\ell_k+O_R(1)$ by this estimate.
+
+On sufficiently negative compact shifted intervals we can now
+extract a limit by equicontinuity. The estimates imply the two
+incoming conditions (in particular $W(z)=\lambda z+O(1)$ there).
+To see uniqueness, for two incoming solutions the difference of the
+$V$'s at $z$ is bounded by $C\e^{2\lambda z}$
+times the supremum of the angular difference on $(-\infty,z]$,
+by integration from $-\infty$. Integrate the difference of $W'$ from
+$-\infty$ to obtain the same bound for that supremum. For $z$ sufficiently
+negative the multiplier is less than one. Uniqueness and continuous
+dependence away from $V_i=0$ give the asserted convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane-delay}]
+In \eqref{eq:plane-incoming} the difference $V_1-V_2$ is identically
+$a-b$. Both variables are bounded above, hence $W'$ is bounded below
+by a positive constant. The first zero is reached at some finite
+$z_1$ by $V_2$: otherwise $W\to\infty$ and the forcing
+$-D-m\tanh W$ becomes strictly negative. Before $z_1$ this forcing
+is already bounded above by a negative constant on a left neighborhood.
+Indeed it decreases strictly, and a nonnegative forcing up to $z_1$
+would keep $V_2$ strictly positive there. If a positive lower bound
+on $V_2$ held at a finite endpoint, the angular equation would also
+extend, so no earlier breakdown is possible.
+
+\emph{After the first recovery.}
+Extract any locally uniform subsequential limit of the shifted $v_i$
+on the full real line, using their uniform Lipschitz bounds.
+Its second coordinate stays zero after $z_1$. To prove this, the
+negative upper bound on the second forcing persists by monotonicity
+of $w$. On every open interval where the limiting second coordinate
+is positive the term $\e^{-u}/v_2$ tends locally uniformly to zero,
+so that coordinate must decrease strictly. It cannot rise from zero.
+Consequently $w\to+\infty$ locally uniformly for $z>z_1$:
+on any compact interval strictly to the right,
+$f(v)\ge\Lmean(1/C,1/v_2)\to\infty$ uniformly. Integrate over a
+preceding interval, using monotonicity and the lower bound on $w$
+from before $z_1$.
+
+Wherever the first limit coordinate is positive after $z_1$ it
+therefore solves $V_1'=-b-V_1$ from $V_1(z_1)=a-b$.
+It equals $a\e^{z_1-z}-b$ until $z_2=z_1+\log(a/b)$ and stays
+zero thereafter by the same no-return argument. This identifies
+all subsequential limits.
+
+\emph{Returning to the physical variables.}
+Where the limiting coordinate is positive we have $p_i\to0$.
+Inside an interval where it vanishes after $z_1$ we have instead
+$p_2\to a$ or $p_1\to b$, respectively. Indeed on a smaller interval
+the physical inverse $h_i=1/p_i$ satisfies
+$\dot h_i=1/h_i-c_i+o(1)$, $c_2=a$, $c_1=b$, since $w\to+\infty$.
+At the left endpoint $t_0$ it is $o(1+t_0)$. For any
+$0<\epsilon<c_i$ it enters and stays in
+$[1/(c_i+\epsilon),1/(c_i-\epsilon)]$ in time $o(1+t_0)$,
+since outside this interval the derivative points inwards with
+magnitude at least $\epsilon/2$. Any fixed positive increment of
+$z$ allows a time proportional to $1+t_0$.
+
+Thus the predictor tends successively to $0$, $\diag(-a,0)$ and
+$\diag(-a,-b)$ away from the two transitions: after $z_1$ the
+angle tends to $\pi$ in the representation of Lemma~\ref{lem:plane-loss}.
+Since $\e^z=(1+t)k^{1/\lambda}$, this proves \eqref{eq:plane-steps}
+with $s_j=\e^{z_j}$. For $S>s_2$ the error at $S k^{-1/\lambda}$
+is small enough for Lemma~\ref{lem:oplocal} for all sufficiently
+small $k$, as $\sigma_{\min}(L_k)\ge b$. For $k$ in the remaining
+compact interval use uniform entry as in Theorem~\ref{thm:plane-op}.
+This gives \eqref{eq:plane-tail}.
+\end{proof}

@@ -1,0 +1,484 @@
+\section{Loss of a whole leading subspace}\label{sec:leading-groups}
+
+A gap can isolate a group of large target singular values without
+isolating any one of them. The appropriate question is then whether
+the predictor can lose the entire group. The answer depends only on
+the initial rotation restricted to that subspace.
+
+\begin{theorem}[Simultaneous loss above a gap]\label{thm:group-loss}
+For each $d$ there exists $\epsilon_d\in(0,1)$ with the following
+property. Let $1\le m<d$, $p=d-m$, and let $E$ be the inclusion of
+the last $p$ coordinate axes. If $\beta_m\le\epsilon_d\beta_{m+1}$,
+then
+\begin{equation}\label{eq:group-loss}
+       X_t E\longrightarrow 0
+       \quad\Longleftrightarrow\quad RE=-E .
+\end{equation}
+This holds for $R\in O(d)$ in \eqref{eq:flow}, with arbitrary ties
+and no restriction on the ratios within either group.
+\end{theorem}
+
+For $R\in\SO(d)$ the exceptional set is a copy of the component
+of $O(m)$ with determinant $(-1)^p$. Its codimension is
+$mp+p(p-1)/2$. For $p=1$, Theorem~\ref{thm:all-time-polar} gives
+an explicit dependence of the sufficient gap on $d$ up to a
+universal constant. For $p>1$ the conclusion concerns simultaneous
+loss: a diagonal rotation can reverse a proper subset of the
+leading axes.
+
+\begin{corollary}[Size of the learned part]\label{cor:group-scale}
+In every fixed dimension there is a constant $\delta_d>0$ such
+that, for every positive spectrum, if $-1$ is not an eigenvalue
+of $R\in\SO(d)$ then
+\[
+             \|X_\infty\|_{\op}\ge\delta_d\beta_d .
+\]
+In particular this holds for Haar-almost every $R$, simultaneously
+for all spectra in the same coordinates.
+\end{corollary}
+\begin{proof}
+Starting at $\beta_d$, descend to the first gap of the theorem.
+At least one value above it survives. If there is no such gap,
+at least one value survives since total loss forces $R=-I$ by
+monotonicity of the full alignment. In both cases one may take
+$\delta_d=\epsilon_d^{d-1}$. The determinant of $I+R$ is analytic
+and nonzero at $I$.
+\end{proof}
+
+\begin{corollary}[Excluding the least retained sum]\label{cor:group-sum}
+Let $d\ge3$ and fix any spectrum satisfying the gap in
+Theorem~\ref{thm:group-loss}. For Haar-almost every $R$,
+\[
+ \|X_\infty\|_* >
+ \begin{cases}
+   \beta_{m+1} & \text{if $d$ is odd},\\
+   \beta_{m+1}+\beta_1 & \text{if $d$ is even}.
+ \end{cases}
+\]
+In odd dimension the rank is almost surely at least three
+when the values above the gap are equal, including the case of
+a single separated largest value. In even dimension the rank
+is almost surely at least four when a single value lies above
+the gap and the smaller values are equal.
+\end{corollary}
+\begin{proof}
+Delete the rotations satisfying $RE=-E$. Their complement is
+connected since the codimension is at least two. There the
+weak inequalities follow from Theorem~\ref{thm:group-loss}
+and parity of the rank. Equality specifies a unique split in
+multiplicities: the smallest value above the gap, together in
+even dimension with the smallest value below it. The equality
+set is relatively closed since
+$2\|X_\infty\|_*=\tr D+\sup_t m(t)$ is lower semicontinuous.
+By Lemma~\ref{lem:local} it is locally analytic at each of its
+points. Its interior is therefore relatively closed as well:
+at a limit of interior points the local equation vanishes on
+an open subset, hence throughout a connected chart.
+The identity gives strict inequality, so the interior is empty.
+Local analyticity and a countable cover yield nullity.
+\end{proof}
+
+Unlike Corollary~\ref{cor:odd}, the rank-three conclusion for a
+single separated largest value places no restriction on the
+other values. In dimension three it gives almost-sure learning
+at \emph{each} such spectrum, without a genericity qualification.
+
+\subsection{The cost of internal motion}
+
+First suppose that $\beta_d/\beta_{m+1}\le K$ for a fixed $K$.
+We prove the result when $\rho:=\sum_{i\le m}\beta_i/\beta_{m+1}$
+is sufficiently small depending only on $d,K$. All constants in
+this part can depend on $d,K$. Use the normalization of
+\eqref{eq:at-flow} with $r=\beta_{m+1}$ and
+\[
+ A=D/r=J+E\Gamma E^\top,\qquad JE=0,\quad\tr J=\rho,\qquad
+ \Gamma=\diag(\gamma_1,\ldots,\gamma_p),\quad
+ 1=\gamma_1\le\cdots\le\gamma_p\le K .
+\]
+We retain the notation of Lemma~\ref{lem:at-id}, in particular
+$C=U^\top A V$ in positive singular frames of $Z$. We use $i,j$
+for indices up to $m$ and $\ell=m+a$ for indices in the last group.
+Assume $Z(v)E\to0$. Proposition~\ref{prop:profile} applies unchanged
+to $O(d)$ except that the parity of the number lost is given by
+$\det R$.
+
+\begin{lemma}[Angular estimate with several vanishing radii]
+\label{lem:group-angular}
+The two singular subspaces of sizes $m,p$ are separated for $v>0$.
+With $U_1,V_1$ denoting the first $m$ columns and $U_2,V_2$ the
+last $p$ columns, we have
+\begin{equation}\label{eq:group-proj}
+ \|U_1^\top E\|_F+\|V_1^\top E\|_F+
+            \|(U_2+V_2)^\top E\|_F\le C_{d,K}\sqrt\rho .
+\end{equation}
+The angular motion in the first block satisfies
+\begin{equation}\label{eq:group-angular}
+ \int_0^\infty\sum_{i<j\le m}
+ \left[L_{ij}(C_{ij}^2+C_{ji}^2)
+      +\frac{L_{ij}^2}{L_{id}}S_{ij}^2\right]\dd v
+      \le C_{d,K}\rho\log(\e/\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ordered limiting alignments are $O(\rho)$ for cuts up to
+$m$ and $-\sum_{b\le a}\gamma_b+O(\rho)$ for cut $m+a$.
+Indeed all $p$ leading values are lost and their inverse radii
+grow fastest. The same expressions are lower bounds up to
+$O(\rho)$ initially: in the variational formula for each partial
+alignment test on the first coordinate axes up to that cut.
+Thus every partial alignment varies by $O(\rho)$, and
+\[
+ c_i=O(\rho),\qquad c_{m+a}=-\gamma_a+O(\rho),\qquad
+ \mathrm{TV}(c_j)=O(\rho)\quad(1\le j\le d).
+\]
+As in \eqref{eq:at-cost}, the integral of
+$L_{ij}(C_{ij}^2+C_{ji}^2)$ summed over \emph{all} pairs is
+$O(\rho)$. Also the off-diagonal part of $C$ is $O(\sqrt\rho)$
+in Frobenius norm by subtraction of the squared diagonal from
+$\|A\|_F^2$.
+
+Since $b_j\ge\max(0,-c_j)$ and $\sum_j b_j\le\tr A$,
+we have $b_i=O(\rho)$ and $b_{m+a}=\gamma_a+O(\rho)$.
+Now $2b_i+c_i$ is the average of the two Rayleigh quotients
+of $A$ on the $i$th left and right singular vectors, and
+$4(b_\ell+c_\ell)$ is the quadratic form of $A$ on the sum
+of the two corresponding vectors. This proves \eqref{eq:group-proj}
+since $A\succeq EE^\top$.
+
+Use the clock $\tau=\sqrt{k^{-2}+2v}-k^{-1}$ and
+$Y_j=a(v)y_j$, $a(v)=(k^{-2}+2v)^{-1/2}$, $y_j=1/\sigma_j$,
+as in Lemma~\ref{lem:at-cost}. The same scalar comparison gives
+\[
+ |Y_i-1|\le C\rho\tau,\qquad
+         1+c\tau\le Y_\ell\le1+C\tau .
+\]
+In particular \eqref{eq:at-gap} holds for each pair $i,\ell$
+with $\sigma_\ell$ in place of $s$, and $\sigma_\ell/s$ is
+bounded at all times.
+
+The new term in \eqref{eq:at-id} comes from the different rates
+of collapse within the last block. Set $v_0$ by $\tau(v_0)=1$.
+We claim that
+\begin{equation}\label{eq:group-rad}
+             \mathrm{TV}_{[v_0,\infty)}(h_\ell)\le C .
+\end{equation}
+Indeed $y_\ell\asymp v$ on this interval, and
+$y_\ell'=\sigma_\ell-c_\ell$ has bounded variation there since
+$\sigma_\ell$ decreases from a bounded value. As in the proof
+of \eqref{eq:at-tail}, integration of
+$\dd(y_\ell-vy_\ell')=-v\,\dd y_\ell'$ gives
+\[
+ \int_{v_0}^\infty
+ \left|\frac{y_\ell'}{y_\ell}-\frac1v\right|\dd v
+ \le C\int_{v_0}^\infty
+       |y_\ell/v-y_\ell'|\,\frac{\dd v}{v}\le C .
+\]
+Subtract the corresponding expression for $y_d$ to get
+\eqref{eq:group-rad}.
+
+Instead of $F$, integrate the identity for
+\[
+              F_*:=F-\sum_{a=1}^p\gamma_a h_{m+a}.
+\]
+It is $O(\rho)$ at $v_0$ and bounded below by $-C\rho$ thereafter
+because $h_\ell$ is bounded and $h_i b_i\ge0$. For the radial
+terms $R_j$ of \eqref{eq:at-rad} we have
+\[
+ R_{m+a}-\gamma_a h_{m+a}'
+       \le (b_{m+a}-\gamma_a)h_{m+a}'
+       \le C\rho |h_{m+a}'| .
+\]
+Thus the whole last block costs $O(\rho)$ by \eqref{eq:group-rad}.
+For $i\le m$ the proof of Lemma~\ref{lem:at-cost} applies verbatim:
+up to $\tau=1/\rho$ integrate $C\rho\theta$ from $v_0$; thereafter
+$y_i\le C\rho v$, $\sigma_i\le C\rho$ and the variation of
+$y_i'$ on the tail is $O(\rho)$. These give a total cost
+$O(\rho\log(\e/\rho))$. The last step of that lemma, using
+$L_{ij}/L_{id}\le C(1+h_j)$, proves \eqref{eq:group-angular}.
+\end{proof}
+
+\subsection{The tilt between the two spaces}
+
+We now measure only motion \emph{between} the two groups. Polar
+motion inside the last block should not count as a tilt. Transport
+orthonormal frames without internal rotation in each of the two
+left and right subspaces and write
+\[
+ Z=\widetilde U\diag(M,-H)\widetilde V^\top,\qquad
+ \widetilde U^\top E=\binom{\xi}{P},\qquad
+ \widetilde V^\top E=\binom{\zeta}{N},\qquad Q=\pol M .
+\]
+Use Frobenius norms for these rectangular matrices. Put
+\[
+ |w|^2=|\xi|^2+|\zeta|^2,\qquad
+ \mathcal P=\ip{\xi}{Q\zeta}_F,\qquad
+ \pi=\|(I-EE^\top)(\pol Z)E\|_F .
+\]
+The first two quantities are defined for $v>0$; $\pi$ is defined
+even at $v=0$.
+
+At a fixed time make constant basis changes in the four frames
+so that $M,H$ are positive diagonal at that instant. We can then
+use $\widetilde U=(U_1,U_2)$, $\widetilde V=(V_1,-V_2)$.
+By \eqref{eq:group-proj}, $|w|=O(\sqrt\rho)$,
+$P-N=O(\sqrt\rho)$ and both $PP^\top,NN^\top$ equal $I+O(\rho)$.
+Writing the signed target in these bases gives
+\[
+ \widetilde U^\top A\widetilde V=
+     \begin{pmatrix} C_0 & f\\ g^\top & -C_{22}\end{pmatrix},
+ \qquad f=(\xi\Gamma-C_0\zeta)N^{-1},\qquad
+ g=(\zeta\Gamma-C_0^\top\xi)P^{-1},
+\]
+by $AE=A^\top E=E\Gamma$. Here $C_0$ and $C_{22}$ are the two
+diagonal blocks of $C$. We have $\|C_0\|_F=O(\rho)$ by projecting
+$A=J+E\Gamma E^\top$ and
+\[
+ P\Gamma N^\top=-C_{22}+O(\rho)=\Gamma+O(\sqrt\rho).
+\]
+Thus with $x=\xi P^\top$, $y=\zeta N^\top$ and
+$w_i=(\xi_{i,:},\zeta_{i,:})$, row by row,
+\begin{equation}\label{eq:group-mix}
+ \left|\binom{f_{ia}}{g_{ia}}-\gamma_a\binom{x_{ia}}{y_{ia}}\right|
+ \le C\left(\sqrt\rho\,|w_i|+
+   \sum_{\substack{j\le m\\ j\ne i}}(|C_{ij}|+|C_{ji}|)|w_j|\right).
+\end{equation}
+Indeed $P^{-\top}\Gamma N^{-1}$ and its transpose differ from
+$\Gamma$ by $O(\sqrt\rho)$. In particular no eigenvector estimate
+within the last group is needed.
+
+For $S_0(x,y)=(y,x)$ the mixed frame equations are
+\begin{equation}\label{eq:group-frame}
+ \binom{B_{l,ia}}{B_{r,ia}}=
+ \frac{\sigma_i S_0-\sigma_{m+a}I}
+      {2\log(\sigma_i/\sigma_{m+a})}\binom{f_{ia}}{g_{ia}},
+ \quad
+ \xi'=B_lP,\quad \zeta'=B_rN,\quad Q'_{ij}=L_{ij}S_{ij}.
+\end{equation}
+These are \eqref{eq:at-proj} for each cross pair separately:
+the off-diagonal blocks of the horizontal frame velocities
+are $-B_l,-B_r$. All derivatives are taken in the transported
+frames, before diagonalizing at the given instant.
+
+\begin{lemma}[Initial tilt]\label{lem:group-initial}
+For a sufficiently small fixed $\tau_0>0$ and $v_a$ defined by
+$\tau(v_a)=\tau_0$,
+\[
+   \mathcal P(v_a)\ge c\,\pi(0)^2,\qquad
+                   |w(v_a)|^2\le C\pi(0)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Set $u=\xi+Q\zeta$, $z=\xi-Q\zeta$. Unlike the one-dimensional
+case, $(\pol Z)E+E$ can be nonzero even with $w=0$. Projecting
+away the last space gives
+\begin{equation}\label{eq:group-tie}
+         \big|\,|u|-\pi\,\big|\le C\sqrt\rho\,|w| .
+\end{equation}
+Indeed $u=\widetilde U_1^\top((\pol Z)E+E)$ and the component of
+the parenthesis along $E$ has coordinates
+$I+\xi^\top\zeta-P^\top N=O(\sqrt\rho)$ in the instantaneous
+bases. Its contribution to $u$ is $O(\sqrt\rho\,|w|)$.
+On $E^\perp$, $\widetilde U_1^\top$ has singular values
+$1+O(|w|^2)$, which first gives $\pi\le C|w|$ and then
+\eqref{eq:group-tie}.
+
+In the $\tau$ clock for $0<\tau\le1$,
+\[
+ \left|\frac{\dd\pi}{\dd\tau}\right|\le C|w|,\qquad
+ \frac{\dd |z|}{\dd\tau}\le-\frac c\tau|z|
+                             +\frac{C\sqrt\rho}{\tau}|w| .
+\]
+For the first bound, the full polar velocity divided by $a(v)$
+has bounded diagonal blocks and mixed blocks of order $|w|$
+by \eqref{eq:group-mix}. Multiplication by $E$ on the right
+and projection onto $E^\perp$ on the left cost $O(|w|)$ on
+the first and second diagonal blocks respectively.
+For the second bound, multiply $z'$ on the right by $P^\top$
+at the instant $Q=I$. Up to $O(\sqrt\rho\,|w|a(v)/\tau)$
+this gives $B_l-B_r$, since $NP^\top=I+O(\sqrt\rho)$ and
+$\|Q'\|_F\le C\rho a(v)$. The difference in
+\eqref{eq:group-frame}, after division by $a(v)$, has coefficient
+\[
+       -\frac{\gamma_a(\sigma_i+\sigma_{m+a})}
+                   {2a(v)\log(\sigma_i/\sigma_{m+a})}
+        \ \in\ [-C/\tau,-c/\tau]
+\]
+on $(zP^\top)_{ia}$, with the stated error by
+\eqref{eq:group-mix} and $x-y=zP^\top+O(\sqrt\rho\,|w|)$.
+Pair with $zP^\top$ and use $P^\top P=I+O(\rho)$.
+
+As in Lemma~\ref{lem:at-tie}, on $(0,\tau_0]$ we obtain
+$|z|\le C\sqrt\rho\sup|w|$ and
+$|\pi-\pi(0)|\le C\tau_0\sup|w|$. Combine \eqref{eq:group-tie}
+with $2|w|^2=|u|^2+|z|^2$ and absorb, choosing $\tau_0$ first
+and then $\rho$. This gives $\sup|w|\le C\pi(0)$ and
+$|u(v_a)|\ge\pi(0)/2$. Use $4\mathcal P=|u|^2-|z|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group-loss}]
+First finish the bounded-ratio case. For $v\ge v_a$,
+$L_{i,m+a}\asymp L_{id}$ since $\sigma_{m+a}/s$ is bounded.
+Use $k_i=L_{id}/2$, $\mathcal E=\sum_{i\le m}k_i|w_i|^2$
+and the errors $\mathcal B_1,\mathcal B_2$ in
+\eqref{eq:at-cone} with both indices restricted to $1,\ldots,m$.
+Then
+\[
+ \mathcal P'\ge(c-C\sqrt\rho)\mathcal E
+                    -C(\mathcal B_1+\mathcal B_2),\qquad
+ \big|(|w|^2)'\big|\le C(\mathcal E+\mathcal B_1).
+\]
+To see the first inequality, the pairing of the two projection
+velocities with $(\zeta,\xi)$ amounts to pairing $(B_l,B_r)$
+with $(\zeta P^\top,\xi N^\top)$. The latter differs from $(y,x)$
+by $O(\sqrt\rho\,|w_i|)$ in row $i$. The multiplier in
+\eqref{eq:group-frame} has norm at most $Ck_i$ by the gap after
+$\tau_0$. Paired with the swapped vector, its principal term
+is at least
+$\gamma_a L_{i,m+a}(x_{ia}^2+y_{ia}^2)/2$.
+Sum over $a$, use \eqref{eq:group-mix} and bound the $Q'$ term
+by $C\mathcal B_2$. The norm bound alone gives the second inequality.
+
+Write $I(T)=\int_{v_a}^T\mathcal E\,\dd v$ and
+$W(T)=\sup_{[v_a,T]}|w|$. By \eqref{eq:group-angular} and the
+Cauchy--Schwarz estimate following \eqref{eq:at-cone},
+\[
+ \int_{v_a}^T(\mathcal B_1+\mathcal B_2)\,\dd v
+      \le C\sqrt{\rho\log(\e/\rho)}\,W(T)\sqrt{I(T)} .
+\]
+Integrating the norm bound first gives
+$W(T)^2\le C(\pi(0)^2+I(T))$. Lemma~\ref{lem:group-initial}
+and the pairing bound now imply
+$\mathcal P(T)\ge c(\pi(0)^2+I(T))$ for sufficiently small $\rho$.
+Since $\mathcal P$ is bounded, $\mathcal E\ge s\mathcal P$
+and $\int_{v_a}^\infty s\,\dd v=\infty$, we have $\pi(0)=0$.
+
+Thus $R$ preserves the two coordinate subspaces. They evolve
+independently, and total loss on the last block forces its initial
+rotation to be $-I_p$ by the full alignment on that block.
+Conversely $RE=-E$ decouples $p$ negative scalar equations,
+which all tend to zero.
+
+Finally induct on $p$, for all ambient dimensions and both signs
+of the determinant. The bounded-ratio case includes $p=1$.
+If the claim fails for a fixed $d,p$, take counterexamples with
+$\beta_m/\beta_{m+1}\to0$. After extraction the ratio
+$\beta_d/\beta_{m+1}$ must diverge. Hence some fixed
+$j\in(m,d)$ satisfies $\beta_j/\beta_{j+1}\to0$ along a further
+subsequence. The induction hypothesis forces exact reversal on
+the last $d-j$ coordinates for all sufficiently late members.
+Remove that decoupled block and apply the induction hypothesis
+in dimension $j$ to the remaining $j-m$ lost leading directions.
+Together these reversals contradict the choice of the sequence.
+Taking the minimum over the finitely many cuts gives $\epsilon_d$.
+\end{proof}
+
+\subsection{The differential at simultaneous reversal}
+
+The proof gives more than the set equality \eqref{eq:group-loss}.
+A set equality alone would allow the equations cutting out the
+exceptional set to vanish to higher order. Here the polar factor
+responds at first order in every direction normal to that set.
+
+\begin{proposition}[Expansion of all mixing rotations]
+\label{prop:group-differential}
+Possibly decreasing $\epsilon_d$ in Theorem~\ref{thm:group-loss},
+suppose $RE=-E$. Put $Q_t=\pol X_t$ and let $E_0$ include the
+first $m$ axes. For $H\in\R^{m\times p}$ let $\delta_H$ mean
+differentiation at $h=0$ along
+\[
+ R(h)=\exp\!\big(h(E_0HE^\top-EH^\top E_0^\top)\big)R .
+\]
+Then for some $c,\lambda>0$ and all sufficiently large $t$,
+\begin{equation}\label{eq:group-differential}
+         \|E_0^\top(\delta_H Q_t)E\|_F
+                       \ge c(1+t)^\lambda\|H\|_F .
+\end{equation}
+The constants here may depend on the target and the rotation.
+\end{proposition}
+
+\begin{proof}
+First work under the bounded-ratio hypotheses of
+Lemma~\ref{lem:group-angular}. At the base trajectory the blocks
+decouple and $\xi=\zeta=0$ identically. Use constant frames in
+the last block, so $P=N=I$. Define $l=\delta_H\xi$, $n=\delta_H\zeta$,
+$w_*=(l,n)$ and $\mathcal P_*=\ip{l}{Qn}_F$ with $Q=\pol M$.
+Then
+\[
+ \pi_*:=\|E_0^\top(\delta_H Q_t)E\|_F=|l+Qn|,
+                    \qquad \pi_*(0)=\|H\|_F .
+\]
+Indeed $\xi+Q\zeta=\widetilde U_1^\top(Q_t E+E)$ and the
+parenthesis vanishes at the base. Differentiable frames exist
+down to the initial tie: divide $Z^\top Z-k^2 I$ and
+$ZZ^\top-k^2 I$ by $v$ and extend analytically to $v=0$.
+There the two clusters are separated by the gap between
+$-\Gamma$ and the symmetric part of the weak target in its
+initial polar coordinates, multiplied by $2k^3$.
+Horizontal transport can therefore start at zero.
+
+All estimates for the tilt apply to this linearization with
+the angular budgets evaluated solely on the base path.
+Indeed in \eqref{eq:group-frame} the mixed columns are zero
+there, so their multipliers need not be differentiated.
+In instantaneous bases the new columns are
+$l\Gamma-C_0 n$ and $n\Gamma-C_0^\top l$.
+The mixed multiplier is a smooth operator across internal
+ties: the two matrix equations for the mixed rotations have
+an invertible coefficient operator by the cross gap.
+The derivative of the full polar velocity in the off-block
+row is bounded by $Ca(v)|w_*|$ for $\tau\le1$:
+in the transported bases the mixed row is obtained by applying
+the logarithmic mean multiplier to the mixed skew entries,
+which vanish at the base. Differentiating the outer frames
+in this row involves only their off-block derivatives $l,n$.
+Thus $|\dd\pi_*/\dd\tau|\le C|w_*|$, and the difference
+$l-Qn$ obeys the same contracting inequality as $z$ in
+Lemma~\ref{lem:group-initial}.
+
+Consequently that lemma and the integrated pairing estimate give,
+for $v\ge v_a$, with $t=v/r^2$,
+\[
+ \pi_*^2\ge4\mathcal P_*(v),\qquad
+ \mathcal P_*(v)\ge c\left(\|H\|_F^2+
+                \int_{v_a}^v s(z)\mathcal P_*(z)\,\dd z\right).
+\]
+Here we used $2\mathcal P_*\le |w_*|^2$ and $k_i\ge s/2$.
+Since $s(v)\ge c_D/(1+v)$ by the inverse radius equation,
+the lower integral inequality proves \eqref{eq:group-differential}.
+
+Use the same induction over internal gaps as for
+Theorem~\ref{thm:group-loss}. At a base reversal of the whole
+group, every individual reversed coordinate decouples. Reflection
+of any one of these axes preserves the base solution. Its action
+on the linearization separates the mixing columns: varying one
+column of $H$ affects only the corresponding row and column of
+the predictor, with entries against the weak block only. Thus
+the estimate for the upper subgroup controls its columns against
+the first $m$ axes, and the estimate after removing that subgroup
+controls the other columns. Sum the squares and take the smaller
+exponent. A sequence violating the assertion as
+$\beta_m/\beta_{m+1}\to0$ is therefore impossible.
+\end{proof}
+
+\begin{corollary}[Full rank for a separated negative scalar]
+\label{cor:group-rank}
+In Theorem~\ref{thm:improper-rank}, if the new value $r$ satisfies
+$a_p\le\epsilon_{p+1}r$, all $p$ new equations are independent
+on the mixing rotations, uniformly in the choice of the old
+rotation in the sense that the gap threshold is the same.
+In Theorem~\ref{thm:improper-scalar} no exceptional $r$ in this
+range needs to be removed.
+\end{corollary}
+\begin{proof}
+The new equations are precisely the odd equations under
+reflection in the appended axis. A mixing variation annihilating
+them would be tangent to the trapping graph, since the old rows
+are even. In the fixed simple-spectrum chart the polar derivative
+of a tangent variation stays bounded: the two block polar factors
+are evaluated on $B$ and $Y$, both uniformly invertible on the
+graph, and the chart variables have bounded first variations by
+Lemma~\ref{lem:graph}. This contradicts
+\eqref{eq:group-differential}. With optimal one-direction loss
+the old block has no unstable equations; the last assertion follows
+from Corollary~\ref{cor:transport} with first lost index one.
+\end{proof}

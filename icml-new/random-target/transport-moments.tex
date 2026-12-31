@@ -1,0 +1,547 @@
+\subsection{Eliminating the active dimension}
+\label{sec:transport-moments}
+
+The sign test in Proposition~\ref{prop:transport-compression}
+still involves a rank constraint. We give an equivalent test with
+a convex inner problem. Its data describe how the adjoint meets
+the moving two-plane. The converse is important: an infeasible
+positivity bound for one choice of these data should not be an
+artifact of relaxing a rank constraint.
+
+We use $V=Z^\top$, $X,Y,P$ from~\eqref{eq:transport-aux}--\eqref{eq:transport-energy}
+and abbreviate $t=3/4$, $k=1+t$ in this subsection. Put
+\[
+ H=bb^\top,\qquad J=bAb^\top,\qquad S=bY,\qquad R=bV .
+\]
+Here $J$ denotes a moment, unrelated to an index set.
+Only nonzero $S$ need be tested. The following observation also
+explains why directions outside the moving plane matter.
+
+\begin{lemma}[No obstruction when $bY=0$]\label{lem:transport-zero-moment}
+If $\mathcal D\succ0$ and $S=0$, then $\mathcal E\ge0$.
+This holds for any number of missing directions.
+\end{lemma}
+\begin{proof}
+The lower auxiliary equation gives $X=0$, so $P=AY-YC$
+and $V=kAY-tP$. Write
+\[
+ T=\|A^{1/2}P C^{1/2}\|_F^2,\qquad
+ L=\|A^{1/2}Y b A^{1/2}\|_F^2 .
+\]
+The following bound also works without $S=0$:
+\begin{equation}\label{eq:transport-cross-moment}
+ |\ip{Pb}{AYb}|=
+ |\ip{A^{1/2}P b A^{-1/2}}{A^{1/2}Yb A^{1/2}}|
+ \le\sqrt{TL},
+\end{equation}
+by the Schur inequality $bA^{-1}b^\top\preceq C$.
+Since $bP=bAY=R$, cyclicity gives
+$\tr(R^2)\le\|Pb\|_F^2$ and $\tr(R^2)\le L$.
+Substitution in~\eqref{eq:transport-polynomial} gives
+\[
+ \begin{aligned}
+ \mathcal E
+ &=\|AP\|_F^2+tT+kL-k\ip{Pb}{AYb}+t\|Pb\|_F^2-\tr(R^2)\\
+ &\ge\|AP\|_F^2+tT+2tL-k\sqrt{TL}\ge0 .
+ \end{aligned}
+\]
+Indeed use the two trace bounds with weights $t,1-t$,
+then $k^2<8t^2$.
+\end{proof}
+
+\paragraph{The inner problem.}
+Fix $2\times2$ matrices $C,H,J,S$ and the symmetric part of $R$,
+with $C,H\succ0$ and $J\succ HC^{-1}H$.
+The skew part of $R$ is one free real variable. Solve
+$CX+2XC+\tfrac32 CX^\top=-S$ and set
+\[
+    L=R-tSC-HX .
+\]
+For actual blocks $L=bAY$. We introduce a symmetric block
+matrix $G=(G_{ij})_{0\le i,j\le3}$ with blocks of size two.
+The intended columns of its Gram representation are
+\[
+        T_0=b^\top,\qquad T_1=Y,\qquad
+        T_2=V,\qquad T_3=AV,\qquad G_{ij}=T_i^\top T_j .
+\]
+Impose $G_{00}=H$, $G_{01}=S$, $G_{02}=R$. Define
+\begin{equation}\label{eq:transport-K-moment}
+ K=
+ \begin{pmatrix}
+ J&L&G_{03}\\
+ L^\top&G_{12}-tG_{11}C-S^\top X&G_{13}\\
+ G_{03}^\top&G_{22}-tG_{21}C-R^\top X&G_{23}
+ \end{pmatrix},\qquad W=[H,\ S,\ R] .
+\end{equation}
+The remaining constraints are
+\begin{equation}\label{eq:transport-two-lmis}
+       G\succeq0,\qquad K=K^\top,\qquad
+       \begin{pmatrix} C&W\\W^\top&K\end{pmatrix}\succeq0 .
+\end{equation}
+The symmetry equations are imposed before taking either
+Schur complement. With
+$B=K_{11}+S^\top X+X^\top(S+CX)$, using zero-based indices,
+minimize
+\begin{equation}\label{eq:transport-moment-objective}
+\begin{aligned}
+ \mathcal F={}&
+ \tr\big(G_{33}-(k+1)C G_{23}+k^2 C^2 G_{13}
+         -(G_{22}-k C G_{12})H-(R-kSC)R\big)\\
+ &+k\big(\ip{L}{SC}+\ip{X}{(CL+tLC)C}+\tr(BJ)\big).
+\end{aligned}
+\end{equation}
+This is a convex quadratic objective: its only quadratic term
+is $-\tr(R^2)=\|\skw R\|_F^2-\|\sym R\|_F^2$.
+One scalar square epigraph suffices to write it as a
+semidefinite program.
+
+\begin{proposition}[Exact moment test]\label{prop:transport-moments}
+There is a strictly negative value of~\eqref{eq:transport-polynomial}
+for some positive definite block matrix with two missing directions
+if and only if the infimum of~\eqref{eq:transport-moment-objective}
+is negative for some data as above. It suffices to vary
+\[
+ C=\diag(1,c),\quad c\ge1,\qquad H\succ0,\quad
+ J\succ HC^{-1}H,\quad \|S\|_F=1,\quad \sym R\ \text{arbitrary}.
+\]
+Thus only thirteen real parameters remain outside the convex
+problem, regardless of the dimension of the original target.
+\end{proposition}
+\begin{proof}
+\emph{From blocks to moments.}
+A strict negative value persists under perturbation. Adding
+uncoupled active axes if necessary, we may assume $b$ has full
+row rank. Then $J-HC^{-1}H=b(A-b^\top C^{-1}b)b^\top\succ0$.
+Normalize $C$ by a rotation and a common scaling of $\mathcal D$,
+then normalize $S$ by linearity in the adjoint, using
+Lemma~\ref{lem:transport-zero-moment}.
+For $T=[b^\top,Y,V]$, the upper auxiliary equation gives
+$K=T^\top AT$, $W=bT$. Hence the two positive semidefinite
+constraints hold by compression. In~\eqref{eq:transport-polynomial}
+write $bA^2Y=G_{03}-tLC-JX$. The $JX$ term cancels the
+$C_1XC$ term. In $\ip{P}{A^2V}$ use
+$AP=AV-k( V-tYC-b^\top X)C$; its $G_{03}$ term cancels
+the one from $bA^2Y$. The remaining terms give
+$\mathcal E=\mathcal F$.
+
+\emph{Strict feasibility.}
+For each fixed $R$, even before minimizing over its skew part,
+there is a feasible point with both inequalities in
+\eqref{eq:transport-two-lmis} strict. Use five active blocks of
+size two. Set $b=[H^{1/2},0,0,0,0]$, and take the first diagonal
+block of $A$ equal to $H^{-1/2}JH^{-1/2}$, all others equal to
+$I$. Insert $\epsilon I$ symmetrically between blocks $1,2$ and
+along the chain $3,4,5$, numbering these five blocks from one.
+For small $\epsilon>0$, $\mathcal D\succ0$ by the strict
+hypothesis on $J$. Choose the first two blocks of $Y$ successively
+to give $bY=S$ and $bAY=L$; set the remaining three to $I,0,0$.
+Define $V$ by~\eqref{eq:transport-aux}. Then $bV=R$, and the
+last three blocks of $Y,V,AV$ are block triangular with diagonal
+$I,\epsilon I,\epsilon^2 I$. The four block columns defining $G$
+are independent, which gives both strict inequalities.
+
+\emph{From moments to blocks.}
+Mix any negative feasible point with a sufficiently small amount
+of the strict point at the same $R$. Take an ordinary Gram
+factorization of $G\succ0$ so $T=[T_0,T_1,T_2]$ has independent
+columns. Set $b=T_0^\top$, $Y=T_1$, $V=T_2$. We want $A$ to
+map $T$ to
+\[
+  D_0=[D_b,\ V-tYC-b^\top X,\ T_3],\qquad
+  T^\top D_b=K_{:0},
+\]
+where $K_{:0}$ is the first block column of $K$.
+Such $D_b$ exists by independence. Now $T^\top D_0=K$ by
+\eqref{eq:transport-K-moment}. Put $D_1=D_0-b^\top C^{-1}W$.
+The second strict inequality gives
+$T^\top D_1=K-W^\top C^{-1}W\succ0$. With $\Pi_T$ the orthogonal
+projector onto the range of $T$, set
+\[
+ A=b^\top C^{-1}b+D_1(T^\top D_1)^{-1}D_1^\top+I-\Pi_T .
+\]
+Then $AT=D_0$. The last two terms together are positive definite:
+a common null vector must lie in the range of $T$ and be killed
+by $D_1^\top$, hence vanish. Thus $\mathcal D\succ0$,
+the auxiliary equations hold, and $\mathcal E=\mathcal F<0$.
+\end{proof}
+
+\paragraph{A sufficient test with seven parameters.}
+There is a useful tradeoff between the number of parameters
+and the strength of the test. Fix just $C,H,J$ and set
+$N_0=G_{03}$. Take Schur complements in both inequalities
+in~\eqref{eq:transport-two-lmis}. With $O$ the principal part
+of $G$ on indices $1,2,3$ and $K_*$ that of $K$ on $1,2$,
+the result is
+\[
+ O\succeq [S,R,N_0]^\top H^{-1}[S,R,N_0],\qquad
+ K_*\succeq
+ \begin{pmatrix}S&R\\L&N_0\end{pmatrix}^{\!\top}
+ \begin{pmatrix}C&H\\H&J\end{pmatrix}^{-1}
+ \begin{pmatrix}S&R\\L&N_0\end{pmatrix}.
+\]
+All expressions, including the symmetry equations and objective,
+are now linear in $O$ and quadratic in the twelve entries
+$z$ of $(S,R,N_0)$, without mixed products between these groups.
+Replace $zz^\top$ throughout by a free positive semidefinite
+matrix of size twelve, retaining $\|S\|_F^2=1$ as a trace constraint.
+Nonnegativity of these semidefinite programs for all seven
+parameters would suffice for unrestricted transport. A negative
+value in this relaxation needs further investigation unless the
+lift has rank one. In contrast, the thirteen-parameter test
+requires no rank check.
+
+\subsection{A scalar obstruction along the moving plane}
+\label{sec:transport-scalar}
+
+We now return to complete orbits. A second energy gives a
+necessary condition on the orbit itself, without testing all
+the moments above. In particular a large spectral ratio on
+its own is insufficient: the active and missing spaces have
+to interact strongly at some time.
+
+\begin{proposition}[A single skew component]\label{prop:transport-skew}
+Let the two missing directions move according to
+\eqref{eq:transport-common} with simple positive spectrum.
+If there is a nonzero polynomially bounded solution
+of~\eqref{eq:transport-adjoint} at sufficiently small positive
+shift, then at some time
+\begin{equation}\label{eq:transport-tilt}
+ \lambda_{\max}(G_b)>2\lambda_{\min}(C-G_b/4),
+ \qquad G_b=bA^{-1}b^\top .
+\end{equation}
+In particular $\lambda_{\max}(G_b)>\tfrac32\lambda_{\min}(C)$
+and the two eigenvalues of $C$ differ by a factor greater than
+$3/2$ at that time. A sharper scalar test is given below.
+\end{proposition}
+
+\begin{proof}
+Use $V=Z^\top$ as before, but here set $Y=VC^{-1}$ and
+$P=AY-V$, independently of~\eqref{eq:transport-aux}. Consider
+\[
+ Q_\infty=\ip{P}{V},\qquad U_0=bV,\qquad R_0=bP .
+\]
+This choice corresponds to the weight $(a-c)/c$ at a coordinate
+splitting. Let $T,L$ be as in
+Lemma~\ref{lem:transport-zero-moment}, with these new $P,Y$.
+Differentiating $C^{-1}$ gives the positive term $L$.
+The derivative of $A$ contributes $\ip{bAY}{bV}$,
+since $AV=AYC$. The two terms containing $b$ in $V_1$
+give $-\ip{Pb}{Vb}-\tr(R_0 U_0)$, and the term
+$A^2V-AVC=APC$ gives $T$. Completing the square yields
+\begin{align}
+ Q_\infty'-2\alpha Q_\infty
+ &=\mathcal P(V)-\|\skw R_0\|_F^2,\label{eq:transport-one-negative}\\
+ \mathcal P(V)&=T+L-\ip{Pb}{AYb}+\|Pb\|_F^2
+               +\|U_0+\skw R_0\|_F^2 .\nonumber
+\end{align}
+The first three terms dominate $3T/4$ by
+\eqref{eq:transport-cross-moment}. In particular $\mathcal P$
+is positive definite: a null vector has $P=0$, $Vb=bV=0$,
+so the square-zero matrix $UVN^\top$ commutes with $D$
+and must vanish by simplicity. Since $R_0$ is two by two,
+the subtracted term is the square of a single linear functional
+$\ell(V)=((R_0)_{12}-(R_0)_{21})/\sqrt2$.
+Writing $\mathcal P(V)=\ip{V}{\mathcal M V}$, negativity at
+a given time is therefore equivalent to
+\begin{equation}\label{eq:transport-scalar-test}
+                  \ell\,\mathcal M^{-1}\ell^*>1 .
+\end{equation}
+At $b=0$ the derivative without shift is $T$,
+strictly positive for $V\ne0$ at the limiting splits.
+The negative-tail argument of
+Proposition~\ref{prop:transport-compression} applies to
+$Q_\infty$, bounded in absolute value by a fixed multiple
+of $\|V\|_F^2$. Thus a localized adjoint requires
+\eqref{eq:transport-scalar-test} somewhere.
+
+To obtain a test involving only two-by-two matrices, complete
+the square in~\eqref{eq:transport-cross-moment} before using
+$G_b\preceq C$. This gives
+\[
+ T+L-\ip{Pb}{AYb}
+ \ge \tr(P^\top A P(C-G_b/4)).
+\]
+Also $2\|\skw R_0\|_F^2=\|R_0\|_F^2-\tr((Pb)^2)
+\le\lambda_{\max}(G_b)\|A^{1/2}P\|_F^2+\|Pb\|_F^2$.
+Substitution in~\eqref{eq:transport-one-negative} proves
+\eqref{eq:transport-tilt}. The remaining assertions follow from
+$G_b\preceq C$.
+\end{proof}
+
+\begin{corollary}[One unrestricted small singular value]\label{cor:transport-outlier}
+On the moving interval $[r,j]$ there is no nonzero polynomially
+bounded common adjoint at sufficiently small positive shift if
+\begin{equation}\label{eq:transport-outlier}
+                 \beta_j^*\le\tfrac85\beta_{r+1}^* .
+\end{equation}
+The smallest value $\beta_r^*$ can tend to zero while all
+other singular values stay fixed. For the common subspace
+equation alone the conclusion holds for any number of missing
+directions, with the same test on the full spectrum.
+\end{corollary}
+
+The difficulty is that one eigenvalue of $C$ can be arbitrarily
+small. At precisely these points the missing space contains
+almost all of the bottom eigenvector, so the active compression
+$A$ is well conditioned. This lets us keep the cancellation
+between the two off-diagonal blocks of the adjoint derivative.
+
+\begin{proof}
+For the pair assertion first apply the cut in
+Lemma~\ref{lem:transport-common}. In either setting normalize
+the second eigenvalue to one. Write $M=8/5$ and let $h$ be
+a unit bottom eigenvector. The spectrum on $h^\perp$ lies
+in $[1,M]$. We prove $Q_\infty'-2\alpha Q_\infty\ge0$ at
+every time. As before, strict positivity of the unshifted
+derivative at the limiting splits then suffices.
+Both~\eqref{eq:transport-one-negative} and the estimate giving
+\eqref{eq:transport-tilt} hold in arbitrary block sizes; only
+the reduction to one scalar in~\eqref{eq:transport-scalar-test}
+uses a pair. With one missing direction the skew term vanishes
+identically. Assume henceforth that there are at least two.
+
+\paragraph{When $c=\lambda_{\min}(C)\ge2/11$.}
+We show that~\eqref{eq:transport-tilt} fails. Compress both
+$C$ and $G_b$ to a two-plane containing a top eigenvector of
+$G_b$ and a bottom eigenvector of $C-G_b/4$. The two extrema
+in~\eqref{eq:transport-tilt} are unchanged. In this plane choose
+an orthonormal basis $n_1,n_2$ with $n_2\perp h$. Denote the
+compressed matrices by $\widehat C,\widehat G$ and put
+\[
+  \widehat C=\begin{pmatrix}u&y\\y&d\end{pmatrix},\qquad
+  l=\frac{M}{1+M-d},\qquad \omega=d-l .
+\]
+Here $2/11\le u\le M$ and $1\le d\le M$. We claim that
+\begin{equation}\label{eq:transport-plane-squeeze}
+ \widehat C-\widehat G\succeq\diag(0,l),\qquad
+ y^2\le u\omega,\qquad
+ 0\le\omega\le(\sqrt M-1)^2<1/14 .
+\end{equation}
+Indeed, for $z=x_1n_1+x_2n_2$ the Schur form of
+$\widehat C-\widehat G$ is the minimum of
+$(z+Uw)^\top D(z+Uw)$ over $w$. Since
+$n_2^\top(z+Uw)=x_2$, it is at least $x_2^2/(n_2^\top D^{-1}n_2)$.
+On $h^\perp$ the chord bound for the reciprocal gives
+$n_2^\top D^{-1}n_2\le(1+M-d)/M$. This proves the first
+inequality, and the second follows from
+$\widehat C\succeq\diag(0,l)$. Maximizing $d-l$ gives the third.
+
+We have $\lambda_{\max}(\widehat G)\le u+\omega$, while
+$2\widehat C-\widehat G/2\succeq
+3\widehat C/2+\diag(0,l/2)$. After subtracting $(u+\omega)I$,
+the latter lower bound has diagonal entries $u/2-\omega$
+and $d/2+3l/2-u\ge2-u$. Both are positive, and its determinant
+is bounded below by
+\[
+ u\left[\left(\tfrac12-\frac1{14u}\right)(2-u)-\frac9{56}\right]>0 .
+\]
+The bracket is concave in $u$ and positive at $2/11$ and $8/5$.
+This rules out~\eqref{eq:transport-tilt}.
+
+\paragraph{When $c<2/11$.}
+Use an eigenbasis of $C$ and the block notation
+\[
+ C=\diag(c,C_+),\quad N=[n,N_+],\quad
+ b=\binom{e^\top}{F},\quad Y=[p,Y_+],\quad
+ V=[cp,V_+],\quad P=[r,P_+] .
+\]
+Thus $r=(A-cI)p$ locally denotes a column. By interlacing
+$C_+\succeq I$. Since $D\succeq I-hh^\top$, we have
+$|h^\top n|^2\ge1-c$ and $\|U^\top h\|^2\le c$. In particular
+\begin{equation}\label{eq:transport-small-column}
+ A\succeq aI,\quad a=\tfrac45,\qquad
+ \|p\|\le\tfrac{11}7\|r\|,\qquad
+ \|e\|^2\le Mc<\tfrac3{10},\qquad \|F\|_{\op}\le\tfrac13 .
+\end{equation}
+The bound on $e$ follows from $D^2\preceq MD$. For $F$,
+subtract a multiple of $n$ from each active vector to make
+it orthogonal to $h$. Since $N_+^\top Dn=0$, this gives
+\[
+ F=N_+^\top\big(D-\tfrac{1+M}{2}I\big)
+       \left(U-n\frac{h^\top U}{h^\top n}\right).
+\]
+The last factor has range in $h^\perp$ and norm at most
+$(1-c)^{-1/2}$, so $\|F\|_{\op}\le(M-1)/(2\sqrt{1-c})<1/3$.
+
+\paragraph{Cancellation of the mixed terms.}
+Put $H_0=Yb$, $W=P_+F$ and $B=Pb=re^\top+W$.
+Then $Vb=AH_0-B$ and $V_+F=AH_0-Ape^\top-W$.
+By~\eqref{eq:transport-one-negative},
+\begin{equation}\label{eq:transport-column-expansion}
+ Q_\infty'-2\alpha Q_\infty
+ =T+L-\ip{B}{Vb}+\|bV\|_F^2
+       +\ip{bP-(bP)^\top}{bV}.
+\end{equation}
+In the last two terms, the lower diagonal block costs at most
+$\|FP_+\|_F^2$ by completing the skew square. The upper
+off-diagonal block gives
+$\|e^\top V_+\|^2+\ip{e^\top P_+-(Fr)^\top}{e^\top V_+}$,
+at least $-\|e\|^2\|P_+\|_F^2/4-\ip{er^\top}{V_+F}$.
+The lower off-diagonal block contributes at least
+$c\ip{Fr}{Fp}-c\ip{ep^\top}{W}$. The first diagonal entry
+contributes a square. Since
+$T\ge ac\|r\|^2+a\|P_+\|_F^2$, the two square costs leave at least
+\[
+ (a-1/9-3/40)\|P_+\|_F^2\ge5\|W\|_F^2
+\]
+from the second term of this lower bound. Using the formulas
+for $Vb,V_+F$ above, the terms involving $H_0$ satisfy
+\[
+ L-\ip{B+er^\top}{AH_0}
+ \ge a\|A^{1/2}H_0\|_F^2-\ip{B+er^\top}{AH_0}
+ \ge-\tfrac12\|B+er^\top\|_F^2 ,
+\]
+where $M/(4a)=1/2$. Combining the estimates yields
+\begin{align*}
+ Q_\infty'-2\alpha Q_\infty
+ &\ge ac\|r\|^2+5\|W\|_F^2+c\ip{Fr}{Fp}\\
+ &\quad+\|B\|_F^2-\tfrac12\|B+er^\top\|_F^2
+       +\ip{er^\top}{Ape^\top+W}-c\ip{ep^\top}{W}.
+\end{align*}
+The second line simplifies, using $Ap=r+cp$, to
+\[
+  \tfrac12\|W\|_F^2+\ip{re^\top-cep^\top}{W}
+                        +c(e^\top p)(e^\top r).
+\]
+In particular the potentially large term $(e^\top r)^2$ has
+cancelled. By~\eqref{eq:transport-small-column},
+$c\|p\|\le2\|r\|/7$. Complete the square in $W$ and use
+$\|e\|^2\le Mc$ to obtain
+\[
+ Q_\infty'-2\alpha Q_\infty
+ \ge c\|r\|^2
+ \left[\frac45-\frac{11}{63}
+     -\frac85\left(\frac27+\frac{(9/7)^2}{22}\right)\right]\ge0 .
+\]
+The bracket is strictly positive. This finishes the proof.
+\end{proof}
+
+\paragraph{A test over the entire switch.}
+A brief excursion above the threshold in~\eqref{eq:transport-scalar-test} need not
+affect transport. We can first restrict the scalar test to a
+hyperplane and then bound how long the obstruction must last.
+Write
+\[
+  \psi(V)=\tr(bAV),\qquad
+  \mathcal L_{\mathrm T}V=(\mathcal L(V^\top))^\top .
+\]
+For a nonconstant orbit $b$ never vanishes at finite times,
+by uniqueness. The squared norm of $\ell$ on $\ker\psi$ in
+the metric $\mathcal M$ is
+\[
+ \rho=\ell\mathcal M^{-1}\ell^*
+   -\frac{(\ell\mathcal M^{-1}\psi^*)^2}
+               {\psi\mathcal M^{-1}\psi^*}.
+\]
+This follows by orthogonal projection. For $0<\theta<1$ define
+\[
+ m=\sup_{v,\,V\ne0}\frac{|\ip{V}{\mathcal L_{\mathrm T}V}|}
+                            {\mathcal P(V)},\qquad
+ w_\theta(v)=
+ \max_{\substack{\psi(V)=0\\\|V\|_F=1}}
+       \big(\ell(V)^2-\theta\mathcal P(V)\big)_+ .
+\]
+The constant $m$ is positive and finite by compactness of the
+frames and positivity of $\mathcal P$; $w_\theta$ is supported
+where $\rho\ge\theta$, a bounded set since $\ell\to0$ at the ends.
+
+\begin{corollary}[Integrated obstruction]
+\label{cor:transport-duration}
+Under the hypotheses of Proposition~\ref{prop:transport-skew},
+a nonzero polynomially bounded adjoint requires
+\[
+                \sup_v\rho(v)>1,\qquad
+                m\int_{\R}w_\theta(v)\,\dd v\ge1-\theta
+                \quad(0<\theta<1).
+\]
+\end{corollary}
+\begin{proof}
+Time translation gives the tangent $bA/2$ of the common
+orbit. Pairing this tangent with the shifted adjoint shows
+that $\e^{-\alpha v}\psi(V(v))$ is constant, hence zero
+by the positive end. Set $\widetilde V(v)=\e^{-\alpha v}V(v)$.
+We justify integration on the whole line. On the negative
+tail the shifted form satisfies
+$Q_\infty'\ge c\|V\|_F^2$, so it is nonnegative there by
+polynomial growth backwards. For the unshifted $\widetilde V(v)$ the
+same tail bound holds with shift zero. Its form is still
+nonnegative, so integration gives $\widetilde V(v)\in L^2$ on that tail.
+At the positive end the exponential weight gives integrability
+directly. The bounded linear equation now yields
+$\widetilde V(v)\to0$ at both ends.
+
+Integrate~\eqref{eq:transport-one-negative} at shift zero to get
+$I=\int\mathcal P(\widetilde V(v))\,\dd v=\int\ell(\widetilde V(v))^2\,\dd v>0$.
+This forces $\rho>1$ somewhere since $\rho<1$ on the tails
+and a nontrivial solution never vanishes. Also the total
+variation of $\|\widetilde V(v)\|_F^2$ is at most $2mI$ and at least
+$2\sup_v\|\widetilde V(v)\|_F^2$. Thus
+\[
+ (1-\theta)I\le\int w_\theta(v)\|\widetilde V(v)\|_F^2\,\dd v
+                       \le mI\int w_\theta(v)\,\dd v .
+\]
+\end{proof}
+
+\paragraph{Why a pointwise test can fail.}
+The simpler form $Q_\infty$ need not be monotone. For instance take
+\[
+ A=\diag(1/4,2),\quad C=\diag(19,1),\quad
+ b=\begin{pmatrix}2&2\\0&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}0&1\\0&-2/5\end{pmatrix}.
+\]
+Here $C-G_b=I$, so $\mathcal D\succ0$. We have
+$Y=V$, $Vb=0$, $L=0$, $T=9/64+8/25$ and
+$\ip{bAY}{bV}=-33/25$ with $\tr(R_0U_0)=0$.
+Hence $Q_\infty'-2\alpha Q_\infty=-55/64$.
+This example only concerns~\eqref{eq:transport-one-negative};
+it does not give a negative value in the moment test or
+a localized adjoint.
+
+\paragraph{Two small singular values.}
+One cannot extend Corollary~\ref{cor:transport-outlier} by the
+same pointwise argument even if the two smallest values are
+nearly equal and the rest are nearly equal. For small
+$\varepsilon>0$ set $a=\varepsilon^6$ and take
+\[
+ A=C=\diag(a,1),\qquad b=\binom{0^\top}{f^\top},\qquad
+ f=\binom{\varepsilon^4}{\varepsilon},\qquad
+ V=[v,0],\qquad v=\binom{1}{-\varepsilon^5/2}.
+\]
+Here $C-G_b=\diag(a,1-2\varepsilon^2)\succ0$. One eigenvalue
+of $\mathcal D$ is $a$. The other three are those of the
+tridiagonal matrix with diagonal $(a,1,1)$ and off-diagonal
+$(\varepsilon^4,\varepsilon)$. The two largest are
+$1\pm\varepsilon+O(\varepsilon^4)$ by deleting the first
+coupling. The smallest $\lambda<a$ satisfies
+\[
+ a-\lambda=\frac{\varepsilon^8(1-\lambda)}
+ {(1-\lambda)^2-\varepsilon^2}
+ =\varepsilon^8(1+O(\varepsilon^2)).
+\]
+Thus the spectrum is simple and both within-group ratios tend
+to one. The example embeds in any higher dimension by adjoining
+uncoupled active eigenvalues $1+k\varepsilon$, $k=2,3,\ldots$,
+and zero rows of $V$.
+
+Even the orthogonality $\psi(V)=\tr(bAV)=0$ holds. Since
+$Vb=0$ and $Y=V/a$ for the simpler energy, we obtain
+\begin{align*}
+ a(Q_\infty'-2\alpha Q_\infty)
+ &=\tfrac14(1-a)^2\varepsilon^{10}+(f^\top v)(f^\top Av)\\
+ &=\tfrac14(1-a)^2\varepsilon^{10}
+   +(\varepsilon^4-\varepsilon^6/2)(\varepsilon^{10}-\varepsilon^6/2)
+ =-\tfrac14\varepsilon^{10}+O(\varepsilon^{12}).
+\end{align*}
+In contrast, the coupled energy~\eqref{eq:transport-energy}
+has positive derivative at zero shift on the same data.
+Indeed, writing $j_0=1+2a-9a/(4(a+2))$, the solution of
+\eqref{eq:transport-aux} is
+\[
+ Y=[y,0],\qquad y=(A+3aI/4-ff^\top/j_0)^{-1}v,\qquad
+ X=\begin{pmatrix}0&-3ax/(2(a+2))\\x&0\end{pmatrix},
+ \qquad x=-f^\top y/j_0.
+\]
+Substitution in~\eqref{eq:transport-polynomial} gives
+$Q'-2\alpha Q=9\varepsilon^{10}/28+O(\varepsilon^{12})$.
+The obstruction concerns the choice of energy at a single time;
+it neither produces a localized adjoint nor disproves convergence.

@@ -1,0 +1,190 @@
+\subsection{A switch must move both missing directions}\label{sec:transport-witness}
+
+The pointwise energy test and the obstruction to transport are
+different. We first give a test on the orbit which works at
+arbitrary spectral spread. We then exhibit switches for which
+the derivative in \eqref{eq:transport-polynomial} has the wrong
+sign, even though transport holds.
+
+\paragraph{An inverse on the fixed ambient space.}
+Suppose the missing space contains a target eigenvector $e$ of
+eigenvalue $x$ at one time. It then contains $e$ at every time:
+the frames with this column fixed solve \eqref{eq:transport-common}
+by evolving the other columns on $e^\perp$. In this case the
+adjoint has a simple energy involving the target itself, rather
+than either of its moving compressions.
+
+\begin{lemma}[Removing a fixed missing axis]\label{lem:transport-fixed}
+For any number of missing directions and any simple positive
+spectrum, a polynomially bounded solution of
+\eqref{eq:transport-adjoint} has zero row on each fixed missing
+axis, for all sufficiently small $|\alpha|$. The remaining
+equation is exactly the adjoint on the orthogonal complement.
+In particular, for a missing pair containing a fixed axis the
+whole solution is zero.
+\end{lemma}
+
+\begin{proof}
+Use a constant change of horizontal basis to put $e$ first in
+$N$. The first row of $b$ vanishes and $C=x\oplus C_0$.
+Put $V=Z^\top$, let $z$ be its first column and set $w=Uz$.
+The term $(Vb+b^\top V^\top)b^\top$ has zero first column
+and does not use $z$. Consequently
+\[
+ 2(z'-\alpha z)=(A-xI)Az,\qquad
+ 2(w'-\alpha w)=(D-xI)UAz .
+\]
+The second identity uses $2U'=NbA$ and $DU=UA+Nb$.
+Let $B_x$ be the inverse of $D-xI$ on $e^\perp$, extended
+by zero on $e$, and let $\delta$ be the smallest spectral gap.
+Since $w\perp e$, we get the exact identity
+\begin{equation}\label{eq:transport-fixed}
+ Q_x=w^\top B_x w,\qquad
+ Q_x'-2\alpha Q_x=z^\top A z,\qquad
+ |Q_x|\le |z|^2/\delta .
+\end{equation}
+For $|\alpha|\le\beta_1\delta/4$, $Q_x'\ge\beta_1|z|^2/2$.
+A positive value forces exponential growth forwards and a
+negative one backwards. Thus $z=0$. Delete this column and
+apply the single-line argument in Lemma~\ref{lem:transport-common}
+if just one line remains.
+\end{proof}
+
+\paragraph{The support of a switch.}
+Write $p_k=|N^\top e_k|^2$ for the leverage of axis $k$ on the
+missing plane. The support $S=\{k:p_k>0\}$ is constant: a
+zero row of $N$ stays zero by invariance of the complementary
+coordinate subspace and uniqueness in both time directions.
+Let $p_{(5)}$ be the fifth largest leverage, zero for $d<5$.
+Define the continuous function of the plane
+\begin{equation}\label{eq:transport-mixing}
+ \chi(N)=\min\{1-\max_k p_k,\ p_{(5)}\}.
+\end{equation}
+It vanishes if an axis is fixed in the plane or if at most
+four axes participate.
+
+\begin{proposition}[A necessary simultaneous excursion]
+\label{prop:transport-excursion}
+Fix a simple positive spectrum. There are $\varepsilon>0$ and
+$L<\infty$ with the following property, uniformly for all
+sufficiently small $|\alpha|$. If a nonzero polynomially bounded
+common adjoint exists along a complete two-plane passage, then
+at some time $v_0$,
+\begin{equation}\label{eq:transport-excursion}
+ \chi(N(v_0))\ge\varepsilon,\qquad
+ C(v_0-L)-C(v_0+L)\succeq\varepsilon I_2 .
+\end{equation}
+In addition, with endpoint pairs $\{i,j\}$ and $\{r,s\}$ as
+in Lemma~\ref{lem:transport-common}, the dimension of this
+adjoint space is at most
+\[
+      \min\{\#(S\cap(i,j)),\ \#(S\cap(r,s))\}.
+\]
+The constants can be chosen uniformly on compact sets of
+simple positive spectra in fixed dimension.
+\end{proposition}
+
+\begin{proof}
+We first delete the unused axes. By Lemma~\ref{lem:transport-common}
+a nonzero adjoint requires $s\le i$. Choose any unused axis of
+value $x$ as a constant active column. Its row $y^\top$ in $V$
+decouples, since its column in $b$ is zero. It satisfies
+\[
+ 2(y'-\alpha y)=(x^2 I-xC-bb^\top)y.
+\]
+If $x<\beta_i$ the coefficient before the shift is negative
+definite at the negative end. If $x>\beta_s$ it is positive
+definite at the positive end. These alternatives exhaust the
+unused axes, and the respective tail excludes a nonzero $y$.
+This also proves that the reduced equation on the support is
+the only one to consider. Applying \eqref{eq:transport-overlap}
+in its own index order gives at least five participating axes.
+After the cuts outside $[r,j]$, the positive adjoint space at
+the negative end has dimension $\#(S\cap(i,j))$; the negative
+space at the positive end has dimension $\#(S\cap(r,s))$.
+Projection onto either space on the corresponding tail is
+injective on polynomially bounded solutions by the hyperbolic
+splitting. This gives the dimension bound.
+
+For the uniform assertion, such a solution decays at both
+ends. Indeed the horizontal frames converge there: on the
+Grassmannian the limiting equilibria are hyperbolic by
+\eqref{eq:transport-jacobi}, giving exponential convergence
+and hence integrable frame velocity. The limiting adjoint
+matrices have no zero eigenvalue for the indicated shifts.
+The stable/unstable splitting on each tail therefore gives
+exponential decay of polynomially bounded solutions there.
+All tail sign arguments above work on a sufficiently small
+closed shift interval about zero, by the finite spectral gaps.
+
+Translate a maximum of $|Z|$ to zero and normalize it to one.
+The family of these normalized solutions and frames is compact
+in the topology of local uniform convergence: take limits of
+the initial frames, spectra, shifts and unit adjoints and use
+continuous dependence. The limit still satisfies $|Z|\le1$
+and $|Z(0)|=1$. At time zero every such plane has $\chi>0$,
+by the support reduction and Lemma~\ref{lem:transport-fixed}.
+Moreover, for \emph{any} $L>0$,
+\[
+ C(-L)-C(L)=\int_{-L}^L b A b^\top\,\dd v\succ0 .
+\]
+Otherwise a nonzero constant vector $h$ has $b^\top h=0$
+throughout this interval. Then $Nh$ is constant there,
+and $D Nh=N C h$ lies in every plane in the interval.
+Either $Nh$ is an eigenvector or these two vectors span a
+constant plane. In the latter case the horizontal equation
+gives $bA=0$, so the plane is invariant under $D$ as well.
+Both cases contradict the fixed-axis lemma. Compactness gives
+a common positive lower bound for both quantities, for example
+with $L=1$.
+\end{proof}
+
+In particular two well separated changes of one line cannot
+substitute for a simultaneous excursion. The lower bound is
+existential and spectral. It does not assert that a rank-two
+instantaneous velocity is necessary.
+
+\paragraph{An axis shared by the two ends.}
+Suppose $i=s$. The same eigenvector $e_i$ belongs to both
+limiting planes, but need not stay in the moving plane.
+In horizontal coordinates let $\vartheta$ be the unoriented
+angle between the lines of $N(-\infty)^\top e_i$
+and $N(+\infty)^\top e_i$. Then an obstruction requires
+\begin{equation}\label{eq:transport-holonomy}
+ (\beta_j-\beta_i)(\beta_i-\beta_r)\sin^2\vartheta
+   =\det\big(C(-\infty)-C(+\infty)\big)\ge\varepsilon^2 .
+\end{equation}
+Indeed subtracting $\beta_i I$ from both compressions
+gives two signed rank-one matrices with opposite signs.
+The determinant of their difference gives the identity,
+and monotonicity extends the window bound to the endpoints.
+In dimension five the only remaining index pattern is
+$\{3,5\}\to\{1,3\}$. In particular, even a long motion
+leaving the shared axis parallel in this sense cannot
+obstruct transport.
+
+\begin{corollary}[Transport along a sequence]\label{cor:transport-excursion}
+In Theorem~\ref{thm:transport} one may replace
+\eqref{eq:transport-list} by the following condition: no
+translated limiting common orbit of the sequence contains
+a window satisfying \eqref{eq:transport-excursion}. In particular
+this holds if every such orbit has a fixed missing axis or
+uses at most four axes. A sufficient condition on the midpoint
+planes $N_n$ in the original sequence is
+\[
+ \lim_{u_0\to\infty}\limsup_{n\to\infty}
+                 \sup_{u\ge u_0}\chi(N_n(u))=0 .
+\]
+The corresponding rank bound \eqref{eq:transport-rank} then
+holds along the sequence for all sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+The only use of the index and spectral tests in the correction
+argument below is to exclude a polynomially bounded common adjoint
+on each translate. Proposition~\ref{prop:transport-excursion}
+does this directly. The last sufficient condition passes to
+every fixed translate by continuity, giving $\chi=0$ throughout.
+Apply the same argument to every subsequence on which the tangent
+spaces converge, and use compactness of the Grassmannian for
+the rank assertion.
+\end{proof}

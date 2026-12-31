@@ -1,0 +1,455 @@
+\subsection{Small rotations with arbitrarily separated singular values}
+\label{sec:scales}
+
+The angular bounds above allow large rotations but restrict the
+condition number. We now allow arbitrary spectral gaps. The starting
+point is important: $X_0=R$ has radial factor $I$, so every singular
+direction starts at the same scale. We compare the entire trajectory
+with the one from $X_0=I$ in target coordinates. The comparison
+allows the fast directions to approach their targets while the slow
+ones are still of order $t^{-1/2}$.
+
+Partition the singular axes of $D$ into bands $I_j$ with
+$\beta_i\in[b_j/2,b_j]$ for $i\in I_j$, where
+$b_j=\max_{i\in I_j}\beta_i$. We may take the occupied dyadic
+intervals; zero singular values, if any, form a separate band.
+For a block matrix $A$, put
+\[
+ [A]_{jk}=\|A_{I_j I_k}\|,\qquad
+ \|A\|_{\mathcal B}=\|[A]\|_{\ell^2\to\ell^2}.
+\]
+This norm is unchanged by orthogonal basis changes within the
+bands. It dominates the operator norm and is submultiplicative,
+since $[AB]\le[A][B]$ entrywise.
+
+\begin{theorem}[Uniformity across spectral gaps]\label{thm:scales}
+Let $M=\max(1,\beta_d)$, $m=\beta_1\ge0$. There are universal
+constants $c,C>0$ such that if
+\begin{equation}\label{eq:scales-test}
+                  \epsilon:=\|R-I\|_{\mathcal B}\le cM^{-18},
+\end{equation}
+then for $t\ge2$ the predictor from zero satisfies
+\begin{align}
+ \|X_t-D\|&\le C(1+2t)^{-1/2}\e^{-cm^2(t-2)},\label{eq:scales-rate}\\
+ \sigma_{\min}(X_t)&\ge
+                \tfrac12\max\{m,(1+2t)^{-1/2}\}.\label{eq:scales-min}
+\end{align}
+In particular, for $m>0$ the Frobenius error from time $2$
+contracts at rate at least $m^2/4$. For $m=0$ the conclusion
+concerns the predictor only.
+\end{theorem}
+
+With $n$ bands, $\|R-I\|_{\mathcal B}\le n\|\pol T-I\|$
+for invertible $T$. Thus for bounded $M$ and a fixed number of
+bands, an operator-norm neighborhood of the identity rotation
+works independently of all gaps and multiplicities. For general
+positive spectra one can take $n\le1+\lfloor\log_2(\beta_d/m)\rfloor$.
+The exponent of $M$ is a coarse short-time bound. Neither the
+smallness threshold nor the error prefactor contains $m^{-1}$.
+
+For example, consider $D=\diag(\rho I_k,I_k)$ and
+$R$ a rotation through $\theta$ between the blocks, with an
+arbitrary orthogonal identification of their coordinates.
+Use these two blocks as the bands.
+Then $\|R-I\|_{\mathcal B}=1-\cos\theta+|\sin\theta|$.
+The theorem allows all $0<\rho<1$ and all $k$ at a fixed
+sufficiently small angle. It also allows independent perturbations
+of the two blocks of singular values within $[\rho/2,\rho]$
+and $[1/2,1]$, and small perturbations of the rotation mixing
+all the axes. The initial squared error can grow linearly in $k$.
+The result gives an open set at every spectrum; it does not
+assert that a Haar rotation typically lies in this set.
+
+\paragraph{Equations around the diagonal solution.}
+For $\beta\ge0$ write $p(t,\beta)$ for the solution of
+$\dot p=p^2(\beta-p)$, $p(0,\beta)=1$, and put $P_*=p(t,D)$.
+For $X=QH$ set
+\[
+ Y=Q-I,\qquad L=\log H-\log P_*,\qquad
+ \Lambda_H B=\int_0^1 H^{1-s}BH^s\,\dd s.
+\]
+The two equations we use in the fixed right frame are
+\begin{equation}\label{eq:scales-log}
+ \dot Q=Q\Lambda_H\skw(Q^*D),\qquad
+ \frac{\dd}{\dd t}\log H=\sym(HQ^*D)-H^2 .
+\end{equation}
+The first is the polar equation of Proposition~\ref{prop:gain}.
+For the second, differentiate $X^*X=H^2$ using \eqref{eq:flow}.
+The derivative of the logarithm in a spectral basis divides
+entry $ij$ by $\Lmean(H_i^2,H_j^2)$, cancelling the multiplier
+in the predictor equation. Divide by two. This calculation
+also holds at ties. The equations are valid for singular $D$:
+on finite intervals the upper singular bound $M$ and
+$\dot\sigma_{\min}\ge-2M\sigma_{\min}^2$ prevent any loss of
+invertibility of $X$.
+
+We use two clocks. Up to $t=2$ use $t$ itself and set
+$B=D$, $h=P_*$. Thereafter take
+\[
+   \tau=\tfrac12\log(1+2t),\quad B=\e^\tau D,\quad
+   h=\e^\tau P_*,\quad G=\log h .
+\]
+Write $G=\log h$ also in the first clock. With primes in the
+current clock, \eqref{eq:scales-log} becomes
+\begin{align}
+ Y'&=-\tfrac12(I+Y)\Lambda_{\exp(G+L)}
+                    (YB+BY+Y^*YB),\label{eq:scales-Y}\\
+ L'&=\sym\big((\e^{G+L}(I+Y)^*-h)B\big)
+                         -\e^{2(G+L)}+h^2 .\label{eq:scales-L}
+\end{align}
+Indeed $Y^*+Y=-Y^*Y$, and the scalar rescaling cancels in
+the difference of logarithms. The linear part is triangular:
+\begin{equation}\label{eq:scales-triangular}
+ Y'_{ij}=-\lambda_{ij}Y_{ij}+F_{ij},\qquad
+ L'_{ij}=-\mu_{ij}L_{ij}+\sym(hY^*B)_{ij}+N_{ij},
+\end{equation}
+where $F,N$ collect terms of degree at least two in $Y,L$ and
+\[
+ \lambda_{ij}=\Lmean(h_i,h_j)\frac{B_i+B_j}{2},\qquad
+ \mu_{ij}=\Lmean(h_i,h_j)
+              \left(h_i+h_j-\frac{B_i+B_j}{2}\right).
+\]
+Here $i,j$ are individual axes. The formula follows by
+differentiating the exponential at $G$; in particular
+$2\Lmean(h_i^2,h_j^2)=(h_i+h_j)\Lmean(h_i,h_j)$.
+
+\paragraph{Short times.}
+We record two estimates used throughout the proof.
+For a symbol $a(\beta,\gamma)$ on a rectangle, the operator
+norm of entrywise multiplication by $a(\beta_i,\beta_j)$
+on the corresponding rectangular block is at most
+\begin{equation}\label{eq:scales-mult}
+ \sup|a|+\int\sup_\gamma|\partial_\beta a(\beta,\gamma)|\,\dd\beta .
+\end{equation}
+Indeed, integrate from the lower endpoint in $\beta$.
+Each integrand acts by a row projection and a diagonal column
+multiplier. Also, the degree $n$ term in $\exp(q(G+L))$ is
+\begin{equation}\label{eq:scales-simplex}
+ \int_{s_0+\cdots+s_n=q,\ s_i\ge0}
+       h^{s_0} L h^{s_1}\cdots L h^{s_n}\,\dd s_1\cdots\dd s_n ,
+\end{equation}
+where $s_0$ is eliminated. This follows by iterating the
+variation-of-constants formula.
+
+\begin{lemma}[Entry into the rescaled regime]\label{lem:scales-entry}
+Under \eqref{eq:scales-test}, with $c$ small enough,
+\[
+ \sup_{0\le t\le2}\big(\|Y(t)\|_{\mathcal B}
+               +\|L(t)\|_{\mathcal B}\big)\le C M^8\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+On this interval $1/\sqrt5\le p\le M$. The reciprocal solves
+$(1/p)'=p-\beta$, so
+$0\le-\partial_\beta(1/p)\le t$ and
+$\int_0^t\partial_\beta p\,\dd s\le t$.
+For the $\lambda$ propagator $\exp(-\int_s^t\lambda)$,
+the derivative in the first spectral variable is bounded by
+$CM$: differentiation of the mean costs at most
+$|\partial_\beta\log p|\le 2M$ times the mean, and
+$u\e^{-u}\le1$ for $u\ge0$. Differentiation of the remaining
+factor costs at most $M/2$ before integration.
+Thus \eqref{eq:scales-mult} gives a bound $CM^2$.
+
+For the $\mu$ propagator let $\beta$ be the larger of the two
+singular values. Its scalar solution is the larger one by
+comparison. Then $(-\mu)_+\le p(t,\beta)(\beta-p(t,\beta))_+$,
+whose integral is at most $\log M$. Thus the propagator has
+size at most $M$. In either spectral variable
+$\int_s^t|\partial_\beta\mu|\le CM^2$ by the explicit formula,
+the lower bound on $p$ and $\int_0^t\partial_\beta p\le2$.
+Hence \eqref{eq:scales-mult} gives a bound $CM^4$.
+
+Let $a,b$ be the running suprema of the two norms, and $u=a+b$.
+While $u\le1$, \eqref{eq:scales-simplex} gives
+$\|F\|_{\mathcal B}+\|N\|_{\mathcal B}\le CM^2u^2$:
+all diagonal factors together cost at most $M^2$, and the
+simplex volumes are $q^n/n!$. Since $L(0)=0$, Duhamel gives
+\[
+ a\le CM^2(\epsilon+M^2u^2),\qquad b\le CM^6(a+u^2).
+\]
+Thus $u\le C_0(M^8\epsilon+M^{10}u^2)$, which closes by
+continuity at $2C_0 M^8\epsilon$ under \eqref{eq:scales-test}.
+\end{proof}
+
+\paragraph{The time scale of a pair of bands.}
+From now on $\tau\ge\tau_0=\tfrac12\log5$. For bands $j,k$
+set
+\[
+ x_j=\e^\tau b_j,\quad x=\max(x_j,x_k),\quad y=\min(x_j,x_k),
+ \qquad W(x)=(1+x)^4 .
+\]
+The two comparison rates on this block are
+\[
+ \rho_Y=x\Lmean(1+x,1+y),\qquad
+ \rho_L=(1+x)\Lmean(1+x,1+y).
+\]
+For $A=Y,L$ let $\mathcal U_A(\tau,s)$ denote the linear
+propagator of its diagonal multiplier in \eqref{eq:scales-triangular},
+restricted to the block. Constants below are absolute and may
+change between occurrences.
+
+\begin{lemma}[Block propagators]\label{lem:scales-propagator}
+For either equation,
+\begin{equation}\label{eq:scales-propagator}
+ \|\mathcal U_A(\tau,s)\|_{\op\to\op}
+      \le C\exp\left(-c_0\int_s^\tau \rho_A(v)\,\dd v\right).
+\end{equation}
+The linear coupling from $Y$ to $L$ on the block has norm at
+most $C\rho_L$, allowing also the transposed block.
+\end{lemma}
+\begin{proof}
+For $\beta\le1$, $p\ge\beta$ and
+$p-\beta\le(1+2t)^{-1/2}$ by scalar comparison.
+For $\beta\ge1$, $1\le p\le\beta$ and
+$p\ge(1-\e^{-t})\beta$. In both cases $p\ge(1+2t)^{-1/2}$.
+Hence $h_i\ge\max(1,3B_i/4)$ and $h_i\le1+B_i$.
+It follows that $\lambda,\mu$ are comparable on each block
+to $\rho_Y,\rho_L$ respectively. The coupling estimate uses
+$(1+x)(1+y)\le\rho_L$.
+
+To apply \eqref{eq:scales-mult} on a positive band use
+$\log\beta$ as the spectral variable, on an interval of
+length at most $\log 2$. Uniformly for $t\ge2$,
+\[
+ 0\le\partial_{\log\beta}\log p
+ =\beta p\int_0^t
+          \exp\left(-\int_s^t p(v,\beta)^2\,\dd v\right)\dd s
+ \le C .
+\]
+Indeed for $\beta\sqrt t\le1$ use $p\le\beta+(1+2t)^{-1/2}$
+and the bound $t$ on the integral. Otherwise, on $[t/2,t]$
+we have $p\ge\beta/2$, so the integral is at most
+$t\e^{-\beta^2 t/8}+4/\beta^2$. The logarithmic derivatives
+of the multiplier rates are therefore bounded by a constant
+times the rates themselves, since $h_i-B_i/2\ge h_i/3$.
+Differentiating the propagators and absorbing the resulting
+integrated rate into half the exponential gives
+\eqref{eq:scales-propagator}. A zero band has no variation.
+\end{proof}
+
+We use
+\[
+ \psi_Y(u)=\frac{u(1+u)}{1+\log(1+u)},\qquad
+ \psi_L(u)=\frac{(1+u)^2}{1+\log(1+u)}.
+\]
+In particular $\rho_A\ge c\psi_A(x)$ by the formula for
+$\Lmean(1+x,1)$. Choose $0<\alpha<c_0/2$ and set
+$E(\tau)=\exp(\alpha m^2(t-2))$.
+Since $\rho_A\ge m^2\e^{2\tau}$, multiplying the propagator by
+$E(\tau)/E(s)$ preserves \eqref{eq:scales-propagator} with
+$c_0$ halved.
+
+\begin{lemma}[Forcing from a faster scale]\label{lem:scales-integral}
+Let $u(s)=b\e^s\ge x(s)$ for any constant $b\ge0$. For fixed
+$c>0$, write $K(\tau,s)=\exp(-c\int_s^\tau \rho_A)$.
+Uniformly in both scales and the terminal time,
+\begin{align}
+ &\frac{W(x(\tau))}{W(x(\tau_0))}K(\tau,\tau_0)
+ +\int_{\tau_0}^\tau K(\tau,s)
+       \frac{W(x(\tau))}{W(x(s))}\rho_A(s)\,\dd s\le C_c ,
+ \label{eq:scales-integral}\\
+ &W(x(\tau))\int_{\tau_0}^\tau K(\tau,s)
+                       \frac{\psi_A(u(s))}{W(u(s))}\,\dd s
+                 \le C_c .\label{eq:scales-faster}
+\end{align}
+\end{lemma}
+\begin{proof}
+The ratio of weights absorbs at most half the exponential,
+up to a constant: $(\log W(x))'\le4$, whereas $\rho_A$ tends
+uniformly to infinity with $x$. Before $x$ reaches a fixed
+large constant the weights are bounded. This proves
+\eqref{eq:scales-integral} by integrating the derivative in $s$
+of the remaining exponential. When $x(s)\ge1$ both
+$\psi_A/W$ decrease, so \eqref{eq:scales-integral} applies
+also to \eqref{eq:scales-faster}. For $x(s)<1$ the $L$ equation
+has $\rho_L\ge1$ and bounded forcing. For $Y$, after absorbing
+the weight ratio, it suffices to integrate $\psi_Y(u)/W(u)$.
+This vanishes identically if $b=0$; otherwise its integral is at
+most $\int_0^\infty \psi_Y(u)\,\dd u/(uW(u))<\infty$.
+This last estimate prevents a slow block from accumulating
+a contribution proportional to the logarithm of a spectral gap.
+\end{proof}
+
+\paragraph{Nonlinear interactions between bands.}
+On a finite time interval $[\tau_0,\tau_1]$ let
+\[
+ A^\#_{jk}=\sup_{\tau_0\le\tau\le\tau_1}
+         E(\tau)W(x(\tau)) [A(\tau)]_{jk},
+ \qquad
+ U=Y^\#+(Y^\#)^\top+L^\#+(L^\#)^\top .
+\]
+We take the supremum before taking the norm of the matrix
+of block sizes. This order lets us sum contributions arriving
+at different times.
+
+\begin{lemma}[One interaction path]\label{lem:scales-path}
+Expand $F,N$ of \eqref{eq:scales-triangular} by
+\eqref{eq:scales-simplex}. A degree $n\ge2$ term between
+bands $j_0,j_n$ passes through bands $j_1,\ldots,j_{n-1}$.
+Put $u=\max_{0\le i\le n}x_{j_i}$. For this fixed path,
+the sum of the norms of its contributions to the equation
+for $A=Y$ or $L$ is bounded by
+\begin{equation}\label{eq:scales-path}
+ \frac{C^n}{E(\tau)}\frac{\psi_A(u)}{W(u)}
+                     \prod_{i=1}^n U_{j_{i-1}j_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each of the $n$ factors $Y,Y^*,L$ contributes its entry of
+$U$ divided by $E$ and by the weight of the larger of its
+two endpoint scales. At least one edge therefore gives
+$W(u)^{-1}$. Diagonal factors $h^s$ cost at most $(1+u)^s$
+and $B$ costs at most $u$. The total exponent of $h$ is
+one in \eqref{eq:scales-Y} and either one with $B$ or two
+without $B$ in \eqref{eq:scales-L}. Simplex volumes and
+the number of terms are bounded by $C^n$. This proves the
+claim except for the divisor $1+\log(1+u)$.
+
+Write $a=1+u$, which we may assume exceeds $4$. Call a vertex
+large when $1+x_{j_i}>\sqrt a$, counting occurrences along the
+path. If two vertices are large, two distinct edges can be
+chosen incident to them because $n\ge2$. One can be chosen
+at a maximum. The second gives an additional factor $a^{-2}$.
+Suppose instead there is a unique large vertex.
+
+In \eqref{eq:scales-Y} the two exponentials in $\Lambda$
+are separated by at least one perturbation factor. Thus at
+least one exponential uses only small vertices. Its cost
+improves by $a^{-s/2}$ or $a^{-(1-s)/2}$. Integrating over
+depth gives the required divisor.
+In \eqref{eq:scales-L}, if $B$ occurs at a small vertex its
+bound improves from $a$ to $\sqrt a$. If $B$ is at the
+unique large vertex and $Y^*$ separates it from the exponential,
+the entire exponential uses small vertices. In all remaining
+terms the exponential itself contains perturbation factors,
+and hence has a small vertex. In \eqref{eq:scales-simplex}
+use the exponent $s_i$ there as a free coordinate, eliminating
+another coordinate. Integrating $a^{-s_i/2}$ gives the same
+logarithmic saving. The transposed terms obey identical bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scales}]
+At $\tau_0$ the two weighted block matrices have norms at most
+$C M^{12}\epsilon$, by Lemma~\ref{lem:scales-entry} and
+$W(x(\tau_0))\le CM^4$. Apply variation of constants to
+\eqref{eq:scales-triangular} block by block. After including
+the exponential weight, \eqref{eq:scales-integral} controls
+the initial values and the linear coupling. For each nonlinear
+path use \eqref{eq:scales-path} and \eqref{eq:scales-faster}
+before summing: its largest scale is always a constant times
+$\e^\tau$. Summing the products in \eqref{eq:scales-path}
+over intermediate bands gives precisely $(U^n)_{jk}$.
+Thus, with norms on the space of bands,
+\begin{align*}
+ \|Y^\#\|&\le C M^{12}\epsilon+\sum_{n\ge2}C^n\|U\|^n,\\
+ \|L^\#\|&\le C M^{12}\epsilon+C\|Y^\#\|
+                                      +\sum_{n\ge2}C^n\|U\|^n .
+\end{align*}
+Here all entrywise bounds use nonnegative matrices, for which
+the operator norm respects entrywise order. Since the coupling
+is triangular, continuity in $\tau_1$ gives
+$\|U\|\le C M^{12}\epsilon$ on every finite interval for
+$c$ sufficiently small in \eqref{eq:scales-test}.
+
+Finally $\e^\tau X=(I+Y)\e^{G+L}$. In its difference from $h$
+each path has degree at least one, so even one weight $W(u)$
+absorbs the factor $1+u$ from the exponential. Summation gives
+\[
+ \|X-P_*\|\le C M^{12}\epsilon\,\e^{-\tau}E(\tau)^{-1}.
+\]
+We may make the prefactor at most $1/4$. The scalar bounds
+for $p$ now give \eqref{eq:scales-min}. For $\beta\le1$,
+start at $t/2$ with $p-\beta\le(1+t)^{-1/2}$ and use
+$p\ge\beta$ thereafter. For $\beta\ge1$, $p\ge\beta/2$ on
+$[t/2,t]$, so $\beta-p\le\beta\e^{-\beta^2t/8}$.
+These bounds give \eqref{eq:scales-rate} after decreasing $c$.
+The Frobenius estimate follows from \eqref{eq:flow}, since
+all the logarithmic means there are at least $m^2/4$.
+\end{proof}
+
+\paragraph{How many rotations does this cover at a given spectrum?}
+One could require a rotation of size $O(1/n)$ with $n$ bands,
+but this treats a band containing just one singular value like
+a band containing half the spectrum. Weighting each band by
+its dimension gives a better volume estimate. In particular
+we can first draw a typical spectrum, including its smallest
+singular values, and then vary only the rotation.
+
+\begin{corollary}[Conditional volume at arbitrary spectra]
+\label{cor:scales-volume}
+Let $D$ be any positive spectrum, $\pi_j=|I_j|/d$,
+$\mathcal H(\pi)=\sum_j\pi_j\log(1/\pi_j)$, and
+$q=d(d-1)/2$. For a Haar rotation $R$, the probability of
+\eqref{eq:scales-test} is at least
+\begin{equation}\label{eq:scales-volume}
+ \Pr\{\sym R\succeq0\}\,
+ (c_1M^{-18})^{q}\exp(-q\mathcal H(\pi))
+\end{equation}
+for a universal $c_1>0$. Take the occupied dyadic bands for
+the following assertion. Under any of the three target laws of
+Theorem~\ref{thm:opvolume}, with probability tending to one
+over the singular values, the conditional fraction of rotations
+certified by Theorem~\ref{thm:scales} lies between
+$\exp(-C_2d^2)$ and $\exp(-c_2d^2)$ for absolute $C_2,c_2>0$.
+On the same spectra none of the nine sectors A--I apply.
+\end{corollary}
+\begin{proof}
+In the Cayley coordinates $R=(I-A)(I+A)^{-1}$, $A^*=-A$,
+the event $\sym R\succeq0$ is $\|A\|\le1$. Haar measure has
+density proportional to $\det(I+A)^{-(d-1)}$. Indeed, after
+translation to the identity the differential is
+$-2(I+A)^{-*}\,\dd A\,(I+A)^{-1}$. Congruence by a matrix
+on the skew matrices has absolute Jacobian the $(d-1)$st power
+of its absolute determinant, as seen in singular frames.
+The excluded rotations with eigenvalue $-1$ have measure zero.
+
+Let $J$ have diagonal block $\sqrt{\pi_j}I$ on $I_j$.
+Compress the ball $\|A\|\le1$ by $A\mapsto A'=sJAJ$ with
+$s=c_1M^{-18}$. Then $[A']_{jk}\le s\sqrt{\pi_j\pi_k}$,
+so $\|A'\|_{\mathcal B}\le s$. The Neumann series bounds
+the distance of the new rotation from $I$ in the band norm by
+$2s/(1-s)$, small enough for \eqref{eq:scales-test}.
+The density does not decrease: each singular value of $A'$
+is at most the corresponding one of $A$, and
+$\det(I+A)^2=\det(I+A^*A)$. The Jacobian of the compression
+is $s^q\det(J)^{d-1}=s^q\exp(-q\mathcal H(\pi))$.
+This proves \eqref{eq:scales-volume}.
+
+We check that the entropy is bounded with high probability.
+For independent $N(0,1/d)$ entries, orthogonalizing the columns
+gives $|\det T|^2\stackrel{\rm law}{=}d^{-d}\prod_{i=1}^d Z_i$
+with independent $Z_i\sim\chi_i^2$ (each successive orthogonal
+complement gives a fresh squared Gaussian norm). The gamma
+integral gives $\mathbb E Z_i^{-1/4}\le C i^{-1/4}$, hence
+$\mathbb E|\det T|^{-1/2}\le C^d$ by Stirling's bound.
+Markov's inequality and the operator-norm bound in
+Theorem~\ref{thm:opvolume} give, with probability tending to one,
+\[
+        M\le C,\qquad d^{-1}\sum_i\log(M/\beta_i)\le C .
+\]
+Conditioning on positive determinant and normalizing to the
+sphere or ball preserve these bounds with adjusted constants,
+since the relative radii converge to one in probability.
+For the bands $(2^{-j-1}M,2^{-j}M]$, $j\ge0$, the second
+bound gives $\sum j\pi_j\le C/\log 2$. Comparing $\pi$ to
+the geometric probabilities $2^{-j-1}$ now gives
+$\mathcal H(\pi)\le(\log2)\sum(j+1)\pi_j=O(1)$.
+
+The angular calculation in Theorem~\ref{thm:sector-volume}
+gives $\Pr\{\sym R\succeq0\}=\exp(-(\tfrac14\log2+o(1))d^2)$.
+This proves the conditional lower bound. Conversely, taking
+$c\le1$, \eqref{eq:scales-test} implies $\|R-I\|\le1$ and
+therefore $\sym R\succeq I/2$. This gives the conditional
+upper bound $\exp(-(\tfrac14\log4+o(1))d^2)$ uniformly in
+the spectrum. Finally $\beta_1\to0$ in probability by
+Proposition~\ref{prop:gap-volume}, whereas $\beta_d$ is at
+least the root mean square singular value, tending to one.
+Thus $\beta_d/\beta_1>6$ with probability tending to one.
+\end{proof}
+
+This improves the coverage \emph{conditional on typical spectra}.
+Since $(\log4)/4>I_{\mathrm F}$, adding this test to A--I leaves
+their unconditional exponent exactly $I_{\mathrm F}$. Proving
+that almost every rotation succeeds at almost every spectrum
+still requires an argument beyond small rotations.

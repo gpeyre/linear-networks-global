@@ -1,0 +1,335 @@
+\section{An explicit three-dimensional result}\label{sec:quaternion}
+
+The preceding arguments allow arbitrarily large condition numbers near
+a spectral tie, but give no numerical size for the neighborhoods. We
+now give a scale-independent region that includes separated spectra.
+In this section write $a=\beta_1\le b=\beta_2\le c=\beta_3$ and
+$\lambda=a+b+c$. A half-turn means a rotation through angle $\pi$.
+
+\begin{theorem}[Moderately conditioned targets]\label{thm:moderate}
+In dimension three, for every fixed spectrum,
+\begin{enumerate}
+\item If $c/a\le 5/2$, Haar-almost every relative rotation succeeds.
+More precisely, no rotation other than a half-turn can fail with
+a surviving singular value at most $b$.
+\item If $c/a\le 3/2$, the failures are \emph{exactly} the half-turns.
+\end{enumerate}
+In particular almost every target of positive determinant with
+condition number at most $5/2$ is learned from zero.
+\end{theorem}
+
+The first assertion makes no assumption on either spectral gap or
+on the initial alignment. For example, it covers the entire angular
+distribution at ratios $1:1.75:2.5$. The argument uses the evolution
+of a single predictor singular direction. We do not have to guess
+in advance which target direction will survive.
+
+\paragraph{Strategy.}
+A failed trajectory has $m_\infty=2\beta_i-\lambda$. Fix a ceiling
+$\tau=b$ or $c$, and suppose for contradiction that
+\begin{equation}\label{eq:qceiling}
+ m(t)\le 2\tau-\lambda\qquad\text{for all }t\ge0
+\end{equation}
+from a rotation other than a half-turn. We lift the polar rotation
+to a unit quaternion. Its scalar component $u$ starts positive and
+must tend to zero on failure. Two transverse components, denoted by
+$v_\perp$, measure the mismatch between the rotation axis and the
+leading predictor singular direction. We prove that the cone
+$|v_\perp|\le (11/20)u$ is invariant under the ceiling. Within this
+cone the polar equation prevents $u$ from tending to zero.
+
+\subsection{Alignment of the leading directions}
+
+We use Lemma~\ref{lem:partialalign} with predictor singular values in
+decreasing order. For instance, in dimension three the
+initial test $m_1(0)>b$ adds nothing to $m(0)>2b-\lambda$:
+$2m_1(0)-m(0)$ is the pairing of $D$ with a rotation obtained from
+$R$ by reversing the two complementary directions, hence at most
+$\lambda$. Below we use $m_1(t)$ throughout the trajectory.
+
+\subsection{The polar and singular frames}
+
+Identify the imaginary quaternions with $\R^3$, with product of two
+vectors $x,y$ given by $-x^\top y+x\times y$. Write $e$ for the
+real unit quaternion. Let $q$ lift $Q=\pol X$ by $Qx=qxq^{-1}$,
+choosing its sign continuously with $u(0):=\ip e{q(0)}>0$, where
+$u(t)=\ip e{q(t)}$. Define the fixed symmetric operator
+\[
+ \mathcal D=\diag(\lambda,2D-\lambda I_3),\qquad
+ m=\ip QD=q^\top\mathcal D q .
+\]
+The identity follows by expanding the quaternion product. The
+ceiling and the smallest eigenvalue $2a-\lambda$ give
+\begin{equation}\label{eq:qsmall}
+ u^2\le p:=\frac{\tau-a}{b+c}.
+\end{equation}
+If $p=0$ the assumed start is already impossible.
+
+Write $X=QH$, $H\succ0$. Use a positively oriented orthonormal
+eigenbasis $r_i$ of $H$, ordered by $\sigma_1\ge\sigma_2\ge\sigma_3$
+in this section. Put $f_i=q r_i$ (quaternion multiplication) and
+represent the target and $e$ in the basis $(q,f_1,f_2,f_3)$:
+\[
+ [\mathcal D]=\begin{pmatrix}m&g^\top\\g&B\end{pmatrix},\qquad
+ [e]=\begin{pmatrix}u\\v\end{pmatrix},\qquad
+ C=\tfrac12(B+mI).
+\]
+Here $C$ is $\sym(Q^\top D)$ in the $r_i$ basis. Indeed the rotation
+associated with $q(\cos s+r_i\sin s)$ differs from $Q$ by a rotation
+of angle $2s$ about $r_i$ on the right. Evaluating at $s=\pi/2$
+and polarizing gives the formula for $C$. Differentiation at $s=0$
+gives $g_i=2 r_i^\top G^\vee$, where $G=\skw(Q^\top D)$ and
+$Gx=G^\vee\times x$.
+
+\begin{lemma}[Angular velocities]\label{lem:qframes}
+Set $W_i=\Lmean(\sigma_j,\sigma_k)$ for $\{i,j,k\}=\{1,2,3\}$.
+Whenever $\sigma_1>\sigma_2$, put
+\[
+ K_i=\frac{\sigma_1+\sigma_i}{\log(\sigma_1/\sigma_i)},\quad i=2,3.
+\]
+Then
+\begin{align}
+ 4\ip{f_i}{\dot q}&=W_i g_i,\qquad
+ 4\ip{f_i}{\dot f_1}=K_i B_{i1}\quad(i=2,3),\label{eq:qframes}\\
+ \dot\sigma_i&=\sigma_i^2(C_{ii}-\sigma_i),\qquad
+ 4\dot C_{11}=\sum_{i=2,3}(W_i g_i^2+K_i B_{i1}^2)\ge0 .
+ \label{eq:qprefix}
+\end{align}
+The first identity holds also for $i=1$. At equal small singular
+values one may diagonalize their first variation for the scalar
+equations, which are understood almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Put $\Omega=Q^\top\dot Q$. By Lemma~\ref{lem:align},
+$\Omega_{ij}=\Lmean(\sigma_i,\sigma_j)G_{ij}$ in the right frame.
+The lifting equation $\dot q=q\Omega^\vee/2$ proves the first
+formula. To differentiate the singular directions let $h=\log H$.
+One has
+\[
+ \dot h=\sym(HQ^\top D)-H^2.
+\]
+Indeed in $\tfrac12\partial_t\log(X^\top X)$ the divided differences
+of the logarithm cancel exactly the logarithmic means in
+\eqref{eq:flow}. In a fixed spatial basis the covariant derivative
+in the tangent frame $x\mapsto qx$ is
+$\dot h+[\Omega/2,h]$: the tangential component of $\dot q x$
+is $q(\Omega x)/2$. In the eigenbasis of $H$ its off-diagonal entries
+are $(\sigma_i+\sigma_j)C_{ij}/2$, as the commutator cancels the
+term $(\sigma_i-\sigma_j)G_{ij}/2$. Differentiating the leading
+eigenvector equation gives \eqref{eq:qframes}. The diagonal gives
+the scalar equations. Finally $2C_{11}$ is the trace of
+$\mathcal D$ on the plane spanned by $q,f_1$. Its derivative only
+involves motion into the two other directions, giving
+\eqref{eq:qprefix}.
+\end{proof}
+
+\subsection{The cone and a spectral test}
+
+Use the subscript $\perp$ for indices $2,3$, writing
+$K=\diag(K_2,K_3)$, $W=\diag(W_2,W_3)$ and
+$G_\perp=\lambda I_2-B_{\perp\perp}$. While $u>0$ define
+$z=v_\perp/u$. The direction of $z$ depends on the basis of the
+small plane, but its norm does not. Write $\Delta=\lambda-m$.
+Since $\mathcal D e=\lambda e$, the frame equations imply
+\begin{align}
+ 4\dot u/u&=W_1\Delta+z^\top(W-W_1 I)g_\perp,\label{eq:qu}\\
+ 2\partial_t |z|^2
+ &=-z^\top K G_\perp z+z^\top M_z g_\perp
+       -|z|^2 W_1\Delta,\label{eq:qz}\\
+ M_z&=K-(1+|z|^2)W+|z|^2 W_1I.\nonumber
+\end{align}
+Indeed $g^\top v=\Delta u$ and
+$B_{\perp1}v_1/u=G_\perp z-g_\perp$. In $4\dot v_\perp$ the
+two frame contributions are $-u Wg_\perp-K B_{\perp1}v_1$ up to
+a skew rotation in the small plane, which drops out of the norm.
+These identities thus require no differentiable choice of individual
+vectors at a crossing within that plane.
+
+\begin{proposition}[A checkable exclusion of low alignment]\label{prop:qtest}
+Fix $\tau\in\{b,c\}$ and $0<r<1$, and put
+\[
+ \begin{aligned}
+ \theta&=a+2b+c,\qquad \omega=c-a,\qquad p=(\tau-a)/(b+c),\\
+ \alpha&=a+b-\tau-(a+b)r^2p,\qquad
+ M=c/\alpha,\qquad \chi=\frac{2\sqrt{3M/2}}{1+3M/2}.
+ \end{aligned}
+\]
+Suppose $\alpha>0$, $M\le4$, $(1+r^2)\cdot 3/2\le2$, and
+\begin{align}
+ \omega&<r\,[2(a+b)-\theta p],\label{eq:qentry}\\
+ \omega\left(\sqrt{1-r^2p}+\frac{\sqrt{1-p}}r\right)
+ &<\theta\chi[1-(1+r^2)p].\label{eq:qbarrier}
+\end{align}
+Then \eqref{eq:qceiling} is impossible from any rotation other than
+a half-turn.
+\end{proposition}
+
+\begin{proof}
+\emph{Entry at the initially multiple singular value.}
+At $t=0$, $H=I$ and $\dot H=\sym(R^\top D)-I$.
+The largest eigenvalue of $C$ is at least $a$ by testing the
+rotation axis. The other two are at most
+$(m+2c-\lambda)/2\le\tau-a-b<0$ by interlacing for the
+compression $B$ of $\mathcal D$ to $q^\perp$. Thus the leading
+direction separates immediately and tends to the top eigenline of
+the initial $C$ (apply the spectral gap to $(H-I)/t$).
+In this limiting basis $B_{\perp1}=0$ and $G_\perp\succeq 2(a+b)I$.
+
+For use throughout the proof, in the moving quaternion frame write
+\begin{equation}\label{eq:qcenter}
+ \lambda I_4-[\mathcal D]=\theta(I_4-yy^\top)+E,\qquad
+ y=(u,v),\quad Ey=0,\quad \norm E_{\op}\le\omega .
+\end{equation}
+Indeed on $e^\perp$ the three eigenvalues on the left lie between
+$2(a+b)$ and $2(b+c)$. Thus $g_\perp=\theta u^2 z-E_{\perp0}$.
+At entry $G_\perp z=g_\perp$, so
+$[2(a+b)-\theta p]|z|\le\omega$. By \eqref{eq:qentry} we start
+strictly inside $|z|\le r$.
+
+\emph{The two angular speeds stay comparable.}
+While in this cone, $C_{11}\ge a$ by \eqref{eq:qprefix}. For $i=2,3$,
+$B_{ii}\le 2c-\lambda+2(a+b)v_i^2$ by decomposing $f_i$ along
+$e$ and $e^\perp$. Hence $-c\le C_{ii}\le-\alpha$.
+In particular $\sigma_1$ cannot meet the other singular values:
+at equality the gap has strictly positive derivative from the left,
+by the scalar equations. More explicitly, set $x_i=1/\sigma_i$
+and $x_*(t)=\sqrt{1+2t}$ for the scalar comparison. Since
+$\dot x_i=1/x_i-C_{ii}$, comparison gives
+\begin{equation}\label{eq:qradial}
+ x_1\le x_*,\qquad x_*+\tfrac23\alpha t\le x_2\le x_3\le x_*+ct,
+ \qquad x_3/x_2\le M .
+\end{equation}
+For the lower bound,
+$(x_2-x_*)'\ge\alpha-(x_2-x_*)/x_*^2$; $\tfrac23\alpha t$
+is a subsolution. The last bound follows by comparing $x_3$ with
+$Mx_2$, since $M\alpha=c$.
+
+We claim that
+\begin{equation}\label{eq:qweights}
+ 1\le K_2/K_3\le 3M/2,\qquad
+ W_1\le W_i\le \tfrac32 K_i\quad(i=2,3).
+\end{equation}
+Indeed $1/K_i=x_1 f(x_i/x_1)$ with $f(s)=s\log s/(s+1)$.
+This function is increasing and concave on $[1,\infty)$ and
+$f(1)=0$. Thus $K_2/K_3\le(x_3-x_1)/(x_2-x_1)\le3M/2$
+by \eqref{eq:qradial}. For the second bound it suffices to control
+$W_3/K_3$. With $y_2=\sigma_2/\sigma_1$ and
+$\ell=\log(\sigma_2/\sigma_3)\le\log 4<7/5$,
+\[
+ \frac{W_3}{K_3}
+ =\frac{1-y_2+\ell\Lmean(1,y_2)}{1+\sigma_3/\sigma_1}
+ \le\frac{1-y_2+\tfrac7{20}(1+\sqrt{y_2})^2}{1+y_2/4}
+ \le \frac32 .
+\]
+The first inequality uses the two-panel trapezoidal upper bound for
+the integral of $y_2^s$; the last follows by completing the square
+in $\sqrt{y_2}$. Consequently $|(M_z)_{ii}|\le K_i$ in the cone.
+Also $z^\top K z\ge\chi |Kz|\,|z|$ by \eqref{eq:qweights}:
+the minimum cosine for two positive eigenvalues $k,l$ is
+$2\sqrt{kl}/(k+l)$ by direct minimization.
+
+\emph{The vector field points inward.}
+At $|z|=r$, substitute \eqref{eq:qcenter} in \eqref{eq:qz}.
+Using $M_z\preceq K$ and discarding the favorable last term gives
+\[
+ 2\partial_t |z|^2
+ \le -\theta [1-(1+r^2)u^2]z^\top Kz
+ +\omega |Kz|\big(r\sqrt{1-r^2u^2}+\sqrt{1-u^2}\big).
+\]
+For the two error terms, project the vectors $(0,0,z)$ and
+$(1,0,0,0)$ onto $y^\perp$ before applying $E$, and use
+$|M_z z|\le |Kz|$. For $s=1,r^2$ the ratio
+$\sqrt{1-sx}/[1-(1+r^2)x]$ is increasing on $0\le x\le p$.
+Thus \eqref{eq:qsmall} and \eqref{eq:qbarrier} give a strictly
+negative derivative. Equation~\eqref{eq:qu} prevents a finite zero
+of $u$ while $|z|\le r$, since its right side is bounded on every
+finite time interval. This closes the cone argument.
+
+\emph{The scalar component cannot disappear.}
+The ceiling rules out success, so the classification gives rank one,
+$\sigma_1$ tending to a positive value, $\sigma_2,\sigma_3$ of order
+$1/t$, and $Q$ tending to a half-turn. In particular $u\to0$.
+Put $w=\sigma_1/\log t$. Then $W_i/w,K_i/w\to1$ for $i=2,3$,
+whereas $W_1=O(1/t)$. By \eqref{eq:qcenter},
+$G_\perp\succeq 2(a+b)(1-r^2p) I$ (use the lower eigenvalue
+on $y^\perp$). Thus \eqref{eq:qz} implies at late times
+\[
+ \partial_t |z|^2\le -c_1 w|z|^2+C_1 w |g_\perp|^2
+\]
+for fixed positive constants. But
+$2\dot m=\sum_i W_i g_i^2$ by \eqref{eq:qframes}, hence
+$\int^\infty w(|g_\perp|^2+|z|^2)\,\dd t<\infty$.
+The second term in \eqref{eq:qu} is therefore absolutely integrable
+and the first is nonnegative. This bounds $\log u$ from below,
+a contradiction.
+\end{proof}
+
+\subsection{Two uniform choices of the ceiling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moderate}]
+All the tests in Proposition~\ref{prop:qtest} are homogeneous.
+Normalize $a=1$ in the inequalities and take $r=11/20$.
+Then $(1+r^2)3/2<2$.
+
+\emph{The middle level, $c\le5/2$.}
+Take $\tau=b$. Then $p=(b-1)/(b+c)\le3/10$ and
+\[
+ \alpha=1-(1+b)r^2p\ge1-\tfrac72 r^2p,\qquad
+ M\le\frac{5/2}{1-\tfrac72 r^2p}<4 .
+\]
+Moreover $2(1+b)-\theta p=4+(c-1)p\ge4$, proving
+\eqref{eq:qentry}. For $c=1$ the result is immediate. Otherwise
+\[
+ \frac{\theta}{\omega}=\frac{2(1+c)}{(c-1)(1-p)}-1
+ \ge\frac{14}{3(1-p)}-1 .
+\]
+To check \eqref{eq:qbarrier} it therefore suffices to show
+$H(p)J(p)>F(p)$ on $[0,3/10]$, where
+\[
+ \begin{aligned}
+ H(p)&=\left(\frac{14}{3(1-p)}-1\right)[1-(1+r^2)p],\\
+ J(p)&=\frac{2\sqrt{(15/4)y}}{15/4+y},\qquad y=1-\tfrac72 r^2p,\\
+ F(p)&=\sqrt{1-r^2p}+\sqrt{1-p}/r .
+ \end{aligned}
+\]
+Indeed $J(p)\le\chi$. Here is an elementary check with slack.
+Both $H,J$ are concave by differentiation. With $s=10p/3$,
+their endpoint chords and the tangent to the concave $F$ at $3/10$
+give the following rational bounds (rounding outwards):
+\[
+ H\ge 3.666-0.214s,\qquad J\ge0.815-0.094s,\qquad
+ F\le 2.849-0.374s .
+\]
+The bounds follow by substitution at the two endpoints, squaring
+positive quantities for square roots. The product of the two lower
+bounds minus the upper bound decreases on $[0,1]$ and is greater
+than $0.013$ at one. This proves \eqref{eq:qbarrier}.
+
+\emph{The highest level, $c\le3/2$.}
+Take $\tau=c$. Now $p\le1/5$ and
+$\alpha=1+b-c-r^2(c-1)(1+b)/(b+c)$ is increasing in $b$.
+At $b=1$ it is decreasing in $c$, so
+$\alpha\ge1/2-2r^2/5>3/8$. Thus $M\le4$ and
+$\chi\ge2\sqrt6/7$. Since $4\le\theta\le 11/2$ and $\omega\le1/2$,
+\eqref{eq:qentry} follows from $r(4-11/10)>1/2$.
+For \eqref{eq:qbarrier} use
+\[
+ \theta\chi[1-(1+r^2)p]\ge
+ 4\,\frac{2\sqrt6}{7}\left(1-\frac{1+r^2}{5}\right)
+ >\tfrac12(1+1/r).
+\]
+Proposition~\ref{prop:qtest} now excludes all failures except
+half-turns in the second case. Conversely every half-turn fails
+by symmetry and inertia.
+
+\emph{From exclusion of the middle level to almost-sure convergence.}
+In the first case remove all half-turns. The complement is connected
+by shrinking the rotation angle to zero. If $b=c$ there are no
+remaining failures. Otherwise the only remaining possible limit
+retains $c$ alone. The failed rotations form a relatively closed set
+by the finite-time test, locally an analytic zero set by
+Lemma~\ref{lem:local}. The identity succeeds. As in the proof of
+Theorem~\ref{thm:cap}, connectedness excludes interior and gives
+Haar-nullity. The assertion in target space follows by averaging.
+\end{proof}

@@ -1,0 +1,370 @@
+\section{An order on the possible changes of limit}\label{sec:order}
+
+The alignment compares sums of singular values. In studying a boundary
+between basins one can compare the singular values \emph{individually}.
+We write $\sigma_i^\downarrow$ in decreasing order, including zeros,
+and denote the limiting predictor in target coordinates by $X_\infty$.
+
+\begin{theorem}[Ordered limits]\label{thm:ordered}
+Suppose $(D_n,R_n)\to(D,R)$, with positive diagonal spectra and
+initial rotations in $\SO(d)$. Then for every $i$,
+\begin{equation}\label{eq:ordered}
+ \liminf_n\sigma_i^\downarrow(X_\infty(D_n,R_n))
+       \ \ge\ \sigma_i^\downarrow(X_\infty(D,R)).
+\end{equation}
+Equivalently, on passing to a subsequence with a fixed set of
+discarded indices, the number discarded cannot exceed the number
+discarded at the reference point. In decreasing order, each discarded
+value in the subsequential limit is at most the corresponding
+discarded value at the reference point.
+\end{theorem}
+
+For example, near a failure losing indices $\{2,3\}$ at a simple
+spectrum, every failure loses $\{2,3\}$, $\{1,3\}$ or $\{1,2\}$.
+Even if $\beta_1+\beta_4<\beta_2+\beta_3$, the pair $\{1,4\}$ is
+impossible. In all dimensions the set losing at least $q$ directions
+is closed, as is the set losing at least $k$ values at or above a
+given positive threshold. These assertions concern changes of the
+\emph{limit} under perturbation. Individual predictor singular values
+need not increase in training time.
+
+The proof uses the bounded variation supplied by the partial
+alignments of Lemma~\ref{lem:partialalign}. A late part of a trajectory
+can contain both transitions on the original time scale and intervals
+of very slow motion near rank-deficient equilibria. We first give a
+comparison for each regime, then show how they fit together without
+assuming a finite number of transitions. Throughout this section singular
+values are in decreasing order, and $\mathcal L_D(X)=\norm{X-D}_F^2/2$.
+
+\subsection{Transitions on the original time scale}
+
+The equation \eqref{eq:flow} extends continuously to singular matrices.
+Indeed, for $0<s<1$ both matrix powers are continuous, and on bounded
+sets the integrands are uniformly bounded. Every bounded solution on
+the whole real line has constant rank and fixed left and right image
+spaces. To see the rank assertion, each positive ordered singular
+value satisfies $|\dot\sigma_i|\le K\sigma_i^2$ almost everywhere
+on its positivity intervals, by the singular value equation, including
+one-sided splitting at ties. It cannot reach zero at a finite endpoint.
+The vector field has both its column and row spaces inside those
+of the predictor, so the two image projectors have zero derivative.
+In fixed orthonormal bases of these spaces the equation reduces to
+the invertible case with a constant compressed target $M$, possibly
+singular.
+
+\begin{lemma}[Bounded complete solutions]\label{lem:ancient}
+Let $Z(v)$ be a bounded, invertible solution of
+$\dot Z=\K_Z(M-Z)$ on $-\infty<v<\infty$. Then $M$ is invertible,
+$\pol Z$ is constant and $Z(v)\to M$ as $v\to+\infty$.
+Every accumulation point at $-\infty$ has ordered singular values
+bounded above by those of $M$.
+\end{lemma}
+\begin{proof}
+First, each partial alignment $m_i$ for $M$ has a limit at
+$-\infty$, by the proof of Lemma~\ref{lem:partialalign}, which
+does not require a positive target. At regular times, in ordered
+singular frames put $B=U_Z^\top M V_Z$. Then
+$B_{ii}=m_i-m_{i-1}$, with $m_0=0$ here. None of their backward
+limits can be negative, since
+\[
+             (1/\sigma_i)'=\sigma_i-B_{ii}
+\]
+would then be bounded below by a positive constant on a negative
+half-line. Moreover, for a numerical $c>0$,
+\begin{equation}\label{eq:order-off}
+ \sum_i m_i'\ \ge\
+ c\,\sigma_{\min}(Z)\sum_{i\ne j}|B_{ij}|^2
+ \quad\text{almost everywhere}.
+\end{equation}
+Indeed a cut separating $i,j$ controls both squares in the pair
+formula of Lemma~\ref{lem:partialalign}, since
+$\Lmean(x^2,y^2)/(x+y)=\Lmean(x,y)/2\ge\min(x,y)/2$.
+In a persistent tie the symmetric off-diagonal entry is zero.
+The derivatives are integrable, whereas
+$\sigma_{\min}(Z)\ge c_Z/(1+|v|)$ by the inverse equation.
+Thus along a sequence tending to $-\infty$ the off-diagonal entries
+vanish. A limit of $B$ there is diagonal nonnegative, so the backward
+limit of the full alignment is $\norm M_*$. This is already its
+maximum. Hence $\pol Z=Q$ is constant by the polar equation, and
+$G=Q^\top M$ is symmetric positive semidefinite by equality in the
+trace bound.
+
+Write $Z=QH$, $H\succ0$. If $G e=0$ for a unit vector $e$, the
+logarithmic identity of Lemma~\ref{lem:qframes} gives
+\[
+                 (e^\top\log H\,e)'=-|He|^2 .
+\]
+For $v\le0$, Jensen's inequality gives
+$|He|\ge e^\top H e\ge\exp(e^\top\log H(0)e)>0$.
+Integrating backwards contradicts the upper bound on $H$. Thus
+$G\succ0$. The smallest eigenvalue of $H$ is bounded below for
+$v\ge0$ by $\min(\lambda_{\min}(H(0)),\lambda_{\min}(G))$
+by scalar comparison. Uniform coercivity of $\K_Z$ now implies
+convergence to $M$.
+
+Finally every backward accumulation point is stationary: any nonzero
+dissipation there would persist on intervals of a fixed positive
+length by bounded velocity and continuity, contradicting finite
+total loss drop. At a stationary point the predictor equals the
+compression of the target to its two image spaces, extended by zero,
+since the metric on the nonzero block is invertible. Orthogonal
+compression cannot increase any ordered singular value.
+\end{proof}
+
+\subsection{Comparison while two groups of singular values are separated}
+
+The next estimate measures the change of the target seen between
+the two leading spaces, rather than that of the predictor itself.
+It allows an interval of arbitrary duration. For a matrix $B$ of
+size $k$ set $F_f(B)=\sum_{i=1}^k f(\sigma_i(B))$, with $f$ smooth,
+nondecreasing and zero near the origin.
+
+\begin{lemma}[Across a gap]\label{lem:gap-compression}
+Consider an interval of a bounded invertible trajectory on which
+$\sigma_k\ge a>0$ and $\sigma_{k+1}\le\delta<a/2$
+(set $\sigma_{d+1}=0$). Let
+$B=U_k^\top D V_k$ be the target in paired leading singular frames.
+For the two endpoints $v_0<v_1$,
+\begin{equation}\label{eq:order-compression}
+ F_f(B(v_1))-F_f(B(v_0))
+ \ge -\varepsilon_{a,f}(\delta)
+       \big(\mathcal L_D(X(v_0))-\mathcal L_D(X(v_1))\big),
+ \qquad \varepsilon_{a,f}(\delta)\longrightarrow0 .
+\end{equation}
+Constants are uniform for bounded $D,X$. For $k=d$ the left side
+is zero.
+\end{lemma}
+\begin{proof}
+Write $S=\diag(\sigma_i:i\le k)$, $E=U_X^\top D V_X$ and
+$l_{ij}=\Lmean(\sigma_i^2,\sigma_j^2)$ for $i\le k<j$.
+For $k<d$ set $L_*=\max_{i\le k<j} l_{ij}=o(1)$ as
+$\delta\downarrow0$, uniformly on the interval.
+Let $J_*=\sum_{i\le k<j} l_{ij}(E_{ij}^2+E_{ji}^2)$.
+The loss dissipation dominates
+$a^2|B-S|^2+J_*$. For an active index $i$ and a complementary $j$,
+the angular velocities of the left and right frames are respectively
+\[
+ \omega_{ji}=\frac{l_{ij}(\sigma_i E_{ji}+\sigma_j E_{ij})}
+                       {\sigma_i^2-\sigma_j^2},\qquad
+ \xi_{ji}=\frac{l_{ij}(\sigma_i E_{ij}+\sigma_j E_{ji})}
+                       {\sigma_i^2-\sigma_j^2}.
+\]
+These follow by differentiating the two cross entries of the SVD.
+Rotations inside either group do not affect $F_f$. The external
+part of $\dot B$ is $\omega^\top E_{ca}+E_{ac}\xi$, where $a,c$
+as subscripts denote the groups. Its norm is at most
+$K_a\sqrt{L_*J_*}$, and its diagonal entries are nonnegative:
+the contribution to entry $i$ is
+\[
+ \sum_{j>k}\frac{l_{ij}}{\sigma_i^2-\sigma_j^2}
+   \left[\sigma_i(E_{ji}^2+E_{ij}^2)+2\sigma_j E_{ji}E_{ij}\right].
+\]
+Pairing this matrix with $\nabla F_f(S)=\diag(f'(\sigma_i))$
+therefore gives a nonnegative result. Replacing the gradient by
+$\nabla F_f(B)$ costs at most
+$K_{a,f}|B-S|\sqrt{L_*J_*}$, bounded by $K_{a,f}\sqrt{L_*}$
+times the dissipation. The gradient is Lipschitz on bounded sets,
+for instance by applying smooth even spectral calculus to the
+symmetric dilation of $B$. Integrate. The calculation is independent
+of the frames at internal ties, since the two leading projectors
+are smooth across them.
+\end{proof}
+
+\subsection{Combining the two comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered}]
+Pass to a subsequence on which the limiting singular lists converge.
+By finite-time dependence and convergence of the reference trajectory
+we can choose $a_n\to\infty$ increasing sufficiently slowly that
+the $n$th trajectory at $a_n$ tends to the reference limit. Choose
+$b_n>a_n+n$ so late that its value there is within $1/n$ of its own
+limit. Both endpoint sequences converge to stationary points after
+extraction. The shifted trajectories about either endpoint converge
+on each fixed bounded time interval to the constant solution there:
+bounded velocity gives compactness, and at a stationary point the
+fixed-rank reduction above gives uniqueness also backwards.
+
+\paragraph{A common parameter of bounded length.}
+All predictor singular values are uniformly bounded by scalar
+comparison. Their total variations in time are bounded uniformly as
+well. Indeed $c_i=m_i-m_{i-1}$ has uniformly bounded variation,
+and $\dot\sigma_i=\sigma_i^2(c_i-\sigma_i)$ almost everywhere.
+On intervals of smoothness,
+\[
+        (|\sigma_i-c_i|)'\le-|\dot\sigma_i|+|\dot c_i|.
+\]
+At jumps include $|\Delta c_i|$ in the variation budget. Equivalently
+use the bounded-variation chain rule for the absolute value. Thus
+$\int|\dot\sigma_i|$ is bounded by the initial discrepancy plus
+the variation of $c_i$. This estimate is the reason for using
+\emph{all} partial alignments.
+
+On $[a_n,b_n]$ reparametrize by
+\[
+ s_n(v)=\frac{1}{M_n}\left[
+ \mathcal L_{D_n}(X_n(a_n))-\mathcal L_{D_n}(X_n(v))
+ +\sum_i\int_{a_n}^v|\dot\sigma_i|\,\dd t+
+ \frac{v-a_n}{b_n-a_n}\right],
+\]
+where $M_n$ makes $s_n(b_n)=1$. Thus $1\le M_n\le K$ and the
+parameter is strictly increasing. Extract so that $M_n\to M$ and
+the ordered singular lists and loss as functions of $s\in[0,1]$
+converge uniformly to Lipschitz functions $x_i(s)$ and $e(s)$.
+The matrices themselves need not be equicontinuous in this parameter.
+Write $v_n(s)=s_n^{-1}(s)$.
+
+\paragraph{Intervals of nonstationary motion.}
+Extract again so $X_n(v_n(s))$ converges at every rational $s$.
+Whenever the limiting matrix at such a point is nonstationary,
+the original-time translates about $v_n(s)$ converge on compact
+intervals to a complete nonconstant orbit $Z$. Indeed the distances
+in time to both endpoints diverge by the constant endpoint limits,
+and compactness and fixed-rank uniqueness identify every subsequential
+limit. Its parameter
+\[
+ s_Z(t)=s+\frac{1}{M}\left[
+ \mathcal L_D(Z(0))-\mathcal L_D(Z(t))+
+             \sum_i\int_0^t|\dot\sigma_i(Z)|\,\dd v\right]
+\]
+is the limit of $s_n(v_n(s)+t)$, uniformly on compact time intervals.
+To justify the variation term, the translated matrices converge in
+$C^1$ by continuity of the field. At a positive singular cluster
+persisting on an interval, the symmetric compression of the velocity
+in paired singular frames is scalar, so the derivatives of all
+nearby ordered branches converge to that scalar almost everywhere.
+This follows by taking convergent frames at a fixed time: each
+paired Rayleigh quotient has the same limit. Other positive crossings
+are isolated locally by analyticity on the fixed-rank block.
+Derivatives at vanishing values tend to zero by the bound
+$|\dot\sigma_i|\le K\sigma_i^2$. Dominated convergence proves the
+claim, with signed integrals for $t<0$.
+
+The parameter $s_Z$ is strictly increasing by positive dissipation
+at every finite time on a nonconstant orbit. Its image is an open
+interval $(l,r)$ and, for every $s'$ in that interval,
+$v_n(s')-v_n(s)\to s_Z^{-1}(s')$ by monotonicity. Thus the
+matrices converge to that orbit on the whole interval. Two such
+intervals are identical or disjoint, since a common point gives
+the same translated orbit and the same parameter up to time shift.
+By Lemma~\ref{lem:ancient} on the nonzero block and continuity of
+the lists at the endpoints,
+\begin{equation}\label{eq:order-jump}
+                     x_i(l)\le x_i(r)\qquad\text{for all }i.
+\end{equation}
+Here zero singular values outside the block are simply appended.
+
+Let $S$ be the complement of the union of these open intervals.
+At each $s\in S$ every accumulation matrix is stationary. Otherwise
+a further subsequence would give a nonconstant orbit as above with
+an open parameter interval containing $s$. That interval contains a
+rational point where the full extracted sequence already has a
+nonstationary limit. Uniqueness there identifies the whole interval,
+a contradiction. In particular $0,1\in S$.
+
+\paragraph{Motion on the stationary set.}
+Take a density point $s\in S\cap(0,1)$ at which all the Lipschitz
+functions $x_i$ are differentiable. If $x_i(s)=0$ its derivative
+is zero. Otherwise let $k=\#\{i:x_i(s)>0\}$ and fix
+$a=x_k(s)/2$. For $s'>s$ in $S$ sufficiently close, the leading
+$k$ singular values on $[s,s']$ exceed $a$ for all large $n$.
+The remaining ones are at most $K(s'-s)$ there by the uniform
+Lipschitz bound and convergence at $s$, taking $n$ large for this
+fixed $s'$. At both endpoints the compressed target has limiting
+singular list $x_1,\ldots,x_k$: every accumulation matrix is
+stationary, and the leading spaces are separated. Therefore
+Lemma~\ref{lem:gap-compression}, first letting $n\to\infty$, gives
+\[
+ \sum_{j\le k}\big[f(x_j(s'))-f(x_j(s))\big]
+  \ge -\varepsilon_{a,f}(K(s'-s))\,[e(s)-e(s')].
+\]
+Divide by $s'-s$ and let $s'\downarrow s$ in $S$.
+Since $e$ is Lipschitz, the derivative of the sum is nonnegative.
+Choose $f'$ nonnegative, one at the chosen positive value $x_i(s)$
+and zero at all other distinct values there, with support away from
+zero. Tied ordered branches have equal derivatives at a common
+differentiability point, since their difference has a minimum.
+Thus $x_i'(s)\ge0$ almost everywhere on $S$.
+
+Finally integrate $x_i'$ on $[0,1]$. Its integral over $S$ is
+nonnegative; the integral over each complementary interval is
+nonnegative by \eqref{eq:order-jump}. This proves \eqref{eq:ordered}.
+For the equivalent discarded-list formulation, count the retained
+entries above any threshold outside the spectrum and subtract from
+the total count above it. This also handles ties.
+\end{proof}
+
+\paragraph{How many transitions are possible?}
+The proof gives a posteriori a bound of $d$ on the number of
+nonconstant original-time orbits in this decomposition. Indeed
+integrating between any two points of $S$ gives the same ordered
+comparison. Across each complementary interval the rank strictly
+increases: a backward accumulation point of full rank in the
+compressed problem would equal $M$ by stationarity, forcing zero
+loss along the entire compressed orbit. Each such interval therefore
+uses at least one of the $d$ possible rank increases. This bound
+does not count the changes of subspace at fixed rank.
+
+\subsection{The order is sharp at every signed rotation}
+
+For a fixed simple spectrum, write $C'\preceq C$ if $C'$ can be
+obtained by deleting indices from $C$ and decreasing the remaining
+indices, without repetitions. Write $\mathcal B_C$ for the rotations
+losing exactly $C$, with $\mathcal B_\varnothing$ the successful
+starts. Let $J_C$ have signs $-1$ on $C$ and $+1$ elsewhere.
+
+\begin{corollary}[Exact incidences at signed rotations]\label{cor:order-sharp}
+For even sets $C,C'$,
+\[
+        J_C\in\overline{\mathcal B_{C'}}
+             \quad\Longleftrightarrow\quad C'\preceq C .
+\]
+If $\varnothing\ne C'\ne\{1,\ldots,d\}$ and $C'\preceq C$,
+every neighborhood of $J_C$ contains a point where $\mathcal B_{C'}$
+is a smooth analytic submanifold of the predicted codimension
+\eqref{eq:count} for the retained set $(C')^{\rm c}$.
+\end{corollary}
+\begin{proof}
+Necessity holds at every point of $\mathcal B_C$ by
+Theorem~\ref{thm:ordered}. For sufficiency, keep $C\cap C'$
+fixed and match each new negative index $i\in C'\setminus C$
+to a distinct $j\in C\setminus C'$ with $j>i$. Such a matching
+exists by the upper-tail counts defining $\preceq$: remove the
+common entries from both lists and match in decreasing order.
+The unused negative indices in $C\setminus C'$ occur in an even
+number; pair them arbitrarily.
+
+Construct a block diagonal analytic path $R(s)$ from $J_C$ to
+$J_{C'}$ for $0\le s\le1$. In each matched $(i,j)$ plane conjugate
+$\diag(1,-1)$ by rotation through $\pi s/2$. For $s>0$ this
+reflection loses exactly $i$. Indeed the predictor stays symmetric
+of inertia $(1,1)$, and its polar pairing starts at
+$(\beta_i-\beta_j)\cos(\pi s)>\beta_i-\beta_j$.
+It cannot retain only $i$, and it cannot lose both or learn both.
+For clarity, the classification applies to the full orientation-preserving
+system: block diagonality gives a diagonal limiting predictor, and
+the negative sign on every discarded direction follows from
+\eqref{eq:profile}. Equivalently, on this plane the determinant
+remains negative and the larger singular value cannot vanish:
+the positive eigenvalue $x$ obeys $\dot x\ge x^2(\beta_i-x)$.
+The polar alignment calculation itself works for either determinant
+sign. On each unused pair use the rotation of angle $\pi(1-s)$,
+which learns both directions for every $s>0$ by
+Theorem~\ref{thm:plane}. All other coordinates are unchanged.
+Thus $R(s)\in\mathcal B_{C'}$ for the whole interval $0<s\le1$.
+
+For the last assertion the defining map has full rank at $s=1$
+by Lemma~\ref{lem:signs}. Along this interval full rank is independent
+of which local graph is used: by Theorem~\ref{thm:response} the
+kernel consists precisely of the decaying predictor variations.
+In each local chart the rank-deficient parameters are the common
+zeros of analytic minors in $s$. If they contained an interval,
+the identity principle in overlapping charts would propagate rank
+deficiency to $s=1$. They are therefore locally discrete in $(0,1]$.
+Taking regular parameters tending to zero and applying the implicit
+function theorem proves the claim.
+\end{proof}
+
+In particular, several failure patterns really can occur arbitrarily
+close to one another. The order excludes incomparable changes, but
+the regular pieces constructed here need not exhaust the basin of
+a given pattern. Section~\ref{sec:switch} treats a union of such basins.

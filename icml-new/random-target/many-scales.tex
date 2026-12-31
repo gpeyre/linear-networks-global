@@ -1,0 +1,665 @@
+\subsection{Successive learning uniformly in dimension}
+\label{sec:many-scales}
+
+When the singular directions are learned one after another, an
+error in the first rotation could in principle be amplified at
+every subsequent step. We avoid propagating a predicted rotation.
+At each step we return to the original initial data and set the
+remaining singular values to zero. Conditional on the columns of
+$R$ already revealed, the auxiliary rotation on the remaining
+space is exactly Haar. We only have to estimate the effect of
+restoring the omitted entries up to the start of the current step.
+
+Continue to write $b_1\ge\cdots\ge b_d>0$ in decreasing order.
+The first conclusion strengthens Corollary~\ref{cor:successive-scales}
+by allowing the dimension to depend arbitrarily on the gap ratio.
+
+\begin{theorem}[Uniformity in the number of directions]\label{thm:many-scales}
+For every $0<M<\infty$,
+\begin{equation}\label{eq:many-limit}
+ \lim_{q\downarrow0}\ 
+ \sup_{\substack{d\ge 3,\ b_1\le M\\ b_{i+1}\le q b_i,\ 1\le i\le d-2}}
+ \Pr_{R\sim{\rm Haar}(\SO(d))}\{\text{failure at }(D,R)\}=0 .
+\end{equation}
+There is no restriction on $b_d/b_{d-1}$. In fact, for any
+prescribed failure probability, one can choose $q$ and constants
+in the rate \eqref{eq:successive-scales-rate} independently of $d$.
+\end{theorem}
+
+For example, for $b_i=q^{i-1}$ the success probability tends to
+one as $q\downarrow0$ uniformly over all truncations of this
+infinite sequence. This does not assert probability one at fixed
+$q$. A stronger version below allows the upper ratios to
+remain fixed as $d$ grows. Only the last few gaps need to be
+chosen according to the desired confidence.
+
+\paragraph{Groups and the last few directions.}
+Partition the first $d-m$ axes into successive nonempty groups
+$F_1,\ldots,F_J$, leaving $m\ge2$ axes. At the start of step $j$
+let $n_j$ be the number of remaining axes, including $F_j$,
+and set $r_j=|F_j|$, $\lambda_j=\max_{i\in F_j} b_i$.
+Put $\lambda_{J+1}=b_{d-m+1}$. We allow $J=0$ if $d=m$.
+
+\begin{theorem}[Uniform separation in the leading groups]\label{thm:many-groups}
+Fix $0<M<\infty$ and $0<a\le1$. There are positive constants
+$c_0,q_0,c,C$ depending only on $M,a$. Suppose $b_1\le M$ and
+\begin{equation}\label{eq:many-bulk}
+  r_j\le c_0 n_j,\qquad
+  \min_{i\in F_j} b_i\ge a\lambda_j,\qquad
+  \lambda_{j+1}\le q_0\lambda_j\quad(1\le j\le J).
+\end{equation}
+For every $m\ge2$ and $\varepsilon>0$ there is
+$q_*=q_*(M,a,m,\varepsilon)>0$ such that if
+\begin{equation}\label{eq:many-end}
+ \frac{\lambda_{J+1}}{\lambda_J}\le q_* \quad(J>0),\qquad
+ \frac{b_{i+1}}{b_i}\le q_*
+                 \quad(d-m+1\le i\le d-2),
+\end{equation}
+then the Haar probability of failure is at most
+$C\e^{-cm}+\varepsilon$. Outside an event of this size,
+\eqref{eq:successive-scales-rate} holds with constants depending
+only on $M,a,m,\varepsilon$, with $b_d$ as the rate scale.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many-scales} given Theorem~\ref{thm:many-groups}]
+Take $a=1$. First choose $m$ large enough that $c_0m\ge1$
+and $C\e^{-cm}\le\varepsilon$. For $d>m$ take singleton groups
+up to the last $m$ axes. The smaller of $q_0$ and $q_*$
+then gives failure probability at most $2\varepsilon$.
+For $3\le d\le m$ take the minimum of the finitely many
+thresholds from Theorem~\ref{thm:successive-scales}, with
+$k=d-2$ and $\eta$ chosen so that $\Pr\{\gamma(R)<\eta\}$
+is at most $\varepsilon$ in these dimensions.
+The rate constants can be combined in the same way.
+\end{proof}
+
+\begin{corollary}[Only the last gaps need to diverge]\label{cor:many-bottom}
+Let $b_1\le M$ and $b_{i+1}/b_i\le q_0$ for $i\le d-2$, using
+$a=1$. If for every fixed $k\ge2$,
+$b_{d-k+1}/b_{d-k}\to0$ as $d\to\infty$, then the conditional
+success probability tends to one.
+\end{corollary}
+\begin{proof}
+Choose $m$ as in the preceding proof. Only the ratios with
+$2\le k\le m$ occur in \eqref{eq:many-end}. They eventually
+satisfy the fixed threshold $q_*$. Now let $\varepsilon\downarrow0$.
+\end{proof}
+
+The second way to finish is to keep a nearly scalar block. In
+this case the probability bound of Theorem~\ref{thm:grouped-scales}
+depends only on the remaining dimension and the last transition.
+
+\begin{theorem}[A nearly scalar last group]\label{thm:many-scalar}
+Assume \eqref{eq:many-bulk} with $J\ge1$, decreasing $q_0$
+if necessary, and put
+\[
+  q_J=\lambda_{J+1}/\lambda_J,\qquad
+  D_{\rm end}=\diag(b_{d-m+1},\ldots,b_d)/\lambda_{J+1},
+  \qquad e_m=\sqrt m\, q_J+\|D_{\rm end}-I\|_F .
+\]
+Then, with constants depending only on $M,a$,
+\begin{equation}\label{eq:many-scalar}
+   \Pr\{\text{failure at }(D,R)\}
+       \le C\e^{-cm}+C m\sqrt{e_m}\log(\e+1/e_m).
+\end{equation}
+\end{theorem}
+
+For example, let $m\to\infty$ arbitrarily slowly compared with
+$d$. One can remove a small fixed fraction of the remaining
+axes at each step, using any values in $[a\lambda_j,\lambda_j]$
+with maximum $\lambda_j$ and taking the same ratio $q_0$ between
+successive maxima up to $\lambda_J$. For $q_J=m^{-3}$ and
+$D_{\rm end}\succeq(1-m^{-3})I$, failure has probability
+$O(m^{-1/4}\log m)$. Thus the fraction of directions in the
+nearly scalar group can tend to zero.
+
+Both proofs use a stability estimate on one interval which is
+uniform in the number of groups already learned. We then compare
+targets that agree on those groups. The sensitivity to the remaining
+target, expressed in units of its current size, satisfies a
+contracting recurrence. Only the treatment of the last $m$
+directions differs between the two theorems.
+
+\paragraph{A uniform estimate for the previously learned groups.}
+In \eqref{eq:stage-ode} let $F$ consist of any number of learned
+groups, called fast, and denote the remaining block by $S$.
+Write $B=B_F\oplus xD_S$ with $x'=x$ and $0\preceq D_S\preceq I$.
+On fast group $i$ the diagonal entries of $B$ are in
+$[a f_i,f_i]$, $f_i' = f_i$. Set
+\[
+ Z=Q_{SS},\quad H=C_{SS},\quad
+ Y=Q-(I_F\oplus Z),\qquad L=C-(\log B_F\oplus H).
+\]
+For a block $ij$ touching $F$, let $f_{ij}$ be the largest
+fast scale at its endpoints. Sum over ordered blocks and put
+\[
+  w=\sum_{ij\ {\rm touching}\ F}
+             f_{ij}^4(\|Y_{ij}\|+\|L_{ij}\|).
+\]
+For two states with the same fast target, denote by $\mathfrak d$
+the corresponding sum for their differences, plus
+$\|\Delta Z\|+\|\Delta H\|$. If $F$ is empty the sum is zero.
+
+\begin{lemma}[One interval, any number of fast groups]\label{lem:many-window}
+Fix $K<\infty$. There are $L_K,C_K$ large and $h_K>0$ small,
+depending only on $a,K$, with the following property. Throughout
+an interval $[s,t]$ in the $\tau$ clock let $x\le K$. At entry
+suppose $\min f_i\ge L_K$ when $F$ is nonempty, and
+$w(s)+\|H(s)\|\le h_K$. Then
+\begin{align}
+ w(t)&\le C_K\e^{-(t-s)}w(s),\label{eq:many-fast}\\
+ \|H(t)\|&\le C_K\big[x(t)+\e^{-(t-s)}
+                        (\|H(s)\|+w(s)^2)\big].\label{eq:many-radial}
+\end{align}
+For two such solutions with the same fast target and clock $x$,
+\begin{equation}\label{eq:many-lip}
+       \mathfrak d(t)\le C_K
+           \big(\mathfrak d(s)+x(t)\|\Delta D_S\|\big).
+\end{equation}
+Also $\|h^{-1}\|+\|Qh-B\|\le C_K$ throughout, where $h=\e^C$.
+\end{lemma}
+\begin{proof}
+We detail the uniformity in the number of blocks. Until the
+slow logarithm leaves $\|H\|\le 2+\log(1+K)$, write
+$g=\exp H$ and expand about $I_F\oplus Z$ and $\log B_F\oplus H$
+as in Lemma~\ref{lem:group-fast}. The reference $Z$ here is
+the actual slow block, not necessarily orthogonal.
+
+\emph{Linear terms.}
+For any fast--fast block the linear damping of both variables
+is the entrywise multiplier
+\[
+       \lambda(p,q)=\tfrac12(p+q)\Lmean(p,q)
+\]
+with $p,q$ the corresponding entries of $B_F$. The coupling
+in the radial equation is quadratic since
+$Y_{FF}+Y_{FF}^*=-(Y^*Y)_{FF}$. For a fast--slow block use
+the row operator \eqref{eq:group-row}, now with $x$ there
+replaced by the fast scale. Other linear terms on the mixed
+block cost at most $C_K f_{ij}$ times the errors on that pair,
+including its transpose. One can retain only the fast rows
+of the angular equation: by orthogonality
+\[
+        Q_{SF}=-ZQ_{FS}^*(I_F+Y_{FF}^*)^{-1}.
+\]
+The Neumann series bounds the weighted sum on the omitted
+blocks by twice the sum on $FS$ for small $w$. Indeed on any
+path one edge supplies the weight of the largest endpoint.
+For differences this bound has an additional term
+$C w_2(\|\Delta Z\|+\sum f_{ij}^4\|\Delta Y_{ij}\|)$, where
+$w_2$ is the size of the second solution. The radial transpose
+is determined by symmetry.
+
+For each retained block take $m_{ij}$ equal to
+$\lambda(f_i,f_j)$ on fast pairs and $f_{ij}^2/\log f_{ij}$
+on mixed pairs. The propagator of the leading term is bounded
+in block operator norm by
+\[
+              C_K\exp\left(-c_K\int m_{ij}\,\dd\tau\right).
+\]
+For fast pairs, $\lambda(p,q)$ is comparable to $m_{ij}$
+by monotonicity and homogeneity; its derivative in $p/f_i$
+is at most $C_a m_{ij}$ by the integral formula for the mean.
+Apply \eqref{eq:scales-mult} to the propagator. For mixed
+pairs the row argument following \eqref{eq:group-row} applies
+with bounded $g^{\pm1}$. In particular
+$m_{ij}\ge c_a f_{ij}^2/\log(\e f_{ij})$. In a comparison,
+changing $H$ changes the leading mixed operator by at most
+$C_K m_{ij}\|\Delta H\|$ in block norm: in
+$\int_0^1 B_i^{1-v}J\exp(vH)\,\dd v$ the changed exponential
+costs $C_K v\|\Delta H\|$, and
+$\int_0^1 f_i^{1-v}\,\dd v\le f_i/\log f_i$.
+
+\emph{Summing the remainders.}
+Take the supremum of each weighted block norm over the interval
+before summing, and call the sum $A$. For the decay estimate
+include also $\e^{\tau-s}$ in each weight. Write $U_{ij}$ for
+the resulting bounds, symmetrized by adding the transpose,
+and $U_{SS}=0$. A nonlinear path of degree $k\ge2$ touching
+a largest scale $u$ costs, before weighting the output, at most
+\[
+       C_K^k\,\frac{u^{-2}}{\log(\e u)}
+             \prod_{\ell=1}^k U_{i_{\ell-1}i_\ell},
+\]
+with the additional factor $\e^{-(\tau-s)}$ when used.
+This is the path estimate \eqref{eq:scales-path}: the slow
+powers are bounded by constants depending on $K$, and every
+perturbation edge touches a fast block. Terms involving the
+unperturbed slow skew have only one power of the exponential
+and a bounded middle factor, so already cost $C_K u$ before
+the inverse weights. For output $ij$ touching $F$, multiplying
+by $f_{ij}^4$ costs at most $C_a m_{ij}$ in the displayed bound,
+since $u\ge f_{ij}$. For $SS$ output two different edges touch
+a maximum, giving the stronger bound $C_K^k u^{-6}$ in place
+of $C_K^k u^{-2}/\log(\e u)$.
+
+All these bounds can be differenced. Changing an edge replaces
+its $U$ by the analogous difference. Changing a slow coefficient
+costs an additional factor $C_K(\|\Delta Z\|+\|\Delta H\|
++x\|\Delta D_S\|)$, without removing an edge. In particular
+differencing a slow power in \eqref{eq:scales-simplex} preserves
+the logarithmic saving since its norm is still bounded for
+exponents between zero and two. The number of choices of a
+marked factor is absorbed in $C_K^k$.
+
+Now $\sum_{ij}(U^k)_{ij}\le(\sum_{ij}U_{ij})^k$. This avoids
+any count of fast groups. In Duhamel's formula the weight adds
+at most $5$ to the generator, absorbed by increasing $L_K$.
+The integral of $m_{ij}$ against the propagator stays bounded,
+and $C_K f_{ij}/m_{ij}$ can be made arbitrarily small. Hence
+$A\le C_K w(s)+A/4+C_K A^2$ while $A$ is small. This gives
+\eqref{eq:many-fast} by continuity. For the unamplified
+difference sum $A_\Delta$ the identical argument gives
+\begin{equation}\label{eq:many-fast-diff}
+ A_\Delta\le C_K\mathfrak d(s)+C_K h_K
+           \big(B_\Delta+x(t)\|\Delta D_S\|\big),
+ \qquad
+ B_\Delta=\sup(\|\Delta Z\|+\|\Delta H\|).
+\end{equation}
+Here terms with a changed edge are absorbed using
+$A_1+A_2\le C_K h_K$ for the individual solutions.
+
+\emph{The slow equations.}
+They are \eqref{eq:group-slow} with $yB_S=xD_S$.
+For $F\ne\varnothing$ put $\ell(\tau)=\min_i f_i(\tau)$.
+The two-edge bound on $SS$ gives at time $\tau$
+\[
+ \|E\|\le C_K\ell^{-6}w^2,\qquad
+ \|\Delta E\|\le C_K\ell^{-6}
+    \big[h_K A_\Delta+h_K^2(B_\Delta+x(t)\|\Delta D_S\|)\big].
+\]
+For empty $F$ the errors vanish. Near zero, $I-\exp(2H)$
+contracts the norm of $H$ and of differences at rate at least
+$3/2$, by expanding at zero. Thus while $x\le x_c$ for a small
+fixed $x_c$ the radial bound \eqref{eq:many-radial} follows
+by integrating the sources $C_K x+C_K\ell^{-6}w^2$. This
+keeps $H$ in that neighborhood for small entry data.
+On the same interval the upper derivative of the sum of the
+two slow differences is bounded by $C_K x$ times this sum
+plus $C_K x\|\Delta D_S\|+2\|\Delta E\|$.
+For $x\ge x_c$ the remaining time is bounded by a constant
+depending only on $K,x_c$ and ordinary Lipschitz bounds apply.
+Since $\int x\,\dd\tau\le x(t)$ and $\int\ell^{-6}\,\dd\tau
+\le\ell(s)^{-6}/6$, Gronwall and \eqref{eq:many-fast-diff}
+give \eqref{eq:many-lip} after absorption.
+
+To close the logarithm bound, compare to the solution with
+zero fast errors, $H(s)=0$ and initial slow rotation
+$\pol Z(s)$. Orthogonality gives $\|Z(s)-\pol Z(s)\|\le C w(s)^2$.
+The reference satisfies \eqref{eq:stage-compact}, so the
+comparison just proved keeps $\|H\|<2+\log(1+K)$ by taking
+$h_K$ sufficiently small. This proves \eqref{eq:many-radial}
+also on the bounded final interval. Finally the fast diagonal
+entries exceed one, and in the predictor expansion each path
+visiting a fast group with at least one error has a weight
+$u^4$ to pay for the largest power $O_K(u)$. This gives the
+last assertion, using the lower spectral bound on $C$ for
+$h^{-1}$.
+\end{proof}
+
+\paragraph{Truncating at the current group.}
+We now use the same two clocks at each step. Set
+$x_j=\lambda_j\e^\tau$ and $q_j=\lambda_{j+1}/\lambda_j$.
+Choose a large constant $U>M+1$ and a small $\sigma>0$.
+For $1\le j\le J$, define
+\[
+       s_1=0,\qquad x_j(s_j)=\sigma\ (j>1),\qquad
+       x_j(t_j)=U .
+\]
+There will be a gap interval from $t_j$ until the next entry,
+since $U q_0<\sigma$. A completion at step $j$ agrees with
+the target on groups $1,\ldots,j-1$ and has arbitrary diagonal
+entries in $[0,\lambda_j]$ on the remaining axes. In particular
+the zero completion $D^{<j}$ vanishes on all those axes.
+All flows start at the very same $R$ at time zero. Define
+\begin{equation}\label{eq:many-V}
+   V_j=\pol\big(Q^{<j}_{SS}(s_j)\big),\qquad
+   \mathcal A_j=\big\{\|(V_j)_{F_j F_j}\|\le\delta\big\},
+\end{equation}
+where $S$ denotes the $n_j$ remaining axes. Thus $V_1=R$.
+The tests are used successively, only if the previous ones passed.
+
+\begin{lemma}[Sensitivity to the unrevealed target]\label{lem:many-sensitivity}
+The constants $U,\delta,\sigma,q_0$ can be chosen in terms
+of $a,M$ alone. If the tests before step $j$ passed,
+$V_j$ is well defined in $\SO(n_j)$ and any two completions
+$D,\widetilde D$ at this step satisfy
+\begin{equation}\label{eq:many-sens}
+ \mathfrak d_j(s_j)
+       \le A_0\sigma\,\|D-\widetilde D\|/\lambda_j .
+\end{equation}
+Here $\mathfrak d_j$ uses all earlier groups as fast blocks,
+and $A_0$ is independent of the number of groups.
+
+If all $J\ge1$ tests pass, consider instead the final entry
+$s_*$ defined by $x_{J+1}(s_*)=\sqrt{q_J}$. Then, with the
+first $J$ groups fast, every completion on the remaining $m$
+axes satisfies
+\begin{equation}\label{eq:many-final}
+  w(s_*)+\|H(s_*)\|+\|Z(s_*)-V_*\|\le C\sqrt{q_J},\qquad
+  V_*=\pol\big(Q^{<J+1}_{SS}(s_*)\big)\in\SO(m).
+\end{equation}
+Up to $s_*$ the quantities $\|h^{-1}\|$ and $\|Qh-B\|$
+are bounded uniformly for the full target.
+\end{lemma}
+\begin{proof}
+We first specify entry and exit tolerances. Apply
+Lemma~\ref{lem:many-window} with $K=1,2$ for the gap interval,
+using common thresholds $h_1,L_1$ for both applications.
+Choose $U>L_1$ sufficiently large. For the isolated remaining
+block, start with a rotation sending $F_j$ orthogonally into
+its complement, log modulus zero and target zero beyond $F_j$.
+The quarter-turn construction in Lemma~\ref{lem:group-fast}
+and Lemma~\ref{lem:scale-one} give at $x_j=U$, after moving
+$F_j$ into the fast groups,
+\[
+           w+\|H\|\le h_1/4 .
+\]
+Indeed the error touching $F_j$ costs at most
+$C U^4\e^{-caU}$ and the remaining log modulus tends uniformly
+to zero. This applies for all initial $x_j\le\max(1,M)$.
+The older groups in this reference are exactly at their targets.
+
+Now fix this $U$. Applying Lemma~\ref{lem:many-window} with
+$K=U$ shows that the exit bound remains at most $h_1$ if
+at entry
+\begin{equation}\label{eq:many-entry}
+  \min_{i<j} x_i\ge L_U,\quad w+\|H\|\le h',\quad
+  \|(\pol Z)_{F_j F_j}\|\le 2\delta,\quad q_j\le q_0 ,
+\end{equation}
+where $h'\le h_U,\delta,q_0$ are sufficiently small; the
+minimum is void at the first step. Here the target agrees
+with group $j$ and is any completion thereafter.
+Indeed, as in Lemma~\ref{lem:group-fast}, $\pol Z$ can be
+changed by $O(\delta)$ to a rotation with zero compression,
+and $\|Z-\pol Z\|\le Cw^2$. The normalized target changes
+by at most $q_j$. When splitting the slow block at exit,
+each old mixed block splits in two with the same fast weight,
+and the new weights are $U^4$. Thus changing the partition
+costs at most $C(1+U)^4$ in the distance for two flows
+with common group $j$. For comparison to the isolated
+reference the same estimate holds, since group $j$ is also
+unchanged there. All constants here precede the choice of
+$\sigma$.
+
+During the gap use $x=x_{j+1}$ and $K=1$. At an entry value
+$x_{j+1}=\xi$ with $Uq_j<\xi\le1$, the new minimum fast
+scale is $\xi/q_j$. Equations \eqref{eq:many-fast} and
+\eqref{eq:many-radial} give
+\begin{equation}\label{eq:many-gap}
+          w+\|H\|\le C\big(\xi+Uq_j/\xi\big).
+\end{equation}
+For two completions agreeing through group $j$, let
+$\Delta=\|D-\widetilde D\|$. Applying \eqref{eq:many-lip}
+first to the active interval and then to the gap gives
+\begin{equation}\label{eq:many-step}
+ \mathfrak d_{j+1}\big|_{x_{j+1}=\xi}
+   \le L\left(\mathfrak d_j(s_j)
+             +U\frac{\Delta}{\lambda_j}
+             +\xi\frac{\Delta}{\lambda_{j+1}}\right).
+\end{equation}
+The constant $L\ge1$ includes the partition change and depends
+only on $U,a$. In units of the next target, the first two
+terms gain the factor $q_j$.
+
+To close the induction take $A_0=4L$, then take $\sigma<1$
+small enough that $A_0\sigma$ times the local Lipschitz
+constant of the polar factor is below $\delta$, and the
+first term of \eqref{eq:many-gap} at $\xi=\sigma$ is below
+$h'/2$. Decrease $q_0$ so that
+\[
+  \sigma/q_0\ge L_U,\qquad
+  Lq_0(A_0\sigma+U)\le L\sigma,\qquad
+  C U q_0/\sigma\le h'/2,\qquad
+  U\sqrt{q_0}<1 .
+\]
+The estimates hold initially since all completions start at
+$R$. At each subsequent entry \eqref{eq:many-gap} verifies
+the size conditions for every completion. The slow polar
+factor has determinant one: $Q$ is within $O(w)$ of
+$I_F\oplus\pol Z$ and has determinant one. By
+\eqref{eq:many-sens} comparison with the zero completion
+transfers the compression test to \eqref{eq:many-entry}.
+The exit estimate therefore holds for all completions
+agreeing through group $j$, and \eqref{eq:many-step} at
+$\xi=\sigma$ proves \eqref{eq:many-sens} at the next step.
+There is no product of Lipschitz constants left in the bound.
+
+At the last gap take $\xi=\sqrt{q_J}$ instead. In
+\eqref{eq:many-step} use the zero completion after $J$
+as the second target, so $\Delta\le\lambda_{J+1}$. The first
+two terms are $O(q_J)$ and the last is $O(\sqrt{q_J})$.
+Together with \eqref{eq:many-gap} this gives
+\eqref{eq:many-final}, decreasing $q_0$ if necessary.
+The final assertion follows from the uniform bounds of
+Lemma~\ref{lem:many-window} on each interval.
+\end{proof}
+
+\paragraph{Revealing the columns.}
+Let $\mathcal G_j$ record the columns of $R$ belonging to
+the first $j$ groups, with $\mathcal G_0$ trivial. The
+auxiliary target $D^{<j}$ is invariant under right
+multiplication by $I_F\oplus O$, $O\in\SO(n_j)$, where
+$F$ consists of the previous groups. Equivariance of
+\eqref{eq:flow} and of the polar factor therefore gives
+\[
+        V_j\big(R(I_F\oplus O)\big)=V_j(R)O .
+\]
+In particular $\mathcal A_j$ is $\mathcal G_j$-measurable
+on the preceding success event: fixing the additional $r_j$
+columns leaves the tested compression unchanged. Conditional
+on $\mathcal G_{j-1}$, the remaining columns are invariant
+under this whole right action. Thus $V_j$ is conditionally
+Haar whenever all earlier tests passed. The same argument
+at $s_*$ gives a Haar $V_*$ conditional on $\mathcal G_J$.
+It is the auxiliary rotation that has this exact law.
+
+By the two-net estimate in Theorem~\ref{thm:grouped-scales},
+after choosing $c_0$ sufficiently small in terms of $\delta$,
+the conditional probability of failing test $j$ is at most
+$C\e^{-cn_j}$. The $n_j$ are distinct integers greater than
+$m$. Consequently
+\begin{equation}\label{eq:many-union}
+     \Pr\{\text{some test fails}\}
+       \le \sum_{j=1}^J C\e^{-cn_j}\le C'\e^{-cm}.
+\end{equation}
+Neither independence of the tests nor a bound on $J$ is needed.
+
+\paragraph{Finishing in fixed dimension.}
+We include the last step because the original predictor still
+couples all $d$ directions. A probability theorem for an isolated
+$m$-dimensional equation alone would not justify dropping the
+earlier groups.
+
+\begin{proof}[Proof of Theorem~\ref{thm:many-groups}]
+On passing the tests choose $\eta>0$ so that
+$\Pr\{\gamma(V_*)<\eta\}\le\varepsilon$ under Haar measure
+in dimension $m$. If $J=0$, use $V_*=R$ at time zero instead.
+We claim that $\gamma(V_*)\ge\eta$ suffices for all sufficiently
+small $q_*$, uniformly over the earlier groups.
+
+To prove the claim, take any sequence with $q_*\downarrow0$.
+For $J>0$ the last $m$ directions enter at clock
+$x_{J+1}=\sqrt{q_J}\to0$, with the smallest earlier scale
+$1/\sqrt{q_J}\to\infty$. Equation \eqref{eq:many-final} gives
+an $o(1)$ initial discrepancy in the summed weighted distance
+from the fast diagonal and the rotation $V_*$ with zero slow
+log modulus. For $J=0$ the discrepancy is zero and the entry
+clock is at most $M$. Pass to a subsequence so that the ratio
+of the last two values has a limit.
+
+As in \eqref{eq:separated-stops}, eliminate the first $m-2$
+remaining axes singly, and also the penultimate one if the
+last ratio tends to zero. For clarity, on each such interval
+stop first at a fixed large clock $K$ of the current axis.
+Lemma~\ref{lem:many-window} compares the solution to the fast
+diagonal and the isolated rank-one trajectory, with $o(1)$
+error: the normalized remaining target changes by $o(1)$
+and the entry discrepancy is $o(1)$. The new weight $K^4$
+is fixed in this comparison. Lemma~\ref{lem:scale-one} passes
+the Schur rotation \eqref{eq:scale-elimination} to the next
+step, with gap still at least $\eta$ by \eqref{eq:scale-gap}.
+Let $K$ increase sufficiently slowly along the sequence so
+the weighted error and the next clock tend to zero.
+This is possible since the isolated errors touching the new
+axis are exponentially small in $K$ and the slow log modulus
+tends to zero. The minimum fast scale now tends to infinity.
+There are at most $m-1$ such choices, regardless of $J$.
+
+Throughout these intervals $\|h^{-1}\|+\|Qh-B\|$ remains
+bounded along the selected sequence. Indeed, for each fixed
+$K$ the comparison also gives $o(1)$ errors in the inverse
+and rescaled predictor by the expansion at the end of
+Lemma~\ref{lem:many-window}; include these errors when increasing
+$K$ slowly, and use \eqref{eq:scale-one-uniform} on the reference.
+The last block has either one positive axis or two comparable
+axes, with their ratio bounded below on this subsequence.
+The final planar estimate in Theorem~\ref{thm:successive-scales}
+gives errors $O(\e^{-c K^2})$ at a large fixed last clock $K$.
+The same comparison then allows \eqref{eq:stage-restart}:
+split each earlier group into at most $1+\lceil\log_2(1/a)\rceil$
+bands of relative width two. This costs a bounded factor in
+the sum of weighted block norms, which dominates their matrix
+operator norm even as the number of bands grows.
+
+In particular, for the absolute $\alpha$ in \eqref{eq:stage-restart},
+\[
+       \sup_{t\ge0}\big(\|h^{-1}\|+
+                   \exp(\alpha b_d^2t)\|Qh-B\|\big)
+\]
+is bounded along this subsequence: before restart $b_d\e^\tau$
+stays bounded, including the initial intervals controlled by
+Lemma~\ref{lem:many-sensitivity}. This proves uniform boundedness
+for some $q_*>0$, since otherwise a sequence with $q_*\downarrow0$
+and divergent suprema would contradict this argument.
+The bound implies \eqref{eq:successive-scales-rate} as in
+Theorem~\ref{thm:successive-scales}. Combining the angular
+exception with \eqref{eq:many-union} proves the assertion.
+\end{proof}
+
+\paragraph{Finishing with many nearly equal singular values.}
+For Theorem~\ref{thm:many-scalar} the $O(\sqrt{q_J})$ error at
+the intermediate time in \eqref{eq:many-final} is too large.
+We use the first-order matching argument from
+Lemma~\ref{lem:group-match}, now with all the earlier groups
+still present. Two estimates ensure that the ambient dimension
+does not enter the result.
+
+\begin{proof}[Proof of Theorem~\ref{thm:many-scalar}]
+Suppose all tests passed. Write $f=x_J$, $y=x_{J+1}=q_J f$,
+and use superscript $0$ for the flow truncated after $J$ groups.
+Start at $t_J$, where $f=U$. By \eqref{eq:many-sens}, followed
+by \eqref{eq:many-lip} during step $J$ and the partition change,
+the distance between the two states there is $O(q_J)$.
+Both satisfy the size conditions for the gap interval.
+
+\emph{Matching.}
+On the truncated trajectory the slow target vanishes. We may
+use Lemma~\ref{lem:many-window} with an arbitrarily small
+auxiliary clock on each finite interval, or directly set $x=0$
+in its proof. The slow errors have norm at most $C f^{-6}$.
+Taking $h_1$ small, the radial damping is at least $3/2$, and
+integration gives
+\[
+ V_\infty=\lim Z^0\in\SO(m),\qquad
+ \|H^0\|+\|Z^0-V_\infty\|\le C_U f^{-3/2}.
+\]
+Conditional on $\mathcal G_J$ this limit is Haar by the same
+right action as for $V_*$. For $y\le y_c$ small,
+\eqref{eq:many-lip} gives distance $O(q_J+y)=O(y)$ between
+the two flows. Applying the differenced $SS$ path bound in
+Lemma~\ref{lem:many-window} at each time therefore yields
+\[
+             \|E-E^0\|\le C f^{-6}y,\qquad
+             \int_{U\le f,\ y\le y_c}\|E-E^0\|\,\dd\tau
+                      \le C_U q_J .
+\]
+Indeed a marked edge or a changed slow coefficient costs
+$O(y)$, and the two inverse weights at a maximum remain.
+These are exactly the estimates \eqref{eq:group-tail} and
+\eqref{eq:group-diff} used in the addition of the two motions
+in Lemma~\ref{lem:group-match}. Starting the isolated reference
+at $f=U$ with data $(V_\infty,0)$ and target $yI$, put
+$u=(y^2-q_J^2 U^2)/2$. The same comparison gives
+\[
+  \|Z-Z_*\|_F+\|H-H_*\|_F\le C e_m\qquad(u=1).
+\]
+On the bounded interval after $y_c$ only $E=O(f^{-6})$ is
+needed. Up to $u=1$ the gap estimate applies with $K=2$
+by the choice of common thresholds.
+
+\emph{Controlling the previous groups through recovery.}
+The fast estimate \eqref{eq:many-fast} and the slow forcing
+bound $\|E\|\le C f^{-6}w^2$ still hold starting at $u=1$ while
+\begin{equation}\label{eq:many-large}
+         \|g^{\pm1}\|\le K(1+y),\qquad f\ge L(1+y)^2 ,
+\end{equation}
+where $K$ is fixed large and $L=L(K,a)$ is sufficiently large.
+Here $g=\exp H$. To verify this extension of the fast part of
+Lemma~\ref{lem:many-window}, the mixed row damping for a group
+of scale $f_i$ is still comparable to $f_i^2/\log f_i$ by
+\eqref{eq:group-row}, as $f_i\ge f$. Other mixed linear
+terms cost $C_K f_i(1+y)$, absorbed on increasing $L$.
+On a path with maximum scale $v$, the slow target and the
+slow exponential have norm $O_K(\sqrt v)$. Thus the slow
+vertex qualifies as small in the logarithmic saving of
+Lemma~\ref{lem:scales-path}: a slow power with exponent $s$
+costs at most $C_K^s v^{s/2}$. The term with the slow skew
+costs at most $C_K v^{3/2}$ before the weights, also sufficient.
+The two inverse weights for $SS$ output still give $v^{-6}$.
+This proves the asserted estimates by the same summation.
+At $u=1$ the initial $w$ is $O(q_J)$ by \eqref{eq:many-fast}
+from $t_J$, small enough for this argument.
+
+Now fix $0<\eta\le1/m$ and suppose
+$\gamma(V_\infty)\ge\eta$ and
+$e_m\le c\eta^2/\log^2(\e/\eta)$. Up to $T_0=C_0/\eta$,
+the scale condition in \eqref{eq:many-large} holds because
+$y=O(\sqrt{T_0})$ and $f=y/q_J$. For
+$P=(\pol Z)g/y$, the proof of \eqref{eq:group-forcing} gives
+\[
+           \|\dot P-\K_P(D_{\rm end}-P)\|_F
+                      \le C\sqrt m\, f^{-6}.
+\]
+Indeed $\|Q_{FS}\|\le f^{-4}w$, so the polar correction in
+the equations costs at most $C_K y(1+y)f^{-8}w^2$.
+The displayed bound integrates to $O(\sqrt m\, q_J^6)$.
+Lemma~\ref{lem:group-recovery} now closes the other condition
+in \eqref{eq:many-large} exactly as in
+Proposition~\ref{prop:group-transfer}, and
+\[
+     \|P(T_0)-I\|_F\le C T_0^2 e_m+C\sqrt m\,\e^{-c T_0}.
+\]
+
+\emph{Returning to the full predictor.}
+Multiplying the old operator error by $\sqrt d$ would lose
+the claimed uniformity. Instead, in the expansion of $Qh$,
+a path whose largest scale is $f_i$ passes through group $i$.
+Before integration its product has rank at most $r_i$, so
+the Frobenius bound costs only $\sqrt{r_i}$ times the product
+of the factor norms. One edge supplies $f_i^{-4}$ and the
+exponential costs $O_K(f_i)$. But
+\[
+   r_i\le n_i\le m(1-c_0)^{-(J-i+1)},\qquad
+   f_i\ge f q_0^{-(J-i)} .
+\]
+Choose $q_0^3<\sqrt{1-c_0}$. Then
+$\sqrt{r_i} f_i^{-3}\le C\sqrt m\,f^{-3}$ uniformly in $i$.
+Summing the weighted paths as before, and including the slow
+polar correction, gives
+\[
+   \|Qh-(B_F\oplus yP)\|_F\le C\sqrt m\, f^{-3}.
+\]
+At $T_0$ the full Frobenius error divided by $\lambda_{J+1}$
+is consequently at most
+\[
+  C\sqrt m\,f^{-3}/y + C T_0^2 e_m+
+                 C\sqrt m\,\e^{-cT_0}+\|D_{\rm end}-I\|_F<1/2
+\]
+for $C_0$ large and then $c$ small. The loss is below that
+of every singular predictor. Finally combine \eqref{eq:many-union}
+with the Haar angle estimate in dimension $m$ and choose
+$\eta=C_1\sqrt{e_m}\log(\e+1/e_m)$ as in
+Theorem~\ref{thm:grouped-scales}, using the trivial bound if
+$\eta>1/m$. This proves \eqref{eq:many-scalar}.
+\end{proof}

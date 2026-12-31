@@ -1,0 +1,615 @@
+\section{Recovery from a reversed subspace in arbitrary dimension}
+\label{sec:angle-transport}
+
+The previous section used a reduction of the target to small blocks.
+Here the perturbation can couple every pair of directions. We ask which
+perturbations of an exceptional target actually lead away from failure.
+The answer below applies at every positive multiple of a rotation,
+including total reversal in even dimension.
+
+\subsection{Perturbations that restore learning}
+
+Fix $a>0$, $O\in\SO(d)$, and consider
+\begin{equation}\label{eq:turn-family}
+ T_\epsilon=aO+\epsilon E_\epsilon,\qquad
+ E_\epsilon\longrightarrow E,\qquad \epsilon\downarrow0 .
+\end{equation}
+Let $W=\ker(I+O)$ and let $K_W$ be the compression of $\skw E$ to
+$W$. At $\epsilon=0$ exactly the directions in $W$ are lost, by
+Theorem~\ref{thm:multiplier} or the scalar formula
+\eqref{eq:normal-scalar}. Since $O$ preserves orientation, $\dim W$
+is even. In particular $K_W$ can be invertible.
+
+\begin{theorem}[Tangent directions of failure]\label{thm:turn-tangent}
+For every family \eqref{eq:turn-family}, the number $q(T_\epsilon)$
+of lost directions satisfies
+\[
+ q(T_\epsilon)\le\dim\ker K_W
+ \qquad\text{for all sufficiently small }\epsilon>0 .
+\]
+In particular, if $K_W$ is invertible, all sufficiently small positive
+perturbations along this family are learned. Every $aO$ is a point
+of density one of the set of learned targets, even if $O=-I$.
+\end{theorem}
+
+In particular, every limiting unit direction of a sequence of failures
+approaching $aO$ must lie in the cone $\det K_W=0$.
+The bound is attained if $E_\epsilon=E$
+is skew on $W$ and zero elsewhere: each nonzero rotation block learns
+and its kernel stays reversed. The theorem does not assert that every
+direction in the cone gives failure.
+
+The following estimate makes the dimension dependence explicit at
+total reversal. Use $\tau=d^{-1}\tr$, $\|B\|_2^2=\tau(B^*B)$,
+$\|B\|=\|B\|_{\op}$ and
+\[
+ J_h(K)=\tau\big(h^2(h^2I+K^*K)^{-1}\big),\qquad
+ b_\epsilon=\sqrt\epsilon\log(\e/\epsilon).
+\]
+Thus $J_h$ counts small singular values with a continuous weight.
+
+\begin{theorem}[A dimension-independent estimate at total reversal]
+\label{thm:turn-uniform}
+Let $d$ be even, $T=-aI+\epsilon E$, $\|E\|\le L$, $K=\skw E$.
+There exist $C,\epsilon_0>0$ depending only on $a,L$ such that
+for $0<\epsilon<\epsilon_0$ and $0<h\le1$,
+\begin{align}
+ \frac{q(T)}d &\le C\big(J_h(K)+b_\epsilon/h^2\big),
+                    \label{eq:turn-count}\\
+ \frac{\|P_t-T\|_F^2}{2d}
+ &\le C\left(J_h(K)+b_\epsilon/h^2+\frac1{\epsilon h t}\right),
+                  \qquad t>0 .\label{eq:turn-loss}
+\end{align}
+If $K$ is invertible, a sufficient condition for \emph{exact} learning is
+\begin{equation}\label{eq:turn-exact}
+             d\,b_\epsilon\|K^{-1}\|_F^2<c(a,L).
+\end{equation}
+\end{theorem}
+
+In particular, for $\epsilon_d\downarrow0$, if the empirical singular
+laws of $K_d$ put asymptotically no mass at zero, then $q(T_d)=o(d)$
+and the loss per dimension tends to zero whenever
+$\epsilon_d t_d\to\infty$. Indeed first fix $h$ and then let it tend
+to zero. This statement concerns a singular limit: replacing
+$T_d$ by its operator-norm approximation $-aI$ loses every direction.
+Theorem~\ref{thm:plane-trace} does not give this conclusion because
+its test on the negative symmetric part fails at the limiting target.
+
+\paragraph{Mechanism.}
+The first variation on $W$ grows linearly in training time. It does
+not suffice to compute that variation: the singular frames may move
+substantially before the predictor has returned to macroscopic size.
+We estimate instead the number of polar angles that can remain near
+$\pi$. The difference of the two log-Gram matrices controls the error
+in treating angular velocities as if the polar and radial factors
+commuted. A time-dependent angular test then propagates the initial
+displacement through all subsequent recoveries at once.
+
+\subsection{A transport estimate for the polar angles}
+
+Use the target frame $X=O^*P$, $D=O^*T$, so that
+$X_0=O^*$, $\dot X=\K_X(D-X)$. We allow $D$ to be nonsymmetric.
+In this subsection assume
+\[
+ M=\|D\|\in[m_-,m_+]\subset(0,\infty),\quad
+ D=MI+B,\quad \delta=\|B\|_2,\qquad \det D>0 .
+\]
+Constants depend only on $m_-,m_+$. Write $X=QH$ with $H=|X|$.
+For $0<r\le1$ and the eigenvalues $\e^{\mathrm i\theta_j}$ of $Q$,
+put
+\begin{equation}\label{eq:turn-f}
+ f_r(\theta)=\frac{r^2(1-\cos\theta)}
+ {1+\cos\theta+r^2(1-\cos\theta)},\qquad
+ F_r(Q)=\frac1d\sum_j f_r(\theta_j).
+\end{equation}
+For small $r$ this measures the mass within order $r$ of reversal;
+$F_1(Q)=\|Q-I\|_2^2/4$ measures total misalignment.
+
+\begin{proposition}[From a narrow angular test to total misalignment]
+\label{prop:turn-transfer}
+For $u\ge0$ and $0<r\le1$, at some time $v\ge u$ with
+$1+v\le C(1+u)/r$ one has
+\begin{equation}\label{eq:turn-transfer}
+ F_1(Q_v)\le F_r(Q_u)
+       +C r^{-2}\delta^2(1+u)^{3/2}\log(2+u)=:\mathcal B .
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:turn-conseq}
+ \frac{q(T)}d\le\mathcal B+\frac{2\delta}M,\qquad
+ \Delta_d(t)\le C\left(\mathcal B+\delta+\frac{1+v}{t}\right)
+ \quad(t>0).
+\end{equation}
+\end{proposition}
+
+\begin{lemma}[The two logarithms]\label{lem:turn-logs}
+Let $A=\log H$, $R=A-QAQ^*$ and
+$\mathcal I=\tau(R(H^2-QH^2Q^*))$. For all $t\ge0$,
+\begin{align}
+ \|[H,Q]\|_2^2&\le\mathcal I,\qquad \|[A,Q]\|_2=\|R\|_2,
+                 \label{eq:turn-comm}\\
+ \|R_t\|_2^2+\int_0^t\mathcal I(s)\,\dd s
+       &\le C\delta^2 t\log(2+t).\label{eq:turn-logs}
+\end{align}
+\end{lemma}
+\begin{proof}
+In a spectral basis of $H$, with eigenvalues $p_i$,
+\[
+ \mathcal I=\frac1d\sum_{ij}(p_i^2-p_j^2)
+                  (\log p_i-\log p_j)|Q_{ij}|^2 .
+\]
+This follows by multiplying both differences on the right by $Q$.
+Each coefficient dominates $(p_i-p_j)^2$. The singular equation
+$\dot p_i=p_i^2(c_i-p_i)$ with $|c_i|\le M$ gives
+$c/(1+t)\le p_i\le C$. Since $RQ=AQ-QA$, it follows that
+\begin{align*}
+ \|XR\|_2^2+\|X^*R\|_2^2
+ &=\frac1d\sum_{ij}(p_i^2+p_j^2)(\log p_i-\log p_j)^2|Q_{ij}|^2\\
+ &\le C\log(2+t)\mathcal I .
+\end{align*}
+Indeed the ratio of the two coefficients at log-distance $z$ is
+$z\coth z$, bounded by $1+|z|$.
+
+Apply the logarithmic equation \eqref{eq:scales-log} to $X$ and
+$X^*$, with respective targets $D,D^*$. Their scalar forcings cancel:
+\[
+ \dot R=\sym(X^*B-XB^*)-(H^2-QH^2Q^*).
+\]
+Pair with $R$ in normalized Frobenius norm. Cauchy--Schwarz and
+the preceding estimate give
+$\partial_t\|R\|_2^2+\mathcal I\le C\delta^2\log(2+t)$.
+Initially $H=I$, so $R=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:turn-transfer}]
+Use the normalized real Frobenius pairing. Put $S=\skw Q$ and
+let $G$ have eigenvalues $\mathrm i f'_r(\theta_j)$ in the
+eigenbasis of $Q$. It is a real skew matrix. With
+$\Lambda_H Z=\int_0^1 H^{1-s} Z H^s\,\dd s$ the polar equation gives
+\begin{equation}\label{eq:turn-der}
+ \frac{\dd}{\dd t}F_r(Q)
+ =\frac{\dot r}{r}\ip GS-M\ip G{\Lambda_H S}
+               +\ip G{\Lambda_H\skw(Q^*B)} .
+\end{equation}
+Indeed $r\partial_r f_r=\sin\theta\,f'_r$; the angular derivative
+is obtained by taking the trace against $Q^*\dot Q$, also at
+ties by differentiating the rational trace in \eqref{eq:turn-f}.
+Direct differentiation gives
+\[
+ 0\le(f'_r)^2\le C r^{-2} f'_r\sin\theta,\qquad
+ \|f''_r\|_\infty\le C r^{-2}.
+\]
+For example $f'_r=2r^2\sin\theta/(1+\cos\theta+r^2(1-\cos\theta))^2$
+and $\sin^2\theta\le2(1+\cos\theta)$.
+
+\emph{Cost of noncommutation.}
+Replace $\Lambda_H$ in the middle term by
+$\mathcal A_H Z=(HZ+ZH)/2$. For $x,y>0$,
+\[
+ 0\le(x+y)/2-\Lmean(x,y)\le C|x-y|\,|\log x-\log y| ;
+\]
+this follows by Taylor expansion for $1/2\le x/y\le2$ and the
+arithmetic mean bound elsewhere. In the $H$ basis Cauchy--Schwarz
+therefore gives
+\[
+ |\ip G{(\Lambda_H-\mathcal A_H)S}|
+ \le C\|[H,G]\|_2\|[A,S]\|_2
+ \le C r^{-2}\sqrt{\mathcal I}\,\|R\|_2 .
+\]
+For the last inequality use the $Q$ basis: the divided differences
+of $\mathrm i f'_r$ on the unit circle are bounded by $C r^{-2}$
+in chord distance, and those of $\mathrm i\sin\theta$ by one.
+This is the step that avoids any dependence on gaps between angles.
+
+\emph{Choice of clock.}
+Write $J=\ip G{\mathcal A_H S}=\tau(HG^*S)$.
+The commuting product $G^*S$ is positive, so
+$J\ge\lambda_{\min}(H)\ip GS\ge0$. Also
+$\ip G{\Lambda_H G}\le\ip G{\mathcal A_H G}\le C r^{-2}J$.
+By Cauchy--Schwarz for the inner product induced by $\Lambda_H$,
+the last term in \eqref{eq:turn-der} is at most
+$M b(t)J+C\delta^2/(b(t)r^2)$, where $b(t)=(2+t)^{-1/2}$.
+A lower bound for $\lambda_{\min}(H)$ is
+\[
+ l(t)=\big(1+Mt+M^{-1}\log(1+Mt)\big)^{-1}.
+\]
+Indeed compare with $p'=-p^2(M+p)$ from one and integrate
+$(1/p)'=M+p$ using $p\le1/(1+Mt)$.
+Start $\rho(u)=r$ and set $\dot\rho/\rho=M(1-b)l$ until $\rho(v)=1$.
+Since $M(1-b)l-1/(1+t)$ has uniformly bounded absolute integral,
+$\rho(t)\asymp r(1+t)/(1+u)$ up to $v$. Using this parameter in
+\eqref{eq:turn-der} cancels the leading term and gives
+\[
+ \frac{\dd}{\dd t}F_{\rho(t)}(Q_t)
+ \le C\rho(t)^{-2}
+       \big(\sqrt{\mathcal I(t)}\,\|R_t\|_2+\delta^2\sqrt{2+t}\big).
+\]
+On each interval $L\le1+t\le2L$, the integral of the parentheses
+is at most $C\delta^2 L^{3/2}\log(2L)$ by
+\eqref{eq:turn-logs} and Cauchy--Schwarz. Sum over
+$L=2^j(1+u)$ with the extra weight $C(1+u)^2/(rL)^2$ to obtain
+\eqref{eq:turn-transfer}.
+
+\emph{From alignment to loss.}
+The normalized alignment $\ell(t)=\tau(Q_t^*D)$ is nondecreasing by
+Lemma~\ref{lem:align}. Thus $M-\ell(t)\le 2M\mathcal B+\delta$
+for $t\ge v$. By \eqref{eq:limit} twice the sum of the lost singular
+values divided by $d$ is $\tau(|D|)-\ell(\infty)\le M-\ell(v)$.
+Their sum is at least $Mq-d\delta$, since
+$M-\tau(|D|)\le M-\tau(D)\le\delta$. This gives the count.
+For the loss, $\partial_t\tau(H^{-1})=\tau H-\ell(t)$
+by the singular equations. Moreover $\|H\|\le M+C\e^{-ct}$ by
+comparison with $p'=p^2(M-p)$. Expanding the residual and using
+$MI-\sym(Q^*D)\succeq0$ gives
+\[
+ 2\Delta_d(t)\le M(M-\tau H)+C\e^{-ct}+C(M-\ell(t)).
+\]
+For $t\ge2v$ integrate on $[v,t]$ and use
+$\tau H_v^{-1}\le C(1+v)$ and monotonicity of the loss.
+For $t<2v$ boundedness suffices.
+\end{proof}
+
+\begin{corollary}[Haar rotations with prescribed singular values]
+\label{cor:turn-haar}
+Let $T=OD$ with $O$ Haar on $\SO(d)$, $D\succ0$ fixed and
+$M=\|D\|\in[m_-,m_+]$. Put
+$\delta^2=d^{-1}\sum_{i=1}^d(M-\beta_i)^2$. Uniformly over $d$
+and all positive spectra, with no lower bound on $\beta_1$,
+\[
+ \frac{\mathbb E q(T)}d\le C\delta^{2/3},\qquad
+ \Pr\{\text{failure}\}\le C d\,\delta^{2/3},\qquad
+ \mathbb E\Delta_d(t)\le C\big(\delta^{2/3}+t^{-1/2}\big).
+\]
+\end{corollary}
+\begin{proof}
+The one-point intensity estimate in the proof of
+Theorem~\ref{thm:grouped-scales} gives $\mathbb E F_r(O^*)\le Cr$:
+integrate $f_r(\theta)\le C r^2/(r^2+(\pi-\theta)^2)$ on $[0,\pi]$;
+the additional eigenvalue one in odd dimension contributes zero.
+With $u=0$, \eqref{eq:turn-transfer} has expected right-hand side
+bounded by $C(r+\delta^2/r^2)$. Take $r=\delta^{2/3}$ for the
+count and $r=\max(\delta^{2/3},t^{-1/2})$ for the loss, using the
+trivial bounds if $r>1$ and continuity of the estimate as $r\downarrow0$
+for the count at zero spread. Failure loses at least two directions.
+\end{proof}
+
+In particular exact recovery has probability tending to one for
+$\delta=o(d^{-3/2})$. The powers of the spread are weaker than in
+the fixed-dimensional analysis. The constants here are independent
+of dimension and the estimate on the fraction remains informative
+even when the bound on the probability exceeds one.
+
+\subsection{The initial angular displacement}
+
+First we take the perturbation to zero at a fixed observation time.
+We can then send this time to infinity because the transport error
+in \eqref{eq:turn-transfer} grows more slowly than the square of the
+first variation.
+
+\begin{lemma}[First variation on the reversed space]\label{lem:turn-first}
+In the frame $X=O^*P$ of \eqref{eq:turn-family}, let $Q_t^0$ denote
+the unperturbed polar factor. On $W$, $X_t^0=-p(t)I$ where
+$\dot p=-p^2(a+p)$, $p(0)=1$. At every fixed $u>0$,
+\begin{equation}\label{eq:turn-first}
+ (Q_u-Q_u^0)_{WW}=-\epsilon\, c_u K_W+o(\epsilon),\qquad
+ c_u=\frac1a\left(\exp\left(\int_0^u ap(t)\,\dd t\right)-1\right)
+ \sim \frac{a}{a+1}u\quad(u\to\infty).
+\end{equation}
+On $W^\perp$, $I+Q_u^0$ is invertible.
+\end{lemma}
+\begin{proof}
+The unperturbed blocks follow the scalar segments
+\eqref{eq:normal-scalar}. In the target frame the segment joins an
+eigenvalue of $O^*$ to the positive real number $a$; only an initial
+$-1$ can remain on the negative axis. On $W$ the first variation
+$Z$ of the polar factor is skew. Differentiating
+$\dot Q=Q\Lambda_H\skw(Q^*D)$ gives
+$\dot Z=p(aZ-K_W)$, $Z(0)=0$: the unperturbed skew forcing
+has zero rows and columns on $W$, so derivatives of the two powers
+in $\Lambda_H$ make no contribution to this compression.
+This proves the formula. Finally
+$\exp(\int_0^u ap)=(a+p(u))/((a+1)p(u))$ and $up(u)\to1/a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:turn-tangent}]
+For fixed $u\ge1$ the small singular values of $I+Q_u$, divided
+by $\epsilon$, converge to those of $c_uK_W$. Indeed the complementary
+block is invertible and both off-diagonal blocks are $O_u(\epsilon)$;
+block elimination uses multipliers $I+O_u(\epsilon)$ and changes the
+small block by $O_u(\epsilon^2)$. In terms of
+$s=|1+\e^{\mathrm i\theta}|$, the angular weight is
+\begin{equation}\label{eq:turn-weight}
+             f_r=\frac{r^2(4-s^2)}{s^2+r^2(4-s^2)} .
+\end{equation}
+Choose $r=\epsilon u^{7/8}$ and take $\epsilon\downarrow0$ first.
+The limit of $d F_r(Q_u)$ is
+\[
+        \sum_{j=1}^{\dim W}
+          \frac{4u^{7/4}}{c_u^2\sigma_j(K_W)^2+4u^{7/4}} .
+\]
+The error in \eqref{eq:turn-transfer} is at most
+$C u^{-1/4}\log(2+u)$, since $\delta=O(\epsilon)$.
+As $M\to a$, \eqref{eq:turn-conseq} and then $u\to\infty$
+give $\limsup_{\epsilon\downarrow0}q(T_\epsilon)\le\dim\ker K_W$.
+Use integrality. The exceptional determinant is a nonzero polynomial
+in $E$ since $W$ has even dimension (the empty determinant is one).
+Integrating along perturbations uniform in the unit ball gives the
+density assertion by bounded convergence.
+\end{proof}
+
+For total reversal we can make the observation at time of order
+$1/\epsilon$. This requires a longer comparison than fixed-time
+differentiation, but only near the scalar trajectory.
+
+\begin{lemma}[Opening the angles uniformly in dimension]\label{lem:turn-open}
+Under the assumptions of Theorem~\ref{thm:turn-uniform} there is
+$u\asymp1/\epsilon$ such that in the frame $X=-P$,
+\[
+ F_h(Q_u)\le C J_h(K)+C h^{-2}\epsilon^2\log^2(\e/\epsilon)
+ \qquad(0<h\le1).
+\]
+\end{lemma}
+\begin{proof}
+Let $p$ be as in Lemma~\ref{lem:turn-first}, $z=\int_0^t ap$,
+$\nu=p/a$ and $Y=P/p$. Then $Y(0)=I$ and
+\[
+ Y'=Y-\K_Y(I)+\nu(Y-YY^*Y)+(\epsilon/a)\K_Y E ,
+\]
+where prime denotes $\dd/\dd z$. For $Z=Y-I$ the linear part at
+$\epsilon=0$ is $-(1+2\nu)\sym Z+\skw Z$. The remaining terms after
+subtracting also the constant $\epsilon E/a$ have norm bounded by
+$C(\|Z\|+\epsilon)\|Z\|$ and derivative in $Z$ bounded by
+$C(\|Z\|+\epsilon)$. These are operator-norm estimates with constants
+independent of dimension: expand the two powers about identity, on
+a fixed ball where both Gram matrices differ from $I$ by less than
+$1/2$. The power series and their first two derivatives converge
+uniformly for the exponents in $[0,1]$.
+
+Stop when $\epsilon\e^z=\rho$ for a sufficiently small fixed $\rho$.
+On this interval $\|Z\|\le C\epsilon\e^z$: the linear propagator has
+norm at most $2\e^{z-s}$, and under a bound $A\epsilon\e^z$ the
+nonlinear integral costs at most $C(A^2+A)\rho\epsilon\e^z$.
+Choose $A$ large then $\rho$ small. The stopping time $u$ in
+physical units is comparable to $1/\epsilon$ by \eqref{eq:turn-first}.
+
+Compare with $\bar Y$ for the target $-aI+\epsilon K$. In the
+difference the constant forcing $\epsilon\sym E/a$ is stable, so
+its integral costs only $C\epsilon$. The remaining change in
+forcing at fixed $\bar Y$ is $O(\epsilon^2\e^z)$. Consequently
+$D(z)=\e^{-z}\|Y-\bar Y\|$ satisfies
+\[
+ D(z)\le C(\epsilon\e^{-z}+\epsilon^2 z)
+             +C\int_0^z \epsilon\e^s D(s)\,\dd s .
+\]
+The integrated coefficient is bounded by $C\rho$. Substituting
+the inhomogeneous bound in the Gronwall integral gives
+$D(z)\le C(\epsilon\e^{-z}+\epsilon^2(1+z))$.
+At the stop the two polar factors thus differ by at most
+$C\epsilon\log(\e/\epsilon)$, since polar decomposition is uniformly
+Lipschitz in this ball.
+
+For the comparison flow use the orthogonal planes of $K$. On a plane
+of frequency $k\ge0$, the same estimate from identity with perturbation
+size $\epsilon k$ gives
+\[
+ \bar Y-I=\frac{\epsilon}{a}(\e^z-1)k
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}
+ +O((\epsilon k\e^z)^2) .
+\]
+The linear term is skew and is unchanged by linearization of the
+polar factor. Thus at the stop both singular values of
+$I-\pol\bar Y$ are at least $c\rho k$ by reducing $\rho$ depending
+on $a,L$. The assertion is trivial on the kernel. Use the singular
+value perturbation bound on $I+Q_u=I-\pol Y$, and
+\eqref{eq:turn-weight}. For a comparison singular value larger than
+twice the perturbation use half its lower bound; otherwise use
+$1\le C(h^2/(h^2+k^2)+\epsilon^2\log^2(\e/\epsilon)/h^2)$.
+Summing gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:turn-uniform}]
+Use Lemma~\ref{lem:turn-open} and Proposition~\ref{prop:turn-transfer}
+with $r=h$, $\delta\le2L\epsilon$. This yields
+\eqref{eq:turn-count} and \eqref{eq:turn-loss}. For invertible $K$,
+$d J_h(K)\le h^2\|K^{-1}\|_F^2$. Choose $h^2=2C d b_\epsilon$ in
+\eqref{eq:turn-count}. For sufficiently small $c(a,L)$ in
+\eqref{eq:turn-exact} this is at most one since
+$\|K^{-1}\|_F^2\ge d/L^2$, and the count is strictly less than one.
+\end{proof}
+
+\subsection{Gaussian perturbations of arbitrary rotations}
+
+The previous results concern a prescribed direction of approach. For
+a random perturbation the unperturbed rotation may itself depend on
+dimension, with arbitrarily many angles approaching $\pi$ on arbitrary
+scales. The following conclusion is uniform over these centers.
+
+\begin{theorem}[Vanishing noise and increasing dimension]\label{thm:turn-smoothed}
+Let $a>0$, $O_d\in\SO(d)$ and $\|B_d\|\le L$ be deterministic.
+Let $G_d$ have independent real $N(0,1/d)$ entries, with arbitrary
+coupling across dimensions, and let $\epsilon_d\downarrow0$. Set
+\[
+ T_d=aO_d+\epsilon_d(B_d+G_d).
+\]
+Almost surely the targets eventually preserve orientation, and
+\begin{equation}\label{eq:turn-smoothed}
+ \frac{q(T_d)}d\longrightarrow0,\qquad
+ \frac{\|P_{t_d}-T_d\|_F^2}{2d}\longrightarrow0
+ \quad\text{whenever }\epsilon_d t_d\longrightarrow\infty .
+\end{equation}
+If $O_d=-I$ in even dimension, there is also the bound
+\begin{equation}\label{eq:turn-prob}
+ \Pr\{T_d\text{ is not learned}\}
+ \le C\e^{-cd}+C d^{3/2}\epsilon_d^{1/4}
+                         \sqrt{\log(\e/\epsilon_d)}
+\end{equation}
+for all sufficiently small $\epsilon_d$, with constants depending
+only on $a,L$. In particular exact learning has probability tending
+to one if $d^6\epsilon_d\log^2(\e/\epsilon_d)\to0$.
+\end{theorem}
+
+The first assertion allows any relation between dimension and noise
+size. The last, more restrictive condition is sufficient for detecting
+a single lost pair. There is no claim of optimality for that power
+of $d$. Both statements concern absolutely continuous target laws.
+The same conclusions hold on conditioning each target to preserve
+orientation, since the excluded probabilities are summable.
+
+\begin{lemma}[Gaussian skew perturbations with a deterministic shift]
+\label{lem:turn-skew}
+Let $A$ be any deterministic real skew matrix of size $j\le d$,
+and $Z$ skew with independent upper entries $N(0,1/d)$. Along
+any such sequence, almost surely for each fixed $s>0$,
+\begin{equation}\label{eq:turn-resolvent}
+ \limsup_{d\to\infty}\frac1d
+ \tr\frac{s^2 I}{s^2 I+(A+Z)^*(A+Z)}\le s .
+\end{equation}
+For every positive even $j\le d$ one also has
+\begin{equation}\label{eq:turn-inverse}
+ \Pr\{\|(A+Z)^{-1}\|_F>y\sqrt{jd}\}\le C/y\qquad(y>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $R=(sI-A-Z)^{-1}$ and $m=d^{-1}\tr R$, so $sm$ is the
+statistic in \eqref{eq:turn-resolvent} and $\|R\|\le1/s$.
+Revealing the independent strictly upper rows one by one gives
+$\operatorname{Var}(m)\le C/(ds^2)$ and
+$\Pr\{|m-\mathbb E m|>v\}\le2\exp(-c d s^2 v^2)$:
+changing a row and its skew counterpart changes the resolvent by
+rank at most two and norm at most $2/s$, so the bounded differences
+inequality applies with increments $4/(ds)$. Gaussian integration
+by parts gives
+\[
+ \mathbb E(ZR)=d^{-1}\mathbb E(R^*R)-\mathbb E(mR).
+\]
+Indeed for the coordinate $Z_{ij}$ the resolvent derivative is
+$R(e_i e_j^*-e_j e_i^*)R$. Consequently for $\bar m=\mathbb E m$,
+\[
+   ((s+\bar m)I-A)\mathbb E R
+    =I+d^{-1}\mathbb E(R^*R)-\mathbb E((m-\bar m)R).
+\]
+The last two terms have total norm at most
+$1/(ds^2)+C/(\sqrt d\,s^2)$. Invert on the left and take the
+normalized trace to get $\bar m(s+\bar m)\le1+o(1)$ for fixed $s$.
+Use summability of the deviation probabilities, first on positive
+rationals and then by monotonicity of $sm$.
+
+For \eqref{eq:turn-inverse} fix a unit vector $x$, take it as the first
+basis vector and use orthogonal invariance of $Z$. The compression
+of $A+Z$ to $x^\perp$ has a one-dimensional kernel almost surely
+by the nonvanishing of a maximal minor as a polynomial. Conditional
+on this compression, take a unit kernel vector $v$. Then $(A+Z)v$
+is a multiple of $x$ with scalar coefficient Gaussian of variance
+$1/d$ and arbitrary mean. Hence
+$\Pr\{\|(A+Z)^{-1}x\|>y\sqrt d\}\le C/y$.
+Now take $x$ independently uniform on the sphere. For every fixed
+$M$ of size $j$, $\mathbb E_x\|Mx\|^2=\|M\|_F^2/j$ and
+$\mathbb E_x\|Mx\|^4\le3\|M\|_F^4/j^2$ by the spherical moments.
+Thus with conditional probability at least $1/12$,
+$\|Mx\|^2\ge\|M\|_F^2/(2j)$. Apply this to $M=(A+Z)^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:turn-smoothed}]
+Write $\epsilon=\epsilon_d$, $E=B_d+G_d$, $O=O_d$. Except on an
+event of probability $C\e^{-cd}$, $\|E\|\le L+10$ by the net
+estimate of Section~\ref{sec:operators}. Work on the almost-sure
+event of eventual boundedness. The segment to $aO$ is eventually
+invertible, and in the $O$ frame $\delta\le C\epsilon$.
+
+\emph{The near-reversal space.}
+Fix an integer observation time $u\ge1$. Split off the spectral
+space $V$ of $|I+O|$ for $[0,\epsilon^{2/3}]$. At the unperturbed
+target, $Q_u^0$ preserves this splitting and satisfies
+\[
+ c(u)|I+O|\preceq |I+Q_u^0|\preceq C(u)|I+O|
+\]
+with strictly positive constants independent of dimension.
+Indeed on each scalar segment in the target frame the polar angle
+is a smooth function of the initial angle at fixed time, and only
+$\pi$ maps to $\pi$ modulo $2\pi$. Its derivative there is
+$\exp(\int_0^u ap)>0$, by the scalar angular equation.
+
+We claim that on $V$
+\begin{equation}\label{eq:turn-band}
+ (I+Q_u)_{VV}
+   =(\skw Q_u^0)_{VV}-\epsilon c_u(\skw E)_{VV}
+       +O_u(\epsilon^{4/3})
+\end{equation}
+in operator norm. The symmetric part of $I+Q_u^0$ there is
+$|I+Q_u^0|^2/2=O_u(\epsilon^{4/3})$. To evaluate the first derivative
+replace $O$ on $V$ by $-I$. The change in the derivative is
+$O_u(\epsilon^{2/3})$, and Lemma~\ref{lem:turn-first} applies to
+the modified rotation. Indeed on a fixed time interval the
+map from initial matrix and target to the final polar factor has
+uniformly bounded first and second derivatives in operator norm:
+the singular bounds give a common compact positive interval for
+the Gram spectra, the resolvent formula of Lemma~\ref{lem:oplocal}
+and its first two derivatives bound the field and the final polar
+map, and the two variational equations give the claim by Gronwall.
+This proves \eqref{eq:turn-band}. In particular the off-diagonal
+blocks are $O_u(\epsilon)$. The complementary block of $I+Q_u$
+has inverse norm $O_u(\epsilon^{-2/3})$, so eliminating it costs
+$O_u(\epsilon^{4/3})$ on the small block with left and right
+multipliers $I+O_u(\epsilon^{1/3})$. The same statements hold
+with the empty blocks omitted.
+
+\emph{Counting the displaced angles.}
+Set $r=\epsilon u^{7/8}$ as before. After division by
+$\epsilon c_u/\sqrt2$, the two main terms on the right of
+\eqref{eq:turn-band} have the law of $A+Z$ in Lemma~\ref{lem:turn-skew}.
+The compression space is deterministic and Gaussian entries are
+invariant under orthogonal changes of basis. The shift $A$ may
+grow with $d$. The complementary singular values contribute $o(1)$
+to $F_r$ for fixed $u$. On the small block, \eqref{eq:turn-weight}
+is bounded by $4r^2/(s^2+4r^2)$ for singular value $s$. This last
+function is $C/r$-Lipschitz and changes by $o(1)$ under a uniform
+relative $o(1)$ change of its argument. Thus the elimination errors
+are negligible, and \eqref{eq:turn-resolvent} gives simultaneously
+at all integer $u$,
+\[
+   \limsup_d F_r(Q_u)\le 2\sqrt2\, u^{7/8}/c_u
+                       =O(u^{-1/8})\qquad(u\to\infty).
+\]
+Here the displayed upper bound on the weight follows directly by
+increasing $4-s^2$ to $4$ in numerator and denominator.
+The transport error is $O(u^{-1/4}\log(2+u))$ and
+$1+v\le C u^{1/8}/\epsilon$. Apply \eqref{eq:turn-conseq},
+first letting $d\to\infty$ at fixed $u$, then $u\to\infty$.
+This proves \eqref{eq:turn-smoothed}.
+
+Finally when $O=-I$, $\sqrt2\,\skw E$ is a full-size shifted
+Gaussian skew matrix with the normalization of Lemma~\ref{lem:turn-skew}.
+Apply \eqref{eq:turn-inverse} to the exceptional event in
+\eqref{eq:turn-exact} and add the norm tail to obtain
+\eqref{eq:turn-prob}. All almost-sure statements used only summable
+exceptions for each fixed observation time, which also proves the
+conditioning assertion.
+\end{proof}
+
+\begin{corollary}[Uniform density at fixed dimension]\label{cor:turn-uniform-density}
+For each fixed $d$, $a>0$, $L<\infty$ and a matrix $G$ of independent
+$N(0,1/d)$ entries,
+\[
+ \lim_{\epsilon\downarrow0}
+ \sup_{O\in\SO(d),\,\|B\|\le L}
+ \Pr\{aO+\epsilon(B+G)\text{ is not learned}\}=0 .
+\]
+\end{corollary}
+\begin{proof}
+Fix a cutoff on $\|G\|$. Repeat the band argument at fixed $u$
+with $\epsilon\downarrow0$; all remainder estimates are uniform over
+the indicated centers and shifts on this event. The dimension $j$ of
+$V$ is even since nonreal angles occur in pairs and the multiplicity
+of $-1$ is even. For $j>0$, instead of the large-dimensional trace
+estimate use $\|(A+Z)^{-1}\|_F\le y d$, which fails with probability
+at most $C/y$ by \eqref{eq:turn-inverse}. Then
+\[
+ dF_r(Q_u)\le 8u^{7/4} c_u^{-2} y^2 d^2+o_u(1),
+ \qquad r=\epsilon u^{7/8},
+\]
+by bounding each resolvent weight by its numerator divided by the
+squared singular value. For $j=0$ only the remainder is needed.
+Take $u$ large depending on $d,y$ and the cutoff. The displayed
+bound and $d$ times the transport error then have sum less than one
+for all sufficiently small $\epsilon$, with room for $2d\delta/M$.
+Thus $q=0$. Let $y$ and the cutoff tend to infinity.
+\end{proof}

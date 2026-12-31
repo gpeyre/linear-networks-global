@@ -1,0 +1,328 @@
+\subsection{Three spectral clusters at arbitrary separation}
+\label{sec:transport-endpoints}
+
+The explicit width test leaves out even a single value halfway
+between two well separated groups. We now allow intermediate
+values. The key is to normalize the commutator $[D,W]$, rather
+than the adjoint $W$: an adjoint of unit size may become invisible
+as two singular values coalesce.
+
+\begin{theorem}[Stability under splitting spectral levels]
+\label{thm:transport-endpoints}
+Fix positive numbers $x_1<\cdots<x_k$, $k\ge2$. Suppose that
+for this simple spectrum every bounded unshifted common adjoint
+with two missing directions vanishes on every complete orbit
+of \eqref{eq:transport-common}. This holds, in particular, if
+$k\le4$ or if the distinct values pass one of the tests
+in \eqref{eq:transport-spectrum}. For any fixed $p,h\ge1$, there
+is a neighborhood of the ordered list
+\begin{equation}\label{eq:transport-endpoint-list}
+ (\underbrace{x_1,\ldots,x_1}_{p},\
+ x_2,\ldots,x_{k-1},\
+ \underbrace{x_k,\ldots,x_k}_{h})
+\end{equation}
+in which every simple spectrum has the same property.
+\emph{If $k=3$, the middle value $x_2$ may also have any
+fixed multiplicity.} The conclusion holds on every subinterval
+of the list with at least two entries and for
+polynomially bounded solutions of \eqref{eq:transport-adjoint}
+at sufficiently small $|\alpha|$ depending on the simple spectrum.
+\end{theorem}
+
+For example, consider values close to $(1,1,10,100,1000,1000)$.
+All three explicit tests fail on the full interval even as
+the two extreme clusters shrink to points. The theorem supplies
+a neighborhood without prescribing its radius. Only the
+approximating spectra are required to be simple; no conclusion
+about the rank of the target equations \emph{at} a repeated
+spectrum is needed. The extra assertion for three levels
+will follow from a four-dimensional energy calculation,
+Lemma~\ref{lem:transport-three-energy} below.
+
+\begin{proof}
+It suffices to prove the unshifted assertion on the full list.
+Indeed a solution on a sublist extends by zero on extra fixed
+active axes, and the tail argument at the start of the proof
+of Theorem~\ref{thm:transport-bands} applies at each simple
+spectrum. These observations also justify the sufficient tests
+in the statement by Lemma~\ref{lem:transport-common} and the
+preceding energy estimates.
+
+\paragraph{A nonzero limit even when gaps close.}
+Suppose simple diagonal $D_n$ tend to one of the lists $D$
+in the statement and admit nonzero bounded
+unshifted adjoints. Use the notation $W_n,S_n,G_n,H_n$ of
+\eqref{eq:bands-ambient}. The adjoints decay exponentially
+at both ends. Since a square-zero matrix commuting with a
+simple spectrum vanishes, we can normalize
+$\|S_n\|_{L^2(\R)}=1$. Fix $0<m<M$ enclosing all spectra.
+The two coupling terms in $\mathcal L^{\rm amb}$ have joint
+operator norm at most $2\|b_n\|_{\op}$. Integration of
+\eqref{eq:bands-ambient} therefore gives
+\[
+ m\le 2\int_\R |b_n|\,|S_n|^2\,\dd v
+ \le 2\sqrt{2\log(M/m)}\,\|S_n\|_\infty
+\]
+by \eqref{eq:transport-log-budget}. Also
+$|S_n'|\le 2M^2|S_n|$. Translate a maximum to zero.
+The uniform $H^1$ bound and compactness of the frames give
+a locally uniform subsequential limit of frames and
+commutators. The limit $S$ is nonzero, belongs to $H^1(\R)$,
+and satisfies
+\begin{equation}\label{eq:transport-closed-S}
+ 2S'=[D,\mathcal L_D^{\rm amb}(S)],\qquad HSG=0,\qquad
+                  P_x S P_x=0\quad(x\in\operatorname{spec}D),
+\end{equation}
+where $P_x$ projects onto the eigenspace $E_x$ of $D$.
+In fact each diagonal spectral block is constant by the
+differential equation and vanishes by square integrability.
+Also $S$ tends to zero at both ends by the $H^1$ bound.
+
+\paragraph{Removing fixed axes directly from $S$.}
+An eigenvector lying in either plane at one time stays there
+by uniqueness. We claim its row and column in $S$ vanish.
+This step matters because $W_n$ need not yet be bounded.
+For a fixed missing unit vector $e\in E_x$, put $z=Se$
+and $y=S^\top e$. Substituting its zero coupling row in
+\eqref{eq:transport-closed-S} gives
+\[
+     2y'=x(xI-D)y,\qquad
+     2z'=(D-xI)(DG+xH)z .
+\]
+The first equation forces $y=0$. In the second, $z\perp E_x$,
+so with the inverse taken on $E_x^\perp$ we have
+\[
+ \begin{aligned}
+ \big(z^\top(D^2-x^2I)^\dagger z\big)'
+   &=z^\top(D+xI)^{-1}(DG+xH)z\\
+   &=\tfrac12 z^\top\big[I+(D-xI)(D+xI)^{-1}(G-H)\big]z
+      \ \ge c_D|z|^2 .
+ \end{aligned}
+\]
+Indeed $G-H$ is orthogonal and all $|(\lambda-x)/(\lambda+x)|$
+are strictly less than one. Both endpoints vanish, so $z=0$.
+For a fixed active $e$, first $2z'=x(D-xI)z$ gives $z=0$.
+Then $2y'=-(D-xI)(DG+xH)y$, and the same argument applies
+with reversed sign.
+
+Delete all these fixed directions, denoting the remaining
+space by $F$. The projectors, $D$ and the frame equations
+split accordingly; the restriction of \eqref{eq:transport-closed-S}
+to $F$ has exactly the same form. In particular $S|_F\ne0$.
+There are one or two moving missing directions: if both were
+fixed the active complement would also be invariant under $D$.
+For every remaining level the projection of the moving missing
+space onto $E_x\cap F$ is surjective, since a vector orthogonal
+to this image would be a fixed active axis.
+
+\paragraph{Two moving directions.}
+Here no missing axis was fixed. The matrices $W_n(0)$ are
+bounded: otherwise a normalized subsequential limit would
+commute with $D$ and have its nonzero row space in the missing
+plane, giving a fixed missing eigenvector. The bound
+$|W_n'|\le M|S_n|$ now gives a locally uniform limit $W$
+with $S=[D,W]$. Compressing to $F$ gives an actual adjoint
+on the reduced orbit, since the deleted rows of $b^\top$
+vanish. We do not assume a uniform bound on $W$ at infinity;
+we have at least $|W(v)|=O(1+\sqrt{|v|})$.
+
+Write $l,u$ for the lowest and highest values remaining.
+Let $N_x$ denote the rows of $N$ in an orthonormal basis of
+$E_x\cap F$. In horizontal coordinates they satisfy
+\begin{equation}\label{eq:transport-extreme-row}
+       2N_x'=N_x(-x^2 I+xC+bb^\top)
+\end{equation}
+since $2N'=-D^2N+DNC+Nbb^\top$. The matrix
+$C$ has limits at both ends by monotonicity and $b\to0$
+by square integrability and bounded derivative. If $u$ has
+multiplicity two on $F$, $N_u$ is invertible. The logarithmic
+derivative of $|\det N_u|$ tends at $-\infty$ to
+$u(\tr C(-\infty)-2u)/2$. A strictly negative limit contradicts
+$|\det N_u|\le1$. Thus $C(-\infty)=uI$, and the active
+compression is strictly below $uI$ on that tail: every
+limiting plane contains the entire top eigenspace. The
+unshifted adjoint there has uniformly negative symmetric
+part by \eqref{eq:transport-jacobi}. Any nonzero solution
+grows exponentially backwards, a contradiction. A repeated
+$l$ gives the same contradiction forwards at $+\infty$.
+
+If the remaining spectrum is simple, the norm of the reduced
+$W$ is bounded by a constant times $|S|$, by the square-zero
+commutator estimate in Lemma~\ref{lem:transport-energy}.
+This contradicts the hypothesis on the distinct list,
+extending to deleted levels by zero.
+
+Otherwise we are in the three-level case. Both extremes
+must remain, and the middle level has rank exactly two.
+Thus the spectrum on $F$ is $(x_1,x_2,x_2,x_3)$. Projection
+of the missing plane onto the middle eigenspace is invertible
+by surjectivity. Its projection onto the two outer axes is
+also invertible: a nonzero kernel vector would give a fixed
+missing eigenvector of value $x_2$. Apply
+Lemma~\ref{lem:transport-three-energy}. Its energy is strictly
+increasing, yet tends to zero at both ends. Indeed the weight
+is constant within each eigenspace, so in the eigenbasis
+\[
+ |\ip{W}{[E,W]}|
+ \le\max_{i\ne j}\frac{|e_i-e_j|}{(x_i-x_j)^2}\,|S|^2,
+ \qquad (e_1,e_2,e_3)=(-1,0,1).
+\]
+This argument allows a neutral adjoint component within the
+middle eigenspace even at infinite time.
+
+\paragraph{One moving direction.}
+There is exactly one fixed missing axis $e\in E_x$. On $F$
+the spectrum is simple by surjectivity, and the moving line
+has a unit representative $n$ with every coordinate nonzero.
+We show that $S|_F$ still comes from a genuine adjoint, even
+if $W_n(0)$ diverges. In this paragraph use index $a$ for the
+approximating sequence to distinguish it from the line $n$.
+
+Fix a time. For $z\ne x$ the rows $P_z W_a$ are bounded.
+Indeed the off-diagonal spectral blocks are bounded by the
+commutators, since the limiting levels are separated. A
+nonzero normalized limit of unbounded rows would thus give a
+missing eigenvector of value $z$, impossible. Here one may
+take normalized limits of the whole block $P_zW_a$; the
+fixed spectral projections are diagonal in the original basis.
+Consequently the columns $W_a P_z$ are bounded too.
+
+Pass to limits of these rows and columns compressed to $F$.
+Their off-diagonal entries are prescribed by $S_{ij}/(D_{ii}-D_{jj})$
+in an eigenbasis on $F$. Every row other than the possible
+row of value $x$ is proportional to $n^\top$, and every column
+other than the possible column of value $x$ is orthogonal
+to $n$, by $W_a=G_aW_aH_a$. If $x$ is present, complete
+the remaining row by requiring $n^\top W=0$; this is possible
+since $n_x\ne0$ and agrees with all the prescribed entries by
+the column orthogonality. Thus at this time there exists a
+matrix $W=GWH$ on $F$ with $[D,W]=S|_F$.
+
+Start the actual reduced adjoint there with this value.
+Its commutator agrees with $S|_F$ for all times by uniqueness
+in \eqref{eq:transport-closed-S}. It is therefore nonzero
+and bounded by the same simple-spectrum estimate, contradicting
+the single-line argument in Lemma~\ref{lem:transport-common}.
+This finishes the proof.
+\end{proof}
+
+\begin{lemma}[Equally spaced weights for three levels]
+\label{lem:transport-three-energy}
+Let $D$ have spectrum $(x_1,x_2,x_2,x_3)$, $0<x_1<x_2<x_3$,
+and let $E$ have the same eigenspaces with values $-1,0,1$.
+Assume the missing two-plane projects invertibly onto both
+the middle eigenspace and its orthogonal complement.
+For any nonzero unshifted adjoint $W=UVN^\top$,
+\[
+                 \frac{\dd}{\dd v}\ip W{[E,W]}>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The spacing of the weights matters here. We give an exact
+coefficient check of the four-dimensional inequality. All
+blocks below refer to the \emph{fixed} splitting into outer
+and middle axes, in that order. From \eqref{eq:bands-ambient},
+or by multiplication in the moving frame,
+\[
+  2W'=[DGD,W]-GD(W+W^\top)DH .
+\]
+Adding $cI$ to $D$ adds $c[D,W]$ to this expression, since
+$GW=WH=W$ and $WG=HW=0$. Its contribution to the energy
+derivative is nonnegative for $c\ge0$, by the common ordering
+of $D$ and $E$. Subtract $x_1 I$ and divide by $x_2-x_1$;
+the latter only changes the derivative by a positive factor.
+Write $E_0=\diag(-1,1)$, $L=\diag(-1,\rho)$ with
+$\rho=(x_3-x_2)/(x_2-x_1)>0$. Thus $E=E_0\oplus0$ and the
+normalized target is $I+(L\oplus0)$.
+
+Denote the outer blocks of $G,H,W$ by $R,J,X$, respectively,
+so $J=I-R$. The two projection assumptions give $0\prec R\prec I$.
+In particular $X\ne0$: writing $U_o,N_o$ for the outer
+rows of the frames, $X=U_oVN_o^\top$ with both outer
+matrices invertible. The outer blocks of $WW^\top$ and
+$W^\top W$ are $XJ^{-1}X^\top$ and $X^\top R^{-1}X$.
+Put $B=L+LRL$ and $C_0=\sym(E_0 B)$. In the equation for
+$2W'$ the first term after normalization is $[B\oplus0,W]$
+and the remaining term is $-G(L(X+X^\top)L\oplus0)H$.
+Pairing with $[E,W]$ gives the quadratic form
+\begin{align*}
+ \mathcal Q(X)
+ &=\tr C_0(XJ^{-1}X^\top+X^\top R^{-1}X)
+   -\tr E_0(XBX^\top+X^\top BX)\\
+ &\quad-\ip{R E_0 X-X E_0 J}{L(X+X^\top)L}.
+\end{align*}
+In particular the mixed entry of $C_0$ vanishes because
+the two nonzero weights are opposite.
+
+To check positivity, parametrize the positive matrix $R^{-1}-I$ by
+\[
+ R^{-1}-I=\begin{pmatrix}l+m&-z\\-z&n\end{pmatrix},
+ \qquad l,n>0,\quad m\ge0,\quad z^2=mn .
+\]
+This covers the whole domain by the Schur complement. Put
+$\delta=1+l+m+n+l\,n$. Then
+\[
+ R=\delta^{-1}\begin{pmatrix}1+n&z\\ z&1+l+m\end{pmatrix},
+ \quad \det R=1/\delta,\qquad \det J=l\,n/\delta .
+\]
+Let $K$ be the symmetric coefficient matrix of
+$\delta\,l\,n\,\mathcal Q$ in the order
+$(X_{11},X_{12},X_{21},X_{22})$. It has polynomial entries
+and $K_{14}=0$. The following table certifies the leading
+minors in the permuted order $(1,4,2,3)$. For the second
+minor use $K_{11}K_{44}$.
+\[
+\begin{array}{c|c|r|r|r}
+ I & a & \#\text{ terms} & \text{least coefficient}
+                              &\text{sum of coefficients}\\\hline
+ 1    &2&44&1&175\\
+ 4    &2&104&1&550\\
+ 142  &2&1040&1&149625\\
+ 1423 &4&4080&1&104894375
+\end{array}
+\]
+Here the polynomial is $\delta^a\det K_{I,I}$ after replacing
+$z^2$ by $mn$. All powers of $z$ cancel after reduction and
+each row has a term independent of $m$, so the inequalities
+are strict even for $m=0$. For reproducibility, form $K_{ij}$
+by polarizing $\delta\,l\,n\,\mathcal Q$ on matrix units, expand
+each determinant by permutations and collect powers of
+$l,m,n,\rho$. The accompanying \texttt{transport\_three\_levels.py}
+performs these steps over the integers. Sylvester's criterion
+gives $\mathcal Q(X)>0$, as required.
+\end{proof}
+
+\paragraph{Why the reduction precedes the choice of weights.}
+Already in dimension four, no fixed $E=\diag(c_1,c_2,c_3,c_4)$
+with $c_1<c_2<c_3<c_4$ makes this energy nondecreasing at
+every plane for all simple spectra. Take
+$D_t=\diag(1,2,t,t+1)$, $t>2$, and write
+$P=\lim_{t\to\infty}D_t/t=\diag(0,0,1,1)$.
+Choose the active plane spanned by $e_2$ and
+$u=(e_1+e_3+e_4)/\sqrt3$, and set $W=e_2 z^\top$ with
+$z$ in the missing plane. At this instant the formula for
+$2W'$ gives $2W'/t^2\to-W P G P$, hence
+\[
+ \lim_{t\to\infty}t^{-2}\frac{\dd}{\dd v}\ip W{[E,W]}
+ =\tfrac13(z_3+z_4)\big((c_3-c_2)z_3+(c_4-c_2)z_4\big).
+\]
+The two linear factors are independent and $z_3,z_4$ are
+free, so the derivative can be negative. Strict negativity
+persists at nearby planes with no fixed axis. This rules
+out a universal weighting by index alone; it gives no
+bounded adjoint along a complete orbit.
+
+\paragraph{Implication for the target problem.}
+Apply the theorem also to each contiguous sublist of
+\eqref{eq:transport-endpoint-list}, using the ratio test for
+a single level. Shrinking finitely many neighborhoods makes
+the additional test in $\mathsf E$ hereditary. In particular,
+near any fixed list with three distinct values of arbitrary
+multiplicities, or four with simple interior levels, every
+simple spectrum admits transport through all pair changes.
+Corollary~\ref{cor:transport} then
+gives local almost-sure learning at each regular pair loss,
+and Theorem~\ref{thm:below-triples} gives the same conclusion
+near every three-axis half-turn. The neighborhoods of rotations
+can depend on the split spectrum.

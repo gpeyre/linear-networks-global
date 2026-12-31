@@ -1,0 +1,758 @@
+\section{Connected products and the second exchange}
+\label{sec:connected}
+
+For a departure from $\{1,4\}$ the product $V p_r u_r$
+in Theorem~\ref{thm:int} can be large without moving $z$.
+Indeed $V$ joins $b$ to the turning plane, whereas
+$p_r u_r$ lies entirely on two other axes. In this section
+we measure the terms that actually connect the blocks.
+This requires retaining some repeated factors. For example,
+the two occurrences of $x$ in $Vx^2p_r u_r$ are the only
+way to reach the second block and come back.
+
+\begin{theorem}[Either pair of cost three]\label{thm:connected}
+Let $d\ge4$. For almost every simple positive spectrum,
+on every analytic curve \eqref{eq:selection-curve} leaving
+$\{1,4\}$ or $\{2,3\}$, every Taylor order of the first
+angle products decays faster than every exponential in $u$.
+For an open cone of such departures from a fixed pair,
+the fast symmetry \eqref{eq:successive-sym} holds.
+There is no gap condition on the intermediate split.
+\end{theorem}
+
+Only $\{1,4\}$ needs a proof, by
+Theorem~\ref{thm:log-transfer}. Keep the notation of
+Section~\ref{sec:intervening}. If the first angular rate
+$\rho$ is finite, then $c>a+2b$ and the trajectory has
+a second wait of length
+$D_n=((\rho-\zeta)/\nu)n+o(n)$ by Lemma~\ref{lem:int-odd}.
+We prove that the growing coordinate $z$ measures this same
+wait with an exponent from a discrete list. The arithmetic
+contradiction in Theorem~\ref{thm:int} then applies again.
+The difficulty is to show that the incoming term detected
+by the new measurement has a nonzero growing coefficient.
+
+\subsection{The paths that can move the common tilt}
+
+Use the graph of Section~\ref{sec:int-fixed} in the
+\emph{original} coordinates. Vertices $0,1$ are the
+turning plane and axis $a$. The four edges between them
+are $x,K_{12}$ (even) and $W,\Phi$ (odd); $w$ is an odd
+loop at $0$. The even and odd edges from an active vertex
+$i=b,r$ to $1$ are $p_i,u_i$, and to $0$ they are $z_i,v_i$.
+Include the fast edges as in Lemma~\ref{lem:anchor-loop}.
+Even and odd refer to transposition. A walk is even if it
+traverses an even number of odd edges, counting repetitions.
+
+Let $\mathcal C$ be the products on even walks from $b$ to
+$0$ minimal under deletion of factors. Any reordering of
+the remaining factors into such a walk is allowed when
+testing minimality. Use the weights of $\mathcal A^\flat$
+with the following extra rule: two copies of $K_{12}$
+give $y^2$, two copies of $\Phi$ give $f^2$. Two different
+special edges still give $K_{12}\Phi/L$.
+For brevity set
+\[
+  Y_r=V p_r u_r,\qquad
+  \mathcal E_r=\{x,y\}\cup\{E_s,\widetilde E_s:s\ne r\},
+  \qquad
+  \mathcal T_r=\{W,f\}\cup\{T_s,\widetilde T_s:s\ne r\},
+\]
+where $r,s$ range only over axes above four. Thus
+$E_s=p_s z_s$, $\widetilde E_s=u_s v_s$,
+$T_s=u_s z_s$, $\widetilde T_s=p_s v_s$.
+The two sets are the even and odd paths from $1$ to $0$
+avoiding $b,r$.
+
+\begin{lemma}[Connected list]\label{lem:connected-list}
+The slow entries of $\mathcal C$ are the slow entries of
+$\mathcal A^\flat$ except $Y_r$, together with
+\begin{equation}\label{eq:connected-list}
+ \begin{gathered}
+  Y_r p^2,\quad Y_r U^2,\quad Y_r z_r^2,\quad Y_r v_r^2,\\
+  Y_r D_1D_2,\qquad D_1,D_2\in\mathcal E_r
+                       \quad\text{or}\quad D_1,D_2\in\mathcal T_r .
+ \end{gathered}
+\end{equation}
+Use unordered pairs with repetition, excluding a pair
+of different paths through the same further axis.
+\end{lemma}
+
+\begin{proof}
+All the old slow products other than $Y_r$ are connected,
+as is seen from the lists in Lemmas~\ref{lem:int-table}
+and~\ref{lem:int-silent}. The sign rule gives exactly
+the Euler degree condition with endpoints $b,0$, together
+with even parity. Thus each is an even walk and remains
+minimal. Conversely any new minimal walk contains a
+minimal product for the signs alone. This must be $Y_r$.
+The remaining edges have even degrees at all vertices
+and even total parity.
+
+Contract the two components of $Y_r$ to vertices
+$B=\{b,0\}$ and $A=\{1,r\}$. Every other vertex meets only
+$0,1$. Pair incidences at each other vertex, using a
+crossing from $0$ to $1$ whenever possible. This decomposes
+the remainder into crossing paths and loops at $A$ or $B$.
+Connectivity guarantees at least one crossing and the
+even degrees imply an even number. Take any two crossings.
+If their endpoints before contraction agree and their
+parities agree they suffice together with $Y_r$. Otherwise
+there is a smaller even walk, as follows.
+
+A crossing on $b,1$ together with one on $0,1$ gives
+a shorter even walk between $b,0$: insert the odd loop
+$p_r u_r$ if needed. A crossing on $b,1$ together with
+one on $0,r$ needs just one of $p_r,u_r$. For crossings
+on $0,1$ and $0,r$, start with $V$ and choose one of
+$p_r,u_r$ to make the return loop odd. These exhaust
+the possible different endpoints. With endpoints fixed,
+two opposite parities give an odd loop, which suffices
+with $V$ alone. The crossing paths must therefore consist
+of two copies of one edge, or of two $0,1$ paths of the
+same parity. Two different such paths through the same
+axis contain $z_s v_s$. In the listed cases neither
+crossing can be removed and the loop through $r$ is
+needed to compensate the odd $V$. This proves the list.
+\end{proof}
+
+\begin{lemma}[Equation for connected products]\label{lem:connected-lift}
+The bounds of \eqref{eq:interaction-lift} hold for $\mathcal C$.
+The limiting slow equation is triangular by total degree, with
+decay rates at the splits obtained by addition. Its subspace
+supported on the old connected entries is invariant and the
+equation there is the old equation with $Y_r$ deleted.
+At the middle split the $z$ row is the only growing row.
+The complementary rows have a uniform strictly negative
+logarithmic growth bound in a fixed weighted norm on small
+late boxes, up to inputs from $z$ which tend to zero.
+\end{lemma}
+
+\begin{proof}
+Substituting in one edge of a walk preserves its endpoints
+and parity. Use the connected support factorization of
+Lemma~\ref{lem:anchor-loop}, including two copies of each
+even-power edge of the support. A minimal walk never repeats
+a vertex with the same accumulated parity. In particular
+it uses an edge at most twice. If a pair of copies can be
+removed while keeping the remaining support connected,
+it is not minimal. Thus a repeated edge is the only
+connection across a cut of that support. This applies also
+to products with fast factors.
+
+\paragraph{Paying for two traversals.}
+For a single special edge or the pair $K_{12},\Phi$ use
+the weight argument of Lemma~\ref{lem:int-table}. The
+additional check is a product requiring two copies of one
+special edge. Choose a minimal subwalk needing the fewest
+logarithmic weights. If it needs two, the support with
+the special edges removed cannot already contain an even
+walk, nor can a walk using one of each special edge suffice.
+In particular, when a doubled edge is essential, removing
+both copies separates the nontrivial components: otherwise
+one could delete them. The estimates below refer to the
+full monomial before deletion.
+
+Here are details of the division by $L^{-2}$. An output
+already weighted twice supplies that factor. In an output
+weighted once it is enough to gain one more factor when
+a new special edge is required. The mixed and divided fast
+velocities have this bound. For the special velocities use
+the frame terms in \eqref{eq:ray-logmean} and the proof of
+Lemma~\ref{lem:log-rows}: in $K_{12}'$ the frame term is
+$(K_{11}-K_{22})\bar\Omega_{12}$, and in $\Phi'$ it is
+half a difference of frame velocities. Their dependence
+on $K_{12},\Phi$ costs $O(1/L)$, since the connection
+matrices depend on them only through the mixed velocities.
+The intrinsic terms are $O(L/t)$ with all fixed derivatives.
+This also deals with the weight-one output containing
+both different edges. Whichever factor is differentiated,
+the remaining factors contain at most one copy of each
+edge. A doubled crossing thus requires dependence on a
+special edge in the substituted velocity.
+
+For an unweighted output differentiate one mixed or fast
+edge. Through first order in $1/L$ the only special dependence
+of a mixed velocity is linear in the entries of the matrices
+\[
+  \exp(\Phi J_2) K\exp(-\Phi J_2),\qquad
+  \exp(-\Phi J_2) K\exp(\Phi J_2)
+\]
+by \eqref{eq:ray-logmean}. The remainder is $O(L^{-2})$
+in each fixed derivative. Each off-diagonal
+entry is a combination of $K_{12}\cos(2\Phi)$ and
+$(K_{11}-K_{22})\sin(2\Phi)$. Its odd support requires
+only one crossing: any even copies of the other edge can
+be deleted without breaking that connection. A diagonal
+entry involves $\cos(2\Phi)$ or $K_{12}\sin(2\Phi)$.
+The latter uses one edge of each type. The former can
+supply two powers of $\Phi$ but no connection. Indeed
+hold the two diagonal logarithms fixed as independent
+scalar coefficients in the first correction. The mixed
+field still respects direct sums, since multiplication
+by a diagonal matrix on the small side acts separately
+on each row. Its remaining support already connects the
+endpoints with the required parity. Two even powers from
+this diagonal coefficient can therefore be discarded.
+This proves the extra factor also in the unweighted rows.
+In a fast row divided by $L$, the principal damping is
+independent of both special edges. The moving-frame terms
+already carry $1/L$ before applying this argument to the
+mixed velocities. Thus even after paying for both crossings
+their coefficients are $O(1/L)$; they give no limiting
+forcing of a fast row by slow entries alone.
+The same reasoning by parity projections and bounded
+derivatives works for bounded real $K$ on the wait.
+On a complex box the factorizations are holomorphic.
+
+\paragraph{Limits and degree.}
+After factoring, a discarded ordinary charged coordinate
+tends to zero on the arc. The same holds for a discarded
+special coordinate by the unscaled limit in the proof of
+Lemma~\ref{lem:log-rows}. In the double division above this
+uses the second-order remainder with bounded derivatives,
+not merely its size. The coefficients have limits by the
+expansion of the inverse in \eqref{eq:ray-logmean} through
+second order. The frame changes are analytic in the mixed
+coordinates. Thus a surviving substitution keeps all
+undifferentiated factors and replaces one edge by at least
+one edge. In particular the new rows cannot receive an old
+input. Differentiating $Y_r$ leaves the nonempty neutral
+product of the two connectors, and differentiating a
+connector leaves $Y_r$ itself. Neither can occur in an old
+minimal product. In an old row any monomial that was
+previously assigned to $Y_r$ now either uses a new product
+or has a vanishing coefficient after extraction. This
+proves the asserted restriction. The divided fast damping
+retains a fast factor, is triangular by degree and acts
+diagonally within each degree on the arc, as in
+Lemma~\ref{lem:interaction-lift}.
+
+At the splits the linear mixed velocities are diagonal in
+the limit. A special derivative has zero limiting linear
+part there. For compact shapes during the wait, order the
+rows first by the number of ordinary mixed factors and,
+within that number, by the number of logarithmic weights
+($0,1,2$). A decrease in the number of mixed factors in
+the input requires a discarded small mixed entry or a
+mixed velocity with no mixed input, which vanishes at the
+split. At fixed mixed count a leading nondiagonal mixed
+substitution must gain a logarithmic weight in the input:
+the uncorrected part is diagonal, and every correction
+costs at least $1/L$. A special derivative without an
+additional mixed entry vanishes at the split, including
+after the extra division: the frame velocities then vanish
+and the intrinsic terms are $O(L/t)$. These observations
+give triangularity uniformly, even if $K_{12}$ is only
+bounded. The new slow entries all contain $V$ and otherwise
+only factors of nonnegative terminal cost. Apply fixed
+successive weights to this finite triangular system, with
+a large weight on the fast norm as in
+Theorem~\ref{thm:int}. The $z$ column into the complement
+vanishes at the split, proving the last assertion.
+\end{proof}
+
+\subsection{Which columns can occur?}
+
+We use the logarithmic weights as specified, so identities
+between products below hold before passing to the limit.
+The word input refers to the free coefficient of an incoming
+series at the first split, not to the subsequent forced
+entries of the solution.
+
+\begin{lemma}[Square inputs]\label{lem:connected-square}
+At almost every spectrum, a finite disk exponent for
+$\mathcal C$ selects one old connected input or an input
+$Y_r D^2$ from \eqref{eq:connected-list}. In the latter
+case $D$ can be any of
+\[
+  p,\ U,\ z_r,\ v_r,\ x,\ W,\ y,\ f,\quad
+          E_s,\ \widetilde E_s,\ T_s,\ \widetilde T_s
+          \quad(s\ne r).
+\]
+For $D=y$ or $f$ a component of $V F_r^0$ of the same
+rate is allowed, but its coefficient is fixed by the
+square input.
+\end{lemma}
+
+\begin{proof}
+Use the finite Taylor system of Lemma~\ref{lem:two-jets}
+and exclude proper polynomial coincidences of shifted costs.
+We describe the remaining equalities. Put $k(Y_r)=
+\kappa_V+r^2$. Add to this the costs of both connectors
+in \eqref{eq:connected-list}. For $p,U$ these are
+$\alpha,\nu$, for $z_r,v_r$ they are $r(r\mp d_4)/2$,
+and for the paths through $s$ the costs are
+\[
+          s^2\pm s(a+d_4)/2,\qquad
+          s^2\pm s(a-d_4)/2 .
+\]
+The remaining ones are $k_x,k_W,0,0$.
+Comparison of the coefficients of each further index
+squared and of its products with $a,d_4$ identifies
+that index and its role. In particular with three further
+axes, $r$ is the only one with no linear term in that
+index; the other two have their path types determined by
+the signs. With a single index, the doubled $z_r,v_r$
+costs are distinguished by the term $\mp rd_4$.
+Comparing the remaining coefficients in $a,b,c,d_4$,
+the only new coincidence, including arbitrary shifts
+by rational multiples of $cg/2$, is
+\begin{equation}\label{eq:connected-triple}
+              Y_r y^2,\qquad Y_r f^2,\qquad V z_r v_r .
+\end{equation}
+The old equalities of Lemma~\ref{lem:int-tie} are unchanged,
+except for the deletion of $Y_r$.
+
+We detail the eigenspace at \eqref{eq:connected-triple}.
+On the $y^2$ input, keep the factor $yV$ and replace
+$p_r$ by $z_r$ or $u_r$ by $v_r$. At the split the two
+ratios of the resulting rows to the input are
+\begin{equation}\label{eq:connected-ratios}
+    A_1=\frac{r-a}{d_4-a},\qquad A_2=-\frac{a+r}{d_4-a}.
+\end{equation}
+Indeed the velocities from $yp_r,yu_r$ are respectively
+$r(a-r)/2,-r(a+r)/2$, by the first correction in
+\eqref{eq:ray-logmean}, and the differences of output
+minus input decay rates are $-r(d_4-a)/2,r(d_4-a)/2$.
+The forcing of $V z_r v_r$ from these two rows cancels:
+it is $-r(a+r) A_1/2+r(a-r) A_2/2=0$.
+The $f^2$ input gives the same calculation with $a$
+replaced by $-a$ and $p_r,u_r$ interchanged. There are
+no further terms into $V z_r v_r$ here: one of $z_r,v_r$
+must be retained and only the single special substitution
+can supply the other at order zero. The two squares do
+not feed each other. Thus the repeated eigenvalue is
+semisimple.
+
+The equalities that select the actual input are
+\begin{align}
+ (Y_r y^2)(Y_r f^2)&=(\Delta F_r^a/L)^2 J^2,
+       \qquad \Delta=\log(d_4/a), \label{eq:connected-choice}\\
+ (Y_r y^2)(V z_r v_r)&=(yV T_r)(yV\widetilde T_r),\nonumber\\
+ (Y_r f^2)(V z_r v_r)&=(fV E_r)(fV\widetilde E_r).\nonumber
+\end{align}
+After division by the squared normalization the first
+right-hand side tends to zero. At most one square can
+survive. If it does, take the first nonzero Taylor
+coefficient in the other two identities, at twice the
+selected order. For a unit $y^2$ input the initial
+coefficient of $V z_r v_r$ must be $A_1 A_2$, with the
+corresponding signed formula for $f^2$. In particular
+this coefficient is regular at the order-two tests below.
+
+For a mixed path $D_1\ne D_2$ use
+\[
+ (Y_r D_1D_2)^2=(Y_r D_1^2)(Y_r D_2^2).
+\]
+If its distinct cost were selected, at least one square
+would vanish in the initial eigenvector in that Taylor
+slot. Indeed choose $D_i$ with the larger number of
+edges. Its square has degree at least the degree of the
+mixed input. A higher degree cannot be reached and at
+equal degree the split substitutions on the new rows
+are diagonal: the only changes between linear connectors,
+$y\to x,f\to W$, vanish there. The square has a different
+cost, so the identity at twice the first Taylor order
+excludes the mixed input. This argument does not preclude
+mixed entries later forced by a square.
+
+For the other repeated costs the product argument of
+Lemma~\ref{lem:int-tie} uses only old connected rows.
+The shifted pair $wV,xWV$ is separated by the identical
+$1/L$ calculation there. Indeed the new rows receive
+no old inputs in the limiting system, and at the exact
+split and its turning variation even the first correction
+cannot take a product of degree two into one of degree
+three or more. For the double weights expand the inverse
+through one additional order to get that correction;
+the intrinsic terms remain $o(1/L)$ after both divisions.
+There is no new shifted coincidence with either slot.
+The finite-array projection and disk remainder argument
+therefore apply as before. This proves the lemma.
+\end{proof}
+
+\subsection{Transmission of the squares}
+
+\begin{lemma}[Growing coefficient of a connected input]
+\label{lem:connected-transfer}
+At almost every spectrum every input selected in
+Lemma~\ref{lem:connected-square} has nonzero growing
+coefficient in $z$ at the middle split.
+\end{lemma}
+
+\begin{proof}
+For the old connected entries this is
+Lemma~\ref{lem:int-silent} and the invariant subspace of
+Lemma~\ref{lem:connected-lift}. For the additional squares
+we give the residue tests in detail. A test of order $n$
+means that the incoming cost minus the receiving cost is
+$n\lambda_1$. As before the receiver must itself transmit
+on the test surface.
+
+The meromorphic argument of Lemma~\ref{lem:int-table}
+applies in the connected system. In the new double divisions
+the terms with two actual crossings come from the second
+small-side logarithmic correction, or from multiplying a
+first correction by an already weighted factor. To check
+the dependence on the active values in the former case,
+expand the inverse in \eqref{eq:ray-logmean}: terms with
+an active logarithm have at most one small logarithm.
+By the cut argument in Lemma~\ref{lem:connected-lift}
+they cannot supply the double crossing. The term with two
+small logarithms is independent of the active logarithm.
+Thus the signed active parameters in the tests below
+enter polynomially before division by the clock speed.
+One can also keep $a>0$ whenever a double logarithmic
+input is involved, by varying the signed active $r$.
+Terms depending on the fixed weight $\Delta$ use its
+physical value; a zero of $\Delta$ can be avoided.
+
+\paragraph{Connections by a single ordinary edge.}
+The table gives the coefficient in the receiving equation
+at order zero. The first four arrows have receivers
+independent of $r$.
+\[
+\begin{array}{c|c|c|c}
+ D\text{ in }Y_rD^2 &\text{receiver}&\text{test}&\text{coefficient}\\ \hline
+ p & pVU & r^2=ab &-a(a-b)\\
+ U & pVU & r^2=-ab &-a(a+b)\\
+ x & xWV & r^2=ac &-a(a-c)\\
+ W & xWV & r^2=-ac &-a(a+c)\\
+ z_r & U T_r & r(2r-a-d_4)+b(d_4-a)=0 &(a-r)(d_4+b)/2
+\end{array}
+\]
+The $v_r$ case is the last row with signed $r$, interchanging
+$T_r,\widetilde T_r$ as in Lemma~\ref{lem:int-silent}.
+In the first two rows keep one of the repeated factors and
+$V$, and apply \eqref{eq:fast-cubic} with $i=h=a,j=b,k=r$.
+The next two use $j=c$ instead. For the last row keep
+$u_r z_r$ and substitute $V p_r z_r$ in $U'$. These
+coefficients are unchanged at the indicated resonances.
+There is no intermediate term: on ordinary entries at the
+split the first nonlinear mixed substitution is cubic, and
+the weighted special derivatives receive no ordinary input
+in the limit. In particular the repeated edge is not counted
+twice: we differentiate the receiving monomial, where the
+factor being replaced occurs once.
+
+The last receiver depends on $r$. On its test surface put
+$b=r(d_4+a-2r)/(d_4-a)$ and vary $a$ through zero in the
+unweighted subsystem for $U T_r$. Twice the gap to $z$ is
+\[
+           r(2r+a-d_4)+b(d_4+a)
+                        =4ar(d_4-r)/(d_4-a).
+\]
+There is a simple pole into $z$, with numerator
+$-(d_4-r)(a+b)/2$ by Lemma~\ref{lem:int-extra}.
+The other equality there is with $pE_r$ at order zero,
+unreachable in the same degree. No terminal ratio is forced
+to be a nonpositive integer. This verifies the receiver
+also for the signed case. The first four receivers transmit
+generically since their parameters vary over an open set.
+
+\paragraph{Connections via another active axis.}
+The two additional tests, now with $s\ne r$, are
+\[
+\begin{array}{c|c|c|c}
+ D &\text{receiver}&\text{test}&\text{coefficient}\\ \hline
+ E_s &Y_s z_s^2&r^2=as&-a(a-s)\\
+ T_s &Y_s z_s^2&r^2=-as&-a(a+s).
+\end{array}
+\]
+For example differentiate $u_s$ in $V p_s u_s z_s^2$
+using $p_s p_r u_r$ in the first test, and $p_s$ using
+$u_s p_r u_r$ in the second. Again the substitution drops
+degree by two and is the full order-zero numerator.
+For the tilded paths use signed $s$, so the receiver is
+$Y_s v_s^2$. The preceding tests give the nonzero
+receiving coefficient; it is independent of $r$.
+
+\paragraph{The two logarithmic connections.}
+For $Y_r y^2$ take the order-two test
+\begin{equation}\label{eq:connected-log-test}
+                 r(d_4-a)=2cg,\qquad
+                  Y_r y^2\longrightarrow yV T_r .
+\end{equation}
+The equal-rate entry $V z_r v_r$ specified by
+\eqref{eq:connected-choice} cannot enter a degree-four
+row. The quotients of $Y_r xy$ and $yV T_r$ by the input
+satisfy, respectively,
+\[
+ \begin{aligned}
+ j'&=A((a-A)j+D_\theta)/2,\\
+ k'&=(D_\theta^2+r(C-a))k/2+(a-r)(r+D_\theta j)/2 .
+ \end{aligned}
+\]
+Indeed the only nondiagonal substitution in the receiver
+keeps $yV u_r$ and replaces $z_r$ by the $yp_r,xp_r$
+terms of \eqref{eq:interaction-z}. The change of $x$
+in $Y_r xy$ supplies the first equation. Thus
+$j=gl/(d_4-a)+O(l^3)$ and $k(0)=(r-a)/(d_4-a)$.
+The order-two numerator is
+$-rg(r-a)/(2(d_4-a))$, exactly as in
+\eqref{eq:interaction-res}. For $Y_r f^2$ use $fV E_r$
+and replace $a$ by $-a$ in the two quotients, using
+$z_r'\big|_{Wu_r,fu_r}$ from the calculation for
+$WU,fU$ in Lemma~\ref{lem:int-table} with $b$ there
+replaced by $r$. The numerators are generically nonzero.
+
+We verify that $yV T_r$ transmits on
+\eqref{eq:connected-log-test}; the $f$ computation is the
+same with signed $a$. Set $c=1$, $d_4=d'$ for this check.
+On the surface $a=d'-2(d'-1)/r$ the order-zero pole of
+$yV T_r$ into $yp$ from Lemma~\ref{lem:int-extra} occurs at
+\[
+       b=\frac{r(d'-r^2-1)}{d'r-d'+1}.
+\]
+It is simple in $b$, and the numerator $-(a+r)(d'+b)/2$
+does not vanish identically. To test $yp$ on this intersection
+let $d'=(r^2+2)/(2-r)$, $0<r<2$. Then $b=r$, $a=-r$,
+and $b(d'-a)=2(d'-1)$ is its order-two pole into $z$.
+Indeed on the intersection the difference is
+\[
+ b(d'-a)-2(d'-1)
+   =-\frac{2(d'-1)(d'r-2d'+r^2+2)}{d'r-d'+1}.
+\]
+The numerator of the $yp$ test is nonzero. The incoming
+gap of $xp$ from $z$ in units of $\lambda_1$ is $(r+2)/r$,
+and the terminal ratios of $yp,xp$ are
+\[
+       \frac{(r-2)^2}{r^2+2},\qquad
+       \frac{r^3-2r^2+4r+4}{r(r^2+2)} .
+\]
+They give no obstruction. The continuation to negative
+$a$ in this last step is only in the polynomial subsystem
+$yp,xp,z$. Equivalently, test the resulting meromorphic
+coefficient in the free parameters $r,d'$ and then restrict
+back to the physical sign of $a$. The reflected subsystem
+$fU,WU,z$ gives the same check. These successive tests
+establish nonidentity, not a simultaneous residue at a
+multiple pole.
+
+\paragraph{Checking for other resonances.}
+For reproducibility we give the full comparison rule.
+No axis absent from the input and the four original axes
+is needed. Delete $V F_r^a$ for every extra $r$ from the
+old tables, then append \eqref{eq:connected-list}. There
+are $15+25+10=50$ costs with one extra axis, and
+$15+2\cdot25+24+2\cdot22=133$ with two. The added costs
+per axis are $\kappa_V+r^2$ plus the following list:
+\[
+ \begin{gathered}
+  2\alpha,\quad 2\nu,\quad r(r-d_4),\quad r(r+d_4),\\
+  h_i+h_j,\qquad i\le j,\qquad
+  h=(k_x,0,k_{E_s},k_{\widetilde E_s})
+       \ \text{or}\ (k_W,0,k_{T_s},k_{\widetilde T_s}).
+ \end{gathered}
+\]
+Omit the last two entries of each $h$ if there is no
+$s$ and omit $(i,j)=(3,4)$ otherwise.
+At $c=1$, let $k$ be the incoming cost of the test.
+Substitute the indicated parameter in each cost $k_i$;
+write $\bar k_i$ for the polynomial with $c,d_4$
+interchanged \emph{before} substitution. The table records
+all additional constant integer values of
+$2(k-k_i)/(d_4-1)$, excluding the input and receiver.
+\[
+\begin{array}{c|c|l}
+ D&\text{substitution}&\text{other slots, order}\\ \hline
+ p,U&a=\pm r^2/b&-\\
+ x,W&a=\pm r^2&wV,\ -1\\
+ z_r&b=r(d_4+a-2r)/(d_4-a)&-\\
+ E_s,T_s&a=\pm r^2/s&-\\
+ y&a=d_4-2(d_4-1)/r & V F_r^0,\ 0;\ Y_r f^2,\ 0;\
+                                  yV\widetilde T_r,\ -2\\
+ f&a=-d_4+2(d_4-1)/r& V F_r^0,\ 0;\ Y_r y^2,\ 0;\
+                                  fV\widetilde E_r,\ -2
+\end{array}
+\]
+There is no constant nonpositive integer
+$2(\bar k_i-\bar k_z)/(d_4(d_4-1))$ for $i\ne z$.
+These are polynomial checks: after clearing denominators
+compare the coefficients of the numerator and denominator
+for proportionality. In the auxiliary $U T_r$ test use
+$a=0$, $b=r(d_4-2r)/d_4$; the sole extra incoming
+equality is $pE_r$ as noted above. In the auxiliary
+$yV T_r$ test into $yp$ the only additional constant
+incoming ratios are $-2,-4$ for $V F_r^0,yV\widetilde T_r$;
+neither auxiliary test has a forced terminal pole.
+Here only the old connected subsystem is needed.
+The accompanying script \texttt{check\_connected.py} independently
+enumerates the walks by recording each vertex together with
+the parity on arrival. It checks these comparisons and the
+grouping of costs modulo the clock, including the 288 products
+with three extra axes. Three suffice for the latter check:
+the coefficient of each squared extra index identifies its
+presence, and no product uses more than three.
+
+Negative orders are irrelevant to the recursion. At order
+zero in the last two rows the coefficients are prescribed
+by \eqref{eq:connected-choice} and are regular at the test.
+Therefore every tested pole has nonzero residue in the
+terminal coefficient, proving the lemma.
+\end{proof}
+
+\subsection{Comparing the waits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connected}]
+Suppose $\rho$ is finite. Keep the angular records of
+Lemma~\ref{lem:int-odd}. First take any sufficiently small
+positive disk parameter for which that lemma reads the wait.
+At the second exit $z$ is bounded away from zero at fixed
+exit radius. Since $D_n=O(n)$, the forward bound of
+Lemma~\ref{lem:connected-lift} gives a lower bound
+$\exp(-Bn)$ on the connected disk norm at the first scale,
+for some finite $B$.
+
+Here the lower bound is only along the records, and need
+not hold at the disk center. To apply the proof of
+Lemma~\ref{lem:two-jets}, choose the truncation there with
+$(N+1)\sigma>C+B+2$. If the finite array never entered
+the slow cone, it would decay faster than every exponential.
+The unit-interval estimate for the remainder in that proof
+would then bound the disk norm by $o(\exp(-Bn))$: the
+initial remainder and the forcing from time $s$ gain the
+factor $\exp(-((N+1)(\sigma-\epsilon)-C)(n-s))$.
+The same contradiction excludes a selected decay rate
+strictly greater than $B$. Thus the finite-array argument
+gives a connected disk exponent $\theta_{\rm c}\le B$
+and, on a subsequence of the original records, a nonzero
+normalized profile. In particular
+\[
+           \theta_{\rm c}=k+j\sigma,\qquad j\ge0,
+\]
+with $k$ now an entry cost of the connected list.
+Now take a common small positive parameter avoiding zeros
+of the three normalized profiles (angular, returning tilt
+and connected). This is possible by analyticity. Use
+Lemma~\ref{lem:int-odd} at this parameter and denote
+\emph{its} wait by $D_n$ in both calculations below.
+No comparison of exit times for different parameters
+is required.
+
+By Lemmas~\ref{lem:connected-square}
+and~\ref{lem:connected-transfer} the $z$ coefficient
+is nonzero. The normalized solution enters the growing
+cone on a late fixed translate. Shrinking the middle
+box, the complementary block bound of
+Lemma~\ref{lem:connected-lift} keeps its norm below
+$\epsilon|z|$ throughout the wait. Indeed at equality
+its logarithmic growth bound is strictly negative up
+to an arbitrarily small input from $z$, while
+$(\log|z|)'=\lambda+O(\epsilon)$. Consequently
+\[
+          \theta_{\rm c}=\lambda\lim_n D_n/n,
+          \qquad
+          \rho-\zeta=\frac{a+b}{c-b}(k+j\sigma).
+\]
+Here the entry magnitude on the late translate is
+$\exp(-\theta_{\rm c} n+o(n))$, the exit magnitude is
+of order one at each fixed radius, and we let
+$\epsilon\downarrow0$ after taking $n\to\infty$.
+
+The left-hand side is one of countably many quadratic
+polynomials without the monomial $a d_4$. Every new
+entry cost is positive at $c=b$: it contains $\kappa_V$
+and $r^2$, and the remaining costs there are nonnegative.
+The pole argument following \eqref{eq:two-impossible}
+therefore still excludes the identity. For the sole
+old exception $k_z$ cancellation requires $j=m$ and
+introduces $a d_4$ as in Theorem~\ref{thm:int}. Outside
+the union of these null sets, $\rho$ cannot be finite.
+
+Cauchy's estimate and bounded propagation give the
+assertion about Taylor orders. For the cone conclusion
+choose a common first exchange on a subcone and polarize
+as in Theorem~\ref{thm:successive}. For $\{2,3\}$ use
+Theorem~\ref{thm:log-transfer}.
+\end{proof}
+
+\begin{corollary}[A triple with one smaller direction]
+\label{cor:connected-triple}
+Fix any simple positive spectrum and any three indices
+$2<j<k\le d$. Every rotation on axes $2,j,k$, with identity
+elsewhere, has a full neighborhood of almost-sure convergence
+except possibly the single rotation reversing $j,k$.
+The exception is also covered if
+$\min(j,k-2)\le3$ or $\mathsf E(1,k)$ holds.
+In particular the entire family on $2,3,k$ is covered
+for every $k>3$, without any spectral ratio condition.
+\end{corollary}
+\begin{proof}
+Success is open. The signed exception is covered under
+the stated alternatives by Theorem~\ref{thm:below-triples}.
+Every other failure loses a pair starting at index two
+by Theorem~\ref{thm:middle} on the triple. Its defect on
+the triple is at most one; inserting the one smaller
+axis increases the bound by at most one, as in
+Corollary~\ref{cor:below-second}. In the proof of
+Lemma~\ref{lem:below-cutoff} we may therefore take $h=2$.
+After removal of the closed family of joint codimension
+at least two, a boundary cone can only start at a pair
+of cost at most three. For cost two use
+Theorem~\ref{thm:fast-symmetry} and for cost three use
+Theorem~\ref{thm:connected}. No intermediate spectral
+test is now needed. The closure and odd tangent argument
+of Lemma~\ref{lem:below-cutoff} excludes accumulation of
+these cones, giving the result. For the whole family use
+compactness.
+\end{proof}
+
+In dimension five, for example, this leaves only the
+triple $3,4,5$ outside the unrestricted three-axis
+neighborhood results: combine the corollary with
+Corollary~\ref{cor:jets-triple} and
+Theorem~\ref{thm:below-triples}. This statement concerns
+neighborhoods in the full target space. It gives neither
+a uniform radius nor a covering of all rotations. Even
+the fast symmetry at a cone point is a necessary condition,
+not a contradiction at an arbitrary fully coupled rotation.
+
+\begin{corollary}[Three-axis families at clustered spectra]
+\label{cor:bands-triples}
+Let $d\ge4$ and fix a simple spectrum satisfying $\mathsf E(1,d)$.
+There is an open neighborhood in the full target space of
+the following families at this spectrum in which almost every
+target is learned:
+\begin{enumerate}
+\item all three-axis half-turns;
+\item all rotations supported on a triple $i<j<k$ for which
+\[
+ i\le2\qquad\text{or}\qquad \beta_{i+1}<2\beta_1
+           \qquad\text{or}\qquad \beta_k\le(13/5)\beta_i .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The spectral test passes to every prefix. Thus Theorem~\ref{thm:below-triples}
+covers the half-turns. For $i\le2$ apply
+Corollaries~\ref{cor:jets-triple} and~\ref{cor:connected-triple},
+including their signed exceptions. The last alternative follows
+from Corollary~\ref{cor:below-rotations}.
+
+Suppose now that $\beta_{i+1}<2\beta_1$. Success is open. At any
+failure other than a half-turn, the argument in the proof of
+Corollary~\ref{cor:below-prefix} gives defect at most $i$:
+the triple costs at most one by Theorem~\ref{thm:ray},
+and there are only $i-1$ axes below both losses.
+By Lemma~\ref{lem:below-cutoff} with the spectral test we
+need only check pairs of cost at most $i$. They lie in the
+first $i+1$ axes and $\beta_{i+1}<2\beta_1$, as required.
+Compactness of these finitely many rotation families and
+the free orthogonal frames gives a finite subcover.
+\end{proof}
+
+For two bands satisfying \eqref{eq:transport-width} with $q=2$
+and $l$ values in the lower band, this covers every triple
+except possibly those starting at $i=l\ge3$: if $i<l$ use
+the second alternative, and if $i>l$ use the third.
+For three clusters of arbitrary sizes and separation,
+Theorem~\ref{thm:transport-endpoints} gives the half-turn
+conclusion once the clusters are sufficiently tight.
+For instance, take two values near $1$ and any positive
+numbers of values near $M$ and $2M$, for fixed $M>256$.
+Then \emph{all} three-axis rotations are covered: for $i>2$
+the ratio $\beta_k/\beta_i$ is close to $1$ or $2$.
+None of the explicit tests in \eqref{eq:transport-spectrum}
+applies to the full spectrum in this example.

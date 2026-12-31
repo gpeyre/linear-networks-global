@@ -1,0 +1,285 @@
+\section{Which components can separate failure from success?}
+\label{sec:component-test}
+
+Consider the set of starts losing a given pair $I$. It always
+contains a simple example: reverse the two axes in $I$ and fix
+all the others. While this rotation fails, its component cannot
+explain a positive probability of failure in the regimes below.
+The argument uses the connected component in the \emph{whole}
+loss set, without first cutting it into regular pieces.
+
+For a pair $I=\{i,j\}$ in index notation, call the following
+the \emph{pair condition} at $D$:
+\begin{equation}\label{eq:component-pairs}
+ I\in\{\{1,2\},\{1,3\},\{1,4\},\{2,3\}\}
+ \quad\text{or}\quad
+ \text{\eqref{eq:successive-test} holds for every }
+                 \{1,2\}\prec H\prec I .
+\end{equation}
+Use the singular values indexed by $H$ in that test. The condition
+is open, passes to lower pairs, and holds for all pairs if
+$\beta_d<2\beta_1$. For the four displayed pairs no restriction
+on the gaps is needed, by Theorems~\ref{thm:fast-symmetry}
+and~\ref{thm:connected}.
+
+\begin{theorem}[Learning near a whole component]\label{thm:component-tube}
+Let $d\ge4$. Fix \emph{any} simple positive spectrum $D$ and
+a pair $I$ satisfying \eqref{eq:component-pairs}. On the slice
+at $D$ let $K$ be a connected component of $\mathcal C_I$.
+Suppose $K$ contains a rotation acting as $-I_2$ on the lost
+plane and as any successful rotation on its complement.
+Then in an open neighborhood of $\{D\}\times K$ almost every
+target is learned. For almost every choice of $D$ the conclusion
+also holds in a rotation neighborhood of $K$ on the slice itself.
+
+For the joint neighborhood conclusion it suffices that:
+\begin{itemize}
+\item the joint component containing $\{D\}\times K$ admits no
+fast symmetry reversing the missing angle;
+\item at one point of $K$, every small rotation ball contains a
+success for almost every sufficiently nearby spectrum.
+\end{itemize}
+The spectral neighborhood in the second condition may depend
+on the ball.
+\end{theorem}
+
+\begin{proof}
+At the specified point rotate only the reversed plane. Nonzero
+small angles give successes by Theorem~\ref{thm:plane}. Moreover
+no $g$ reversing the missing angle can be fast there. Indeed
+the first variation is supported on that plane, is nonzero
+and is skew by transposition. It solves a scalar linear equation
+with coefficient $O(1/t)$: the two entries of the diagonal
+predictor are of order $1/t$ in absolute value, and $\K_X$ in
+\eqref{eq:flow} is homogeneous of degree two on this block.
+Thus its norm is bounded below by a negative power of $t$.
+Theorem~\ref{thm:component} excludes every such joint symmetry
+on the component. Openness of success gives the second condition.
+
+At any point of $K$, Theorem~\ref{thm:ordered} leaves only
+pairs $\preceq I$ nearby. At generic nearby spectra an open
+cone of departures from one such pair to a strictly lower
+one forces a fast symmetry by \eqref{eq:component-pairs} and
+Theorems~\ref{thm:successive} and~\ref{thm:connected}. No
+sequence of such cone points can approach the point of $K$:
+choose constant signs on a subsequence. By
+Theorem~\ref{thm:component} the rotation estimates at these
+points hold jointly, with a common lower rate bound on a
+small spectral box (take any rate below $\inf\beta_1^2$).
+Lemma~\ref{lem:singular-closed} and
+Proposition~\ref{prop:successive-closed} give a joint fast
+symmetry at the limit reversing its own missing angle.
+This contradicts the first condition by propagation on the
+joint component. The exceptional spectra are excluded
+simultaneously for all pairs.
+
+Cover $K$ by small connected rotation balls, each avoiding such
+cones at all generic spectra in some neighborhood of $D$.
+On each such slice in a ball, either there is no success or
+almost every rotation succeeds.
+Indeed, positive measure of failures gives interior for some
+pair by local analyticity. If the ball also contains a success,
+a ball inside that interior tangent to its relative boundary
+gives the excluded cone. The contact must lose a strictly
+worse pair: at equality the local analytic equations extend
+the interior across the contact.
+
+Start with a ball supplied by the second condition.
+Any point of $K$ can be reached by a finite
+chain of overlapping balls in the cover, by connectedness.
+Intersect the finitely many spectral neighborhoods along this
+chain. At each generic spectrum there, almost every rotation
+in the first ball succeeds. Its open overlap with the next
+ball therefore contains a success, and the dichotomy propagates
+along the chain. This gives a product neighborhood at each
+point, even for an exceptional center $D$. Use a countable
+subcover and Fubini. For the reversed plane and generic
+$D$ the starting ball contains a success on that very slice,
+so the argument includes it.
+\end{proof}
+
+\begin{corollary}[No rank threshold at the prescribed blocks]
+\label{cor:component-blocks}
+In Corollaries~\ref{cor:improper-prescribed} and~\ref{cor:improper-two},
+if $j\ge5$ and
+\[
+                       \beta_{j-1}<\beta_1+2\beta_2 ,
+\]
+the joint neighborhood conclusion holds for \emph{every}
+prescribed center, regardless of its rank. It extends to
+the entire connected component of the slice losing $\{1,j\}$
+through that center. Neither $j$ nor $\beta_j$ is bounded.
+\end{corollary}
+\begin{proof}
+Every intermediate pair is $\{1,h\}$ with $h<j$, so the bound
+implies \eqref{eq:component-pairs} by the calculation following
+\eqref{eq:successive-test}. The two block constructions give
+a local analytic family parametrized by all nearby spectra
+and possibly additional rotation variables, with full rotation
+rank arbitrarily close to the center. The family can be
+restricted to a connected parameter box. A fast joint symmetry
+would extend to a full-rank point, contrary to
+Proposition~\ref{prop:singular-odd} at first order.
+A nonzero analytic minor gives full rank almost everywhere
+in each smaller box. By Fubini, each small rotation ball
+therefore contains a regular point for almost every sufficiently
+nearby spectrum. Since the first lost index is one,
+Corollary~\ref{cor:transport} gives successes on that slice.
+Apply Theorem~\ref{thm:component-tube}.
+\end{proof}
+
+\input{strong-axis}
+
+\subsection{Excluding a component with one decoupled coordinate}
+
+Call axis $i$ decoupled if $Re_i=\pm e_i$. In the original target
+this means that the corresponding left and right singular vectors
+agree up to sign. No condition is imposed on the rotation of the
+other axes.
+
+\begin{proposition}[A decoupled coordinate]\label{prop:component-axis}
+At a simple spectrum a rotation with a decoupled coordinate
+cannot be in the joint interior of a set losing a fixed
+nonempty set of indices. If it loses a pair, its entire joint
+component admits no fast symmetry reversing the missing angle.
+\end{proposition}
+
+\begin{proof}
+Suppose first $R e_i=-e_i$. Vary only the positive target
+value $r=\beta_i$ on a small interval preserving the order.
+The other block loses an odd number of directions independently
+of $r$. By Theorem~\ref{thm:improper-rank} the equations
+involving $i$ have independent differentials on the mixing
+rotations except at finitely many values. This rules out
+joint interior. For a lost pair, a joint fast symmetry would
+propagate along the interval by Theorem~\ref{thm:component}.
+At a regular value the old equations have zero mixing
+differential by reflection in $i$. But
+Proposition~\ref{prop:singular-odd} at order one puts the
+angular row in the span of the even rows. The angular row
+is new and odd, contradicting independence.
+
+Suppose $R e_i=e_i$. Theorem~\ref{thm:strong-rank} rules out
+joint interior on either side of the largest lost value:
+a joint open set of this fixed split would force all the
+rotation derivatives of its equations to vanish throughout
+an interval of $r$. For a lost pair, suppose a joint fast
+symmetry exists. We claim its rotation estimates continue
+to every $r>0$, keeping the indices fixed even across ties.
+
+Indeed, the old trajectory is unchanged, and the scalar
+solves $\dot z=z^2(r-z)$, $z(0)=1$. Around each $r>0$ the
+base paths in the fixed frames of \eqref{eq:chart} are
+holomorphic in $r$ on a common disk for all late times:
+the scalar enters a uniformly attracting neighborhood of
+$r$ at a fixed finite time. Keep all tilt coordinates,
+including neutral ones at a tie, and take $F$ constant.
+The expansion of Lemma~\ref{lem:chart} before removal of
+the kernel still gives a limiting linearization
+$\diag(-M,0)$ in physical time. Thus the analytic tests
+$B_\alpha(r)$ of Theorem~\ref{thm:component} apply directly
+along this family without projection. They vanish on a
+first interval by that theorem. The identity principle
+on overlapping disks extends vanishing to $(0,\infty)$.
+Only orders zero, one and two are needed here.
+
+Take $r$ large. Proposition~\ref{prop:singular-odd} gives
+$j^2\mathcal E_o\in(j^2\mathcal E_e)$, with the angle in
+the odd rows. Apply the operation in \eqref{eq:strong-rank}
+to this identity. The multipliers contribute only their
+constant values, since the equations and their first
+$w$-derivatives vanish at the base. Thus the angular row
+of \eqref{eq:strong-rank} is a linear combination of the
+even rows, contradicting surjectivity.
+\end{proof}
+
+\begin{theorem}[One coordinate suffices]\label{thm:one-coordinate}
+Let $d\ge4$ and fix any simple spectrum $D$. Suppose $R$ has
+one decoupled coordinate and loses a pair $I$ satisfying
+\eqref{eq:component-pairs}. In an open neighborhood of
+$(D,R)$ almost every target is learned. The neighborhood can
+include the entire connected component of the rotation slice
+at $D$ losing $I$ through $R$. For almost every $D$ the conclusion
+also holds on the slice itself, simultaneously for all such $R$.
+\end{theorem}
+
+Thus the other block can be an arbitrary matrix, subject to the
+indicated loss of rank. For example, with $R=\diag(Q,1)$ the
+old rotation $Q$ can be nonsymmetric, and the positive scalar
+can lie below, between or above the two lost values.
+For the first four pairs in \eqref{eq:component-pairs} the
+statement is independent of every gap size.
+
+\begin{proof}
+We first record a generic slicing fact. For almost every
+simple $D'$, every rotation in the interior of a fixed split
+on its slice is also interior for the same split jointly.
+Indeed cover the split by countably many product boxes of
+Lemma~\ref{lem:local}. If any equation is nontrivial in one
+box, evaluate it at one fixed rotation where the resulting
+spectral function is nontrivial. An open set of zeros on a
+slice forces that function to vanish by analyticity in the
+rotation variables, excluding only a null set of spectra.
+In boxes of identities the assertion is immediate.
+
+Fix such a nearby generic $D'$ and the same rotation $R$.
+If it fails, it loses a pair $I'\preceq I$ by
+Theorem~\ref{thm:ordered}. By Proposition~\ref{prop:component-axis}
+its split has no slice interior at $R$. Also no fast joint
+symmetry can reverse its angle. We claim that successes
+accumulate at $R$ on this slice. Otherwise take a small ball
+consisting of failures. In it the split $I'$ is a proper
+analytic subset. Some other pair has interior arbitrarily
+close to $R$ by local analyticity and the finite list of
+pairs. Pick interior points tending to $R$ and inscribe balls
+about them tangent to the complement of their own interior.
+Their radii are at most the distances to $R$. The contacts
+therefore converge to $R$ and give precisely the forbidden
+sequence of cone points in the proof of
+Theorem~\ref{thm:component-tube}. This proves the claim.
+
+Both conditions of that theorem now hold at $D$, including
+when $D$ itself is exceptional. When it is generic the same
+argument supplies successes on its own slice.
+\end{proof}
+
+\input{several-axes}
+
+\subsection{A necessary disconnection}
+
+\begin{corollary}[An extra component would be necessary]
+\label{cor:component-extra}
+Let $d\ge4$. For almost every simple $D$, suppose failures
+have positive Haar measure in a connected open rotation
+domain containing $I_d$, in which all failures lose pairs
+satisfying \eqref{eq:component-pairs}. Then for some pair
+$I\ne\{1,2\}$ the \emph{joint} loss set $\mathcal C_I$
+over the entire simple ordered chamber is disconnected.
+A component separate from the diagonal reversal carries
+one fast angle-reversing symmetry throughout. On that
+component the joint differential of the split equations
+is everywhere deficient in row rank. Moreover, every rotation
+in it satisfies $Re_i\ne\pm e_i$ for every coordinate $i$.
+\end{corollary}
+
+\begin{proof}
+The interior-ball argument in Theorem~\ref{thm:component-tube}
+gives a cone at a strictly worse pair $I$. Apply the corresponding
+cone theorem, then both assertions of Theorem~\ref{thm:component}.
+The component cannot contain the diagonal reversal, by its
+skew variation. The rank assertion is
+Proposition~\ref{prop:singular-odd} at order one. Apply
+Proposition~\ref{prop:component-axis} to exclude decoupled axes.
+\end{proof}
+
+Two useful choices of domain follow from
+Lemma~\ref{lem:superlevel} and the lost-sum bound.
+At arbitrary gaps take $b_{\rm eff}<\min(\beta_1+\beta_5,
+\beta_2+\beta_4)$, with $\beta_5=+\infty$ in dimension four.
+Only the four displayed pairs in \eqref{eq:component-pairs}
+can occur. If $\beta_d<2\beta_1$, take instead
+$b_{\rm eff}<\sum_{j=1}^4\beta_j$ to allow every pair.
+In dimension four this last domain misses only $-I_4$.
+The remaining question here is whether a separate component
+with the stated properties exists. The argument does not assert
+that arbitrary analytic loss sets are connected.

@@ -1,0 +1,809 @@
+\section{Transversality through several groups of returning directions}
+\label{sec:through-returns}
+
+The limiting return law of Section~\ref{sec:return-clock} does
+not distinguish a single failing angle from a shrinking interval
+of failing angles. To make this distinction at a fixed positive
+spread we follow the derivative in the last angle as the other
+planes recover. We restrict how late they can recover but put no
+lower bound on the time between two recoveries.
+
+Write $s_i=s_i(I+U^*)$ in increasing order and
+$\delta=(\beta_d-\beta_1)/\beta_d$. We work at fixed dimension
+with $\beta_d$ in a compact subinterval of $(0,\infty)$.
+For the estimates divide the target and predictor by $\beta_d$
+and multiply time by $\beta_d^2$. Thus in normalized coordinates
+$D=I+B$, $\|B\|_{\op}=\delta$ and $X_0=kU^*$ with $k=1/\beta_d$.
+We keep the positive factor fixed when varying the rotation.
+
+\begin{theorem}[A linear angular threshold in every dimension]
+\label{thm:through-returns}
+For $d\ge4$ there exist $C_d,\delta_0>0$ such that, for each
+fixed positive factor with $0<\delta<\delta_0$, every failure with
+\begin{equation}\label{eq:through-threshold}
+                             s_4\ge C_d\delta
+\end{equation}
+lies locally on a $C^1$ hypersurface of rotations containing all
+nearby failures. The hypersurface is a graph in the signed angle
+of the plane nearest reversal. In particular this part of the
+failure set is Haar-null.
+
+More generally let $2\le q<d$ be even and let $s_{q+2}=+\infty$
+if $q+2>d$. If $s_{q+2}\ge C_d\delta$, then locally at every
+loss of at least $q$ directions the locus of such losses is a
+$C^1$ graph of codimension $q(q-1)/2$ in rotation space. Its
+dependent coordinates are all the skew entries of the initial
+rotation on the $q$-dimensional cluster nearest $-1$.
+
+In fact, fix a $q$-plane $C$ and a rotation $Q_+$ on its
+orthogonal complement with $s_1(I+Q_+)\ge C_d\delta$.
+Among \emph{all} $Q_C\in\SO(C)$ there
+is exactly one for which $U^*=Q_C\oplus Q_+$ loses at least
+$q$ directions. It loses exactly $q$. In particular for $q=2$
+there is exactly one failing angle on the entire circle.
+\end{theorem}
+
+The point of \eqref{eq:through-threshold} is uniformity when
+$s_6,s_8,\ldots$ also tend to zero. For instance, in dimension
+six two pairs may return at times of orders $\delta^{-1/3}$ and
+$\delta^{-9/10}$, or both at order $\delta^{-9/10}$ with a
+separation of order $\delta^{-1/2}$. The theorem treats these
+configurations with the same bound. When the third plane stays
+away from reversal there are stronger estimates in
+Section~\ref{sec:frame-selection}.
+
+\paragraph{Proof strategy.}
+Consider first $q=2$. Observe the system just after the other
+planes have recovered, at time $t_e$ comparable to $1/s_4$.
+The entry graph of Proposition~\ref{prop:fixed-graph} then gives
+one equation for failure. We show that changing the initial
+angle at speed $s_4$ changes the skew coordinate in this
+equation at speed bounded away from zero, while its effect on
+the other entry coordinates tends to zero as $\delta/s_4\to0$
+and $s_4\to0$. The difficulty is that the derivative of a
+recovering radius can grow by a factor of order $t_e$.
+Lemma~\ref{lem:through-pass} separates this large radial motion
+from the much smaller change in the relative orientation of
+the left and right singular spaces. The proof concludes by
+continuation from the scalar target to count the solutions of
+the entry equation on the whole circle.
+
+\subsection{Data carried to the next group}
+
+We prove a sequential estimate. Norms $|\cdot|_1$ include the
+value and one first variation at the base point. All cuts, times
+and scalar normalizing factors are fixed during differentiation.
+Bars refer to the scalar target $I$ with the same initial rotation,
+in its initial planar decomposition. Orient the planes so their
+angles are $\pi-\epsilon_i$, allowing a signed last offset.
+An identity block is included among the already learned directions.
+
+\begin{proposition}[Transfer to a slower cluster]\label{prop:through-slow}
+Consider a sequence with $\delta\to0$. Split off a final even
+block $C$ of angles whose offsets have magnitude at most $1/H$.
+Let $1/S$ be the smallest offset outside $C$, capped at one.
+Suppose
+\[
+          S/H\to0,\qquad \delta S\to0 .
+\]
+Vary the initial skew angle on $C$ at speed at most $1/H$,
+keeping all other initial blocks fixed. We also allow a symmetric
+variation of $B$ of norm at most $\delta$. After subselection,
+at some $t_e\asymp S$ there are separate left and right frames
+$U_x,V_x$ for the split into learned block $P$ and $C$.
+Writing $Q=U_x^*V_x$, $Y=tX_C$, we have at $t_e$
+\begin{align}
+ |U_x-I,V_x-I|_1&=O(\delta S),&
+ |Q_{PC},Q_{CP}|_1&=O(\delta),\label{eq:through-frame}\\
+ |Q_{CC}-I|_1&=O(\delta^2 S),&
+ |Q_{PP}-I|_1&=O(\delta),\label{eq:through-diag}\\
+ |\sym(Y-\bar Y)|_1&=O(\delta),&
+ |\skw(Y-\bar Y)|_1&=O(\delta S/H+\delta^2 S).
+ \label{eq:through-data}
+\end{align}
+For angular speed at most $1/S$ the same conclusions hold with
+the skew estimate in \eqref{eq:through-data} replaced by
+$O(\delta)$ for the derivative. The retained block is
+arbitrarily close to $I$ in $|\cdot|_1$
+by choosing the observation sufficiently late on this scale,
+and tends to $I$ if $S\to\infty$. Its skew part is $O(\delta)$
+in this norm when $S\to\infty$, up to an exponentially decaying
+scalar transient. All estimates hold for the operator norm of
+the indicated variations, equivalently for a fixed finite basis.
+\end{proposition}
+
+We prove the proposition in three steps. First we describe a
+Taylor approximation for the part that has not yet returned.
+We next propagate it between successive time scales. Finally we
+give the comparison near the poles; this is where a large
+variation in a returning radius must be kept separate from a
+variation of the polar factor.
+
+\paragraph{Taylor approximation on an unreturned block.}
+For any union $F$ of the initial planes that are still small,
+write $Y_F=tX_F$, and let $V_F(t)$ be the first variation of
+$\bar Y_F(t)$ in the symmetric target direction $B_{FF}$, from
+the original initial time. It is linear in $B_{FF}$, including
+its size. At a block diagonal predictor the derivative of a
+diagonal block uses only the corresponding diagonal perturbation.
+Thus restrictions of $V_F$ to smaller unions give exactly their
+own first variations. We will maintain in horizontal frames
+\begin{equation}\label{eq:through-remainder}
+     |Y_F-\bar Y_F-V_F|_1\le C\delta^2 t .
+\end{equation}
+The reference and $V_F$ are always expressed in the original
+block coordinates. Horizontal transport is initialized by direct
+rotations at each split.
+
+If the offsets on $F$ are at most $C/T$, for $1\ll t\le\rho T$
+put $h=t/T$, with $\rho$ small. Then
+\begin{align}
+ |\bar Y_F+I|_1&\le C\big(h+\log(\e+t)/t\big),&
+ |\skw\bar Y_F|_1&\le Ch,\notag\\
+ |\sym V_F|_1&\le C\delta,&
+ |\skw V_F|_1&\le C\delta h .\label{eq:through-first}
+\end{align}
+Here the angular variation has size at most $C/T$.
+For clarity, the first two bounds follow from the scalar formula
+of \eqref{eq:early-reference}, also for a matrix variation by
+divided differences. The nonscalar part of $\sym\bar Y_F$ is
+$O(h^2)$ including one derivative by evenness. To see the last
+two bounds, put $y=|\sym V_F|_1$, $z=|\skw V_F|_1$. In $\log t$
+time the equation is $Y'=Y+\K_Y(D_{FF})-YY^*Y/t$ for the
+isolated block. As in the calculation at \eqref{eq:last-entry},
+\[
+ y'\le-\tfrac12 y+C h z+C\delta,\qquad
+ (z/h)'\le C(t^{-1}+h^2)(y+z/h).
+\]
+Indeed the direct symmetric target forcing at a normal matrix
+is symmetric. In $\skw\K_Y(I)$ the two powers enter through
+a commutator; at the reference its variation costs
+$C h^2(h y+h^2 z)$, since the base Gram matrices agree and
+differ from a scalar by $O(h^2)$. The same product estimates
+hold after the marked variation: the reference Gram difference
+is identically zero for all scalar-target rotations. The cubic
+cost is $C(z+hy)/t$. A fixed early time has $y+z/h=O(\delta)$
+by smoothness and transposition at zero offsets. Integrating
+gives \eqref{eq:through-first}. On compact intervals of $t/T$
+before the first limiting pole, the bound $|V_F|_1=O(\delta)$
+continues by ordinary smooth dependence. These estimates apply
+also with a larger $T$ on any later subgroup separately.
+
+\subsection{Long intervals before the next return}
+
+At time $s\gg1$ suppose the learned block is close to identity,
+the complementary $F$ has its first return on scale $T\gg s$,
+and \eqref{eq:through-remainder} holds at $s$. Assume the frame
+estimates \eqref{eq:through-frame}--\eqref{eq:through-diag}
+there with $C,S$ replaced by $F,s$. We require only that the
+initial retained skew norm is small, not $O(\delta)$.
+Throughout the proposition $\delta T=o(1)$ for each return
+scale under consideration.
+
+\begin{lemma}[No secular loss in the angular error]\label{lem:through-gap}
+The remainder \eqref{eq:through-remainder} persists up to
+$t=\rho T$. The frames satisfy
+\eqref{eq:through-frame}--\eqref{eq:through-diag} with $S=t$.
+\end{lemma}
+\begin{proof}
+Use the horizontal equations \eqref{eq:rec-frame} with
+$E=U_x^* D V_x$, and clock $\dd u=\dd t/\log t$ from $s$.
+We give the sharper estimates responsible for the absence of a
+logarithm. Bootstrap \eqref{eq:through-remainder} with a large
+constant; hence the small block stays in a compact normalized
+box with skew size $O(h)$ in $|\cdot|_1$, since
+$\delta^2 t/h=\delta^2 T=o(1)$.
+Put
+\[
+  w=|Q_{FP}|_1,\quad l=\sum_{i=P,F}|Q_{ii}-I|_1,\qquad
+  p=|\skw X_P|_1.
+\]
+On a prefix with frame deviations bounded by a small constant
+the mixed and diagonal equations give, with primes in $u$,
+\begin{align*}
+ w'&\le-c w+C\delta(h+p+l),&
+ l'&\le C(\delta+w)w,\\
+ \dot p&\le-cp+C(l+\delta w),&
+ |U_x',V_x'|_1&\le C(\delta+w).
+\end{align*}
+These are the frame inequalities preceding \eqref{eq:last-forcing}.
+For their differentiated version, use
+$E=(I+U_x^* B U_x)Q$. At zero relative errors the two cross
+velocities agree for symmetric blocks, including after any
+even variation. A derivative on the coefficient of a mixed
+error costs a bounded multiple of the undifferentiated error;
+one can weight the derivative in the norm by a fixed small
+factor to absorb it. At a diagonal overlap every velocity
+multiplies another mixed entry. The retained equation uses
+contraction near identity and transposition. Its full error
+is bounded by $C(\exp(-c(t-s))+\delta+\sup l)$ in $|\cdot|_1$.
+
+Initially $l=O(\delta)$, $w=O(\delta)$. The damped inequalities
+first give $w=O(\delta)$, $l=O(\delta+\delta^2 t)=O(\delta)$
+and frame deviations $O(\delta t)$ by continuation. Inserting
+these bounds back gives
+\[
+ w\le C\delta(\e^{-cu}+h+\delta),\qquad
+ |Q_{FF}-I|_1\le C\delta^2(s+t^2/T+\delta t).
+\]
+For the second bound use its own entry error $O(\delta^2 s)$.
+Consequently, for $N=E_{FF}-I-B_{FF}$,
+\begin{equation}\label{eq:through-forcing}
+       |N|_1\le C\delta^2 t,\qquad
+       |\skw N|_1\le C\delta^2(s+t^2/T+\delta t).
+\end{equation}
+The term from changing the common frame in $U_x^* B U_x$
+is symmetric. This is essential on an interval of unbounded
+logarithmic length.
+
+Write $Z=Y_F-\bar Y_F-V_F$. Taylor expansion in $\log t$ time
+about the normal reference gives
+\[
+ Z'=\mathcal D_t Z+\K_{\bar Y_F}(N)+O_1(\delta^2),
+\]
+now with prime in $\log t$, where $O_1$ includes the first
+variation. Indeed the bootstrap makes $|Z|_1=o(\delta)$.
+The reference linearization $\mathcal D_t$ differs from
+$Z\mapsto-Z^*$ by $O_1(h+\log(\e+t)/t)$; its off-diagonal
+maps between symmetric and skew parts are $O_1(h)$ by
+transposition. The normal-reference operator on $N$ preserves
+symmetry and skewness. Put $y=|\sym Z|_1$, $z=|\skw Z|_1$.
+Then
+\begin{align*}
+ y'&\le-\tfrac12 y+Ch z+C\delta^2 t,\\
+ (z/t)'&\le C(h+\log(\e+t)/t)z/t+Ch y/t
+              + C\delta^2(s/t+h+\delta).
+\end{align*}
+Use the initial bound and integrate: the last parenthesis has
+bounded integral in $\dd\log t$, since $\delta\log T=o(1)$.
+The first inequality bounds $\sup y/t$ by
+$C\delta^2+C\rho\sup z/t$; the second bounds $\sup z/t$
+by $C\delta^2+C\rho\sup y/t$. Absorb for small $\rho$.
+The constants are independent of the bootstrap constant once
+$|Z|_1\le\delta$, proving continuation.
+\end{proof}
+
+On any subsequent compact pre-pole interval in $t/T$ the normalized
+unreturned block and its inverse are bounded. The same cross
+equations give mixed overlaps $O_1(\delta)$, diagonal error on
+$F$ of size $O_1(\delta^2 T)$, and frame motion $O_1(\delta T)$.
+Here the bounded normalized derivative suffices by the
+$1/\log t$ expansion \eqref{eq:rec-vel}. Ordinary Gronwall in
+$t/T$ now preserves the remainder $O_1(\delta^2 T)$.
+With no learned block the frame terms throughout are zero.
+
+\subsection{Through a cluster of poles}
+
+Fix a return scale $T\to\infty$ with $\delta T\to0$. In the
+unreturned block take limits of the scalar frequencies on this
+scale using \eqref{eq:recovery-profile}. Group together all planes
+with the same next limiting pole $p$ in time $t/T$; call this
+group $B_0$. Denote by $F$ the planes with later poles, including
+those with zero limiting frequency. We only differentiate angles
+on the final block $C\subset F$, never on $B_0$.
+Choose fixed $v_-<p<v_+$ close enough to $p$ to exclude every
+other limiting pole. On this interval $T\bar X_F$ and its inverse
+stay in a compact set with bounded derivatives. At $v_-T$ the
+returning radii are comparable to $M/T$ with $M$ arbitrarily
+large and fixed by the choice of $v_-$. The angles there are
+$O(1/M)$ and decreasing. These statements follow from the
+scalar formula, including when several frequencies have equal
+limits but are not equal along the sequence.
+
+\begin{lemma}[Passage without a spacing hypothesis]\label{lem:through-pass}
+Suppose \eqref{eq:through-remainder} holds on $B_0\oplus F$ at
+$v_-T$, with the frame estimates of Lemma~\ref{lem:through-gap}.
+Then it holds on $F$ at $v_+T$, with the same frame estimates
+for the enlarged leading space. There $X_P$ on the enlarged
+space tends to $I$ in $|\cdot|_1$ and
+$|\skw X_P|_1=O(\delta)+O(\e^{-cT})$.
+\end{lemma}
+\begin{proof}
+We use finitely many moving blocks. The schedule for splitting
+them is chosen entirely on the scalar reference and frozen in
+the variation. We spell it out because treating a nearly multiple
+pole as one exactly multiple pole can give an unbounded error
+in the last part of the passage.
+
+\paragraph{Schedule.}
+Keep $F$ together. Split it initially from $B_0$ by the large
+gap at $v_-T$. Within $B_0$ keep the scalar radii together until
+a ratio of consecutive ordered radii reaches four; then split
+there. On a group still growing, let $a$ be its largest reference
+radius. Its smallest is at least $4^{-d}a$. Stop growing it
+when the largest radius reaches a fixed small $a_0$. Indeed,
+if $a_i,a_j\le a_0$ with $a_i/a_j=4$, then
+\[
+        \frac{\dd}{\dd t}\log(a_i/a_j)
+        =a_i(\cos\theta_i-a_i)-a_j(\cos\theta_j-a_j)>0 .
+\]
+Here $\theta_i$ is the remaining polar angle. Thus gaps already
+made cannot close while both groups are growing. All these
+groups stay separated from $F$ by the initial choice of $M$.
+
+At the first stop pass to a subsequence and include in the
+learned block \emph{all} growing groups with radii bounded
+away from zero there. This includes the stopping group; within
+each group the radii are comparable. All other growing radii are
+$o(1)$ there and stay so for any fixed further time by their
+reciprocal equations. The enlarged reference block is uniformly
+invertible and approaches $I$ after a sufficiently long fixed
+wait, to any fixed precision. Consequently it remains separated
+from the growing blocks, whose radii never exceed $a_0$ before
+their own stop. Repeat at the next stop. There are at most $d$
+splits and $d$ enlargements. Each reference radius crosses $a_0$
+at time $pT+o(T)$: the scalar pre-pole profile gives the lower
+bound, and starting at radius $M'/T$ on its increasing branch
+costs at most $C T/M'$ further time for arbitrarily large fixed
+$M'$. Thus the schedule ends strictly before $v_+T$.
+
+\paragraph{Bounds to propagate.}
+Use horizontal frames between cuts. On every growing group $i$
+with scale $a=a_i^{\max}$ we propagate
+\begin{align}
+  |X_i/a-\bar X_i/a|_1&\le C\delta T a,\qquad
+  |\pol X_i-\pol\bar X_i|_1\le C\delta .
+  \label{eq:through-grow}
+\end{align}
+The first bound permits the large radial amplification near
+the pole. The second bound prevents it from entering the relative
+frame error at the next split. On $P$ we need normalized
+closeness $o_1(1)$ to its reference and polar error $O_1(\delta)$.
+The previously learned block may instead start close to $I$,
+with $O_1(\delta)$ skew error up to an exponentially small
+transient. On $F$ we maintain \eqref{eq:through-remainder}.
+Here $o_1(1)$ means convergence to zero in $|\cdot|_1$.
+
+\paragraph{Frames on an interval of the schedule.}
+On each such interval we have
+\begin{equation}\label{eq:through-q}
+       |Q-I|_1=O(\delta),\quad |U_x-I,V_x-I|_1=O(\delta T),
+       \qquad |Q_{FF}-I|_1=O(\delta^2 T).
+\end{equation}
+To verify propagation of these estimates, first work up to
+small fixed tolerances on the normalized blocks and bounded
+first derivatives. We justify removal of these tolerances below.
+For blocks $i,j$ with the former larger, use scales
+$a_i,a_j$ (one on $P$, $1/T$ on $F$, and the largest reference
+radius on a growing group), and put
+\[
+          p_{ji}=\frac{a_i}{1+\log^+(a_i/a_j)} .
+\]
+We have $c/T\le p_{ji}\le C$. The cross system
+\eqref{eq:rec-cross} and its first derivatives in normalized
+blocks have operator norms $O(p_{ji})$ from mixed target entries
+to velocities. This is \eqref{eq:rec-vel} for large ratios
+with the leading normalized block kept in the formula; for
+bounded ratios use the separated singular spectra and compactness.
+
+The homogeneous relative motion has damping at least $cp_{ji}$.
+Here is a direct check which permits a well-conditioned positive
+larger block rather than a scalar one. Freeze that block symmetric
+positive and use the same basis on its two sides. Linearize the
+relative equation at $Q=I$, $B=0$ in a mixed entry $Z=Q_{ji}$.
+The two mixed inputs are $Z,-Z^*$. For a column $z$ with
+larger radius $x$ and paired smaller singular vectors $l,r$
+of radius $y$, put $u=l^*z$, $v=r^*z$. The contribution to
+$\ip{Z}{\Omega_{ji}-\Xi_{ji}}$ is
+\[
+ \frac{\Lmean(x^2,y^2)}{x^2-y^2}
+       \big[x(u^2+v^2)-2yuv\big]
+ \ \ge\ \frac{\Lmean(x^2,y^2)}{x+y}(u^2+v^2).
+\]
+This follows from the two velocities in the proof of
+Lemma~\ref{lem:gap-compression}. Sum over the columns and
+smaller singular vectors. The estimate persists by uniform
+smoothness for a small normalized departure from positivity.
+In particular no sign is assumed on the smaller block.
+
+For clarity, the smallness needed here can be chosen independently
+of a possibly small \emph{fixed} lower bound on $P$ after an
+enlargement: there the reference polar error tends to zero and
+all smaller radii are $o(1)$ during its initial fixed relaxation.
+For growing groups choose $M$ large relative to the comparability
+constant $4^d$. Their reference polar error is $O(1/(Ta_i))$.
+
+On a bootstrap $|Q-I|_1\le K\delta$, orthogonality gives
+$Q_{ij}^*=-Q_{ji}+O_1(K^2\delta^2)$.
+In $\dot Q=-\Omega Q+Q\Xi$ every other mixed product is
+$O_1(K^2\delta^2)$ since all rates are bounded. Hence for
+$r_{ji}=|Q_{ji}|$,
+\[
+       \dot r_{ji}\le -cp_{ji}r_{ji}
+                        +Cp_{ji}\delta+CK^2\delta^2 .
+\]
+The differentiated row has the same damping with an additional
+$Cp_{ji} r_{ji}$ and a forcing $Cp_{ji}\delta$ for bounded
+frame derivatives. Integrate first the value row and then the
+derivative. Since $\delta^2/p_{ji}\le C\delta^2 T=o(\delta)$,
+these bounds close for fixed sufficiently large $K$.
+Diagonal overlaps change by $O_1(K^2\delta^2 T)$, and frame
+motion is $O_1(K\delta T)=o_1(1)$, giving
+\eqref{eq:through-q} from its entry bounds. In particular
+$|E_{ii}-I|_1=O(\delta)$ and
+$|E_{FF}-I-B_{FF}|_1=O(\delta^2 T)$. On $F$, equation
+\eqref{eq:rec-frame} in $t/T$ time now preserves
+\eqref{eq:through-remainder} by Taylor expansion and Gronwall.
+
+\paragraph{The radial bound.}
+On a growing group use $\dd\xi=a\,\dd t$ and $H_i=X_i/a$.
+The scalar comparison needed in this clock is
+\begin{equation}\label{eq:through-int}
+ \int \big(a+|\bar H_i-I|\big)\,\dd\xi\le C,\qquad
+ \exp(\xi_2-\xi_1)\le C a(t_2)/a(t_1).
+\end{equation}
+Indeed the scalar angles obey
+$|\theta_j|\le C/(Ta_j)$ since
+$(a_j\sin\theta_j)^{\displaystyle\cdot}
+ =-a_j^3\sin\theta_j$ and the reference starts on this
+interval with $a_j|\sin\theta_j|\le C/T$.
+Also $\dd\log a/\dd\xi\ge1/2$ almost everywhere. For each
+radius in the group,
+\[
+ \frac{\dd}{\dd\xi}\log(a/a_j)
+       \ge \tfrac12(1-a_j/a)-C/(Ta)^2 .
+\]
+Integrate using the bounded log ratio and $Ta\ge cM$.
+This proves the first bound, and integrating
+$1-\dd\log a/\dd\xi$ proves the second, even if the maximizing
+index changes.
+
+Now $\partial_\xi H_i=\K_{H_i}(E_{ii}-a H_i)
+ -(\dd\log a/\dd\xi)H_i$. At $H_i=I$, $E_{ii}=I$, $a=0$
+and unit logarithmic growth the derivative is transposition.
+The reference on the returning group has zero marked variation.
+Thus $f=|H_i-\bar H_i|_1$ satisfies
+\[
+       f'\le(1+C(a+|\bar H_i-I|)) f+C f^2+C\delta
+\]
+in $\xi$. By \eqref{eq:through-int} the linear propagator
+costs at most $C a(t_2)/a(t_1)$. The entry discrepancy is
+$O(\delta T a_{\rm in})$, and
+$\int\dd\xi/a\le C/a_{\rm in}\le CT$.
+Under $f\le K'\delta Ta$, the quadratic convolution divided
+by $a$ costs $O((K'\delta T)^2)$ since $\int a\,\dd\xi\le C$.
+This proves the first bound of \eqref{eq:through-grow}.
+
+\paragraph{The polar bound.}
+Write $O=\pol X_i$, $H=|X_i|/a$ with matrix absolute value.
+Then $\partial_\xi O=O\Lambda_H\skw(O^*E_{ii})$, where
+$\Lambda_H$ is the logarithmic mean operator of
+\eqref{eq:turn-der}. At $O=E_{ii}=I$ the skew derivative
+is $-\Lambda_H$, uniformly negative on the compact positive
+range of $H$. Use a skew logarithm at identity. The variation
+of $H$ in this equation is multiplied by
+$O(|\pol\bar X_i-I|)=O(1/(Ta))$ when comparing at the
+reference angle and target $I$. Consequently the first
+bound of \eqref{eq:through-grow} gives an $O_1(\delta)$ forcing.
+More explicitly, integrate the value difference first; for the
+derivative, $|\partial H|\le C\delta Ta$ multiplies at most
+$C((Ta)^{-1}+\delta)$, and the target derivative is $O(\delta)$.
+Damping proves the second bound. On a newly enlarged $P$, the
+same argument over a fixed time with bounded coefficients gives
+polar error $O_1(\delta)$, followed by damping. Ordinary fixed-time
+dependence and contraction of the full equation near $I$ give
+the required retained comparison and exponential relaxation
+up to $O_1(\delta)$.
+These comparisons improve the normalized tolerances and bounded
+derivative assumptions used for \eqref{eq:through-q}: choose
+the latter first around the bounded reference derivatives,
+then $K,K'$ and finally take the sequence sufficiently far out.
+
+\paragraph{Changing the split.}
+At the initial separation from $F$, smooth singular projection
+on the normalized compact gap gives left and right direct rotations
+$I+O_1(\delta)$. The change to either diagonal block in normalized
+units is $O_1(\delta^2)$, because the reference is block diagonal
+and the first frame corrections are mixed. Thus the remainder
+on $F$ restricts as claimed; the diagonal overlap on $F$ also
+changes by only $O_1(\delta^2)$. The new returning block starts
+with both estimates in \eqref{eq:through-grow}.
+
+At a later split within a growing group the two direct rotations
+$L_0,R_0$ are $I+O_1(\delta Ta)$ by the normalized gap.
+Their \emph{difference} is only $O_1(\delta)$. Indeed, if
+$\Pi$ is the right projector and $\bar\Pi$ its reference,
+the left projector is $O\Pi O^*$, and the reference polar
+factor commutes with $\bar\Pi$. Thus
+\[
+ |O\Pi O^*-\Pi|_1\le C\big(|O-\bar O|_1+
+           |\bar O-I|\,|\Pi-\bar\Pi|_1\big)\le C\delta .
+\]
+Apply the same smooth direct-rotation section to both projectors.
+This preserves \eqref{eq:through-q}. The radial comparison
+restricts since the two new scales are comparable at the cut.
+For the polar comparison use $L_0^* O R_0$ and again
+$|\bar O-I|=O(1/(Ta))$. Merging positive blocks requires no
+change of frames. This completes the finite induction and the proof.
+\end{proof}
+
+\subsection{Returning to the initial rotation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:through-slow}]
+Pass to subsequences so that the offsets outside $C$ have
+limits and all ratios of vanishing offsets have limits in
+$[0,\infty]$. The nonvanishing offsets are learned in the
+scalar limit. Take a sufficiently large fixed time at which
+they are close to identity and separated from the other radii.
+At this time ordinary Taylor expansion in $B$ gives
+\eqref{eq:through-remainder} on the latter block. Indeed the
+first differential of its diagonal block uses only $B_{FF}$,
+and in direct projection frames the correction to the diagonal
+block is quadratic. The two frame changes are $I+O_1(\delta)$
+with diagonal changes $O_1(\delta^2)$. These statements include
+the marked derivative by smoothness at the fixed time.
+If there is no initially learned block, use the same Taylor
+expansion on the whole space. If $S$ is bounded, this already
+proves the result.
+
+Otherwise group the vanishing offsets outside $C$ by ratios
+with nonzero finite limits, in decreasing order. Their reciprocal
+scales $T_1,\ldots,T_j$ have $T_i/T_{i+1}\to0$ and we may
+take $T_j=S$. On each scale all earlier groups have returned.
+Lemma~\ref{lem:through-gap} brings the unreturned block to
+$\rho T_i$. Use the compact-interval comparison following it
+between successive \emph{distinct} limiting poles and
+Lemma~\ref{lem:through-pass} across each pole. Within a group,
+ratios may approach one at arbitrary rates; those splits are
+handled inside the passage lemma. At a fixed multiple of $T_i$
+past its last pole the hypotheses for the next interval hold,
+including \eqref{eq:through-remainder} with the original first
+variation on the surviving coordinates. The number of stages
+is bounded by the dimension. The marked variation on $C$ has
+size at most $1/S\le O(1/T_i)$ throughout.
+
+At the end use \eqref{eq:through-first} on $C$ alone with scale
+$H$ and add the remainder $O_1(\delta^2 S)$. For the faster
+marked variation use the same estimate with scale $S$ up to
+$\rho S$ and continue on the last fixed interval in $t/S$;
+the reference on $C$ has no pole there. This yields exactly
+\eqref{eq:through-data} and its derivative variant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:through-returns}]
+Suppose there were exceptions with $\delta\to0$ and
+$s_{q+2}/\delta\to\infty$. By Corollary~\ref{cor:opening-polar},
+$s_q=O(\delta^2)$: the correction has norm $O(\delta^2)$
+on the compact scale range. Thus the nearest $q$ axes form
+a separated initial cluster. In a local rotation chart use
+$-\exp\Gamma$ on this cluster, varying all skew entries of
+$\Gamma$ and keeping the initial splitting and its complement
+fixed. If $s_{q+2}$ stays bounded below, the result follows
+from Proposition~\ref{prop:fixed-graph}, including when $q=d-1$.
+
+Otherwise apply Proposition~\ref{prop:through-slow} with
+$S\asymp1/s_{q+2}$ and $1/H=O(\delta^2)$ large enough to
+cover the last offsets. At the resulting fixed observation
+time pass to a subsequence with $t_e/S\to v>0$ and
+$\beta_d\to a>0$. For every skew $J$ on $C$, take
+$\partial\Gamma=J/S$. The entry data satisfy
+\begin{equation}\label{eq:through-response}
+    Y(t_e)\to-I,\qquad
+    \partial Y(t_e)\to-\frac{v}{1+a}\,J .
+\end{equation}
+Indeed the scalar formula in \eqref{eq:early-reference} and its
+divided differences give this limit since $S\|\Gamma\|\to0$;
+the multiplier at zero is also computed before
+Theorem~\ref{thm:return-subcritical}. The derivative errors tend
+to zero by the proposition. Both frame derivatives and the
+retained derivative tend to zero. Changing to the midpoint
+section of \eqref{eq:pair} preserves these statements, since
+the section acts on the two subspaces and by within-block
+rotations tending to identity in $|\cdot|_1$.
+
+For each fixed member of the sequence, its neighbors at the
+same time still lie strictly in the entry box. Loss of at
+least $q$ directions there is equivalent to
+$z-\psi_{t_e}(x,D)=0$, where $x$ denotes all entry coordinates
+except $z$ in \eqref{eq:pair}. Indeed, the alignment at entry
+tends to $d-2q$, excluding larger losses by \eqref{eq:limit}.
+For exactly $q$ losses use the entry construction of
+Proposition~\ref{prop:fixed-graph} and Lemma~\ref{lem:decays}.
+The graph has uniformly bounded first derivatives, and all
+the $x$ derivatives in the selected variations tend to zero.
+By \eqref{eq:through-response} the derivative of this equation
+in the scaled skew coordinates tends to an isomorphism.
+The implicit function theorem contradicts the purported
+exceptions. A countable subcover gives the nullity assertion.
+
+\paragraph{One exceptional rotation on each slice.}
+Keep $C,Q_+$ fixed and deform the normalized target along
+$D_\tau=I+\tau B$, $0\le\tau\le1$, with the same $k$.
+At each positive $\tau$ the corrected polar test forces all
+$q$ near-reversing directions of any such loss to belong to
+$C$: their distances are $O((\tau\delta)^2)$, whereas the
+complement is separated by at least $C_d\delta$. This also
+excludes larger losses. At $\tau=0$ the scalar solution loses
+at least $q$ directions exactly at $Q_C=-I_C$.
+
+The set of pairs $(\tau,Q_C)$ losing at least $q$ directions
+is compact. Indeed for $\delta<1/(2d)$ this is precisely
+$\tr D_\tau-m_\infty\ge 2q-1$ by \eqref{eq:limit}, and
+$m_\infty$ is the supremum of the continuous finite-time
+alignments. At every such pair the projection onto $\tau$
+is locally a graph, also at the endpoints: the entry equation
+just used is smooth to first order in the target as well, and
+at zero use Proposition~\ref{prop:fixed-graph} with the fixed
+complementary gap. Thus each fiber is finite, and its size
+is locally constant by compactness, since no additional
+solutions can enter from outside the finitely many graph
+neighborhoods. Its value at zero is one.
+\end{proof}
+
+\paragraph{Location of the exceptional rotation.}
+Return here to unscaled variables, put $M=\beta_d$,
+$B_0=|T|-MI$, and write the unique exceptional rotation as
+$Q_C=-\exp\Gamma_*$. Uniformly for the complements in the
+theorem,
+\begin{equation}\label{eq:through-location}
+ \Gamma_* = -(B_0)_{C+}\,f_M(Q_+)\,(B_0)_{+C}+o(\delta^2).
+\end{equation}
+Indeed $\|\Gamma_*\|=O(\delta^2)$. In the matrix tested in
+Corollary~\ref{cor:opening-polar} the mixed blocks are
+$O(\delta^2)$ and the complementary inverse is $O(1/\delta)$.
+Block elimination by factors $I+O(\delta)$ therefore changes
+the $CC$ block by $O(\delta^3)$. Its Schur complement has
+norm $o(\delta^2)$ since all $q$ small singular values are
+$o(\delta^2)$. Expand the exponential and use continuity of
+$f_M$ at $-1$, where it vanishes. This extends
+\eqref{eq:fixed-jet} to complementary gaps shrinking linearly
+with the spread.
+
+\subsection{How many directions can be lost?}
+
+For Haar rotations the probability cost of losing a larger
+block grows rapidly. The calculation uses the location of the
+exceptional rotation even in a range where its uniqueness is
+unknown. Write $q(T)$ for the number of lost directions.
+
+\begin{corollary}[Volume by the number of losses]
+\label{cor:through-volume}
+Under the assumptions of Theorem~\ref{thm:through-returns},
+for even $2\le q\le d-2$ and $U$ Haar,
+\begin{equation}\label{eq:through-volume}
+  \Pr\{q(UD)\ge q\}=o\big(\delta^{q^2+q+1}\big)
+  \qquad(\delta\downarrow0)
+\end{equation}
+uniformly over the positive factor in the stated scale range.
+In particular losing four or more directions costs $o(\delta^{21})$
+in $d\ge6$. Loss of $d-1$ or $d$ directions is Haar-null.
+\end{corollary}
+\begin{proof}
+Put $m=q(q-1)/2$. We claim that for any fixed $0\le\alpha<1/2$
+and $v\asymp\delta^{1+\alpha}$,
+\begin{equation}\label{eq:through-slice}
+ \Pr\{q(UD)\ge q,\ s_{q+2}\le v\}
+                  =o(\delta^{2m}v^{2q+1}).
+\end{equation}
+Take $C$ to support the $q$ nearest eigenvalues of $U^*$ to
+$-1$ and write $U^*=(-\exp\Gamma)_C\oplus Q_+$. Ties at the
+cut can be ignored, or covered with multiplicity. By the
+corrected polar test $|\Gamma|\le C'\delta^2$ on the event.
+Set $r=s_1(I+Q_+)=s_{q+2}$. The volume element in the variables
+$(C,\Gamma,Q_+)$ is bounded above by a constant times
+\[
+        (r+\delta^2)^{2q}\,\dd C\,\dd\Gamma\,\dd Q_+ ,
+\]
+where the two compact factors carry invariant measure. Indeed,
+varying the plane by a mixed matrix $Z:C\to C^\perp$ gives
+the mixed block $Z Q_C-Q_+ Z$ of the commutator. Its norm
+as an operator is bounded and on maps into the nearest
+two-plane of $Q_+$ it is $O(r+\delta^2)$. This subspace has
+dimension $2q$. The other variations are block diagonal with
+bounded derivatives, so the determinant bound follows in
+orthonormal charts. Integrating the absolute Jacobian gives
+an upper bound even without injectivity.
+
+The complementary Haar measure of $r\le w$ is $O(w)$:
+choose a two-plane and the rotation on its complement, then
+vary the planar angle over an interval of length $O(w)$.
+The parametrization is smooth on compact charts of the same
+dimension as the group. Thus $r\le\delta^{3/2}$ contributes
+at most $O(\delta^{2m}(\delta^{3/2})^{2q+1})$, negligible in
+\eqref{eq:through-slice}. For larger $r$ the elimination
+argument of \eqref{eq:through-location} still applies because
+$\delta^4/r=o(\delta^2)$. It gives the same formula for
+\emph{every} failure losing at least $q$ directions. At fixed
+$C,Q_+$ its leading term is independent of $\Gamma$, so all
+eligible $\Gamma$ lie in a single ball of radius $o(\delta^2)$
+in $m$ dimensions. Integrating proves \eqref{eq:through-slice}.
+
+By Theorem~\ref{thm:through-returns} take $v=C_d\delta$ up
+to a null set. This gives \eqref{eq:through-volume} since
+$2m+2q+1=q^2+q+1$. For odd $d$ the same theorem with $q=d-1$
+has no angular restriction. Total loss forces $U=-I$ by
+\eqref{eq:limit} and monotonicity. This covers the remaining
+cases by parity.
+\end{proof}
+
+\subsection{Combining the last two scales}
+
+When only four directions remain we can also vary their initial
+subspace. This extends the interval in which the last angle
+is transverse. In Theorem~\ref{thm:frame-selection} the earlier
+returns had to be completed before a short polynomial cutoff.
+The new comparison lets us start that argument much later.
+
+\begin{corollary}[Two necessary angular restrictions]
+\label{cor:through-selection}
+Under the same scale assumptions, for $d\ge6$ and some $\nu>0$,
+outside a Haar-null set of rotations at each fixed positive
+factor of sufficiently small spread,
+every failure satisfies
+\begin{equation}\label{eq:through-selection}
+ s_2\le C\delta^2,\qquad s_4\le C\delta,\qquad
+       \big(s_4<\delta^{1+\nu}\ \text{or}\ s_6\le C\delta\big).
+\end{equation}
+More precisely the failures outside these restrictions are
+locally contained in Lipschitz hypersurfaces. For the same
+choice of $\nu$ reduced if necessary, the failure probability
+is $o(\delta^{7+5\nu})$.
+\end{corollary}
+\begin{proof}
+The first two bounds follow from Corollary~\ref{cor:radial-near}
+and Theorem~\ref{thm:through-returns}. For the remaining
+assertion suppose a sequence of exceptions has
+$s_6/\delta\to\infty$, $\delta^{1+\nu}\le s_4\le C\delta$.
+We can assume $s_6\to0$ by Theorem~\ref{thm:frame-selection}.
+Write $T=1/s_4$, $L=\log T$ and $\lambda=T^{-19/20}$.
+Apply Proposition~\ref{prop:through-slow} to the last four
+directions, with $S\asymp1/s_6$, $H\asymp T$. Thus
+$s=t_e\asymp S$ satisfies $s/T\to0$.
+
+Here are the changes to the estimates of
+Section~\ref{sec:frame-selection}. Use its simultaneous angle
+and tilt variations, working in the conjugated starting basis.
+For bounded parameters the additional target variation is
+$O(\delta)$ and the angular variation is $O(1/T)$.
+The entry frame variations in that basis are $O(\delta S)=o(1)$,
+so the initial tilt condition in Lemma~\ref{lem:selection-tilt}
+holds in the original coordinates. Rotate only the right
+retained basis to make $Q_{PP}$ symmetric positive; this costs
+$O_1(\delta)$ and makes $Q_{PP}-I=O_1(\delta^2)$ by orthogonality.
+Thus, at $s$, the mixed overlaps have size $O_1(\delta)$ and
+both diagonal errors are $O_1(\delta^2 s)$. The retained block
+is $I+o_1(1)$. By \eqref{eq:through-data} the two initial
+errors needed in Lemma~\ref{lem:offset-entry} satisfy
+\[
+ |\sym(Y-\bar Y)|_1\le C\delta,\qquad
+ \frac{T}{s}|\skw(Y-\bar Y)|_1\le C(\delta+\delta^2 T).
+\]
+The estimates hold also for parameters normalized on any
+prefix as in Lemma~\ref{lem:selection-relative}, by linearity.
+
+Consequently one may take $\zeta=C\delta$ there in place of
+$\delta S^p$. Indeed the damped mixed convolution starts at
+$O_1(\delta)$ and the diagonal integral starts at
+$O_1(\delta^2 s)$, giving $O_1(\delta^2 t)$ subsequently.
+The forcing cost in that lemma is bounded by
+$C(\delta L+\delta^2 T(1+L))=o(\lambda)$ for $\nu$ sufficiently
+small. This also covers the displayed initial errors.
+The retained transient is $\exp(-c(t-s))$ and $s\to\infty$,
+so the expansion in Lemma~\ref{lem:selection-cross} is uniform
+from the new entry. In \eqref{eq:selection-tail} the variation
+cost is now $O(\delta T^{1-\sigma})=o(1)$, choosing $\nu$
+after the fixed $\sigma$ there. These are the only uses of
+the polynomial cutoff: the two interval estimates for the
+common frame are independent of its length. The rest of the
+proof of Theorem~\ref{thm:frame-selection} supplies the same
+transverse variation, a contradiction.
+
+Finally use \eqref{eq:through-slice} with $q=2,\alpha=\nu$
+for the first alternative, taking $\nu<1/2$. For the second,
+the complementary rotation has four eigenvalues within
+$C\delta$ of $-1$, at Haar cost $O(\delta^6)$ by the
+four-direction tube bound. The same mixed Jacobian now costs
+$O(\delta^8)$ using the four-plane, and the last angle has
+width $O(\delta^2)$. The resulting $O(\delta^{16})$ is smaller.
+\end{proof}
+
+\paragraph{The time restriction in this argument.}
+Through all earlier returns the first-order error of the
+surviving block is still the compression of the original
+target variation. This is what makes a genuine graph statement
+possible at positive spread. The proof uses $\delta T=o(1)$
+to absorb the quadratic radial error in \eqref{eq:through-grow}
+and the mixed products in the relative frames. When at least
+six directions are delayed beyond that range, choosing a tilt
+for the last four alone no longer suffices. We next choose the
+tilts for all recovering groups together.

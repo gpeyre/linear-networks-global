@@ -1,0 +1,731 @@
+\section{Separating the interactions with the remaining axes}
+\label{sec:interactions}
+
+We remove the separation condition in Theorem~\ref{thm:selection-tube}
+for the random-target problem. The earlier argument estimated all
+couplings to the remaining axes by a common norm. Some products in
+that estimate have the wrong symmetry to affect the angle. Others
+do affect it, but have their own fractional powers in the connection
+problem of Section~\ref{sec:ray}. We compute these powers below.
+
+\begin{theorem}[A neighborhood without a separation condition]
+\label{thm:interaction-tube}
+Let $d\ge4$ and let $\bar D$ be any simple positive ordered spectrum.
+Let $\mathcal K\subset\SO(d-3)$ be a compact family learned by the
+last $d-3$ axes of $\bar D$. In an open neighborhood of
+\[
+  \{(\bar D,\diag(R_3,R_s)):R_3\in\SO(3),\ R_s\in\mathcal K\}
+\]
+Lebesgue-almost every target is learned. More precisely, the neighborhood
+can be taken to be a product of spectral and angular neighborhoods,
+with Haar-null failure in the angular neighborhood at every spectrum
+in the spectral neighborhood outside a null set.
+\end{theorem}
+
+The null set in this proof involves the extra singular values as well
+as the first three. Under \eqref{eq:selection-separation} the previous
+theorem only excludes exceptional bottom triples. Neither result asserts
+success for every rotation in a prescribed slice. In particular a
+reversing pair in the first block may fail at the center of the
+neighborhood.
+
+For example take $d=4$ and $\bar D=\diag(1,2,3,3.01)$.
+The comparison in \eqref{eq:selection-separation} fails:
+$G_*=5.0301$ whereas $D_*+\lambda=7$. The new result applies
+around every $\diag(R_3,1)$, including perturbations of both
+frames mixing the fourth axis with the others. Since this particular
+triple is resonant, the conclusion is about a target with a density
+in the neighborhood, not about a Haar rotation at exactly $\bar D$.
+
+\paragraph{Proof strategy.}
+Only the boundary between losing $\{1,3\}$ and losing $\{1,2\}$
+requires a new argument. On its transition scale we keep a finite
+vector of products with the same symmetries as the missing angle.
+After ordering them by degree, only three new entries per extra
+axis can decay slowly enough to matter. We prove that each would
+force a nonanalytic contribution to the terminal angle. Consequently
+the whole vector and its first rotation derivatives decay faster
+than the three-axis system can sustain without external forcing.
+Taking a limit at a decoupled block then gives a contradiction.
+
+\subsection{Which products can affect an angle?}
+
+An elementary observation applies even when more than two directions
+are lost. At any finite time join indices $i,j$ by an even edge if
+$(\sym X)_{ij}\ne0$ and by an odd edge if $(\skw X)_{ij}\ne0$.
+Both edges may be present. The parity of a walk is the sum of its
+edge parities modulo two.
+
+\begin{lemma}[Pairing of the lost directions]\label{lem:interaction-pairing}
+Suppose $-1\notin\operatorname{spec}R$ and $D$ is simple. At any
+finite time the lost indices can be paired so that each pair is
+joined by an odd walk of length at most $2d-1$.
+\end{lemma}
+\begin{proof}
+Every connected component gives a diagonal block preserved in both
+directions of time by uniqueness and sign conjugation. Its initial
+orthogonal block has positive determinant. Its limiting polar factor
+has one negative sign per lost index, so the component loses an even
+number of indices. If it contains an odd closed walk, any two vertices
+are joined by walks of both parities. Otherwise there are vertex
+signs $J_{ii}$, constant across even edges and opposite across odd
+ones, obtained by transporting one sign along paths. In this block
+$X^\top=JXJ$. This identity persists in both time directions by
+equivariance, so $J\pol X$ is symmetric orthogonal with constant
+inertia. At initialization $JR$ has the inertia of $J$, by the
+nonsingular symmetric segment from $J$ to $JR$. At infinity precisely
+the lost indices change sign. Thus equal numbers of positive and
+negative vertices are lost; pair across signs. For the length bound
+take a shortest path in the doubled graph recording the parity
+already traversed.
+\end{proof}
+
+This lemma concerns unscaled entries. A product detected by it might
+involve fast variables and disappear on the transition scale. We use
+the same two symmetries to organize the equations on that scale,
+without assuming that a particular product survives.
+
+\paragraph{The sign rule.}
+Consider again the exchange $\{1,3\}\to\{1,2\}$ of
+Proposition~\ref{prop:ray-higher}, with $a<b<c$ the first three
+values. Use the adapted frame of Section~\ref{sec:selection-coupling}.
+Write $r$ for any extra target value (thus $r>c$). In this section
+write $h_u$ for the shrinking radius previously denoted $r(u)$.
+Keep the sign of the $(b,c)$ plane fixed. The commuting involutions
+are reflection of $e_a$, transposition, and a separate reflection of
+each extra axis. Encode a sign character by a vector over
+$\mathbb F_2$, with one for a sign change. The angle has character
+$\chi_0=(1,1,0)$. Here the last coordinate is a vector, with
+$\mathbf e_r$ its unit vector indexed by $r$. We call an entry
+\emph{charged} if its character is nonzero. The charged slow entries are
+\begin{equation}\label{eq:interaction-charges}
+\begin{array}{c|c@{\qquad}c|c}
+ \text{entry}&\text{character}&\text{entry}&\text{character}\\ \hline
+ x,\ y=K_{12}/L &(1,0,0)& p_r=Z_{1r}&(1,0,\mathbf e_r)\\
+ w_2 &(0,1,0)& z_r=Z_{2r}&(0,0,\mathbf e_r)\\
+ W=w_1,\ \Phi=\phi/2 &(1,1,0)& u_r=(w_s)_{1r}&(1,1,\mathbf e_r)\\
+ &&v_r=(w_s)_{2r}&(0,1,\mathbf e_r)
+\end{array}
+\end{equation}
+The other slow entries $\theta,K_{11},K_{22}$ are invariant.
+For the fast coordinates use the symmetric and skew entries of
+$P=B-E_{aa}$ from \eqref{eq:transport-fast}. Here $aa$ in a block
+subscript denotes the entire active block. They transform by
+conjugation by the active signs and by transposition.
+
+Form a vector $\mathcal M$ of all products of charged entries
+having character $\chi_0$ and minimal under deletion of factors.
+Such products are square-free: their character vectors are linearly
+independent, since a dependence would give a removable neutral
+subproduct. Thus the list is finite. Split it into $\mathcal M_s$
+with only slow factors and $\mathcal M_f$ with at least one fast
+factor. In particular $\mathcal M_s$ contains
+\[
+                 W,\quad\Phi,\quad X=xw_2,\quad Y=yw_2.
+\]
+We use the scalar notation of Lemma~\ref{lem:ray-system} for $X,Y$
+from now on.
+
+\paragraph{The slow list.}
+An extra index must occur an even number of times. Four occurrences
+would use all four entries of that column, a neutral subproduct.
+Group two occurrences at a time. The complete slow list consists
+of $W,\Phi$, the products $z_ru_r,p_rv_r$, and the minimal products
+of one entry from each of the following rows:
+\begin{equation}\label{eq:interaction-list}
+ \begin{array}{c|l}
+ (1,0,0)& x,\ y,\ p_rz_r,\ u_rv_r\\
+ (0,1,0)& w_2,\ p_ru_r,\ z_rv_r .
+ \end{array}
+\end{equation}
+Indeed after grouping, only the first two bits remain. Equal bits
+twice would give a removable subproduct. This classification also
+shows why extra columns cannot be treated as independent additive
+errors: two products in a single column have equal decay rates.
+
+\subsection{Evolution of the products}
+
+We give details of the reduction to a finite linear equation. We
+need bounds on its coefficients both in the shrinking complex disks
+of the analytic perturbation and on the subsequent real arc. A prime
+denotes differentiation in $u$ (or its translate). Use $S$ for the
+state with the original unscaled $K_{12}$ coordinate.
+
+\begin{lemma}[Product equation]\label{lem:interaction-lift}
+On the small boxes used in the proof of
+Theorem~\ref{thm:selection-coupling}, and along compact pieces of
+the limiting arc, the products satisfy
+\begin{equation}\label{eq:interaction-lift}
+ \mathcal M_s'=A_s\mathcal M_s+B_s\mathcal M_f,\qquad
+ \mathcal M_f'=L(C_f\mathcal M_s-D_f\mathcal M_f).
+\end{equation}
+The coefficients and their first $S$ derivatives are bounded.
+As the charged coordinates and $P$ tend to zero and $L\to\infty$,
+$C_f\to0$, $D_f$ tends to a matrix triangular by degree with
+strictly positive diagonal,
+and $A_s$ has a limit $A_s^0(\theta)$ triangular by degree:
+a row of degree $k$ uses degrees at least $k$. Within each degree
+the limiting equations are obtained by differentiating each factor
+with the slow linearization on the arc. At the two end splits these
+same limits hold for bounded $K$ with $H=\exp K$ in a compact
+positive set, even if $K_{12}$ does not tend to zero.
+\end{lemma}
+\begin{proof}
+In a row of character $\chi_0$, every Taylor monomial contains a
+minimal product. Factor one such product, using a fixed ordering.
+To see that the coefficients are uniform despite the weight in
+$y$, first separate even and odd dependence on $K_{12}$. In the
+cross velocities every derivative involving $K_{12}$ is $O(1/L)$,
+by the cross expansion preceding \eqref{eq:switch-W}. The same
+holds for the angle by the polar equation, and for $y'$ by
+$y'=K'_{12}/L-y/t$. It holds in the $P'$ row after division by
+$L$ by \eqref{eq:transport-fast}. Thus any odd dependence can
+supply one factor $y$ with uniformly bounded coefficients and
+derivatives in the original coordinates. This is the only factor
+of that kind a minimal product can need. Even dependence is
+invariant under all the signs. The division is valid also on the
+compact real shape set: integrate the derivative along the segment
+from $-K_{12}$ to $K_{12}$ with the diagonal fixed.
+
+More explicitly one can first factor each charged coordinate
+occurring to odd power by its odd part, using the commuting parity
+projections for the individual variables. The remaining even
+coefficients are bounded with derivatives by the uniform
+fixed-order derivative estimates. In a product row, multiply by
+the undifferentiated factors before discarding neutral products.
+Any discarded charged factor tends to zero on the arc (this uses
+$y$, not $K_{12}$, for an extracted shape factor). Consequently
+surviving slow terms have at least the original degree, and only
+linear substitutions preserve degree. Terms with an even dependence
+on $K_{12}$ can be evaluated at zero in the limiting unweighted
+rows. For the coefficient of an extracted $y$ the first logarithmic
+correction is linear in $K$; the remainder is $O(L^{-2})$ in
+derivatives as in \eqref{eq:ray-logmean}. In the $y'$ row the
+limiting common connection on the arc is zero for every $K$.
+Thus the coefficient of $y$ in that row also tends to zero.
+These observations justify the same limiting rule at the end
+splits for compact shapes.
+
+For the fast rows the only term surviving division by $L$ comes
+from $-\K_B P$. On the arc $B$ tends to the positive diagonal
+active compression and $\K_B$ acts diagonally on symmetric and
+skew entries with strictly positive multipliers. Replacing a
+charged fast entry by its diagonal term therefore keeps the product.
+A nondiagonal substitution from this term either leaves a
+vanishing factor in the coefficient or increases degree, retaining
+a fast factor. In particular it cannot force a pure slow product
+in the limiting fast row. The diagonal damping is the sum over
+fast factors; fixed rescaling by successive degrees makes the
+strict triangular part uniformly small on the compact arc.
+This proves the lemma, including uniformity on small complex
+neighborhoods by the analytic cross formulas.
+\end{proof}
+
+\paragraph{The diagonal rates.}
+On the arc put $g=c-b$, $A=b\cos^2\theta+c\sin^2\theta$,
+$C=b+c-A$ and $d_\theta=g\sin\theta\cos\theta$. Write
+$\lambda=bg/2$, $\alpha=b(b-a)/2$, $\nu=b(b+a)/2$,
+$\nu_f=b(b+c)/2$.
+Set
+\[
+             H_0=D_*+\lambda=\alpha+\nu_f+\lambda .
+\]
+At $\theta=0$ the decay rates (diagonal entries with
+sign reversed) of $x,y,w_2,W,\Phi$ are $\alpha,0,\nu_f,\nu,0$.
+Those of $p_r,z_r,u_r,v_r$ are respectively
+\[
+        r(r-a)/2,\quad r(r-c)/2,\quad r(r+a)/2,\quad r(r+c)/2 .
+\]
+The only products whose rates can be at most $H_0$ are
+\begin{equation}\label{eq:interaction-low}
+\begin{array}{c|ccccccc}
+ \text{product}&\Phi&W&Y&X&T_r=z_ru_r& U_r=yp_ru_r&V_r=yz_rv_r\\ \hline
+ \text{rate}&0&\nu&\nu_f&D_*&\omega_r=r(2r+a-c)/2&r^2&r^2 .
+\end{array}
+\end{equation}
+For instance $p_rv_r$ has rate $r(2r+c-a)/2>H_0$,
+$x p_ru_r,x z_rv_r$ have rate $\alpha+r^2>H_0$ since
+$\nu_f+\lambda=bc$, and $p_rz_rw_2$ has rate
+$r(2r-a-c)/2+\nu_f>H_0$ since $r>c>b$.
+Replacing $w_2$ here by a pair in the second row of
+\eqref{eq:interaction-list} only increases the rate.
+These comparisons exhaust the list. In particular there is a
+strict gap between $H_0$ and all unlisted rates at every simple
+spectrum.
+
+\subsection{The connection coefficients of one extra axis}
+\label{sec:interaction-connection}
+
+Only a few entries of $A_s^0$ are needed. We derive them explicitly
+because a cancellation in the angular equation could invalidate
+the fractional-power test. Write $p=p_r,z=z_r$ within this calculation.
+Along the arc the diagonal factors for $p,z,u_r,v_r$, in the original slow
+clock, are
+\begin{equation}\label{eq:interaction-diag}
+ \begin{aligned}
+ P_a&=r(a-r)/2, & P_f&=(d_\theta^2+r(C-r))/2,\\
+ Q_a&=-r(a+r)/2,& Q_f&=(d_\theta^2-r(C+r))/2 .
+ \end{aligned}
+\end{equation}
+We use $l=\tan\theta$ as independent variable and
+$\partial_\tau=l\partial_l$; thus $\dd\tau/\dd u=gA/2$.
+The ratios of all entry rates to $\lambda$ give the exponents
+at $l=0$.
+
+\paragraph{Computing the required entries.}
+For clarity let $\mathsf A,\mathsf C,\mathsf d$ be the active,
+missing and cross compressions in the common frame, and
+$\Gamma_a,\Gamma_c$ its diagonal connections. At zero tilt the
+leading common cross velocity is $\mathsf d\mathsf A/2$.
+To first order in the tilt the difference equation is
+\begin{equation}\label{eq:interaction-w}
+ w'=-\tfrac12(\mathsf Cw+w\mathsf A)\mathsf A
+    -\tfrac12\mathsf d(w^\top\mathsf d-\mathsf d^\top w)
+    -\Gamma_c w+w\Gamma_a .
+\end{equation}
+This is the tracked equation of Section~\ref{sec:ray-higher} in
+moving bases. The leading angle velocity is
+$\Phi'=\sum_i(v_{2i}w_{1i}-v_{1i}w_{2i})$, with $v$ here the
+common cross velocity. The first correction involving $y$ in
+the common velocity is left multiplication by
+$I+y\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+keeping only terms through first order in $y$. This follows by
+diagonalizing the positive active compression in the cross
+formula \eqref{eq:ray-logmean}: the small-side term $K/L$
+is identical in each column. Terms involving the active logarithm
+but no $K_{12}$ are $O(1/L)$ and do not supply a $y$ factor.
+
+At $x=0$, through first order in $Z_r=(p,z)^\top$, the active
+off-diagonal entry between $n$ and $r$ is $d_\theta z$,
+$\mathsf d_{:r}=((a-r)p,(C-r)z)^\top$ and
+$(\Gamma_a)_{r0}=zA d_\theta/2$. This gives
+\eqref{eq:interaction-diag} from the common velocity and
+\eqref{eq:interaction-w}. In the original four rows the part with
+no extra factors is \eqref{eq:ray-system}. If $T_r$ is the only
+additional input of degree at least two apart from $X,Y$, it adds
+\begin{equation}\label{eq:interaction-direct}
+   T_r'=(P_f+Q_a)T_r,\qquad
+   W'\big|_{T_r}=-\tfrac12(a+r)d_\theta T_r,\qquad
+   \Phi'\big|_{T_r}=P_f T_r .
+\end{equation}
+Indeed the coefficient in $W'$ is
+$-(a+r+A)d_\theta/2+Ad_\theta/2$. For the $w_2$ row the
+coefficient of $zv_r$ is
+$-(C+A+r)d_\theta/2-(C-r)d_\theta/2+Ad_\theta/2=-Cd_\theta$;
+the coefficient of $p u_r$ is zero. In particular the $Y$ row
+receives
+\begin{equation}\label{eq:interaction-y}
+            Y'\big|_{V_r}=-C d_\theta V_r,\qquad
+            Y'\big|_{U_r}=0 .
+\end{equation}
+
+We also need the $T_r$ row forced by $U_r$. The common equation
+for $z$ has, besides $P_fz$, the terms
+\begin{equation}\label{eq:interaction-z}
+      z'\big|_{yp,xp}=\tfrac12(a-r)(r y+x d_\theta)p .
+\end{equation}
+Indeed in the three-axis frame $\mathsf C_{12}=-xd_\theta$
+and $\mathsf d_{10}=(a-A)x$ to first order. The cross velocity
+of column $r$ contains
+$\frac12[r(\mathsf C-rI)+\mathsf d_{:0}\mathsf d_{:0}^\top]Z_r$.
+The change of missing basis adds $x\theta' p$ to the second
+entry, cancelling the $-Axd_\theta p/2$ term. The shape
+correction adds $P_a yp$. Finally the linear $x,y$ equations are
+$x'=A((a-A)x+d_\theta y)/2$, $y'=0$ in this limit.
+
+\paragraph{How the coefficient is defined.}
+For a decay rate $k$ in \eqref{eq:interaction-low}, consider the
+solution of the limiting slow equation
+\[
+        l\partial_l M=\frac{2}{gA} A_s^0(\theta)M
+\]
+of the form $l^{-k/\lambda}F(l)$, with $F$ analytic at zero and
+unit leading coordinate in the indicated row. At rate $r^2$ take
+the two separate columns with leading coordinates $(1,0)$ and
+$(0,1)$ in $(U_r,V_r)$. These prescriptions use the triangular
+system: set higher degrees to zero and solve in descending order.
+In degree three, $x p_ru_r$ and $x z_rv_r$ can be forced by the
+corresponding $y$ products; their additional rate is $\alpha>0$.
+In degree two the two direct extra-axis rows $z_ru_r,p_rv_r$
+are diagonal within that column, $Y$ can force $X$, and neither
+$X$ nor $Y$ forces the direct extra-axis rows. Thus the equal
+rates of $U_r,V_r$ do not give a Jordan block. Distinct relevant
+rates are assumed distinct modulo $\lambda$ for now.
+
+The connection coefficient of this column is its limiting
+$\Phi$ at $l=\infty$. The limit exists since at the final split
+all diagonal rates except the angle are strictly decaying for
+$r>c$. The equations are triangular with bounded coefficients
+and the angle is a last integration. The coefficient is meromorphic
+in the parameters, in the real analytic sense used in
+Lemma~\ref{lem:ray-powers}. Here are details of this use of
+continuation. At order $n\ge1$ the power-series recursion inverts
+\[
+           (n-k/\lambda)I-A_s^0(0)/\lambda .
+\]
+There are only finitely many possible poles on a compact set of
+positive parameters away from $g=0$. After the finitely many
+exceptional orders, the inverse is $O(1/n)$ locally uniformly,
+so the series converges locally normally after clearing poles,
+by comparison with a geometric series for the analytic matrix
+coefficients. The leading eigenvector is obtained by triangular
+substitution with the same meromorphic dependence. Propagation on
+compact intervals is analytic. At infinity the convergent integral
+is locally analytic wherever the contributing nonangular diagonal
+rates stay strictly decaying, by exponential bounds in $\tau$
+on a small complex parameter neighborhood. The limiting entries
+used here are analytic in positive $a,b,c,r$ even across $r=c$:
+the common and tilt formulas only multiply compressions and
+connections. In particular continuation does not use a physical
+switch with unordered singular values.
+
+We will use the following simple consequence of the recursion.
+If at one order $n$ just one lower rate $k'$ is resonant,
+$k-n\lambda=k'$, and its scalar right hand side after triangular
+elimination is nonzero, the column has a simple pole, provided
+the crossing is simple and the other orders are regular. Its
+residue is a nonzero multiple of the $k'$ column: the residue
+solves the homogeneous equation and starts at precisely that
+order. Thus the connection coefficient has a genuine pole if
+the lower coefficient is nonzero there. Only rows reached from
+the chosen input have to be considered.
+
+\begin{lemma}[Visibility of the extra columns]\label{lem:interaction-poles}
+For almost every $0<a<b<c<r$, the connection coefficients of
+$T_r,U_r,V_r$ are all nonzero.
+\end{lemma}
+\begin{proof}
+We use three different poles. The direct column $T_r$ has a pole
+in the angle itself. For the other two columns we exhibit a pole
+in a row whose contribution to the angle is already known:
+$V_r$ feeds $Y$ at order one and $U_r$ feeds $T_r$ at order two.
+The exceptional parameter values used to detect poles are only
+tests of nontriviality of the analytic coefficients.
+
+\paragraph{The direct column $T_r$.}
+Its exponent is
+\[
+           \frac{\omega_r}{\lambda}
+                 =\frac{r(2r+a-c)}{b(c-b)} .
+\]
+Use just \eqref{eq:interaction-direct} and the $W,\Phi$ equations.
+Continue to $r=(c-a)/2$. The exponent vanishes simply. The direct
+angle forcing in the $\tau$ clock has constant term
+$r(c-r)/(bg)\ne0$, while the $W$ forcing is $O(l)$ and its
+contribution to the angle has no constant term. Thus integrating
+the constant term gives a genuine pole at exponent zero.
+The integral at infinity remains regular since the final decay
+exponent of $T_r$ is $r(2r+a-b)/(cg)>0$ there, and remains
+positive throughout this continuation.
+
+\paragraph{The column $V_r$.}
+Continue to $r^2=bc=\nu_f+\lambda$. In \eqref{eq:interaction-y}
+the coefficient at order one in $l$ in the $Y$ row, before
+clock conversion, is $-cg\ne0$. No other degree-three product
+feeds this row on this column: replacing $y$ in $Y=yw_2$ leaves
+$w_2$, and the $w_2$ substitution was computed above. The
+resulting resonance therefore transfers to the $Y$ column.
+Its coefficient is nonzero for almost every triple by
+Lemma~\ref{lem:ray-powers} (the pure $Y$ column there has
+$c_x=c_w=0$ and $c_y=1$). The other possible resonances can be
+avoided on this surface: the differences to $X,W,\Phi,T_r$
+in units of $\lambda$ are respectively
+$1-\alpha/\lambda$, $(2c-a-b)/g$, $2c/g$ and
+$\sqrt{bc}(c-a)/(bg)$, none identically integral. The $p_rv_r$
+rate exceeds $r^2$. The degree-three companion with $x$ instead
+of $y$ also has higher rate. At infinity the final rate of $V_r$
+is $r^2$ and both direct products decay since $r\ge\sqrt{bc}>b$.
+The pole argument applies.
+
+\paragraph{The column $U_r$.}
+Here the $Y$ forcing is zero. Instead there is an order-two
+resonance with $T_r$ on
+\begin{equation}\label{eq:interaction-res}
+             r(c-a)=2bg .
+\end{equation}
+Indeed, divide the $x p_ru_r$ row and the $T_r$ row by $U_r$,
+calling the quotients $j$ and $k$. The degree-three row has
+$U_r'=-r^2U_r$, and \eqref{eq:interaction-z} gives
+\[
+ j'=\tfrac12 A((a-A)j+d_\theta),\qquad
+ k'=\tfrac12[d_\theta^2+r(C-a)]k+\tfrac12(a-r)(r+j d_\theta).
+\]
+In the second equation the substitution in $u_r$ leaves a
+factor $z_r$, hence cannot contribute from $yp_ru_r$ or $xp_ru_r$.
+The regular initial coefficients are
+$j=g l/(c-a)+O(l^3)$ and $k(0)=(r-a)/(c-a)$. Since
+$C=c-gl^2+O(l^4)$, the forcing at order two in the $k$ equation
+after removing its constant diagonal is
+\[
+ \frac12\left((g^2-rg)\frac{r-a}{c-a}
+                   +(a-r)\frac{g^2}{c-a}\right)
+                 =-\frac{rg(r-a)}{2(c-a)} .
+\]
+The divisor $2\lambda-r(c-a)/2$ vanishes simply on
+\eqref{eq:interaction-res}. The numerator is generically nonzero.
+
+It remains to check the direct coefficient \emph{on} this surface.
+On the connected region $0<a<b<c$, $4b(c-b)>(c-a)^2$ of the
+surface, $r>(c-a)/2$, so the preceding direct integral continues
+there. For connectedness normalize $c=1$; the allowed $a$ run
+from $\max(0,1-2\sqrt{b(1-b)})$ to $b$ for $1/5<b<1$.
+At the boundary $(a,b,c)=(2/5,9/10,1)$ one reaches
+$r=(c-a)/2$ and the same genuine pole of the direct coefficient,
+since $\omega_r$ has a simple zero along the surface. Hence that
+coefficient does not vanish identically even on the open part
+$r>c$ (for instance near $a=7/10,b=4/5,c=1$).
+There one can avoid all other resonances: the ratios
+$(r^2-k')/\lambda$ for $k'=0,\nu,\nu_f,D_*$ are nonconstant
+functions of $a$ by the double pole at $a=c$ after substitution
+of \eqref{eq:interaction-res}. This proves the claimed transfer.
+In all three cases nontriviality of the meromorphic coefficient
+gives nonvanishing off a null set.
+\end{proof}
+
+\subsection{Excluding all products up to the required rate}
+
+Fix a simple spectrum. Choose $B_0>H_0$ strictly below every rate
+outside \eqref{eq:interaction-low}. We may decrease it to avoid all
+diagonal rates. Call the spectrum \emph{generic} if it avoids the
+null sets in Lemmas~\ref{lem:ray-powers} and~\ref{lem:interaction-poles}
+for each extra value, and if the different rate expressions in
+\eqref{eq:interaction-low} have pairwise differences irrational in
+units of $\lambda$. The last exclusions are proper polynomial
+equations, by varying $a,b,c$ and each $r$ separately. The two
+copies of $r^2$ for the same axis are counted only once.
+
+\begin{proposition}[A gain past the three-axis rates]
+\label{prop:interaction-decay}
+At a generic spectrum, on an analytic family of failures as in
+Proposition~\ref{prop:ray-higher}, for every fixed $j\ge0$,
+\begin{equation}\label{eq:interaction-decay}
+ \limsup_{u\to\infty}\frac1u\log
+       |\partial_h^j\mathcal M(u,0)|
+              \le -B_0+j\lambda/m ,
+\end{equation}
+where $h$ is the analytic perturbation and $m$ its growing order.
+In particular the first variation has upper exponential rate
+strictly below $-D_*$, even for arbitrarily small $\beta_4-c>0$.
+\end{proposition}
+
+\begin{proof}
+\textit{A normalized family.}
+In \eqref{eq:selection-odd-rate} replace the odd variables by the
+entire product vector:
+\[
+      m_n=\max_{|\xi|\le1}|\mathcal M(n,h_n\xi)|,\qquad
+      \rho=-\limsup n^{-1}\log m_n .
+\]
+If $\rho\ge B_0$, the bounded forward propagation of
+\eqref{eq:interaction-lift} over one unit of time and Cauchy's
+estimate give \eqref{eq:interaction-decay}. Indeed a weighted
+maximum of the slow and fast norms grows at most at a fixed rate:
+in a rescaled fast norm $D_f$ has uniformly positive Hermitian
+part, and one takes a sufficiently small fixed weight on the
+fast norm. This works over complex disks near the real arc as well.
+
+Suppose then $0\le\rho<B_0$. Use the two-sided records
+\eqref{eq:selection-record} for $m_n$ and divide by $m_n$ along
+that subsequence, at time $n+v$ and parameter $h_n\xi$.
+The common arc is the one in Lemma~\ref{lem:ray-scale},
+with $\sigma=\lambda/m$. On compact translated intervals
+in a sufficiently small parameter disk, all charged coordinates
+and $P$ tend to zero. This follows from that lemma and the
+higher-dimensional extension in Proposition~\ref{prop:ray-higher};
+the limiting bases agree with the adapted ones on the arc.
+Bound the normalized family as for \eqref{eq:selection-twosided}:
+start an integer number $l_0$ of steps before $\lfloor n+v\rfloor$
+with $\exp(\sigma l_0)>3$, apply the record inequality, and
+propagate for at most $l_0+1$ units. The normalized fast rows
+tend to zero: start a fixed time earlier, use the bounded normalized
+slow rows, $C_f=o(1)$ and the kernel $\exp(-c_0\int L)$ against
+$L\,\dd u$. Thus after extraction the slow limit $M$ satisfies
+\begin{equation}\label{eq:interaction-limit}
+ \partial_v M=A_s^0(\theta) M,\qquad
+ |M(v,\xi)|\le C\e^{-\rho v},\qquad
+ |\xi|\le 2\e^{-\sigma v},\quad v\in\R .
+\end{equation}
+The convergence is locally uniform on the interior by
+equicontinuity and complex analyticity. At $v=0$ the maximum on
+the unit disk is one. For each small positive real $\xi$ the
+limit extends along the entire forward arc by bounded propagation
+on each fixed interval and the same fast estimate.
+
+\paragraph{The angular terminal condition.}
+The normalized angle tends to zero as $v\to+\infty$ for each such
+$\xi$. To justify the order of the limits, enter a small final box
+at a fixed sufficiently late translated time as in the terminal
+estimate of Theorem~\ref{thm:selection-coupling}. The real common
+space stays in the box. In \eqref{eq:interaction-lift} the limiting
+slow matrix there has a single zero diagonal entry, $\Phi$.
+Indeed all common and difference tilts have negative rates at the
+final split, $y$ alone is not in the list, and every nonangular
+product contains a strictly contracting factor. The angle enters
+no other limiting row: the leading cross velocity is independent
+of $\phi$ and the angle is already a minimal product. The other
+slow rows therefore form a stable matrix.
+
+Write $N$ for the nonangular slow rows and $F$ for the fast ones.
+Use the norm $\|f\|_\gamma=\sup_{s\ge0}\e^{\gamma s}|f(s)|$
+from this entry, with small $\gamma>0$. Taking the box sufficiently
+small and the physical time large, variation of constants gives
+for arbitrarily small $\epsilon>0$
+\[
+\begin{aligned}
+ \|N\|_\gamma&\le C(|N(0)|+\|F\|_\gamma)
+                       +\epsilon(\|N\|_\gamma+\|\Phi\|_\gamma),\\
+ \|F\|_\gamma&\le C|F(0)|+\epsilon(\|N\|_\gamma+\|\Phi\|_\gamma),\\
+ \|\Phi\|_\gamma&\le C(\|N\|_\gamma+\|F\|_\gamma)
+                                      +\epsilon\|\Phi\|_\gamma .
+\end{aligned}
+\]
+The last row integrates backwards with the zero limiting diagonal,
+using $\int_0^\infty\e^{-\gamma s}\dd s=1/\gamma$; the fast
+kernel again integrates uniformly against $L\,\dd u$. Before
+normalization all these norms are finite by \eqref{eq:switch-decay},
+since each product has an odd factor and $\skw P$ is bounded by
+the odd variables. The bounds hold uniformly for the compact
+shape set by Lemma~\ref{lem:interaction-lift}. Absorption, division
+by $m_n$, and passage to the limit at fixed translated times
+prove the asserted terminal condition.
+
+\paragraph{Only one power can survive.}
+Take the first nonzero Taylor coefficient of $M(0,\xi)$, of order
+$j$. Lower coefficients stay zero. This coefficient evolves by
+the constant matrix $A_s^0(0)$ and is bounded at both ends by
+$C_j\exp((j\sigma-\rho)v)$ by \eqref{eq:interaction-limit}.
+Consequently it is an eigenvector of decay rate
+$k=\rho-j\sigma$; the two-sided bound excludes polynomial
+Jordan factors. Since $k<B_0$ the list is \eqref{eq:interaction-low}.
+If $k=r^2$ the two coordinates at this rate cannot both survive:
+the exact identity
+\begin{equation}\label{eq:interaction-collision}
+            U_r V_r=y^2 T_r(p_r v_r)
+\end{equation}
+after normalization has right side tending to zero. Both factors
+besides $y^2$ are coordinates of the normalized vector, and
+$y\to0$. Analyticity on the disk forces one limiting coordinate
+to vanish identically. Thus at the first nonzero order we have a
+single column, including in this repeated case.
+
+Here is why higher orders cannot change its connection coefficient.
+Linearize the scalar arc at zero by an analytic coordinate
+$q(l)=l+O(l^2)$ with $\partial_v q=\lambda q$ as in
+\eqref{eq:selection-arc}. In the translated limit
+\[
+           q(l(v,\xi))=\delta\e^{\lambda v}\xi^m .
+\]
+Indeed each coefficient of degree $i$ of the left side is
+$O_i(\exp(i\sigma v))$ at both ends by the shrinking disks and
+evolves at rate $\lambda$; only $i=m$ is possible.
+For the column $l^{-k/\lambda}F(l)$ selected above,
+\[
+       c_1 \xi^j \e^{-kv}
+         \left(\frac{q(l)}{l}\right)^{k/\lambda} F(l)
+\]
+is an analytic solution near $\xi=0$ with the same leading term,
+for a suitable nonzero $c_1$. Its Taylor coefficients satisfy the
+same two-sided bounds. At a first differing order $i>j$, the
+difference would give another rate $\rho-i\sigma<k$ on the list.
+The two rates differ by a rational multiple of $\lambda$, which
+was excluded. Hence the two solutions agree. For $k=0$ the column
+is a constant angle. For the other three-axis rates the connection
+coefficient is nonzero by Lemma~\ref{lem:ray-powers}, and for all
+remaining possibilities by Lemma~\ref{lem:interaction-poles}.
+In each case this contradicts the terminal condition at any small
+positive $\xi$. This proves the proposition.
+\end{proof}
+
+\subsection{Returning to the target variables}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interaction-tube}]
+The only use of \eqref{eq:selection-separation} in the neighborhood
+argument was to exclude points losing $\{1,3\}$ with an open cone
+of rays losing $\{1,2\}$ accumulating at the three-axis family.
+We show this exclusion by compactness, without requiring the
+pointwise estimates \eqref{eq:selection-derivative}.
+
+Suppose such points at generic spectra converge to
+$(\bar D,\diag(R_3,R_s))$ losing $\{1,3\}$. Choose a common late
+entry as in Theorem~\ref{thm:selection-tube}, using $u=0$ at that
+entry. Work in a small fixed box about the initial split thereafter.
+At the reference spectrum choose $B_0>H_0$ as above. Shrink the
+spectral neighborhood to keep the strict comparisons. Choose two
+weights $\gamma_0,\gamma_1$ with
+\[
+         D_*<\gamma_1,\qquad
+         \gamma_1+\lambda<\gamma_0<B_0 ,
+\]
+avoiding the finitely many slow rates at the reference split, and
+keep uniform strict gaps after another shrinking. Along each member
+of the sequence \eqref{eq:interaction-decay} supplies finite
+weighted suprema for $\mathcal M$ at $\gamma_0$ and for every
+rotation derivative $\delta\mathcal M$ at $\gamma_1$. Indeed the
+cone contains a basis, and $\lambda/m\le\lambda$. No uniform
+constant from that basis or from the nonresonance calculation is
+needed.
+
+\paragraph{Uniform bounds.}
+For either weight $\gamma$ a solution $Z$ of the product system
+with additive forcing $(f_s,L f_f)$ and finite weighted norm
+satisfies
+\begin{equation}\label{eq:interaction-weight}
+     \|Z\|_\gamma\le C\big(|Z(0)|+\|f_s\|_\gamma+\|f_f\|_\gamma\big).
+\end{equation}
+Indeed use the fixed slow matrix at the reference split, integrating
+its modes of decay rate larger than $\gamma$ forwards and the
+others backwards. The shifted kernels are integrable, also on
+Jordan blocks. The difference of the slow matrices is uniformly
+small, and $B_s$ is bounded. The fast rows integrate forwards
+with small coupling $C_f$ to the slow rows. Absorb these two small
+terms as in the preceding proof. This works even if the reference
+itself is resonant. First apply \eqref{eq:interaction-weight}
+without forcing at $\gamma_0$. For a unit variation of the
+initial rotation, the original state variation satisfies
+$|\delta S|\le C_T\exp((\lambda+\epsilon)u)$, by the first
+estimate of \eqref{eq:selection-variations}, which uses only the
+linearization at the split. Differentiating the coefficient
+matrices in \eqref{eq:interaction-lift} therefore gives forcing
+bounded after fast division by $C|\mathcal M||\delta S|$.
+Choose $\epsilon<\gamma_0-\lambda-\gamma_1$ and apply
+\eqref{eq:interaction-weight} at $\gamma_1$. Initial derivatives
+at the fixed entry time are uniformly bounded. This proves
+\[
+        \|\mathcal M\|_{\gamma_0}
+           +\sup_{|\delta R|=1}\|\delta\mathcal M\|_{\gamma_1}
+        \le C_T .
+\]
+
+\paragraph{Contradiction in the decoupled block.}
+Pass to the reference at each fixed time. The same bounds hold
+there, in particular on $V=(W,2\Phi,X,Y)$ and its first rotation
+derivatives. The reference has $E=0$ in \eqref{eq:selection-errors}.
+Thus $V'=M_3V$ with backward cost at most
+$C\exp((D_*+\epsilon)u)$ by the triangular comparison in
+Theorem~\ref{thm:selection-coupling}. Since $\gamma_0>D_*$, this
+forces $V$ to vanish identically. Variations within the first
+block now solve the same homogeneous equation: the derivative
+of $M_3$ multiplies $V=0$. Since $\gamma_1>D_*$, these variations
+also vanish. This contradicts the nonvanishing alternative at the
+decoupled middle split in Theorem~\ref{thm:selection-tube}: either
+$V$ is nonzero or rotation in the negative plane gives a nonzero
+derivative.
+
+The rest of the proof of that theorem now applies: in a product
+neighborhood of a middle split an open ball of bottom-pair failures
+at a generic spectrum would have a contact giving the excluded cone.
+The other splits use openness, analyticity and
+Corollary~\ref{cor:transport}, without rate comparisons. A finite
+cover and Fubini give the result.
+\end{proof}
+
+\paragraph{Scope of the argument.}
+The rate gain \eqref{eq:interaction-decay} holds at a putative
+adjacent switch even far from block-diagonal data. Near the family
+of the theorem the limiting three-axis system has no further
+forcing, so the gain contradicts its backward bound. For a general
+reference, faster products and the fast active error can still
+force the three-axis variables. The pairing lemma alone does not
+exclude such forcing. Nor does the argument yet treat a boundary
+losing more than two directions. These are separate obstacles to
+Conjecture~\ref{conj}.

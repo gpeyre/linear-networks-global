@@ -1,0 +1,1087 @@
+\section{Excluding open basins at every polynomial delay}
+\label{sec:pinning}
+
+The winding argument of Section~\ref{sec:power-planes} supplies
+more than a volume estimate. It rules out an identically zero
+analytic function on every incoming disk at the third
+eigenvector. We use this information at a putative \emph{interior}
+failure, where every derivative of the angular constraint can
+be tested. The point is to choose the variables in which to
+differentiate before passing to the limit.
+
+\begin{theorem}[All polynomial scales in dimension four]
+\label{thm:pinning}
+Let $X_0=kR$, $k\ge1/c_+$, $R\in\SO(4)$ and $D=I+\delta S$,
+where $S$ is symmetric, $\|S\|_{\op}\le1$ and its four eigenvalues
+have successive gaps at least $a>0$. For every fixed $M>2$
+and all sufficiently small $\delta>0$ depending on $a,c_+,M$,
+almost every rotation with
+\[
+                        s_4(I+R)\ge\delta^M
+\]
+is learned. In particular for every $p>0$ the probability
+of failure under Haar rotations is $o(\delta^p)$, uniformly in
+this class.
+\end{theorem}
+
+The threshold on $\delta$ depends on $M$. A sequence of open
+basins could still approach total reversal faster than every
+power. The proof gives no uniform conclusion at a fixed spread.
+
+\begin{corollary}[Separated target spectra]\label{cor:pin-volume}
+Fix $0<a<2/3$ and $0<c\le c_+$. Among orientation-preserving
+four-dimensional targets with singular values in
+$c[1-\delta,1+\delta]$ and successive gaps at least $ac\delta$,
+the relative Lebesgue volume of failures from zero initialization
+is $o(\delta^p)$ for every fixed $p>0$.
+\end{corollary}
+\begin{proof}
+Condition on the positive polar factor $c(I+\delta S)$ as
+in Corollary~\ref{cor:power-target}. The rotation is Haar
+and the normalized initial scale is $k=1/c$. The cutoff
+in Theorem~\ref{thm:pinning} is uniform in the allowed $S$,
+so the bound $O(\delta^{6M})$ integrates unchanged.
+\end{proof}
+
+\paragraph{The argument.}
+At a failure two singular values may return a long time apart.
+The first returning column can linger near the second and then
+the third eigenvector of $S$. We hold its expanding coordinates
+fixed at the \emph{end} of each such stay. Near the second
+eigenvector the two outgoing coordinates replace two initial
+plane coordinates. Near the third there is just one outgoing
+coordinate, and on an open failure set it must replace the
+last signed angle. Otherwise varying that angle already gives
+a contradiction at first order.
+
+The decisive observation is that, at fixed outgoing coordinate,
+the last angle must then be constant to every finite order
+in the limit. The incoming family at the third eigenvector
+would have infinite contact with its analytic stable graph.
+This contradicts either the geometry of the initial Ritz
+frames or the winding of the disk coming from the second
+eigenvector. We will use only derivatives at the points in
+question. None of the parameter neighborhoods in this argument
+has to have a uniform radius.
+
+\subsection{Coordinates before the first return}
+
+Suppose there is a countersequence with $\delta\downarrow0$.
+By the local analytic argument of Corollary~\ref{cor:density},
+positive measure in an open region implies interior there.
+The equality at the cutoff is Haar-null. Choose interior
+failures, pass to convergent diagonal shapes and write $S_*$
+for the limiting simple shape. Use the initial-plane notation
+of Section~\ref{sec:quadratic-return}, so
+\[
+ T=1/s_4,\qquad \ell=\log(1/\delta),\qquad
+ \zeta=T\epsilon_C,\qquad \kappa=\lim(1+1/k).
+\]
+By Theorems~\ref{thm:recovery} and~\ref{thm:quadratic-return}
+we can restrict to
+\begin{equation}\label{eq:pin-window}
+                  c\ell^2\delta^{-2}\le T\le\delta^{-M}.
+\end{equation}
+We keep $T,k,S,\delta$ fixed when varying the initial rotation.
+The scalar comparison of Lemma~\ref{lem:quadratic-entry} still
+gives $\zeta=o(1)$: the comparison up to a fixed scaled time
+before the first pole uses only $\log T=O_M(\ell)$, and
+the alignment ceiling then forces the smaller offset to vanish
+in scaled units. In particular the two initial planes $B,C$
+are separated. In what follows $O_\ell$ allows powers of
+$1+\ell$ depending on $M$ and on the fixed derivative order.
+
+A bounded jet of order $j$ means bounded derivatives through
+that order in the indicated parameters at the base point of
+each germ. When an estimate is stated for all fixed orders,
+the thresholds and constants may depend on the order. The
+jets may equivalently be tested on parameter curves, by
+polarization. In the proof we also use the following elementary
+normalization: once lower derivatives are bounded, the row of
+order $j$ is linear in the order-$j$ derivatives, with a
+source made out of lower orders. Dividing this row by any
+factor tending to infinity removes bounded lower-order sources.
+
+\begin{lemma}[Incoming coordinates even at a scalar compression]
+\label{lem:pin-in}
+Use the comparable-radius stop of
+Lemma~\ref{lem:quadratic-comparable}, at $a/b=K$ or $a=a_0$,
+with $K$ large and $a_0$ small. The stop may be taken at
+fixed mean reciprocal radius on nearby germs. Write $q$ for
+its base mean reciprocal radius. Then $q\le C\delta T$.
+There are incoming parameters $(\xi,\zeta)$, on a slice
+through each base point, with the following properties.
+\begin{enumerate}
+\item For bounded parameter jets the two log radii have
+bounded jets at a separated stop. The paired frames satisfy
+$Q-I=O_\ell(\delta)$ with their jets, and the left frame
+has bounded jets. In the case of bounded $q$ one may instead
+keep the leading block intact, with uniformly positive
+symmetric part and skew part $O_\ell(\delta)$ in jets.
+\item With $Y/t$ the small block in horizontal frames,
+$t/T\to\pi\kappa$ at the stop and its positive-order
+derivatives tend to zero. In a choice of orientation the
+jets of $Y$ converge to those of
+\[
+ \Psi(\zeta)=-\pi\zeta\cot(\pi\zeta)I+\pi\zeta J_2,
+ \qquad \Psi(0)=-I .
+\]
+Here and below a jet limit is evaluated along convergent
+parameter jets.
+\item If $q\to\infty$, the two leading left columns at
+separation converge in jets to an analytic family
+$(u(\xi),v(\xi))$ independent of $\zeta$. It is a full local
+chart of either the ordinary Ritz surface $c=0,\ g>0$ of
+Section~\ref{sec:power-planes} for $S_*$, or the scalar
+compression surface $c=g=0$ there.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use smooth oriented local bases of the initial planes. At
+a fixed scaled time just before $\pi\kappa$, the entry
+calculation of Lemma~\ref{lem:quadratic-entry} holds with
+any fixed number of derivatives in plane coordinates and
+$\zeta$. To see this, work in the initial plane basis, so
+variations of the plane enter the target with a factor
+$\delta$. On the early log-time interval the two-row
+inequality of that proof bounds each derivative by a constant
+times its entry size and the integral of the lower-order
+sources. Induction costs a polynomial in $\ell$, since the
+coefficients in the scaled variables have bounded derivatives
+of every fixed order. The same applies with two extra target
+derivatives. Thus comparison with the scalar target costs
+$O_\ell(\delta)$ and replacing the target by its block
+compression costs $O_\ell(\delta^2)$ in the normalized diagonal
+blocks by the sign symmetry. The scalar formula preceding
+\eqref{eq:early-reference} converges in every fixed derivative
+near zero smaller offset, by its smooth implicit equation.
+
+\paragraph{Reciprocal coordinates.}
+In the notation of \eqref{eq:quadratic-polar} write
+\[
+ H^{-1}=\tau I-Z,\quad \tr Z=0,\quad N=Z/\tau,\quad
+ x=\log(\tau_0/\tau),\qquad \tau_0=\lambda T .
+\]
+Choose the small fixed $\lambda>0$ so that $\tau_0$ is
+crossed a little after the preceding observation, in the
+comparable regime. This is a regular section in scaled time.
+Keep $\tau=q$ fixed at the other end, so the length
+$X=\log(\tau_0/q)$ is fixed under variation. All equations
+are valid on a slightly enlarged comparable region. Write
+$E_{BB}=c_1 I+j_1J_2+S_0$ with $S_0$ symmetric traceless.
+Direct differentiation of the inverse exponential gives
+\begin{equation}\label{eq:pin-rec}
+ \begin{aligned}
+ d_0=-\dot\tau
+   &=c_1\cos\theta+j_1\sin\theta-\tfrac12\tr H\ge c>0,\\
+ Z_x&=-\frac{Z}{\tau\,d_0\det(I-N)}
+              +\frac{\tau}{d_0}\mathcal A(N)S_0 .
+ \end{aligned}
+\end{equation}
+In an eigenbasis of $H$ put $r=\log(a/b)$. The diagonal
+entries are unchanged by $\mathcal A$, and its multiplier
+on the off-diagonal is $\sinh(r)/r$ with value one at equality.
+It is smooth and equals $I+O(|N|^2)$ near zero. The sign of
+the damping follows from $H^{\rm tf}=Z/\det(H^{-1})$.
+
+Here are the estimates on a comparable interval, including
+the justification for using a terminal coordinate. In the
+next bounds one may initially assume bounded jets of $N$
+on the interval. Use the frame estimates of
+Lemma~\ref{lem:quadratic-comparable} in the clock $x$:
+the mixed velocities have coefficient at most
+$C/(1+x)$ on the target cross entries since $ta\asymp T/\tau$.
+The smooth coefficient bounds follow by removing the common
+radius $1/\tau$ in the power integral; the normalized blocks
+are compact and the scaled gap is fixed. The same bounds hold
+for all fixed derivatives in $N,\theta,Y,t/T$.
+The relative change of the two frames from their initial
+bases is therefore $O_\ell(\delta)$, and
+\begin{equation}\label{eq:pin-small}
+ E_{BB}=I+\delta S_B+O_\ell(\delta^2),\qquad
+ E_{CC}=I+\delta S_C+O_\ell(\delta^2)
+\end{equation}
+in jets. Here $S_B,S_C$ denote compressions in the initial
+bases. Indeed the diagonal overlaps start at second order
+and their velocities are products of a mixed overlap and
+a cross velocity. Compression of $D-I$ gains another factor
+$\delta$.
+
+For clarity, these estimates are simultaneous with the
+equations for the remaining variables. The angle equation
+in $x$ has factor $\tau\Lmean(a,b)/d_0$ multiplying
+$j_1\cos\theta-c_1\sin\theta$. Since
+$\tau\Lmean(a,b)\ge1$, its linear damping is at least
+$1-O_\ell(\delta)-C\theta^2$ for small angles. The angle
+first decays at a fixed positive rate up to $O_\ell(\delta^2)$;
+integrating again gives
+\[
+             \theta=O_\ell(\e^{-x}+\delta^2)
+\]
+also for jets, since coefficient derivatives multiply lower
+angles or derivatives of $j_1$. The equations for $t/T,Y$
+have integrable factor $C\tau/T$ in this clock. These
+claims follow by induction: at the highest order the
+frame derivative is bounded by Gronwall with coefficient
+$C/(1+x)$ and source $O_\ell(\delta)/(1+x)$ times one plus
+the suprema of the other derivatives. Its contribution back
+to the diagonal equations is $O_\ell(\delta^2)$ times
+these suprema and absorbs. The angle row uses its damped
+kernel and the last two rows use the integrable factor above.
+This proves the estimates with bounded $N$ jets. If the
+highest input and $N$ derivatives are not yet bounded, the
+same bounds at that order are multiplied by
+\[
+             1+|B^{(j)}|+|\zeta^{(j)}|
+                          +\sup_{[0,X]}|N^{(j)}| ,
+\]
+where $B^{(j)}$ denotes the jet in plane coordinates and lower
+orders are assumed bounded.
+
+\paragraph{The terminal map.}
+Let $J(x)$ be the integral of the damping coefficient in
+\eqref{eq:pin-rec} from zero to $x$. It and its jets are
+bounded since $\int\dd x/\tau\le1/q\le C$. Integrating
+backwards gives $|N(x)|\le C(q/\tau+\delta)$, using
+$\int_x^X\tau(v)\,\dd v\le\tau(x)$. Integrating forwards
+first gives $|Z|\le C\delta T$, using the entry estimate
+below. In particular $q=O(\delta T)$ at separation since
+$|N(X)|$ is then fixed away from zero. At an amplitude stop
+$q=O(1)$, which also suffices.
+
+For bounded jets of $N$, integration in \eqref{eq:pin-rec}
+gives in every fixed jet
+\begin{equation}\label{eq:pin-residue}
+       \frac{\e^{J(X)}Z(X)}{\delta T}
+                  =\pi\kappa S_B^{\rm tf}+o(1).
+\end{equation}
+We give details about the two ends of the integral.
+At $\tau_0$ the left initial term $Z(0)/(\delta T)$ is
+$(t(0)/T)S_B^{\rm tf}+o(1)$. For the isolated leading plane
+this follows by integrating the scalar reciprocal difference
+from equal radii, as in Lemma~\ref{lem:power-times}. Equivalently
+its matrix integral has scalar weight
+$\exp(-\int_v^{t(0)} ab\,\dd t)$, tending to one at each
+positive scaled $v/T$. For derivatives one may instead
+Taylor expand at the identity target using the polynomial
+bounds on the entry comparison: the first variation has
+exactly this weight at the scalar trajectory and the
+second-order remainder after division is $O_\ell(\delta)$.
+The mixed target correction has the same smaller order.
+On every fixed initial $x$ interval $N\to0$ in jets by
+the forward equation. The integrand for the rest of
+\eqref{eq:pin-residue} is
+$\e^{J(x)}(\tau/T)\mathcal A(N)(S_0/\delta)/d_0$.
+On bounded intervals it tends in jets to the scalar time
+increment times $S_B^{\rm tf}$, and its tails are uniformly
+integrable by the factor $\e^{-x}$ and the bounds above.
+The scalar pole time is $\pi\kappa$ in scaled units.
+The same reasoning for $t/T,Y$ gives the asserted limits,
+using \eqref{eq:recovery-profile} for the isolated last plane.
+For the highest variational row all these conclusions hold
+after dividing by the displayed input bound: on fixed
+intervals the normalized highest $N$ derivative tends to
+zero by the forward equation, and the tails have the same
+integrable majorant.
+
+It remains to justify the bounded jets and describe the
+coordinates. Pass to a limit of $q/(\delta T)$.
+If it is positive, $q\to\infty$ and all $N$ jets are
+bounded for bounded inputs. Indeed an unbounded highest
+row, normalized by its supremum, has vanishing terminal
+value by \eqref{eq:pin-residue} and $J=O(1/q)$ in normalized
+jets. Backward integration then gives a vanishing supremum:
+the differentiated damping times $N$ costs $O(1/q)$ in
+integral, the other coefficient variations $O_\ell(\delta)$
+in the backward kernel $\tau(v)/\tau(x)$, $v\ge x$.
+Thus the terminal eigenbasis converges in jets to the
+ordinary ordered Ritz frame, since the base stop is separated.
+Take ordinary plane coordinates for $\xi$.
+
+If $q/(\delta T)\to0$, then $S_B^{\rm tf}\to0$ by
+\eqref{eq:pin-residue}. At such a plane the two components of
+$S_B^{\rm tf}$ are regular plane coordinates by the differential
+calculation in Section~\ref{sec:power-planes}. Use two other
+coordinates along the scalar compression locus. Prescribe
+$N(X)$, keeping its eigenvalues fixed and varying its basis
+angle at separation. At an amplitude stop one may just keep
+$N(X)$ fixed. These prescriptions can be solved for the two
+regular plane coordinates. Here is the inverse estimate.
+If a highest row with bounded prescribed data were unbounded,
+divide by the sum of its plane norm and its supremum $N$ norm.
+The normalized terminal value is zero in the limit. Backward
+integration in the $N$ equation gives a vanishing normalized
+supremum: the term from differentiating the damping now has
+coefficient $C/\tau$ with bounded integral, so use backward
+Gronwall, and the other forcing is $O_\ell(\delta)$ after
+convolution. In this estimate the derivative of $d_0$ is
+bounded in normalized variables. In \eqref{eq:pin-residue}
+the normalized left side vanishes since $q/(\delta T)\to0$.
+Thus the normalized plane variation has zero component also
+in the two regular coordinates, a contradiction. The same
+homogeneous argument excludes a kernel of the two-by-two
+Jacobian, giving local solvability by the inverse function
+theorem. Induction gives the bounds and the limiting jets
+of $B$ are exactly those of the scalar locus, independently
+of $\zeta$. At separation the two free coordinates and the
+basis angle give its full frame chart. The half-angle change
+of bases costs $O_\ell(\delta)$ by $q/T=O(\delta)$.
+This proves the lemma.
+\end{proof}
+
+\subsection{Estimates with the outgoing components prescribed}
+
+We explain how to differentiate through a long interval with
+just one macroscopic radius. At a signed eigenvector $e_i$
+let $D_i=(S-\lambda_i I)|_{e_i^\perp}$, and write $\pi_-,\pi_+$
+for projection onto its negative and positive coordinate
+spaces. The splitting is fixed even when the mobility changes.
+
+\begin{lemma}[Two end estimates]\label{lem:pin-energy}
+Suppose $y'=M(x)D_i y+f$ on $[l,r]$, where
+$cI\preceq M(x)\preceq CI$. With
+$\|y\|_{1,\infty}=\int_l^r|y|+\sup_{[l,r]}|y|$, one has
+\[
+ \|y\|_{1,\infty}\le
+ C_1\left(|\pi_-y(l)|+|\pi_+y(r)|+\int_l^r|f|\right).
+\]
+The bound does not depend on the length or on derivatives
+of $M$. A term $o(1)|y|$ in the bound for $f$ can be absorbed.
+\end{lemma}
+\begin{proof}
+Put $Q_i(y)=y^\top D_i y$. The homogeneous equation gives
+$Q_i'\ge c_1|y|^2$. With forcing, multiply the inequality
+by $\e^{-\alpha|x-s|}$ for fixed $s$ and small $\alpha$,
+and integrate. The weight derivative costs at most half
+the positive integral. The endpoint terms on the right
+involve only the indicated projections. On an interval of
+length at least one, local integration of the equation gives
+\[
+ \sup_x \e^{-\alpha|x-s|/2}|y(x)|
+ \le C\big(\|\e^{-\alpha|\cdot-s|/2}y\|_2+
+                       \|\e^{-\alpha|\cdot-s|/2} f\|_1\big).
+\]
+Use this in the forcing integral and apply Young's inequality.
+It follows that $|y(s)|$ is bounded by the two endpoint
+data with exponentially decreasing weights and the convolution
+of $|f|$ with $C\e^{-\alpha|\cdot|/2}$. Integrate and take
+the supremum. For intervals of length less than one the
+same result follows by extending to length one with $M=I$
+and zero forcing on the added right part; the positive
+endpoint component increases by at most a fixed factor.
+\end{proof}
+
+\paragraph{Choice of clock.}
+If $q$ is bounded, the radii at the comparable stop are
+already bounded below and we can go directly to the final
+wait below. Otherwise pass to $q\to\infty$ and use the two
+affine reciprocal clocks of \eqref{eq:quadratic-speed}, first
+to $a=a_0$ and then to $b=b_f=a_0/(2K)$. The time $t_a$ of
+the switch and later times can vary. Points inside either
+clock correspond at the same interpolation fraction as on
+the base trajectory. All additional cuts are made at fixed
+base fractions, without differentiating hitting times.
+
+On the first clock $b\asymp1/q$, $a/b\ge K/2$ and the
+duration is $O(q)$. On the second $a$ stays bounded above
+and away from zero and the duration is again $O(q)$.
+These statements follow from the reciprocal equations while
+$Q$ is close to identity, as in \eqref{eq:lock-clock}.
+We verify this condition by continuation below. Use the
+following middle interval on the second clock, omitting
+it if $b(t_a)\ge\delta^{1/2}$:
+\[
+ b(t_a)\le b\le\delta^{1/2},\qquad
+ \dd s=\frac{\delta a}{2\log(ta)}\,\dd t
+\]
+where $s$ is computed on the base trajectory alone.
+On the rest of the second clock the remaining physical
+time is at most $C\delta^{-1/2}$.
+
+\begin{lemma}[Passage through the middle interval]\label{lem:pin-middle}
+Use bounded incoming jets from Lemma~\ref{lem:pin-in}.
+On the first clock the leading left columns change by $o(1)$
+in jets. Throughout the middle interval the following rules
+hold.
+\begin{enumerate}
+\item On bounded $s$ intervals the limiting equations for
+$(u,v)=(U_1,U_2)$ are \eqref{eq:power-flow} with a constant
+ratio $r_*\ge1$ after passage to a subsequence and a possible
+positive constant change of speed. This holds in jets for
+bounded incoming jets. The speed factor can depend smoothly
+on the incoming parameters, but is constant in time in the
+limit. The ratio is independent of these parameters.
+\item During a stay near a signed $e_i$, use
+$y=\pi_{e_i^\perp}u$. On an interval $[l,r]$ of any length
+in this neighborhood, bounded incoming jets and bounded jets
+of $\pi_+y(r)$ give bounded jets throughout, with the
+derivatives of $y$ bounded also in $L^1(\dd s)$. At the
+top there is no outgoing condition. A homogeneous highest
+variation with zero incoming data and zero outgoing positive
+component tends to zero uniformly.
+\item On the entire passage so controlled, $Q-I=o(1)$ in
+jets, the leading frame jets remain bounded and
+$Y\to\Psi(\zeta)$ in jets. On the final part after the
+middle interval the leading columns again change by $o(1)$
+in jets. At $b_f$ the log radii have bounded jets and
+$t/T\to\pi\kappa$ with vanishing positive-order derivatives.
+\end{enumerate}
+In the second assertion the bounds on the rapidly damped
+relative column are for its integral and for the unscaled
+column; its scaled value at entry may have logarithmic losses.
+The assertions apply to any fixed finite sequence of bounded
+intervals and stays. They hold also for normalized highest
+variations with bounded lower jets.
+\end{lemma}
+
+\begin{proof}
+We detail the estimates, including why a time interval of
+polynomial length cannot multiply a constant error in the
+column equation.
+
+\paragraph{Radii and short pieces.}
+If the frame jets are bounded and $Q-I=o(1)$ in jets, the
+log-radius and relative speed jets are bounded by
+\eqref{eq:quadratic-speed}. More precisely, the clock
+reciprocal is an affine combination of its entry value and
+a constant, and $E=(I+\delta U^\top SU)Q$. On the first
+clock the free reciprocal $1/b$ has a damped equation with
+bounded sources over time $O(q)$ and is comparable to $q$.
+On the second the free $\log a$ has negative linear
+coefficient after bounded physical time. At each higher
+order these same scalar equations have bounded sources
+from lower orders. The relative time error in $t/T$ and
+the increment of $Y$ with their derivatives are $O(q/T)$
+on these clocks, apart from the incoming jets, by integration
+of the log-time equation for $Y$. In these estimates a highest
+frame variation enters through $\delta|\partial^j U|+
+|\partial^j Q|$; dependence of the speed on the clock entry
+is bounded separately by the incoming jets. Thus the
+estimates also apply on prefixes before absorbing these small
+couplings. On the second clock the ratio of varied to base
+speed is, in jets,
+\begin{equation}\label{eq:pin-speed}
+ \frac{1/b(t_a)_{\rm var}-1/b_f}{1/b(t_a)_{\rm base}-1/b_f}
+                              (1+o(1)).
+\end{equation}
+Here subscripts mean evaluation on the corresponding orbit.
+Indeed $E_{22}=1+o(1)$ and $b=o(1)$ on the middle interval.
+
+For the first and final pieces the relative equations give
+a useful direct estimate. Write $p_{ji}$ for the three rates
+of Section~\ref{sec:quadratic-return}, $P=\sum p_{ji}$.
+On the first piece $\int P\,\dd t=O(\log\ell)$, by integrating
+$\dd a/(a\log(a/b))$ with $b\asymp1/q$ and $a/b\ge K/2$,
+and the corresponding bounds for the other two rates.
+On the final piece $\int P\,\dd t\le C\delta^{-1/2}$.
+For each of the three off-diagonal entries or blocks $d_{ji}$
+of $\skw Q$, the relative velocity in physical time has the form
+\begin{equation}\label{eq:pin-damp}
+ \dot d_{ji}=-p_{ji} B_{ji}d_{ji}
+       +p_{ji}\,O(\delta+|Q-I|^2)
+       +P\,O(|Q-I|(\delta+|Q-I|)),\qquad
+                         \sym B_{ji}\succeq c I .
+\end{equation}
+This is \eqref{eq:quadratic-odd} with the products in
+$\dot Q$ restored; the $CC$ row has only the last term.
+The individual frame velocities cost $CP(\delta+|Q-I|)$.
+These formulas are smooth with bounded normalized derivatives
+in the log radii, $Y$, and frames, including a bounded relative
+speed multiplier. In particular at order $j$ the differentiated
+damping coefficient multiplies a lower relative entry, and
+the terms quadratic in $Q-I$ retain one small factor on
+the highest row. For clarity, if the relative jets at entry
+are $O_\ell(\delta)$, the scalar kernel for each pair satisfies
+$\int^t\e^{-c\int_v^t p_{ji}}p_{ji}(v)\,\dd v\le1/c$.
+Thus the supremum of the highest relative row is bounded
+by $O_\ell(\delta)(1+\sup|\partial^j U|)$ plus
+$O_\ell(\delta)(1+\int P)\sup|\partial^j Q|$.
+The $CC$ row has no single-rate source. Absorb the last
+term, then integrate the common velocities: their jets cost
+$O_\ell(\delta)\int P=o(1)$ times one plus the highest
+common row. This proves the short-piece bounds by induction
+and continuation, also at order zero. We verify below the
+required $O_\ell(\delta)$ relative entry for the final piece.
+
+\paragraph{Long pieces and their coefficients.}
+Use the variables of Lemma~\ref{lem:lock-column}:
+$U=(u,H)$, $m=H^\top V_1/\delta$, $R_0=\pol(H^\top V_\perp)$,
+$g=H^\top Su$, $p=a/(2\log(ta))$, $p_2=b/(2\log(tb))$,
+$P_2=p_2/(\delta p)$. On the middle interval
+\[
+ \log(ta)\asymp\ell,\quad \log(tb)\ge\ell-O(1),\quad
+ \log(a/b)\ge\ell/2-O(1),\quad
+ \frac{p_2}{p}=o(1),\quad \int P_2\,\dd s\le C_M.
+\]
+For the last estimate integrate $\dd b/(b\log(Tb))$ starting
+at $Tb(t_a)\gtrsim T/q\gtrsim1/\delta$. The matrix
+\[
+                  M_1=\diag(\log(ta)/\log(a/b),1,1)
+\]
+is uniformly positive and bounded. In the base $s$ clock
+use \eqref{eq:lock-fast}:
+\begin{equation}\label{eq:pin-core}
+ u'=H[M_1(g+m)+e_1],\qquad
+ \delta m'=-2M_1m+e_2 .
+\end{equation}
+In variations both main terms carry the positive multiplier
+from the speed change and the ratio of varied to base $p$.
+The errors are linear combinations of $g,m$ with $o(1)$
+coefficients. In particular both right hand sides vanish
+identically at $u=V_1=e_i$ for every state of the other
+columns, also with a negative sign on both vectors.
+
+Here are useful details on differentiation of these estimates.
+The target inputs divided by $\delta$ in the proof of
+\eqref{eq:lock-fast} are exactly linear combinations of
+$g,m$ with smooth coefficients depending on $U,R_0,\delta m$
+and $\delta$. Their leading parts are $g\pm m$. In the
+velocity maps, removal of the leading scalar rates leaves
+errors $O(1/\ell)$ with all fixed normalized derivatives by
+the power integral of \eqref{eq:rec-vel}. Internal velocities
+in the $m$ equation multiply $m$ and have coefficient
+$O(p_2/p)$ there. Thus the coefficient errors are $o(1)$
+in bounded jets of the common variables and
+$O_\ell(\delta)$ jets of $R_0-I,\delta m$.
+On the other rows use \eqref{eq:lock-H}--\eqref{eq:lock-R}.
+Writing $A_1=|g|+|m|$, the internal velocity of $H$ costs
+$CP_2(\delta+|R_0-I|)$, and
+\begin{equation}\label{eq:pin-rest}
+ |R_0'|\le CP_2(\delta+|R_0-I|)+C\delta A_1^2 .
+\end{equation}
+These product estimates hold under differentiation by the
+product rule: the second term contains a first-column
+velocity times $\delta m$, and the complement block of
+$Q$ is $(I-\delta^2mm^\top)^{1/2}R_0$. In particular no
+undifferentiated source proportional to the length of the
+stay occurs in the complement.
+
+At entry $m=O_\ell(1)$. The fast kernel gives
+$|m(s)|\le O_\ell(1)\e^{-cs/\delta}+o(1)\sup|g|$.
+During an initial interval of length $\delta^{1/2}$, or
+the available part of it, the first column and all its
+bounded-input jets change by $o(1)$. To see this, integrate
+the kernel with mass $O(\delta)$ for the homogeneous term
+and bounded mass for the forcing divided by $\delta$;
+coefficients differentiated on a lower fast transient cost
+at most a polynomial in $\ell$, absorbed by this interval
+length. Equation \eqref{eq:pin-rest} has bounded $P_2$
+integral, so $R_0-I=O_\ell(\delta)$, and its contribution
+to $H$ is $o(1)$. After this initial layer $m=o(1)$ in jets
+on bounded intervals: at each order the forcing consists of
+$o(1)$ times the common jets plus bounded coefficients times
+lower fast entries. The kernel and induction give the claim.
+Integrating the common equations and applying Gronwall on
+bounded intervals proves boundedness of the common jets.
+The relative estimates close first on a prefix with
+$|R_0-I|+|\delta m|\le\delta^{3/4}$, then improve it by
+\eqref{eq:pin-rest}; the same highest-row absorption applies
+to derivatives.
+
+On any translated interval of bounded $s$ length,
+$\log(ta)/\ell$ tends to a constant along a subsequence.
+The same is true of $\log(a/b)/\ell$ in $L^1$ there.
+In fact if $s_f$ is the end of the middle interval,
+\[
+ 1/b(s)\asymp\delta^{-1/2}+(\ell/\delta)(s_f-s)
+\]
+by the reciprocal equation. At bounded distance from the
+end the limiting logarithmic exponent is one except possibly
+at the endpoint; at diverging distance the bounded translation
+does not change the exponent. The positive-order derivatives
+of these log ratios divided by $\ell$ tend to zero.
+Also $a=1+o(1)$ in jets outside an initial layer of vanishing
+$s$ length, by the stable free-radius equation with
+$E_{11}=1+o(1)$ in jets. Consequently \eqref{eq:pin-speed}
+gives precisely a constant change of speed on limiting
+intervals, and \eqref{eq:pin-core} and horizontal transport
+give \eqref{eq:power-flow} in integral form, also in jets.
+The speed is one at the base point; its derivatives are
+bounded and can be taken convergent by subsequences.
+
+\paragraph{Estimates during a stay.}
+Here the constants must be independent of the stay length.
+After the initial layer, suppose $|y|\le\rho$ about a signed
+$e_i$ on $[l,r]$. The projection of $HM_1g$ is
+$\widehat M D_i y+O(|y|^2)$ with $\widehat M$ uniformly
+positive on $e_i^\perp$, since
+$g=H^\top(S-\lambda_i I)(u-e_i)$ with the appropriate sign.
+The fast kernel in \eqref{eq:pin-core} gives
+\[
+ \int |m|\le C\delta|m(l)|+o(1)\int |y|,
+ \qquad
+ \sup |m|\le C|m(l)|+o(1)\sup|y|.
+\]
+Applying Lemma~\ref{lem:pin-energy} and absorbing gives
+\begin{equation}\label{eq:pin-stay}
+ \|y\|_{1,\infty}+\int |m|+\int |u'|
+ \le C\big(|\pi_-y(l)|+|\pi_+y(r)|+\delta|m(l)|\big).
+\end{equation}
+Thus the variation of $H$ is $O(\rho)+o(1)$ and
+\eqref{eq:pin-rest} gives $R_0-I=O_\ell(\delta)$.
+This closes the value continuation on arbitrarily long
+stays. At the top, entrance in a sufficiently smaller ball
+implies confinement by applying \eqref{eq:pin-stay} to
+prefixes with no positive endpoint term.
+
+We give the highest-order argument explicitly. Denote an
+order-$j$ derivative by a subscript $j$. For bounded lower
+orders, use the norms
+\[
+ B_j=\|y_j\|_{1,\infty}+\int |m_j|,\qquad
+ C_j=\sup|H_j|,\qquad
+ F_j=\sup|(R_0)_j|/\delta .
+\]
+Let $I_j$ bound the incoming common and clock data, the
+positive terminal datum $|\pi_+ y_j(r)|$, and the incoming
+$|m_j(l)|$. We work after the initial layer, so the latter
+is bounded. A constant $C_{<j}$ below is bounded in terms of
+lower jets and is zero for a homogeneous linear row. Polynomial
+losses in $\ell$ on the relative row are denoted by $P_\ell$.
+The estimates used for absorption are
+\begin{align}
+ \sup |m_j|&\le C(I_j+C_{<j})+o(1)(B_j+C_j+F_j),
+                                                    \label{eq:pin-jets-m}\\
+ F_j&\le P_\ell(1+I_j)+C(B_j+C_j+\sup|m_j|),        \label{eq:pin-jets-f}\\
+ B_j&\le C(I_j+C_{<j})+
+          C\rho(B_j+C_j)+o(1)(B_j+C_j+F_j),       \label{eq:pin-jets-b}\\
+ C_j&\le C(I_j+C_{<j}+B_j)+C\rho C_j+
+                                  o(1)(B_j+C_j+F_j).
+                                                    \label{eq:pin-jets-c}
+\end{align}
+In terms multiplying $F_j$ the small factor can be taken
+$O_\ell(\delta)$, since $R_0$ enters unscaled. Here is a
+derivation. The differentiated fast row has damping
+$-2M_1m_j/\delta$ in the base clock. Highest common
+derivatives in the error coefficients multiply $|y|+|m|$
+with a small factor, and derivatives of the principal
+coefficient multiply $m=o(1)$. Terms with $m_j$ in coefficients
+carry $\delta$. Using the kernel in supremum gives
+\eqref{eq:pin-jets-m}; in integral it gives
+\[
+ \int |m_j|\le C\delta|m_j(l)|+C(I_j+C_{<j})
+            +o(1)(B_j+C_j)+O_\ell(\delta)F_j .
+\]
+Here $\int |m|=o(1)$ and $\int |y|\le C\rho+o(1)$.
+A product of lower terms in this row or the $u$ row
+contains $y,m$ or a lower derivative thereof, hence is
+integrable by induction. Differentiating \eqref{eq:pin-rest}
+in its product form and dividing by $\delta$ gives
+\eqref{eq:pin-jets-f} by Gronwall in $P_2\,\dd s$.
+More explicitly, a highest derivative of the internal
+coefficient can multiply $|R_0-I|/\delta=O_\ell(1)$:
+the rate and speed derivatives cost the incoming clock
+data plus $O_\ell(\delta)(B_j+C_j+F_j+\sup|m_j|)$ by the
+radial estimates. A derivative of the normalized power
+maps in $Y$ costs the incoming $Y$ derivatives plus the
+same small feedback, since $q/T=O(\delta)$. The dependence
+of the cross inputs on the common basis carries $\delta$.
+The remaining product in this row is bounded in integral
+by $C\int (|y|+|m|)(|y_j|+|m_j|+(|y|+|m|)C_j)$
+plus incoming and lower terms. This proves the claimed bound,
+allowing an absorbable $O_\ell(\delta)F_j$ on the right.
+
+The projected common equation has linear part
+$\widehat M D_i y_j$. Derivatives of its coefficients cost
+$C(|y|+|m|)(B_j+C_j)$ in addition to the incoming terms,
+and the direct fast term costs $C|m_j|$. Apply
+Lemma~\ref{lem:pin-energy} and the integral fast estimate
+to obtain \eqref{eq:pin-jets-b}. Finally differentiate
+$H'=-u(u')^\top H+H\Omega$ as in \eqref{eq:lock-H}.
+The integral of $|u_j'|$ is bounded by the same sources
+plus $CB_j$, and the integrated internal terms cost
+$O_\ell(\delta)(1+I_j+B_j+C_j+F_j)$. This gives
+\eqref{eq:pin-jets-c}. Taking $\rho$ small closes the
+inequalities. The constants on the highest unknowns are
+those of the linearized equation, independent of the
+derivative order. The proof also gives vanishing common
+bounds for a normalized homogeneous row with vanishing
+incoming and positive terminal data and at most polynomial
+relative losses. This proves the lemma.
+\end{proof}
+
+\subsection{The terminal angle on an open failure set}
+
+The comparison in Lemma~\ref{lem:switch-comparison} is only
+Lipschitz. We need derivatives of arbitrary fixed order, but
+only along smooth families \emph{consisting of failures}.
+For this purpose the unvaried exponential decay on the whole
+family replaces any assumption on its size.
+
+\begin{lemma}[Vanishing angular jets]\label{lem:pin-terminal}
+Following the two returns, suppose a smooth parameter germ
+of failures has bounded jets through order $j$ in the
+antecedent estimates of Lemmas~\ref{lem:pin-in}
+and~\ref{lem:pin-middle}, including the prescribed outgoing
+components. Then the positive-order derivatives of $\zeta$
+through order $j$ tend to zero. The order-$j$ conclusion
+holds also after normalizing the highest row by a diverging
+factor if the lower rows are bounded and the normalized
+antecedent data satisfy the same bounds.
+\end{lemma}
+\begin{proof}
+After the last stop wait a fixed time in horizontal frames
+of the two planes. At the scalar limit the positive block
+is uniformly positive and approaches identity by the scalar
+equations in its eigenbasis. The small block stays at $-I$
+in its normalized variables. Choose the wait long enough
+for strict entry into Lemma~\ref{lem:decays}. For bounded
+$q$ the same argument applies directly at the comparable
+stop, by passing to a bounded subsequence. The fixed gap and
+the normalized cross equations show that positive block jets
+remain bounded, its skew jets tend to zero, and $Q-I=o(1)$
+in jets. Indeed at the scalar limit the symmetric equation
+preserves symmetry for every symmetric positive block;
+the mixed velocities have inputs tending to zero in jets.
+The last jets are still those of $\Psi(\zeta)$.
+
+Restart at the common base observation time by autonomy.
+The adjustment to the normalization of $Y$ tends to identity
+in jets since $t/T\to\pi\kappa$ with vanishing derivatives.
+Use the left frame of each observation as ambient basis;
+its target $I+\delta U^\top SU$ tends to identity in jets.
+The smooth midpoint change of \eqref{eq:pair} has vanishing
+tilt jets since the relative frames tend to identity. Hence
+at entry all even jets are bounded, the odd $w,a$ jets
+vanish in the limit, and the skew row $z$ has limiting jets
+of $\skw\Psi(\zeta)$. We show that its positive-order jets
+vanish as well.
+
+\paragraph{Why the differentiated condition at infinity is valid.}
+Use the $u$ clock and notation of Lemma~\ref{lem:pair}, with
+even rows $(G,p,y)$, $G=F^\top(D-I)F$, and odd rows $(w,a,z)$.
+Shrink the entry box for the chosen order, increasing the
+fixed wait if necessary. Every nearby member of the failure
+germ is trapped and all its odd values are $O(\rho\e^{-\kappa_0 u})$
+with a common decay rate $\kappa_0>0$. First, for any prescribed small
+$\epsilon>0$ and all orders $i\le j+1$, raw derivatives
+of all rows are bounded by $C_{\rm germ}\e^{i\epsilon u}$.
+Here $C_{\rm germ}$ need not be uniform in the sequence.
+Indeed $G'=[G,J(v)]$ has derivative $O(\rho)$. For a
+variation denoted by a subscript $1$, the fast rows satisfy
+\[
+ L^{-1}(p_1+a_1)'=-(p_1+a_1)+(G_1)_{aa}
+              +O(\rho)\,|(G_1,p_1,a_1,w_1,y_1,z_1)|.
+\]
+The forcing $(G_1)_{aa}$ has order one, but the reverse
+coupling is small. The $w$ row has linear part minus identity
+with errors $O(\rho)$, and the $y,z$ coefficients are
+$O(h+\rho)$, with $h=L/t$ uniformly small. These assertions
+follow from \eqref{eq:pairp}--\eqref{eq:pairy} and the smooth
+cross maps in Lemma~\ref{lem:pair}; in $G'$ also use
+$|v|\le C\rho$. In the maximum norm give $p_1$ weight
+$1/2$ and all other rows weight one: the fast damping then
+absorbs the forcing whenever the $p_1$ row is maximal.
+This gives the first-order bound. At higher orders the lower products with rate
+$i\epsilon$ are integrated against the damped kernels
+for the fast rows (including their factor $L$), and against
+the $\e^{i\epsilon u}$ weight for the slow rows. Equivalently
+use weighted suprema on finite prefixes and absorb
+$C\rho/\epsilon$ by the choice of box. This proof applies
+on a compact subgerm for each member of the sequence.
+
+Interpolation on parameter lines now gives decay of the
+odd derivatives through order $j$. For a derivative of
+order $i$, apply the finite-difference formula of order $i$
+with step $\e^{-du}$ and Taylor remainder bounded by the
+next derivative times the step. The two errors are bounded
+by constants times $\e^{-(\kappa_0-id)u}$ and
+$\e^{((i+1)\epsilon-d)u}$. Take
+$(j+1)\epsilon<d<\kappa_0/(j+1)$ and use polarization.
+This uses no uniform lower bound on the germ radius.
+
+\paragraph{Uniform estimates on each row.}
+For clarity we give the weighted argument that removes the
+germ-dependent constants. Take $\epsilon$ still smaller,
+$d=\kappa_0/(2(j+1))$, and fix $\alpha>0$ smaller than the
+preceding decay rates and the fast damping rates. Choose
+$\beta>0$ with $j\beta<\alpha/2$. For order $i\le j$
+use the weights $\e^{-i\beta u}$ on the even derivatives
+and $\e^{(\alpha-i\beta)u}$ on the odd derivatives; call
+the respective suprema $E_i,O_i$. These are finite by the
+previous paragraph with $\epsilon<\beta$. At order zero
+the odd variables decay with prefactor tending to zero by
+Lemma~\ref{lem:decays}. At positive orders the odd equations
+vanish identically on the even subspace, so every purely
+even source in an odd row carries an unvaried odd variable.
+All lower products in an odd source thus have weighted norm
+$o(1)$ by induction, after division by $L$ in the fast row.
+Even lower products have bounded weighted norm. The linear
+couplings from the even derivatives into the odd rows
+cost $o(1)\e^{-\kappa_0 u}$ before weighting.
+
+Integrate the $G,y$ rows forward with the growing weight,
+the damped $p,w,a$ rows forward with their kernels, and the
+$z$ row backwards with its decaying weight. In the last row
+one may take absolute values of its entire derivative:
+the linear coefficient is $O(h+\rho)$ and the derivative
+at infinity has just been shown to vanish. These integrations
+give
+\[
+ E_i\le C(1+O_i),\qquad
+ O_i\le C\big(|w_i(0)|+|a_i(0)|+o(1)(1+E_i)\big).
+\]
+Indeed kernels in the slowly varying rows cost at most
+$1/\beta$ or $2/\alpha$, so their self-couplings absorb
+for small $\rho$ and late entry; the fast kernels have
+bounded mass even with their factor $L$. In particular the
+weighted $G_i$ bound is $C+O(\rho/\beta)(E_i+O_i)$;
+substitute this bound in the $p_i$ row before absorbing
+the other even terms. Constants may
+depend on the order. The estimates imply $E_i=O(1)$ and
+$O_i=o(1)$, including for a divided highest row.
+Since $\zeta\to0$ and $(\skw\Psi)'(0)=\pi J_2$, induction
+gives the claimed vanishing of the incoming angle derivatives.
+\end{proof}
+
+\subsection{The two changes of parameters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pinning}]
+We continue the countersequence of interior failures.
+All parameter changes below are local at each member of
+the sequence. Whenever a limiting family of jets is taken,
+pass to subsequences at successive finite orders and then
+diagonalize. In applying Lemma~\ref{lem:pin-terminal} the
+length of the fixed wait may be chosen separately for
+each order. The earlier coordinate changes are independent
+of that wait.
+
+If $q$ is bounded or the middle interval has bounded length
+in $s$, simply vary $\zeta$ at unit speed with the other
+incoming coordinates fixed. Lemma~\ref{lem:pin-terminal}
+contradicts this variation. We may therefore take both
+$q$ and the middle length tending to infinity. On bounded
+time intervals after the initial layer, the limiting column
+pair follows \eqref{eq:power-flow} with constant ratio by
+Lemma~\ref{lem:pin-middle}. Its initial first column has
+$f\ge\lambda_2$, now for $S_*$. The only possible long stays
+before reaching the top are near signed $e_2,e_3$.
+We make the corresponding alternatives precise below.
+All neighborhoods are chosen small enough for the stay
+estimates. Choose signs locally at the limiting directions.
+
+\paragraph{First change: leaving the second eigenvector.}
+If the limiting first column is not a signed $e_2$, retain
+the full incoming chart, writing $\xi$ for its free variables.
+The limiting motion has $f>\lambda_2$ after any fixed
+positive time. Otherwise the base first columns start
+arbitrarily close to $e_2$. In the incoming chart choose
+two coordinates $\chi$ so the limiting differential of
+$u$ on those coordinates has rank two with nonnegative
+$D_2$ form. To see this, at $e_2$ the equation $c=0$ has
+differential $v^\top D_2\,\dd u=0$ and $v^\top D_2 v\le0$.
+This plane is nonnegative, and the extra constraint $g=0$
+on the scalar locus is solved by a companion coordinate,
+as in the passage near $e_2$ in
+Section~\ref{sec:power-planes}. Freeze the other incoming
+coordinates. The limiting $u,v$ do not depend on $\zeta$.
+
+Follow the base point until the first exit from the chosen
+$e_2$ ball or the end of the middle interval, whichever
+comes first. This stay has length tending to infinity by
+finite-time convergence. Freeze its end fraction in the
+reciprocal clock and put
+\[
+             \xi=\pi_+ y(\text{end of the second-axis stay}).
+\]
+We claim that $(\xi,\zeta)$ are local coordinates in place
+of $(\chi,\zeta)$, with bounded inverse derivatives at every
+fixed order along the sequence.
+
+Indeed, a unit $\chi$ variation at fixed $\zeta$ with
+vanishing outgoing differential along a subsequence has
+bounded variations throughout the stay by
+Lemma~\ref{lem:pin-middle}. In the limit on each bounded
+initial interval its first-column variation solves
+\[
+        Y'=(I+(r_*-1)vv^\top)D_2Y .
+\]
+The speed variation multiplies a zero velocity. This is a
+bounded forward solution with nonzero nonnegative initial
+direction, which is impossible: $(Y^\top D_2Y)'\ge c|Y|^2$
+makes the form strictly positive and then exponentially
+increasing. This proves invertibility. If any inverse
+derivative were unbounded, take the first such order and
+divide that row by the norm of the incoming $\chi$ derivative.
+The terminal and $\zeta$ variations in the divided row vanish
+and the same contradiction applies. Moreover every
+positive-order derivative of the incoming $\chi$ in the new
+coordinates tends to zero: by induction on the order the
+limiting incoming frame has zero lower derivatives, and
+the bounded forward argument applies again to the first
+possibly nonzero one. This includes derivatives in $\zeta$.
+
+If the remaining length stays bounded, fixing $\xi$ and
+varying $\zeta$ contradicts Lemma~\ref{lem:pin-terminal}.
+Otherwise the base has exited the ball. We identify the
+limiting family at this exit. Translate the exit to $s=0$.
+On bounded negative intervals the coefficient ratio has
+a constant limit and the limiting equations hold in jets.
+The frame at $-\infty$ is the fixed incoming equilibrium
+$(e_2,v)$, also in jets. Here are details justifying this
+last assertion. The integral bounds during the stay give
+a cut in its middle third where $y$ and its first $j$
+derivatives tend to zero, for each fixed $j$. On the piece
+preceding that cut \eqref{eq:pin-stay} gives vanishing
+integrals and suprema for $y$, since both endpoint data
+vanish. The same holds for each $y_j$ by induction in
+\eqref{eq:pin-jets-b}: sources containing lower first-column
+rows have vanishing integrals there, and bounded clock
+variations multiply integrable terms tending to zero.
+The fast entries have vanishing integrals by their kernels.
+Companion motion tends to zero on this piece as well.
+On the piece after the cut, the same argument gives tightness
+at the right endpoint. Explicitly, in a strip of length
+$L$ between $-2L$ and $-L$ there is a cut where the sum of
+the first $j$ row norms, including order zero, is at most
+$C_j/L$ by their integral bounds. Apply the estimates on
+the prefix ending there and then let $L$ tend to infinity.
+The internal companion terms have total integral $o(1)$.
+This establishes the prescribed past, including all fixed jets.
+
+Consequently the limiting pair at exit is the analytic
+unstable disk of \eqref{eq:power-flow} at $(e_2,v)$ with
+terminal coordinate $\pi_+ y=\xi$. The backward construction
+in Section~\ref{sec:power-planes} applies with spectral
+projection $\pi_+$ in place of its diagonalizing coordinates:
+on the unstable tangent this projection is invertible
+because the tangent is positive for $D_2$. Equivalently
+use that disk and the analytic inverse function theorem.
+Uniqueness for bounded jets with the given past and terminal
+projection also follows by subtracting the first differing
+row and applying Lemma~\ref{lem:pin-energy} with small
+coefficient errors; the companion difference is bounded
+by integration from the past. A constant positive change
+of speed leaves the disk unchanged, since it rescales the
+whole negative half-line. This remains true in jets, by
+differentiating with respect to the constant speed.
+In particular the disk is independent of $\zeta$.
+The base exit is away from its center: its first column
+lies on the boundary of the stay ball and has strictly
+gained in $f$.
+
+\paragraph{The incoming family at the third eigenvector.}
+We are left with one of three analytic families parameterized
+by $\xi$: an ordinary Ritz chart, a scalar compression chart,
+or an open piece of the punctured unstable disk. Each is
+independent of $\zeta$ in the limit. In every case the
+limiting column reaches $f>\lambda_2$, and no open part of
+the family can tend to the signed third eigenvectors. For
+the first two families this is the initial-surface argument
+of Lemma~\ref{lem:power-escape}; for the last it is the
+winding argument there, with the disk projection just
+described. These arguments work for any constant ratio
+in the bounded range occurring here.
+
+If the limiting first column tends to the top, it enters
+the top ball after bounded time, and remains there by
+\eqref{eq:pin-stay}. Varying $\zeta$ at fixed $\xi$ would
+again contradict Lemma~\ref{lem:pin-terminal}. Thus the
+only possibility is convergence of the limiting column to
+a signed $e_3$. After a fixed time enter very near that
+vector, with the companion also in a fixed chart. Follow
+the base until exit from a small $e_3$ ball or the end of
+the middle interval. The stay length tends to infinity by
+convergence on all fixed intervals. Freeze this endpoint
+in the base clock and denote the scalar outgoing coordinate by
+\[
+                     z_*=\pi_+ y(\text{end of the third-axis stay}).
+\]
+
+After this stay there is no further uncontrolled interval.
+If the remaining length is bounded, use bounded-time
+estimates. Otherwise a final crossing of the outer annulus
+gives $f\ge\lambda_3+c\rho^2$ at exit, where $\rho$ is
+the ball radius. Indeed the earlier loss in $f$ on the
+stay is $o(1)$: the principal term in \eqref{eq:pin-core}
+gives nonnegative gain, the fast term has vanishing integral
+and the coefficient errors are integrable to $o(1)$ by
+\eqref{eq:pin-stay}. On the annulus $|g|\ge c\rho$ and
+the speed is bounded, so the positive gain there is at
+least $c'\rho^2$; choose the initial entry sufficiently
+close to $e_3$. From the exit a bounded time suffices
+for top entrance by \eqref{eq:power-gain} and compactness.
+Thus Lemma~\ref{lem:pin-middle} applies on a fixed finite
+sequence of pieces, including the final top stay.
+
+\paragraph{Second change: fixing the last expanding coordinate.}
+If $\partial_\zeta z_*=0$ at fixed $\xi$, the variation at
+unit $\zeta$ speed is bounded through the third-axis stay
+and all subsequent pieces. This contradicts
+Lemma~\ref{lem:pin-terminal}. Hence, discarding finitely
+many indices, we can vary $\xi$ at fixed $z_*$, solving
+locally for $\zeta=\zeta(\xi)$. Every point of this germ
+is still a failure because we started at an interior point.
+
+In these coordinates every positive-order derivative of
+$\zeta$ tends to zero. Indeed if the first unbounded row
+existed, normalize by its size in a direction attaining
+that size. The incoming highest row is bounded after
+division, the prescribed outgoing variations vanish,
+and the two passage estimates apply through the final
+wait. The normalized derivative of $\zeta$ must tend to
+zero by Lemma~\ref{lem:pin-terminal}, a contradiction.
+For a bounded row the same lemma gives vanishing directly.
+Induction proves the assertion. This argument does not
+require a lower bound uniform in $\delta$ on
+$|\partial_\zeta z_*|$.
+
+\paragraph{Infinite contact is impossible.}
+On every fixed interval starting at the entrance into the
+third-axis ball, the limiting frame derivatives in $\xi$
+therefore agree with those of the corresponding analytic
+incoming family evolved by the constant-ratio equation,
+up to the constant change of speed in \eqref{eq:pin-speed}.
+All of them remain bounded on the entire positive half-line
+by Lemma~\ref{lem:pin-middle} with $z_*$ held fixed.
+For the speed one can take any finite Taylor polynomial
+matching its limiting jet at the order under consideration;
+no analytic dependence of the speed on all parameters is
+needed.
+
+Use the analytic local graph from the proof of
+Lemma~\ref{lem:power-escape} for the limiting autonomous
+equation. Write its scalar residual in unstable coordinates
+as $F=z-\Gamma(p,w)$. The graph is invariant and its
+normal rate is strictly positive in a small box. Indeed
+$F'=a(z,p,w)F$ by division in $z$ and the value of $a$
+at the central frame is the positive linearized rate.
+The base orbit stays in a smaller box and $a\ge c>0$
+along it. A positive speed factor multiplies this equation
+and does not change the graph. If the first nonzero
+derivative of the entry residual had order $j$, the
+corresponding derivative along the base orbit would solve
+the same expanding scalar equation: all lower residuals
+vanish. This contradicts boundedness of the frame derivatives.
+Thus every derivative of the residual vanishes.
+
+For analyticity one can evaluate the residual at a fixed
+autonomous time instead of a parameter-dependent time.
+Indeed the two observations differ by a local time change
+about the base time; their residuals differ by multiplication
+by a nonvanishing factor by the scalar equation above,
+at every finite order. At fixed time the incoming chart
+or disk, the autonomous flow and the local graph are analytic.
+Vanishing of the entire Taylor series forces an open patch
+converging to the third axis, which was excluded in all
+three cases. This finishes the contradiction.
+
+Finally $s_4<\delta^M$ has Haar volume $O(\delta^{6M})$
+by the six logarithmic coordinates at $-I$. Taking $6M>p$
+gives the claimed little-oh estimate.
+\end{proof}
+
+\paragraph{Why the delay bound matters.}
+The proof permits stays of unbounded duration. What matters
+is the range of relative rotation rates during a stay.
+For example, the integrated rate $P_2$ above is controlled by
+the logarithm of the ratio of $\log(Tb)$ at the two ends of
+the middle interval. The lower endpoint is at least
+$\ell-O(1)$ and the upper one is at most $M\ell+O(1)$.
+The same restriction bounds the largest entry of $M_1$.
+When $\log T/\ell$ diverges, neither bound follows from
+these estimates. Thus the remaining question concerns
+rotations approaching $-I$ on scales smaller than every
+power of $\delta$, without any genericity restriction on
+their returning planes.

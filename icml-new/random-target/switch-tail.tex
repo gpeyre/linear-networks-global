@@ -1,0 +1,548 @@
+\section{Fitting times through a change of lost pair}
+\label{sec:switch-tail}
+
+We now bound the delay in the opposite direction. A trajectory
+can spend a long time near the split losing $\{1,3\}$, change
+its surviving axis, and spend much longer near the split losing
+$\{1,2\}$. An estimate up to the first exit alone misses the
+second delay. We show that at a transverse intersection the
+second pair determines the sharp tail, regardless of the speed
+of the change of axis.
+
+Fix any simple positive spectrum, $d\ge3$, and put
+\[
+ a=\beta_1,\quad b=\beta_2,\quad c=\beta_3,\qquad
+ \alpha=ab\Lmean(a^{-2},b^{-2}),\quad
+ \beta=ac\Lmean(a^{-2},c^{-2}).
+\]
+Thus $\beta>\alpha>1$ by \eqref{eq:response-exponent}.
+At a rotation $R_*$ losing $\{1,3\}$ there are two unstable
+coordinates in \eqref{eq:chart}: the common tilt $r=x_+$ in
+the $(2,3)$ plane and the scalar skew coordinate $z$ of $Z$.
+Use unit basis vectors in both spaces. At a sufficiently late
+fixed time $t_0$ write
+\[
+ y=(p,x_-,\sym Z),\qquad
+ G(R)=(r_0,z_0)-\psi_{t_0}(y_0),
+\]
+where the subscript $0$ means evaluation at $t_0$ and $\psi$ is
+the trapping graph of Lemma~\ref{lem:graph}. Haar probability
+is denoted by $\mathbb P$.
+
+\begin{theorem}[Two consecutive delays]\label{thm:switch-tail}
+Suppose $\dd G(R_*)$ has rank two on the rotation group. For
+every sufficiently small open neighborhood $B$ of $R_*$ there are
+$0<c_B<C_B<\infty$ such that, for all large $t$,
+\begin{equation}\label{eq:switch-tail}
+ c_B t^{-\alpha}\ \le\
+ \mathbb P\{R\in B:\tau_D(R)>t\}
+ \ \le\ C_B t^{-\alpha}.
+\end{equation}
+In particular almost every rotation in $B$ succeeds and the
+conditional mean fitting time is finite. More generally, suppose
+that in local analytic rotation coordinates the complexification
+of $G$ has an isolated zero at $R_*$ on some complexified real
+two-plane through $R_*$. Then the upper bound holds with some
+positive exponent in place of $\alpha$.
+\end{theorem}
+
+The probability in \eqref{eq:switch-tail} includes failures. The
+first case applies, for example, at the sign matrix reversing
+$1,3$ and fixing the other axes, by Lemma~\ref{lem:signs}. The
+second allows both differentials to vanish. For the qualitative
+conclusion alone, the rank test was already sufficient by
+Corollary~\ref{cor:transport}. The issue here is uniform control
+on successful trajectories approaching the change of pair.
+No genericity or restriction on spectral ratios is used.
+
+\paragraph{Proof outline.}
+We cut the trajectory at an integer of the clock $u$ just before
+the common tilt leaves a small interval. We prescribe the two
+unstable outputs there and the stable inputs at $t_0$. This
+parametrizes each passage by a fixed rectangle, even for very late
+exits. The initial area of this rectangle shrinks at least as
+$T^{-2\beta}$ for an exit at training time $T$. Only a fraction
+$O((T/t)^\alpha)$ can still be training at time $t\gg T$. The
+estimates multiply because the angular error after the exchange
+is a regular coordinate on the rectangle. Summability uses
+$2\beta-\alpha>1$.
+
+\subsection{Prescribing the outgoing tilt and angle}
+
+Let $u(t)=\int_{t_0}^t\dd s/\log s$, $u(T_n)=n$. Constants may
+depend on $t_0$ but will be uniform in $n$. We also use the
+coordinates for small initial states not necessarily on the
+rotation slice.
+
+\begin{lemma}[Finite passage graphs]\label{lem:finite-switch}
+Prescribe $y_0=y$ and $(r,z)(T_n)=(\xi,\omega)$, all in fixed
+sufficiently small balls. There is a unique small solution up to
+$T_n$. Its initial unstable coordinates $P_n(y,\xi,\omega)$
+are uniformly holomorphic on smaller complex balls and satisfy
+\begin{equation}\label{eq:finite-switch}
+ \|P_n(y,\xi,\omega)-\psi_{t_0}(y)\|\le C T_n^{-\beta}
+\end{equation}
+there, also in first derivatives after another fixed shrinking.
+\end{lemma}
+
+\begin{proof}
+Use the integral equations of Lemma~\ref{lem:graph}, ending the
+two backward integrals at $n$ and adding the homogeneous terms
+\[
+ \e^{-\lambda(n-u)}\xi,\qquad
+ (t/T_n)^\beta\omega,\qquad \lambda=b(c-b)/2.
+\]
+Use the sup norm on $p,Z$ and divide $x$ by
+$w_n(u)=\e^{-\gamma u}+\e^{-\gamma(n-u)}$ in its sup norm.
+For $\gamma$ less than half the smallest absolute mixed rate,
+the mixed kernels have bounded weighted integrals since
+$w_n(v)/w_n(u)\le\e^{\gamma|v-u|}$. Also
+$\int_0^n w_n^2\,\dd u\le 2/\gamma$. These are the only changes
+in the contraction proof. The converse follows by freezing
+the coefficient of $x$ as there, so every sufficiently small
+segment with these data is represented. The solution, including
+its terminal state, is uniformly holomorphic in the data.
+
+Compare with the infinite graph having the same stable input.
+The proof of \eqref{eq:residence} gives \eqref{eq:finite-switch}
+since the skew rate of this pair is $\beta$. To check the complex
+version, take real parts of Hermitian pairings in the norm
+derivatives of \eqref{eq:residence-integrals} and
+\eqref{eq:residence-cone}. The diagonal operators at the split
+are real self-adjoint, the bounds on the remainders hold on the
+complex box, and the two stable inputs coincide. Thus the same
+integrated cone inequality applies. Cauchy's estimate gives the
+derivative bound.
+\end{proof}
+
+We next identify the segments that need to be counted. Fix
+$\delta>0$ small, well inside the allowed output ball. Use a box
+$|r|,|z|\le\delta$ with the stable coordinates bounded by $\delta$
+as well, and start deep inside it. The entry can be taken as
+late as necessary. The first exit can only be through $r$ or
+$z$: forward convolution bounds $p,x_-,\sym Z$ by
+$C(\delta^2+\delta/\log t_0+1/t_0)$ for entry size at most
+$\delta^2$, using \eqref{eq:residence-integrals} for the term in
+$|x|^2$. Throughout, enlarge the contraction box of
+Lemma~\ref{lem:finite-switch} relative to this exit box, so that
+the latter lies in its uniqueness range.
+
+\begin{lemma}[A necessary exit direction]\label{lem:slow-switch}
+Let $S$ be the first exit time. For any prescribed small
+$\omega_0>0$, whenever $S$ and $\tau_D/S$ are sufficiently large,
+the exit is through $|r|=\delta$. At $n=\lfloor u(S)\rfloor$,
+\[
+       \tfrac12\delta\e^{-\lambda}\le |r(T_n)|\le\delta,
+                 \qquad |z(T_n)|<\omega_0 .
+\]
+This holds also for $\tau_D=\infty$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take a sequence with $S\to\infty$ and
+$\tau_D/S\to\infty$. At each time up to $MS$, for any fixed
+$M>1$, we eventually have
+$m\le\tr D-2(a+b)+\varepsilon$ for a fixed small
+$\varepsilon>0$. Indeed the argument after
+\eqref{eq:angular-integral} shows that crossing this level at
+time $s$ gives $\tau_D\le C_\varepsilon(1+s)$.
+
+Apply the moving-plane estimates of
+Proposition~\ref{prop:pair-decay} from $t_0$ to $MS$.
+Their forward part needs only a fixed gap from $\tr D$, just
+obtained: use this gap in the bound keeping $|\phi|$ away from
+$\pi$, and then \eqref{eq:switch-budget}--\eqref{eq:switch-phi}.
+In particular $\int (|b_{\rm mix}|^2+|w|^2)\,\dd u\le C$,
+where $b_{\rm mix}$ denotes the cross compression called $b$
+in \eqref{eq:openingG}. On $[S/2,MS]$ the sup and $L^2(\dd u)$
+norms of $W$ tend to zero. Indeed \eqref{eq:switch-W} has an
+exponentially decaying forward kernel; starting at $S/4$ its
+forcing has $L^2$ norm $O(1/\log S)$ since $|\phi|\le\pi$.
+Integrating \eqref{eq:switch-phi} backward from $MS$ therefore
+gives
+\[
+      \sup_{S/2\le s\le S}|\phi(s)|\le \pi M^{-c_0}+o(1)
+\]
+by Cauchy--Schwarz and $h\,\dd u=\dd s/s$. Let $M$ tend to
+infinity. In the fixed chart $|z|\le C(|\phi|+|w|)$: at $w=0$
+the two changes of missing frame coincide. Thus $z$ tends to
+zero both at exit and at $T_n$. Finally integrate
+$r'=\lambda r+O(\delta^2+\delta/\log t_0)$ backward at most
+one unit of $u$ from $|r|=\delta$. The claimed lower bound
+follows by the choice of $\delta,t_0$.
+\end{proof}
+
+\subsection{The angular coordinate after the exchange}
+
+Denote the two closed intervals for $\xi$ in
+Lemma~\ref{lem:slow-switch} by $I_\pm$. We work on each separately.
+The input $y$ ranges over a small fixed ball.
+
+\begin{lemma}[One angular test per passage]\label{lem:passage-angle}
+For all large $n$ and $|\omega|\le\omega_0$ sufficiently small,
+the solutions of Lemma~\ref{lem:finite-switch} with $\xi\in I_\pm$
+reach the box of Proposition~\ref{prop:angular-fit} at a common
+time $\bar T_n\asymp T_n$. Their scalar error there vanishes
+precisely for
+\[
+                        \omega=\Omega_n(y,\xi),
+\]
+where $\Omega_n\to0$ locally uniformly on a fixed complex
+neighborhood of the real data. The functions are holomorphic
+there. On the real rotation slice,
+\begin{equation}\label{eq:passage-angle}
+        \tau_D\asymp T_n|\omega-\Omega_n(y,\xi)|^{-1/\alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textit{The configuration at the cut.}
+Translate $u$ by $n$ and first look on compact intervals of
+$v=u-n\le0$. The estimate $|x|\le Cw_n$ gives $|x|\le C\e^{\gamma v}$
+in any translated limit. The fast retained block tracks the
+compression $E_{aa}$, since its equation in the $u$ clock is
+$B'=L\K_B(E_{aa}-B)+O(1)$ and $E_{aa}'$ is bounded.
+Strict accretivity and convolution on a preceding interval give
+$B-E_{aa}=O(1/L)$. The limiting cross velocities are therefore
+\[
+  \Omega_{ca}=\tfrac12 E_{ca}E_{aa}^\top,\qquad
+  \Xi_{ca}=\tfrac12 E_{ac}^\top E_{aa}
+\]
+in the $u$ clock. This autonomous equation for the two subspaces
+is independent of $Y$. It has a single growing coordinate at the
+split. The simultaneous rotation of the two retained $e_2$ axes
+toward $e_3$ is invariant and tangent to that coordinate. All
+transverse coordinates vanish on a solution approaching the split
+backward: near the split their squared norm has strictly negative
+logarithmic derivative when nonzero, by invariance and the negative
+transverse linear rates. Thus the limit is \eqref{eq:ray-orbit},
+with its angle at $v=0$ fixed by $r=\xi$ (in unit coordinates,
+$\theta=\xi/\sqrt2$ up to the basis sign). The other axes stay
+fixed. Both diagonal frame velocities vanish on this arc, so
+$Y$ is constant in the moving bases over bounded $v$-intervals.
+In particular its skew coordinate at $v=0$ is exactly $\omega$.
+These compactness statements follow from bounded slow derivatives
+and the preceding fast convolution; they do not require the
+solutions to fail.
+
+\paragraph{The limiting map on the small block.}
+Take $v_e$ large and fixed, put $u(s_n)=n+v_e$, and then
+$\bar T_n=\e^W s_n$ with $W>0$ fixed. The compact forward passage
+and subsequent adjustment are as in the proof of
+Theorem~\ref{thm:wall-delay}. We detail the uniformity needed for
+differentiation here. On the bounded arc, use finitely many
+subspace charts. The slow rows are uniformly Lipschitz, and
+$B-E_{aa}$ is damped at rate at least $cL$ with bounded forcing.
+These bounds also hold on fixed small complex neighborhoods of the
+real arc by strict accretivity. Thus continuation over a fixed
+$v_e$ is uniform there by convolution and Gronwall. As $n\to\infty$,
+the states at $s_n$ have arbitrarily small final $x,p$ by the choice
+of $v_e$, uniformly since $|\xi|$ is bounded below. Up to the
+constant sign of the final missing basis, the limiting $Y$ is
+the matrix at the cut. On the arc the fixed chart over the final
+split and the rotating frame differ only by these signs.
+
+In the final chart $x$ decays exponentially in $u-u(s_n)$.
+In $w=\log(t/s_n)$ the small block therefore follows, in the limit,
+\begin{equation}\label{eq:passage-radius}
+              \partial_w Y=Y+\K_Y(\diag(a,b)).
+\end{equation}
+For precision, the integrated $1/t$ errors tend to zero.
+The integral of $|x|^2\,\dd w$ tends to zero as well. The two
+diagonal frame terms bounded by $C|x|^2\,\dd u$ tend to zero
+by dominated convergence: on each bounded continuation in $u$
+the limit is still on the same rotation arc, with zero diagonal
+frame velocities. The estimates hold in a compact tube around
+the comparison path. Such a tube exists by first choosing $W$
+so that the path from $-\diag(1/a,1/c)$ ends well inside the
+final box, then making the initial small-block errors sufficiently
+small and $v_e$ sufficiently large. Indeed the integral estimate
+in the adjustment step of Theorem~\ref{thm:wall-delay} bounds
+the approximation error by $C_W(1/s_n+|x(s_n)|^2)$ even before
+taking the limit. The same proof with Hermitian norm estimates
+gives bounded holomorphic maps on smaller fixed complex neighborhoods.
+The choice of the initial contraction ball and $\delta$ can be made
+after $W$ and before $v_e$. At $\bar T_n$ the final $x,p$ tend to
+zero by stable convolution.
+
+\paragraph{Nonvanishing of the derivative.}
+Pass to a subsequence on which the terminal states of the finite
+passage graphs converge as holomorphic maps on smaller balls; this
+is possible by their uniform bounds. At $\omega=0$ the limiting
+initial matrix for \eqref{eq:passage-radius} is symmetric. The
+equation commutes with transposition. Along this symmetric path
+its derivative preserves the symmetric and skew subspaces, and
+on the one-dimensional skew space the time-$W$ derivative is
+multiplication by a positive number bounded away from zero,
+by the scalar variational equation on a compact tube.
+The incoming skew derivative is $\pm1$, irrespective of the
+derivative of the symmetric input. Finally the graph correction
+$\psi_{\bar T_n}$ of Proposition~\ref{prop:angular-fit} tends to
+zero along these maps since it vanishes at $x=0$ and has bounded
+derivatives. Uniform holomorphy gives the same conclusion for
+its derivatives with respect to the parameters of the passage.
+
+Thus the outgoing scalar error tends to zero at $\omega=0$ and
+its $\omega$ derivative there stays bounded away from zero,
+uniformly for real $y,\xi$. The argument applies to every
+subsequence. Cauchy's estimates give uniform second derivative
+bounds, so the implicit function theorem gives the claimed root
+on a fixed neighborhood, with the error comparable in magnitude
+to $|\omega-\Omega_n|$. The convergence of the roots to zero
+also holds on smaller complex neighborhoods by normal families
+and uniqueness from real open sets. Apply
+Proposition~\ref{prop:angular-fit} to conclude.
+\end{proof}
+
+\subsection{Summing the delays}
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch-tail}, regular case]
+Use rotation coordinates $(q,p)$ with $p\in\R^2$ such that
+$\partial_p G$ is invertible at the reference. Shrink the
+neighborhood so that the first exit $S$, when finite, is as
+late as required by the two preceding lemmas. This is possible
+by finite-time continuity since the reference stays in a strictly
+smaller box. Fix a sufficiently large constant $K$. Trajectories
+with $S\ge t/K$ have measure $O(t^{-2\beta})$ by
+Theorem~\ref{thm:residence} at the first split. If $S<t/K$ and
+$\tau_D>t$, we have an integer $n$ and outputs $(\xi,\omega)$
+as in Lemma~\ref{lem:slow-switch}. In terms of the entry data
+define the two-vector
+\[
+  F_n(R,\xi,\omega)=(r_0,z_0)-P_n(y_0,\xi,\omega).
+\]
+The trajectory satisfies $F_n=0$. On a common complex neighborhood
+$F_n=G+O(T_n^{-\beta})$ in value and first derivatives by
+\eqref{eq:finite-switch}. Consequently the zeros near the
+reference are given by
+\[
+             p=p_n(q,\xi,\omega),\qquad
+             |\partial_{(\xi,\omega)}p_n|\le C T_n^{-\beta}.
+\]
+Indeed the implicit function theorem applies uniformly on the
+compact output rectangles, since the limiting map does not
+depend on the outputs. The parametrization is exact: solving
+these equations gives the prescribed outputs by uniqueness of
+the finite-time flow.
+
+For fixed $q,\xi$, \eqref{eq:passage-angle} confines $\omega$ to
+\[
+ \big|\omega-\Omega_n(y_0(q,p_n(q,\xi,\omega)),\xi)\big|
+                              \le C(T_n/t)^\alpha .
+\]
+The derivative of the left-hand expression before absolute
+values is $1+O(T_n^{-\beta})$, so the possible length is
+$O((T_n/t)^\alpha)$. The area bound for the map to $p$, followed
+by integration in $q$, now gives the upper bound
+\[
+ C t^{-2\beta}
+   +C t^{-\alpha}\sum_{n\ge1} T_n^{\alpha-2\beta}
+                   \le C' t^{-\alpha}
+\]
+since $T_n\ge n$ for large $n$ and $2\beta-\alpha>1$.
+
+For the matching lower bound fix $q$ at its reference value and
+$\xi$ in the interior of one interval. For each sufficiently
+large $n$ the displayed signed expression has a zero in
+$|\omega|<\omega_0$ since $\Omega_n\to0$. The corresponding
+rotation tends to $R_*$ by \eqref{eq:finite-switch} and the local
+inverse for $G$. Choose one such $n$ with this rotation in $B$.
+It loses $\{1,2\}$, and at the fixed time $\bar T_n$ the bottom
+angular error has nonzero rotation differential by the derivative
+just computed and Lemma~\ref{lem:passage-angle}. On a smaller
+open box this error is one coordinate. A strip of width
+$c_n t^{-\alpha}$ about zero lies in $\{\tau_D>t\}$ by
+\eqref{eq:angular-fit}, proving the lower bound.
+\end{proof}
+
+\subsection{Singular intersections}
+
+The regular proof used the two outputs as coordinates. If this
+fails, a single passage still leaves only one free real parameter
+$\xi$ after imposing the final angular equation. The following
+elementary estimate controls the area swept out by this parameter
+even at multiple roots.
+
+\begin{lemma}[One real parameter and an isolated complex zero]
+\label{lem:swept-roots}
+Let $G(q,p)$ be real analytic near $(0,0)$ with values in $\R^2$,
+$p\in\R^2$, and $G(0,\cdot)$ have an isolated zero at zero
+after complexification. Let $F_n(q,p,\xi)$ converge to $G$
+uniformly on a complex neighborhood of $\{(0,0)\}\times I$,
+where $I$ is a compact real interval and the maps are holomorphic
+and real on real inputs. Then on smaller fixed boxes there are
+$C,\gamma>0$ such that for every real $q$, all large $n$ and
+$0<s<1$,
+\begin{equation}\label{eq:swept-roots}
+ \left|\{p:\ \exists\,\xi\in I,\ |F_n(q,p,\xi)|\le s\}\right|
+                       \le C s^\gamma .
+\end{equation}
+Here the outer bars denote planar area.
+\end{lemma}
+
+\begin{proof}
+\textit{Two monic polynomials.}
+After a real linear change of coordinates, the first component
+of $G(0,p)$ is nontrivial on both coordinate axes. Write $p=(v,w)$.
+Choose a small circle in $w$ on which $G_1(0,0,w)$ has no zero.
+For small $q,v$ and a small auxiliary vector $b$, form
+\[
+  H_n(q,v,\xi,b)=\prod_w (F_{n,2}(q,v,w,\xi)-b_2),
+\]
+where the product runs over zeros of $F_{n,1}-b_1$ inside the
+circle, with multiplicity. There are a fixed number by the
+argument principle. The product is holomorphic and uniformly
+bounded: the power sums of its factors are contour integrals
+of their powers against $\partial_w F_{n,1}/(F_{n,1}-b_1)$
+divided by $2\pi\mathrm i$. Use the elementary symmetric identities.
+The functions converge uniformly to the analogous product for $G$.
+At $q=b=0$ the latter has an isolated zero in $v$ at zero by
+the hypothesis, taking the circles inside the isolating box.
+
+On a small fixed $v$ circle free of other zeros, the same power
+sum construction gives the monic polynomial of all the enclosed
+$v$ roots of $H_n$. It has fixed degree and uniformly bounded
+holomorphic coefficients in $q,\xi,b$. Any nearby solution of
+$F_n=b$ satisfies this polynomial. Repeat with $v,w$ interchanged.
+Setting $b=0$ in the coefficients thus gives two monic polynomials
+$P(v),Q(w)$ of fixed degrees, with coefficients depending on
+$q,\xi,n$, such that $|F_n|\le s$ implies
+$|P(v)|+|Q(w)|\le Cs$ by Cauchy's estimate in $b$.
+
+\paragraph{Counting boxes.}
+For fixed real $q$, on finitely many subintervals of $I$ replace
+the coefficients by real polynomials in $\xi$ of degree
+$O(1+|\log s|)$ with error at most $s$. Taylor expansion on
+intervals of half the common analytic radius suffices. For each
+of the resulting monic polynomials, a point where its modulus
+is at most $Cs$ lies within $C' s^{1/k}$ of some complex root,
+where $k$ is the larger degree. Thus $(v,w)$ lies within this
+distance in each coordinate of a pair of real parts of roots
+at the same real $\xi$.
+
+To count these pairs, for roots $\lambda_i$ of the first polynomial
+use the polynomial in $X$
+\[
+                 \prod_{i,j}\big(X-(\lambda_i+\lambda_j)/2\big).
+\]
+It contains every real part among its roots, since conjugates
+are included. By symmetry its coefficients are polynomials in
+$\xi$ of degree $O(1+|\log s|)$; the same holds for the second
+list. In a bounded square containing all pairs take a translated
+grid of mesh $s^{1/k}$. Avoid the finitely many line coordinates
+where one of these polynomials vanishes identically in $\xi$.
+Each vertical grid line then meets the set of pairs at only
+$O(1+|\log s|)$ points, counting the bounded number of choices
+for the other coordinate. The horizontal bound is the same.
+Every square visited by a pair either meets a grid crossing or
+contains a pair at an interval endpoint: the roots of a continuous
+one-parameter monic polynomial can be followed continuously,
+including through collisions (equivalently, the finite root
+sets vary continuously with multiplicities). Therefore, even
+including a bounded number of neighboring squares, the area is
+$O(s^{1/k}(1+|\log s|))$. This proves \eqref{eq:swept-roots}
+with any $\gamma<1/k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch-tail}, singular case]
+Use the specified two-plane as the $p$ coordinates. Choose
+$0<\epsilon<1$. If $S\ge t^\epsilon$, the finite-order part of
+Theorem~\ref{thm:residence} bounds the probability by
+$O(t^{-\epsilon\beta/l})$ for some finite $l$, since $G$ is
+nontrivial. Otherwise $\tau_D>t$ gives an integer $n$ as above
+with $T_n<t^\epsilon$. Substitute the root from
+Lemma~\ref{lem:passage-angle} in the finite graph:
+\[
+ \widetilde F_n(R,\xi)
+      =F_n(R,\xi,\Omega_n(y_0(R),\xi)).
+\]
+These maps converge to $G$ uniformly on fixed complex neighborhoods
+of each interval by \eqref{eq:finite-switch}. Since the actual
+$F_n(R,\xi,\omega)$ vanishes, \eqref{eq:passage-angle} and the
+bounded derivative in $\omega$ give
+$|\widetilde F_n(R,\xi)|\le C t^{-\alpha(1-\epsilon)}$.
+Lemma~\ref{lem:swept-roots} and integration in $q$ give an upper
+bound $C t^{-\gamma\alpha(1-\epsilon)}$ for each $n$. There are
+at most $C t^\epsilon$ such integers. Choose $\epsilon$ so small
+that $\gamma\alpha(1-\epsilon)>\epsilon$. This proves the claimed
+power bound.
+\end{proof}
+
+\subsection{An exact test when the two equations share a factor}
+\label{sec:cut-test}
+
+The preceding area argument breaks down on the very hypersurface
+required by Theorem~\ref{thm:interval-wall}. The finite passage
+graphs still give a test there. Its advantage is that the
+outgoing tilt can be fixed in advance, independently of the
+distance to the proposed boundary.
+
+Use analytic coordinates $R=R(s,q)$ in a neighborhood of the
+candidate patch at fixed $D$, with $s=0$ on the patch. Suppose
+\[
+          G(R(s,q))=s^m H(s,q),\qquad H_1(0,0)\ne0
+\]
+after taking a fixed invertible linear combination of the two
+equations if necessary. Use that same combination in
+$\widetilde F_n$ above. Choose a small disk $|s|<\rho$ with
+$H_1$ nonvanishing on its closure for all nearby $q$. For
+$\xi\in I_\pm$ define
+\begin{equation}\label{eq:passage-product}
+  B_n^\pm(q,\xi)=
+     \prod_{\substack{|s|<\rho\\
+        \widetilde F_{n,1}(R(s,q),\xi)=0}}
+                          \widetilde F_{n,2}(R(s,q),\xi).
+\end{equation}
+There are exactly $m$ roots counted with multiplicity for all
+large $n$. As in Lemma~\ref{lem:swept-roots}, the product is
+analytic even when they collide.
+
+\begin{proposition}[A necessary identity at each late cut]
+\label{prop:cut-test}
+If a whole side $0<s<s_0$ loses $\{1,2\}$, one fixed sign
+satisfies $B_n^\pm\equiv0$ for every sufficiently large $n$.
+Conversely, if $m=1$, the identity on an open parameter box for
+even one sufficiently large $n$ gives an open set losing
+$\{1,2\}$.
+\end{proposition}
+
+\begin{proof}
+Shrink to a compact connected base box with interior. All points
+at $s=0$ remain strictly inside the first box from $t_0$ onward.
+On the prescribed side each trajectory must leave. Its first exit
+time tends uniformly to infinity as $s\downarrow0$, by compactness
+and finite-time continuity. By Lemma~\ref{lem:slow-switch}, after
+shrinking the strip the exit occurs at $|r|=\delta$.
+The exit is transverse by
+$r'=\lambda r+O(\delta^2+\delta/\log t_0)$,
+and no other face is reached then. Thus its time is continuous
+and its sign constant. The same holds for first passage through
+any signed tilt of this sign with magnitude between
+$\delta/2$ and $3\delta/4$: in this band the outward speed is
+strictly positive. These passage times tend uniformly to infinity
+at $s=0$ (take the entry neighborhood sufficiently small) and
+are uniformly bounded on a fixed interior slice $s=s_1>0$.
+
+For each $q$ and each such $\xi$, every large $T_n$ is therefore
+a passage time for some $0<s<s_1<\rho$. The skew output tends
+uniformly to zero there by the backward estimate in
+Lemma~\ref{lem:slow-switch}, applied up to the passage time.
+Failure forces $\omega=\Omega_n$ by \eqref{eq:passage-angle}.
+Hence both equations vanish at this real $s$. This proves the
+identity on a box and therefore throughout the connected domain.
+
+For $m=1$ the unique root is real for real data by conjugation
+and varies analytically. If the product vanishes, both equations
+hold there. The corresponding trajectory reaches the bottom
+trapping graph and loses $\{1,2\}$. For fixed $q$ two different
+values of $\xi$ cannot give the same $s$, since the tilt at
+$T_n$ is unique. The image of an open $\xi$ interval therefore
+contains an interval in $s$, and varying $q$ gives an open set
+by continuity of its two endpoint values.
+\end{proof}
+
+Thus one nonzero evaluation for each sign, along arbitrarily
+late cuts, would rule out a proposed patch. The evaluation points
+can vary with $n$. For multiple roots the converse would require
+real common roots; a complex product alone cannot certify them.
+We have not proved the needed nonvanishing.

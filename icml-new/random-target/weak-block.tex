@@ -1,0 +1,665 @@
+\section{Partial recovery at a repeated minimum singular value}
+\label{sec:weak-block}
+
+A rotation with two reversed planes can lose four directions.
+After perturbation it may lose just two. We ask which first-order
+perturbations permit each outcome, allowing any number of reversed
+planes. The case considered here is that all reversed directions
+have the minimum singular value. The learned directions may have
+that same value or arbitrarily larger ones.
+
+\subsection{An arbitrary learned block}
+
+In the polar frame $T=UD$, write $R=U^*$ and fix
+\begin{equation}\label{eq:weak-base}
+ D_*=\diag(D_a,bI_m),\qquad R_*=\diag(R_a,-I_m),
+ \qquad D_a\succeq bI,\qquad b>0 .
+\end{equation}
+Here $m\ge2$ is even, and training with target $D_a$ from $R_a$
+succeeds. The learned block can be empty. Near this reference
+point use the rotation coordinates
+\[
+ R=R_*\exp\begin{pmatrix} H&-V^*\\ V&\Gamma\end{pmatrix},
+ \qquad \lambda=(D,H,V),\qquad \lambda_*=(D_*,0,0).
+\]
+Thus $H$ and $\Gamma$ are skew and $\Gamma$ acts on the last $m$
+directions. Denote by $\omega$ the diameter, divided by $b$,
+of the cluster of eigenvalues of $D$ converging to $b$. Include
+any copies of $b$ in $D_a$. Write $s_1(J)$ for the least singular
+value of $J$.
+
+\begin{theorem}[Angular perturbations and the limiting rank]
+\label{thm:weak-cone}
+Near \eqref{eq:weak-base}, $q(T)\le m$, with equality precisely on
+a $C^2$ graph $\Gamma=\mathcal Z(\lambda)$ satisfying
+$\mathcal Z(\lambda_*)=0$ and $\dd\mathcal Z(\lambda_*)=0$.
+Fix any sequence $\lambda\to\lambda_*$ and $r\downarrow0$ with
+\begin{equation}\label{eq:weak-scale}
+                      \omega^2\log(1/r)\longrightarrow0 .
+\end{equation}
+Set $\Gamma=\mathcal Z(\lambda)+rJ_r$.
+\begin{enumerate}
+\item If $J_r\to J$, then eventually $q(T)\le\dim\ker J$.
+If $J$ is invertible, training succeeds and the first time to
+reach $\|P_t-T\|_F<e$, for any fixed $0<e<b$, is asymptotic
+to $\pi(1+b)/(b^2r\,s_1(J))$.
+\item Conversely, for each even $2\le q\le m$, every matrix in
+\begin{equation}\label{eq:weak-cone}
+                 \{J:J^*=-J,\ \dim\ker J\ge q\}
+\end{equation}
+is the limit of some $J_r$ giving exactly $q$ losses, with the
+prescribed $\lambda$ and $r$.
+\end{enumerate}
+\end{theorem}
+
+For example, when $m=4$, a rank-two $J$ rules out four losses.
+There are perturbations with this first-order term that lose two
+directions. The assertion concerns the possible limits of the
+perturbations: it does not prescribe the fate of the particular
+ray $J_r=J$ when $J$ is singular.
+
+On an ordinary differentiable path through the reference point,
+$\mathcal Z=O(r^2)$ and $\omega=O(r)$, with $r$ the path parameter.
+Thus an invertible angular derivative suffices for learning at
+all sufficiently small positive $r$. Almost every direction has
+this property, since the angular projection is onto the skew
+matrices and singular ones have measure zero in even size.
+Corollary~\ref{cor:weak-volume} quantifies this observation.
+For smaller displacements one must keep the actual graph. Only
+the splitting of the weak values enters \eqref{eq:weak-scale};
+for instance $r=\exp(-1/\omega)$ is allowed.
+
+\paragraph{Proof strategy.}
+Theorem~\ref{thm:return-clock} follows the recovery of the
+nonzero frequencies. Lemma~\ref{lem:weak-degree} lets us tune
+the rotation on the kernel to keep those directions collapsed.
+The task here is to derive the common input to both results,
+the small-block profile \eqref{eq:return-germ}, when the learned
+singular values need not approach the minimum.
+
+\subsection{Localizing the spectral spread}
+
+We give the entry argument at a more general reference trajectory.
+Suppose exactly $m$ directions are lost and the entire lost space
+belongs to the minimum eigenspace of $D_*$. Keep the normalization
+by the \emph{fixed} minimum $b$ of the reference target: divide
+$X,D$ by $b$ and multiply time by $b^2$. Thus the
+initial multiplier is $1/b$ and the normalization is smooth even
+when the minimum splits.
+
+\begin{lemma}[Weak-block entry]\label{lem:weak-entry}
+At sufficiently late fixed entry there is a $C^2$ equation
+$\zeta=0$ of size $\binom m2$ for losing all $m$ directions,
+in a neighborhood in the full data. No larger loss is possible
+there. Transport the entry frames as below. At the reference
+point the limit
+\begin{equation}\label{eq:weak-linear}
+       \mathcal B=\lim_{t\to\infty}t^{-1}\dd\zeta(t)
+\end{equation}
+exists and has the same rank and kernel as the differential at
+entry. Here the differential is in the initial data in fixed
+units.
+
+Take graph points tending to the reference point. Displace
+each by $M^{-1}v_M$ in smooth rotation coordinates, keeping
+its positive factor fixed. Here $M$ denotes the time scale
+called $R$ in Theorem~\ref{thm:return-clock}. If $v_M\to v$, $M\to\infty$ and
+$\omega^2\log M\to0$, then the assumptions of
+Theorem~\ref{thm:return-clock} hold with $K=\mathcal Bv$.
+The estimates are uniform for bounded $v_M$ with the leading
+coefficient $\mathcal Bv_M$.
+\end{lemma}
+
+\begin{proof}
+The retained directions with values above the minimum have
+strictly stable tilts. Only the tied directions require a
+moving frame.
+
+\paragraph{Separating only the eigenvalues strictly above the minimum.}
+Split the target smoothly into its high
+and low spectral spaces by the fixed gap of the reference target,
+using local orthonormal frames. In these coordinates
+\[
+       D=\diag(D_H,I+S),\qquad D_H\to H_0\succ I,\quad S\to0 .
+\]
+Write $j$ for the size of the high block, with $j=0$ if all
+values coincide. Use \eqref{eq:chart} for
+the \emph{reference} split: the retained coordinates consist
+of all high and $d-m-j$ low directions. The common frame
+$F$ acts only in the low space; the pair $x=(l,k)$ is orthogonal
+to the common tilts within that space. Start with a smooth local
+choice of bases and use $F^\top F'=J(\xi)$, where $\xi$ is
+supported on these common tilts and the prime denotes the clock
+$\dd u=\dd t/\log t$. The moving target $F^\top DF$ now has
+mixed block $B_0$ and small diagonal block $C_0$. Thus
+$|B_0|\le |S|$ and $|C_0-I|\le |S|$. Set
+\[
+   B=B_*+p+a,\qquad Y=-I+y+z,\qquad
+   A=|B_0|+|x|+|a| ,
+\]
+with $p,y$ symmetric and $a,z$ skew; $B_*=\diag(H_0,I)$ is the
+limiting retained block in normalized units. As in
+\eqref{eq:pair}, put $L=\log t$, $h=L/t$.
+
+\paragraph{Uniform entry equations.}
+We record the changes to the earlier chart estimates because a
+gap \emph{inside} the low space would give nonuniform constants.
+The cross equations of Lemma~\ref{lem:chart} now have
+\[
+ E_{ca}=B_0-lB_*+k+O((\epsilon+|x|)|x|),\qquad
+ E_{ac}^\top=B_0-kB_*+l+O((\epsilon+|x|)|x|),
+\]
+where $\epsilon$ denotes the deviation of the full target from
+its reference in these coordinates. Their sum detects the high
+common tilt and $B_0$ on disjoint columns; their difference
+detects the relative tilt on all columns. Consequently the sum
+of their squared norms is comparable to $|x|^2+|B_0|^2$.
+The same cross integral and velocity inversion as in
+Lemmas~\ref{lem:chart} and~\ref{lem:pair} give
+\begin{align}
+ |x'|+|\xi|&\le C(|x|+|B_0|),&
+ -(\tfrac12\|X-D\|_F^2)'&\ge c(|x|^2+|B_0|^2),\label{eq:weak-cost}\\
+ |C_0'|+|E_{cc}-C_0|&\le C A^2 .
+ \nonumber
+\end{align}
+Indeed $C_0'$ costs $2|B_0||\xi|$ and the corrections to the
+diagonal blocks cost $O(|x|^2+|B_0||x|)$. The diagonal frame
+velocities have the same bound. Differentiating the cross
+system in $z$ preserves the velocity bound, since its right
+side is linear in the mixed target blocks with uniformly smooth
+coefficients.
+
+At the reference center the linear part in $x$ is $-N x$ in
+the $u$ clock, with $N$ from Lemma~\ref{lem:chart}. It is
+\emph{positive definite} on the chosen complement: a high
+value $\alpha>1$ gives rates $\alpha(\alpha\pm1)/2$, and a
+low value retains only the relative mode of rate one. There
+is no corresponding linear term in $\xi$, by orthogonal
+projection. The retained linear part is $-L\K_{B_*}$ on
+both symmetric and skew parts. In the small row the intrinsic
+term is multiplied by $h$. Thus in a box of radius $\rho$,
+with $\epsilon,1/L\ll\rho$, after subtracting these stable
+linear parts and dividing the retained row by $L$, the
+remainders have state derivatives $O(\rho)$. These statements
+follow by Taylor expansion of the cross system above and
+\eqref{eq:pairp}--\eqref{eq:pairy} in the present frames.
+The frame itself ranges in a compact group and occurs in the
+target only through the rotated $S$.
+
+\paragraph{The moving graph.}
+Transposition exchanges $l,k$ and negates $a,z$. The odd
+variables are therefore $((l-k)/2,a,z)$, and the even variables
+include the additional stable high common tilt. The odd
+remainders vanish when the odd variables vanish, as do all
+their derivatives in just even variables and target parameters.
+The preceding estimates give exactly \eqref{eq:fixed-rem}
+with these rows. The contraction in the proof of
+Proposition~\ref{prop:fixed-graph} applies, replacing its
+scalar stable kernels by the semigroups of $N$ and
+$\K_{B_*}$ and taking the exponential weight smaller than
+half their minimum rates. The forward convolution constants
+are then bounded by twice the reciprocal minimum rates.
+Truncate also the even high tilt in the remainders. This gives
+a uniformly $C^2$ graph $z=\psi_t$ in the other variables,
+characterized locally by exponential decay of the odd variables.
+
+For clarity, the truncation is immaterial here. While the box
+holds, the loss is at least $m(1-\epsilon-2/t)^2/2$ by testing
+on the small right subspace, and the reference entry loss
+tends to $m/2$. Thus the integral in \eqref{eq:weak-cost} can
+be made arbitrarily small. The stable rows give
+\[
+ (|x|)'\le-c|x|+C|B_0|,\quad
+ (|p|)'\le L(-c|p|+C(\epsilon+|x|+|a|)),\quad
+ (|a|)'\le L(-c|a|+C\rho |x|).
+\]
+For the last inequality, at $x=0$ and $a=0$ the retained
+skew forcing vanishes independently of $z$. Multiplication
+by $|a|/L$ and integration, using that $L$ increases, also
+controls $\int |a|^2\,\dd u$. The symmetric small row is
+bounded by the first inequality below, or directly by
+$(|y|)'\le -ch|y|+Ch(\epsilon+t^{-1}+|z|^2)+CA^2$.
+These estimates, with the exponential odd bound on the graph,
+prevent a first exit for sufficiently late, close entries.
+
+Write $\zeta=z-\psi_t$, $P=\sym Y+C_0^{-1}$. The relative
+equations are
+\begin{align}
+ (|P|)'&\le -ch|P|+Ch(t^{-1}+|\zeta|^2)+CA^2 ,
+ \label{eq:weak-rates}\\
+ |\zeta'-h\mathcal A_{C_0}\zeta|
+   &\le C\big[h(t^{-1}+|P|+|\zeta|)+A^2\big]|\zeta| .
+ \nonumber
+\end{align}
+Here $\mathcal A_{C_0}$ is \eqref{eq:return-rate}. To verify
+the graph subtraction, $\psi_t=0$ on the even subspace, and
+its state derivative vanishes at $x=B_0=a=0$ by block
+decoupling and reflection of the small coordinates. Removing
+$B_0$ changes the low target by $O(|B_0|)$ in the current
+frame. Thus $|\psi_t|\le CA^2$ and $|\partial\psi_t|\le CA$
+in state variables. As in Lemma~\ref{lem:relative-block},
+the graph is locally invariant by uniqueness. The derivative
+in $z$ of the other rows costs $O(A)$ apart from the intrinsic
+symmetric small row: the entire term with factor $L$ is
+independent of $z$. Diagonal frame terms cost $O(A^2)$ even
+after this derivative. Taylor expansion at $-C_0^{-1}$ as
+in Lemma~\ref{lem:return-rate} now gives \eqref{eq:weak-rates}.
+
+Conversely, fix a small radius $a_0\ll\rho$. If $\zeta$ is
+nonzero, it reaches $|\zeta|=a_0$ in finite time, provided
+the entry displacement is smaller. Indeed its logarithmic
+derivative is at least $h/2-CA^2$ until then, and the stable
+bounds keep the other variables inside the box. At this hit
+the alignment is strictly larger than $\tr D-2\sum_{j=1}^m
+\lambda_j(D)$, with eigenvalues ordered increasingly. At the
+reference target with $p=a=x=0$ the gain over this threshold
+is $\|\pol Y+I\|_F^2/2\ge c|z|^2$; the latter inequality
+follows by writing $Y=(\pol Y)|Y|$. At the hit, $x,p,a$ and
+the target deviation can be made arbitrarily small compared
+with $a_0^2$, by choosing the entry sufficiently late and then
+the neighborhood small. Thus \eqref{eq:limit} excludes even
+$m$ losses. On the graph the small radii vanish and the
+retained ones persist. This proves local equality.
+
+\paragraph{Differentiation and rescaling.}
+On the reference path $C_0=I$. By \eqref{eq:weak-cost} and
+the stable estimates, $\int(A^2+h|P|)\,\dd u<\infty$ there.
+The subtracted field vanishes identically at $\zeta=0$ for
+all other data. Hence $t^{-1}\dd\zeta$ solves a homogeneous
+linear system with integrable coefficient by
+\eqref{eq:weak-rates}. Its fundamental matrix and inverse
+converge, proving \eqref{eq:weak-linear}.
+
+For the sequence of perturbed data we may continue in fixed
+units: every eigenvalue of $C_0$ lies in the low spectral
+interval by compression, so
+$\|\mathcal A_{C_0}-I\|\le C\omega^2$, even if the whole
+interval moves. Start at a late fixed $t_0$ with frames
+transported from the original entry. For each fixed $t_0$
+the mean value formula gives
+\[
+      (M/t_0)\zeta(t_0)=t_0^{-1}\dd\zeta(t_0)v_M+o(1).
+\]
+The right side tends to $\mathcal Bv$ in successive limits.
+While $|\zeta|\le C_1t/M$ up to $Ms$, the preceding estimates
+give
+\[
+ \sup A+\sup|p|+\int A^2\,\dd u=o_*(1),\qquad
+ \sup|P|+\int h|P|\,\dd u\le o_*(1)+C C_1^2s^2 ,
+\]
+where $o_*(1)$ vanishes as first $M\to\infty$, then
+$t_0\to\infty$. Integrating \eqref{eq:weak-rates} bounds the
+variation of $(M/t)\zeta$ by
+$o_*(1)+C_{C_1}(\omega^2\log M+s)$. This closes the bound
+for $C_1>2(1+\sup|\mathcal Bv_M|)$ and small $s$. In these
+same frames $C=E_{cc}\to I$, the retained block is aligned,
+and \eqref{eq:return-germ} follows since $|\psi_t|\le CA^2$.
+Everything is uniform on compact parameter disks. The proof
+also covers an empty retained group by omitting its rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weak-cone}]
+At \eqref{eq:weak-base} the reversed block is $-\sigma(t)I$
+in normalized units, with $\dot\sigma=-\sigma^2(1+\sigma)$
+and $\sigma(0)=1/b$. Varying $\Gamma$ changes only its skew
+component to first order. With the original bases on this block,
+\[
+ t^{-1}\partial_\Gamma\zeta(t)J
+   =-\sigma(t)\exp\left(\int_0^t\sigma(v)\,\dd v\right)J
+   =-\frac{1+\sigma(t)}{1+b}J .
+\]
+The first equality is the scalar angular variation in
+Proposition~\ref{prop:fixed-graph}; the graph vanishes for
+decoupled blocks with symmetric small predictor. Its differential
+in the other initial variables gives no linear shift: changes
+of either diagonal target block keep the small evolution
+symmetric, changes of $H$ preserve decoupling, and reflection
+of the entire small space negates both mixed variations while
+fixing the output skew block. Equivalently, apply these
+symmetries to the unique graph supplied by the implicit
+function theorem. This gives $\dd\mathcal Z(\lambda_*)=0$.
+
+Take $M=1/r$. Lemma~\ref{lem:weak-entry} gives the profile
+with $K=-J/(1+b)$. The upper bound and hitting time follow
+from Theorem~\ref{thm:return-clock}, undoing the time normalization.
+For the converse, first suppose $\dim\ker J=q<m$. Vary just the
+skew block on $\ker J$, multiplied by $-(1+b)$ so that its
+effective parameter is $N$. Lemma~\ref{lem:weak-degree} gives starts
+with exactly $q$ losses and $J_r\to J$. For $q=m$ use the
+graph itself. Approximate a larger kernel by matrices of
+nullity $q$ and take a diagonal sequence. All choices keep
+the prescribed $\lambda$ and $r$.
+\end{proof}
+
+\subsection{The fraction of failures in a ball}
+
+The cone gives a qualitative density statement. To get a rate
+we stop before \emph{any} direction returns. At this time the
+weak block is nearly normal. The remaining effect of the stronger
+directions on its polar angle can be estimated over the entire
+subsequent trajectory.
+
+\begin{corollary}[Volume at a multiple reversal]\label{cor:weak-volume}
+At each reference point \eqref{eq:weak-base}, let
+$\epsilon\downarrow0$, $\ell=\log(\e/\epsilon)$. Uniformly for
+data within distance $\epsilon$ of that point, for even $2\le q\le m$,
+\begin{equation}\label{eq:weak-volume}
+      q(T)\ge q\quad\Longrightarrow\quad
+      s_q(\Gamma)\le C\epsilon^2\ell^4 .
+\end{equation}
+Consequently, in a ball of radius $\epsilon$ the fraction losing
+at least $q$ directions is
+$O((\epsilon\,\ell^4)^{\binom q2})$ for Lebesgue measure
+in target space, or Haar measure on the rotation slice.
+The constants may depend on the entire reference point.
+\end{corollary}
+
+\begin{proof}
+Work in the fixed normalized units of Lemma~\ref{lem:weak-entry}.
+Put $\tau=c_0/\epsilon$ for a sufficiently small fixed $c_0>0$.
+First we show that, with $Q=\pol X$ and $H_X=|X|$,
+\begin{align}
+ s_q(I+Q_\tau)&\ge c\tau s_q(\Gamma)-C\epsilon\ell ,
+ \label{eq:weak-launch}\\
+ \|\log H_X-Q(\log H_X)Q^*\|_{t=\tau}&\le C\epsilon\ell .
+ \nonumber
+\end{align}
+
+\paragraph{Comparison before any return.}
+Compare $Y$ with $\bar Y=t\bar X$, the isolated weak block with
+target $I$ and $\bar X(0)=-\exp(\Gamma)/b$. In each rotation
+plane the complex predictor $\xi$ satisfies
+$\dot\xi=|\xi|^2(1-\xi)$. Thus
+$\xi=1+(\xi(0)-1)\exp(-\int_0^t|\xi|^2)$.
+In particular $|\skw\bar Y|\le C\epsilon t$.
+Start the chart at a sufficiently late \emph{fixed} $t_0$.
+Up to $\tau$ the model stays near $-I$ and
+\[
+       \int_{t_0}^\tau|\bar Y+I|\,\frac{\dd t}{t}\le C .
+\]
+Indeed the symmetric deviation has logarithmic-time derivative
+in norm at most $-c|\sym\bar Y+I|+C(t^{-1}+\epsilon^2t^2)$,
+so both assertions follow by integration and continuation.
+In particular $\int_0^\tau|\xi|^2\,\dd t\le C$, and the
+imaginary part formula shows that the chord from reversal on
+each plane at $\tau$ is at least $c\tau$ times the absolute
+initial angle offset.
+
+At $t_0$ the difference in symmetric parts is $O(\epsilon)$
+and in skew parts is $O(\epsilon^2)$. For the latter, use
+smooth finite-time dependence and the same reflection and
+decoupling argument as for $\dd\mathcal Z$: the first skew
+variation is precisely the isolated one. Choose entry bases
+agreeing with the block bases at the reference; changing the
+common basis has zero first variation on a scalar block.
+In the chart, $|x|\le C\epsilon$ by the stable cross estimate
+and $|B_0|\le C\epsilon$. The retained error at $\tau$ is
+$O(\epsilon)$ by the stable retained equations. Throughout,
+$E_{cc}=I+S_c+O(\epsilon^2)$ for symmetric $|S_c|\le C\epsilon$,
+and the diagonal frame velocities are $O(\epsilon^2)$ in $u$.
+
+Here are details controlling the skew amplification. Put
+$U=|\sym(Y-\bar Y)|$, $V=|\skw(Y-\bar Y)|/(\epsilon t)$.
+With derivatives in $\log t$, until $V=1$ the small row gives
+\begin{align*}
+ U'&\le-cU+C\epsilon+C\epsilon t V,\\
+ V'&\le C(|\bar Y+I|+t^{-1}+\epsilon t+U)V+C U+C\epsilon .
+\end{align*}
+In fact the derivative at $-I$ of $Y+\K_Y(I)$ is minus
+transposition, and differentiation of the divisor cancels
+the linear skew growth. By transposition symmetry the skew
+forcing from $S_c$ and the derivative of the skew row in
+symmetric variables carry a factor $O(\epsilon t)$ before
+division (in the forcing also multiply by $|S_c|$).
+The $O(\epsilon^2)$ frame errors cost $O(t\epsilon^2)$ in
+logarithmic time. Integrating the first inequality bounds
+$\int U\,\dd\log t$ by $C\epsilon\ell+C\int\epsilon t V\,\dd\log t$.
+This is bounded under the stop. Use the same estimate in
+the integrated second inequality and apply Gronwall, since
+$\int\epsilon t\,\dd\log t\le c_0$. Thus $U+V\le C\epsilon\ell$,
+closing the stop and the chart bounds by continuation.
+
+At $\tau$ the two frames differ from their common frame by
+$O(\epsilon)$ and the retained polar factor is $I+O(\epsilon)$.
+The small block differs from the normal model by
+$O(\epsilon\ell)$ in scaled units. This proves the chord bound.
+For the logarithms the small block adds $-\log\tau$ times
+its projector on each side. The two projectors differ by
+$O(\epsilon)$, and the scaled model has equal left and right
+logarithms. This proves \eqref{eq:weak-launch}.
+
+\paragraph{The stronger directions after the stop.}
+Write $D=I+S+G$ where $S$ is the deviation on the low cluster,
+$|S|\le C\epsilon$, and $G$ is supported on the high spectral
+space with projector $P_H$ of rank $j$. When $j>0$, set
+$D_j(t)=S_j(D)-m_j(t)$. At $\tau$ the high singular spaces
+are within $O(\epsilon)$ of $P_H$ by their fixed gap, with
+left and right frames agreeing to $O(\epsilon)$. Hence
+$D_j(\tau)=O(\epsilon^2)$. For every later time,
+\begin{equation}\label{eq:weak-high}
+  D_j'\le-\frac{cD_j}{\log(\e+t)},\qquad
+  \|(I-Q)P_H\|+\|P_H\skw X\|\le C\sqrt{D_j},
+\end{equation}
+now in physical time.
+
+To see this, for paired leading frames $L_1,R_1$ the deficit
+is the sum of half the two trace deficits of the separate
+spaces and $\|D^{1/2}(L_1-R_1)\|_F^2/2$. By the fixed spectral
+gap it is comparable to the squared distances of both spaces
+to $P_H$ plus $|L_1-R_1|^2$. The leading pairings therefore
+stay above $1+c$ and the other pairings below $1+O(\epsilon)$
+by monotonicity of $m_j$. Scalar comparison preserves a fixed
+gap between the two groups of radii, starting from the separated
+values at $\tau$.
+These estimates also prove the second bound in
+\eqref{eq:weak-high} by the singular expansion of $X$.
+In singular frames with target $E$, the sum
+\[
+          |E_{12}|^2+|E_{21}|^2+|\skw E_{11}|^2
+\]
+dominates $D_j$ locally. Indeed the derivative of the two
+mixed blocks on the subspace tilts is invertible by the
+high-low gap (the pair coefficients are sums and differences
+of high and low values). With the spaces fixed, the internal
+skew derivative on their relative rotation has coefficients
+equal to half the sums of high values. Compactness in common
+bases makes the bound uniform. The pair formula in
+Lemma~\ref{lem:partialalign} weights these squares by at
+least $c/\log(\e+t)$ since the leading radii are bounded
+below and the others are at least $c/(1+t)$. This proves
+\eqref{eq:weak-high}. In particular
+$\int_\tau^\infty\sqrt{D_j(t)}\,\dd t\le C\epsilon\ell$,
+by integrating first to $2\tau$ and then on doubling intervals.
+If $j=0$ omit these terms.
+
+\paragraph{A narrow polar test.}
+Apply \eqref{eq:late-width} with $M=1$, $B=S$ and the high
+part $G$ above. Start at $\tau$ with width $r\in[\epsilon,1]$ and increase it
+at logarithmic speed $c/(1+t)$ until it reaches one, with
+$c$ small enough for absorption by $\lambda_{\min}(H_X)$.
+The stopping time $v$ has $\log(\e+v)=O(\ell)$.
+In the logarithm equation of Lemma~\ref{lem:radial-lag},
+the forcing from $G$ is $[G,\skw X]$ and has integral
+$O(\epsilon\ell)$ by \eqref{eq:weak-high}. The forcing from
+$S$ has integral $O(\epsilon\ell^2)$ by
+Lemma~\ref{lem:levels-length}. Together with
+\eqref{eq:weak-launch}, the logarithm difference is therefore
+$O(\epsilon\ell^2)$ throughout. The cost of
+$\skw(Q^*G)$ is at most $Cr^{-1}\epsilon\ell$, since its norm
+is bounded by $C\sqrt{D_j}$ by symmetry of $G$ and
+\eqref{eq:weak-high}. The other terms in \eqref{eq:late-width}
+cost at most
+\[
+  \frac{C}{r}(\epsilon\ell^2+\epsilon)
+     \int_\tau^v \|(I-Q)H_X\|_F\,\dd t
+     \le C r^{-1}\epsilon\ell^4 .
+\]
+Thus
+\[
+       q(T)\le d F_r(Q_\tau)+C r^{-1}\epsilon\ell^4 .
+\]
+Indeed $\tr D-m(v)\le 2d F_1(Q_v)+O(\epsilon+D_j(v))$
+by \eqref{eq:weak-high}, and each loss costs at least
+$2(1-O(\epsilon))$ in alignment.
+
+Take $r=C_0\epsilon\,\ell^4$ with $C_0$ large enough
+to make the error less than $1/3$. If $s_q(I+Q_\tau)>C_d r$,
+at most $q-1$ terms in $d F_r$ are unrestricted and all
+others together contribute less than $1/3$ by
+\eqref{eq:turn-f}. This contradicts $q(T)\ge q$.
+Equation~\eqref{eq:weak-launch} proves \eqref{eq:weak-volume}.
+
+Finally put $a=C\epsilon\,\ell^4$. The bounded skew
+matrix $\Gamma/\epsilon$ must be $O(a)$ on some $q$-plane.
+Cover the Grassmannian by $O(a^{-q(m-q)})$ balls of radius
+$a$ using finite smooth charts. For each center this restricts
+$q(m-q)+\binom q2$ independent skew entries to intervals of
+length $O(a)$. The stated fraction follows by summation and
+bounded local coordinate densities.
+\end{proof}
+
+\subsection{Simultaneous reversals at a one-spike spectrum}
+
+The decoupling in \eqref{eq:weak-base} can fail even if all but
+one singular value coincide. We now allow the exceptional axis
+to have components on both sides of the initial split.
+Let
+\[
+ D_*=bI+(a-b)uu^*,\qquad |u|=1,\quad 0<|a/b-1|<\epsilon_d ,
+ \qquad W=\ker(I+R_*),\quad m=\dim W\ge2 .
+\]
+Decrease the threshold of Theorem~\ref{thm:repeated-side}
+over the finitely many dimensions up to $d$ if necessary.
+Use the local coordinates \eqref{eq:fixed-cluster}, allowing
+the plane $W$ to vary by a smooth choice of bases; let
+$\lambda$ collect all variables except $\Gamma$.
+
+\begin{proposition}[All angular equations at a spike]
+\label{prop:weak-spike}
+Near this point, loss of at least $m$ directions is exactly
+loss of $m$ and is a $C^2$ graph $\Gamma=\mathcal Z(\lambda)$
+in the full target space. Its codimension is $\binom m2$.
+For fixed $D_*$ the graph is zero. Its first variation under
+arbitrary changes of $D$ has matrix rank at most two.
+
+If $a>b$ and the exceptional direction is learned at the
+reference point, the exact cone \eqref{eq:weak-cone} holds
+with the same hypothesis \eqref{eq:weak-scale}. For each
+$2\le m<d$ even, this additional learning condition holds for
+almost every $R_*$ on the smooth stratum $\dim W=m$, with
+respect to its induced volume. At each such point the failure
+set has density zero in the full target space.
+\end{proposition}
+
+\begin{proof}
+All but at most one reversed axis are scalar blocks. We use
+this to test the angular derivative one column at a time.
+
+\paragraph{The angular rank.}
+Choose an $(m-1)$-plane $E_0\subset W\cap u^\perp$, and let $v$
+be a unit vector completing it in $W$. Every direction of $E_0$
+is a decoupled scalar reversal. By Theorem~\ref{thm:repeated-side}
+the complementary trajectory loses exactly one direction, say
+the line $n$ at infinity. At late entry we use the graph from
+Proposition~\ref{prop:fixed-graph}, normalized by $b$.
+Its construction at entry only requires a target close to
+identity and block data close to the two centers; it does not
+require an initial complementary angle gap. These entries exist
+by \eqref{eq:profile}. Alignment excludes more than $m$ losses
+after decreasing $\epsilon_d$.
+
+On $\bigwedge^2 E_0$ the skew derivative is the nonzero
+scalar multiplier just computed. For a basis vector $e$ of
+$E_0$, vary the angle on $\operatorname{span}(e,v)$ only.
+The remaining $m-2$ scalar axes decouple throughout this
+variation. On their complement the reference rotation has
+exactly one reversed plane, with $e$ a $b$-axis. Thus
+Corollary~\ref{cor:repeat-open} applies to this signed angle:
+in the reflection representation take $e$ as the repeated
+axis of the reversed plane. The proof there gives a nonzero
+derivative of the two-loss equation in that angle. Equivalently
+the full graph restricted to this family has the same scalar
+equation: in block-adapted entry frames reflection of each
+omitted axis forces all its incident graph entries to vanish,
+and the remaining entry is the two-dimensional graph by
+uniqueness of the trapped solution with the prescribed data.
+Thus each $e\wedge v$ supplies the independent component
+$e\wedge n$. In the two-dimensional subsystem consisting
+only of the reversed pair, the nonzero derivative follows
+directly from the scalar skew variational equation of
+Proposition~\ref{prop:block-response}. This proves full rank,
+including total reversal. The implicit function theorem and
+Theorem~\ref{thm:repeated-side} give the graph and its vanishing
+at fixed spectrum $D_*$.
+
+For its first variation reflect individual axes of $E_0$.
+An output entry $ij$ within $E_0$ can depend linearly only
+on the symmetric input entry $ij$ of $D$. Interchanging these
+axes fixes that input and negates the output. Hence the
+variation lies in $v\wedge E_0$, proving the rank bound.
+
+\paragraph{When the spike is retained.}
+All missing values are then minimal. The graph of
+Lemma~\ref{lem:weak-entry} agrees with the graph just found,
+so its limiting derivative is invertible in $\Gamma$.
+Take frames respecting the scalar axes, with $v$ identified
+with the last missing line at infinity. In these bases the
+limiting map on angular variations commutes with the orthogonal
+group of $E_0$: all frames can be transported from equivariant
+sections by projection and orthonormalization at entry.
+Individual sign changes and permutations therefore make the
+map scalar on each of $\bigwedge^2 E_0$ and $v\wedge E_0$.
+Both multipliers, when present, are nonzero. This preserves
+rank: for multipliers $c_1,c_2$ the map is $c_1$ times
+congruence by $\diag(I,c_2/c_1)$ in the order $E_0,v$.
+For $m=2$ only one multiplier is needed.
+Apply Theorem~\ref{thm:return-clock} in these effective
+coordinates. For the converse pull back the disk of
+Lemma~\ref{lem:weak-degree} by the inverse linear map. The density assertion follows as in
+Theorem~\ref{thm:weak-cone}, now using the normal coordinate
+$\Gamma-\mathcal Z$.
+
+\paragraph{Generic retention on the reversal stratum.}
+Fix $E_0$ and write $R_*=-I_{E_0}\oplus Q$. On $E_0^\perp$
+the orthogonal matrix $Q$ has a single $-1$ eigenvalue.
+This parameter space is connected: choose the eigenline
+and use the Cayley chart on its complement. Adjoin to $Q$
+just one of the removed scalar reversals with value $b$.
+This gives a proper rotation in dimension $d-m+2$ losing
+exactly two directions. One loss has value $b$, and the
+other has value $a$ or $b$. Losing $a>b$ is precisely the
+lower limiting alignment. It is a closed condition by
+\eqref{eq:align}, and locally an analytic zero set by
+Lemma~\ref{lem:local}, restricted to this family. It is
+proper: reverse a $b$-axis in $E_0^\perp$ and fix all
+other directions, including $u$. Thus it is null by the
+analytic identity principle on the connected parameter
+space.
+
+Finally vary $E_0$ in the Grassmannian of $(m-1)$-planes in
+$u^\perp$. The parametrization covers the entire stratum
+and its dimension is
+\[
+ (m-1)(d-m)+(d-m+1)(d-m)/2
+       =m(d-m)+(d-m)(d-m-1)/2 .
+\]
+This is the dimension obtained by choosing $W$ and the
+complementary rotation directly. Fubini in local charts
+and local Lipschitz continuity therefore carry the null
+exception to a null set on the stratum.
+\end{proof}
+
+\subsection{What remains to prove}
+
+By Corollary~\ref{cor:density}, it suffices to find a learned target in
+every open ball in $\GL^+(d)$. In dimension three an interval of failures
+would force the surviving direction to switch, which Section~\ref{sec:ray}
+excludes for almost every spectrum. In higher dimensions some directions
+can recover while others remain near reversal.
+
+Theorem~\ref{thm:weak-cone} separates these groups to first order, but
+the shrinking region of possible failures in Corollary~\ref{cor:weak-volume}
+could still contain open balls of even smaller radius. We need to control
+angular variations on the remaining kernel after partial recovery.
+Lemma~\ref{lem:weak-degree} finds a perturbation with a prescribed loss
+but does not bound the size of the set of such perturbations.

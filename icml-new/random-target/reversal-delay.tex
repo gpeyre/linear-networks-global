@@ -1,0 +1,689 @@
+\section{How close to reversal can the leading direction start?}
+\label{sec:reversal-delay}
+
+The preceding theorem excludes a fixed neighborhood of exact
+reversal. We now let that neighborhood shrink with the largest
+target value $r$. The distinction is important: as the initial
+angle tends to $\pi$, the first stage lasts longer and the
+matrix left for the next stage becomes nearly singular. We
+estimate both effects. The first result is deterministic and
+holds in any fixed dimension.
+
+\begin{theorem}[Learning the leading direction]
+\label{thm:delay-top}
+Fix $d\ge 2$, $b>0$ and $0<\gamma\le 1$. There are
+$\alpha>0$ and $r_0<\infty$ such that, for $r\ge r_0$,
+\[
+ D=\diag(B,r),\qquad 0\prec B\text{ diagonal},\qquad
+ \|B\|_{\op}\le b r^{1-\gamma},\qquad
+ 1+R_{dd}\ge\exp(-r^\alpha)
+\]
+imply that the last direction is learned:
+$X_t e_d\to r e_d$ and $X_t^\top e_d\to r e_d$.
+There is no lower bound on $B$.
+\end{theorem}
+
+For example, even when the remaining values grow as $r^{1/2}$,
+losing the largest value requires an initial rotation in a
+spherical cap of Haar measure at most
+$C_d\exp(-(d-1)r^\alpha/2)$. Learning that direction alone
+does not ensure convergence of the other directions.
+
+\begin{theorem}[A shrinking exceptional cap in dimension four]
+\label{thm:delay-four}
+Fix $0<a<b$. For some $\alpha>0$, $r_0<\infty$ and
+Lebesgue-almost every ordered spectrum with
+$a\le\beta_1\le\beta_3\le b$ and $\beta_4=r\ge r_0$,
+Haar-almost every rotation in
+\[
+                 1+R_{44}>\exp(-r^\alpha)
+\]
+learns the entire target. In particular at these spectra
+\begin{equation}\label{eq:delay-volume}
+               P_4(D)\le \frac{4\sqrt2}{3\pi}\exp(-3 r^\alpha/2).
+\end{equation}
+\end{theorem}
+
+The exponent obtained below is not optimized. The proof of
+Theorem~\ref{thm:delay-top} uses only the rank-one dynamics
+and perturbation estimates. For Theorem~\ref{thm:delay-four}
+we also use the symmetry obstruction of
+Section~\ref{sec:finite-separation}. The new issue there is
+uniformity as the three-dimensional initial matrix approaches
+rank two.
+
+\subsection{The time spent near reversal}
+
+Put $e=e_d$, $P=ee^\top$. In time $v=rt$ the equation reads
+\begin{equation}\label{eq:delay-scaled}
+ X'=\K_X(P+J-X/r),\qquad J=\diag(B/r,0).
+\end{equation}
+We will use estimates valid also for nonsymmetric perturbations
+in the upper block. Write $\rho=(1+b)r^{-\gamma}$, so that
+$\|J\|_{\op}+1/r\le\rho$. The reference equation
+$X'=\K_X(P)$ starts at the same rotation. Independent
+orthogonal changes of the two bases fixing $e$ put this
+rotation into the form $I_{d-2}$ plus the reflection
+\[
+ \begin{pmatrix}
+  1-2p_0&2\sqrt{p_0(1-p_0)}\\
+  2\sqrt{p_0(1-p_0)}&2p_0-1
+ \end{pmatrix},\qquad p_0=(1+R_{dd})/2 .
+\]
+Indeed the projections of the last row and column select
+the two penultimate axes; the orthogonal map on their
+complements can be absorbed in one basis. We undo these
+fixed changes after the estimates. They preserve $P$ and
+the upper-block support of $J$.
+
+The reference solution is symmetric. Besides the fixed
+identity block it has eigenvalues $z,-s$ starting at $1,-1$.
+Let $p$ be the squared projection of $e$ onto the positive
+eigenline of this plane. The eigenvalue and eigenvector equations
+give
+\begin{equation}\label{eq:delay-plane}
+ z'=z^2p,\qquad s'=-s^2(1-p),\qquad
+ p'=\Lmean(z,s)p(1-p),\qquad s^{-1}=v+z^{-1}.
+\end{equation}
+For the angular equation one uses
+$2\Lmean(z^2,s^2)/(z+s)=\Lmean(z,s)$.
+In particular $p_0=0$ gives no escape at all. In the rest
+of the proof we consider sequences with $p_0\to0$, $p_0>0$,
+and set
+\[
+ N=1+\log(1/p_0),\qquad L=\log N,\qquad
+                p(V)=L^{-2}.
+\]
+The case with $p_0$ bounded below already has a compact
+entry as in Section~\ref{sec:finite-separation}.
+
+\begin{lemma}[Delay and subsequent increase]\label{lem:delay-clocks}
+As $p_0\downarrow0$,
+\[
+        V=N\big(L+\log L-1+o(1)\big),\qquad z(V)-1\sim 1/L .
+\]
+Fix a large constant $K$ and let $v_1$ be the first time $z=N^K$.
+Then
+\begin{align}
+ &v_1=V+O(L^2),\qquad 1-p(v_1)\le C/\sqrt{1+K},
+                                      \label{eq:delay-turn}\\
+ &\int_V^{v_1} z p^{1/4}\,\dd v\le C_K L . \label{eq:delay-cost}
+\end{align}
+\end{lemma}
+\begin{proof}
+Until $v=C_1 NL$, $p=L^{-2}$ or $z=2$, whichever comes
+first, $(\log p)'\ge c/L$ by \eqref{eq:delay-plane}.
+Thus $\int_0^v p\le CLp(v)$, which precludes $z=2$,
+and the level is reached for $C_1$ large. In particular
+$z=1+O(1/L)$ up to $V$. Also $V\gtrsim N$ since
+$(\log p)'\le2$. On $[N/L,V]$,
+$\log(z/s)=L+O(\log L)$ and $(\log p)'=(1+o(1))/L$;
+the earlier interval contributes $o(N)$ to $\log(p(V)/p_0)$.
+This proves $V\sim NL$.
+
+For the correction, the exponential bound
+$p(v)\le L^{-2}\exp(-c(V-v)/L)$ gives
+$\int_0^V (V-v+1)p(v)\,\dd v=O(1)$ and therefore
+$\int_0^V(z-1)\,\dd v=O(1)$. Replacing $z$ by one in
+$(\log p)'$ thus costs $O(1)$ after integration: the function
+$\Lmean(z,(v+1/z)^{-1})$ has bounded $z$ derivative for
+$1\le z\le2$, by its power integral. Dropping $1-p$ in the
+same expression costs $O(1)$ as well. Since the resulting
+integrand is $v/((1+v)\log(1+v))$, we obtain
+\[
+ N=\int_2^{1+V}\frac{\dd x}{\log x}+O(\log L)
+   =\frac{V}{\log V}
+       \left(1+\frac1{\log V}+O((\log V)^{-2})\right)
+\]
+by two integrations by parts. Hence $V/N=\log V-1+o(1)$,
+giving the claimed expansion. Finally
+$p(V-Lw)/p(V)\to\exp(-w)$ for each fixed $w\ge0$ by the
+logarithmic derivative on the final interval. Dominated
+convergence in $1-1/z(V)=\int_0^V p(v)\,\dd v$ yields
+the second equivalent.
+
+After $V$, $p\ge L^{-2}$, so the remaining time is at most
+$L^2$ by the reciprocal equation. In $q=\log z$,
+\[
+   \frac{\dd\log(1-p)}{\dd q}
+              =-\frac{1-s/z}{\log(z/s)} .
+\]
+Here $s^{-1}\asymp NL$ and $\log(z/s)\le q+2L$
+for large $N$. Integrating with $1-s/z\ge1/2$ proves
+\eqref{eq:delay-turn}. While $p\le1/2$ we have
+$p'\ge c_K zp/L$, so \eqref{eq:delay-cost} follows by
+integrating $p^{-3/4}\,\dd p$ on this part and using
+$z\,\dd v\le2\,\dd q$ thereafter.
+\end{proof}
+
+\subsection{A perturbation estimate polynomial in the delay}
+
+A direct Lipschitz estimate up to $V$ costs an exponential
+in $V$. This would overwhelm the small target $J$. Instead
+we measure the error of the growing tilt relative to its
+reference size. After the tilt has grown, a different weighting
+of the polar and radial variations suffices.
+
+\begin{lemma}[Comparison up to a polynomial radius]
+\label{lem:delay-polynomial}
+For each fixed $K$ there is $C_K<\infty$ such that, if
+$\rho N^{C_K}$ is sufficiently small, the solution of
+\eqref{eq:delay-scaled} at the reference time $v_1$ differs
+from the reference matrix by at most $\rho N^{C_K}$.
+The same bound holds for its derivative in any direction
+$\partial J$ supported in the upper block with
+$\|\partial J\|\le\rho$, with the initial matrix fixed.
+\end{lemma}
+\begin{proof}
+\textit{Before the turn.}
+Work from $v=1$ to $V$. Separate the negative signed
+radius $-s$ by direct rotations as in
+\eqref{eq:dominant-frame}, with the last left and right
+vectors both near $e$. Use coordinates $(h,M,y)$, where $h$
+is the pair of transverse components of these vectors,
+$M$ the complementary block and $y=1/s$. Denote reference
+coordinates by bars, and put $H=\sqrt p$. Then
+$|\bar h|=\sqrt2 H$, $\bar y=v+1/z$ and
+$\|\bar M-I\|=z-1$. At $v=1$ the errors in $M,y$ are
+$O(\rho)$, and that in $h$ is $O(\rho H(1))$. Indeed the
+gap there is bounded below; on the fixed initial interval
+the entry map is smooth in $\sqrt{p_0},J,1/r$, and the
+tilts vanish identically at $p_0=0$ even under the
+perturbation. The same estimates hold for the variations.
+
+We give the coefficient estimates for this chart. At
+$M=I,h=0,J=0$ the linear tilt operator is
+\[
+          (s I+\mathcal L_I)^{-1}
+                    \Lmean(s^2,1),\qquad
+       \mathcal L_I=\begin{pmatrix}0&I\\I&0\end{pmatrix}.
+\]
+Indeed the mixed target is $-h$ to first order and the
+signed radius is $-s$. Its largest eigenvalue is
+$\Lmean(1,s)/2$. The tilt row vanishes at $h=0$ for every
+$M,y,J$, and is odd in $h$ by reflection. Its derivative
+in $h$ thus differs from this operator by
+$O(\|M-I\|+|h|^2+\rho)$, and its derivatives in $M,y,J$
+are $O(|h|)$. These bounds are uniform for $s\le 3/4$,
+$M$ close to $I$: the mixed inverse has a fixed gap and
+$\Lmean(s^2,\mathcal L_M^2)$ and its derivatives in $y,M$
+are bounded by the power integral ($s=1/y$).
+The $M,y$ rows have derivatives $O(|h|)$ in $h$ and
+$O(|h|^2+\rho)$ in $M,y$. In fact the compressed forcing
+from $P$ is quadratic, the frame terms are $O(|h||h'|)$,
+and $y'$ is the last target pairing plus $s/r$.
+Their direct perturbations are $O(\rho)$.
+
+Set $A=|h-\bar h|/H$ and $F=\|M-\bar M\|+|y-\bar y|$.
+Work up to $A=1$ or $F=(1+V)^{-1}$. Subtracting
+$H'/H=\Lmean(z,\bar s)(1-p)/2$ cancels the leading
+expansion. The coefficient estimates give
+\begin{align*}
+ A'&\le C(z-1+p+(1+V)^{-1}+\rho)A+C(F+\rho),\\
+ F'&\le C(p+\rho)F+CpA+C\rho .
+\end{align*}
+The same inequalities hold for the norms of the variations
+in these units, by applying the bounds along the perturbed
+path. Since $(\log p)'\ge c/L$ and $p(V)=L^{-2}$,
+\[
+ \int_1^V (1+V-v)p(v)\,\dd v\le C,\qquad
+                  \int_1^V(z-1)\,\dd v\le C .
+\]
+For the latter use $1-1/z=\int_0^v p$.
+Consequently
+$F(v)\le C\rho(1+V)+C\int_1^v p(w)A(w)\,\dd w$.
+Insert this into the first inequality and integrate. The
+resulting integral inequality for $A$ has kernel bounded
+by $C(1+V-w)p(w)$, after the bounded integrating factor
+is removed. Gronwall gives
+$A+F\le C\rho(1+V)^2$. Enlarging $C_K$ closes both
+stopping bounds.
+
+\paragraph{From $V$ to $v_1$.}
+Write $X=Q\exp G$. We use the polar and logarithm equations
+in Lemma~\ref{lem:finite-transfer}, now with target $P+J$
+and penalty divided by $r$. For the unperturbed field at
+the reference path its linearization satisfies
+\begin{align}
+ |\delta Q'|&\le Cz\big((\sqrt p+L^{-1})|\delta Q|
+                                    +\sqrt p\,|\delta G|\big),
+                  \label{eq:delay-polar}\\
+ |\delta G'|&\le Cz\big(|\delta Q|+
+                            (\sqrt p+L^{-1})|\delta G|\big).
+                  \label{eq:delay-log}
+\end{align}
+Here the reference $G$ has eigenvalues $\log z,0,\ldots,0,\log s$.
+Both $e$ and $Q^\top e$ have projection of size $\sqrt p$
+off the last eigenline. In the polar row, differentiation
+in $G$ acts on $\skw(Q^\top P)$ of norm $O(\sqrt p)$,
+and the integral operator and its derivative have norm
+$O(z)$. In the term $\skw(\delta Q^\top P)$, entries
+entirely off the last eigenline are $O(\sqrt p|\delta Q|)$.
+Every other nonzero entry is multiplied by a logarithmic
+mean at most $Cz/L$. In the log row use
+$G'=\sym(\e^G Q^\top P)$: the derivative of the exponential
+has the same logarithmic means, with last diagonal multiplier
+$s$. This proves both estimates.
+
+Use the norm $|\delta Q|+p^{1/4}|\delta G|$.
+Its upper growth rate is bounded by
+\[
+        Cz(p^{1/4}+L^{-1})+p'/(4p).
+\]
+The integral is $O_K(L)$ by \eqref{eq:delay-cost},
+$p\ge L^{-2}$ and monotonicity of $p$. In particular the
+amplification is at most a power of $N$. This estimate
+also gives the nonlinear comparison: on a unit tube in
+$(Q,G)$, all second derivatives and the perturbing field
+divided by $\rho$, with its first derivatives, are bounded
+by $N^{C(K)}$ from the exponential integral and $z\le N^K$.
+Conversion between the two norms costs at most $\sqrt L$.
+Thus for the state error $w$ in the weighted norm the extra
+terms in the differential inequality are at most
+$N^{C(K)}(w^2+\rho)$. Stop at $w=N^{-m}$ with
+$m>C(K)+3$. The extra linear coefficient then has bounded
+integral since $v_1-V=O(L^2)$. The initial error after
+conversion at $V$ is polynomial in $N$ times $\rho$, by
+$s(V)^{-1}=O(NL)$. Increasing $C_K$ again precludes the
+stop. The linearized equation along the perturbed solution
+has the same added coefficient bound and forcing
+$N^{C(K)}\rho$, giving the variation estimate. Returning
+to $X$ costs only another power of $N$.
+\end{proof}
+
+\subsection{Entry at the large target value}
+
+\begin{lemma}[Entry with a possibly small complementary radius]
+\label{lem:delay-entry}
+Fix $b,\gamma$ as in Theorem~\ref{thm:delay-top}. For some
+$\alpha>0$, whenever $p_0\to0$ and $N\le 2r^\alpha$, the
+last direction is learned. After a time $o(1)$ in physical
+units, the complementary block $M$ in the direct frames of
+\eqref{eq:dominant-frame}, back in the original bases, satisfies
+\begin{equation}\label{eq:delay-entry}
+   \|M\|\le C,\qquad \|M^{-1}\|\le r,\qquad
+   \sigma_{d-2}(M)\ge1/2\quad(d\ge3).
+\end{equation}
+For $d=4$ and $\|B\|\le b$, its variation at this fixed time
+under an initial left rotation on the first three rows satisfies
+\begin{equation}\label{eq:delay-response}
+                   \partial_A M=A M+o(1)
+                  \qquad(A\in\mathfrak{so}(3),\ |A|\le1).
+\end{equation}
+In this case the subsequent three-dimensional flow satisfies
+the error estimate in \eqref{eq:finite-last} with $r_i=r$
+and $\epsilon_i=\exp(-(\log r)^2)$.
+\end{lemma}
+
+\begin{proof}
+\textit{From the turn to $z=r/2$.}
+Choose $K$ large and fixed, then $\alpha$ sufficiently small.
+In what follows every bound of the form
+$\rho N^{C_K}(\log r)^{C_K}$ can be made $o(1)$, since
+there are finitely many such exponents independent of
+$\alpha$. At $v_1$, Lemmas~\ref{lem:delay-clocks}
+and~\ref{lem:delay-polynomial} give a simple top radius
+$z=(1+o(1))N^K$, with both vectors within $O(K^{-1/4})$
+of $e$, choosing simultaneous signs. Its complementary
+block has $d-2$ singular values $1+o(1)$ and one comparable
+to $(NL)^{-1}$. This follows from the reference spectrum
+and the polynomial error, taken $o((NL)^{-1})$.
+The corresponding state derivatives with respect to the
+small upper-block perturbations of Lemma~\ref{lem:delay-polynomial}
+cost at most $\rho N^{C_K}$, also in polar and log coordinates
+for $M$, by the top gap and this lower bound.
+
+Use $q=\log z$ up to $z=r/2$. Write $M=Q\exp G$, let
+$h$ denote the tilts of the \emph{large} axis, and set
+$q_1=\log z(v_1)=KL+o(1)$ and $\ell=\log r$.
+Until $\|M\|_{\op}=2$ or a fixed small tilt is reached,
+$\dd v/\dd q\le C\e^{-q}$ by the radial equation. Hence
+$\|M^{-1}\|\le C NL$ by the reciprocal radius bound for
+the full matrix in $v$ time. In particular $|G|\le CL$.
+With a dot here denoting $\dd/\dd q$, the frame equations
+give
+\begin{equation}\label{eq:delay-growth}
+ \frac{\dd}{\dd q}|h|\le-c|h|/q,\qquad
+ |\dot M|\le C\big(|h|^2/q+\rho\e^{-q}\big).
+\end{equation}
+Indeed the mixed target is $-h+O((\rho+|h|^2)|h|)$
+and the frame multiplier divided by $z$ is
+\[
+  (I+\mathcal L_M/z)(2qI-\log\mathcal L_M^2)^{-1}.
+\]
+Its eigenvalues lie between $c/q$ and $C/q$, with constants
+independent of large $K$, since $q\ge KL+o(1)$.
+The coordinate change from frame velocities to tilt velocities
+is $I+O(|h|^2)$. The complementary target has norm
+$O(|h|^2+\rho)$, and frame velocities within that block
+cost $O(|h|^2/q)$. This proves \eqref{eq:delay-growth}.
+The total displacement of $M$ is at most
+$C|h(q_1)|^2+o(1)$, closing the estimates.
+
+For clarity we bound the cost of differentiating through this
+interval, where $\|M^{-1}\|$ need not stay bounded independently
+of $N$. In $(h,Q,G)$ a bound for the first state derivative
+of the field is
+\begin{equation}\label{eq:delay-jac}
+       C\left(\frac{1+L|h|}{q}+\e^{-q}\right).
+\end{equation}
+Indeed $\log\mathcal L_M^2$ has diagonal blocks $2QGQ^\top$
+and $2G$, so one derivative of the inverse in the multiplier
+costs $O(L/q^2)$. The within-block frame generators are
+$O(|h|^2/q)$ with derivative $O(|h|/q)$. Their action on
+$G$ is a commutator with the right generator, costing at most
+one extra $L$. The other polar and log terms cost $O(\e^{-q})$
+with their derivatives since $\|\exp G\|$ is bounded.
+The same bound \eqref{eq:delay-jac} times $\rho$ applies to
+the direct parameter forcing. Its coefficient integrates to
+$O(\log\ell+L)$ by \eqref{eq:delay-growth}. Consequently
+the derivatives at crossing cost at most
+$\rho N^{C_K}\ell^{C_K}$ by Gronwall. This includes the
+crossing time in $v$: differentiate $\dd v/\dd q$,
+whose derivatives are $O(\e^{-q})$. The initial endpoint
+$q_1$ varies, with derivative bounded by $\rho N^{C_K}$,
+so its endpoint terms obey the same estimate.
+
+\paragraph{Waiting at the top.}
+As in Lemma~\ref{lem:finite-transfer}, start at the crossing
+and wait $\ell^4$ units of $\tau=r(v-v_{\rm cross})$.
+Writing $y=z/r$ in this paragraph, the scalar row is
+$\partial_\tau y=y^2(1-y+O(|h|^2))$. On $1/2\le y\le 2$
+the same estimates as in \eqref{eq:delay-growth} hold with
+$q$ in the denominators replaced by $\ell$ and $\e^{-q}$
+by $1/r$, now in time $\tau$. The scalar row preserves
+these bounds on $y$. Thus $h$ decays at rate $c/\ell$,
+$|y-1|$ obeys the corresponding bound by scalar comparison,
+and the additional displacement of $M$ is at most
+$C|h_{\rm cross}|^2+o(1)$. The bounds on the retained radii
+in \eqref{eq:delay-entry} follow for $K$ large. In particular
+the lower bound on the smallest radius uses the full inverse
+comparison up to $v=O(NL)$.
+
+We detail the variation estimate during the wait. Denote by
+$D_h,D_M,D_y$ the norms of the parameter derivatives of $h$,
+$(Q,G)$ and $y$. After a bounded interval in $\tau$ the
+scalar derivative in $y$ is strictly negative. The same
+multiplier and commutator bounds as for \eqref{eq:delay-jac}
+give, in $\tau$ time,
+\begin{align*}
+ D_y'&\le-cD_y+C|h|(D_h+\rho),\\
+ D_h'&\le-(c/\ell)D_h+
+                     C(|h|/\ell)(D_M+D_y+\rho),\\
+ D_M'&\le C\big((1+L)|h|/\ell+1/r\big)
+                          (D_h+D_M+D_y+\rho).
+\end{align*}
+For the second row, at zero tilt the linear part is a negative
+symmetric multiplier with eigenvalues of magnitude comparable
+to $1/\ell$, up to an $O(\rho/\ell)$ perturbation. Derivatives
+of the nonlinear correction in the tilt are
+$O(|h|^2/\ell)$. For the last row the unrotated block terms
+are now divided by $r$. These bounds hold with enlarged
+constants on the fixed initial interval, replacing $-cD_y$
+by $CD_y$. Bounding $D_y$ by its forward convolution and
+using running maxima in the other two rows gives at most
+a factor $\exp(C(1+L))$, since
+$\int |h|\,\dd\tau\le C\ell$. Substitution in the first
+two rows gives exponential decay of $D_y,D_h$ at rate
+$c'/\ell$, decreasing $c'$ if necessary.
+At the end, $D_M\le\rho N^{C_K}\ell^{C_K}=o(1)$ and
+$|h|+|y-1|+D_h+D_y\le C\exp(-c'\ell^3)$.
+Freezing the final time in $v$ costs the final velocity times
+the crossing time derivative. For $M$ the velocity in $v$
+is $O(\rho+r\exp(-c'\ell^3))$; for the two fast rows a
+polynomial factor in $r$ preserves the exponential bound
+with a smaller constant.
+
+Return to the original bases. Multiplying the first rows
+of the initial matrix by $O$ is equivalent to replacing
+$B$ by $O^\top B$ and then multiplying the resulting matrix
+on the left by $\diag(O,1)$. The complementary frames respect
+this action. Thus for an infinitesimal left rotation the
+variation of $M$ is $AM$ plus the $o(1)$ response just
+estimated. The variations of $h,y-1$ still have the exponential
+bound. This proves \eqref{eq:delay-response}.
+
+\paragraph{After entry.}
+The all-time part of Lemma~\ref{lem:finite-transfer} applies
+with $k=4$ and no incoming error. Indeed its starting bounds
+are precisely the small fast rows just obtained,
+$\|M\|_{\op}\le 2$ and $\|M^{-1}\|\le r$; no earlier
+variation enters because the incoming error is zero.
+It gives learning of the large direction and the claimed
+forcing bound for $M$. The total physical entry time is
+$O(NL/r+\ell^4/r^2)=o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delay-top}]
+Choose $\alpha$ as in Lemma~\ref{lem:delay-entry}.
+If the assertion fails along a sequence $r\to\infty$,
+pass to a limit of the initial rotations. Away from the
+antipode use the unforced part of
+Proposition~\ref{prop:dominant-reduce}, since $\|B\|=o(r)$.
+At the antipode $N\le2r^\alpha$ for large $r$ by hypothesis,
+so Lemma~\ref{lem:delay-entry} gives the same contradiction.
+\end{proof}
+
+\subsection{The remaining triple need not start uniformly invertible}
+
+We now take $d=4$ and the bottom spectrum in $[a,b]$.
+Consider a sequence of failures satisfying the angular
+condition of Theorem~\ref{thm:delay-four} with $r\to\infty$.
+After passing to a subsequence use Lemma~\ref{lem:delay-entry}
+if $p_0\to0$, otherwise Lemma~\ref{lem:finite-transfer}
+with $k=4$. From now on $t$ is physical time measured
+from this entry. Write $M$ for the remaining three-dimensional
+block and $F$ for its forcing as in \eqref{eq:finite-jet}.
+We have the bounds
+\begin{equation}\label{eq:delay-data}
+ \begin{aligned}
+ &\|M(0)\|\le C,\quad \|M(0)^{-1}\|\le r,\quad
+      M(0)\to Y,\quad \partial_A M(0)\to AY,\quad
+      \operatorname{rank}Y\ge2,\\
+ &\|F(t)\|+\|\partial F(t)\|/V_M(t)
+           \le\epsilon_r\e^{-r u(t)},\qquad
+                   \epsilon_r=\exp(-(\log r)^2).
+ \end{aligned}
+\end{equation}
+The limit $Y$ may be singular, so the compact entry argument
+in Lemma~\ref{lem:finite-tail} no longer applies.
+
+\begin{lemma}[A late window with uniform constants]
+\label{lem:delay-window}
+There are $c,C>0$ independent of the sequence index and
+times $T\in[r,Cr]$ such that the ordered radii of $M$ satisfy
+\[
+  c\le \sigma_1(t)\le C,\qquad
+           c\le t\sigma_3(t)\le t\sigma_2(t)\le C
+                   \qquad(t\ge T).
+\]
+\end{lemma}
+\begin{proof}
+We use the inverse predictor estimate of the
+\href{inverse-predictor.pdf}{companion note} on a shifted
+interval. We include the argument because its constants
+must not depend on the large value $r$.
+Apply the partial alignments to the \emph{full} unforced
+matrix, whose top radius is separated. In paired frames
+for the other radii denote the lower three-by-three target
+compression by $C(t)$ and put $c_i=C_{ii}$. This compression
+differs from $B$ in the paired frames of $M$ by
+$O(r|h|^2)=o(1)$ uniformly, and the leading target pairing
+is $r+o(1)$. Hence each full partial alignment minus $r$ is
+bounded uniformly. Monotonicity bounds the total variations
+of the $c_i$ by a constant. The exact equations
+$\dot\sigma_i=\sigma_i^2(c_i-\sigma_i)$ bound all three
+radii above, and bound their total variations as well:
+on smooth pieces,
+\[
+ (|\sigma_i-c_i|)'\le-|\dot\sigma_i|+|\dot c_i|,
+\]
+and jumps cost at most those of $c_i$.
+Consequently $y_i=1/\sigma_i$ has derivative
+$y_i'=\sigma_i-c_i$ of uniformly bounded variation, with
+$y_i(t)\le r+Ct$. In particular
+\begin{equation}\label{eq:delay-budget}
+ \int_r^\infty\left(
+       \sum_i |y_i(t)/t-y_i'(t)|+
+       \sum_{i\ne j}|C_{ij}(t)|^2\right)\frac{\dd t}{t}\le C_0 .
+\end{equation}
+Indeed, integration by parts from $r$ bounds the first
+integral for each $i$ by
+$|y_i(r)/r-y_i'(r+)|+\mathrm{TV}_{[r,\infty)}(y_i')$.
+For the second use \eqref{eq:partial-budget} and the lower
+bound $c/t$ on the smallest radius for $t\ge r$.
+
+For any fixed small $\delta>0$ there is therefore a regular
+time $T\in[r,r\exp(2C_0/\delta)]$ with the integrand in
+parentheses below $\delta$. In these frames $B$ is close
+to a signed diagonal with entries bounded away from zero.
+There are exactly two negative entries: the determinant
+is positive and the all-positive alternative contradicts
+the alignment ceiling for a failure losing two of the
+bottom values. In detail the full alignment is at most
+$r+\tr B-4a$; an all-positive diagonal approximation
+would give $r+\tr B+o_\delta(1)+o_r(1)$.
+The scalar discrepancy in \eqref{eq:delay-budget} gives
+\[
+                \sigma_i(T)-1/(T\sigma_i(T))
+                               =c_i(T)+O(\delta).
+\]
+Thus the positive entry corresponds to the largest radius
+and the other two scaled radii are in a fixed compact
+positive interval.
+
+These bounds give the small entry errors required in
+Lemma~\ref{lem:finite-tail}. Indeed if $l_i,v_i$ are the
+paired vectors of $M$, then $Bv_i$ is close to $c_i l_i$
+and $B l_i$ to $c_i v_i$. Since $B\ge aI$, adding or
+subtracting gives $l_i$ close to
+$\operatorname{sign}(c_i)v_i$. The common leading line is
+therefore close to both leading lines, its compression
+is close to $\sigma_1$, and the small polar angle measured
+from reversal is small. Choose $\delta$ small and then $r$
+large. The moving-chart bounds in the proof of that lemma
+apply from this $T$: they use only these entry inequalities,
+the ceiling and the uniform forcing bound. This proves
+the assertion, including when the learned line changes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delay-four}]
+The region $R_{44}>-1+\exp(-r^\alpha)$ is connected and
+contains the identity: project to the last column, whose
+allowed set is a spherical cap about $e_4$, and use the
+direct rotation section and the connected fiber $\SO(3)$.
+By Theorem~\ref{thm:delay-top} only pairs among the first
+three directions can be lost. At a generic spectrum, a
+positive measure of failures would therefore give a contact
+as in the proof of Theorem~\ref{thm:finite-separation}.
+Theorems~\ref{thm:fast-symmetry} and~\ref{thm:connected}
+supply \eqref{eq:finite-exp} for the compressed matrix $M$
+and its three left rotation variations, by the same
+equivariance argument. If no threshold works, take such
+contacts with $r\to\infty$ and a fixed nontrivial restricted
+action $g$ along a subsequence.
+
+\paragraph{The time before the moving chart.}
+We explain why the backward estimate of
+Lemma~\ref{lem:finite-odd} still reaches the initial
+matrix in \eqref{eq:delay-data}. Use $T$ from
+Lemma~\ref{lem:delay-window} and the clock
+\[
+ w(t)=
+ \begin{cases}
+ t,&0\le t\le T,\\
+ T+u(t)-u(T),&t\ge T .
+ \end{cases}
+ \qquad
+ r u(t)\ge \lambda_r w(t),\qquad
+ \lambda_r=\frac{r}{\log(\e+T)}\longrightarrow\infty .
+\]
+Before $T$ use polar and log coordinates $M=Q\exp G$,
+and compare with the polar and log coordinates computed
+separately for $gM$. These solve the same equations with $gF$ in place
+of $F$. The vector fields have uniformly bounded first
+and second derivatives on this part in physical time:
+the upper radius is bounded and the exponentials in the
+polar and log equations need only an upper bound on
+$\lambda_{\max}(G)$. The same bounds hold along line
+segments between the two coordinate pairs. At time zero
+each coordinate variation costs at most a fixed power of
+$r$ by \eqref{eq:delay-data}. For example the polar
+differential uses the inverse of the sum of two radii,
+and the log differential costs at most the inverse of
+the smallest radius.
+
+After $T$ use the slow coordinates and the invariant
+scalar of \eqref{eq:finite-slow}. Conversion in either
+direction at $T$ and its first two derivatives cost at
+most a fixed power of $r$: the top gap is fixed,
+$T\le Cr$ and the small radii are comparable to $1/T$.
+The growth proof of \eqref{eq:finite-growth}, first by
+ordinary Gronwall in the polar and log variables and then
+by the scalar convolution on the tail, gives a bound
+$C r^C\exp(Cw)$ for the full variations and $V_M$.
+In the first interval reconstruction is uniformly Lipschitz;
+on the tail the bound on $V_M$ includes the earlier running
+maximum. In both intervals the coefficient of this maximum
+from the forcing is at most $C\epsilon_r$ and is absorbed
+as before.
+
+\paragraph{Backward comparison.}
+Write $s$ for the state difference and $s_1$ for its first
+variation, using the polar and log pair before $T$ and the
+slow coordinates afterwards. The scalar difference and
+its variation on the tail vanish identically. On both
+intervals the bounds just proved give
+\begin{align*}
+ |\partial_w s|&\le C|s|+C\epsilon_r\e^{-\lambda_r w},\\
+ |\partial_w s_1|&\le C|s_1|+
+           Cr^C\e^{Cw}\big(|s|+\epsilon_r\e^{-\lambda_r w}\big).
+\end{align*}
+At the change of chart the backward bounds are
+\[
+ |s(T-)|\le Cr^C |s(T+)|,\qquad
+ |s_1(T-)|\le Cr^C\big(|s_1(T+)|+\e^{CT}|s(T+)|\big).
+\]
+Here differences of coordinate derivatives use the second
+derivative bound, with compact charts on the separated
+singular clusters. For separated states the same inequalities
+follow by enlarging the constants.
+
+The terminal terms vanish under backward integration by
+\eqref{eq:finite-exp}, since $w(t)=o(t)$ for each fixed
+member. Integrating first for $s$ and then for $s_1$ gives,
+on the tail and then before $T$,
+\[
+ |s(w)|\le Cr^C\epsilon_r\e^{-\lambda_r w},\qquad
+ |s_1(w)|\le Cr^C\epsilon_r\e^{-(\lambda_r-C)w}.
+\]
+Indeed the backward kernel is at most $\exp(C(v-w))$ for
+$v\ge w$, the rate $\lambda_r$ tends to infinity, and the
+change of chart is made only once. In particular both
+differences tend to zero at entry, even with the polynomial
+costs, since $\epsilon_r=\exp(-(\log r)^2)$.
+
+Reconstruction and \eqref{eq:delay-data} now imply
+$gY=Y$ and $g(AY)=AY$ for every skew $A$. For transposed
+conjugation the argument in Lemma~\ref{lem:finite-odd}
+forces $Y=0$ without using invertibility. For ordinary
+conjugation $(JAJ-A)Y=0$; a nonzero skew matrix of size
+three has a one-dimensional kernel, whereas $Y$ has rank
+at least two. Thus $JAJ=A$ for every skew $A$, which makes
+the action trivial. This contradiction proves the nullity
+claim. For Haar measure on $\SO(4)$ the density of $R_{44}$
+is $2\sqrt{1-x^2}/\pi$ on $(-1,1)$. Integrate the upper
+bound $2\sqrt{2(1+x)}/\pi$ from $-1$ to $-1+\exp(-r^\alpha)$
+to obtain \eqref{eq:delay-volume}.
+\end{proof}
+
+\paragraph{The unresolved range.}
+The missing region in dimension four is now smaller than
+every inverse power of the leading value. This does not
+prove that it has zero measure at any fixed $r$. The
+estimates lose uniformity when the delay parameter $N$
+is too large compared with $r$: already during the first
+stage the smaller target can alter the expanding tilt.
+At exact reversal the last axis decouples and is lost.
+The problem is to exclude an open family of failures at
+arbitrarily small \emph{nonzero} tilts.

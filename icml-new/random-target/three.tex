@@ -1,0 +1,349 @@
+\section{A scale-free result for one surviving direction}\label{sec:three}
+
+In odd dimension the smallest possible rank on failure is one.
+We show that if the surviving singular value is sufficiently close to
+the smallest one, the initial rotation must already reverse an entire
+hyperplane. The estimate is uniform over the size of the target.
+It will settle the random-target problem in dimension three when only
+the two \emph{smallest} singular values are close.
+
+\begin{theorem}[Rigidity at the bottom of the alignment range]\label{thm:axis}
+Fix odd $d\ge3$ and $K\ge1$. There is an $\epsilon=\epsilon(d,K)>0$
+such that if $\beta_d/\beta_1\le K$ and
+\begin{equation}\label{eq:axis-ceiling}
+ m_\infty\le 2(1+\epsilon)\beta_1-\tr D ,
+\end{equation}
+then $R=2nn^\top-I$ for some unit vector $n$.
+Equivalently, a rank-one limit retaining a singular value at most
+$(1+\epsilon)\beta_1$ requires such a start.
+\end{theorem}
+
+We take $\epsilon<1$. By \eqref{eq:limit} and parity, only rank one
+can satisfy this ceiling. Conversely every $R=2nn^\top-I$ fails:
+symmetry and inertia are preserved, and \eqref{eq:profile} forces
+exactly one surviving direction. Its singular value need not be small.
+
+\begin{corollary}[Three dimensions]\label{thm:three}
+For $d=3$ and every fixed $K\ge1$ there is $\epsilon_K>0$ such that
+\[
+ \beta_3\le K\beta_1,\qquad \beta_2\le(1+\epsilon_K)\beta_1
+ \quad\Longrightarrow\quad
+ \text{Haar-almost every relative rotation succeeds.}
+\]
+In particular \eqref{eq:transfer} holds almost surely for every target
+law with a density on this region. If also
+$\beta_3\le(1+\epsilon_K)\beta_1$, the exceptions are exactly the
+half-turns. Neither assertion requires a bound on $\beta_1$.
+\end{corollary}
+
+For example, the first assertion covers a neighborhood of the ratios
+$1:1:10$ at every scale. We prove the corollary at the end of
+this section using Lemma~\ref{lem:local} and the fact that removing
+all half-turns leaves a connected set of rotations. Here we prove
+Theorem~\ref{thm:axis}.
+
+\subsection{The alignment ceiling controls the axis}
+
+Divide the predictor and target by $c=\beta_1$ and use time $c^2t$.
+Equation~\eqref{eq:flow} is unchanged with $X_0=kR$, $k=1/c$. We now
+write $D$ for the normalized target, $I\preceq D\preceq KI$ with
+$\lambda_{\min}(D)=1$. All constants in this section may depend on
+$d,K$, but not on $k\in(0,\infty)$. Put $Q=\pol X$.
+
+Every $Q\in\SO(d)$ in odd dimension fixes a unit vector $n_Q$. With
+$J_n=2nn^\top-I$, on the orthogonal complement of this axis the trace
+defect from minus identity is half the squared Frobenius distance.
+Since $D\succeq I$, the ceiling and monotonicity imply
+\begin{equation}\label{eq:low}
+ 2(n_Q^\top D n_Q-1)+\tfrac12\norm{Q-J_{n_Q}}_F^2
+ \le m(t)+\tr D-2\le 2\epsilon .
+\end{equation}
+Consequently the fixed line is unique for small $\epsilon$, and
+$|(D-I)n_Q|^2\le(K-1)\epsilon$. The line may vary with time; no
+uniform gap between the two smallest target values is available.
+
+\paragraph{Frames for the large singular value.}
+Suppose $X$ has a separated leading singular value $\lambda$ with
+close left and right unit vectors $u,v$. Let $n=(u+v)/|u+v|$.
+Choose $F\in\SO(d)$ with first column $n$ and transport the remaining
+basis parallel to itself in $n^\perp$. In this frame write
+\[
+ F^\top\dot F=\begin{pmatrix}0&-\zeta^\top\\\zeta&0\end{pmatrix},\qquad
+ F^\top u=(a,w),\quad F^\top v=(a,-w),\quad a=\sqrt{1-|w|^2}.
+\]
+With $L_w=I-ww^\top/(1+a)$ set
+\[
+ U=F\begin{pmatrix}a&-w^\top\\w&L_w\end{pmatrix},\quad
+ V=F\begin{pmatrix}a&w^\top\\-w&L_w\end{pmatrix},\quad
+ U^\top X V=\diag(\lambda,S),\quad S=t^{-1} O H,
+\]
+where $O=\pol S$ and $H$ is positive definite. Put
+\[
+ F^\top D F=\begin{pmatrix}d_0&b^\top\\ b&C\end{pmatrix},
+ \qquad r^2=\ip{O+I}{C}=\tfrac12\norm{(O+I)C^{1/2}}_F^2.
+\]
+Thus $r$ measures the angle defect of the missing block and $w$ the
+mismatch of the surviving axes. The identity
+$U\diag(1,-I)V^\top=J_n$ gives $|Q-J_n|=|O+I|$, and
+\[
+ \tr Q-(2-d)=\tr((O+I)(I-2ww^\top)).
+\]
+Since $\sym(O+I)\succeq0$, for $|w|\le1/4$ this trace difference
+controls $|O+I|^2$. It is at most $2\epsilon$ by \eqref{eq:low}.
+The projections onto $n$ and $n_Q$ are therefore $O(\sqrt\epsilon)$
+apart. In particular, throughout the chart,
+\begin{equation}\label{eq:smallaxis}
+ r+|b|\le C_K\sqrt\epsilon\qquad (|w|\le 1/4).
+\end{equation}
+Here and below $|\cdot|$ is Euclidean or Frobenius norm; $C_K$ denotes
+a variable positive constant.
+
+\subsection{A uniform angular estimate during recovery}
+
+The surviving radius can still be very small at entry. The relevant
+separation is $t\lambda$, not an absolute lower bound on $\lambda$.
+Put $\Lambda=t\lambda$, $L=\log\Lambda$ and $p=\lambda/(2L)$.
+We work with $\rho>0$ sufficiently small and $M$ sufficiently large:
+\begin{equation}\label{eq:axisbox}
+ |w|,r\le\rho,\qquad (8K)^{-1}I\preceq H\preceq4I,\qquad
+ \Lambda\ge M,\qquad 0<\lambda\le 2K.
+\end{equation}
+In particular $1/t\le p$. Constants in the next estimates are uniform
+on this box.
+
+\begin{lemma}[Angular inequalities]\label{lem:axis}
+There is $\kappa>0$ such that, writing $\omega=|w|$,
+\begin{align}
+ \dot\omega&\le p(-\kappa\omega+C_K |b|r),\label{eq:axw}\\
+ \dot r&\ge\kappa r/t-C_K p\big(|b|\omega+(|b|^2+\omega^2)r\big)
+                          \qquad(r>0),\label{eq:axr}\\
+ \dot m&\ge p\big(\kappa |b|^2-C_K r^2\omega^2\big).\label{eq:axm}
+\end{align}
+The first inequality holds in the upper derivative sense at zero.
+\end{lemma}
+
+\begin{proof}
+Write $E=U^\top D V$, $\Omega=U^\top\dot U$, $\Xi=V^\top\dot V$,
+$\nu=\Omega_{c1}$ and $\mu=\Xi_{c1}$, using $c$ as a block subscript
+for the plane or hyperplane. Direct multiplication gives
+\begin{equation}\label{eq:cross}
+ \begin{aligned}
+ E_{c1}+E_{1c}^\top&=2(ww^\top+aL_w)b,\\
+ E_{c1}-E_{1c}^\top&=-2(ad_0 I+L_w C)w,\\
+ E_{cc}&=L_w C L_w-d_0ww^\top-wb^\top L_w+L_w b w^\top .
+ \end{aligned}
+\end{equation}
+In particular the symmetric and skew parts of $E_{cc}-C$ are
+$O(\omega^2)$ and $O(\omega |b|)$ respectively. Differentiating the
+frames gives
+\[
+ 2\dot w=L_w(\nu-\mu),\quad 2a\zeta=L_w(\nu+\mu),\quad
+ |\Omega_{cc}-\Xi_{cc}|\le C_K\omega|\zeta|,\quad
+ |\Omega_{cc}|+|\Xi_{cc}|\le C_K\omega(|\zeta|+|\dot w|).
+\]
+Indeed the derivatives of the two opposite rotations within the
+complement agree; their difference from the motion of $F$ is
+$2(w\zeta^\top L_w-L_w\zeta w^\top)$.
+
+\emph{The cross velocities.}
+In the two cross blocks \eqref{eq:flow} reads
+\[
+ \lambda\nu-S\mu=M_l E_{c1},\qquad
+ \lambda\mu-S^\top\nu=M_r E_{1c}^\top,\qquad
+ M_r=\Lmean(t^{-2}H^2,\lambda^2 I),\quad M_l=O M_r O^\top.
+\]
+By spectral calculus
+$M_r=\lambda^2(I-H^2/\Lambda^2)(2L I-\log H^2)^{-1}$.
+Thus the linear map from $(E_{c1},E_{1c}^\top)$ to
+$(\nu,\mu)/p$ is the identity plus $O(1/L)$. At $O=-I$ it preserves
+sums and differences separately. Its change from that value is
+$O(r/L)$ since the scalar leading part of $M_r$ commutes with $O$
+and the terms $S/\lambda$ change by $O(r/\Lambda)$.
+By \eqref{eq:cross},
+\[
+ \dot w/p=-(d_0 I+C)w+O((\omega^2+L^{-1})\omega+|b|r),
+ \qquad |\zeta|\le C_K p(|b|+\omega r).
+\]
+This proves \eqref{eq:axw}. Also, in \eqref{eq:align} the cross
+coefficients $\Lmean(\lambda^2,h_i^2/t^2)/(\lambda+h_i/t)$ are
+bounded below by a positive multiple of $p$ for all eigenvalues
+$h_i$ of $H$. The cross skew difference in their common basis has
+norm $|O^\top E_{c1}-E_{1c}^\top|$. This is bounded below by
+$c_K |b|-C_K r\omega$ for some $c_K>0$, by the first line of
+\eqref{eq:cross} and smallness of $r$. Squaring with a reduced
+constant proves \eqref{eq:axm}.
+
+\emph{Angular growth in the small block.}
+We have
+$\dot S=\K_S(E_{cc}-S)-\Omega_{cc}S+S\Xi_{cc}$.
+With the frames and $C$ frozen, replacing $E_{cc}$ by $C$ gives
+a contribution to $\partial_t\ip{O+I}C$ of at least
+$c_K t^{-1}|O^\top C-C O|^2$ by \eqref{eq:align} applied to $S$.
+This dominates $c_K r^2/t$: writing $O=-\exp Z$ with $Z$ skew,
+the linear term is $Z C+C Z$, whose least singular multiplier
+is at least two. The change of target from $C$ to $E_{cc}$ changes
+the skew difference by $O(\omega |b|+r\omega^2)$.
+By the same polar differentiation formula, pairing with $C$
+therefore costs at most $C_K t^{-1}r(\omega |b|+r\omega^2)$.
+
+The frame contribution to $\dot O$ is $-\Omega_{cc}O+O\Xi_{cc}$.
+Its norm is at most $C_K p(\omega |b|+\omega^2 r)$ by the frame
+estimates. Pairing any tangent at $O$ with $C$ costs at most
+$C_K r$ times its norm since $C$ is symmetric. Finally
+$|\dot C|\le 2|b||\zeta|$ by differentiation, and
+$|\ip{O+I}{\dot C}|\le C_K r^2 |\dot C|$ by symmetry.
+Dividing by $2r$ gives \eqref{eq:axr}.
+\end{proof}
+
+\begin{lemma}[Exclusion after entry]\label{lem:axisentry}
+Assume \eqref{eq:axis-ceiling} with sufficiently small $\epsilon$.
+If at some $t_0\ge4M$ the strict bounds in \eqref{eq:axisbox} hold
+and $0\le\omega(t_0)<r(t_0)$, there is a contradiction.
+\end{lemma}
+\begin{proof}
+First the box persists. The bounds on $r,|b|$ follow from
+\eqref{eq:smallaxis}, and \eqref{eq:axw} prevents $\omega$ from
+reaching $\rho$. The large singular value satisfies
+$\dot\lambda=\lambda^2(E_{11}-\lambda)$ with $1/2\le E_{11}\le K$
+for small $\rho$, since $E_{11}=a^2d_0-w^\top Cw$.
+At $\Lambda=M$ we have $\lambda\le1/4$ and $\dot\Lambda>0$.
+Every extremal eigenvalue $h$ of $H$ satisfies almost everywhere
+\[
+ t\dot h=h+h^2 e^\top O^\top E_{cc}e-h^3/t
+\]
+for a corresponding unit eigenvector $e$. This follows by
+differentiating the singular value $h/t$ in the two moving frames;
+at multiplicity the same bounds follow by extrema on the eigenspace.
+The pairing belongs to $[-K,-1/2]$ for small $\rho$.
+The inequalities at both boundaries point inward, and
+$\Lambda\ge M$ keeps the singular clusters separated.
+
+Now let $y=\omega/r$. While $r>0$ and $y\le1$,
+\eqref{eq:axw}--\eqref{eq:axr} give
+\[
+ \dot y\le p(-\kappa y/2+C_K|b|).
+\]
+Here the extra terms are bounded by
+$C_Kp(|b|y^2+(|b|^2+\omega^2)y)$ and absorbed using
+\eqref{eq:smallaxis}. This preserves $y\le1$, and the lower bound
+on $\partial_t\log r$ rules out a finite-time zero.
+Multiplying by $y$ and integrating up to any time $S$ gives
+\[
+ \int_{t_0}^S py^2\le C_K\left(1+\int_{t_0}^S p|b|^2\right).
+\]
+On the other hand, \eqref{eq:axm} and boundedness of $m$ give
+\[
+ \int_{t_0}^S p|b|^2\le C_K\left(1+\rho^4\int_{t_0}^S py^2\right).
+\]
+Both integrals are finite on the whole half-line by absorption.
+Thus \eqref{eq:axr} implies
+$\partial_t\log r\ge\kappa/t-C_Kp(|b|^2+y^2)$, contradicting
+the upper bound on $r$. The use of \emph{angular} dissipation
+in \eqref{eq:axm} is essential to uniformity in $k$: dissipation
+of the squared loss would give an extra factor of $\lambda$,
+which need not be bounded below at entry.
+\end{proof}
+
+\subsection{Entering the cone at every scale}
+
+\begin{proof}[Proof of Theorem~\ref{thm:axis}]
+Suppose there were counterexamples with $\epsilon\downarrow0$.
+Pass to a subsequence so that $D$ converges, $k$ has a limit in
+$[0,\infty]$, and the fixed axes $n_0$ of $R$ converge up to sign.
+By \eqref{eq:low}, in coordinates with first axis $n_0$ we have
+\[
+ R=\diag(1,-\exp Z),\qquad Z^\top=-Z,\qquad
+ 0<|Z|\to0,\qquad D\to D_*=\diag(1,C_*).
+\]
+Here $C_*$ is symmetric with spectrum in $[1,K]$.
+For any nearby $D$, setting $Z=0$ gives a symmetric trajectory;
+whenever the separated positive leading eigenvalue is present,
+$w=0$ and $O=-I$ on that trajectory. At $D_*$ the two blocks
+are decoupled for \emph{every} small $Z$, so $D_Z w=0$.
+Moreover at $Z=0$ the derivative $D_Z O$ at a fixed positive time
+is injective. Indeed the variation of the missing block starts skew
+and remains skew by transposition equivariance. Its evolution is an
+invertible linear map at finite time, and the polar derivative on
+skew variations at a negative definite matrix has zero kernel by the
+Sylvester equation in Lemma~\ref{lem:align}.
+
+It remains to justify the uniform use of this derivative argument
+at the two ends of the scale range. We exhibit entry times with all
+the inequalities in \eqref{eq:axisbox} strict, $t_0\ge4M$, and
+\begin{equation}\label{eq:axisder}
+ \omega(t_0)=o(|Z|),\qquad r(t_0)\ge c_* |Z|
+\end{equation}
+for a constant $c_*>0$ along the subsequence. In computing entry data
+we choose the frame by a smooth local section; it can then be
+transported as above.
+
+\emph{Finite positive limit of $k$.}
+For the limiting data, the positive scalar solves
+$\dot\lambda=\lambda^2(1-\lambda)$ and tends to one. In an eigenbasis
+of $C_*$, the magnitudes $\sigma$ of the negative entries solve
+$\dot\sigma=-\sigma^2(\beta+\sigma)$ and $t\sigma\to1/\beta$.
+Take a sufficiently late fixed time. Smooth dependence, followed by
+integration of the derivatives in $Z$ from zero, gives
+\eqref{eq:axisder}.
+
+\emph{Limit $k=0$.}
+Use $X=kY$ and $\tau=kt$, so $Y(0)=R$ and
+$\partial_\tau Y=\K_Y(D-kY)$. For the limiting data at $k=0$,
+the positive entry is $(1-\tau)^{-1}$ and the negative entries are
+$-(1+\beta\tau)^{-1}$. Choose $\tau_0<1$ so close to one that
+$\tau_0/(1-\tau_0)>2M$. At $t_0=\tau_0/k$, the limits of
+$\Lambda$ and of the eigenvalues of $H$ are $\tau_0/(1-\tau_0)$
+and $\tau_0/(1+\beta\tau_0)$, respectively. All needed angular
+derivatives are those of $Y$ on the regular compact interval
+$[0,\tau_0]$, so the same argument gives \eqref{eq:axisder}.
+There is no need to continue the limiting equation to its blow-up.
+
+\emph{Limit $k=\infty$.}
+For the block diagonal comparison data $D_*,Z=0$, a late fixed $t_0$
+works uniformly for $k\ge1$. Indeed the positive entry decreases to
+one uniformly (above two its derivative is at most $-\lambda^3/2$).
+For a negative entry, $\sigma\le(2t)^{-1/2}$ and
+$\partial_t(1/\sigma)=\beta+\sigma$, giving $t\sigma\to1/\beta$
+uniformly. We check that the solution maps at $t_0$ have uniformly
+bounded first and second derivatives in $(D,Z)$ and that
+$D_Z O$ at $D_*,Z=0$ is bounded below independently of $k$.
+
+Remove the large initial radial contraction by putting
+\[
+ \tau=\sqrt{k^{-2}+2t}-k^{-1},\qquad
+ f=(k^{-1}+\tau)^{-1},\qquad X=fY.
+\]
+Using $\K_Y(Y)=YY^\top Y$, we get
+$\partial_\tau Y=\K_Y(D)+f(Y-YY^\top Y)$.
+Write $Y=QP$ in polar form. On $|P-I|\le1/4$ this becomes
+\[
+ \partial_\tau Q=G(Q,P,D),\qquad
+ \partial_\tau P=J(Q,P,D)+f(P-P^3),
+\]
+with smooth bounded coefficients and derivatives independent of $k$.
+The derivative of $P-P^3$ on symmetric matrices is uniformly negative
+there: its multipliers are $1-p_i^2-p_ip_j-p_j^2$.
+Hence $|P-I|\le C_K\tau$ on a common short interval, since $P(0)=I$.
+The same sign in the variational equations bounds the first derivatives
+of $(Q,P)$ by Gronwall, with $D_{(D,Z)}P=O(\tau)$ since this derivative
+starts at zero. The only large forcing in the second variation is bounded
+by $C_K f\tau^2\le C_K\tau$. A second Gronwall estimate gives uniform
+second derivatives. In particular $D_Z Q$ differs from its initial value
+by $O(\tau)$ and is bounded below at a sufficiently small fixed
+$\tau_1>0$.
+
+At $\tau_1$ the factor $f$ is bounded above and below uniformly.
+From there to the fixed physical time $t_0$ all matrices stay in a
+compact subset of the invertible matrices: singular values $a$ satisfy
+$-a^2(K+a)\le\dot a\le a^2(K-a)$. Thus the remaining solution map
+has bounded first and second derivatives and its state differential
+has bounded inverse. At the comparison orbit the $Z$ variations are
+still skew and supported on the small block; polar differentiation
+therefore retains a uniform lower bound at $t_0$. The fixed singular
+gap at entry also bounds the derivatives of the frame coordinates.
+Taylor expansion in $Z$ now gives \eqref{eq:axisder}, using the exact
+vanishing at $Z=0$ for every nearby $D$.
+
+In all three cases $\omega(t_0)<r(t_0)$ for sufficiently late members
+of the sequence. Lemma~\ref{lem:axisentry} gives the contradiction.
+\end{proof}

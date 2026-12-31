@@ -1,0 +1,912 @@
+\section{Following the angle through successive exchanges}
+\label{sec:successive}
+
+The first exchange in Theorem~\ref{thm:selection} can leave a
+second unstable pair. In particular, if the first exchange loses
+$\{a,b\}$, the nearby trajectories need not stay near that pair.
+This section extends the symmetry test to this situation. The
+restriction on the spectrum will concern only pairs from which
+a \emph{further} exchange can start.
+
+Use values as axis labels, with $\preceq$ denoting comparison of
+the two sorted lists. For a pair $I=\{i,j\}$, $i<j$, consider
+the following finite test:
+\begin{equation}\label{eq:successive-test}
+ \begin{aligned}
+           j-i&<2r &&(r\notin I),\\
+           r(i+j)&<2(r^2+s^2) &&(r,s\notin I,\ r\ne s).
+ \end{aligned}
+\end{equation}
+All letters in this test are singular values. For example $j<2\beta_1$
+suffices for both inequalities. If $i=\beta_1$, it suffices that
+$j<\beta_1+2\beta_2$: indeed $(i+j)/2<\beta_1+\beta_2\le 2s$
+and $2rs\le r^2+s^2$.
+
+\begin{theorem}[A boundary between arbitrary pairs]\label{thm:successive}
+In dimension $d\ge4$, for almost every simple positive spectrum,
+suppose $R$ loses a pair $I_*$ and an open cone of rays as in
+Theorem~\ref{thm:fast-symmetry} loses a fixed different pair $I_f$.
+Suppose \eqref{eq:successive-test} holds for
+\[
+                        I_f\prec I\prec I_* .
+\]
+Then there are a diagonal sign matrix $J$ and $\tau\in\{1,-1\}$
+such that, writing $gX=JXJ$ for $\tau=1$ and $gX=JX^\top J$
+for $\tau=-1$, one has
+\begin{equation}\label{eq:successive-sym}
+ \tau\det J|_{I_*}=-1,\qquad
+ \|(1-g)\dd_R^k X_t\|=O_{k,\delta}(\e^{-(\mu_*-\delta)t})
+              \quad(k\ge0,\ 0<\delta<\mu_*).
+\end{equation}
+Here $\det J|_I$ denotes the product of the two signs on $I$ and
+$\mu_*=\min_{i\ne j,\ i,j\notin I_*}\Lmean(i^2,j^2)$.
+The two axes of the first exchange on a subcone can be given
+the same sign. If the first exchange already reaches $I_f$ on
+that subcone, no test on the spectrum is needed beyond genericity.
+\end{theorem}
+
+In particular this covers \emph{all} neighboring pairs in the
+order, at arbitrary gaps. Even for a change by several indices,
+neither endpoint has to satisfy \eqref{eq:successive-test}.
+The reason is different at the two ends: analyticity controls
+the first departure, whereas a growing mode cannot stay bounded
+on the entire translated time axis at the final split.
+
+Here is one consequence in target space. It allows a gap of
+arbitrary size \emph{above} the intermediate axes.
+
+\begin{theorem}[A three-axis family with intervening values]
+\label{thm:successive-tube}
+Fix a simple positive spectrum $\bar D$, $4\le j\le d$, and suppose
+\begin{equation}\label{eq:successive-tube}
+                    \bar\beta_{j-1}<\bar\beta_1+2\bar\beta_2 .
+\end{equation}
+On axes $1,2,j$ take an arbitrary rotation in $\SO(3)$ and on the
+other axes take the identity. In an open neighborhood of this family
+in the full spectral and rotation variables almost every target
+is learned. There is no upper bound on $\bar\beta_j$ or the
+values above it.
+\end{theorem}
+
+For instance the diagonal values $(1,2,4,M)$ with any $M>4$
+allow all rotations on axes $1,2,4$ at the center of the
+neighborhood. Both frames and all four singular values may then
+vary. The neighborhood can depend on $M$. Theorem~\ref{thm:interaction-tube}
+concerns axes $1,2,3$ and requires no inequality.
+
+\subsection{The products in a fixed coordinate chart}
+
+We first prove an estimate for real, possibly successive exchanges.
+Near a coordinate missing plane $I=\{i,j\}$ use a graph for the
+common space, with orthonormal frames obtained by the positive
+square root normalization, and the remaining coordinates
+$w,\Phi=\phi/2,K=\log H,P=B-E_{aa}$ as before. Use the
+\emph{full} group of diagonal signs and transposition. The angle
+has character
+\[
+                      \chi_I(J,\tau)=\tau J_{ii}J_{jj}.
+\]
+Form the vector $\mathcal N_I$ of minimal products of this character
+as in Lemma~\ref{lem:interaction-lift}, using $K_{12}/L$ for the
+off-diagonal shape. Write $N_I$ for all components other than $\Phi$,
+including the products containing a fast variable. The angle
+itself is a component and never occurs in $N_I$.
+
+Write $p_r,z_r$ for the common graph entries in the two rows,
+$u_r,v_r$ for the corresponding difference tilts, and
+$y=K_{12}/L$. Apart from the angle the slow list is
+\begin{equation}\label{eq:successive-table}
+\begin{array}{c|c}
+ \text{product}&\text{decay rate at the split}\\ \hline
+ z_r u_r,\ p_r v_r & r^2\mp r(j-i)/2\\
+ y F_s &s^2\\
+ p_r z_r F_s,\ u_r v_r F_s \ (r\ne s)&r^2\mp r(i+j)/2+s^2
+\end{array}
+\qquad F_s\in\{p_s u_s,z_s v_s\}.
+\end{equation}
+Indeed now every active axis must occur an even number of times.
+Grouping occurrences as in \eqref{eq:interaction-list} gives the
+table, and adding the signed rates in \eqref{eq:selection-linear}
+gives its second column. Thus \eqref{eq:successive-test} says
+exactly that all these rates are positive. Even without that
+test, none vanishes outside a finite union of proper algebraic
+sets. We exclude these sets throughout the proof.
+
+We give two facts about the estimates in these charts. They are
+needed because a small angle and a small difference tilt can have
+very different sizes.
+
+\begin{lemma}[Estimates in a coordinate box]\label{lem:successive-box}
+Use a sufficiently small fixed box about a coordinate split,
+with $H,H^{-1}$ in the compact range of Section~\ref{sec:switch}.
+On late real failure trajectories the following assertions hold.
+\begin{enumerate}
+\item If \eqref{eq:successive-test} holds, there are $C,\kappa>0$
+such that on every interval $[v_0,v]$ in the box,
+\begin{equation}\label{eq:successive-decay}
+ \sup_{v_0\le s\le v}\e^{\kappa(s-v_0)}|N_I(s)|
+ \le C |N_I(v_0)|+\varepsilon(v_0)
+          \sup_{v_0\le s\le v}\e^{\kappa(s-v_0)}|\Phi(s)|,
+\end{equation}
+where $\varepsilon(v_0)\to0$ as the corresponding training time
+tends to infinity. Here $v_0,v$ are measured in the $u$ clock.
+\item On a sequence of translated intervals converging to the
+constant coordinate split, the limiting slow product equation
+is constant. Its only zero eigenvalue is the simple angle
+eigenvalue. This assertion requires no positivity in the table.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:interaction-lift} with the full sign group. At
+the split the nonangular slow matrix is triangular by degree
+with diagonal given by the negatives of \eqref{eq:successive-table}.
+The off-diagonal shape equation has zero leading row there. In
+particular, extracting $y$ in place of $K_{12}$ gives bounded
+coefficients as before. The limiting fast block after division
+by $L$ is strictly stable, and the forcing from the slow block
+in this divided equation tends to zero at the split.
+
+We need a little more than smallness in a fixed box for terms
+coming from $\Phi$. At fixed remaining coordinates, dependence
+of the cross velocities on $\Phi$ is $O(1/L)$ in derivatives.
+The same is true of the shape velocity divided by $L$ and the
+fast velocity divided by $L$: the principal term $-\K_B P$
+does not involve $\Phi$. In factoring a nonangular row, first
+subtract its value at $\Phi=0$ and assign this entire difference
+to the angle column. Its coefficients in the slow and divided
+fast rows tend to zero uniformly in the fixed box. The angle
+row itself has vanishing diagonal in the limit, by
+\eqref{eq:switch-angle} or the polar equation.
+
+When all rates are positive, choose fixed norms in which the
+two limiting nonangular diagonal blocks are strictly dissipative.
+If $p,q$ denote the slow and fast nonangular norms the resulting
+inequalities are
+\[
+ p'\le -c p+Cq+o(1)|\Phi|,\qquad
+ q'\le L(-c q+\epsilon p+o(1)|\Phi|).
+\]
+Here $\epsilon$ is arbitrarily small for a small fixed box and
+late entry. The homogeneous propagator decays exponentially by
+using the maximum of $p$ and a sufficiently large multiple of
+$q$. For the forced estimate the fast kernel has mass bounded
+against $L(s)\dd s$, but it does not have bounded height.
+For $0<\kappa<c$ sufficiently small, integrate the two scalar
+inequalities with the weight in \eqref{eq:successive-decay},
+first bounding $q$ by its input, $\epsilon$ times the weighted
+$p$ norm and the angle forcing, then absorb in the $p$ bound.
+On a constant translated limit the fast products vanish by the
+same fast convolution on compact intervals with bounded normalized
+inputs, starting a fixed time earlier. The rest follows from the
+triangular matrix and the nonzero rates in the table.
+\end{proof}
+
+\subsection{Comparing two different missing planes}
+
+A change of chart can change the character of the angle. The
+next lemma explains why one can nevertheless use the small
+product norm, rather than reverting to a bound by the whole
+difference tilt.
+
+\begin{lemma}[Bounded passages]\label{lem:successive-pass}
+Consider a sequence of real failure trajectories at times tending
+to infinity as in Section~\ref{sec:transport}. Suppose the two
+ends of intervals of bounded length in $u$ belong to small
+coordinate boxes $I,I'$ respectively. After extraction one has,
+with subscripts $-,+$ for the two ends,
+\begin{equation}\label{eq:successive-pass}
+ \begin{aligned}
+ |N_{I',+}|&\le C |N_{I,-}|+o(1)|\Phi_-|,\\
+ |\Phi_+-\epsilon\Phi_-|&\le C |N_{I,-}|+o(1)|\Phi_-|,
+                                      \qquad \epsilon\in\{1,-1\}.
+ \end{aligned}
+\end{equation}
+The constant can depend on the limiting passage. Neither box
+has to satisfy \eqref{eq:successive-test}.
+\end{lemma}
+
+\begin{proof}
+Extract a limiting common-space path by \eqref{eq:transport-common}.
+At its entrance let $\mathcal H$ be the subgroup of the full
+sign group, including transposition, fixing the common plane.
+In the initial graph chart this is exactly the joint kernel of
+the characters of the graph entries with nonzero limit.
+By equivariance and uniqueness every element of $\mathcal H$
+fixes the entire limiting path. For a fixed sign matrix preserving
+that path the determinant on the moving missing plane is
+continuous and takes values in $\{1,-1\}$. In either endpoint
+chart the plane projects isomorphically to its coordinate
+plane, intertwining the sign actions. Consequently
+\begin{equation}\label{eq:successive-restrict}
+                  \chi_I|_{\mathcal H}=\chi_{I'}|_{\mathcal H}.
+\end{equation}
+
+For clarity we record the uniformity of finite-interval dependence
+used in this argument. Work in a small tube of the limiting path
+with horizontal bases from the initial chart and return to the
+terminal chart at the end. In the slow variables, including
+\emph{unscaled} $K$, and in $P$, the passage maps have uniformly
+bounded derivatives of every fixed order. Indeed the slow field
+has bounded derivatives, and the fast equation is
+$P'=-L\K_B P+O(1)$ with bounded derivatives of the remainder.
+On a small tube the $P$ derivative of the principal term divided
+by $L$ is strictly dissipative, since $P$ is small and the active
+compression is uniformly positive at the limit. The equation
+for $P$ keeps it small. For a variation, the fast convolution
+bounds its fast norm by a constant times the initial norm and
+the supremum of its slow norm up to the current time. Substitution
+in the slow integral and Gronwall give the claim at order one,
+and induction gives it at each higher order: the factor $L$ on
+lower-order products is absorbed by the same kernel. These
+estimates also keep a fixed small neighborhood in the tube on
+the bounded interval. One may vary $K$ on a larger compact set:
+its unscaled equation consists of changes of orthonormal basis
+and a bounded $O(L/t)$ intrinsic velocity on compact sets.
+In particular, setting its off-diagonal entry to zero creates
+no domain issue.
+
+In all outputs other than unscaled shape, differentiation in
+the initial $K_{12}$ costs a factor $O(1/L_-)$, including mixed
+derivatives of fixed order. Indeed the cross and polar velocities
+have this property, and the principal fast equation is independent
+of $K$; apply the preceding induction separating the shape row.
+Here $L/L_-\to1$ uniformly. For the output shape products this
+factor is supplied by the division by $L_+$. Finally the limiting
+motion of the common frame, tilts and active error on bounded
+intervals is independent of the incoming angle, in the sense
+that their derivatives in it tend to zero. This follows identically
+from the $O(1/L)$ cross remainders and fast convolution. In
+horizontal frames the leading angular velocity is the difference
+of the two missing-frame angular velocities, independent of
+$\Phi$: rotations of a plane commute. The intrinsic polar term
+and its derivatives are $O(L/t)$. Changing to the final chart
+multiplies the angle by a locally constant sign $\epsilon$.
+Thus the derivative of the displayed angular difference in
+$\Phi_-$ is $o(1)$, as is that of every nonangular output product.
+
+It remains to bound the outputs at $\Phi_-=0$. Each has
+character $\chi_I$ on $\mathcal H$ by \eqref{eq:successive-restrict}.
+Expand by even and odd parts in the incoming coordinates charged
+under $\mathcal H$, integrating once in each variable selected
+by an odd part. Except for $K_{12}$ these variables tend to zero;
+the preceding derivative bounds allow one occurrence of $K_{12}$
+to be written as $y$. This finite expansion bounds each output
+by a constant times the sum of absolute products of the required
+restricted character. For any such product its full character
+differs from $\chi_I$ by a product of the characters of the
+nonzero limiting graph entries: these generate the annihilator
+of $\mathcal H$. Multiply by those entries at bounded cost, since
+they are bounded away from zero along the sequence. The resulting
+product contains a minimal product of full character $\chi_I$,
+and no angle. All extra factors are bounded. This proves
+\eqref{eq:successive-pass}.
+\end{proof}
+
+\subsection{An estimate independent of the waiting times}
+
+Consider a sequence of trajectories as in \eqref{eq:selection-curve}
+with the same final pair $I_f$. Suppose the first exchange goes
+from $I_*=\{a,c\}$ to $I_1=\{a,b\}$. Write $u_n$ for the centers
+of the exchanges, so the common spaces at $u_n+v$ tend to
+\eqref{eq:selection-arc} on compact intervals of $v$. The
+following argument also works along any subsequence giving this
+limit.
+
+\begin{proposition}[Uniform control after the first passage]
+\label{prop:successive-tail}
+Suppose \eqref{eq:successive-test} holds at every
+$I_f\prec I\preceq I_1$. Fix $v_0$ sufficiently large that the
+limiting path stays strictly inside the box $I_1$ for $v\ge v_0$.
+There are $\gamma>0$ and $C<\infty$ such that for all large $n$
+at every later visit to any of the small coordinate boxes $I$,
+\begin{equation}\label{eq:successive-tail}
+ |\mathcal N_I(u_n+v)|\le C\e^{-\gamma(v-v_0)}
+                    |\mathcal N_{I_1}(u_n+v_0)|,\qquad v\ge v_0 .
+\end{equation}
+The constant may depend on the sequence. In fact one only needs
+the test at the incoming ends of nonconstant limiting passages
+strictly later than the first.
+\end{proposition}
+
+\begin{proof}
+Choose disjoint closed boxes with the coordinate planes in their
+interiors; membership here concerns the common plane alone.
+All the other variables have the uniform late bounds of
+Section~\ref{sec:switch}. Take $\gamma$ smaller than the odd decay
+exponent there, the $\kappa$ in \eqref{eq:successive-decay}
+where used, and the absolute values of all nonzero slow rates
+in \eqref{eq:successive-table} at all splits. The supremum over
+charted times of the left side weighted by $\e^{\gamma(v-v_0)}$
+is finite on each trajectory: every product contains an odd
+factor and the other factors are bounded.
+
+If the estimate fails, pass to a subsequence and select times
+$u_n+v_n$ attaining at least half the weighted supremum with
+the initial norm negligible in comparison. Bounded $v_n-v_0$
+is impossible by Lemma~\ref{lem:successive-pass}, including
+when the initial norm is zero. Hence $v_n\to\infty$. Translate
+again, centering time $s=0$ at the selected point. Divide all
+products by their unweighted vector norm at that point. With
+hats denoting this normalization,
+\begin{equation}\label{eq:successive-max}
+     |\widehat{\mathcal N}_I(s)|\le 2\e^{-\gamma s}
+          \quad\text{at charted times},\qquad
+     |\widehat{\mathcal N}(0)|=1 .
+\end{equation}
+
+The limiting common orbit is complete. Its incoming and outgoing
+coordinate pairs $I_-,I_+$ satisfy
+\[
+                  I_f\preceq I_+\preceq I_-\preceq I_1 .
+\]
+Indeed use \eqref{eq:transport-C}, comparing also with any
+fixed late translate of the first passage and then sending that
+translate to infinity. The integrated error in the compression
+comparison is uniformly small on the whole intervening tail.
+If the orbit is constant, every fixed compact time interval is
+eventually in the same box. The normalized fast components tend
+to zero on compact intervals by the fast convolution. Extract
+a limiting slow solution using bounded derivatives of the
+normalized slow rows. By Lemma~\ref{lem:successive-box} it solves
+the constant limiting equation. Multiplying by $\e^{\gamma s}$
+gives a bounded entire solution of a hyperbolic linear equation,
+hence zero, contrary to the normalization. This argument allows
+growing product rows at the final split.
+
+If the orbit is nonconstant, $I_+\prec I_-$ by
+\eqref{eq:transport-monotone}, so the test holds at $I_-$.
+Fix $s_-<0$ sufficiently negative that the limiting orbit stays
+strictly in this box up to $s_-$. Apply
+\eqref{eq:successive-decay} from $s_--M$ to $s_-$, for fixed
+$M>0$. By \eqref{eq:successive-max} the normalized nonangular
+norm at $s_-$ has limsup at most
+$2C\e^{-\gamma s_-}\e^{-(\kappa-\gamma)M}$.
+Letting $M\to\infty$ proves that only the angle can remain there.
+For every fixed sufficiently large $s_+$, apply
+Lemma~\ref{lem:successive-pass} from $s_-$ to $s_+$.
+The normalized absolute angles agree up to $o(1)$, so their
+limsup is at most $2\e^{-\gamma s_+}$. Let $s_+\to\infty$.
+A last application of that lemma from $s_-$ to zero contradicts
+the normalization. All uses of bounded passages precede the
+corresponding infinite-interval limit; no uniform bound on the
+number or length of the intervening waits was assumed.
+\end{proof}
+
+\subsection{The connection at a possibly unstable endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{thm:successive}]
+First fix one ray and the first exchange selected by
+Theorem~\ref{thm:selection}. Use $a,c$ for the original missing
+values, $b<c$ for the entering missing value and $r,s$ for
+the other active values. None of the subsequent arguments
+requires $a<b$ or $r,s>c$. Use the sign subgroup in which
+$b,c$ have equal signs, and the corresponding arc products
+$\mathcal M$ of Section~\ref{sec:interactions}.
+
+\paragraph{The incoming column.}
+Suppose the product norm on the shrinking disks has a finite
+record exponent $\rho$ as in Proposition~\ref{prop:fast-all}.
+The two-sided normalization of \eqref{eq:interaction-limit}
+applies unchanged. Indeed it needs bounded forward propagation
+on intervals of fixed length, supplied by the fast damping
+and bounded slow matrix, and the single arc and shrinking disks
+of Theorem~\ref{thm:selection}. It gives a nonzero limiting
+slow vector $M$, with vanishing normalized fast rows. The
+first nonzero Taylor order $j$ selects a rate $k=\rho-j\sigma$
+from \eqref{eq:interaction-low} and \eqref{eq:fast-list};
+$k$ may now be negative. The polynomial exclusions on differences
+of rates are unchanged by relabeling, and the repeated columns
+are separated by the identical product identity in
+Proposition~\ref{prop:fast-all}. Thus the same two-sided Taylor
+argument identifies $M$ with a nonzero multiple, for small fixed
+$\xi>0$, of one incoming column $l^{-k/\lambda}F(l)$,
+$l=\tan\theta$. No sign of $k$ is needed for this identification.
+
+\paragraph{The terminal linear functional.}
+With $z=1/l$ write the limiting slow system as $zM_z=B(z)M$.
+Use the analytic row
+\begin{equation}\label{eq:successive-row}
+ zq_z=-qB(z),\qquad q(0)B(0)=0,\qquad q_\Phi(0)=1 .
+\end{equation}
+We justify two points about this row. First, the product
+coefficients along the arc are analytic at both ends and in
+all positive parameters with $b<c$. For the unweighted rows
+this follows from \eqref{eq:fast-graph} and the moving-frame
+formulas. For the weighted shape terms the first correction
+in \eqref{eq:ray-logmean} is linear in $K$, and the arc
+connection on the missing plane vanishes. The shape row
+divided by $L$ thus has zero leading linear contribution from
+$y$ on the arc. Equivalently one can take the parity divisions
+of Lemma~\ref{lem:interaction-lift} in the adapted frame, which
+is regular at both ends. These computations use products of
+compressions and the clock divisor $(c-b)A/2>0$; no division by
+a gap involving $a,r,s$ is needed.
+
+At the far end the degrees again give a triangular matrix
+with diagonal rates from the two arc tables, with roles $b,c$
+interchanged and clock divisor $(c-b)c/2$. Only the angle has
+zero rate generically. The recursion for \eqref{eq:successive-row}
+inverts $nI+B(0)$ at order $n\ge1$. Its exceptional determinants
+are proper analytic equations: in the chamber $a<b<c<r,s$
+all nonangular terminal rates are strictly decaying in forward
+time, hence the corresponding eigenvalues of $B(0)$ are positive.
+The locally normal series argument of
+Section~\ref{sec:interaction-connection} gives meromorphic
+dependence throughout the connected positive parameter region
+$b<c$, also for the incoming column. Pair at $l=1$ after
+continuation along the real arc. In the original chamber this
+constant pairing equals the terminal angle of the incoming
+column. It is nonzero generically by Lemmas~\ref{lem:ray-powers},
+\ref{lem:interaction-poles} and~\ref{lem:fast-poles}, and is one
+for the pure angle. It is therefore nonzero off a null set
+also in every other ordering. This continuation concerns a
+linear functional, not a claim that arbitrary solutions have a
+finite terminal angle.
+
+\paragraph{Why the actual pairing vanishes.}
+There is a parity issue here: the estimate after the first
+exchange controls $\mathcal N_{I_1}$, not all of $\mathcal M$.
+Near $z=0$ the adapted frame of Section~\ref{sec:selection-coupling}
+is a coordinate chart for $I_1$. Under the full signs $z$ has
+character $J_{bb}J_{cc}$. This follows by choosing the $c$
+component of the vector $k$ positive, so $k$ transforms with
+the $c$ sign and $f$ with the $b$ sign. The same choice gives
+the usual entrywise sign action on the other coordinates, with
+$a,b$ missing and $c$ active. Each arc monomial $M_\alpha$
+therefore has one of two full characters:
+\[
+         \chi_{I_1}(J,\tau)\,(J_{bb}J_{cc})^{e_\alpha},
+                        \qquad e_\alpha\in\{0,1\}.
+\]
+In particular $e_\Phi=0$. Choosing the parity factorization
+in the lifted system gives
+$B(-z)=E B(z) E$ for $E=\diag((-1)^{e_\alpha})$.
+Indeed a coefficient taking one product into another has
+the quotient of their characters, and the logarithmic
+derivative $z\partial_z$ preserves parity. Uniqueness in
+\eqref{eq:successive-row} gives $q(-z)=q(z)E$. Thus entries
+of $q$ with $e_\alpha=1$ are $O(z)$.
+
+Before normalization $z^{e_\alpha}\mathcal M_\alpha$ contains
+a minimal product of the full angle character. Conversely any
+full product contains a minimal product for the subgroup.
+Both comparisons are uniform in the small terminal box. One
+can use the adapted chart itself in the box estimates: its
+graph coordinates differ by an equivariant change with invertible
+linearization, and the shape changes by orthogonal conjugation
+of $K/L$. Equivalently, even and odd factorization in the two
+charts gives the same bounds in either direction.
+
+Fix a small real $\xi>0$ and choose $v_0$ on its limiting arc
+as in Proposition~\ref{prop:successive-tail}. At $v_0$ the full
+norm divided by the record normalization is bounded by the
+normalized arc norm, up to a constant. For every fixed $v\ge v_0$
+we can pass to the translated limit in the terminal box. Thus
+\[
+           |q(z(v))M(v,\xi)|\le C_\xi\e^{-\gamma(v-v_0)} .
+\]
+The left side is constant in $v$, and hence zero. This contradicts
+the nonzero pairing. The factor $z$ on the odd columns is essential:
+without it an arc product might grow even when the full products
+decay. This proves that the record exponent is infinite.
+
+\paragraph{One choice of signs for the whole cone.}
+We explain why the same first exchange can be used on enough
+rays to recover every rotation derivative. In the argument for
+\eqref{eq:selection-linear} take as $S_k$ the full homogeneous
+degree-$k$ polynomial in the initial rotation variables, in a
+fixed coefficient norm. Each row of the linear evolution acts
+identically on every coefficient. The estimates for strict
+records of $d_k/k$ therefore apply to the coefficient arrays,
+with the norm of the selected row replacing an individual
+absolute value. Its logarithmic derivative tends to the selected
+rate, since the error in the row is little-oh of its norm.
+There is a positive record by restriction to any one ray, and
+a last strict record, say $\lambda_{cb}/m$. Along a subsequence
+the selected degree-$m$ polynomial divided by its norm tends
+to a nonzero polynomial. On the open subcone where this limit
+does not vanish the directional limsup attains the full record;
+all other orders are bounded above by it after division by
+their degree. By irrationality the selecting axes and order
+are the same there.
+
+The preceding argument now applies on this subcone. Cauchy's
+estimate and polarization give decay faster than every exponential
+in $u$ for every Taylor order of the arc products. Apply
+Lemma~\ref{lem:fast-jet} and the subgroup argument of
+Theorem~\ref{thm:fast-symmetry} with $\mu_*$ in place of $\mu$.
+Indeed the physical slow linearization still tends to zero
+even when some of its $u$ rates are positive, and each charged
+fast entry is off-diagonal in the active block. The extracted
+signs satisfy $J_{bb}=J_{cc}$ and negate the angle, proving
+\eqref{eq:successive-sym}. When $I_1=I_f$ the set of tests in
+Proposition~\ref{prop:successive-tail} is empty.
+\end{proof}
+
+\subsection{Passing the symmetry back through other exchanges}
+
+The estimate just proved concerns one boundary point. To use it
+for local nullity, we must also control a sequence of such points.
+The limiting point may lose a different pair. A comparison in
+training time avoids any further condition on the exchange rates.
+
+\begin{proposition}[Closedness across changes of pair]
+\label{prop:successive-closed}
+Suppose $(D_n,R_n)\to(\bar D,\bar R)$, with simple positive
+$\bar D$ and $\bar R$ losing a pair $\bar I$. At each point of
+the sequence suppose \eqref{eq:successive-sym} holds for orders
+zero and one, with a common $g$, for the pair lost there.
+Then
+\[
+  \tau\det J|_{\bar I}=-1,\qquad
+  \|(1-g)X_t\|+\|(1-g)\dd_R X_t\|=O(\e^{-\gamma t})
+\]
+at the reference point, for some $\gamma>0$. No separation or
+nonresonance is required at the reference.
+\end{proposition}
+
+\begin{proof}
+Use the uniform late regime of Section~\ref{sec:switch} and
+\eqref{eq:transport-fast}. Regard all coordinates as ambient
+matrices. In the midpoint frame $(U,N)$ denote by $S$ the tuple
+\[
+ (NN^\top,\ NwU^\top,\ \Phi NJ_2N^\top,\ NKN^\top)
+\]
+and by $F=UPU^\top$ the fast error. These expressions are independent
+of the moving bases, including the choice of orientation of $N$.
+Conjugation acts on each component by $J$; transposition additionally
+negates the second and third slow entries and transposes $F$.
+Write $s=S-gS$, $f=F-gF$ for the differences.
+
+In physical time on this compact range the slow velocity and
+its first two state derivatives are $O(1/L)$. The fast equation
+has the form
+\[
+           \dot F=-\mathcal A(S,F) F+L^{-1}G(t,S,F) ,
+\]
+where $\mathcal A$ is uniformly positive self-adjoint and the
+coefficients are bounded with two derivatives. Indeed one can
+use $\K_{UBU^\top+NN^\top}$ for $\mathcal A$; it agrees on the
+active block and the added identity makes it uniformly coercive
+on the entire matrix space. Moving frame terms enter $G$.
+These statements follow in local frames from the cross and
+polar equations and \eqref{eq:transport-fast}; a finite atlas
+suffices. For taking differences one can extend the coefficients
+to a fixed neighborhood by smooth projection to the coordinate
+bundles. Lipschitz bounds for separated states follow by
+boundedness. The fast bound $|F|\le C/L$ is uniform after a
+fixed late entry.
+
+It follows by subtraction and coercivity that, for some $c>0$,
+\begin{equation}\label{eq:successive-back}
+ |\dot s|\le C(|s|+|f|)/L,\qquad
+ \partial_t|f|\le -c|f|+C|s|/L .
+\end{equation}
+In the second inequality the difference of the two operators
+multiplies $gF$, already $O(1/L)$. These inequalities require
+no prior closeness of the two moving planes. Choose a fixed
+$\gamma>0$ with $6\gamma<c$ and $6\gamma$ below the infimum
+of the active rates in the sequence. Each difference has finite
+weighted supremum at $4\gamma$, by hypothesis and passage to
+the normalized coordinates, which costs at most polynomial
+factors in $t$. Integrating the first equation backwards and
+the second forwards with this weight, as in
+Proposition~\ref{prop:fast-entry}, gives
+\[
+    \sup_{v\ge t}\e^{4\gamma(v-t)}\big(L(t)|s(v)|+|f(v)|\big)
+                      \le C |f(t)|.
+\]
+All constants are now uniform, including through later exchanges.
+
+For a rotation variation write $Z=\partial_R(S,F)$ in one
+direction. The full linearization satisfies the same upper
+bounds as \eqref{eq:successive-back}, so $|Z(v)|\le
+C\e^{\gamma(v-t)}|Z(t)|$ for $v\ge t$ late. In the differentiated
+difference equation the additional forcing is bounded by
+$C(|s|+|f|)|Z|$ and has an extra $1/L$ in the slow row.
+This follows by subtracting the two linearizations, using
+the bounded second derivatives and the same extension in
+ambient coordinates. Integration at $2\gamma$ gives
+\[
+ \sup_{v\ge t}\e^{2\gamma(v-t)}
+       (|\partial_R s(v)|+|\partial_R f(v)|)
+ \le C\big(|\partial_R f(t)|+|f(t)|\,|Z(t)|\big).
+\]
+To justify the weighted integration for each member, differentiate
+the inverse coordinate map at $X_t$ and at $gX_t$. Its first
+two derivatives cost at most powers of $t$ in a late split chart.
+The difference of the arguments is exponentially small and
+$\partial_R X_t$ grows at most subexponentially by the full
+linearization bound, with $\gamma$ arbitrarily small. Thus the
+assumed first-order decay gives a finite weighted norm before
+obtaining the uniform constant. Fix the
+common entry time and pass to the limit at each finite later
+time. Reconstruction gives the asserted decay: its derivatives
+are bounded in the late coordinates, and a term differentiating
+a coefficient costs at most the growth bound on $Z$.
+
+Finally $NN^\top$ is uniformly close to $JNN^\top J$ on this
+tail. Thus $(N^\top JN)^2$ is uniformly close to the identity.
+The sign of $\det(N^\top JN)$ is constant along each tail, equals
+the product of the signs on its eventual missing pair, and
+passes to the reference at the common entry. Taking the reference
+limit in time proves the sign assertion.
+\end{proof}
+
+\paragraph{A local criterion.}
+Suppose successful rotations accumulate at a reference losing
+$\bar I$ at fixed simple spectrum. Assume \eqref{eq:successive-test}
+at every $\{\beta_1,\beta_2\}\prec I\prec\bar I$.
+If there is no symmetry as in the conclusion of
+Proposition~\ref{prop:successive-closed}, almost every target in
+some full neighborhood is learned.
+
+Indeed all nearby failures lose pairs $\preceq\bar I$ in index
+order and the finitely many strict tests persist. A sequence of
+cone points as in Theorem~\ref{thm:successive} at generic spectra
+cannot approach the reference, by taking a subsequence with the
+same signs. Choose a product neighborhood excluding those points,
+with a connected rotation ball containing one successful rotation
+throughout its spectral neighborhood. If at a generic spectrum
+failures had positive Haar measure, some pair would have interior
+by the countable analytic charts of Lemma~\ref{lem:local}.
+Take an interior ball tangent to the complement of that interior
+inside the rotation chart, as in Theorem~\ref{thm:selection-tube}.
+The contact is a failure of a strictly worse pair: equality
+would extend the interior by analyticity. Its inward cone gives
+exactly the excluded point. Fubini proves the criterion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:successive-tube}]
+Fix a reference in the family. For the application of the local
+criterion we allow nearby generic spectra, since the three-axis
+theorem gives density of successes there even if the reference
+spectrum is exceptional. We first exclude accumulation of the
+cone points, which does not require that density.
+
+Success is open. If the reference fails, the lost pair belongs
+to the triple. If it is $\{2,j\}$ in index notation, the
+three-dimensional rotation is the signed rotation retaining
+axis $1$, by Theorem~\ref{thm:middle} on that block.
+The entire reference is then a signed rotation. Apply
+Lemma~\ref{lem:signs} and Corollary~\ref{cor:transport}:
+the smaller lost index is $2$, so full rank persists at all
+nearby failures regardless of their pairs. The joint rank
+statement gives local nullity.
+
+It remains to consider a reference losing $\{1,k\}$ with
+$2\le k\le j$. All strictly intermediate pairs are $\{1,h\}$
+with $2<h<k$, so \eqref{eq:successive-tube} gives precisely the
+sufficient comparison following \eqref{eq:successive-test}.
+We exclude accumulation by showing that the limiting conclusion
+of Proposition~\ref{prop:successive-closed} is impossible already
+on the three-axis block.
+
+Restrict $g$ to that block and use a fixed local graph chart at
+its final split. There is only one active direction, so the
+intrinsic active error $P$ is scalar and invariant (its ambient
+representative $UPU^\top$ need not be invariant). Exponential
+agreement therefore forces exact equality on the block: in this
+chart the fast difference vanishes and the slow difference satisfies
+$|\dot s|\le C|s|/L$ on the tail, which precludes a nonzero
+exponentially decaying solution. Backwards uniqueness gives
+$gR_3=R_3$ for the three-axis rotation. There is also a nonzero
+rotation tangent negated by $g$ within the block. For pure
+conjugation the two missing signs differ, so take $R_3 A$
+with $A$ skew between these axes. For transposed conjugation
+$J_3R_3$ is symmetric orthogonal, with $J_3$ the restriction of
+$J$. Choose a nonzero skew $A$ in an eigenspace of $J_3R_3$
+of dimension at least two. Then
+$J_3(R_3 A)^\top J_3=-R_3 A$.
+The corresponding variation stays odd by equivariance, its
+scalar active variation is zero, and it too satisfies the slow
+norm bound above. Exponential decay would force it to be zero,
+contrary to finite-time invertibility. The use of normalized
+coordinates is legitimate for the first variation since the
+coordinate change costs only polynomial factors on the tail.
+
+Thus a product neighborhood excludes cone points for all generic
+nearby spectra. In each such slice the rotation ball contains
+successful points by Theorem~\ref{thm:ray} applied to the triple;
+exclude also its spectral null set, lifted by Fubini. The last
+part of the local criterion proves nullity. Compactness gives
+the stated neighborhood of the family.
+\end{proof}
+
+The proof allows a learned complementary rotation at every
+reference except the one losing $\{2,j\}$. There it suffices to
+check full rank of the restricted graph at that reference.
+In particular one can include compact families of learned
+complementary rotations satisfying this additional check.
+The rank on the triple alone does not count the unstable
+equations involving intervening axes.
+
+\subsection{Adding an independent active direction}
+\label{sec:successive-insert}
+
+The test on intervening values can be shortened further if the
+three-dimensional rotation is fixed. The following observation
+works for a base rotation in any dimension. We refer to the
+rank of the defining equations of the split on the rotation
+slice, as in Corollary~\ref{cor:transport}.
+
+\begin{proposition}[One extra equation per inserted axis]
+\label{prop:successive-insert}
+Fix a simple spectrum and a rotation losing precisely two values
+$a<c$, and let $r_0$ be the rank of the split at this rotation.
+Append a scalar block starting at $1$ with target $r\in(a,c)$.
+Outside a locally discrete set of $r$ the new rank is $r_0+1$.
+For several distinct insertions between $a$ and $c$ the increases
+add, with the same exceptional set for each axis.
+\end{proposition}
+
+\begin{proof}
+Write $e$ for the new axis, $e_c$ for the lost axis of value $c$,
+and use $\widetilde R=\diag(R,1)$. The predictor is the direct
+sum of the original predictor and the scalar solution
+$\dot x=x^2(r-x)$ starting at one. Thus the original split
+persists. Its old responses are unchanged. Reflection in axis
+$e$ separates them from variations mixing that axis into the
+original block.
+
+\paragraph{A variation supplied by a tie.}
+Rotate the lost axis of value $c$ towards the new axis by taking
+\[
+ A=e e_c^\top-e_c e^\top,\qquad
+ \widetilde R(h)=\exp(hA)\widetilde R\exp(-hA).
+\]
+At $r=c$ conjugation commutes
+with the target. Its predictor derivative is therefore exactly
+$[A,\widetilde X_t]$, which tends to a nonzero matrix since
+the limiting diagonal entries on these axes are $c$ and zero.
+We use this identity only on the explicit block trajectory;
+no regularity of the limiting split through a tie is assumed.
+
+In the normalized chart at late time, the reflection-odd
+variation consists of the common and difference tilts of the
+new axis towards $a,c$ and the active error entries joining
+the new axis to the old active ones. There is no small-block
+shape or angle variation. The common tilt towards $c$ has
+limiting signed rate $\lambda(r)=r(c-r)/2$ in $u$. The other
+three tilt rates are
+\[
+           r(a-r)/2,\qquad -r(a+r)/2,\qquad -r(c+r)/2.
+\]
+The remaining rows have strict fast damping. These assertions
+follow by restricting \eqref{eq:selection-linear} to the
+reflection-odd sector. They hold uniformly for $r$ near $c$,
+including the tie itself: the original trajectory is fixed,
+$x\to r$ exponentially uniformly, and only the active versus
+small \emph{predictor} gap is used in this calculation.
+
+Write $p$ for the absolute value of the distinguished tilt and
+$q$ for the norm of the others, including the fast entries.
+At the tie, the explicit commutator gives $p\to1$ and $q\to0$
+in graph coordinates: it rotates the limiting common space
+and the limiting active error is zero. At a fixed late time
+$p>2q$ therefore persists for $r<c$ close enough to $c$.
+On a common late tail the cone $p\ge q$ is invariant. Indeed
+the three other rates are bounded above by a negative constant,
+the fast block has damping of order $L$, and all off-diagonal
+couplings in \eqref{eq:selection-linear} tend uniformly to zero.
+Thus at equality $q'\le-\delta q$ and
+$p'\ge\lambda(r)p-o(1)p$ for a fixed $\delta>0$. For fixed
+$r<c$ in this interval $p$ eventually grows at rate at least
+$\lambda(r)/2$. The mixed predictor response consequently grows
+as well, since the singular clusters have a fixed gap. This
+detects the one new unstable equation.
+
+\paragraph{Continuing below the tie.}
+On the connected interval $a<r<c$ the condition that this
+particular variation is tangent to the split is locally the
+vanishing of an analytic vector in $r$. Indeed use the graph
+construction of Corollary~\ref{cor:density} with diagonal target
+entries. A coincidence of $r$ with an old \emph{active} value
+causes no change of the splitting: all mixed rates keep their
+signs, and the active logarithmic means stay positive and
+analytic. The same contraction proof therefore applies across
+such a coincidence. The zero condition agrees on overlapping
+charts, since tangency is equivalent to decay of the homogeneous
+response by Theorem~\ref{thm:response} (or its proof restricted
+to this sector). The identity principle and the nonvanishing
+interval just proved make the exceptional set locally discrete.
+One may include the finitely many old active values in this set.
+
+The only new unstable coordinate is the common tilt towards $c$.
+The new variation detects it in a different reflection sector
+from the old variations, so the rank increases by exactly one.
+For several inserted axes each test trajectory and variation
+is supported on the original block and its own axis. Rotations
+between inserted axes lie entirely in the learned block and
+are tangent. This proves additivity.
+\end{proof}
+
+The proof uses the tie in a specific way. The variation at
+equality is neutral, but is exactly the mode that becomes
+unstable on decreasing the new value. The proposition makes
+no assertion about the rank of the old equations themselves.
+
+\begin{corollary}[A test on just the first inserted value]
+\label{cor:successive-insert}
+Fix $a<b<c$ and a rotation on those three axes losing $a,c$.
+Insert any finite number of axes starting at one with distinct
+target values between $b$ and $c$, outside the exceptional set
+of Proposition~\ref{prop:successive-insert}. Further axes
+starting at one above $c$ are allowed. The resulting target
+has a full neighborhood of almost-sure convergence if either
+\begin{enumerate}
+\item the original three-dimensional split has rank at least one, or
+\item there is no intervening value, or the \emph{smallest}
+intervening value is less than $a+2b$.
+\end{enumerate}
+The second alternative requires no rank check on the triple.
+In the first there is no gap condition at all. The neighborhoods
+allow perturbations of every axis, including rotations between
+the inserted axes and the original three.
+\end{corollary}
+
+\begin{proof}
+Use indices for the enlarged spectrum and let $j$ be the new
+index of $c$. The reference loses $\{1,j\}$ with $j-1$
+equations. By Proposition~\ref{prop:successive-insert} its rank
+defect is $p=2-r_0\le2$: there are $j-3$ insertions below $c$,
+whereas an axis above $c$ contributes no unstable direction.
+By Corollary~\ref{cor:transport} every nearby failure loses
+$\{1,h\}$ with $h\le j$ and has rank at least $h-1-p$.
+Here the smaller lost index is one, so transport requires
+no rate condition. The rank bound applies uniformly for nearby
+spectra by the sequential statement of Theorem~\ref{thm:transport}.
+
+Consequently, in a small rotation ball at any such spectrum,
+the failures with $h\ge p+3$ form a relatively closed set
+contained in a countable union of smooth submanifolds of
+codimension at least two. Closedness follows from
+Theorem~\ref{thm:ordered}; for the covering take two independent
+equations in each local chart. Removing this set leaves a
+path-connected open set. Indeed in ball coordinates one can
+join two remaining points by two line segments: for either
+endpoint the possible intermediate points producing an
+intersection lie in a countable union of cones of dimension
+at most that of the ball minus one. This follows by adjoining
+one radial parameter to each submanifold chart, omitting the
+endpoint itself.
+
+In this open set any boundary point of the kind used in the
+local criterion loses $\{1,h\}$ with $h\le p+2$. If $p\le1$
+there is no strictly intermediate pair to test. If $p=2$
+the only possible intermediate pair is $\{1,3\}$, and it
+arises only for $j\ge4$. The stated bound on the smallest
+insertion makes \eqref{eq:successive-test} strict at that pair.
+As in Theorem~\ref{thm:successive-tube}, the scalar active
+block of the triple excludes accumulation of the corresponding
+cone points by Proposition~\ref{prop:successive-closed}.
+For almost every nearby spectrum successful rotations occur
+in the ball by Theorem~\ref{thm:ray}. The interior-ball argument
+now runs along a path in the remaining open set, so its
+contact stays away from the removed closed set. This excludes
+positive measure there. Adding back the null set and applying
+Fubini proves the result.
+\end{proof}
+
+For example, with $(a,b,c)=(1,2,100)$ one can insert a value
+in $(2,5)$ and arbitrarily many values in $(5,100)$, for almost
+every such choice at a fixed rotation losing $1,100$. Theorem~\ref{thm:successive-tube}
+alone would have required \emph{all}
+insertions to be below $5$. The discrete exceptions here can
+depend on the rotation, so this improvement is pointwise in
+the original triple.
+
+\paragraph{Remaining possibilities.}
+The extension distinguishes two difficulties. At a transition
+between neighboring pairs there is no spectral restriction to
+remove: an open cone still requires an exponentially accurate
+symmetry on the original trajectory and its rotation derivatives.
+We cannot yet exclude that symmetry at a general coupled start.
+For a longer sequence a negative rate in
+\eqref{eq:successive-table} at an intermediate departure is a
+second possible obstruction. The proof identifies the actual
+products that could grow there, rather than requiring contraction
+of every common tilt. Finally a boundary losing four or more
+directions need not have a two-dimensional missing plane at all.
+None of these remaining possibilities constitutes an example of
+a positive-measure basin.

@@ -1,0 +1,206 @@
+\subsection{The pointwise polynomial test fails}\label{sec:transport-counter}
+
+The reduction to a fixed-size polynomial in
+Proposition~\ref{prop:transport-compression} suggests trying to
+prove positivity without any spectral cutoff. We can now rule
+out this route. The sign of the derivative on the zero set
+of the energy is a separate, weaker test. We use $Q,\mathcal E$ from
+\eqref{eq:transport-energy}--\eqref{eq:transport-polynomial},
+so $\mathcal E=Q'-2\alpha Q$.
+
+\begin{proposition}[A negative derivative on a transverse orbit]
+\label{prop:transport-counter}
+The polynomial in \eqref{eq:transport-test} takes strictly
+negative values. More precisely, there is a simple positive
+spectrum in dimension six and a complete common passage
+$\{4,6\}\to\{1,3\}$ with an adjoint satisfying at one instant
+\[
+             Q<0,\qquad \tr(bAV)=0,\qquad \mathcal E<0 .
+\]
+This holds even with all six axes participating. The passage
+can be chosen transverse: no nonzero adjoint is polynomially
+bounded on the whole line for small $|\alpha|$.
+\end{proposition}
+
+\begin{proof}
+\emph{Four axes.} First use two active and two missing axes.
+With $l=1000$ take
+\[
+ A=\diag(l,9/(2l)),\quad C=\diag(1,l),\quad
+ b=\diag(1/8,2),\qquad Y=\begin{pmatrix}0&1\\-l&0\end{pmatrix}.
+\]
+The two independent two-by-two blocks of $\mathcal D$ are
+positive definite. For clarity, solving the lower equation of
+\eqref{eq:transport-aux} and substituting in the upper one gives
+\[
+ X=\begin{pmatrix}
+ 0&-463/296704\\ 889375/445056&0
+ \end{pmatrix},\qquad V=AY+\tfrac34 YC+b^\top X .
+\]
+Thus $\tr(bAV)=0$ and direct rational substitution gives
+\begin{align*}
+ Q_0&=-38036754725725813655/50707159842816,\\
+ \mathcal E_0&=-882774351372886251741/22008315904000000 .
+\end{align*}
+In particular $-751000<Q_0<-750000$ and $\mathcal E_0<-40000$.
+The function \texttt{check\_counterexample} in
+\texttt{transport\_certificate.py} verifies the auxiliary
+equation, the trace and both fractions in exact arithmetic.
+This already answers the polynomial question: add four zero
+active rows and columns, padding $Y,b$ by zeros, to obtain
+rank four in size eight. Normalize the trace by scaling
+$\mathcal D$ and then normalize $(Y,X)$ together. The polynomial
+is homogeneous of degrees four and two, respectively.
+
+\emph{Two additional axes.} Append uncoupled active entries
+$1/2$ and $a=l+1/32000$ to $A$, with zero columns in $b$
+and zero rows in $V,Y$. This leaves both values unchanged.
+The low and high eigenvalues of the first two-by-two block
+have indices $3,4$; those of the second have indices $1,6$.
+Indeed the first block has its lower eigenvalue in $(1/2,1)$
+and its upper one in $(l,a)$; the second has its lower one in
+$(0,1/2)$ and its upper one above $a$, by evaluating the two
+characteristic polynomials. Orthogonally diagonalize the full
+matrix to get the target spectrum and the initial frame.
+
+The two missing lines move independently in their respective
+blocks. Each has nonzero projection on both eigenvectors of its
+block and moves from the higher value to the lower one, by the
+single-line equation in Lemma~\ref{lem:transport-common}. This
+gives precisely the claimed endpoints, which satisfy the
+necessary index test \eqref{eq:transport-overlap}. Nevertheless
+there is no bounded adjoint, since only four axes participate.
+
+To make all six participate, perturb the second line to have
+small nonzero projections on the two added axes. Its support
+now has indices $1,2,5,6$, disjoint from the first line, so
+the endpoints are unchanged. The new adjoint at the test time
+can be projected orthogonally onto $\tr(bAV)=0$ in nearby
+frames: this functional is nonzero at the original frame.
+Both strict signs persist. The hyperbolic stable and unstable
+manifolds intersect transversely at the unperturbed plane
+by the unshifted adjoint criterion above. The perturbed planes
+are on these same local branches: take fixed large times of
+both signs at which the two lines are near their respective
+extreme axes. In each support the extreme is attracting in
+the corresponding time direction, so the two tails stay near
+the endpoints. Transversality therefore persists by openness.
+For shifts smaller than the absolute endpoint rates,
+multiplication by $\exp(-\alpha v)$ takes a polynomially
+bounded shifted adjoint to an unshifted solution decaying at
+both ends, by exponential splitting on the tails. This proves
+the last assertion.
+\end{proof}
+
+\paragraph{Changing the weights.}
+The failure of monotonicity is not specific to the three
+coefficients in \eqref{eq:transport-aux}. Replace $3/4,2,3/2$
+there by $t,h,j$ with $t>0$, $h\ge |j|$, and put
+$Q=\ip{V}{V-(1+t)YC}$. The stationary quadratic form remains
+positive definite for $\mathcal D\succ0$. For every such fixed
+choice there are simple spectra at which $Q'-2\alpha Q<0$
+on $\tr(bAV)=0$.
+
+Indeed suppose first $j<h$. With fixed positive $e,f$ and
+$r>f^2$, put
+\[
+ A=\diag(l,r/l),\quad C=\diag(1,l),\quad b=\diag(e,f),
+ \qquad Y=\begin{pmatrix}0&1\\-l&0\end{pmatrix}.
+\]
+The two block determinants are $l-e^2$ and $r-f^2$.
+Writing $k=1+t$, the limit as $l\to\infty$ is
+\begin{equation}\label{eq:transport-weights}
+ \frac{Q'-2\alpha Q}{l^2}\longrightarrow
+ e^2\big[k(1+1/h)+t+k(r-f^2)\big]-k(1-j/h)ef .
+\end{equation}
+To check the expansion, $X$ is off-diagonal, with
+$(1+hl)X_{12}+jX_{21}=-e$ and
+$(l+h)X_{21}+jl X_{12}=lf$. Hence $X_{21}\to f$ and
+$lX_{12}\to-(e+jf)/h$. In \eqref{eq:transport-polynomial}
+replace $7/8,4,3$ by $k/2,2h,2j$, respectively. Dividing by
+$l^2$, the first term tends to $te^2-kef$ and the five
+terms in parentheses tend in order to
+\[
+  2e^2,\quad 2e(e+jf)/h,\quad 0,\quad
+  2re^2,\quad -2e^2f^2 .
+\]
+Taking $e=1$, $r=f^2+1$ and then $f$ large proves the claim.
+For $j=h$ take $A=2I_2$, $C=I_2$, $b=\sqrt2 I_2$ and
+$Y$ a unit planar rotation through $\pi/2$. Here
+$X=-\sqrt2Y$, $V=tY$, and the derivative without shift is
+$-4t$. Although $\mathcal D$ is then singular, the displayed
+auxiliary solution depends continuously on small diagonal
+perturbations: the lower equation for given $Y$ is invertible
+and we define $V$ by the upper one. Increasing the two entries
+of $A$ slightly and unequally gives a simple positive spectrum.
+Throughout, $V$ is off-diagonal, which ensures the trace condition.
+
+\subsection{A smaller sign test: crossing the null cone}
+\label{sec:transport-cone}
+
+The preceding examples only obstruct a proof by monotonicity.
+At both ends of a putative localized adjoint we know the sign
+of $Q$ relative to its norm. Thus a test of the derivative
+is needed only at a change of sign.
+
+\begin{proposition}[A constrained obstruction in size eight]
+\label{prop:transport-cone}
+For the original weights in \eqref{eq:transport-aux}, a nonzero
+polynomially bounded common adjoint at sufficiently small shift
+requires, at some finite time,
+\begin{equation}\label{eq:transport-cone}
+ Q=0,\qquad \psi=\tr(bAV)=0,\qquad \mathcal E\le0,\qquad
+ \|AV-VC\|_F^2+\|Vb\|_F^2+\|bV\|_F^2>0 .
+\end{equation}
+The same conditions must then be feasible with $C$ diagonal
+positive, $\mathcal D\succ0$, and at most six active directions.
+In particular, strict positivity on this constrained set
+would suffice for unrestricted transport.
+\end{proposition}
+\begin{proof}
+On both tails $\mathcal E\ge c\|V\|_F^2$ by the coordinate
+splitting calculation in Proposition~\ref{prop:transport-compression}.
+Take the shift small enough that $Q'\ge(c/2)\|V\|_F^2$ there.
+Since $Q$ tends to zero at both ends, it is strictly positive
+on the negative tail and strictly negative on the positive tail.
+At its first zero $Q'=\mathcal E\le0$. The trace vanishes by
+pairing with the time-translation tangent, as in
+Corollary~\ref{cor:transport-duration}. The last sum in
+\eqref{eq:transport-cone} is the squared commutator norm for
+$UVN^\top$. This nonzero square-zero matrix cannot commute
+with a simple diagonal matrix.
+
+Compress the active space to the span of the columns of
+$b^\top,Y,V$ and write $\Pi$ for the orthogonal projection.
+The auxiliary equations, $Q$ and $\psi$ are unchanged.
+In the moment formula \eqref{eq:transport-moment-objective}
+only $\tr G_{33}=\|AV\|_F^2$ changes: $AV$ becomes $\Pi AV$,
+and every other pairing with it is preserved. Thus both
+$\mathcal E$ and the squared commutator decrease by
+$\|(I-\Pi)AV\|_F^2$. If the compressed commutator vanished,
+the new energy derivative would be strictly negative. But
+$AV=VC$, $bV=Vb=0$ in the compressed variables give
+$X=0$, $Y=4VC^{-1}/7$ and $P=0$. In
+\eqref{eq:transport-polynomial} the remaining terms vanish
+since $bY=0$ and $YC_1=0$ (use $Vb=0$ and $AV=VC$).
+This contradiction proves the assertion. Orthogonal changes
+of basis diagonalize $C$.
+\end{proof}
+
+The two equalities add only affine constraints to the inner
+moment problem:
+\[
+    \tr(G_{22}-\tfrac74 G_{12}C)=0,\qquad \tr G_{03}=0 .
+\]
+For a sufficient test one can require $\mathcal F$ to dominate
+$c>0$ times the squared commutator on the feasible set. Its
+squared norm is
+\[
+ \tr\big(G_{33}-2C G_{23}+C^2G_{22}+H G_{22}\big)+\|R\|_F^2 .
+\]
+This is affine in the Gram variables except for the last
+term, whose skew part is the free scalar in that problem.
+Taking $0<c\le1$ preserves convexity of the objective after
+subtraction. This is a sufficient test only; no strict-feasibility
+argument for the extra equalities is needed. Whether the sign
+on the null cone holds for every spectrum remains open.

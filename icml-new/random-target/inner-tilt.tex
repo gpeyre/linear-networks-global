@@ -1,0 +1,648 @@
+\section{A lower bound on the tilt near total reversal}
+\label{sec:inner-tilt}
+
+Near total reversal there are two competing effects. A tilt of the
+largest axis grows faster than a rotation among the three smaller
+axes. If it dominates at the first departure from collapse,
+Theorem~\ref{thm:cluster} rules out an open set of failures.
+We now treat the opposite order: the weak block can recover two
+directions while the largest axis is still almost reversed.
+The time \emph{between} those two recoveries matters.
+
+Fix $D_*=\diag(b,b,b,r)$ as in Theorem~\ref{thm:large-spike}.
+Use logarithm coordinates at $-I$:
+\[
+ R=-\exp\begin{pmatrix}Z&h\\-h^\top&0\end{pmatrix},
+ \qquad Z^\top=-Z\in\R^{3\times3},\quad h\in\R^3,\qquad
+ s=\|Z\|_F,\quad f=|h|.
+\]
+For a nearby ordered spectrum $D$ write
+\[
+ \delta=\frac{\beta_3-\beta_1}{\beta_1},\qquad
+ \alpha=\frac{\sinh(\log(r/b))}{\log(r/b)},\qquad
+ \mathcal L(x)=\frac{x}{\log(\e+x)}\quad (x\ge0).
+\]
+Here $\alpha>1$ is the growth exponent at the reference spectrum
+for the three entries involving the last axis.
+
+\begin{theorem}[Two-sided restriction near total reversal]
+\label{thm:inner-tilt}
+For every $\varepsilon>0$ there exist $C>0$, $0<s_0<1$ and a
+neighborhood of $D_*$ with the following property. At almost
+every ordered spectrum in this neighborhood, up to a Haar-null
+set, every failed rotation lies in the above chart and satisfies
+\begin{equation}\label{eq:inner-tilt}
+ 0<s<s_0,\qquad
+ s^{\alpha+1/2+\varepsilon}\exp\!\big[-C\mathcal L(\delta/s)\big]
+       \ \le\ f\ \le\ C s^{\alpha-\varepsilon}.
+\end{equation}
+At each of these generic spectra the inequalities also hold at
+every interior failure with $0<s<s_0$ in the chart. They hold
+at joint interior failures there even at exceptional spectra.
+\end{theorem}
+
+For example, consider interior failures approaching $(D_*,-I)$
+at generic spectra. If $\delta/s=o(\log(1/s)\log\log(1/s))$,
+every limit of $\log f/\log s$ belongs to $[\alpha,\alpha+1/2]$.
+Indeed $\mathcal L(\delta/s)=o(\log(1/s))$ and one can use a
+common full-measure set for a sequence $\varepsilon\downarrow0$.
+This leaves a gap of half a power, independently of $r/b$.
+The lower bound is weaker when $s$ is extremely small at a fixed
+spectral spread. In particular it does not exclude every open
+basin at a fixed generic spectrum.
+
+\begin{corollary}[Contact orders of analytic arcs]\label{cor:inner-arc}
+Consider a real analytic arc $(D(x),R(x))$ through $(D_*,-I)$
+with $Z'(0)\ne0$. If it meets the joint interior of the failure
+set along a sequence $x\downarrow0$, then $h$ has finite
+vanishing order $n$ and
+\[
+                    \alpha\le n\le\alpha+\tfrac12 .
+\]
+In particular no such arc exists if the fractional part of
+$\alpha$ belongs to $(0,1/2)$.
+\end{corollary}
+\begin{proof}
+Here $s\asymp x$ and $\delta=O(x)$. The lower bound excludes
+$h\equiv0$, and $|h|\asymp x^n$ gives both inequalities as
+$\varepsilon\downarrow0$. This only tests arcs with nonzero
+weak velocity; it does not assert an analytic selection
+principle at total reversal.
+\end{proof}
+
+\paragraph{Strategy.}
+Freeze the initial weak rotation $Z$ and use $h=0$ as a reference.
+We follow both the trajectory and its differential up to the
+return of the two weak directions. The three mixing variations
+from Proposition~\ref{prop:group-differential} still span all
+polar tilts there. Were there a boundary between two types of
+failure, the fast symmetry of that boundary would already
+suppress one of these variations at the return time. The key
+point is to compare derivatives in coordinates that stay regular
+even as the two missing radii tend to zero.
+
+\subsection{The return times on the reference path}
+
+Divide $X,D$ by $\beta_1$ and multiply time by $\beta_1^2$.
+Below we use $X,D,t$ for the resulting variables; thus
+$X_0=kR$ with $k$ in a compact positive interval,
+$D=\diag(D_w,\rho)$, $I\preceq D_w\preceq(1+\delta)I$ and
+$\rho\to r/b$. All constants can depend on $D_*$.
+On the reference path $h=0$, the fourth axis evolves separately
+and the weak three-dimensional block $X_w$ has negative determinant.
+Let $a\ge b_2\ge c_3$ be its radii. Fix a small threshold $a_0>0$
+and a sufficiently late fixed starting time at which all radii
+are below $a_0/2$ for data close to $(D_*,-I)$.
+
+\begin{lemma}[Weak return and lag]\label{lem:inner-lag}
+For $s>0$ small, let $T$ be the first time after the fixed start
+at which $\|\skw(tX_w)\|_F$ reaches a fixed sufficiently small
+number $\sqrt2\,\omega>0$. Let $t_1,t_2$ be the subsequent first
+times at which $a,b_2$ reach $a_0$, respectively. Then
+\begin{equation}\label{eq:inner-lag}
+ T\to\infty,\qquad T\le C/s,\qquad
+ t_1\asymp t_2\asymp T,\qquad 0\le q:=t_2-t_1\le C\delta T .
+\end{equation}
+At $t_2$ the two remaining radii are comparable to $1/T$.
+As $(D,R)\to(D_*,-I)$ along the reference paths, the returning
+left and right frames agree up to $o(1)$ and the two missing
+directions are reversed up to $o(1)$.
+\end{lemma}
+
+\begin{proof}
+In log time the equation for $Y=tX_w$ is
+$\partial_{\log t}Y=Y+\K_Y(D_w)-\K_Y(Y)/t$.
+At $-D_w^{-1}$ the limiting skew rates are
+$\alpha_{ij}=\sinh(\log(\beta_j/\beta_i))/\log(\beta_j/\beta_i)
+\ge1$ (value one at equality) and the symmetric rates are
+at most $-1$, as in Section~\ref{sec:delayed}. At the fixed start
+the skew norm is comparable to $s$: at the scalar negative start
+the finite-time skew linearization is a nonzero scalar multiple
+of the identity. The symmetric displacement from the diagonal
+reference with $Z=0$ is $O(s^2)$ by transposition.
+The cone estimate \eqref{eq:cluster-integrable}, applied to this
+three-dimensional block, uses only these two rate bounds.
+Explicitly, the symmetric difference stays at most twice the
+skew norm by inward pointing on the cone boundary, and the skew
+norm grows at log-time rate at least $1/2$ until exit. Thus the
+integral of the displacement from the diagonal reference in log
+time is bounded. The diagonal reference differs from $-D_w^{-1}$
+by $O(\log(\e+t)/t)$ by its scalar equations. Since transposition
+makes the skew row vanish on symmetric matrices, its logarithmic
+growth rate is at least
+$1-C(\|Y+D_w^{-1}\|+1/t)$. Integration gives $T\le C/s$,
+and finite-time continuity gives $T\to\infty$.
+
+We need a comparison of order $\delta$ even if $\delta\log T$
+is large. Compare with a weak target $I$ at the same $k,T$,
+prescribing the \emph{same terminal skew matrix} at $T$.
+At the fixed start the symmetric part is a smooth function of
+the skew part and the weak target by the preceding invertibility.
+Its derivative in the skew variable is small by transposition.
+In the small box about $-I$ integrate the symmetric row forward
+and the skew row backward using the scalar rates $-1,+1$.
+Both kernels have mass at most one. The remainder has arbitrarily
+small Lipschitz constant by taking late entry and a small box;
+the target forcing is $O(\delta)$. These integrals are a
+contraction in the sup norm with the given terminal skew value,
+and the two solutions differ by $O(\delta)$ throughout.
+In particular the comparison uses an actual initial rotation
+and introduces no error independent of $\delta$.
+
+In the scale $v=t/T$ the scalar-target solution $TX_w(Tv)$
+converges on compact subintervals of $0<v<\pi/\omega$ to
+\[
+       \diag(-\omega\cot(\omega v) I_2+\omega J_2,-1/v)
+\]
+in bases adapted to the terminal skew matrix. This is the
+bounded backward solution for $Y$ as in
+Lemma~\ref{lem:shoot-controls}, with one scalar instead of the
+last plane. At finite $T$ the comparison also splits into
+that plane and a line, by uniqueness and reflection in the
+line. Continue the $O(\delta)$ estimate to $t_0=v_0 T$,
+where $v_0$ is fixed on the increasing branch with
+$\omega/\sin(\omega v_0)=M$, for a large fixed $M$.
+Thus $a,b_2\sim M/T$ as $D\to D_*$ and $s\to0$, their
+reciprocals differ by $O_M(\delta T)$, and both leading planes
+are within $O_M(\delta)$ of the comparison plane.
+
+By monotonicity of the weak partial alignment $m_2$, the two
+leading pairings remain $1+O(M^{-2}+\delta)+o(1)$: their sum
+already has this accuracy at $t_0$, and each is at most
+$1+\delta$. Their left and right vectors therefore agree up to
+$O(1/M+\sqrt\delta)+o(1)$. The third pair has the opposite
+orientation by the determinant. Hence its radius decreases
+and the split persists. Until each leading radius reaches
+$a_0$ its reciprocal decreases at speed bounded above and
+below by positive constants. This proves comparability of
+the times and the bounds on the last radii. The angular
+conclusion follows by taking $M$ arbitrarily large.
+
+To estimate the lag, let $p$ be the sum of the distances of
+the leading left and right plane projectors to the comparison
+projector. Up to $t_1$ the cross equations against the third
+radius give
+\[
+             |p'|\le C\frac{a}{\log(Ta)}(\delta+p).
+\]
+Indeed the cross target entries are $O(\delta+p)$, and for
+$x=a,b_2$ the mixed coefficients are bounded by
+$Cx/\log(Tx)\le Ca/\log(Ta)$ since $c_3\asymp T^{-1}$.
+Using $\dot a\ge c a^2$ gives $p\le C_M\delta(\log(Ta))^C$.
+The two leading pairings differ by at most $C(\delta+p)$:
+on the common comparison plane the relative orthogonal map
+is a rotation, whose diagonal entries agree. More explicitly,
+the overlap of the two ordered frames is within $O(p)$ of
+an element of $\SO(2)$ by their projector bounds and positive
+orientation. The estimate is trivial when $p$ is bounded below.
+Writing $y=1/b_2-1/a$, we obtain
+\[
+ y(t_1)\le y(t_0)+C\int_{t_0}^{t_1}(\delta+p)\,\dd t
+ \le C_M\delta T\left(1+\int_{M/2}^\infty
+                              \frac{(\log x)^C}{x^2}\,\dd x\right).
+\]
+Here the radial contribution $b_2-a$ is nonpositive.
+Since the second reciprocal reaches $1/a_0$ at speed bounded
+below, $q\le C\delta T$.
+\end{proof}
+
+\subsection{Transporting a mixing derivative}
+
+All observation times below are frozen at $h=0$. Set
+$t_b=t_2+C_0\log\log T$, $t_e=t_b+C_3\log T$ with $C_0$
+sufficiently large and $C_3>0$ fixed. At both times
+use the coordinates of Proposition~\ref{prop:successive-closed}:
+the two midpoint planes, their relative tilt, the missing block
+multiplied by the observation time, and the active block. Equivalently use
+local orthonormal frames for both singular subspaces and their
+blocks with the same scaling. These two descriptions have
+uniformly bounded changes of variables through order two
+on the compact ranges in question. Write $\mathcal X_j$ for
+the ambient state $(S,F)$ there, $j=b,e$. Reflecting the last
+axis acts by conjugation by $\diag(I_3,-1)$ on each component
+and replaces $h$ by $-h$. Denote its odd projection by
+$\mathsf P_-$. The dominant radial changes are even and begin
+at second order. We need first-order stability only in the odd
+variables, which is the reason for the half-power in
+\eqref{eq:inner-tilt}. In this subsection
+$Q_t=\pol X_t$ and $e=e_4$.
+
+\begin{lemma}[Stability through the weak returns]\label{lem:inner-diff}
+For every sufficiently small $\nu>0$, as $D\to D_*$ and $s\to0$,
+the following estimates hold. At $h=0$, for each $v\in\R^3$,
+\begin{equation}\label{eq:inner-base}
+  c T^{\alpha-\nu}|v|
+     \le |(\partial_v Q_{t_e})e|,\qquad
+  |\partial_v\mathcal X_e|\le C|(\partial_v Q_{t_e})e|,
+\end{equation}
+where $\partial_v$ varies $h$ only. For a sufficiently large
+constant $C_1$, whenever
+\begin{equation}\label{eq:inner-size}
+       |h|\le T^{-\alpha-1/2-12\nu}\exp[-C_1\mathcal L(q)],
+\end{equation}
+we have for $j=b,e$
+\begin{equation}\label{eq:inner-cont}
+ |\mathcal X_j(h)-\mathcal X_j(0)|=o(1/\log T),\quad
+ \|\mathsf P_-\dd_h\mathcal X_j(h)-\dd_h\mathcal X_j(0)\|
+                                        =o(T^{\alpha-\nu}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textit{Before the return.}
+On the initial log-time interval use the full variable $tX$.
+At the negative diagonal equilibrium the largest linear growth
+rate is $\max_{i<j}\alpha_{ij}=\alpha+o(1)$. On the three
+mixed skew lines it is $\alpha+o(1)$ in every direction.
+The symmetric rates are negative. Along the reference, reflection
+in the fourth axis preserves the mixed sector and the remaining
+coefficient errors have bounded logarithmic integral by the exit
+estimate in Lemma~\ref{lem:inner-lag}. At the fixed start the
+mixed skew differential in $h$ is uniformly invertible: at
+$D_*,-I$ the three nonzero scalar multipliers follow from
+transposition and the diagonal sign symmetries. The symmetric
+mixed differential vanishes there. Thus the same skew cone as
+in that lemma applies to the mixed variations. Integrating the
+lower growth bound gives a skew variation of norm at least
+$cT^{\alpha-\nu}|v|$ throughout $[T/2,T]$.
+Here and below the fixed start can be taken later and the exit
+size smaller, independently of $T$.
+
+In the notation of Proposition~\ref{prop:group-differential}
+with a single last axis, this implies $|w_*|\ge cT^{\alpha-\nu}|v|$
+on that interval. Indeed $tX$ is bounded and the mixed derivative
+is made up solely of the two frame tilts, since the base matrix
+is block diagonal and the perturbation is odd under reflection
+of the last axis. The change from logarithm coordinates to the
+left mixing rotations of that proposition is uniformly invertible.
+Its integrated proof gives, in the present time units,
+\[
+ |w_*(t_e)|^2\le C|(\partial_v Q_{t_e})e|^2,\qquad
+ |(\partial_v Q_{t_e})e|^2\ge
+             c\int_{T/2}^{T}|w_*(t)|^2\,\frac{\dd t}{t}.
+\]
+For the second bound use the integrated energy before replacing
+it by the scalar pairing, and $\sigma_4\gtrsim 1/T$ there.
+The first bound uses the norm estimate by the same energy.
+At $t_e$ the two active radii are bounded below and the other
+two are $O(1/t_e)$. A variation of the fourth singular vectors
+by $w_*$ changes the active projectors by $O(|w_*|)$ and the
+small block by $O(|w_*|/t_e)$ in adapted frames. There is no
+internal variation in the three-dimensional block by reflection.
+This proves \eqref{eq:inner-base}.
+
+For the upper bounds put $z=T^{\alpha+\nu}h$. The state $TX(t_0)$
+has uniformly bounded first two derivatives in $z$ on a fixed
+small ball. Indeed up to $T$ the log-time vector field on the
+box has bounded second derivative and linear growth bound
+$\alpha+\nu/2$ in Euclidean norm, by choosing the box small.
+The first and second variational equations give bounds
+$C t^{\alpha+\nu/2}$ and $C t^{2\alpha+\nu}$ in the original
+variables. Continuation from the reference keeps the indicated
+ball in a slightly larger box. From $T$ to $t_0$ use compact
+continuation in $t/T$.
+
+\paragraph{From $t_0$ to $t_1$.}
+Transport horizontal left and right frames for the two groups of
+size two. Use the polar factor $O$ and symmetric log radius $H$
+of the active block $O\exp H$, and the other block multiplied
+by $T$. Choose the initial frames equivariantly under reflection
+in the last axis, by projection of the reference bases and polar
+orthonormalization. We record two bounds on the base propagator:
+on any subinterval it costs at most $CT^{1+\nu}$, and on mixed
+variations odd under that reflection it costs at most $CT^\nu$.
+The vector field has second derivatives bounded by $Ca$ in a
+fixed small neighborhood in these coordinates.
+
+Here are details of the bounds. Write $E$ for the active target
+in the two moving frames. Horizontality gives the exact equations
+\[
+ O^\top\dot O=\int_0^1 \e^{(1-u)H}\skw(O^\top E)\e^{uH}\,\dd u,
+ \qquad
+ \dot H=\sym(\e^H O^\top E)-\e^{2H}.
+\]
+The second equation follows by evaluating the commutator in
+the log-radius formula of Section~\ref{sec:angular-map}.
+The rescaled small block has velocity $O(1/T)$ with two
+derivatives. The frame velocities have bound $Ca/\log(Ta)$
+also through two derivatives. In fact for signed dilation
+eigenvalues $x=\pm a,\pm b_2$ and $y$ in the small block the
+coefficient across the gap is
+\[
+              \frac{x+y}{2(\log|x|-\log|y|)} .
+\]
+In polar bases the positive and negative large radii use the
+same $H$. For a small radius $|y|=\e^\ell/T$, $\ell$ ranges
+in a compact interval. The scalar functions
+$(\pm\e^z\pm\e^\ell/T)/(z+\log T-\ell)$ and their first two
+derivatives in $z,\ell$ are bounded by $Ca/\log(Ta)$ on
+$\log b_2\le z\le\log a$ and slightly enlarged intervals.
+This uses $Tb_2\gtrsim M$. The same bounds hold
+for the matrix multipliers by divided differences in each
+variable, including at ties: insert spectral projectors on
+the left and right, replacing each differentiated scalar
+function by its first or second divided difference, bounded
+by its corresponding derivative. All frame factors are smooth
+on compact sets. This also proves the stated second derivative
+bounds, using $\|\dd^j\exp H\|\le C_j a$ for $j=1,2$.
+
+Along the reference $O^\top E$ is as close to identity as desired
+by large $M$ and small spread. In a scalar angle coordinate
+for $O$, its equation has derivative
+$-\Lmean(a,b_2)\tr(O^\top E)/2$ in that angle, and derivative
+$o_{M}(1)a$ in $H$, where the small constant can be prescribed
+by choosing $M$ and then taking late members of the sequence.
+The $H$ row has self growth at most $(1+o_{M}(1)+2a_0)a$,
+and couplings of size $Ca$ from the angle and frames.
+Thus for any fixed $\lambda>0$ the linear growth bound in
+a fixed weighted sum norm is
+\[
+              (1+\lambda)a+C_\lambda a/\log(Ta).
+\]
+Indeed weight the angle more than $H$, then the frames and
+small block more than both, and make the reverse coupling
+from $H$ to the angle sufficiently small. In the odd sector
+both active variations vanish by reflection, leaving just
+$Ca/\log(Ta)$. Since $\dot a\ge (1-o_{M}(1)-a_0)a^2$,
+we have $\int a\,\dd t\le(1+\lambda)\log T+O(1)$ and
+$\int a/\log(Ta)\,\dd t=O(\log\log T)$.
+Taking $\lambda,a_0$ sufficiently small proves both propagator
+bounds.
+
+Let $B_+,B_-$ be the even and odd parts of the displacement
+under reflection of the fourth axis, and $B_1$ the linear term
+in $z$ at zero, necessarily odd. Work with the frame matrices
+in ambient coordinates, using the same fixed reflection on the
+last column of each missing frame. All equations are equivariant;
+one may extend them off the orthogonal frames by their displayed
+matrix formulas. Put
+\[
+ G(t)=\exp\!\left[\int_{t_0}^t
+     \left((1+\lambda)a+C_\lambda a/\log(Ta)\right)\dd v\right],
+ \qquad G(t_1)\le C T^{1+\nu}.
+\]
+Thus the even propagator from $v$ to $t$ costs $C G(t)/G(v)$.
+For $|z|\le T^{-1/2-11\nu}$ we claim
+\begin{align}
+ |B_-|&\le C T^\nu |z|,&
+ |B_+|&\le C G(t) T^{3\nu}|z|^2, \label{eq:inner-split}\\
+ \|\dd_z B_-\|&\le C T^\nu,&
+ \|\dd_z B_+\|&\le C G(t) T^{3\nu}|z|,\nonumber\\
+ \|\dd_z(B_--B_1)\|&\le C T^{6\nu}
+                              (|z|+G(t)|z|^2). \nonumber
+\end{align}
+To verify this, let $N_\pm$ be the nonlinear remainders after
+linearization at the base. Reflection gives $N_-(B_+,0)=0$.
+With $D_\pm$ denoting derivatives in the two sectors, the
+second derivative bounds therefore give
+\[
+ \begin{aligned}
+ |N_+|&\le Ca(|B_+|^2+|B_-|^2),&
+ |N_-|&\le Ca|B_-|(|B_+|+|B_-|),\\
+ |D_\pm N_\pm|&\le Ca(|B_+|+|B_-|),&
+ |D_\mp N_\pm|&\le Ca |B_-|.
+ \end{aligned}
+\]
+At $t_0$ the even displacement is $O(|z|^2)$ and the odd
+remainder is $O(|z|^2)$, with derivatives $O(|z|)$.
+In the even integral divide by $G(t)$: the odd square contributes
+at most $CT^{2\nu}|z|^2\int a/G\le CT^{2\nu}|z|^2$. The
+even square is absorbed since $\int a G\le G(t_1)$ and
+$G(t_1)T^{3\nu}|z|^2=o(1)$. In the odd integral the coefficient
+of the running supremum is bounded by
+$CT^\nu\int a(|B_+|+|B_-|)=o(1)$ on the proposed bounds.
+These strict estimates close the two bounds by continuity.
+For the differentiated equations the same diagonal terms absorb.
+The source in the even row after division by $G$ is bounded by
+$CT^\nu |z|\sup\|\dd_z B_-\|$. Substituting this bound for
+$\dd_z B_+/G$ in the odd row costs at most
+$CT^{3\nu}|z|^2 G(t_1)=o(1)$ times $\sup\|\dd_z B_-\|$.
+This proves the derivative bounds; inserting them in the odd
+integral once more gives the last line of \eqref{eq:inner-split},
+using $\int a=O(\log T)$. Keeping the factor $G(t)$ inside the
+even estimates avoids paying twice for growth of a radial mode.
+
+\paragraph{The interval between returns.}
+We claim that passage from $t_1$ to $t_e$ costs at most
+\begin{equation}\label{eq:inner-pass}
+                 T^\nu\exp[C_2\mathcal L(q)]
+\end{equation}
+in the first two derivatives, on the small neighborhood reached
+under \eqref{eq:inner-size}. The constants in the exponent are
+independent of $C_1$. For bounded $q$ keep the same two blocks:
+both active radii stay in a compact positive interval, so even
+a bounded growth rate through the first $O(\log\log T)$ wait
+costs only powers of $\log T$.
+
+For large $q$ split off the first line until $t_2-K$ with
+$K$ large and fixed. Its radius satisfies $a\ge a_0$; for the
+remaining three-dimensional block $N$ we have
+$\|N\|_{\op}=b_2\asymp(1+t_2-t)^{-1}$ by the reciprocal
+equation. Take $K$ so that $\|N\|_{\op}<a_0/3$.
+Use horizontal frames, the scalar $y=1/a$, and the polar factor
+and log radius of $N$. Put $l=\log(2+t_2-t)$.
+As above, the frame velocities and their first two derivatives
+are $O(1/l)$ by the mixed multiplier formula. The two polar
+rows for $N$ cost $O(\|N\|_{\op})$ with two derivatives.
+The scalar row is $\dot y=1/y-E_{11}$ with negative self
+derivative bounded away from zero and bounded frame derivatives.
+For the first variation $Y$ of $y$ and the remaining variations
+$V$ we therefore have
+\[
+  \partial_t |Y|\le-c|Y|+C|V|,\qquad
+  |\dot V|\le C(|Y|+|V|)/l .
+\]
+Integrate the first row forward and apply Gronwall to the running
+supremum in the second. Since $\int_{t_1}^{t_2-K}\dd t/l
+\le C\mathcal L(q)$, the cost is $\exp[C\mathcal L(q)]$.
+The second variation satisfies the same estimate with larger
+$C$: the quadratic sources have coefficients bounded in the
+first row and $O(1/l)$ in the second. These estimates persist
+on a fixed small tube in the new variables.
+
+For clarity, the changes of coordinates at the ends cost at most
+powers of $\log T$ through order two. At $t_1$ separating the
+first line in $H$ uses a fixed log gap. In the new frames the
+remaining log radius is the direct sum of $\log b_2$ and the
+small log radius shifted by $-\log T$. Changes of basis cost
+at most this logarithmic size. At $t_2-K$ split off the largest
+line of the remaining log radius, separated by a diverging gap.
+On its complement add $\log T$ back before exponentiating;
+the resulting two eigenvalues stay bounded. The next fixed
+interval and the first wait are treated as for bounded $q$.
+This proves \eqref{eq:inner-pass} up to $t_b$ by continuity: the incoming
+displacement times the indicated growth bound is $o(1)$ for
+$C_1$ large, so it remains in the required tubes. The local
+bases here can always be chosen by projection from the base
+points; horizontal transport uses the frame equations in ambient
+coordinates and requires no bound on accumulated frame rotation.
+
+For the additional wait $[t_b,t_e]$ the cost is bounded by
+a constant depending on $C_3$. Indeed the reference has
+$F=O(1/\log T)$ in the fast coordinates of
+\eqref{eq:transport-fast} after the first wait by uniform coercivity.
+The slow rows and their first two derivatives are $O(1/\log T)$.
+The variational inequalities \eqref{eq:successive-back} thus
+give bounded growth over $C_3\log T$: integrate the fast row
+forward and use Gronwall in the slow row. The second variation
+has bounded forcing in the damped fast row and $O(1/\log T)$
+forcing in the slow row. These bounds persist for nearby
+entries within $o(1/\log T)$, using continuation and the
+same coercivity. Horizontal frames rather than a single
+coordinate section can be used during this wait. The base
+has vanishing cross mismatch in the limit by
+Lemma~\ref{lem:inner-lag} and the moving-plane estimates;
+its rescaled radii stay in a compact positive interval.
+
+Finally the passage from $t_1$ to either observation time
+commutes with reflection. Use equivariant projections to the
+ambient midpoint coordinates at the endpoints. Write
+$K_T=T^\nu\exp[C_2\mathcal L(q)]$. By \eqref{eq:inner-split}
+the full displacement there is bounded by
+\[
+       C K_T\big(T^\nu |z|+T^{1+4\nu}|z|^2\big).
+\]
+For the odd output the derivative of the passage in an even
+input is zero at every even state, hence is bounded by
+$C K_T|B_-|$ at the perturbed input. By the chain rule the
+change in the odd endpoint differential in $z$ is at most
+\[
+ C K_T\left(\|\dd_z(B_--B_1)\|
+     +(|B_+|+|B_-|)T^\nu+|B_-|\|\dd_z B_+\|\right)
+ \le C K_T T^{6\nu}(|z|+T^{1+\nu}|z|^2).
+\]
+Here the small tubes for the passage also contain the
+segments to the base and to the even part, by the displacement
+bound. Use $|z|\le T^{-1/2-11\nu}\exp[-C_1\mathcal L(q)]$
+and multiply the derivative estimate by $T^{\alpha+\nu}$.
+This proves \eqref{eq:inner-cont}. For later use, the even differential
+in $z$ costs at most
+$CK_T(\|\dd_z B_+\|+|B_-|T^\nu)$ by the other parity.
+Consequently the even differential in $h$ at $t_b$ is bounded
+by $CT^{\alpha+1}$ for small $\nu$ and $C_1>C_2$.
+\end{proof}
+
+\subsection{Excluding a boundary inside the small-tilt region}
+
+\begin{lemma}[Exclusion at the second return]\label{lem:inner-exclude}
+There is no sequence of failures satisfying
+\eqref{eq:inner-size} with $s>0$, $D\to D_*$ and $s\to0$
+at which \eqref{eq:successive-sym} holds at orders zero and
+one for the eventual missing pair.
+\end{lemma}
+\begin{proof}
+Suppose such a sequence exists. Pass to a subsequence with a fixed
+symmetry $g$ and convergent reference missing planes at $t_e$.
+Their limit has the form $L_*=\operatorname{span}(e,u)$ for a unit
+weak vector $u$. By Lemmas~\ref{lem:inner-lag} and~\ref{lem:inner-diff}
+the perturbed planes have the same limit and the relative tilt
+tends to zero. The same holds for the missing polar angle. On
+the reference the last scalar is exactly reversed and the weak
+negative line is reversed in midpoint frames. The active block
+is within $O(1/\log T)$ of its compressed target after the first
+wait at $t_b$: both radii are bounded below after $t_2$, the frame speeds
+are $O(1/\log T)$ and the active equation is uniformly coercive
+as in \eqref{eq:transport-fast}. Choose $C_0$ large enough.
+By \eqref{eq:inner-cont} the estimate holds at the perturbed
+entry as well.
+
+We apply the moving-plane estimates starting at $t_b$.
+The proof of Proposition~\ref{prop:pair-decay} uses only the
+entry smallness, compact bounds for the rescaled missing radii
+and the failure ceiling. They are uniform here.
+In the notation $S,F$ of Proposition~\ref{prop:successive-closed},
+$F=O(1/\log T)$ on $t\ge t_b$ by \eqref{eq:transport-fast}.
+Consequently for a fixed $\gamma>0$ independent of $C_3$,
+\begin{equation}\label{eq:inner-odd}
+ |(1-g)S(t_e)|+|(1-g)\partial S(t_e)|
+ \le C \e^{-\gamma(t_e-t_b)}
+        (1+|\partial(S,F)(t_b)|).
+\end{equation}
+Indeed use the weighted estimates following
+\eqref{eq:successive-back} with lower endpoint $t_b$.
+The positive terminal exponents are bounded below uniformly,
+and the coordinate changes cost at most polynomial factors in
+time. These estimates do not require uniformly bounded constants
+in the original symmetry at infinity. As in
+Lemma~\ref{lem:spike-limit} the missing projector is uniformly
+close to its conjugate on this tail and the determinant sign
+is preserved. Hence $J$ preserves $L_*$ and
+$\tau\det(J|_{L_*})=-1$, with the transpose sign $\tau$ of
+Section~\ref{sec:large-spike}.
+
+On each reference choose $v$ so that $(\partial_v Q_{t_e})e$
+is the weak unit vector of its midpoint missing plane tending
+to $u$. This is possible by \eqref{eq:inner-base}; the variation
+has $|v|\le CT^{-\alpha+\nu}$ and bounded norm at $t_e$.
+Its reference norm at $t_b$ is also bounded: the integrated
+norm estimate in Proposition~\ref{prop:group-differential}
+bounds the \emph{supremum} of $|w_*|$ up to $t_e$ by
+$C|(\partial_v Q_{t_e})e|$, and both reference observation
+times have the required two-block gap.
+
+Use the same $v$ at the perturbed start. Its odd component at
+both times differs from the reference by $o(1)$ by
+\eqref{eq:inner-cont}. Its even component can be large,
+but costs at most $CT^{1+\nu}$ at $t_b$ by the last estimate
+of Lemma~\ref{lem:inner-diff}. Choose $C_3$ with
+$\gamma C_3>3$. Then the right side of \eqref{eq:inner-odd}
+tends to zero. Since $g$ commutes with reflection of the
+fourth axis, the same agreement holds after projection onto
+the odd component. At the reference the entire derivative in
+$v$ is odd.
+
+In the limit the compression of the reference polar variation to
+$L_*$ is a nonzero skew matrix, taking $e$ to $u$.
+It is determined by the slow variables alone. Indeed, differentiate
+\[
+ Q=F_{\rm mid}\exp J(w)\diag(\pol B,-\exp(\phi J_2))
+                 \exp J(w)F_{\rm mid}^\top
+\]
+at $w=\phi=0$, with $F_{\rm mid}$ the midpoint frame. The frame
+commutator and the relative tilt have zero missing diagonal
+block, and the active variation is supported on the other
+plane. Thus the missing compression is precisely the negative
+variation of $\phi NJ_2N^\top$, twice the angular variable
+used in Proposition~\ref{prop:successive-closed}. This variable
+is negated on the limiting plane by $g$. Equation~\eqref{eq:inner-odd}
+and the odd comparison instead make its reference variation
+invariant in the limit, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inner-tilt}]
+Take $12\nu<\varepsilon$ and, without loss of generality,
+$\varepsilon<\alpha-1$. By \eqref{eq:inner-lag}, the strict
+region below the proposed lower bound satisfies
+\eqref{eq:inner-size} for small $s$ and sufficiently large $C$,
+since $\mathcal L(C'x)\le\max(1,C')\mathcal L(x)$.
+For generic spectra a contact in this region with $f>0$ from
+one failed split to an open cone of strictly better failures
+would imply the forbidden symmetry: the largest value is
+learned, so the two possible contact pairs are $\{1,3\}$
+and $\{2,3\}$ exactly as in
+Proposition~\ref{prop:spike-alternative}. Lemma~\ref{lem:inner-exclude}
+excludes these contacts throughout a common neighborhood.
+
+At each such spectrum the region
+$0<s<s_0$, $0<f<s^{\alpha+1/2+\varepsilon}
+\exp[-C\mathcal L(\delta/s)]$ is connected: it is a punctured
+three-ball in $Z$ with punctured three-ball fibers of continuous
+positive radii. It contains a success after shrinking the
+spectral neighborhood. Indeed fix a nonempty open box strictly
+inside this region at $D_*$ with $s$ bounded away from zero;
+it contains a success by Theorem~\ref{thm:large-spike}, and
+that rotation remains successful and inside. If failures had
+positive measure, the interior ball argument of
+Proposition~\ref{prop:spike-alternative} would now give the
+excluded contact. This proves nullity below the lower bound.
+The upper bound follows from Theorem~\ref{thm:cluster} with
+$k=3$, since $\alpha_-/\gamma\to\alpha$.
+Shrink the spectral neighborhood once more to exclude failures
+up to a null set outside the chosen chart and $s<s_0$, by
+Theorem~\ref{thm:large-spike}. The sets $s=0$ and $f=0$ are
+null. All strictly excluded regions are open for $s>0$,
+so the bounds also apply to interior failures there.
+If a joint interior point violated either inequality strictly,
+the violation would persist on an open product set, contradicting
+the result at generic spectra.
+\end{proof}

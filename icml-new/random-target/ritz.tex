@@ -1,0 +1,629 @@
+\section{Selection of the leading direction during a long return}
+\label{sec:ritz}
+
+There is a reason the first returning direction need not remain
+unstable throughout the delay. While only one radius is large, its
+direction moves towards a top eigenvector of the target. Once near
+that eigenvector, the large exponential factor in
+\eqref{eq:quadratic-var-energy} can be avoided. The difficulty is
+that the direction is selected by the previous stage of the flow.
+It starts nearly at the maximum of the target compression to the
+returning plane, so it cannot be treated as a uniform point on
+the sphere.
+
+We keep the notation of Section~\ref{sec:quadratic-return}, but
+now use $S$ for a fixed symmetric matrix of simple spectrum,
+$\|S\|_{\op}\le1$, and consider $D=I+\delta S$ as $\delta\downarrow0$. This fixes
+the \emph{shape} of the spectral perturbation. Constants may
+depend on $S$ and $c_+$, and $\ell=\log(1/\delta)$. The plane
+$B$ belongs to the initial rotation and corresponds to the
+larger offset $\epsilon_B$ from reversal.
+
+\begin{theorem}[Longer delays at a fixed spectral shape]
+\label{thm:ritz}
+Let $d=4$ and $k\ge 1/c_+$.
+\begin{enumerate}
+\item For almost every oriented plane $B_0$ there exist a
+neighborhood of $B_0$, $\nu>0$ and $\delta_0>0$ such that for
+$B$ in this neighborhood, $0<\delta<\delta_0$ and
+\[
+                    \delta^{2+\nu}\le s_4\le\delta^{9/10},
+\]
+every failure lies locally on a Lipschitz graph over all
+coordinates except the last signed angle. The Haar volume
+of failures with $B$ in the neighborhood is $O(\delta^{14+6\nu})$.
+\item There is a $c_S>0$ such that, without restricting $B$,
+\begin{equation}\label{eq:ritz-prob}
+      \Pr_{\rm Haar}\{\text{failure}\}
+                  \le C_S\,\delta^{14}/\ell^{12+c_S}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The first estimate is local in the plane; we do not take a
+positive infimum of $\nu$ over a full-measure set. To obtain
+the second estimate we instead bound the measure of planes
+for which the leading direction takes a long time to reach
+a neighborhood of the top eigenvector.
+
+\begin{corollary}[Exceptional directions at a prescribed scale]
+\label{cor:ritz-scale}
+Fix any $\alpha\in[2,5/2)$. For almost every oriented plane
+$B_0$ the same graph conclusion holds in a neighborhood of
+$B_0$ whenever $\delta$ is small enough and
+\[
+          \left|\frac{\log(1/s_4)}{\log(1/\delta)}-\alpha\right|
+                      <\nu(B_0,\alpha)
+\]
+for some $\nu(B_0,\alpha)>0$. More precisely, if a sequence
+of interior failures has $\delta\to0$, exponent tending to
+$\alpha$ and $B\to B_0$, either the compression $S_{B_0}$
+is scalar or the auxiliary motion below from its Ritz frame
+converges in the first column to a \emph{lower} eigendirection.
+The exceptional null set of planes may depend on $\alpha$.
+\end{corollary}
+
+\subsection{The constrained initial frame}
+
+The following auxiliary flow makes sense in any dimension
+$d\ge3$. For an orthonormal pair $(u,v)$ put
+\[
+ g(u)=(I-uu^\top)Su,\qquad c(u,v)=v^\top Su.
+\]
+For $1<r\le2$ use the equations
+\begin{equation}\label{eq:ritz-limit}
+ u'=g(u)+(r-1)c(u,v)v,\qquad v'=-r c(u,v)u .
+\end{equation}
+The second vector is transported parallel to the motion of the
+first on the sphere. At delay exponent $\alpha$, use
+$r=\alpha/(\alpha-1)$, a ratio of two logarithmic scales
+derived below. In particular $r=2$ at the threshold $\alpha=2$.
+For an oriented plane $B$, let $(u_B,v_B)$ be an oriented
+orthonormal eigenbasis of the compression $S_B$, larger eigenvalue
+first. We call this the Ritz frame. Its simultaneous sign is
+irrelevant, and the compression is simple almost everywhere.
+
+\begin{lemma}[Escape from the lower eigendirections]
+\label{lem:ritz-escape}
+Assume $S$ has simple spectrum. Let $\mathcal N$ be a fixed
+small open neighborhood of the two unit top eigenvectors.
+For a uniform oriented plane $B$, the first entrance time $H_B$
+of $u$ into $\mathcal N$ for \eqref{eq:ritz-limit} from the Ritz
+frame satisfies
+\[
+                         \Pr\{H_B>h\}\le C e^{-c_0 h}.
+\]
+Here the neighborhood can be taken sign invariant, and the
+constants may depend on $S,d,\mathcal N,r$.
+\end{lemma}
+\begin{proof}
+We first prove the estimate for smooth volume on the whole
+space of orthonormal pairs. The identity
+\[
+        (u^\top S u)'=2|g(u)|^2+2(r-1)c(u,v)^2
+\]
+bounds the total time away from fixed small balls around the
+signed eigenvectors. In particular every first column converges
+to one of them: $g(u)$ is uniformly Lipschitz and square
+integrable, and its zeros on the sphere are isolated.
+Near a lower eigenvector $e_i$ of value
+$\lambda_i$, write $u=(1-|y|^2)^{1/2}e_i+y$ with $y\perp e_i$,
+and use $\bar v$, the normalized projection of $v$ on $e_i^\perp$,
+for the other coordinate. Then
+\[
+ y'=(I+(r-1)\bar v\bar v^\top)(S|_{e_i^\perp}-\lambda_i I)y+O(|y|^2),
+ \qquad \bar v'=O(|y|^2).
+\]
+The linear matrix is similar to a symmetric matrix with the
+inertia of $S|_{e_i^\perp}-\lambda_i I$. Its positive spectrum is
+uniformly separated from zero and nonempty. During any stay
+in $|y|\le r_0$, $\int |y|^2\le C r_0^2$ by the gain identity and
+$|u^\top Su-\lambda_i|\le Cr_0^2$. Thus $\bar v$ moves by at most
+$Cr_0^2$ over the whole stay.
+
+It follows that the volume of pairs staying in such a ball
+for time $L$ is at most $C\exp(-c_1 L)$. Here are details
+to account for the neutral coordinates. Cover the $\bar v$
+sphere by finitely many small charts with slightly larger
+convex coordinate boxes. In each, use fixed linear coordinates
+diagonalizing the linearization at its center, with positive
+coordinates $z_+$ and all others $z_0$. For small enough
+boxes and $r_0$, the vector field derivative differs from that
+diagonal matrix by less than a tenth of its smallest positive
+eigenvalue in these coordinates. The preceding displacement
+bound keeps each stay in one enlarged box. For two such
+solutions with the same initial $z_0$, their difference obeys
+$|\Delta z_0|\le|\Delta z_+|$ and
+$|\Delta z_+(t)|\ge e^{c_1t}|\Delta z_+(0)|$: integrate the
+derivative along the segment, comparing the two norm derivatives
+at equality. Thus each initial slice has diameter
+$O(e^{-c_1 L})$. Integration proves the volume estimate.
+
+Use disjoint inner and outer balls about the lower eigenvectors,
+and choose the balls about the top ones inside $\mathcal N$.
+Until entrance in $\mathcal N$, start a stay at entry in an inner
+ball and end it at exit from the corresponding outer ball or at
+the observation horizon. The total time outside stays is bounded.
+There are boundedly many stays, since each completed exit crosses
+an annulus of fixed width at bounded speed away from the inner balls.
+Write $s_j,L_j$ for their start times and lengths. For any fixed
+$K>0$, if entrance has not occurred by a large $h$, some stay has
+$L_j\ge K s_j+c_K h$ with $c_K>0$. Otherwise iterating
+$s_{j+1}\le s_j+L_j+C$ a bounded number of times would give
+$h\le C_K(1+c_K h)$, impossible for small $c_K$.
+Round the start up to an integer $n$. Pulling the stay estimate
+back to time zero costs at most $e^{C n}$ in volume, by bounded
+divergence on the compact frame space. Taking $K>C/c_1+1$ and
+summing over $n$ proves the exponential tail for full volume.
+
+\paragraph{Restriction to Ritz frames.}
+The allowed starts satisfy $c=0$, a hypersurface of zero
+frame volume. At such a start,
+\begin{equation}\label{eq:ritz-crossing}
+                  c'=v_B^\top S^2 u_B .
+\end{equation}
+In particular the flow is transverse for almost every plane.
+To see this quantitatively, let $d_B$ be the eigenvalue gap
+of $S_B$, and set
+\[
+ J(B)=\|[S_B,(S^2)_B]\|_F,\qquad
+               J(B)^2=2d_B^2|v_B^\top S^2u_B|^2 .
+\]
+This is the compression of $S^2$ in the commutator, not the
+square of $S_B$. The analytic function $J^2$ is not identically
+zero. In the span of three eigenvectors take the plane normal
+to their normalized sum $n$. There
+$(S^2)_B=S_B^2+(\Pi_B S n)(\Pi_B S n)^\top$.
+Commutation would make $\Pi_B S n$ an eigenvector of $S_B$,
+contradicting independence of $n,Sn,S^2n$.
+
+Thus $\Pr\{J<\lambda\}\le C\lambda^\gamma$ for some $\gamma>0$.
+Indeed, compactness and analyticity on the connected oriented
+Grassmannian give finitely many boxes in each of which $J^2$
+is bounded below or some finite-order directional derivative
+is bounded away from zero. On lines in that direction, $m$th
+divided differences bound the sublevel length by $C\lambda^{2/m}$
+for derivative order $m$: choose $m+1$ points separated by a
+fixed fraction of that length, then integrate over the other
+coordinates.
+
+On $J\ge\lambda$ flow the Ritz frames for $0\le x\le c_2\lambda$.
+The volume Jacobian from plane and time to frame is bounded
+below by $c_3\lambda$. At time zero this follows by applying
+the map $(u,v)\mapsto(\operatorname{span}^+(u,v),c(u,v))$,
+whose differential is bounded: the composite Jacobian is
+$|c'|$ by \eqref{eq:ritz-crossing}. Bounded distortion gives
+the same estimate at later times. The map is injective for
+small fixed $c_2$, since bounded $c''$ precludes a second
+zero of $c$ over this interval. A measurable sign choice, or
+both lifts of each plane, gives the same estimate up to constants.
+These tubes over starts with $H_B>h$ avoid $\mathcal N$ for
+at least $h-1$ more time units. The resulting plane probability
+is at most $C(\lambda^\gamma+\lambda^{-2}e^{-c_4 h})$.
+Take $\lambda=e^{-c_4h/4}$.
+\end{proof}
+
+\subsection{The initial plane selects the two columns}
+
+We return to dimension four. For any fixed $0<\xi<1/2$
+we study failures for
+\begin{equation}\label{eq:ritz-range}
+ c_*\ell^2\delta^{-2}\le T=1/s_4\le\delta^{-5/2+\xi},
+                 \qquad d_B\ge\ell^{-1/3}.
+\end{equation}
+The constant $c_*$ is as in Lemma~\ref{lem:quadratic-variation}.
+Use $O_\ell$ as in Section~\ref{sec:quadratic-return}; in
+particular its powers are fixed independently of $\delta$.
+Constants may depend on $\xi$.
+All the \emph{value} bounds of that section apply. We also
+keep the same variation $\partial$ in the scaled last angle,
+with the other data fixed. The following argument extends
+the variation bounds past their earlier time cutoff.
+
+\begin{lemma}[Incoming eigendirections]\label{lem:ritz-entry}
+The two positive radii separate before reaching $a_0$. With
+the stops of Section~\ref{sec:quadratic-return},
+\[
+  1/a_s\asymp t_f-t_a\asymp \delta d_B T,\qquad
+  (U_1,U_2)(t_a)=(u_B,v_B)+O_\ell(\delta)
+\]
+for a suitable choice of signs. Here $U_i$ are the first
+two left singular columns in the original coordinates.
+At $t_a$, using the first inverse-radius clock, one has
+\[
+ |\partial U|=O_\ell(1),\quad |\partial Q|=O_\ell(\delta),
+ \quad |\partial\log b|=O_\ell(1),\qquad
+ \partial Y=(t_a/T)J_2/\kappa+o(1).
+\]
+\end{lemma}
+\begin{proof}
+First compress the target to the two initial planes. On the
+isolated returning plane the log radius $h$ of
+\eqref{eq:quadratic-polar} is diagonal in the Ritz basis
+throughout, by uniqueness from scalar initial radius. In that
+basis the difference of the two reciprocal radii satisfies
+\[
+                       \dot z=\delta d_B-abz,\qquad z(0)=0 .
+\]
+Thus $z(t_0)\asymp\delta d_B T$: for the lower bound integrate
+just over $[t_0/2,t_0]$, where the isolated radii are $O(1/T)$
+by the entry comparison. Restoring the mixed target block
+costs $O_\ell(\delta^2 T)$ in the reciprocals and
+$O_\ell(\delta^2)$ in $h$ by Lemma~\ref{lem:quadratic-entry}.
+Since the isolated log gap is comparable to $\delta d_B$,
+the eigenbasis error is $O_\ell(\delta)$.
+
+This alignment persists until $t_s$. Indeed, in the horizontal
+basis the traceless part of the symmetric target in
+\eqref{eq:quadratic-polar} is
+$\delta S_B^{\rm tf}+O_\ell(\delta^2)$, where $\mathrm{tf}$
+denotes the traceless part. This follows from
+Lemma~\ref{lem:quadratic-comparable}, since the diagonal overlaps
+differ from identity by $O_\ell(\delta^2)$.
+For two-by-two symmetric matrices the traceless part of
+an anticommutator is a linear combination of their traceless
+parts. Also $(\exp h)^{\rm tf}$ is proportional to $h^{\rm tf}$.
+Consequently
+\[
+ (\dot h)^{\rm tf}
+   =\gamma(t)h^{\rm tf}+\tfrac{a+b}{2}
+                    \big(\delta S_B^{\rm tf}+O_\ell(\delta^2)\big)
+\]
+for a scalar $\gamma(t)$. The positive integrating factor preserves
+the cone of aperture $O_\ell(\delta)$ around $S_B^{\rm tf}$.
+It follows that the actual reciprocal difference obeys
+$\dot z=(1+o(1))\delta d_B-abz$. Since $\int_{t_0}^{t_s}ab\,
+\dd t\le C$ by $\dot a\ge c a^2$, at the stop $z\asymp
+\delta d_B T\to\infty$. Hence the ratio reaches $K$ first
+and $(K-1)/a_s=z(t_s)$. By the reciprocal equations, $b(t_a)$
+is comparable to $a_s$ and $t_f-t_a\asymp1/a_s$.
+The half angle at separation is $O(\delta)$ and
+$\int_{t_s}^{t_a}P\,\dd t=O(\ell)$, so the subsequent
+frame change up to $t_a$ costs $O_\ell(\delta)$.
+
+For the variation, the prefix estimate for $N(t)$ in the
+proof of Lemma~\ref{lem:quadratic-comparable} uses no cutoff
+on $\delta^2T$ up to $N(t)\le O_\ell(\delta^2)(1+N(t))$.
+Here $Ta_s\le C/(\delta d_B)$, so
+$|\partial h|+|\partial\theta|=O_\ell(\delta)$ on the
+entire comparable interval. This closes the same bootstrap
+on $\partial Y$ and gives $|\partial U|+|\partial Q|
+=O_\ell(\delta)$ at separation, since the log gap there is
+fixed. On the first clock \eqref{eq:quadratic-speed}
+the initial log variations are bounded and
+$\delta\int P=O(\delta\ell)$. Thus the proof of
+\eqref{eq:quadratic-var-energy} gives
+$|\partial Q|+\delta|\partial U|=O_\ell(\delta)$ up to $t_a$.
+The log-time increment is $O(\delta)$ with relative speed
+variation $O_\ell(1)$ as before, giving the last conclusion.
+\end{proof}
+
+\subsection{The flow during the delay}
+
+Put $t_h=t_f-\delta^{-1}$ and on $[t_a,t_h]$ set
+\[
+ p=p_{C1}=\frac{a}{2\log(ta)},\qquad
+ x=\int_{t_a}^t\delta p\,\dd t,\qquad X_h=x(t_h).
+\]
+This is the long interval of Lemma~\ref{lem:quadratic-overlap}.
+In view of Lemma~\ref{lem:ritz-entry},
+\begin{equation}\label{eq:ritz-duration}
+ c\ell^{2/3}\le X_h\asymp\delta^2 d_B T/\ell
+                          \le C\delta^{-1/2+\xi}.
+\end{equation}
+Write $u=U_1$, $v=U_2$, $U_\perp=(U_2,U_C)$ and
+$\rho=p_{21}/p=\log(ta)/\log(a/b)$. Throughout this interval
+$b\le C\delta$, $a_0\le a\le C$, $\rho$ is bounded above
+and below by positive constants, and $p_{C2}/p\le C b$.
+A prime below denotes the $x$ derivative.
+
+\begin{lemma}[Approximation on the long interval]\label{lem:ritz-model}
+There is a uniformly bounded matrix $M$ acting on $u^\perp$
+with symmetric part bounded below by a positive constant there,
+such that
+\begin{equation}\label{eq:ritz-system}
+ \begin{aligned}
+ u'&=M g(u)+O(\delta+e^{-cx/\delta}),\\
+ U_\perp'&=-u(u')^\top U_\perp+O(b),\\
+ M&=(I-uu^\top)+(\rho-1)vv^\top+O(1/\ell).
+ \end{aligned}
+\end{equation}
+In particular, on $[0,L]$ with $1\le L\le C_0\log\ell$ the
+pair differs from \eqref{eq:ritz-limit} with $r=\alpha/(\alpha-1)$
+started at the Ritz frame by at most
+\begin{equation}\label{eq:ritz-close}
+ C e^{C L}
+ \left(\frac{\log\ell}{\ell}
+            +\left|\frac{\log T}{\ell}-\alpha\right|\right).
+\end{equation}
+The constant in the exponential can be chosen independently
+of fixed $C_0$ for all sufficiently small $\delta$.
+\end{lemma}
+\begin{proof}
+Let $q_1$ collect $q_{21},q_{C1}$ as in
+\eqref{eq:quadratic-odd}. The equation for $\skw Q$ and
+$Q-I=O(\delta)$ give
+\[
+ (|q_1|)'\le -c|q_1|/\delta+C\delta,\qquad
+ |q_1|\le C\delta(e^{-cx/\delta}+\delta),
+\]
+using $Z=O(\delta)$. In the two cross systems with first
+column, the target inputs are
+\[
+ E_{j1},E_{1j}^\top=\delta U_j^\top Su\ \pm q_{j1}
+                                      +O(\delta^2),\qquad j=2,C.
+\]
+Retain in $M$ the \emph{exact} linear maps on the common input
+$\delta U_j^\top Su$, using the left velocity divided by
+$\delta p$. By \eqref{eq:rec-vel} these maps in the two
+blocks are $\rho I+O(1/\ell)$ and $I+O(1/\ell)$.
+The remaining input contributes the stated error. The second
+row follows from orthogonality and the bound on $p_{C2}/p$.
+
+For $x\le C_0\log\ell$ the physical duration is at most
+$C\ell\log\ell/\delta=o(t_f-t_a)$. Thus
+$1/b\asymp t_f-t_a\asymp\delta d_B T$ there, and
+\[
+ \rho=\frac{\log T+O(1)}{\log(\delta d_B T)+O(1)}
+      =\frac{\log T/\ell}{\log T/\ell-1}
+                       +O\left(\frac{\log\ell}{\ell}\right).
+\]
+The displayed rational function of the exponent has bounded
+derivative here. The exponentially decaying term in
+\eqref{eq:ritz-system} has integral $O(\delta)$.
+Gronwall with the entry bound proves
+\eqref{eq:ritz-close}.
+\end{proof}
+
+\subsection{Stability once the leading direction has been selected}
+
+The approximation \eqref{eq:ritz-close} is only useful for
+short times. To cross the rest of the delay, we retain the
+exact mobility $M$ in \eqref{eq:ritz-system}. The leading
+column then has a contracting equation near the top direction,
+and its companions are transported with an integrable speed.
+
+\begin{lemma}[Transfer after entry at the top]\label{lem:ritz-transfer}
+There is a fixed small neighborhood $\mathcal N_+$ of the
+two unit top eigenvectors of $S$ with the following property.
+Under \eqref{eq:ritz-range}, if $u$ enters $\mathcal N_+$
+by $x=C_0\log\ell$ for fixed $C_0$, the failure has the
+local graph property of Theorem~\ref{thm:quadratic-return}.
+\end{lemma}
+\begin{proof}
+Use the second inverse-radius clock of
+\eqref{eq:quadratic-speed}, interpolating $1/b$ between its
+value at $t_a$ and the fixed exit level. Derivatives are taken
+at equal interpolation parameter. The variable $x$ is computed
+on the base trajectory alone, so that a varied velocity in
+the following equations includes the speed correction
+$\widehat\partial$ of \eqref{eq:quadratic-ind}.
+In particular we do not differentiate an entrance time
+in $\mathcal N_+$.
+
+Write $L_U=|\partial U|$, $W=|\partial Q|$. As in
+Lemma~\ref{lem:quadratic-variation}, work up to the bootstrap
+bounds $W+\delta L_U\le1$ and $|\partial Y|\le C_1$.
+By Lemma~\ref{lem:ritz-entry} the hypotheses for the clock
+estimate \eqref{eq:quadratic-clock-bound} hold. Its proof
+uses only the entry log variations, $|\partial E|\le
+C(W+\delta L_U)$, the stable free radius $a$ and the duration
+$O(\delta T)$, so it remains valid throughout the larger range.
+In the rest of the proof $P_\ell$ denotes an upper bound
+$C\ell^C$ which may increase a fixed number of times.
+
+\paragraph{Fast and slow relative rotations.}
+Write $z=|\partial q_1|$, and let $w$ be the norm of the
+remaining skew variation, on the three indices $2,C$.
+Then $W\le C(z+w)$ since $|\partial\sym Q|\le C\delta W$.
+The scaled equations yield
+\begin{align}
+ z'&\le -c z/\delta+C(w+\delta L_U)+P_\ell ,
+                                             \label{eq:ritz-fast}\\
+ w'&\le C z+C\delta(w+L_U)+\delta P_\ell .
+                                             \label{eq:ritz-slow}
+\end{align}
+We detail the second row, where a term of order $w$ without
+the factor $\delta$ would cause a problem. In physical time,
+the differentiated velocity difference for pair $(j,i)$ is
+\[
+ p_{ji}\big[(2I+B_{ji})\partial q_{ji}
+             +O(\delta(W+\delta L_U)) + O_\ell(\delta)\big]
+\]
+by \eqref{eq:quadratic-diff}. The leading term is dissipative
+in the skew equation. For $j=C,i=2$ the factor $p_{C2}/(\delta p)$
+is bounded, and the internal $CC$ velocities vanish.
+It remains to differentiate products of a velocity and $Q-I$
+in $\dot Q$. Within the three remaining indices the unvaried
+velocities are $O(\delta)$ in $x$ time, and the varied ones
+cost $C(W+\delta L_U)+P_\ell\delta$ by \eqref{eq:quadratic-ind}.
+For products through index one, only entries in the mixed
+first row or column occur. Those overlaps cost $C\delta$ and
+their variations $C(z+\delta W)$. The corresponding scaled
+velocities are bounded and their variations cost
+$C(z/\delta+W+L_U)+P_\ell$, by differentiating the inputs
+of Lemma~\ref{lem:ritz-model}. These products give precisely
+the errors allowed in \eqref{eq:ritz-slow}.
+For \eqref{eq:ritz-fast} the mixed rates are comparable to
+$1/\delta$, so the same product estimates and damping apply,
+absorbing $Cz$.
+
+For any prefix of length $X\le X_h$ let $L_*=\sup L_U$ on
+that prefix. Integration of the fast inequality gives
+\[
+ \int_0^X z/\delta\le C z(0)+C\int_0^X(w+\delta L_U)+P_\ell X .
+\]
+Substitute this into the slow inequality, use the initial
+bound $O_\ell(\delta)$ and $\delta X_h=o(1)$, then apply the
+fast kernel once more. This gives
+\begin{equation}\label{eq:ritz-relative}
+ \sup W\le P_\ell\delta(1+X)(1+L_*),\qquad
+ \int_0^X (w+z/\delta+\delta L_U)
+ \le P_\ell(1+X)+P_\ell\delta(1+X)^2 L_* .
+\end{equation}
+
+\paragraph{The common rotation.}
+Put $m=\partial u$ and $D_0=w+z/\delta+P_\ell$.
+Differentiating \eqref{eq:ritz-system} gives
+\begin{align}
+ m' &= M\,\dd g_u[m]+b_1,\qquad
+ |b_1|\le C\big(|g(u)|+\delta+e^{-cx/\delta}\big)L_U+C D_0,
+                                             \label{eq:ritz-column}\\
+ |(\partial U_\perp)'|&\le C\big(
+              |m'|+(|u'|+\delta)L_U+D_0\big).
+                                             \label{eq:ritz-companion}
+\end{align}
+For clarity, these are estimates for the differentiated
+cross equations, not derivatives inferred from a value
+approximation. In the first column, differentiating the
+common input $\delta U_j^\top Su=\delta U_j^\top g(u)$
+produces the displayed principal term and basis derivatives
+of size $C|g(u)|L_U$ after scaling. The $O(\delta^2)$
+input remainder is a product from $(Q-I)$ and $U^\top(D-I)U$,
+or from $\sym Q-I$; its variation is
+$O(\delta W+\delta^2 L_U)$. The opposite inputs contribute
+$O(z/\delta)$ and, through the basis, $O(|q_1| L_U/\delta)$.
+Log-radius, clock and $Y$ derivatives of the normalized
+coefficient maps cost only $P_\ell$ by the clock estimate
+and the power integral in \eqref{eq:rec-cross}.
+For the remaining columns use
+$U_\perp'=-u(u')^\top U_\perp+U_\perp\Omega_{\perp\perp}$
+with velocities in the $x$ clock. The last velocity is
+$O(b)$ and its variation was estimated in the slow row.
+This proves both bounds.
+
+Up to entry, \eqref{eq:ritz-column}--\eqref{eq:ritz-companion}
+imply $L_U'\le C L_U+C D_0$ in upper derivative.
+On an interval of length $C_0\log\ell$ the Gronwall factor
+is at most polynomial in $\ell$. Equation \eqref{eq:ritz-relative}
+therefore gives $L_*\le P_\ell$ there after absorption.
+If entry occurs before $x=1$, we may continue to $x=1$
+within a slightly larger neighborhood, by \eqref{eq:ritz-system}
+and the integral $O(\delta)$ of the transient.
+
+\paragraph{Contraction of the leading column.}
+Near a signed top eigenvector use coordinates $y$ in its
+orthogonal complement as in Lemma~\ref{lem:ritz-escape}.
+Set $R=\lambda_{\max}(S)I-S|_{e_{\max}^\perp}\succ0$.
+With $M_0$ the compression of $M$ to this fixed complement,
+\[
+ y'=-M_0 R y+O(|y|^2+\delta),\qquad x\ge1 .
+\]
+Here $M$ is extended by zero on $u$ and $\sym M_0\succeq cI$
+in a small fixed neighborhood. The norm $|y|_R=(y^\top R y)^{1/2}$
+thus satisfies $|y|_R'\le-c|y|_R+C\delta$.
+Choosing $\mathcal N_+$ sufficiently small gives confinement
+and $\int(|y|+|u'|)\,\dd x\le C$ on the rest of the long interval,
+since $\delta X_h=o(1)$. For $m_y=\partial y$, the projected
+equation \eqref{eq:ritz-column} has the same principal matrix:
+the derivative of $g(u)$ in these coordinates differs from
+$-R$ in the fixed complement by $O(|y|)$. Consequently
+\[
+ |m_y|_R'\le -c |m_y|_R+C\big((|y|+\delta)L_U+D_0\big),\qquad
+ |m'|\le C\big(|m_y|+(|y|+\delta)L_U+D_0\big).
+\]
+Integrate the first row to bound both the supremum and the
+integral of $|m_y|$, then use the second bound in
+\eqref{eq:ritz-companion}. Gronwall now has integrable
+coefficient $C(|y|+|u'|+\delta)$, giving on each prefix
+after entry
+\[
+              L_*\le P_\ell+C\int_0^X D_0\,\dd x .
+\]
+By \eqref{eq:ritz-duration} the coefficient
+$P_\ell\delta(1+X_h)^2$ in \eqref{eq:ritz-relative} tends to zero.
+Thus throughout the long interval
+\[
+     L_U\le P_\ell(1+X_h),\qquad
+     W+\delta L_U\le P_\ell\delta(1+X_h)^2 .
+\]
+
+\paragraph{The last observation.}
+At $t_h$ we have $W+\delta L_U\le P_\ell\delta^{2\xi}$.
+On $[t_h,t_f]$, $\int P\,\dd t\le C/\delta$ so
+\eqref{eq:quadratic-var-energy} gives
+$W+\delta L_U\le P_\ell(\sqrt{\delta}+\delta^{2\xi})$ there.
+The relative speed variation in log time is $O_\ell(1)$ and
+the entire log-time increment after $t_a$ is $O(\delta)$.
+The last-block equation therefore keeps
+$\partial Y=(t/T)J_2/\kappa+o(1)$, closing both bootstrap
+bounds by continuation. This recovers
+\eqref{eq:quadratic-section} with $\delta^{1/4}$ replaced
+by $\delta^{\min(1/4,\xi)}$. The fixed wait and the weighted
+comparison in the proof of Theorem~\ref{thm:quadratic-return}
+only need that this bound times any fixed power of $\ell$
+tends to zero. Thus the same graph conclusion follows.
+\end{proof}
+
+\subsection{Consequences for random rotations}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ritz-scale}]
+Choose $\mathcal N$ with closure in $\mathcal N_+$ from
+Lemma~\ref{lem:ritz-transfer}, and $0<\xi<5/2-\alpha$.
+For almost every $B_0$ the compression is simple and the
+limiting motion reaches $\mathcal N$ in finite time by
+Lemma~\ref{lem:ritz-escape} with $r=\alpha/(\alpha-1)$.
+In a neighborhood the compression gap is bounded below
+and the same finite observation time $L\ge1$
+puts the limiting direction in $\mathcal N$ by continuity.
+Here one may take $\mathcal N$ to be a small upper level set
+of $u^\top S u$, so that the motion stays there after entry.
+For $|\log T/\ell-\alpha|<\nu$, the right side of
+\eqref{eq:ritz-close} is bounded by $C e^{CL}(\nu+o(1))$.
+Choose $0<\nu<5/2-\alpha-\xi$ sufficiently small and then
+$\delta_0$ so that entry into $\mathcal N_+$ follows.
+The transfer lemma covers \eqref{eq:ritz-range}, and
+Theorem~\ref{thm:quadratic-return} covers shorter delays.
+This argument works at every simple compression whose limiting
+motion converges in its first column to a top eigenvector.
+Since a local graph has empty interior, this also proves the
+assertion about sequences of interior failures.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ritz}]
+Use Corollary~\ref{cor:ritz-scale} at $\alpha=2$, decreasing
+$\nu$ to be less than $1/10$ and taking the exponent interval
+strictly inside the one in that corollary. Shorter delays
+are covered by Theorem~\ref{thm:quadratic-return}.
+For the volume calculation, discard the null sets given
+by these local graphs and Theorem~\ref{thm:recovery}, using
+countably many charts. The region $s_4\le\delta^{5/2}$ costs
+$O(\delta^{15})$. In the remaining range, for any measurable
+set $\mathcal E$ of initial planes, the diameter and Jacobian
+estimates of Theorem~\ref{thm:quadratic-return} give
+\begin{equation}\label{eq:ritz-volume}
+ \Pr\{\text{failure},\ B\in\mathcal E,\
+           \delta^{5/2}<s_4\le w\}
+        \le C\,|\mathcal E|\,\delta^2 w^6,
+              \qquad w\le\delta^{9/10},
+\end{equation}
+where $|\mathcal E|$ is normalized plane volume.
+Taking $w=\delta^{2+\nu}$ gives the local estimate.
+
+For the unrestricted estimate use $\alpha=2$, $\xi=1/4$,
+the same neighborhoods as above and $L=c_5\log\ell$ with
+$c_5>0$ small. Discard for now planes with $d_B<\ell^{-1/3}$
+or $H_B>L$. Their combined volume is $O_S(\ell^{-\gamma_1})$
+for some $\gamma_1>0$, by the sublevel estimate for
+$J\le C d_B$ and Lemma~\ref{lem:ritz-escape}. For all other
+planes and $T\le\delta^{-2}\ell^3$ in \eqref{eq:ritz-range},
+the approximation error is at most
+$C\ell^{C c_5}(\log\ell)/\ell=o(1)$.
+Thus the longer-delay graph test applies uniformly to them.
+For these planes use $w=\delta^2/\ell^3$ in
+\eqref{eq:ritz-volume}. For the discarded planes use the
+original cutoff $C\delta^2/\ell^2$. The total probability is
+at most
+\[
+  C_S\big(\delta^{15}+\delta^{14}\ell^{-18}
+                      +\delta^{14}\ell^{-12-\gamma_1}\big),
+\]
+proving \eqref{eq:ritz-prob}.
+\end{proof}
+
+The remaining difficulty is uniformity when the Ritz trajectory
+spends a long time near a lower eigendirection. At a fixed
+nonzero spread the volume bound does not exclude an open set
+of failures. The frame calculation isolates a concrete obstruction
+to using this particular variation: the unstable part of the
+common motion can grow before the leading column has aligned.

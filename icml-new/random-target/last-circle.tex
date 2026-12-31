@@ -1,0 +1,645 @@
+\subsection{The last circle and a power bound for separated spectra}
+\label{sec:last-circle}
+
+The last two columns of a rotation with the other columns fixed
+are parametrized by one angle. We first give a finite-time test
+under which the exceptional angles on this circle form a finite
+nonempty set. This test is at a \emph{fixed} spectrum. We then
+estimate the fraction of circles that can fail the test, keeping
+track of the dependence on the spectral ratios.
+
+\begin{theorem}[A power bound independent of dimension]\label{thm:circle-power}
+For $d\ge3$ let $M\ge b_1\ge\cdots\ge b_d>0$ and put
+\[
+                q=\max_{1\le j\le d-2} b_{j+1}/b_j .
+\]
+There are $c,C>0$ depending only on $M$ such that
+\begin{equation}\label{eq:circle-power}
+       \Pr_{R\sim{\rm Haar}(\SO(d))}\{\text{failure at }(D,R)\}
+                      \le C q^c .
+\end{equation}
+More precisely, except on a set of first $d-2$ columns of
+probability at most $Cq^c$, all but finitely many completions
+succeed, and at least one fails. The ratio $b_d/b_{d-1}$ is free.
+In fact, writing $q_j=b_{j+1}/b_j$ for $1\le j\le d-2$ and
+$q_0=0$ locally, a bound on the exceptional probability is
+\begin{equation}\label{eq:circle-profile}
+       \sum_{j=1}^{d-2}
+           \big(C\max(q_{j-1},q_j)^c\big)^{d-j}.
+\end{equation}
+\end{theorem}
+
+The exponent is not optimized. Unlike the uniform limit in
+\eqref{eq:many-limit}, the estimate gives a bound at each gap
+ratio. It still leaves open whether the exceptional set of
+columns can support a positive probability of failure.
+
+\paragraph{A test on a circle of completions.}
+Let $R(\theta)=R_0(I_{d-2}\oplus O_\theta)$ with $O_\theta$
+the planar rotation through $\theta$. Denote the corresponding
+solution by $X_t(\theta)$.
+
+\begin{proposition}[Finitely many bad angles]\label{prop:last-circle}
+Suppose $b_{d-2}>b_{d-1}$. If at some finite time $t_0$
+\begin{equation}\label{eq:circle-test}
+        \max_\theta\|X_{t_0}(\theta)-D\|_F
+                   <\sqrt{b_{d-2}^2+b_d^2},
+\end{equation}
+then the failed angles form a finite nonempty set. Every one
+loses exactly the last two directions.
+\end{proposition}
+\begin{proof}
+The error decreases and the limit deletes an even number of
+singular values. Every other nonempty deletion costs at least
+the right side of \eqref{eq:circle-test}. Thus at all failures
+the limiting polar factor is the same matrix
+$J=I_{d-2}\oplus(-I_2)$, even at ties within the two groups.
+By Lemma~\ref{lem:local}, restricted to this analytic circle,
+the closed failure set is locally an analytic zero set. If it
+has an accumulation point it contains an interval. Its interior
+is then also closed by the one-variable identity theorem and
+the whole circle fails.
+
+Neither the whole circle nor the empty set is possible. If all
+angles succeed, the polar loops converge uniformly to $I$ by
+compactness and monotonicity of the error. If all fail, they
+converge uniformly to $J$: for each tolerance use the no-exit
+box in Lemma~\ref{lem:local} small enough that the polar factor
+stays within that tolerance of $J$. Each angle has a late entry
+time working on a neighborhood, since all the neighboring
+trajectories satisfy the same alignment ceiling. Take a finite
+subcover. In both cases the loop would eventually lie in a
+contractible chart. But at every finite time it is homotopic
+through polar loops to $R(\theta)$, a noncontractible full turn
+in $\SO(d)$, as in the winding argument of
+Section~\ref{sec:switch}. Compactness now gives finiteness.
+\end{proof}
+
+Thus a candidate open set of failures must meet only circles
+on which some completion loses at least one of the first $d-2$
+directions. Indeed if all completions succeed or lose just the
+last two, monotonicity, strict separation and compactness give
+a common time in \eqref{eq:circle-test}. This obstruction does
+not require small $q$.
+
+There is a related obstruction even without a prescribed gap.
+For a simple spectrum, an open set of failures could persist
+only if worse outcomes intervene on every full turn through it.
+
+\begin{corollary}[Worst alignment on a loop]\label{cor:circle-worst}
+Fix a simple positive spectrum in dimension $d\ge3$. On every
+noncontractible real analytic loop of initial rotations the
+minimum of the limiting alignment $m_\infty$ is strictly less
+than $\tr D$ and is attained at only finitely many parameters.
+In particular, through any interior point of a fixed failure
+split, \emph{every} full turn in any two-plane contains a
+rotation with strictly worse limiting alignment.
+\end{corollary}
+\begin{proof}
+Uniform convergence on a loop of successes would contract it.
+The minimum exists since $m_\infty=\sup_t m(t)$ is lower
+semicontinuous. The set attaining the minimum is closed.
+At each of its points Lemma~\ref{lem:local} identifies it
+locally with a single split and an analytic zero set on the
+loop, since the ceiling is precisely the minimum. This holds
+even if different splits have the same alignment. For total
+collapse the local test is simply $R=-I$.
+An accumulation point would therefore force the minimum on
+the whole loop. The split would be locally constant, hence
+constant. Simplicity fixes its limiting polar factor, so the
+same uniform no-exit argument would contract the loop.
+The last assertion follows since the given split occupies
+an interval on any such turn.
+\end{proof}
+
+The loop argument also gives a quantitative target for the
+study of singular contacts. Give $\SO(d)$ the metric
+$\langle A,B\rangle=\tr(A^\top B)/2$ on its Lie algebra,
+so a full turn has length $2\pi$. Write $n=d(d-1)/2$,
+$V_d=\operatorname{vol}(\SO(d))$, and let $U_I$ be the
+interior, at fixed spectrum, of the set losing exactly the
+axes in $I$ (indexed here in increasing order of singular
+value). Define the boundary set
+\[
+                W_D=\bigcup_{I\ne\varnothing}\partial U_I .
+\]
+The boundaries here are taken separately for each split.
+
+\begin{proposition}[A necessary area of worse failures]\label{prop:circle-area}
+For every simple positive spectrum in dimension $d\ge3$,
+each point of $\partial U_I$ loses a set of strictly larger
+singular-value sum than $I$. Moreover
+\begin{equation}\label{eq:circle-area}
+ \Pr_R\{\text{failure at }(D,R)\}
+       \le \frac{2\pi}{\sqrt n}\,
+                   \frac{\mathcal H^{n-1}(W_D)}{V_d},
+       \qquad R\sim{\rm Haar}(\SO(d)).
+\end{equation}
+For almost every spectrum, the same inequality holds counting
+only points of $W_D$ lying on a real analytic hypersurface
+of a single failure split in the \emph{joint} variables $(D,R)$
+that projects submersively onto the spectrum. In particular
+the joint trapping equations there have differential of rank
+at most one.
+\end{proposition}
+\begin{proof}
+Put $m_I=\tr D-2\sum_{i\in I}\beta_i$.
+On $\partial U_I$ lower semicontinuity gives
+$m_\infty\le m_I$. At equality Lemma~\ref{lem:local} would
+identify the local sublevel with the split at the boundary
+point. It meets $U_I$, so that split must be $I$; since the
+analytic equations vanish on an open set they would vanish
+throughout a connected neighborhood. This contradicts the
+boundary condition. Thus the loss of alignment is strictly
+larger, even in the presence of equal subset sums.
+
+Let $U=\bigcup_I U_I$, with only nonempty losses included.
+It accounts for the whole failure probability by the analytic
+chart argument of Corollary~\ref{cor:density}. No point of
+$W_D$ belongs to $U$. Hence $W_D$ is covered by countably many
+analytic manifold pieces of dimension at most $n-1$: at each
+such point use the local equations of its own split, at least
+one of which is nontrivial, and restrict to their common zeros
+as in the proof of \eqref{eq:jets-count}. Thus surface area
+and a unit normal $\nu$ up to sign can be taken on disjoint
+measurable pieces of the hypersurface charts, ignoring pieces
+of lower dimension.
+
+For each coordinate plane let $A$ be its unit infinitesimal
+rotation and $\pi_A$ the Riemannian quotient by the circles
+$R\exp(\theta A)$. Every circle meeting $U_I$ meets its
+boundary, since Corollary~\ref{cor:circle-worst} excludes a
+whole circle in $U_I$. The quotient has fibers of length
+$2\pi$. On a hypersurface the Jacobian of the quotient is
+$|\langle\nu,RA\rangle|$ by orthogonal projection. Integrating
+along the circles and then using the area formula yields
+\[
+ \operatorname{vol}(U)
+ \le 2\pi\operatorname{vol}_{n-1}(\pi_A W_D)
+ \le 2\pi\int_{W_D}|\langle\nu,RA\rangle|\,
+                                      \dd\mathcal H^{n-1}.
+\]
+Average over the $n$ coordinate planes. Their velocities at
+$R$ are orthonormal, so the mean absolute component of $\nu$
+is at most $1/\sqrt n$. This gives \eqref{eq:circle-area}.
+
+For the joint assertion, each point under consideration is
+also outside the joint interior of its split. Apply the same
+analytic covering argument in the $d+n$ variables, using
+Corollary~\ref{cor:density} for joint analyticity. Pieces of
+dimension at most $d+n-2$ project under $(D,R)\mapsto
+(D,\pi_A R)$ to null sets. On the hypersurface pieces the
+points where projection to $D$ has rank below $d$ are critical
+for this same map, hence also have null image by Sard's theorem.
+By Fubini, for almost every $D$ these omissions cost zero
+quotient volume for all $n$ planes. The preceding proof
+therefore applies to the restricted set. The differential
+annihilates the tangent space of the joint hypersurface, giving
+the rank bound.
+\end{proof}
+
+In particular, to prove Conjecture~\ref{conj} it would suffice
+to exclude such joint hypersurfaces for losses other than the
+two smallest directions, outside the interiors of the splits.
+An isolated hypersurface of failures losing just the two
+smallest directions cannot contribute to \eqref{eq:circle-area}.
+The estimate does not by itself exclude a hypersurface of a
+worse split, and its right hand side may be infinite.
+
+\paragraph{A single direction near reversal.}
+We quantify the cost of the singleton stages in
+Lemma~\ref{lem:many-sensitivity}. At entry, with $e$ the next
+axis and $V$ the rotation on the remaining space, we will only
+require $\|Ve+e\|\ge\eta$. In particular $V$ may reverse other
+directions. Write
+\[
+  L=1+\log(1/\eta),\qquad U=C_M L\log(\e L),\qquad
+  l=\log U .
+\]
+We take $0<\eta\le\eta_0(M)$ small, choosing $C_M$ sufficiently
+large. The quantity $U/l$ is of order $L$. The point of the
+next estimates is to pay $\exp(C U/l)$, a power of $1/\eta$,
+instead of the elementary Lipschitz cost $\exp(C U^2)$.
+
+\begin{lemma}[Turning time and integrated coefficients]\label{lem:circle-turn}
+In the isolated rank-one problem of Lemma~\ref{lem:scale-one},
+assume $x_0\le\max(1,M)$ and $\|Ve+e\|\ge\eta$. Given a fixed
+large $X>\max(2,M)$, there is a stop $x_*\in[X,U]$ with
+\begin{equation}\label{eq:circle-stop}
+ \|Q-(1\oplus V_+)\|+\|(C-\log(x_*)ee^\top)e\|\le U^{-16},
+ \qquad -\log(1+x_*) I\preceq C_{SS}\preceq0 ,
+\end{equation}
+where $S=e^\perp$ and $V_+$ is given by \eqref{eq:scale-elimination}.
+Constants may depend on $X$. In the reduced plane let
+$p_-\le p_+$ be the eigenvalues of $h$, $\theta$ its polar
+rotation angle, and write
+\[
+         B_e=\int_0^1 p_+^{1-v}\|h^v e\|\,\dd v .
+\]
+Over $X\le x\le x_*$ in the clock $\dd\tau=\dd x/x$,
+\begin{equation}\label{eq:circle-int}
+ \int\left(p_+^2+x B_e+x p_+/l+l x p_+|\sin\theta|\right)
+                                     \dd\tau\le C U/l .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Remove the right factor $1\oplus V_+$ as in
+Lemma~\ref{lem:scale-one}; it fixes $e$. Choose the sign of
+the second coordinate so $Q^*e=(\cos\theta,\sin\theta)$ with
+$0\le\theta<\pi$. Write $(\cos\phi,\sin\phi)$ for the leading
+eigenvector of $h$ in this basis. For $0<\theta_0<\pi$ the
+off-diagonal entry of $C$ becomes and stays positive: at zero
+its derivative is $x h_{22}\sin\theta/2>0$. Thus the eigenvalues
+are distinct after entry and $0<\phi<\pi/2$. At entry
+$\phi(0+)=\theta_0/2$ by diagonalizing $\sym(Q^*ee^\top)$.
+For $\theta_0=0$ use the diagonal solution with $\phi=0$.
+Equation \eqref{eq:stage-ode} gives
+\begin{align}
+ \theta'&=-\tfrac12 x\Lmean(p_-,p_+)\sin\theta,\notag\\
+ (\log p_+)'&=1-p_+^2+xp_+\cos\phi\cos(\theta-\phi),\notag\\
+ (\log p_-)'&=1-p_-^2+xp_-\sin\phi\sin(\phi-\theta),\label{eq:circle-plane}\\
+ \log(p_+/p_-)\,\phi'
+   &=\tfrac x2\big[p_-\sin(\theta-\phi)\cos\phi
+                    -p_+\cos(\theta-\phi)\sin\phi\big].\notag
+\end{align}
+The last identity is the off-diagonal equation in the moving
+eigenbasis. At $\phi=\theta-\pi/2$ it points toward increasing
+$\phi$ while $\theta$ decreases. Hence $\phi\ge\theta-\pi/2$
+and $p_+\ge1$ throughout. Also $C_{22}'=1-(h^2)_{22}
+\le1-\exp(2C_{22})$, so $C_{22}\le0$ and $p_-\le1$.
+Together with \eqref{eq:stage-compact} these facts give
+\begin{equation}\label{eq:circle-mean}
+  \Lmean(p_-,p_+)\ge c\,p_+/\log(\e+x),\qquad
+  \int_{x_0\le x\le U} xp_+|\sin\theta|\,\dd\tau\le C l .
+\end{equation}
+The last bound follows by integration in $\theta$.
+All unused axes have radius one.
+
+\emph{Turning away from the negative axis.}
+Since $\tan(\theta_0/2)\le2/\eta$, integrating the angular
+equation shows that $\theta\le U^{-60}$ by $x=U/B$ for
+any fixed large $B$, on choosing $C_M$ large enough depending
+on $B$. Indeed the logarithm of the half-angle tangent drops
+by at least $c U/(B l)$.
+Start the estimates at $X$ and stop this part at the first
+$x\ge X$ with $\theta\le U^{-60}$.
+Where $U^{-60}\le\theta\le\pi-U^{-60}$,
+\[
+       \int xp_+\,\dd\tau\le C l^2
+\]
+by the same equation, now using the change of
+$\log\tan(\theta/2)$. This controls $p_+^2$ and $xB_e$ as
+$p_+\le1+x$ and $B_e\le p_+$.
+
+On the earlier part with $\pi-\theta\le U^{-60}$, we have
+$\cos\phi\le U^{-60}$. From \eqref{eq:circle-plane},
+$p_+\le2$ and $p_-\le C_M/x$: the first bound follows by
+comparison at two, and $(1/p_-)'+1/p_-\ge x/2$ gives the
+second. These comparisons start at $x_0$, since $\theta$
+decreases. Consequently $B_e\le\Lmean(p_-,p_+)+2U^{-60}
+\le C_M/\log(\e+x)$. Integration gives the required bound
+on this part, using $\int_1^U \dd x/\log(\e+x)\le C U/l$.
+
+\emph{Aligning the large radius.}
+Now $\theta\le U^{-60}$. If $\cos\phi<U^{-2}$, then
+$(\log p_-)'\ge xp_-/2$ because $p_-\le1$. This interval
+ends after a bounded increment of $\tau$: $z=xp_-$ starts
+at least $1/2$ and satisfies $z'\ge z+z^2/2$.
+Since $\cos\phi<U^{-2}$, even for large $p_+$ at entry,
+\[
+ (1/p_+)'\ge p_+-C,\qquad
+ (\log p_+)'\le C-p_+^2.
+\]
+Integration gives $\int xp_+\,\dd\tau\le CU$ and
+$\int p_+^2\,\dd\tau\le C l$ on this interval. Also
+$\int x p_-\,\dd\tau\le C l$ by the lower bound on
+$(\log p_-)'$. When $p_-\le U^{-1/2}$, the eigenvector
+decomposition gives $B_e\le C p_+/l$. On the rest,
+$\int x\,\dd\tau\le C\sqrt U\,l$, so Cauchy--Schwarz gives
+$\int x B_e\,\dd\tau\le C U^{3/4}l$. Both bounds suffice.
+
+Next, while $\cos\phi\ge U^{-2}$ and $\phi\ge U^{-30}$,
+the last equation in \eqref{eq:circle-plane} yields
+\[
+                 -(\log\tan\phi)'\ge c xp_+/l .
+\]
+Hence $\int xp_+\,\dd\tau\le C l^2$ until $\phi\le U^{-30}$,
+and this last inequality persists. Empty intervals are omitted.
+Finally $z=x/p_+-1$ satisfies
+\[
+ z'=xp_+(1-b-bz),\qquad b=\cos\phi\cos(\theta-\phi),
+ \qquad 0\le 1-b\le C U^{-60}.
+\]
+Stop after an additional $\int xp_+\,\dd\tau=100l$.
+Then $|z|\le U^{-40}$ by variation of constants.
+The bounded increment of $\tau$ above multiplies $x$ by a
+fixed constant; the subsequent intervals add at most $C l^2$
+to $x$ since $p_+\ge1$. Thus the stop occurs before $U$
+by the choice of $B$. The bounds on $\phi,\theta,z$ and
+$|\log p_\pm|\le\log(1+U)$ imply \eqref{eq:circle-stop}.
+Adding the integrals and using \eqref{eq:circle-mean} proves
+\eqref{eq:circle-int}.
+\end{proof}
+
+\begin{corollary}[Delay near the antipode]\label{cor:circle-delay}
+In the rank-one problem set $w_0=\log\tan(\theta_0/2)$.
+As $\theta_0\uparrow\pi$, the first clock value $x_{\rm turn}$
+with $\theta=\pi/2$ satisfies
+\[
+                  x_{\rm turn}\sim 2 w_0\log w_0
+\]
+uniformly over $0<x_0\le\max(1,M)$.
+\end{corollary}
+\begin{proof}
+Take $\eta=2\cos(\theta_0/2)$ so $L=w_0+O(1)$.
+Up to $\pi-\theta=U^{-60}$, comparison at the upper
+barrier in \eqref{eq:circle-plane} gives
+$1\le p_+\le1+C U^{-119}$, since
+$\cos\phi\le U^{-60}$ and $\cos(\theta-\phi)\le U^{-60}$.
+Also $(1+x)^{-1}\le p_-\le C_M/x$. Thus
+$\Lmean(p_-,p_+)=(1+o(1))/\log x$ as $x\to\infty$ on this
+part of the trajectory. Its end $x_a$ tends to infinity:
+the half-angle logarithm has already dropped by $w_0-O(l)$,
+whereas its derivative in $x$ is bounded on bounded intervals.
+Consequently
+\[
+   w_0-O(l)=\tfrac12\int_{x_0}^{x_a}
+         \Lmean(p_-,p_+)\,\dd x\sim \frac{x_a}{2\log x_a}.
+\]
+The next part up to $\theta=\pi/2$ adds only $O(l^2)$
+to $x$ by \eqref{eq:circle-mean}. Inverting this asymptotic
+relation proves the formula.
+\end{proof}
+
+\paragraph{Stability while the direction turns.}
+We use the summed distance of Lemma~\ref{lem:many-window},
+with singleton fast groups. In this paragraph $S$ denotes the
+whole remaining block, including the direction about to turn.
+Write $Z=Q_{SS}$, $H=C_{SS}$, $g=\exp H$ and $xD_S$ for the
+target on this block. As before $\ell$ denotes the smallest
+fast scale, distinct from $l=\log U$.
+
+\begin{lemma}[Polynomial cost of a singleton step]\label{lem:circle-step}
+There are $B>1$ and $\eta_0>0$ depending only on $M$. Suppose
+$0<\eta\le\eta_0$, $\|Ve+e\|\ge\eta$ and at entry
+\begin{equation}\label{eq:circle-entry}
+  0<x_0\le\max(1,M),\qquad \ell\ge\eta^{-B},\qquad
+  w+\|H\|+\|Z-V\|\le\eta^B .
+\end{equation}
+Conditions involving earlier groups are void when there are none.
+Take $D_S=1\oplus rD'$, $0\preceq D'\preceq I$ diagonal and
+$0<r\le\eta^{8B}$. At $x=x_*$ of Lemma~\ref{lem:circle-turn},
+uniformly over $D'$,
+\begin{equation}\label{eq:circle-exit}
+                     \|Qh-B_{\rm tar}\|_F\le C
+                       \quad\text{if } \dim S=3 ,
+\end{equation}
+where $B_{\rm tar}$ is the full rescaled target and $C$ is
+absolute. The fixed lower bound $X$ on $x_*$ can be chosen
+larger than $2C$.
+
+Move $e$ into the fast groups. At the next entry $rx=\xi=\sqrt r$
+the new quantities satisfy
+\begin{align}
+             w+\|H\|&\le\eta^{-B}\xi,\label{eq:circle-next}\\
+ \mathfrak d_{\rm next}
+      &\le \eta^{-B}
+           \big(\mathfrak d_{\rm in}+\xi\|\Delta D'\|\big)
+           \label{eq:circle-next-diff}
+\end{align}
+for any two such flows using the same $V,x_0,r$ and fast scales.
+All constants are independent of the number of earlier groups.
+\end{lemma}
+\begin{proof}
+We keep track of the cost up to the stop and during the subsequent
+gap separately. It suffices to obtain costs polynomial in
+$1/\eta$ and to require smallness by fixed powers of $\eta$:
+we take $B$ larger than all the resulting exponents at the end.
+
+\emph{Fast estimates.}
+We spell out the range of the estimates from
+Lemma~\ref{lem:many-window} used below. On an interval starting
+at $s$, suppose
+\begin{equation}\label{eq:circle-window}
+   \ell\ge L_0,\qquad
+   x+\|g\|\le K\sqrt\ell,\qquad \|g^{-1}\|\le K\ell
+\end{equation}
+for a fixed absolute $K$ and $L_0$ sufficiently large. On the gap
+use $rx$ in place of $x$ and the new partition. For small
+$w(s)$ we have $w(\tau)\le C\e^{-(\tau-s)}w(s)$ and the errors
+$E$ in the slow equations \eqref{eq:group-slow} have norm
+$\le C\ell^{-6}w^2$. For comparisons put $A=\max_i w_i(s)$
+over the two solutions, $F$ equal to the fast part of the
+distance, $b=\|\Delta Z\|+\|\Delta H\|$, and
+$b^\#(\tau)=\sup_{s\le v\le\tau} b(v)$. With
+$\delta=\|\Delta D_S\|$ we use
+\begin{align}
+  F(\tau)&\le C F(s)+CA\big(b^\#(\tau)+x(\tau)\delta\big),
+                    \label{eq:circle-fast-diff}\\
+  \|\Delta E\|&\le C\ell^{-6}
+     \big[A F(\tau)+A^2(b(\tau)+x(\tau)\delta)\big].
+                    \label{eq:circle-error-diff}
+\end{align}
+For no fast groups $F,E$ vanish. To verify the bounds, the
+logarithm in \eqref{eq:group-row} remains comparable to
+$\log f_i$ for each fast scale $f_i$: slow eigenvalues lie in
+$[1/(K\ell),K\sqrt\ell]$. Changing $H$ in the row operator
+costs at most $C f_i^2\|\Delta H\|/\log f_i$ by integrating
+$v f_i^{1-v}(K\sqrt\ell)^v$ and multiplying by $f_i$.
+The other mixed linear terms now cost $O(f_i^{3/2})$, still
+absorbed. In the path estimates a slow vertex costs at most
+$K\sqrt u$ at largest scale $u$, as in \eqref{eq:many-large}.
+Differencing a slow power of exponent $v$ costs at most
+$v(K\sqrt u)^v\|\Delta H\|$ by the exponential derivative.
+Thus marking one factor preserves the logarithmic gain and
+the two inverse weights on slow output. Summing as in
+\eqref{eq:many-fast-diff} on each prefix gives
+\eqref{eq:circle-fast-diff}--\eqref{eq:circle-error-diff}.
+In particular no estimate on the duration of this interval
+has been used.
+
+\emph{Comparison up to $x_*$.}
+Use the isolated rank-one reference from $V$, with the old
+groups exactly learned. On $x\le X$ use
+Lemma~\ref{lem:many-window} with fixed $K=X$. On $[X,x_*]$
+work within $U^{-10}$ in $\|Z-\bar Z\|+\|H-\bar H\|$ of
+the reference, denoted by bars. This ensures
+\eqref{eq:circle-window} since $\ell$ at entry exceeds
+$\eta^{-B}$ and $x\le U$. Use the slow difference norm
+\[
+                 d_s=\|\Delta Z\|+l^{-1}\|\Delta H\|.
+\]
+For the isolated slow vector field at the reference, with
+target $xee^\top$, its derivative in this norm costs at most
+\begin{equation}\label{eq:circle-jacobian}
+       C\big(p_+^2+xB_e+xp_+/l+lxp_+|\sin\theta|\big).
+\end{equation}
+Indeed put $v=\bar Z^* e$. In the angular equation varying
+$Z$ inside $\Lambda_{\bar g}\skw(v e^\top)$ costs $B_e$
+times the variation, since one endpoint is $e$. Varying
+the outside factor or the powers costs at most
+$C p_+|\sin\theta|$, because the skew part has this angular
+factor and $\|D\exp_{s\bar H}\|\le p_+^s$ for $0\le s\le1$.
+In the radial equation the $Z$ derivative costs $xp_+/l$.
+For the $H$ derivative write $v=(\cos\theta)e+v_\perp$,
+$\|v_\perp\|=|\sin\theta|$. Then
+$\|(D\exp_{\bar H}[J])e\|\le B_e\|J\|$ by the integral
+formula. The derivative of $\exp(2\bar H)$ costs $2p_+^2$.
+The right rotation removed in the planar proof fixes $e$,
+so these estimates are in the original slow coordinates as well.
+
+In the indicated neighborhood \eqref{eq:circle-jacobian} increases
+by at most $C l U^2(U^{-10}+r)$, using the second derivative
+of the exponential from \eqref{eq:scales-simplex}. A change of
+normalized target adds a source of at most $C U^2\delta$.
+For clarity, let $d_s^\#$ denote the running supremum.
+Substituting \eqref{eq:circle-fast-diff} in \eqref{eq:circle-error-diff}
+adds to the integral inequality for $d_s^\#$ at most the integral
+of
+\[
+           C\ell^{-6}\big(F(s)+l d_s^\#+x\delta\big).
+\]
+The coefficient of $d_s^\#$ here integrates to $O(l)$.
+The main coefficient integrates to $O(U/l)$ by
+\eqref{eq:circle-int}, and the interval has length at most
+$\log U$. Gronwall, including the fixed initial interval, gives
+\begin{equation}\label{eq:circle-active}
+ \mathfrak d(x_*)\le C\exp(C U/l)
+                   \big(\mathfrak d_{\rm in}+\delta\big).
+\end{equation}
+The same bound holds at intermediate times. Compared to the
+reference, $\delta\le r$; thus this estimate closes the
+$U^{-10}$ neighborhood by continuity for $B$ large.
+For two actual completions $\delta=r\|\Delta D'\|$.
+
+\emph{The gap after the stop.}
+Splitting off the new fast axis costs at most $C U^4$ in
+the distance, as in \eqref{eq:many-step}. By
+\eqref{eq:circle-stop} and \eqref{eq:circle-active} the new
+fast sum is at most $C U^{-12}$. The new $H$ has largest
+eigenvalue at most $o(1)$ and smallest at least
+$-\log(1+x_*)-o(1)$. In particular the slow exponential
+has norm at most two. The predictor discrepancy on paths
+touching a fast axis has operator norm at most $C x_*^{-3}w$.
+The same bound holds in Frobenius norm: each product in the
+exponential expansion which passes through a fast singleton
+has rank at most one before integration. The remaining slow
+block in \eqref{eq:circle-exit} has size two and target norm
+at most $rU$, proving that estimate with an absolute constant.
+
+To allow the smallest slow radius to return to order one, run
+first until the new minimum fast scale reaches $A_1 U^3$
+for a fixed large $A_1$. This precedes $rx=\sqrt r$ by the
+assumption on $r$. On this part $rx\le\sqrt r$. At an
+extremal eigenvalue $p$ of $g$ we have
+\[
+              (\log p)'=1-p^2+O(rx\,p+\ell^{-6}w^2).
+\]
+Thus $p\le 2$, and while $p\le1/2$ its log grows at rate
+at least $1/2$. In particular $p\ge c/\ell$ throughout,
+so \eqref{eq:circle-window} holds with fixed $K$ and $X$
+large enough. Starting above $c/U$, the least radius reaches
+$1/2$ within $2\log U+O(1)$ units of $\tau$. By taking
+$A_1$ large, scalar comparison on $[1/2,2]$ brings $\|H\|$
+below the fixed entry tolerance of Lemma~\ref{lem:many-window}
+with $K=1$; the forcing tends uniformly to zero as $\eta\to0$.
+During this interval all slow derivatives are bounded by a
+constant because $\|g\|\le2$, even for negative log eigenvalues.
+Using \eqref{eq:circle-fast-diff}--\eqref{eq:circle-error-diff}
+and Gronwall as above costs at most $C U^C$ in distance,
+with target source bounded in integral by $C\xi\|\Delta D'\|$.
+
+For the rest of the gap apply Lemma~\ref{lem:many-window}
+with $x$ there replaced by $rx$. The time decay factor
+in \eqref{eq:many-fast}--\eqref{eq:many-radial} is now
+$A_1 U^3 r/\xi=A_1 U^3\xi$. This proves
+\eqref{eq:circle-next}--\eqref{eq:circle-next-diff} with
+cost at most $C U^C\exp(C U/l)$. As $U/l\le C_M L$, all
+choices are consistent by fixing $X$ large, then $C_M$,
+then $B$ large enough and finally $\eta_0$ small.
+\end{proof}
+
+\paragraph{One spherical cap per direction.}
+We can now stop the sequence of tests as soon as the last
+circle is reached. The use of a different accuracy at each
+step yields the position-dependent powers in
+\eqref{eq:circle-profile}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle-power}]
+Suppose first that $q$ is sufficiently small depending only
+on $M$. Use $B$ from Lemma~\ref{lem:circle-step} and take
+\[
+           \eta_j=\max(q_{j-1},q_j)^{1/(8B)}
+                      \qquad(1\le j\le d-2).
+\]
+At step $j$ the current clock is $x=b_j\e^\tau$.
+Start step one at time zero and step $j>1$ when
+$x=\sqrt{q_{j-1}}$. As in \eqref{eq:many-V}, let $V_j$
+be the polar factor of the remaining block at that time
+for the target truncated before $j$. For the first axis $e$
+of that block test
+\begin{equation}\label{eq:circle-cap}
+                       \|V_j e+e\|\ge\eta_j .
+\end{equation}
+We only perform the test after the preceding ones have passed.
+
+We verify by induction that on entry, for all completions
+of the target agreeing on the preceding axes with remaining
+entries between zero and $b_j$,
+\[
+ w+\|H\|\le\eta_j^B/10,\qquad
+ \mathfrak d_j\le(\eta_j^B/10)\,
+                         \|D-\widetilde D\|/b_j .
+\]
+The second bound compares any two such completions. Initially
+both left sides vanish. Otherwise the minimum fast scale
+is $1/\sqrt{q_{j-1}}\ge\eta_j^{-B}$. Comparing to the zero
+completion and using $\|Z-\pol Z\|\le C w^2$ there verifies
+\eqref{eq:circle-entry} with $V=V_j$. In particular $V_j$
+has positive determinant by closeness of $Q$ to
+$I_F\oplus V_j$. When the test passes, apply the lemma with
+$r=q_j\le\eta_j^{8B}$ to all completions agreeing also on
+the current axis. For two of them
+$\mathfrak d_{\rm in}\le q_j\|\Delta D'\|$.
+Thus each of the next bounds, with the distance divided by
+$\|\Delta D'\|$ for distinct targets, is at most
+\[
+             2\eta_j^{-B}\sqrt{q_j}
+             \le 2q_j^{3/8}\le \eta_{j+1}^B/10
+\]
+for small $q$. This proves the induction up to the final step.
+
+For Haar $R$, condition on its first $j-1$ columns. Conditional
+on these columns, whenever the preceding tests passed, $V_j$
+is Haar on $\SO(d-j+1)$ by the right action in the proof of
+\eqref{eq:many-union}. In particular $V_j e$ is uniform
+on the unit sphere of dimension $d-j$ and is determined by
+the first $j$ columns, since rotating the other columns fixes
+this vector. The probability of missing \eqref{eq:circle-cap}
+is at most $(C\eta_j)^{d-j}$. Indeed the cap projects onto a
+ball of radius at most $\eta_j$ in the tangent hyperplane
+with area distortion at most two for $\eta_j\le1/2$.
+
+If all tests passed, all completions of the last two columns
+have the same stop $x_*$ at step $d-2$: its reference depends
+only on the first $d-2$ columns through $V_{d-2}e$.
+By \eqref{eq:circle-exit} their errors at that time are
+at most $C b_{d-2}/x_*<b_{d-2}$, so
+Proposition~\ref{prop:last-circle} applies. The conditional
+law of the last angle is uniform and the finite exceptional
+set is null. A union bound over the caps gives
+\eqref{eq:circle-profile} with $c=1/(8B)$. Since $d-j\ge2$,
+the sum is at most $C' q^{2c}$ for sufficiently small $q$,
+which also proves \eqref{eq:circle-power}. Increasing the
+constant makes both bounds trivial for the other $q$.
+\end{proof}
+
+For instance let $b_1\le M$ and fix $p>0$. If
+$q_j\le q_{\rm top}((d-j)/d)^p$ with $q_{\rm top}>0$
+sufficiently small, the upper ratios need not tend to zero.
+Writing $k=d-j$, the summands in \eqref{eq:circle-profile}
+are bounded by $2^{-k}((k+1)/d)^{cpk}$ after choosing
+$q_{\rm top}$ small. Summation gives a failure bound
+$O_{M,p}(d^{-2cp})$. This conclusion concerns Haar rotations
+at the prescribed spectrum. Typical Gaussian singular values
+do not have these gaps.

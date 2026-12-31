@@ -1,0 +1,556 @@
+\section{Transversality through two unequal returns}
+\label{sec:offset-variation}
+
+The last-plane estimate locates the failures but does not
+distinguish a single exceptional angle from an interval of
+exceptional angles. We now vary that angle. The main difficulty
+is that a derivative at a fixed time can be large if a small
+perturbation shifts a recovery time. We interrupt the comparison
+with the conformal solution while both returning radii are
+still small. From then on we use a positive symmetric reference
+with the \emph{actual} two radii up to a small skew error. This
+allows the two recovery times to separate.
+
+Keep $s_2,s_4,b,\delta,k$ as in Theorem~\ref{thm:last-offset}
+and put $\ell=\log(1/\delta)$. The constants below depend only
+on $d,c_+$. Define
+\[
+        a_d(\delta)=
+        \begin{cases}
+            \delta^{1+1/24}, & d=4,\\
+            \delta/\ell^2, & d\ge5 .
+        \end{cases}
+\]
+
+\begin{theorem}[A longer interval of angular transversality]
+\label{thm:offset-variation}
+For sufficiently small $\delta>0$, consider a failure with
+\begin{equation}\label{eq:offset-window}
+     b\ge \ell^{-6},\qquad C a_d(\delta)\le s_4\le\delta^{9/10}.
+\end{equation}
+In a neighborhood of this rotation all failures lie on a
+Lipschitz graph over the coordinates other than the signed
+offset of the plane closest to reversal. In particular,
+up to a Haar-null set, if $b\ge\ell^{-6}$ then failure
+requires $s_4<C a_d(\delta)$. Over all rotations,
+\begin{equation}\label{eq:offset-volume}
+ \Pr\{\text{failure}\}\le C
+ \begin{cases}
+     \delta^{7+5/24},&d=4,\\
+     \delta^7/\ell^{10},&d\ge5 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+For example, in dimension four the two offsets must satisfy
+$s_2=O(\delta^2)$ and $s_4=O(\delta^{1+1/24})$ on any open
+set of failures. The previous restriction on the second plane
+was $s_4=O(\delta)$. The graph in the theorem contains all
+nearby failures for the fixed spectrum, including those with a
+different limiting missing plane. The proof leaves open the
+case of still longer delays. The exponents are not optimized.
+
+\subsection{The variation up to the start of recovery}
+
+If the graph assertion fails for every choice of $C$, take
+a sequence of counterexamples to the local assertion with
+$\delta\downarrow0$ and $s_4/a_d(\delta)\to\infty$ in
+\eqref{eq:offset-window}. Let $T=1/s_4$ and $L=\log T$, so $L$ is comparable to
+$\ell$. We will use the two bounds
+\begin{equation}\label{eq:offset-clocks}
+ \delta\le T^{-24/25}\quad(d=4),\qquad
+ \delta T\le c_0 L^2\quad(d\ge5),
+\end{equation}
+where $c_0$ can be made arbitrarily small along the sequence.
+Set
+\[
+                 \lambda=T^{-19/20},\qquad m=T^{1/16}.
+\]
+The two useful inequalities are $\lambda T/m=o(1)$ and
+$m^{14}\lambda=o(1)$.
+
+Use the three initial spaces $P,B,C$ of
+Section~\ref{sec:recovery}; when used as a block index $C$
+denotes the last plane. By Theorem~\ref{thm:last-offset},
+$T s_2=o(1)$, so this plane is separated at initialization.
+Vary its signed offset by $z/T$, with the sign chosen as in
+\eqref{eq:recovery-profile}. Times and reference scales are
+held fixed under differentiation. Write $|\cdot|_1$ for the
+sum of the norm and the norm of the $z$ derivative at zero.
+After extraction, $1+1/k\to\kappa$. As before use bars for
+the conformal reference with the same initial angles.
+
+We give some details on the outer frames since even a small
+spectral spread can cause an order-one change of the common
+leading subspace. Write
+\[
+ X=U\diag(X_P,X_F)V^\top,\qquad
+ Q=U^\top V,\quad G=U^\top(D-I)V,\quad E=Q+G ,
+\]
+where $F$ denotes the remaining four directions. Use horizontal
+frames, initially direct rotations, as in \eqref{eq:rec-frame}.
+Thus $Q$ and $G$ both solve $\dot Z=-\Omega Z+Z\Xi$.
+When $P$ is empty use $Q=I$, $G=D-I$ in the initial basis.
+
+\begin{lemma}[Outer frame estimate]\label{lem:offset-outer}
+Start at $S=\ell^8$ and consider a time interval in
+$[S,C_1 T]$, with $C_1$ fixed. Assume that $X_P$ is close
+to $I$ and $X_F=Y/t$ with $Y$ and its inverse bounded
+and $|\partial_z Y|\le K$. One can also allow $X_F$ in
+varying orthogonal bases to have two blocks of scales
+$a,1/T$ for $t\asymp T$, where
+$1/T\le a\le1/m$, with bounded normalized blocks, inverses,
+first derivatives and basis derivatives. On an interval
+starting at $S$ that uses these descriptions successively,
+\begin{equation}\label{eq:offset-outer}
+ \begin{aligned}
+ |Q_{PF},Q_{FP},G|_1 &\le C_K\delta T^{1/100},\\
+ |Q_{PP}-I,Q_{FF}-I|_1+|\skw E_{FF}|_1
+      &\le C_K\delta^2 T^{2/100}(1+t),\\
+ |X_P-I|_1&\le C_K\big(\e^{-c(t-S)}+\lambda\big).
+ \end{aligned}
+\end{equation}
+Here $c_0$ in \eqref{eq:offset-clocks} is chosen small enough
+in terms of the fixed compact sets and derivative bounds.
+\end{lemma}
+\begin{proof}
+There is nothing to prove in dimension four. At $S$ the
+conformal leading block is close to identity by $Sb\to\infty$.
+Its variation vanishes. The comparison of Lemma~\ref{lem:finite}
+and smooth direct rotations give mixed errors $O(\delta L^p)$
+and diagonal errors of $Q$ of size $O(\delta^2 L^p)$ in
+$|\cdot|_1$, for a fixed $p$ which may increase below.
+In particular $|G(S)|_1=O(\delta)$.
+
+Use the clock $\dd u=\dd t/\log t$. The cross system
+\eqref{eq:rec-cross} has uniformly bounded coefficients and
+first derivatives in the indicated normalized variables.
+For clarity, its principal operator from $E_{FP}$ to
+$\Omega_{FP}$ in this clock, at $X_P=I$, is left
+multiplication by
+\[
+  (\log t)\int_0^1 (X_F X_F^\top)^s\,\dd s .
+\]
+The analogous operator for $\Xi_{FP}$ uses $X_F^\top X_F$.
+Both are positive definite with eigenvalues bounded above
+and below: the small singular values are between $c/t$ and
+$K t^{-1/16}$ up to fixed factors. On each normalized block
+differentiation of its power preserves the bound after
+integration, since the weight is at most $C\exp(-s\log t/8)$.
+Changing the bases has the same bound. The inverse cross
+system changes the principal terms by
+$O(|X_P-I|+\|X_F\|)$ in operator norm. These observations
+do not require the two small scales to be comparable.
+
+Let $w=|Q_{FP}|$, $l=\sum_i|Q_{ii}-I|$ with $i=P,F$.
+As long as $l,w$ are small, $Q_{PF}^\top=-Q_{FP}+O(lw)$.
+The two positive operators just identified therefore add
+in the damping of $Q_{FP}$. With a prime in $u$,
+\[
+       w'\le-cw+C\delta,\qquad
+       |Q_{ii}'|\le C(\delta+w)w .
+\]
+In particular $w\le C(\delta+\delta L^p\e^{-cu})$ and
+$l\le C\delta^2(L^{2p}+u)$. The leading block stays close
+by physical-time contraction near identity.
+
+For the differentiated estimate set $W=|\partial_z Q_{FP}|$,
+$J=|\partial_z X_P|$, $H=|\partial_z G|+
+\sum_i|\partial_z Q_{ii}|$. Put $r=\delta+w$. Differentiating
+the cross equations, including the identity for the omitted
+transpose from orthogonality, gives
+\begin{align*}
+ W'&\le-cW+C H+C_K r(1+J),\\
+ \dot J&\le-cJ+C H,\\
+ H'&\le C_K r\big(W+H+r(1+J)\big).
+\end{align*}
+Indeed a varied normalized block or basis multiplies a cross
+forcing of size $O(r)$, and each diagonal frame derivative
+has a mixed factor. In the $G$ equation the terms rotating
+$\partial_z G$ are skew in Frobenius norm; the varied
+velocities multiply $G$ of norm $O(\delta)$. The $J$ bound
+uses the equation for $X_P$ with target $E_{PP}$.
+Convolution in the first two inequalities bounds $W+J$
+by $C_K(\delta L^p+\sup_{[0,u]}H)$ after increasing $p$.
+Consequently
+\[
+ W+J+H\le C_K\delta L^p\exp(C_K\delta u)
+               \le C_K\delta T^{1/100}
+\]
+by $u\le C T/L$ and a small enough $c_0$.
+Returning to the diagonal equations gives the second line of
+\eqref{eq:offset-outer}, since
+$E=(I+GQ^\top)Q$ with $GQ^\top$ symmetric. Finally the last
+line follows by contraction, and the bounds close the
+smallness conditions on $Q,X_P$.
+\end{proof}
+
+\begin{lemma}[Entry with one derivative]\label{lem:offset-entry}
+At any fixed $t_0=v_0T$, $0<v_0<\pi\kappa$, the four-dimensional
+block satisfies $|Y-\bar Y|_1\le C_{v_0}\lambda$. In particular
+we may take $v_0$ just below $\pi\kappa$ so that the returning
+plane $B$ has conformal radius $(M+o(1))/T$ at entry, with
+$M$ a large fixed number. Split $B,C$ in the outer frames
+at that time by direct rotations. In these inner frames the
+diagonal blocks obey
+\begin{equation}\label{eq:offset-entry}
+ |TX_B-T\bar X_B|_1+|TX_C-T\bar X_C|_1\le C_M\lambda .
+\end{equation}
+The two inner changes of basis differ from identity by
+$O_M(\lambda)$ in $|\cdot|_1$.
+\end{lemma}
+\begin{proof}
+First take $S\le t\le\rho T$, $\rho$ fixed small. We record
+the initial accuracy needed here:
+\[
+ |\sym(Y-\bar Y)(S)|_1\le C\delta L^p,\qquad
+ |\skw(Y-\bar Y)(S)|_1\le C(\delta/T+\delta^2)L^p.
+\]
+One way to see the second bound is to expand in $D-I$ at
+fixed angles. The first coefficient in the four-dimensional
+block uses only the target compression to that block and
+vanishes in skew part at zero offsets, by transposition.
+Offsets and their $z$ derivatives are $O(1/T)$. All the
+derivatives in this Taylor estimate through order three cost
+at most a power of $L$: on $[1,S]$ the linear propagator of
+Lemma~\ref{lem:finite} is polynomially bounded in $S$ also
+at the perturbed targets. Indeed the marked estimate in
+Lemma~\ref{lem:last-weight} absorbs the change of linearization
+for an arbitrary initial variation or source. The radii are
+at least $c/S$ by the inverse-radius bound, so the first three
+field derivatives cost powers of $S$ by the power integral
+or \eqref{eq:weighted-dd}. Apply variation of constants
+successively, using the time-one regularization from
+Lemma~\ref{lem:finite} and smooth projections across the fixed
+gap at $S$. For the first coefficient the offset derivative
+can equally be computed on the isolated four-dimensional
+block, whose conformal radii stay comparable to $1/t$ up to
+$S$ for all intervening offsets.
+
+Put $h=t/T$, $y=|\sym(Y-\bar Y)|_1$,
+$z_1=|\skw(Y-\bar Y)|_1/h$. Bootstrap $y,z_1\le\rho$.
+Then $|\skw Y|_1\le Ch$ and $|Y+I|_1\le
+C(h+(\log t)/t)+y$ by \eqref{eq:early-reference}. In log
+time, with $g=|E_{FF}-I|_1$, $j=|\skw E_{FF}|_1$,
+\begin{align*}
+ y'&\le-\tfrac12 y+C h^2 z_1+Cg,\\
+ z_1'&\le C(\log(t)/t+h+y+g)z_1+C(y+g)+C j/h .
+\end{align*}
+For the first line the symmetric field has derivative $-I$
+at the negative pole and is even in skew entries for symmetric
+forcing. For the second, the unstable linear term cancels
+against $h'=h$; the remaining skew field for symmetric forcing
+vanishes on symmetric states. Thus varying a symmetric entry
+costs $O(h)$ before division. These estimates apply to the
+sum of the value and derivative errors: use the mean-value
+formula along the segment from the conformal solution and
+differentiate its coefficients. Derivatives of the reference
+are $O(h)$, and those of the errors are already included in
+$y,h z_1$.
+
+By Lemma~\ref{lem:offset-outer}, using $j=0$ if $P$ is absent,
+\[
+ L\sup g+\int_S^{\rho T}j\,\frac{T}{t}\,\dd\log t
+ \le C\lambda .
+\]
+Indeed for nonempty $P$ the second term is at most
+$C\delta^2 T^{1+2/100}(1+L)$, and
+$\delta T\le c_0L^2$. Integrate the first inequality before
+the second: $\int y\,\dd\log t\le C\lambda+
+C\int h^2 z_1\,\dd\log t$. The $y z_1$ term is bounded
+by $\rho y$. Gronwall with integrable coefficient
+$C(h+(\log t)/t+h^2)$ gives $y+z_1\le C\lambda$.
+This closes the bootstrap. On $[\rho T,v_0T]$ the rescaled
+blocks stay in a compact invertible neighborhood and the
+logarithmic interval is bounded. The same comparison follows
+by smooth dependence, continuing the outer bound while
+$|\partial_z Y|$ is at most one plus its reference bound.
+The final change of frames uses the fixed gap in $TX_F$ and
+\eqref{eq:recovery-profile}. On the reference the change is
+identity for all nearby offsets. This proves \eqref{eq:offset-entry}.
+\end{proof}
+
+\subsection{Stopping before the radii separate}
+
+Let $a(t),\theta(t)$ be the radius and angle on the conformal
+plane $B$. Stop at the first time $t_b$ at which $a=1/m$.
+By \eqref{eq:rec-clock}, $t_b\asymp T$,
+$t_b/T\to\pi\kappa$, and in the clock $\dd\xi=a\,\dd t$
+starting at $t_0$,
+\begin{equation}\label{eq:offset-growth}
+  \e^\xi\asymp Ta,\qquad |\theta|\le C/(Ta),\qquad
+  \int_0^{\xi_b}(a+|\theta|)\,\dd\xi\le C .
+\end{equation}
+Indeed $a^{-1}=\cos\theta+B_0\sin\theta$ with $B_0\asymp T$.
+The limit of $t_b/T$ follows from the same scalar formula
+as \eqref{eq:recovery-profile}.
+
+\begin{lemma}[An almost symmetric restart]\label{lem:offset-stop}
+At $t_b$ group $P,B$ together as the active block $A$, keeping
+the last block in the form $Y/t$ with $Y$ now of size two.
+There are orthogonal bases on the two sides in which
+\begin{align*}
+  |Q-I|_1+|G|_1 &\le C\lambda ,
+       &|\skw A|&\le C\lambda ,\\
+  c/m\le\lambda_{\min}(\sym A)&\le\|\sym A\|\le C ,
+       &|\partial_z A|&\le C ,\\
+  Y&\to-I_2,
+       &\partial_z Y&\to\pi J_2 ,
+\end{align*}
+where $J_2$ is the signed planar generator of
+\eqref{eq:recovery-profile}. No smallness of the derivative
+of the symmetric part of $A$ is required.
+\end{lemma}
+\begin{proof}
+Within the four-dimensional outer frames take horizontal
+frames $U_1,V_1$ for $B,C$ with physical-time forcing
+$E_{FF}$. Set $Q_1=U_1^\top V_1$ and
+$E_1=U_1^\top E_{FF}V_1$. Write $H=X_B/a$. Work while
+$H$ and $T X_C$ are within a fixed small tolerance of the
+reference in $|\cdot|_1$ and the inner frames within a fixed
+small tolerance of identity in the same norm. These bounds
+ensure the hypotheses of Lemma~\ref{lem:offset-outer} on a
+fixed compact range for the normalized matrices. Thus
+$|E_1-Q_1|_1\le C\lambda$.
+
+The relative mixed entries obey, in physical time,
+\[
+ \partial_t |(Q_1)_{CB}|_1
+      \le \frac{a}{2\log(Ta)}
+              \big(-c|(Q_1)_{CB}|_1+C\lambda\big).
+\]
+Indeed in \eqref{eq:rec-vel} the two leading terms yield
+$-2(Q_1)_{CB}$ up to small errors by orthogonality. For the
+derivative, the relative coefficient error is bounded by
+$C(|H-I|_1+1/\log(Ta))$ since $T X_C$ and its derivative
+are bounded. Take $M$ large first. Hence the mixed entries
+are $O(\lambda)$ in $|\cdot|_1$. Both inner velocities cost
+$O(\lambda a/\log(Ta))$. The frame changes are $O(\lambda L)$,
+whereas the diagonal blocks of $Q_1$ change by only
+$O(\lambda^2 L)$ by \eqref{eq:rec-frame}. Thus
+$|E_1-I|_1\le C\lambda$.
+
+The equation for $TX_C$ now gives an $O(\lambda)$ error
+including the derivative, on the bounded $t/T$ interval.
+The radial comparison in the proof of Lemma~\ref{lem:pass-recovery}
+gives, for $f=|H-\bar H|_1$,
+\[
+ \partial_\xi f\le(1+C(a+|\theta|))f+Cf^2+C\lambda ,
+ \qquad f\le C\lambda\e^\xi .
+\]
+The last inequality follows by continuity from
+\eqref{eq:offset-growth} since $\lambda T/m=o(1)$.
+These estimates improve the continuation bounds.
+
+We still need the skew error, for which the estimate on $f$
+alone would lose the factor $T/m$. Write $\theta_B$ for
+the actual polar angle. In $\xi$ time it satisfies
+\[
+ \partial_\xi\theta_B
+ =\Lmean(\sigma_1(H),\sigma_2(H))
+       \big(-\sin\theta_B+O(\lambda)\big)
+\]
+by the planar polar equation with target $(E_1)_{BB}$.
+The multiplier differs from one by $O(f)$. Subtracting the
+reference equation, the angle difference is damped at a
+fixed positive rate and forced by
+$C(\lambda+f|\theta|)\le C'\lambda$.
+At the stop $|\theta_B|\le C(m/T+\lambda)$, so
+$|\skw X_B|\le C(T^{-1}+\lambda/m)$.
+The leading estimate in \eqref{eq:offset-outer} handles $P$.
+The full overlap is obtained by multiplying $Q$ by the
+inner frame changes on both sides; since $|Q_1-I|_1=O(\lambda)$
+the common motion does not enter. This proves the first two
+lines. For the last line apply \eqref{eq:recovery-profile}
+on the slower plane, where $T\epsilon_C\to0$, at the fixed
+observation times $t_b$ of the variation.
+\end{proof}
+
+\subsection{Relaxation from the actual radii}
+
+The next estimate treats the whole active block at once. In
+particular, no internal singular gap or derivative of an
+individual singular vector is used.
+
+\begin{lemma}[Relaxation with a derivative]\label{lem:offset-relax}
+From the data of Lemma~\ref{lem:offset-stop}, transport the
+two blocks horizontally until $t_e=t_b+K m$, with a large
+fixed $K$. At this time
+\[
+ |Q-I|_1+|G|_1+|A-I|_1=o(1),\qquad
+ Y\to-I_2,\qquad \partial_zY\to\pi J_2 .
+\]
+\end{lemma}
+\begin{proof}
+Use variables $(A,Y,H,G)$ with $H=\log Q$ skew and
+$E=\exp H+G$. The block equations are
+\[
+ \dot A=\K_A(E_{aa}-A),\qquad
+ \dot Y=t^{-1}\big[Y+\K_Y(E_{cc}-Y/t)\big].
+\]
+The two frame equations are as in Lemma~\ref{lem:offset-outer}.
+For the reference set $H^0=G^0=0$ and take
+$A^0(t_b)=\sym A(t_b)$, $Y^0(t_b)=Y(t_b)$ at the base point.
+Then $A^0$ is positive symmetric in a fixed eigenbasis, with
+radii satisfying $\dot a=a^2(1-a)$. In particular
+$c'/m\le a\le C'$ and for large $K$, $A^0$ is exponentially
+close to identity on the second half of the interval. The
+reference $Y^0$ stays close to $-I_2$ because $m/T=o(1)$.
+
+\emph{The full linear propagator costs at most $C m^3$.}
+This bound holds on every subinterval. At the reference
+the frame velocities vanish, so the variations of $G$ and
+the diagonal blocks of $H$ are constant. The angular cross
+variation is damped, with bounded forcing from the variation
+of $G$. In fact in the fixed leading eigenbasis its column
+for radius $a_i$ has coefficient
+\[
+       \frac{a_i}{2\log(ta_i)}\big(-2I+O(1/\log(ta_i))\big)
+\]
+by \eqref{eq:rec-vel}, since the normalized leading scalar
+is one and $ta_i\ge cT/m$. Variations of $A,Y$ do not enter
+these rows because both target cross blocks vanish. The slow
+equation has coefficients $O(1/T)$.
+
+On the active block the homogeneous propagator costs
+$C m^2$. To check this in the fixed eigenbasis, use the
+pair linearization in Lemma~\ref{lem:finite} with positive
+real radii $a,b$. With the divided-difference weights
+$A_1,B_1\ge0$, $A_1+B_1=1$ of that formula and
+$l=\Lmean(a^2,b^2)=A_1a^2+B_1 b^2$, the diagonal coefficient
+is $A_1 b+B_1 a-a^2-b^2$ and the off-diagonal coefficient
+is $A_1a+B_1b-ab$.
+Here the diagonal coefficient before simplifying is
+$-l+A_1 b(1-b)+B_1a(1-a)$. We bound the row sum with
+absolute off-diagonal by $a(1-a)_++b(1-b)_+$.
+When the off-diagonal is nonnegative the row sum is
+$a+b-a^2-b^2-ab$; otherwise it is
+$(B_1-A_1)(a-b)-a^2-b^2+ab$.
+In the latter case the off-diagonal being negative implies
+$\max(a,b)>1$ and the sum is nonpositive since
+$a^2+b^2-ab\ge |a-b|\max(a,b)$.
+The continuous formulas include ties and the diagonal scalar
+mode. Now $\int a(1-a)_+\,\dd t\le\log(Cm)$ by the scalar
+equation, proving the claimed bound. The active forcing
+depends only on the constant variations of $H_{aa},G_{aa}$
+with bounded coefficients. Integrating over length $Km$
+gives the $C m^3$ bound for the full propagator.
+
+\emph{Stability on the restart interval.}
+In a $c'/ (4m)$ neighborhood of this reference the second
+derivatives of the full vector field have norm at most
+$C m^4$. Here are explicit bounds. The powers
+$(A^\top A)^s,(AA^\top)^s$, $0\le s\le1$, have bounded
+values and first and second derivatives bounded by $C m^2$
+and $C m^4$, by divided differences on
+$[c''/m^2,C'']$. The scaled small powers have bounded
+derivatives in $Y$ after extracting their scalar factors
+$t^{-2s}$. The right sides of the cross equations
+\eqref{eq:rec-cross} are linear in the target cross entries.
+The inverse cross system has norm $O(m)$ and derivatives
+of orders one and two of sizes $O(m^2),O(m^3)$, by the
+gap between $c'/ (2m)$ and $O(1/T)$. Thus the second
+derivatives of its solution cost at most
+$C(m^3+m^5(|H|+|G|))\le C' m^4$. The logarithm of the
+overlap uses only a fixed smooth chart. These estimates
+also bound the derivatives in the two diagonal equations.
+
+Write $b_*$ for the largest state error from the reference
+on a prefix. Taylor's formula and the propagator give
+\[
+ b_*\le C m^3\lambda+C m^8 b_*^2.
+\]
+Since $m^{11}\lambda=o(1)$, continuity gives
+$b_*=O(m^3\lambda)=o(1/m)$ on the whole interval.
+Propagate the actual initial derivative by the reference
+linearization and denote it by $V^0$; this comparison does
+not differentiate the choice of reference. The true variation
+$V$ satisfies
+\[
+ \sup|V-V^0|\le C m^8 b_*\sup|V|,\qquad
+ \sup|V^0|\le C m^3 .
+\]
+Thus the discrepancy is $O(m^{14}\lambda)=o(1)$.
+In $V^0$, the frame and target entries are $O(m\lambda)$,
+the slow derivative changes by $O(m/T)$, and the active
+derivative tends to zero at $t_e$: on the second half its
+generator is close to $-I$ and the forcing is $O(\lambda)$.
+This proves the assertion.
+\end{proof}
+
+\subsection{Excluding an interval of failures}
+
+\begin{proof}[Proof of Theorem~\ref{thm:offset-variation}]
+Use the midpoint coordinates of \eqref{eq:pair} at $t_e$.
+Only the relative frames need to be differentiated. To see
+this, first rotate the entire state by $U^\top$ on the left
+and $U$ on the right so that the entering frame pair becomes
+$(I,Q)$. The symmetric target in these coordinates is
+$I+GQ^\top$. Hence in the midpoint section the target error,
+the initial frame error, the tilt and the leading error all
+tend to zero in $|\cdot|_1$ by Lemma~\ref{lem:offset-relax}.
+The scaled small block still tends to $-I$ with derivative
+$\pi J_2+o(1)$: the change uses only rotations within the
+two small bases because the two subspaces are already split.
+
+We recall why \eqref{eq:skewgraph} can be used after distinct
+common rotations of two trajectories. For symmetric targets
+$D_1,D_2$ close to $I$, add $|D_1-D_2|$ to the even distance
+$E$ in the proof of Lemma~\ref{lem:lip}. This term is constant
+and the compression difference is at most
+$C\delta|\Delta F|+|D_1-D_2|$. Thus the odd inequalities
+\eqref{eq:odddiff} are unchanged with the enlarged $E$.
+The even inequalities may now have an additional source
+$C|D_1-D_2|$ in the slow rows and $CL|D_1-D_2|$ in the
+fast row. Integration with the same weights adds at most
+$C|D_1-D_2|$ to $E_*$; the absorption and hence the graph
+bound hold with this extra initial distance.
+
+At the resulting late entry, failure implies trapping by
+Lemma~\ref{lem:decays}. The offset derivative in the skew
+coordinate has norm bounded below, while the other derivatives,
+including that of the rotated target, are $o(1)$. Fix a
+sufficiently late member of the sequence and use a local
+rotation chart containing the signed offset as one coordinate,
+scaled by the fixed $1/T$. Such a chart exists by
+$s_2=o(s_4)$, also at exact reversal. By smooth finite-time
+dependence the strict entry and derivative inequalities hold
+in a convex neighborhood. Integrating on line segments as in
+Lemma~\ref{lem:last-tube}, the graph inequality bounds the
+offset difference of two failures by a constant times the
+remaining coordinate differences. This contradicts any
+sequence violating the claimed local property.
+
+For the choice of constants, take $M$ and the reference
+compact sets first, then derivative bounds exceeding the
+reference ones by a fixed margin. Lemma~\ref{lem:offset-outer}
+requires only these bounds, so one can fix $c_0$ last.
+The choice is legitimate since $\delta T/L^2\to0$ on our
+sequence whenever $P$ is present.
+
+It remains to count rotations. A countable cover by the local
+graphs is null. For $b\ge\ell^{-6}$ Theorem~\ref{thm:recovery}
+already requires $s_4\le C\delta/b<\delta^{9/10}$ off a null
+set. Thus on each dyadic shell $v/2<b\le v$ in this range
+the remaining probability is at most
+\[
+           C\delta^2 a_d(\delta)^5 v^7\log^2(\e/v)
+\]
+by \eqref{eq:last-offset} and \eqref{eq:last-nested}.
+For $d=4$ this is the only range. Otherwise, for
+$C_0\delta^{2/5}<v\le 2\ell^{-6}$, the old shell bound
+$C\delta^7v^2\log^2(\e/v)$ sums to
+$O(\delta^7\ell^{-12}\log^2\ell)$. For the still smaller
+shells the proof of Theorem~\ref{thm:last-offset} gives
+$O(\delta^{7.05}+\delta^{7.2}\ell^2)$. This proves
+\eqref{eq:offset-volume}.
+\end{proof}
+
+The distinction between the two bounds in
+\eqref{eq:offset-clocks} comes from the previously learned
+block $P$. Its moving target compression incurs a factor
+$\exp(C\delta T/\log T)$ in the derivative estimate.
+In dimension four the comparison starts directly on the
+two planes, so that factor is absent. In both cases the
+present proof requires a finite upper bound on the delay
+at fixed $\delta$.

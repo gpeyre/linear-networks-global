@@ -1,0 +1,209 @@
+\subsection{Propagation through a whole component}
+\label{sec:component}
+
+We now show that the test in \eqref{eq:fast-symmetry} can be
+performed at a different point of the same loss set. The issue
+is that this set may have singularities, and that the constants
+in the test need not be uniform in the order of differentiation.
+
+Fix indices $I$ for a nonempty proper lost set. In the space
+of pairs $(D,R)$ with ordered simple positive spectrum, let
+$\mathcal C_I$ be the set losing exactly $I$. We also consider
+its fixed-spectrum slices. Here $g$ can be \emph{any} diagonal
+sign conjugation, possibly composed with transposition. Say
+that $g$ is \emph{fast} in variables $z$ at a point if
+\begin{equation}\label{eq:component-fast}
+       (1-g)\partial_z^\alpha X_t=O_\alpha(\e^{-\rho t})
+                 \qquad\text{for all }\alpha,\quad \rho>0 .
+\end{equation}
+The derivatives, including order zero, are ambient. We take
+$z=R$ on a slice and $z=(R,D)$ in the joint space.
+
+\begin{theorem}[One test per connected component]\label{thm:component}
+For each $g$, fast agreement is constant on every connected
+component of $\mathcal C_I$, and the analogous statement holds
+on every fixed-spectrum slice. No regularity of the component
+or of its projection is required. The estimates are locally
+uniform on the component, with a common positive exponent.
+Moreover, outside a null set of spectra, at \emph{every} rotation
+losing $I$, fast agreement in rotation variables implies joint
+fast agreement.
+\end{theorem}
+
+Thus an obstruction found at one rotation can be followed
+through intersections of analytic branches. For generic
+spectra it can also be followed to other spectra, including
+exceptional ones, as long as the lost indices do not change.
+
+\begin{proof}
+\textit{Analytic equations for rapid decay.}
+Work near a given loss in the fixed frames of \eqref{eq:chart}.
+Set $S=(p;x,Z)$ and write its equation as $\dot S=\mathcal F(t,S,D)$.
+The action of $g$ in these coordinates is linear, orthogonal
+and preserves the displayed splitting. The odd difference
+$V=S-gS$ satisfies
+\[
+  \dot V=A V,\qquad
+  A=\int_0^1\partial_S\mathcal F(t,gS+v(S-gS),D)\,\dd v .
+\]
+This operator preserves the odd subspace. By
+\eqref{eq:split}--\eqref{eq:rest}, along the split graph it
+approaches $\diag(-M(D),0)$ uniformly on a small complex
+parameter box. Indeed $x$ tends to zero by the graph norm,
+$p$ by stable convolution, and the slow equations carry
+factors $1/\log t$ or $1/t$. Matrix $M(D)$ acts on the retained
+block. At real spectra its eigenvalues are at least $\beta_1^2$.
+
+Choose a common late entry $T$ and let $G$ be the difference
+between the actual unstable entry and its value on the analytic
+graph, as in Lemmas~\ref{lem:graph} and~\ref{lem:local}.
+On a fixed complex polydisk project every entry to the graph
+by subtracting $G$ in these rows. Use the resulting bounded
+paths to compute $A$. For every multi-index $\alpha$ also
+compute $A_\alpha$ by the ordinary variational equations
+along these paths, initializing the positive-order variations
+at $T$ by the derivatives of the \emph{unprojected} entry.
+Include variations of $D$ when appropriate. These are formal
+variations of the flow with the prescribed entry jets, not
+derivatives of the projection. On $G=0$ they give the actual
+$\partial_z^\alpha A$. On a common smaller polydisk
+\[
+              |A_\alpha(t)|\le C_{\alpha,\epsilon}\e^{\epsilon(t-T)}
+                   \qquad(\epsilon>0).
+\]
+Indeed the full linearization in $S$ tends uniformly to the
+same block limit, with strictly dissipative fast block, also
+for nearby complex $D$. Its propagator has arbitrarily small
+exponential growth. The estimate follows by induction using
+variation of constants and the bounded field derivatives
+of each fixed order. Spectral derivatives enter as additional
+forcing. All these functions are holomorphic in the base
+parameters; we have taken no complex neighborhood of escaping
+trajectories for unbounded times.
+
+Write $P_f,P_s$ for the projections onto $p$ and $(x,Z)$.
+In order of increasing $j=|\alpha|$, solve
+\begin{equation}\label{eq:component-recursion}
+ \dot W_\alpha=A W_\alpha+
+  \sum_{0<\lambda\le\alpha}\binom{\alpha}{\lambda}
+                        A_\lambda W_{\alpha-\lambda},
+ \qquad P_fW_\alpha(T)=P_f\partial_z^\alpha V(T),
+\end{equation}
+requiring decay at rate $\rho_j=\rho(1+2^{-j})$, with
+$2\rho$ strictly below the minimum fast rate at the center.
+Use the actual entry on the right, also at order zero.
+For existence, freeze the diagonal principal part at the
+center, integrate its fast rows forward and its slow rows
+backward from infinity. In the norm with weight
+$\e^{\rho_j(t-T)}$ the two kernel masses are at most
+$(\beta_1^2-2\rho)^{-1}$ and $1/\rho$, with $\beta_1$ taken
+at the center. The perturbation of the principal part is
+uniformly small by choice of $T$ and the box. The known
+forcing belongs to this norm since $\rho_{j-1}>\rho_j$.
+Contraction gives holomorphic $W_\alpha$ on the same polydisk
+at every order.
+
+On the real split $G=0$, fast agreement is equivalent to the
+simultaneous vanishing of the holomorphic functions
+\[
+           B_\alpha=P_s(\partial_z^\alpha V(T)-W_\alpha(T)).
+\]
+Indeed, if these vanish, finite-time uniqueness gives the
+weighted bounds. Conversely any exponentially decaying solution
+of \eqref{eq:component-recursion} has the required rate.
+To see this, restart sufficiently late, freeze at the actual
+spectrum and solve with its fast entry in both the weaker
+and the prescribed weight. The solutions coincide by uniqueness
+in the weaker space, since the perturbation tends to zero.
+Induct on $j$. This argument also allows a different positive
+initial exponent at each finite order. Passing between the
+chart and $X_t$ preserves this property: at each fixed order
+the coordinate changes cost at most powers of $t$ by separation
+of the two singular clusters and rescaling of the small block,
+and ordinary variations grow subexponentially. In particular
+one can use any common rate below $\beta_1^2$ locally, by choosing
+the decreasing weights inside that gap. This proves relative
+closedness and local uniformity on the fast locus.
+
+\paragraph{Why all branches inherit the test.}
+Center the polydisk at a fast point, with coordinates $z=0$.
+For every $m$ take Taylor polynomials in the finite algebra
+\[
+      \mathcal Q_m=\mathbb C[z]/\big((z)^{m+1},\,j^mG\big).
+\]
+Here $(z)$ is the ideal generated by the coordinates.
+In this algebra projected and actual base entries agree.
+Consequently at every finite time the projected base and
+its prescribed variations agree with the corresponding
+actual ones: both solve the same triangular equations with
+the same initial data. In particular $j^m(\partial_z^\alpha V)$
+solves \eqref{eq:component-recursion} in this algebra with
+the actual lower orders. Its coefficients decay exponentially
+by the hypothesis through order $m+|\alpha|$.
+The same is true of $j^m W_\alpha$ by Cauchy's estimate.
+They therefore agree. Indeed, induct first on $|\alpha|$ and
+then on degree in the filtration by powers of $(z)$:
+the first nonzero difference would solve the homogeneous
+equation at the center with zero fast entry and exponential
+decay, which was just excluded. Thus
+\begin{equation}\label{eq:component-division}
+               j^m B_\alpha\in(j^mG)\qquad
+                        \text{for all }m,\alpha .
+\end{equation}
+
+We give the short division argument ensuring that the resulting
+neighborhood is independent of $\alpha$. Order monomials by
+increasing total degree, breaking ties lexicographically.
+The initial exponents of the nonzero analytic germs in the
+ideal $(G)$ form an upward closed set for coordinatewise order.
+It has finitely many minimal elements: from any infinite sequence
+one can extract a subsequence nondecreasing in each coordinate
+successively. Choose germs $h_i\in(G)$ with these leading
+monomials $z^{a_i}$ normalized to coefficient one.
+Choose positive weights $w$ sufficiently close to $(1,\ldots,1)$
+with small successive lexicographic perturbations so $a_i$
+has strictly smallest $w$-degree in each $h_i$. This only
+requires finitely many comparisons since terms of higher
+total degree stay above each of the finitely many leading terms.
+
+In the absolutely summable power-series norm
+$\sum_b |c_b|r^{w\cdot b}$, choose $r>0$ small enough that
+$\|h_i-z^{a_i}\|<r^{w\cdot a_i}/2$ for every $i$, within the
+common domains of the ideal representations and all $B_\alpha$.
+Partition the monomials divisible by some $z^{a_i}$ by their
+first such divisor. Dividing those groups by their monomials
+and keeping the remainder is an isometry for the sum norm
+with quotient weights $r^{w\cdot a_i}$. Replacing the monomial
+divisors by $h_i$ changes the inverse map by relative norm
+less than $1/2$, so the resulting division is invertible by
+a geometric series. The remainder of each $B_\alpha$ still
+satisfies \eqref{eq:component-division}. If nonzero, truncating
+at its first degree would exhibit its leading monomial as the
+leading monomial of a polynomial combination of the $G$ entries,
+contrary to the choice of remainder. Thus every $B_\alpha$
+vanishes on $G=0$ in this one smaller box. The zero ideal
+case follows directly by Taylor expansion. This proves relative
+openness, and hence the component assertion.
+
+\paragraph{From a slice to the joint variables.}
+Now let the base parameters vary jointly but use only
+\emph{rotation} variations in \eqref{eq:component-recursion}.
+The set $G=B_\alpha=0$ for all $\alpha$ is covered by countably
+many real analytic manifold patches contained in it. Indeed,
+on a chart where some equation is nontrivial, cover its zeros
+of each finite order by regular hypersurface charts of derivatives
+one order lower. Restrict all equations there and induct on
+dimension, stopping where all vanish. Use countably many
+charts throughout. Exclude the critical values of projection
+to $D$ on these patches by Sard's theorem. At each remaining
+point there is a local analytic section $(R(D),D)$ of its patch.
+
+On this section all the rotation estimates hold holomorphically
+on a common smaller complex box: the identities $G=B_\alpha=0$
+extend there, and \eqref{eq:component-recursion} supplies the
+bounds. Cauchy's estimates give the same decay after any number
+of derivatives along the section. In rotation coordinates the
+map $(h,D)\mapsto(R(D)+h,D)$ is locally invertible. Differentiating
+first in $h$ at zero and then along the section therefore gives
+all ambient mixed derivatives. This proves the last assertion.
+\end{proof}

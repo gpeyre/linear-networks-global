@@ -1,0 +1,504 @@
+\section{Opening a spectral tie}\label{sec:opening}
+
+At a tie $\beta_2=\beta_3$, the second distinct lost sum can jump
+upward. We show that the extra range in Theorem~\ref{thm:cap} persists
+on compact subsets when the singular values separate. This does not
+follow from continuity of the flow: an open set of failures could
+shrink to a null set as the gap closes. We rule this out by passing
+derivatives of all finite orders to the tied problem.
+
+\begin{theorem}[Persistence of the larger region]\label{thm:opening}
+Fix an ordered positive diagonal $D_*$ with $\beta_2^*=\beta_3^*$, and let
+$\ell_2^*$ be its second distinct lost sum. For every $b_0<\ell_2^*$ there
+is a neighborhood of $D_*$ such that for every ordered spectrum $D$
+in this neighborhood, Haar-almost every $R$ with
+\[
+ b_{\rm eff}(R^\top D)\le b_0
+\]
+succeeds. The argument gives no explicit radius.
+\end{theorem}
+
+For example, if $D_*=\diag(a,b,\ldots,b)$ with $0<a<b$, the two
+smallest distinct lost sums are $a+b$ and $2b$ in every dimension
+$d\ge3$. The theorem allows the test to reach any fixed threshold
+below $2b$ even after all the ties are broken.
+
+\begin{theorem}[Three dimensions: an open upper-gap regime]\label{thm:upper}
+For every $0<a<b$ there is a neighborhood of $(a,b,b)$ such that
+for \emph{each} ordered spectrum in this neighborhood, Haar-almost
+every rotation succeeds. Consequently almost every target in the
+corresponding open spectral region is learned.
+\end{theorem}
+
+For example, the simple-spectrum test near $(1,3,3)$ stops at a
+deficit close to $4$. Theorem~\ref{thm:opening} reaches any fixed
+threshold below $6$, provided the perturbation is sufficiently small.
+That neighborhood depends on the threshold. To obtain
+Theorem~\ref{thm:upper} we need a separate argument near the only
+rotation attaining $6$. We give it at the end of this section.
+
+\subsection{Uniform control near the most aligned failure}
+
+We prove the following local statement. In this section a failure is
+called interior if some open neighborhood of its initial rotation
+consists of failures with the same retained multiplicities for the
+given target.
+
+\begin{lemma}[No accumulation of interior failures]\label{lem:jets}
+Suppose $D_n\to D_*$ and $R_n\to R_*$. Assume that the limiting
+trajectory fails by losing the two smallest values of $D_*$, and that
+the failed trajectories for $(D_n,R_n)$ have limiting alignments
+tending to that of $(D_*,R_*)$. If the rotations failing with the
+limiting split have empty interior near $R_*$, the $R_n$ cannot all
+be interior failures.
+\end{lemma}
+
+We first establish the estimates used in the proof. Only this
+subsection and the next use the following moving coordinates. The two
+small singular values are kept together. Take $r=d-2$, $q=2$,
+$J$ as in \eqref{eq:chart}, and write
+\[
+ \begin{aligned}
+ U&=F\exp J(w),\qquad V=F\exp(-J(w)),\qquad
+ X=U\diag(B,t^{-1}Y)V^\top,\\
+ F^\top D F&=\begin{pmatrix}A&b^\top\\ b&C\end{pmatrix},\qquad
+ B=A+p+a,\qquad Y=-C^{-1}+y+z.
+ \end{aligned}
+\]
+Here $p,y$ are symmetric and $a,z$ skew; the lower-case $b$ in this
+proof is a matrix block. Choose the midpoint frame $F$ at entry by
+a smooth local section. Such coordinates exist by the inverse function
+theorem on the two Grassmannians: the midpoint and difference have
+differential $(v,w)\mapsto(v+w,v-w)$. Transport by $F'=FJ(v)$,
+where a prime denotes differentiation in $u=\int_{t_0}^t\dd s/\log s$.
+Set $L=\log t$, $h=L/t$. The frame is now free to rotate between
+\emph{all} retained and missing directions. The blocks satisfy \eqref{eq:openingG}.
+The even variables are $(A,C,b,p,y)$, and the odd ones $(w,a,z)$:
+transposing the predictor negates just the latter.
+
+\paragraph{The box and its estimates.}
+Use a small box of size $\rho$ in $b,p,y,w,a,z$. Keep the spectra of
+$A,C$ within $\rho$ of the limiting retained and missing lists,
+respectively. All constants can depend on $D_*$ but do not require
+a gap between these lists. Take $1/L(t_0)$ and $|D-D_*|$ smaller
+than $\rho$. Write $e=|b|+|w|$, using Frobenius norms. In this box,
+for some $c>0$ and a variable constant $K$, we have
+\begin{align}
+ v&=\tfrac12 b A+O(\rho e),&
+ w'&=-\tfrac12(CwA+wA^2)+O(\rho e),\label{eq:openingcross}\\
+ (|w|)'&\le-c|w|+K|b|(|a|+|z|),&
+ (|a|)'&\le-cL|a|+K\rho L|w|,\label{eq:openingfast}\\
+ (|z|)'&\ge ch|z|-K e|w|\quad(z\ne0),&
+ -(\tfrac12\norm{X-D}_F^2)'&\ge c e^2,\label{eq:openingslow}\\
+ (|p|)'&\le L(-c|p|+K\rho^2),&
+ (|y|)'&\le h(-c|y|+K(\rho^2+1/t))+K e^2 .
+ \label{eq:openingeven}
+\end{align}
+Upper bounds at zero use upper derivatives.
+For clarity we derive the estimates including their differentiability
+properties, since the argument below needs more than pointwise decay.
+
+Put $E=U^\top D V$, $\Omega=U^\top U'$, $\Xi=V^\top V'$.
+The cross system of Lemma~\ref{lem:chart} gives
+$\Omega_{ca}=\tfrac12 E_{ca}B^\top+O(e/L)$ and
+$\Xi_{ca}=\tfrac12 E_{ac}^\top B+O(e/L)$.
+The subscripts $a,c$ denote the leading and small blocks.
+Here $E_{ca}=b-Cw-wA+O(|w|^2)$ and
+$E_{ac}^\top=b+Cw+wA+O(|w|^2)$.
+The two velocities are $v\pm w'$ up to $O(|w|(|v|+|w'|))$.
+This proves \eqref{eq:openingcross}. The linear operator on $w$
+is uniformly negative definite. At $w=0$ the difference velocity
+vanishes if $a=z=0$, and otherwise is linear in $b$ with coefficients
+of size $O(|a|+|z|)$. This gives the sharper bound in
+\eqref{eq:openingfast}. The cross terms in the loss dissipation,
+multiplied by $L$, dominate $|E_{ca}|^2+|E_{ac}|^2\ge c e^2$ by
+the same integral expansion.
+
+The diagonal equations are
+\[
+ \begin{aligned}
+ B'&=L\K_B(E_{aa}-B)-\Omega_{aa}B+B\Xi_{aa},\\
+ Y'&=h[Y+\K_Y(E_{cc}-Y/t)]-\Omega_{cc}Y+Y\Xi_{cc}.
+ \end{aligned}
+\]
+The diagonal velocities and the differences $E_{aa}-A,E_{cc}-C$
+are $O(e|w|)$. The changes in $A,C$ cost $O(e^2)$ by
+\eqref{eq:openingG} and are symmetric. At the centers the two
+brackets have linearizations $-\K_A$ and
+$Z\mapsto-\K_{-C^{-1}}(C Z^\top C)$, respectively, in the latter
+case at $1/t=0$. These have the signs in Lemma~\ref{lem:chart}
+and preserve the symmetric/skew splitting. With the diagonal target
+blocks replaced by $A,C$, the skew equations vanish on symmetric
+arguments. This proves the remaining inequalities.
+In particular, after dividing the $p,a$ fields by $L$, all fields
+have uniformly bounded derivatives of each fixed order. The cross
+expansion has an $O(1/L)$ error also in derivatives, by differentiating
+the integrals with the weight $L\exp(-2Ls)$ as in
+Lemma~\ref{lem:chart}. These bounds use matrix powers on compact
+positive spectral intervals, with the scalar factors of $t$ removed.
+
+\paragraph{Why the orbits stay in the box.}
+Take any sufficiently small $\rho$, then a sufficiently late entry
+on the limiting trajectory, then $n$ sufficiently large. The entry
+errors can be made arbitrarily small in that order. The remaining
+loss drop can also be made arbitrarily small: the lost sums tend to
+the minimum, so the two lost values converge as a multiset to the
+bottom two, and the final loss is half their sum of squares. This
+holds on a small open neighborhood of each interior $R_n$ with the
+same split. Thus $\int e^2\,\dd u$ is small before any first exit.
+Since $|A'|+|C'|\le K e^2$, the two spectra stay in their windows.
+Also $\sup |b|^2\le |b(0)|^2+K\int e^2\,\dd u$
+by \eqref{eq:openingG}.
+
+The alignment ceiling yields
+\[
+ |z|^2\le K\bigl(|a|^2+|w|^2+|b||w|+
+  |\tr A-\tr C-m_\infty|\bigr).
+\]
+Indeed in the pairing with $\pol X$ the small block gains at least
+$c|z|^2$ relative to $-I$, the large block loses at most $K|a|^2$,
+and the diagonal target errors are $O(e|w|)$.
+The trace error is arbitrarily small by the integral bound.
+By \eqref{eq:openingfast}, $\max(|w|,|a|)$ stays bounded by its
+entry size plus $K\rho\sup|b|$. Finally \eqref{eq:openingeven}
+controls $p,y$ by their entry sizes plus
+$K(\rho^2+1/t_0+\int e^2\,\dd u)$. These strict bounds rule out
+exit. At a fixed sufficiently late entry the same proof works for
+perturbations of $R_n$ in a possibly $n$-dependent neighborhood.
+
+\paragraph{Exponential decay of the odd variables.}
+On these orbits, with $m=\max(|w|,|a|)$, one has
+\begin{equation}\label{eq:openingodd}
+ |z|\le m,\qquad m(u)\le m(0)e^{-c_1u}
+\end{equation}
+for some uniform $c_1>0$. Indeed $m'\le-cm+K|b||z|$ after reducing
+$c$. If $|z|>m$, then $\nu=m/|z|$ satisfies
+$\nu'\le-c\nu/2+K|b|$ as long as $\nu\le1$, by
+\eqref{eq:openingslow}. The cone persists, since the right side is
+negative at one and $(\log|z|)'\ge ch-K e\nu$ prevents a finite
+zero. Squaring the estimate for $\nu$ in the form
+$(\nu^2)'\le-c\nu^2/2+K|b|^2$ gives $\nu\in L^2(\dd u)$.
+Now $\int e\nu\,\dd u<\infty$ whereas $\int h\,\dd u=\infty$,
+contradicting boundedness of $z$. This proves \eqref{eq:openingodd}.
+
+\subsection{Passing finite derivatives through the closing gap}
+
+\begin{proof}[Proof of Lemma~\ref{lem:jets}]
+Suppose all $R_n$ are interior failures. Use a fixed analytic
+coordinate chart of initial rotations about $R_*$. We take derivatives
+in those coordinates, not in the spectra. We show that on the
+limiting trajectory every finite derivative of the moving variables
+has subexponential growth in $u$, and every finite derivative of the
+odd variables decays exponentially. Here subexponential means bounded
+by $C_\epsilon e^{\epsilon u}$ for each $\epsilon>0$. The box and
+entry time may depend on the derivative order and on $\epsilon$.
+
+\emph{Step 1: a forward estimate for all variables.}
+Fix an order $j\ge1$ and an arbitrarily small $\xi>0$. Write
+$D^i_R$ for order $i$ derivatives. For $1\le i\le 2j$,
+\begin{equation}\label{eq:openinggrowth}
+ |D_R^i(A,C,b,p,y,w,a,z)|\le K_i e^{i\xi u}
+\end{equation}
+on the neighborhoods just constructed, with constants independent
+of $n$ sufficiently large. To verify this, separate the fast variables
+$(p,a)$ from all the others. If $P_i,H_i$ denote the corresponding
+derivative norms, their upper derivatives satisfy
+\[
+ \begin{aligned}
+ P_i'&\le L(-cP_i+K\rho H_i+f_i),\\
+ H_i'&\le K\rho(H_i+P_i)+f_i ,
+ \end{aligned}
+\]
+where $f_1=0$ and $f_i\le K_i e^{i\xi u}$ by induction. Indeed the
+fast diagonal derivative divided by $L$ is $-\K_A+O(\rho)$
+and the other derivatives of the normalized fast field are $O(\rho)$.
+In the slow equations the only order-one linear terms are the
+negative operator on $w$ in \eqref{eq:openingcross} and
+\[
+ H\longmapsto\tfrac12(CH A-H A^2)
+\]
+on $b$, by \eqref{eq:openingG}. The latter is self-adjoint with
+largest eigenvalue at most $K\rho$ because every limiting retained
+value is at least every limiting missing value. This ordering is
+essential. All other derivative terms are $O(\rho)$ by the expansions
+above, including the $h$ terms. Products of lower derivatives have
+total order $i$. Integrate the fast inequality against its stable
+kernel and the slow one directly, on any finite interval, with the
+weight $e^{-i\xi u}$. The fast convolution of $L$ has norm at most
+$1/c$; the slow integral has norm at most $1/(i\xi)$.
+Taking $\rho$ sufficiently small compared with $\xi$ absorbs the
+terms in the two unknown weighted suprema. Initial derivatives are
+uniform by finite-time dependence. This proves \eqref{eq:openinggrowth}.
+The frame $F$ itself satisfies the same bounds: $F'=FJ(v)$ has
+skew generator, and all lower-order forcing terms satisfy the same
+product estimates, so integration gives the assertion inductively.
+
+\emph{Step 2: decay of derivatives without a uniform interior radius.}
+For each fixed $n$, the odd derivatives of orders $1\le i\le j$
+at $R_n$ decay at least as $e^{-c_1u/3}$ if $\xi$ is small enough.
+Indeed, approximate an order $i$ directional derivative on its open
+neighborhood by an order-$i$ difference formula exact through degree
+$2i-1$, with mesh $r=e^{-c_1u/(2i)}$. Taylor's formula,
+\eqref{eq:openingodd} and \eqref{eq:openinggrowth} bound it by
+\[
+ K_i\big(r^{-i}e^{-c_1u}+r^i e^{2i\xi u}\big).
+\]
+Use polarization for mixed derivatives. This argument only starts
+once the stencil fits inside the neighborhood; it gives finiteness,
+not yet a uniform bound, of the exponentially weighted norms.
+
+We obtain uniformity by solving the skew inequality backwards.
+Let $W_i,A_i,Z_i$ be the Euclidean norms of the derivatives of $w,a,z$
+at $R_n$. For $1\le i\le j$ one has
+\begin{align*}
+ W_i'&\le -cW_i+K\rho(A_i+Z_i)+f_i^o,\\
+ A_i'&\le L[-cA_i+K\rho(W_i+Z_i)+f_i^o],\\
+ Z_i'&\ge -K|w|Z_i-K\rho(W_i+A_i)-f_i^o .
+\end{align*}
+Here $f_i^o$ accounts for even derivatives and lower-order products.
+For the last inequality the $z$ derivative of the bracket multiplied
+by $h$ has positive symmetric part. The other $z$ derivative costs
+$K|w|$: the diagonal frame terms vanish identically at $w=0$.
+The remaining off-diagonal bounds follow from the same first
+derivatives as in Step 1. By transposition symmetry any term
+involving only even derivatives has coefficient $O(e^{-c_1u})$,
+since the odd fields vanish identically when $(w,a,z)=0$.
+All other forcing products contain a lower-order odd derivative.
+For the fast equation these assertions apply after division by $L$.
+
+Specifically, choose $0<\lambda<\min(c,c_1)/4$ and
+$2j\xi<\lambda/2$. Inductively use rates
+$\lambda_i=\lambda-2i\xi$. Then
+$f_i^o\le K_i e^{-(\lambda_i+\xi)u}$ by Step 1 and the preceding
+product rule: a lower odd factor of order $k<i$ costs
+$e^{-\lambda_k u}$ and all other factors cost at most
+$K_i e^{(i-k)\xi u}$. Integrate the first two inequalities forward
+and the last backward from infinity, with weight $e^{\lambda_i u}$.
+The terminal term vanishes by the difference argument, and the
+backward integrating factor is at most
+$\exp(K\int_0^\infty |w|\,\dd u)$, uniformly bounded by
+\eqref{eq:openingodd}. The three weighted suprema, already finite
+for each $n$, are bounded by a uniform constant plus $K'\rho$ times
+their sum, with $K'$ independent of $n$. After absorption this proves
+uniform exponential decay at order $i$.
+
+\emph{Step 3: return to the analytic graph.}
+Pass to the limit at each finite time by smooth dependence. The growth
+and decay conclusions hold at $R_*$, since we may take $\xi$ as small
+as desired. They also hold in the chart \eqref{eq:chart} at $D_*$,
+where the odd variables are $l-k,\skw p,\skw Z$. To see this, one
+may use the local section of the common frame near the limiting
+projector at each time. Changes of frame depend smoothly on the two
+leading subspaces and rotate $B,Y$ within their blocks, without
+mixing their scales. Their derivatives are uniformly bounded on a
+smaller neighborhood. The change commutes with transposition, so
+each derivative of an odd output contains an odd factor or an odd
+derivative. Passing from the section to the transported frame in
+\eqref{eq:chart} preserves the same estimates: the two frames differ
+by within-block orthogonal rotations commuting with $D_*$. More
+explicitly, if the local section is $F_s$, the transported frame
+has the form $F_s H$ where
+\[
+ H'=-\operatorname{blockdiag}(F_s^\top F_s')H .
+\]
+Indeed $\mathcal N^\perp$ is invariant under within-block rotations
+commuting with $D_*$, and the equation cancels exactly the two diagonal
+blocks of the body velocity. The coefficient and all its rotation derivatives have subexponential
+growth by the chain rule and the moving equations for the subspaces.
+Integration of the differentiated orthogonal transport preserves this
+growth. The change of basis is even under transposition.
+Changing the fixed entry time adds a constant to $u$ and does not
+affect the conclusions.
+
+Choose now one late entry time for the analytic graph of
+Lemma~\ref{lem:graph} at $D_*$. There are no $x_+$ variables since
+the retained values are the largest. Compare the actual family of
+entry points with the family obtained by keeping its stable inputs
+and replacing $\skw Z$ by its graph value. Their defining difference
+is analytic in the initial rotation and vanishes at $R_*$. If it
+has a first nonzero Taylor coefficient, take a line on which that
+coefficient is nonzero. The difference of the corresponding derivatives
+of the two trajectories solves the homogeneous variational equation
+along the limiting orbit, since all lower orders agree. It has zero
+stable inputs, subexponential growth, and bounded skew $Z$ component.
+For the graph family these bounds follow directly from the holomorphic
+contraction in Lemma~\ref{lem:graph}.
+
+Such a variation must vanish. Indeed the $x$ equation in $u$ is
+strictly stable, with forcing bounded by
+$K|x|(|\delta p|+|\delta Z|)$; the base $x$ decays exponentially.
+Thus $\delta x$ decays exponentially. The stable $p$ equation then
+bounds $\delta p$ (the frame terms involving $\delta Z$ have coefficient
+$O(|x|^2)$). The symmetric $Z$ equation has a stable log-time kernel,
+a small linear perturbation in $\dd t/t$, and integrable frame
+terms in $\dd u$ since $x,\delta x$ decay exponentially. Hence
+$\delta Z$ is bounded, using the bounded skew component.
+The variation consequently belongs to the contraction space of
+Lemma~\ref{lem:graph}, decreasing its exponential weight if needed.
+With zero stable data the linearized contraction has only the zero
+solution. This contradicts the choice of Taylor coefficient.
+
+All Taylor coefficients therefore vanish. Analyticity and
+Lemma~\ref{lem:local} give a neighborhood of failures with the
+limiting split, contrary to the hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:opening}]
+Otherwise take $D_n\to D_*$ with positive Haar measure of failures
+in the claimed region. There are finitely many splits for each $n$.
+Total collapse is confined to a point, and the other split basins
+are locally analytic by Lemma~\ref{lem:local}. Thus some $R_n$ in
+the region is an interior failure: use a countable cover by connected
+charts and the analytic zero-set theorem. Pass to a subsequence
+with $R_n\to R_*$. Success is open by the finite-time test, so
+$R_*$ fails. The lost sums along the sequence and at the limit are
+at most $b_0$ by Proposition~\ref{prop:gain}. Since $b_0<\ell_2^*$,
+the only possible limiting sum is the minimum $\ell_1^*$, and the
+alignments converge. Theorem~\ref{thm:cap} excludes interior at
+$R_*$. Lemma~\ref{lem:jets} gives the contradiction.
+\end{proof}
+
+\subsection{The remaining half-turn in dimension three}
+
+At $D_*=\diag(a,b,b)$, the only rotation with deficit at least
+$2b$ is $J_{e_1}=\diag(1,-1,-1)$. A nearby trajectory can spend a
+long time near this least aligned limit and then change its surviving
+axis. The next estimate allows the axis to turn through a large angle.
+
+\begin{lemma}[Exclusion near a commuting half-turn]\label{lem:turn}
+Let $d=3$. Suppose $D_n\to D_*\succ0$, $R_n\to J_{n_*}$, where
+$n_*$ is a unit eigenvector of $D_*$ and $R_n$ are not half-turns.
+One cannot have failures along this sequence with
+\begin{equation}\label{eq:turnmargin}
+ m_\infty+2\beta_3-\tr D\le-\delta
+\end{equation}
+for a fixed $\delta>0$, using the data of each member.
+\end{lemma}
+
+In particular the margin always holds locally for failures retaining
+$\beta_1$ or $\beta_2$, since the left side is then at most
+$-2\beta_1$. It holds for \emph{all} failures near any spectrum
+satisfying the strict triangle inequality $\beta_3<\beta_1+\beta_2$.
+
+\begin{proof}
+Use the rank-one frames of Section~\ref{sec:three}, now without
+normalization. All singular values of $D$ lie in a fixed interval
+$[c_0,K]$ with $c_0>0$. The small polar block $O$ is a planar
+rotation with angle $\theta$. In place of the weighted defect there
+use $r=|\cos(\theta/2)|$, so $|O+I|_F=2\sqrt2\,r$. As before put
+$\omega=|w|$, $\Lambda=t\lambda$, $L=\log\Lambda$ and $p=\lambda/(2L)$.
+The vector $b$ below is the cross block of $F^\top D F$.
+
+\emph{Uniform negativity in the small plane.}
+As long as $\omega$ is small, \eqref{eq:cross} and the ceiling give
+\[
+ d_0+\cos\theta\,\tr C=m+O(\omega)\le m_\infty+O(\omega).
+\]
+Writing $c_-\le c_+$ for the eigenvalues of $C$, direct
+diagonalization in the plane gives
+\[
+ 2\lambda_{\max}(\sym(O^\top C))
+ =\cos\theta\,\tr C+c_+-c_-
+ \le m_\infty+2c_+-\tr D+O(\omega)
+ \le-\delta+O(\omega).
+\]
+Here $d_0+\tr C=\tr D$ and $c_+\le\beta_3$. Thus
+$\cos\theta$ is bounded away from zero on the negative side and
+$\sym(O^\top E_{cc})\preceq-(\delta/4)I$ for small $\omega$.
+Merely knowing $\cos\theta<0$ would not suffice for anisotropic $C$.
+
+\emph{Weak coupling at late times.}
+In a box with $\omega$ small, $\Lambda\ge M$ large, $\lambda\le 2K$
+and $H$ in a fixed compact positive spectral interval, we claim
+\begin{align}
+ \dot\omega&\le p(-c\omega+C_1|b|r/L),\label{eq:turnw}\\
+ \dot r&\ge c r/t-C_1p(\omega|b|+\omega^2 r)\qquad(r>0),
+ \label{eq:turnr}\\
+ \dot m&\ge p(c |b|^2-C_1 r^2\omega^2).
+ \label{eq:turnm}
+\end{align}
+For \eqref{eq:turnw} keep the factor $1/L$ in the cross-velocity
+calculation of Lemma~\ref{lem:axis}. By \eqref{eq:cross}, the leading difference
+$E_{c1}-E_{1c}^\top$ is a negative definite linear term in $w$
+up to $O(\omega^3)$. At $O=-I$ the exact map preserves sums
+and differences, and the change is $O(|O+I|/L)$ uniformly for
+\emph{all} $O$, by the displayed formula for $M_r$ there.
+In particular $|\zeta|\le C_1p(|b|+\omega r)$.
+For \eqref{eq:turnm} the cross skew difference is the sum of
+$(O^\top-I)(ww^\top+a L_w)b$ and an error $O(r\omega)$.
+The first factor has least singular value bounded below because
+$\cos\theta<0$.
+
+For \eqref{eq:turnr}, temporarily ignore frame velocities.
+In dimension two the skew space is one-dimensional, so the polar
+equation of Lemma~\ref{lem:align} gives
+\[
+ \dot\theta=\frac{\Lmean(h_1,h_2)}{2t}
+ \big[-\sin\theta\,\tr C+O(\omega |b|+|\sin\theta|\omega^2)\big],
+\]
+where $h_i$ are the eigenvalues of $H$. This uses the symmetric and
+skew errors of $E_{cc}$ in \eqref{eq:cross}. Since
+$\sin^2(\theta/2)\ge1/2$, the principal term gives at least $cr/t$
+in $\dot r$. Planar angular velocities commute with $O$, so the frame
+correction costs at most $C_1\omega|\zeta|$ by the formula for
+$\Omega_{cc}-\Xi_{cc}$ in Lemma~\ref{lem:axis}. This proves
+\eqref{eq:turnr}, using $1/t\le p$. The unweighted angle is important:
+there is no derivative of $C$ in this inequality.
+
+\emph{Persistence and contradiction.}
+Choose the lower and upper bounds on $H$ sufficiently small and
+large, respectively, in terms of $c_0,K,\delta$. The extremal
+equation $t\dot h=h+h^2 e^\top O^\top E_{cc}e-h^3/t$ points
+inwards at both bounds for late times by uniform negativity.
+The equation for $\lambda$ has $E_{11}\ge c_0/2$ for small $\omega$.
+Thus $\Lambda$ cannot cross $M$ downwards once $t\ge4M/c_0$, and
+$\lambda$ cannot cross $2K$ upwards. Take $M$ large after fixing
+the interval for $H$.
+
+For $y=\omega/r$ and $0\le y\le y_0$ with $y_0$ sufficiently small,
+\eqref{eq:turnw}--\eqref{eq:turnr} imply
+\[
+ \dot y\le p(-cy/2+C_1|b|/L).
+\]
+Indeed the additional terms are at most
+$C_1p(|b|y^2+y^3)$, and $|b|\le K$. For large $M$ this preserves
+$y\le y_0$, hence small $\omega$, and the logarithmic lower bound
+on $r$ prevents a finite zero. Up to any finite time after entry,
+\[
+ \int py^2\le C_2+C_2(\log M)^{-2}\int p|b|^2,\qquad
+ \int p|b|^2\le C_2+C_2\int py^2
+\]
+by multiplying the last differential inequality by $y$ and
+integrating \eqref{eq:turnm}. The constants are independent of
+$M$ sufficiently large. Absorption gives finite integrals on the
+whole tail. Now \eqref{eq:turnr} gives
+$\tfrac{\dd}{\dd t}\log r\ge c/t-C_1p(y|b|+y^2)$,
+impossible since $r\le1$.
+
+It remains to justify entry with $r>0$ and $y<y_0$. At the
+commuting half-turn the surviving scalar tends to a positive
+eigenvalue and $H$ tends to the inverse target on the plane.
+Choose a fixed late time giving strict entry bounds. In coordinates
+aligned with the initial rotation axis, write the planar rotation
+as $-\exp Z$, $Z$ skew. At $Z=0$ the perturbed trajectory is
+symmetric, so $w=0$ and $O=-I$ at entry. At the limiting target the
+blocks decouple for every $Z$, hence $D_Zw=0$, whereas $D_ZO$
+is injective by the skew variational equation on the negative block,
+as in \eqref{eq:axisder}. Smooth dependence at this fixed time
+therefore gives $\omega=o(|Z|)$ and $r\ge c'|Z|$ on the sequence.
+This supplies the claimed entry and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+At $(a,b,b)$ one has $2\beta_3-\tr D=-a$. For nearby spectra
+every failure satisfies \eqref{eq:turnmargin} with $\delta=a$,
+by \eqref{eq:limit}. Lemma~\ref{lem:turn} gives a fixed neighborhood
+of $J_{e_1}$ in which only half-turns can fail, uniformly for these
+spectra after shrinking their neighborhood. On the compact complement,
+the fixed-axis bound $\ip R{D_*}\ge 2a-\tr D_*$ is strict since its
+unique minimizer is $J_{e_1}$. Thus $b_{\rm eff}$ is uniformly below
+$2b$ there, also for nearby $D$. Apply Theorem~\ref{thm:opening}
+with a fixed threshold strictly below $2b$. Half-turns are Haar-null,
+and the averaging argument of Section~\ref{sec:cap} transfers the
+conclusion to target space.
+\end{proof}

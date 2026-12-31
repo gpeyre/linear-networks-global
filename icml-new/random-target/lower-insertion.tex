@@ -1,0 +1,793 @@
+\section{Inserting a direction below the lost spectrum}
+\label{sec:below}
+
+An extra active value $r$ below two lost values creates two
+unstable common tilts. Continuing a single rotation from a tie,
+as in Proposition~\ref{prop:successive-insert}, detects at most
+one of them. We handle both at once when the original rotation
+is a half-turn in dimension three. The linear argument works
+more generally for a symmetric rotation with just one positive
+eigenvalue, in any odd dimension. Section~\ref{sec:multi-insert}
+then treats an arbitrary number of positive eigenvalues, for
+almost every initial negative space at each fixed spectrum.
+
+Write $D$ for the original simple positive diagonal target,
+of size $q+1$ with $q\ge2$ even, and let
+\[
+           R=2nn^\top-I,\qquad |n|=1 .
+\]
+The trajectory is symmetric of constant inertia. It retains
+one value $b$ and loses the remaining set $C$ of size $q$,
+by \eqref{eq:profile}. Append the scalar initial value one
+with target $r>0$ distinct from the original values and put
+\[
+                  k(r)=\#\{i\in C:i>r\},
+\]
+using values as labels. This is the increase in the number
+of ambient trapping equations.
+
+\begin{theorem}[Independent tests from one positive direction]
+\label{thm:below}
+In the enlarged problem vary the rotation by conjugations
+mixing the new axis with the original negative space $n^\perp$.
+The differential of the $k(r)$ new equations on these variations
+has rank $k(r)$ outside a locally discrete set in $(0,\infty)$,
+and rank at least $k(r)-1$ everywhere the spectrum is simple.
+In particular, for $q=2$ and $r<\min C$ it detects both new
+directions generically and at least one at every simple spectrum.
+
+On the joint rotation and spectrum slice, insertion preserves
+the bound \eqref{eq:jets-defect} with the same $p$, for
+\emph{every} such $r$. This conclusion holds for any finite
+number of distinct scalar insertions, including several below
+all the lost values.
+\end{theorem}
+
+For $q>2$ the count in this statement uses the full number
+of equations \eqref{eq:count}. We assert the count at the
+enlarged split itself; the transport theorem across changing
+splits still concerns two lost directions.
+
+\paragraph{Strategy.}
+In the symmetric variations connecting the two blocks there is
+a line of solutions decaying exponentially in training time.
+This line can be followed analytically in $r$ even when $k(r)$
+changes. It suffices to show that at one value of $r$ this line
+is transverse to $n^\perp$. We use $r$ \emph{above} the whole
+spectrum, where none of the new tilts is unstable. The main
+step is to resolve an initial time interval of length of order
+$(\log r)/r$ before comparing decay rates.
+
+\subsection{The fast line through ties}
+
+Write the base trajectory and the symmetric perturbations in
+the form
+\[
+  \widetilde X(t)=
+  \begin{pmatrix}M(t)&0\\0&z(t)\end{pmatrix},
+  \qquad
+  \delta\widetilde X(t)=
+  \begin{pmatrix}0&y(t)\\y(t)^\top&0\end{pmatrix},
+  \qquad \dot z=z^2(r-z),\quad z(0)=1 .
+\]
+Here $M(0)=R$ and $M$ does not depend on $r$.
+Transposition and reflection of the new axis preserve this
+variation space. Its intersection at time zero with the
+rotation tangent is precisely $y(0)\in n^\perp$: orthogonality
+requires $(R+I)y(0)=0$, and conjugations realize every such
+vector.
+
+\begin{lemma}[A line independent of the instability count]
+\label{lem:below-line}
+The initial vectors $y(0)$ whose solutions decay at some
+positive exponential rate in $t$ form a line $\mathcal F(r)$.
+It depends real analytically on $0<r<\infty$, including ties
+with $D$. At a simple spectrum it lies in the kernel of the
+new graph equations linearized on the ambient $y(0)$ space.
+Those equations have rank $k(r)$ on that space.
+\end{lemma}
+
+\begin{proof}
+Let $e_b$ be the surviving axis. In fixed coordinates the
+linear equation is
+\begin{equation}\label{eq:below-limit}
+ \dot y=\left[-\Lmean(b^2,r^2)e_b e_b^\top+o(1)\right]y .
+\end{equation}
+We check convergence locally uniformly also for complex $r$
+near a positive value. The scalar solution converges to $r$
+exponentially on such a neighborhood, by finite-time dependence
+followed by contraction near the simple stable zero. Differentiating
+\eqref{eq:flow}, the direct term is
+$-\Lmean(M^2,z^2)y$ by symmetric functional calculus, with
+the mean extended by zero at a zero first argument.
+It gives the displayed limit. In the derivative of a power
+of the squared predictor, the cross entry from an eigenvalue
+$x$ of $M$ to $z$ has multiplier
+\[
+        (x+z)\frac{(x^2)^s-(z^2)^s}{x^2-z^2},
+                     \qquad 0\le s\le1 .
+\]
+It is uniformly bounded, using the divided difference near
+coincidence away from zero. Writing $B_s$ for this multiplier
+applied spectrally to $M$, the remaining derivative is
+\[
+ \int_0^1\big[(r-z)z^{2(1-s)}I+|M|^{2(1-s)}(D-M)\big]B_s y\,\dd s .
+\]
+The bracket tends to zero for $s<1$ since $M\to b e_b e_b^\top$.
+Dominated convergence gives \eqref{eq:below-limit}. This
+calculation avoids dividing by a gap between $r$ and a target
+value.
+
+On a late half-line prescribe the $e_b$ component at entry,
+integrate it forwards and the orthogonal components backwards
+from zero at infinity. In the norm with weight
+$\exp(\gamma(t-t_0))$, $0<\gamma<\Lmean(b^2,r^2)$ at the real
+center, the integral operator on the $o(1)$ term is a contraction
+after shrinking the parameter disk and taking $t_0$ late.
+The resulting line is holomorphic locally and pulls back by
+the finite-time equation. The lines for different weights
+agree by uniqueness in the weaker space, moving entry later
+if needed. This also accounts for every exponentially decaying
+solution.
+
+At a simple spectrum the local graph is equivariant under
+reflection of the inserted axis and transposition. In the
+reflection-odd, transpose-even sector its only free unstable
+entries are exactly the $k(r)$ common tilts. At a fixed late
+entry the graph equations have identity derivative in these
+vertical entries. Invertibility and equivariance of finite-time
+transport give the rank at time zero. An exponentially decaying
+variation is tangent by the ambient dichotomy in the proof of
+Theorem~\ref{thm:response}: all normalized variations tend to
+zero even after the factor $t$ on the small block. This proves
+the lemma.
+\end{proof}
+
+If $\mathcal F(r)$ is transverse to $n^\perp$, that hyperplane
+and the kernel span the whole space. The restricted differential
+therefore has full rank. Restriction to a hyperplane can in any
+event cost at most one. Since containment of an analytic line
+in a fixed hyperplane is locally a scalar analytic equation,
+the linear assertion of Theorem~\ref{thm:below} will follow
+from the following lemma.
+
+\begin{lemma}[Large auxiliary values]\label{lem:below-large}
+For all sufficiently large $r$, no nonzero variation starting
+in $n^\perp$ decays exponentially in $t$.
+\end{lemma}
+
+\subsection{The comparison for large auxiliary values}
+
+\begin{proof}[Proof of Lemma~\ref{lem:below-large}]
+Write $M=x\,n_t n_t^\top-N_t S N_t^\top$ in a horizontal
+orthonormal frame $(n_t,N_t)$, with $x>0$, $S\succ0$,
+$n_0=n$, and write
+\[
+ (n_t,N_t)^\top D(n_t,N_t)=
+       \begin{pmatrix}A&b_0^\top\\ b_0&B\end{pmatrix},
+ \qquad \dot n_t=N_t h,\qquad \dot N_t=-n_t h^\top .
+\]
+Here $b_0=b_0(t)$ is a column, distinct from the surviving
+value $b$. The eigenvalue equations and the cross entry of
+\eqref{eq:flow} give
+\begin{equation}\label{eq:below-base}
+ \dot x=x^2(A-x),\qquad \dot S=-\K_S(B+S),\qquad
+ h=(xI+S)^{-1}\Lmean(x^2,S^2)b_0 .
+\end{equation}
+In particular $x$ is bounded above and bounded away from zero,
+$S\to0$, and $h$ is bounded and tends to zero.
+
+\paragraph{A common generator for rotations of the two blocks.}
+For $r>\|D\|_{\op}+1$ scalar comparison gives $z>x$ for $t>0$.
+Set
+\[
+          y=(zI-M)(n_t p+N_t v),\qquad p\in\R,\quad v\in\R^q.
+\]
+The vector in parentheses is the off-diagonal column of a
+skew generator whose commutator with $\widetilde X$ is the
+variation. For a constant generator $G$, differentiating
+conjugation equivariance gives
+\[
+ \dd_X f_{\widetilde D}(\widetilde X)\big[[G,\widetilde X]\big]
+   =[G,\dot{\widetilde X}]-\K_{\widetilde X}[G,\widetilde D],
+ \qquad \widetilde D=\diag(D,r).
+\]
+Here the derivative acts on the entire commutator. Allowing the
+generator to vary cancels the first commutator on the right.
+Thus its column $w=n_t p+N_t v$ solves
+$(zI-M)\dot w=\Lmean(M^2,z^2)(D-rI)w$. In the horizontal frame,
+\begin{equation}\label{eq:below-tilt}
+ \begin{aligned}
+   \dot p&=k_+\big((A-r)p+b_0^\top v\big)+h^\top v,\\
+   \dot v&=K_-\big(b_0p+(B-rI)v\big)-hp,\\
+   k_+&=\frac{z+x}{2\log(z/x)},\qquad
+   K_-=\frac{zI-S}{2\log(zS^{-1})}.
+ \end{aligned}
+\end{equation}
+The last fraction is spectral calculus with the continuous
+value at equality. All estimates below are uniform over
+nonzero initial data in the indicated hyperplane.
+
+\paragraph{Separation of the two mobilities.}
+Write $s=\|S\|_{\op}$. For a constant $c_0>0$ depending only
+on the old problem,
+\begin{equation}\label{eq:below-separation}
+      \log(x/s)\ge c_0\min(t,1),\qquad
+      \frac{\|K_-\|_{\op}}{k_+}
+          =\frac{z-s}{z+x}\frac{\log(z/x)}{\log(z/s)}<1
+                            \quad (t>0).
+\end{equation}
+Indeed, with $a=\lambda_{\min}(D)>0$, compare $x$ from below
+with $\dot X=X^2(a-X)$ and $s$ from above with
+$\dot Y=-Y^2(a+Y)$, both started at one. Then $X>Y$ for
+positive times, the initial log-ratio derivative is $2a$,
+and $X/Y\to\infty$. The formula follows by monotonicity of
+the logarithmic mean.
+
+\paragraph{The short interval where $z$ leaves one.}
+Let $t_r=2/r$. The apparent singularity in $p$ at zero is
+removable for the data considered here. In fact
+$v(0)=N_0^\top y(0)/2$ and
+\[
+                 p(0)=\frac{b_0(0)^\top v(0)}{r-A(0)} .
+\]
+To see this differentiate $n_t^\top y$ and $z-x$ at zero.
+The initial cross perturbation of $\widetilde X^2$ vanishes
+because $(R+I)y(0)=0$, so $\dot y(0)=-y(0)$, and
+$h(0)=b_0(0)/2$ by \eqref{eq:below-base}.
+
+For $f=|p|/|v|$, while $v\ne0$, \eqref{eq:below-tilt} gives
+the upper derivative bound
+\begin{equation}\label{eq:below-cone}
+    f'\le-r(k_+-\|K_-\|_{\op})f+C(1+k_+)(1+f)^2 .
+\end{equation}
+Up to $t_r$ and while $z\le2$, \eqref{eq:below-separation}
+gives $\|K_-\|_{\op}\le (1-c)k_+$ and $k_+\ge c$, uniformly
+for large $r$. A barrier $C_1/r$ therefore works. On the
+remaining interval $2\le z\le r$, $x=1+O(1/r)$ and
+$k_+\le Cr/\log r$. Dropping the negative term and integrating
+up to $t_r$ gives $f(t_r)=O(1/\log r)$. These barriers prevent
+$v$ from vanishing, by uniqueness. Thus the image of the
+initial hyperplane at $t_r$ is a graph over $v$ with slope
+tending to zero.
+
+Also $z(t_r)=r+O(r\e^{-c r})$. Indeed the time to reach $r/2$
+is $\int_1^{r/2}\dd z/[z^2(r-z)]=1/r+O((\log r)/r^2)$;
+thereafter $r-z$ decays at rate at least $r^2/4$.
+
+\paragraph{The time scale on which the hyperplane turns.}
+Put $l_r=r/(2\log r)$ and $\tau=l_r t$. On
+$1/\log r=l_rt_r\le\tau\le T$ for each fixed $T$, with $A_0=A(0)$,
+$B_0=B(0)$ and $b_*=b_0(0)$, we have
+\begin{equation}\label{eq:below-expand}
+ \begin{aligned}
+ k_+/l_r&=1+r^{-1}\big(1+2\tau(A_0-1)\big)+O_T(r^{-2}\log r),\\
+ K_-/l_r&=I+r^{-1}\big(-I-2\tau(B_0+I)\big)+O_T(r^{-2}\log r).
+ \end{aligned}
+\end{equation}
+Indeed $\log x=t(A_0-1)+O(t^2)$ and
+$\log S=-t(B_0+I)+O(t^2)$ by \eqref{eq:below-base}.
+Substitute in the two logarithmic denominators using
+$t/\log r=2\tau/r$ and the estimate on $z$.
+In particular the $\pm1$ terms from the numerators survive
+in the limit.
+
+Multiplying the entire column by $\exp(r\tau-\tau^2)$ leaves
+its subspace unchanged. The coefficient matrix of the resulting
+equation in $\tau$ converges uniformly on compact intervals to
+\begin{equation}\label{eq:below-inner}
+             H(\tau)=
+   \begin{pmatrix}
+    (1-2\tau)A_0-1&b_*^\top\\
+    b_*&(1+2\tau)B_0+I
+   \end{pmatrix}.
+\end{equation}
+Here the frame terms are $O(1/l_r)$ and disappear.
+Since the starting time $1/\log r$ tends to zero and the
+initial slopes tend to zero, the limiting hyperplane is the
+evolution by $H$ of $p=0$ from $\tau=0$.
+We need the slope at a sufficiently large
+\emph{fixed} $\tau$, not uniform convergence up to infinity.
+
+Diagonalize $B_0$ and choose eigenvector signs so that
+$b_*\ge0$ entrywise. Transport the normal $(1,0)$ by the
+negative transpose of \eqref{eq:below-inner}, writing it
+as $(d,-w)$. It satisfies
+\[
+  d'=(1+(2\tau-1)A_0)d+b_*^\top w,\qquad
+  w'=b_* d-\big(I+(1+2\tau)B_0\big)w .
+\]
+Thus $d>0$, $w\ge0$ by scalar variation of constants in each
+row. For $\tau\ge1$ the ratio $|w|/d$ has upper derivative
+at most $|b_*|-c\tau |w|/d$, so it tends to zero by comparison.
+This ratio is exactly the slope of the hyperplane. This is
+where the single positive eigenvalue is used: the normal has
+just one distinguished scalar coordinate.
+
+\paragraph{From a fixed rescaled time to infinity.}
+For a sufficiently large fixed $T$, at $t=T/l_r$ the
+whole image hyperplane lies in $|p|\le |v|/2$ for all large
+$r$, by continuous dependence on $[0,T]$. For all $t\ge t_r$,
+\begin{equation}\label{eq:below-tail}
+ 1-\|K_-\|_{\op}/k_+
+ \ \ge\ \frac{\log(x/s)}{\log(z/x)+\log(x/s)}
+ \ \ge\ \frac{c\min(t,1)}{\log r}.
+\end{equation}
+The second estimate uses \eqref{eq:below-separation} and the
+uniform positive lower bound on $x$. Also $k_+\ge c r/\log r$
+on this tail. Hence after $T/l_r$, increasing $T$ before
+taking $r$ large, the right side of \eqref{eq:below-cone} is
+strictly negative at $f=1$. The cone $|p|\le |v|$ persists
+forever.
+
+For each such fixed $r$, $\|K_-\|_{\op}+|h|\to0$.
+The second equation of \eqref{eq:below-tilt} now yields
+$|\dot v|\le o(1)|v|$. A nonzero $v$ cannot decay at any
+strictly positive exponential rate in physical time.
+Since $|y|\ge |(zI+S)v|\ge z|v|$, this proves
+Lemma~\ref{lem:below-large}.
+\end{proof}
+
+\subsection{The count at exceptional values}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:below}]
+Lemmas~\ref{lem:below-line} and~\ref{lem:below-large} give the
+linear assertion by analytic continuation of the line, not
+of a changing family of unstable spaces. We now explain how
+the joint count handles a drop of one at any number of inserted
+values.
+
+Denote the inserted values by $r_i$, their changes by $w_i$,
+and put $k_i=k(r_i)$. Ignore $k_i=0$ in the following choice
+of directions, keeping those axes fixed on the test disk.
+Take $x$ for all original joint coordinates. For the $i$th
+insertion let $t_i\in\R^{k_i}$ be coefficients of conjugations
+mixing that axis with the original negative space. Use the
+exponential of the sum of their skew generators. We choose
+$k_i$ independent columns so that, at $x=0,t=0$, the square
+derivative matrix $M_i(w_i)$ of the $k_i$ new rows has
+\[
+ \operatorname{rank} M_i(0)\ge k_i-1,\qquad
+                       \det M_i(w_i)\not\equiv0 .
+\]
+Indeed keep $k_i-1$ columns independent at zero. If no last
+column completed them analytically, the rank would be less
+than $k_i$ throughout a small interval, contradicting the
+linear assertion. At a full-rank point take a nonsingular minor.
+
+As in \eqref{eq:jets-block}, the old rows at $t=0$ are the
+old equations, and the new vector of rows for $i$ vanishes
+when $t_i=0$ by reflection. Its derivative in $t_i$ at
+$x=0,t=0$ depends only on $w_i$ by direct sums. A constant
+change of rows and columns arranges that the first $k_i-1$
+columns are independent at zero. Multiplying on the left by
+an analytic invertible matrix in $w_i$ turns $M_i$ into
+\begin{equation}\label{eq:below-minor}
+      \begin{pmatrix} I_{k_i-1}&d_i(w_i)\\
+                       0&m_i(w_i)\end{pmatrix},
+                \qquad m_i\not\equiv0 .
+\end{equation}
+This only requires inverting the selected minor near zero.
+For $k_i=1$ the matrix is just the scalar $m_i$.
+
+Use the disk
+\[
+                  t_i=\epsilon(\xi_i,w_i),\qquad
+             \xi_i\in\R^{k_i-1},\qquad \epsilon>0 .
+\]
+Its dimension is $n+\sum_i k_i$, with $n$ the original
+joint dimension. The disk is embedded locally: the $w_i$
+are spectral coordinates and the independent conjugation
+columns give independent rotation tangents, in disjoint
+cross blocks. Divide the new rows by $\epsilon$ and pass
+to the limit of each fixed jet. In that limit the original
+rows depend only on $x$ and, at $x=0$, the new rows are
+\[
+                \xi_i+w_i d_i(w_i),\qquad w_i m_i(w_i).
+\]
+After a triangular coordinate change in $\xi_i$ and division
+by units, these are $\xi_i$ and $w_i^{1+\operatorname{ord}_0 m_i}$.
+Modulo the original $x$ variables the quotient therefore has
+finite dimension at most $\prod_i(1+\operatorname{ord}_0 m_i)$.
+The reduction in \eqref{eq:jets-factor} applies verbatim:
+replace each $\xi_i$ or high power of $w_i$ by terms of
+strictly higher $x$ degree and use the original equations
+on the remaining coefficients. Upper semicontinuity at each
+jet order and \eqref{eq:jets-plane} give
+\[
+ H_{\rm new}(m)\le C(m+1)^{\widetilde n-n-\sum_i k_i}
+                              H_{\rm old}(m).
+\]
+This is the claimed preservation of the defect since the
+equation count increases by $\sum_i k_i$.
+\end{proof}
+
+\input{multi-insertion}
+
+\subsection{One constraint without symmetry}
+
+When the original rotation is arbitrary, one can still follow
+the fastest growing common tilt past the point where a second
+tilt becomes unstable. This continuation gives a partial version
+of Theorem~\ref{thm:below} for fully coupled original blocks.
+
+\begin{proposition}[Continuation of the largest rate]
+\label{prop:below-one}
+Let an arbitrary rotation at a simple spectrum lose two values
+$a<c$. For every inserted scalar $0<r<c$ outside a locally
+discrete exceptional set, the conjugation mixing its axis
+with $e_c$ detects at least one new equation. If the original
+joint count satisfies \eqref{eq:jets-defect} with defect bound
+$p$, appending any number of distinct scalar axes, keeping the
+spectrum simple, gives the same estimate with
+\[
+                        \widetilde p=p+\#\{r<a\}.
+\]
+The latter assertion includes exceptional insertions.
+\end{proposition}
+
+\begin{proof}
+Use the sector odd under reflection of the inserted axis in
+Proposition~\ref{prop:successive-insert}. In the $u$ clock
+the largest limiting slow rate $\lambda_c=r(c-r)/2$ is simple
+and positive throughout $0<r<c$. The other common rate
+$\lambda_a=r(a-r)/2$ changes sign at $a$, but stays strictly
+below it. Fix locally a weight
+\[
+                  \max(0,\lambda_a)<\gamma<\lambda_c .
+\]
+The initial data in this sector whose variations are
+$O(\exp(\gamma u))$ form a hyperplane analytic in $r$, also
+through $r=a$.
+
+Here are details of the continuation. Use fixed graph coordinates
+of the mixed spaces and the active error, with the old reference
+trajectory and the scalar solution as base. There is no small
+block variation in this sector. The slow linearization tends to
+the four diagonal rates in Proposition~\ref{prop:successive-insert},
+and the fast block divided by $L$ tends to a strictly negative
+diagonal matrix. The slow-to-fast coupling divided by $L$ and
+the fast-to-slow coupling tend to zero. This uses only the
+nonzero versus small predictor gap. The limits are uniform
+on small complex disks in $r$: the new scalar converges
+exponentially there and the cross formulas of
+Lemma~\ref{lem:chart} require no gap between target values.
+In particular one need not choose a graph of trajectories
+with a specified limiting split at the tie.
+
+Multiply the variation by $\exp(-\gamma u)$. At a late fixed
+entry integrate the single upper row backwards from infinity,
+the three other slow rows forwards and the fast block forwards.
+Use the limiting shifted diagonal for the slow kernels and the
+limiting unshifted fast diagonal multiplied by $L$ for the
+fast kernel. The latter integrates uniformly against $L\,\dd u$.
+The remaining coefficient norms, after division by $L$ in the
+fast row, are uniformly small on a late tail. This is a contraction
+on bounded paths, analytic in the parameter and with all but
+one initial coordinate free. Pull back to time zero. Different
+admissible weights give nested hyperplanes of the same dimension,
+hence the same hyperplane at each real parameter.
+
+The commutator variation in Proposition~\ref{prop:successive-insert}
+lies outside this hyperplane for $r<c$ near $c$: inside its
+expanding cone its distinguished component has logarithmic
+derivative tending to $\lambda_c$. Thus membership is a proper
+analytic condition throughout the connected interval $(0,c)$.
+Outside its locally discrete zero set the variation cannot
+be tangent to the trapping graph, whose mixed variations decay.
+This proves the differential assertion.
+
+For the joint assertion, each $r<a$ has two new rows. Pick
+one whose derivative in the tested direction is not identically
+zero near the reference value, which is possible by the first
+part. Discard the other row, enlarging the truncated quotient.
+Use the same one-row test for each $a<r<c$; no test is needed
+above $c$. The disk and reduction of Proposition~\ref{prop:jets-insert}
+apply to these selected rows without change. Exactly one
+equation per $r<a$ was left uncounted, as claimed.
+\end{proof}
+
+\paragraph{A test at the lower tie.}
+It is possible to reduce the search for two independent
+responses to a single growing response in a problem with
+a repeated singular value. This test involves only the linear
+equation along an explicit direct sum. At the tie we make no
+claim about nearby nonlinear trajectories.
+
+\begin{proposition}[A neutral variation supplies the second test]
+\label{prop:below-tie}
+In Proposition~\ref{prop:below-one}, append the scalar with
+target $r=a$. Suppose some rotation tangent mixing its axis
+with the old block has a response in the odd sector that is
+not $O(\exp(\gamma u))$, where $\gamma=a(c-a)/4$.
+Then for $0<r<a$ the two new equations have rank two on the
+mixing tangents outside a locally discrete set. For the joint
+count one can omit \emph{every} insertion below $a$ of rank
+at least one from the penalty $\#\{r<a\}$, including those
+of rank exactly one.
+\end{proposition}
+
+\begin{proof}
+In the reflection-odd sector denote by $E_1(r)$ the hyperplane
+of the preceding proof, and by $V$ the initial mixing tangents
+of the enlarged rotation. This space is independent of $r$.
+There is a second analytic subspace
+\[
+ E_2(r)=\{\text{initial odd data with response }
+                     O(\exp(-r^2u/2))\},\qquad 0<r<c .
+\]
+Indeed, $-r^2/2$ lies strictly between the largest difference
+rate $-r(a+r)/2$ and the smaller common rate $r(a-r)/2$.
+Locally fix a weight in this gap and use exactly the preceding
+contraction, now integrating both common coordinates backwards.
+It gives codimension two; nestedness again makes the choice
+of weight immaterial. In particular $E_2\subset E_1$, even
+at $a$. Below $a$, $E_2$ is the kernel of the two new
+differentials in the ambient odd sector: such decaying
+variations are tangent by the dichotomy, and the codimensions
+agree.
+
+At $r=a$ conjugate the enlarged rotation in the plane of the
+new axis and the lost axis of value $a$. The variation at time
+$t$ is exactly the commutator with the predictor, as the
+generator commutes with the target. It is bounded in the
+mixed and active coordinates and its common tilt tends to a
+nonzero constant. Thus it belongs to $V\cap E_1(a)$ but
+not to $E_2(a)$. The hypothesis gives a second vector of $V$
+outside $E_1(a)$. Together they span the quotient by $E_2(a)$.
+Their independence modulo $E_2(r)$ continues analytically
+except at isolated zeros throughout $(0,c)$. This proves
+the rank assertion.
+
+At any simple insertion below $a$ of rank at least one, a
+two-column minor is therefore not identically zero and can
+be chosen with at least one nonzero entry at the reference.
+Apply \eqref{eq:below-minor} and the same disk reduction to
+that pair of columns. Arbitrary mixing tangents can be used
+here: exponentiate their skew generators on the right of
+the enlarged rotation. Reflection still kills the corresponding
+rows when that insertion's parameters vanish. At a rank-zero
+insertion keep just the row of Proposition~\ref{prop:below-one}.
+\end{proof}
+
+\subsection{Consequences for arbitrary triples}
+
+\begin{lemma}[How far up the spectrum to test]\label{lem:below-cutoff}
+Let $d\ge4$. At a simple spectrum suppose a rotation on three
+axes, with identity elsewhere, loses the pair $I_*=\{i_0,j_0\}$,
+$i_0<j_0$. Suppose the joint count \eqref{eq:jets-defect}
+has defect bound $p$. Set
+\[
+ m_*=\min(i_0,j_0-2),\qquad h=\max(p,2m_*-5).
+\]
+One can take $h=p$ if $\mathsf E(1,j_0)$ holds.
+There is a full neighborhood of almost-sure convergence
+provided \eqref{eq:successive-test} holds at each pair
+$I\prec I_*$ with $2\le k_I\le h$, where
+$k_{\{r,s\}}=r+s-2$ in index notation.
+\end{lemma}
+
+There is no test for $h\le1$. For $h=2$ it suffices that
+$\beta_3<\beta_1+2\beta_2$. In general, since $s\le h+1$
+and $s\le j_0$ for every tested pair, $\beta_{\min(j_0,h+1)}<2\beta_1$
+suffices by the comparison after \eqref{eq:successive-test}.
+
+\begin{proof}
+If the index comparison in \eqref{eq:transport-list} fails,
+then $r\le m_*-2$ and $s\le m_*$, so $k_{\{r,s\}}\le 2m_*-4$.
+The spectral comparison holds for all pairs when
+$\mathsf E(1,j_0)$ holds. Thus for $k_I\ge h+2$ transport
+always applies. By Corollary~\ref{cor:jets-count} these nearby
+failures have a countable covering of joint codimension at least
+$k_I-p\ge2$. Their union is relatively closed by
+Theorem~\ref{thm:ordered}.
+
+On almost every nearby spectral slice remove this closed
+family from a rotation ball. As in Theorem~\ref{thm:jets-tube},
+slicing preserves the codimension bound and the remaining
+open domain is path connected. It contains a success by
+Theorem~\ref{thm:ray} on the triple. By Theorem~\ref{thm:ordered}
+all nearby lost pairs are $\preceq I_*$. A cone point within
+the domain between failure types can only start from a pair
+of cost at most $h+1$. Every strictly intermediate pair
+has cost between $2$ and $h$, since the cost increases strictly
+in the pair order. The assumed strict tests persist nearby,
+so Theorem~\ref{thm:successive} applies at generic spectra.
+
+Such cone points cannot accumulate at the reference.
+Passing to fixed signs, Proposition~\ref{prop:successive-closed}
+would give a symmetry negating the missing angle there.
+On the triple the active error is scalar, contradicting
+the odd tangent argument of Theorem~\ref{thm:successive-tube},
+which uses no index order within the triple. Shrink the ball
+and spectral neighborhood to exclude these points. Positive
+measure of failures in the remaining domain would give interior
+of one type by analyticity. An interior ball tangent to its
+complement on the way to a success gives exactly the excluded
+cone point, as in Theorem~\ref{thm:jets-tube}. Adding back the
+removed null sets and applying Fubini proves the lemma.
+\end{proof}
+
+\begin{theorem}[Three-axis half-turns]\label{thm:below-triples}
+For $d\ge4$ at a simple spectrum take a half-turn on any three axes,
+with the remaining axes fixed. Write $\{i_0,j_0\}$, $i_0<j_0$,
+for its lost indices. There is a full neighborhood of almost-sure
+convergence if
+\begin{equation}\label{eq:below-scope}
+   \min(i_0,j_0-2)\le3
+                \qquad\text{or}\qquad
+                    \mathsf E(1,j_0) .
+\end{equation}
+In particular the conclusion holds for every such half-turn
+in dimensions four and five, at any simple positive spectrum.
+The half-turn itself fails.
+\end{theorem}
+
+\begin{proof}
+Restrict first to the three axes. For the two possible pairs
+containing the smallest of the three values the defect in
+\eqref{eq:jets-defect} is at most one by the three-dimensional
+argument in Theorem~\ref{thm:jets-tube}. Loss of the two largest
+requires the signed rotation by Theorem~\ref{thm:middle}, and
+gives defect zero by Lemma~\ref{lem:signs}. Restore every other
+axis by Theorem~\ref{thm:below}. In particular axes below both
+lost values cost no further defect. Under either alternative
+of \eqref{eq:below-scope}, Lemma~\ref{lem:below-cutoff} applies
+with $h\le1$.
+\end{proof}
+
+\begin{corollary}[Rotations away from the smallest axes]
+\label{cor:below-rotations}
+Fix any three indices $i<j<k$ in dimension $d\ge4$ with
+$\beta_k\le(13/5)\beta_i$. If $j\le3$, $k\le5$ or
+$\mathsf E(1,k)$ holds, there is a full neighborhood of
+\emph{all} rotations on these axes, with identity elsewhere,
+where almost every target succeeds.
+\end{corollary}
+\begin{proof}
+On the three axes every failure is a half-turn by
+Theorem~\ref{thm:weighted}. Its two lost indices satisfy
+\eqref{eq:below-scope}. Use Theorem~\ref{thm:below-triples},
+openness at successful rotations and compactness.
+\end{proof}
+
+For example, the values $(\epsilon,1,3/2,2)$ with any
+$0<\epsilon<1$ allow arbitrary rotations of the \emph{last}
+three axes, with all entries allowed to vary in the resulting
+neighborhood. The condition number can be arbitrarily large.
+There is no uniform radius as $\epsilon\downarrow0$ asserted
+here.
+
+\begin{corollary}[All triples with one small singular value]
+\label{cor:below-outlier}
+In any dimension $d\ge4$ take a simple positive spectrum with
+$\beta_d\le8\beta_2/5$. There is no restriction on
+$\beta_2/\beta_1$.
+There is a full neighborhood of the union of \emph{all}
+three-axis rotation families at this spectrum where almost
+every target is learned.
+\end{corollary}
+\begin{proof}
+The second test in~\eqref{eq:transport-spectrum} holds on
+$[1,d]$ and hence on every subinterval. For triples containing
+axis one apply Corollary~\ref{cor:jets-triple}, including the
+signed exception. For all other triples the ratio is at most
+$8/5<13/5$, so Corollary~\ref{cor:below-rotations} applies.
+Compactness gives a finite subcover. The neighborhood permits
+perturbations of all singular values and frames; its radius
+may depend on the spectrum.
+\end{proof}
+
+\begin{corollary}[A test independent of the largest value]
+\label{cor:below-prefix}
+At a simple spectrum in dimension $d\ge4$ fix $i<j<k$ and put
+\[
+        H=\max\{i,2\min(j,k-2)-5\}.
+\]
+If $\beta_{\min(k,H+1)}<2\beta_1$, some full neighborhood of
+all rotations on $i,j,k$ has almost-sure convergence.
+In particular, for $k\ge 2j$ the test involves only indices
+strictly below $k$, however large $\beta_k$ is.
+For a neighborhood of each rotation other than the signed
+one reversing $j,k$, it suffices to use $H=\max(i,2i-5)$.
+\end{corollary}
+
+\begin{proof}
+Every half-turn has $p\le1$ by the preceding count.
+Every other failure loses a pair starting at $i$, since
+losing the two largest values requires the signed half-turn.
+On the triple its defect is at most one by Theorem~\ref{thm:ray}
+and the nonzero germ argument of Theorem~\ref{thm:jets-tube}.
+There are just $i-1$ insertions below both losses.
+Proposition~\ref{prop:below-one} thus gives $p\le i$ in all
+cases. Also $m_*\le\min(j,k-2)$, with $m_*\le i$ except at
+the indicated signed rotation. Apply Lemma~\ref{lem:below-cutoff}
+with $h\le H$, then openness at successes and, for the whole
+family, compactness.
+\end{proof}
+
+\begin{corollary}[One smaller axis]\label{cor:below-second}
+Take the triple $2,j,k$ with $2<j<k\le d$ and values
+$a=\beta_2$, $b=\beta_j$, $c=\beta_k$.
+Except possibly for the signed rotation reversing $j,k$, every
+rotation on this triple has a full neighborhood of almost-sure
+convergence if at least one of the following holds:
+\begin{equation}\label{eq:below-second}
+ \beta_3<\beta_1+2\beta_2,\qquad
+ (1+b/a)^2\,\frac{\log(c/a)}{1-a/c}\le49,\qquad c\ge13b .
+\end{equation}
+The signed rotation is also covered for $j=3$ or $k\le5$.
+In particular $j=3$ and $b/a\le13/5$ suffice for the entire
+family independently of $c$ and of the first singular value.
+\end{corollary}
+
+\begin{proof}
+The signed case follows from Theorem~\ref{thm:below-triples}
+in the indicated range. Every other failure loses a pair with
+first index two, so transport applies to all nearby pairs.
+Half-turns of this type are covered by the same theorem.
+For a nonsymmetric failure, loss of $a,b$ has defect bound
+zero on the triple by Theorem~\ref{thm:ray} and the one-equation
+argument of Section~\ref{sec:jets}. By Proposition~\ref{prop:below-one}
+the enlarged bound is at most one. Lemma~\ref{lem:below-cutoff}
+therefore applies with $h\le1$.
+This settles both alternatives from \eqref{eq:weighted-uniform},
+since Theorem~\ref{thm:weighted} then excludes nonsymmetric loss
+of $a,c$.
+
+Suppose finally that $\beta_3<\beta_1+2\beta_2$ and the triple
+loses $a,c$. The defect bound on the triple is at most one
+by Theorem~\ref{thm:ray}, hence at most two after insertion.
+Lemma~\ref{lem:below-cutoff} now applies with $h\le2$: only
+the pair $\{1,3\}$ can require a test.
+\end{proof}
+
+\paragraph{Coverage in dimensions four and five.}
+We record what follows from insertion alone; the additional
+argument in Corollary~\ref{cor:int-four} will remove the
+spectral restrictions in dimension four.
+In dimension four the only triple omitting the smallest
+value is $2,3,4$. Thus $\beta_3/\beta_2\le13/5$ or
+$\beta_4\ge13\beta_3$ suffices for a full neighborhood of
+all three-axis rotations: apply Corollary~\ref{cor:below-second}
+to this last triple and Corollary~\ref{cor:jets-triple} to
+the other three. In dimension five the bounds
+$\beta_4/\beta_2\le13/5$ and $\beta_5/\beta_3\le13/5$ together
+suffice. Indeed Corollary~\ref{cor:below-rotations} covers
+$3,4,5$, Corollary~\ref{cor:below-second} covers triples
+starting at two, and Theorem~\ref{thm:below-triples} handles
+the possible signed exceptions in Corollary~\ref{cor:jets-triple}.
+In each case compactness gives a common neighborhood at the
+specified spectrum. Its radius is unknown.
+
+\paragraph{Beyond the spectral tests.}
+In the remaining nonsymmetric case on $2,j,k$,
+Corollary~\ref{cor:connected-triple} below will bypass
+the spectral tests by analyzing the second exchange. The only
+obstruction left by this proof is loss of $a,c$ with a
+possible defect of two. If the single response test of
+Proposition~\ref{prop:below-tie} holds on this triple and the
+insertion at $\beta_1$ has rank at least one, the defect is
+at most one. The argument for Theorem~\ref{thm:below-triples}
+then gives the same neighborhood conclusion without any of
+the inequalities in \eqref{eq:below-second}. For a fixed
+triple passing the tie test, this works outside at most a
+locally discrete set of $\beta_1\in(0,a)$.
+
+\paragraph{What remains.}
+The linear calculation for a symmetric original block with
+one positive direction uses two special features. Its fast
+space among symmetric cross variations is a line, so loss of
+rank is at most one. Moreover its limiting normal equation
+can be made cooperative by signs alone. For a general original
+rotation the left and right mixed variations are different;
+the initial constraint $y(0)\perp n$ and the scalar normal
+argument do not apply. Proposition~\ref{prop:below-one}
+detects one of the two new constraints generically in that
+setting. We do not know whether the extra response required
+at the lower tie in Proposition~\ref{prop:below-tie} always exists.
+Also, in higher dimensions
+\eqref{eq:below-scope} need not hold even at a symmetric
+reference. Thus neither the general two-direction case nor
+larger losses at a fully coupled target are settled by this
+calculation.

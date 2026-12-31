@@ -1,0 +1,582 @@
+\section{Competing rotations and the last recovery}\label{sec:cluster}
+
+A near tie of the smallest target singular values creates a problem
+for the fastest-mode argument. Several rotations can become visible
+at the same time, and the difference of the two largest growth
+exponents can be arbitrarily small. We treat all rotations of the
+fourth direction into a cluster of small directions together.
+The argument also removes the strict loss in the exponent
+\eqref{eq:delayed-power} at a fixed simple spectrum.
+
+\subsection{A volume estimate for a cluster}
+
+Keep $J=\{1,2,3,4\}$, $P=J^{\rm c}$ and the rates $\alpha_{ij}$
+of Section~\ref{sec:delayed}, using the value one at equality.
+Fix a reference spectrum $D^\circ$ with
+\begin{equation}\label{eq:cluster-assume}
+ \beta^\circ_1=\cdots=\beta^\circ_k<\beta^\circ_{k+1},
+ \qquad \beta^\circ_3<\beta^\circ_4,\qquad
+ \beta^\circ_3<2\beta^\circ_1+\beta^\circ_2,
+ \qquad 1\le k\le3.
+\end{equation}
+When $P$ is nonempty require also $\beta^\circ_4<\beta^\circ_5$.
+For spectra $D$ close to $D^\circ$ define
+\[
+ \mathcal I=\{(i,4):1\le i\le k\},\qquad
+ \gamma=\max_{\substack{i<j,\ i,j\in J\\(i,j)\notin\mathcal I}}
+                   \alpha_{ij},\qquad
+ \alpha_-=\min_{i\le k}\alpha_{i4}>\gamma .
+\]
+The gap here is \emph{between groups}. All rates without a circle
+are computed at the actual spectrum. As in Section~\ref{sec:delayed},
+assume that $R^\circ$ loses $J$ at $D^\circ$ and that the six
+skew equations restricted to rotations have full rank. For $d=4$
+use $R^\circ=-I$. Examples in any dimension are the block starts
+of Proposition~\ref{prop:block-response}.
+
+\begin{theorem}[Simultaneous escape directions]\label{thm:cluster}
+There are neighborhoods of $D^\circ,R^\circ$ in which the following
+holds. Center a ball of radius $h$ at any nearby rotation $R_*$ losing
+$J$ for the given $D$. The fraction of failed starts in the ball
+for Haar measure is bounded, uniformly for small $h$, by
+\begin{equation}\label{eq:cluster-power}
+ C h^{\nu_k(D)},\qquad
+ \nu_k(D)=\frac{\sum_{i=1}^k\alpha_{i4}}{\gamma}-k>0 .
+\end{equation}
+More precisely, in smooth local coordinates $(s,z_f,z_s)$ with
+$z=(z_f,z_s)\in\R^k\times\R^{6-k}$ and loss of $J$ given by $z=0$,
+all failures up to a null set satisfy
+\begin{equation}\label{eq:cluster-tube}
+           |z_f-\psi(s,z_s)|\le C |z|^{\alpha_-/\gamma}
+\end{equation}
+for a Lipschitz map $\psi$ with $\psi(s,0)=0$.
+In dimension four use $Z=\log(-R)$ and the entries in $\mathcal I$
+as $z_f$, with all other upper triangular entries as $z_s$. When
+$k=3$ one may take $\psi=0$ and replace $|z|$ by $|z_s|$ in
+\eqref{eq:cluster-tube}.
+\end{theorem}
+
+For example, near $(1,1,1,B)$, $B>1$ fixed, this gives a test on
+the three entries $(Z_{14},Z_{24},Z_{34})$ rather than
+on the fastest entry $Z_{14}$ alone. The exponent tends to
+\[
+                 3\left(\frac{\sinh(\log B)}{\log B}-1\right)
+\]
+as the lower three values coalesce. The single-mode estimate tends
+to zero in the same limit. The volume bound uses the product of
+the three expansion factors and can be better than cubing the
+width in \eqref{eq:cluster-tube}. A Haar-null conclusion alone does
+not give a conditional probability on a prescribed lower-dimensional
+slice.
+
+\paragraph{Proof outline.}
+At exit from the four-direction chart we separate the skew entries
+in $\mathcal I$ from the others. If the others are sufficiently
+small, a change of basis at the limiting tie puts the exit on the
+planar profile of Section~\ref{sec:delayed}. This comparison has no
+prescribed accuracy relative to the exit time. In particular the
+last returning direction may turn by order one before it is learned.
+We first prove a uniform estimate through this motion. It shows
+that the remaining angle is transverse to failure. We then bound
+the volume of starts for which the other skew entries were already
+significant at exit.
+
+\subsection{The final scalar need not recover in a fixed direction}
+
+At the last scalar passage of Section~\ref{sec:delayed} the old
+directions are already learned to exponential accuracy. In the
+remaining three-dimensional space the predictor has one positive
+direction of size $M/T$ and a nearly negative pair of size $1/T$.
+We now allow the positive direction to move freely among those
+three coordinates. The key distinction is between a rotation of
+both frames and a change of their difference.
+
+Use the notation of Lemma~\ref{lem:inverse-pass} with old set
+$P\cup\{4\}$, and write $D_3$ for the target on the bottom three.
+Within these three directions take the midpoint frames of
+Section~\ref{sec:switch}, with blocks
+\[
+ X_3=F\exp J(w)\diag(a,Y/T)\exp J(w)F^\top,\qquad
+ F^\top D_3 F=\begin{pmatrix}A&b^\top\\ b&C\end{pmatrix},
+ \qquad Y=-S_\phi H S_\phi .
+\]
+Here $A,a$ are scalar, $S_\phi=\exp(\phi J_2/2)$ and $H\succ0$.
+The two equal exponentials in the formula for $X_3$ result from
+transposing the right frame. We work at fixed $T$ in the derivative,
+starting on the section $a=M/T$. Denote variations by $\delta$.
+
+\begin{lemma}[Transfer through a moving positive direction]
+\label{lem:cluster-last}
+Take $M$ sufficiently large and fixed. Suppose $T\to\infty$,
+the old errors and their variations are $O(\exp(-cT/\log T))$
+at entry, $H$ stays in a fixed compact positive interval there,
+and $w,\phi\to0$. Assume the entry variations are bounded.
+For a family of failures differentiable in the perturbation
+parameter at each member of the sequence,
+\[
+                 \delta w(0)\to0\quad\Longrightarrow\quad
+                 \delta\phi(0)\to0 .
+\]
+Here a family means a curve of failures on some open interval
+about the start; the interval may shrink along the sequence.
+The estimates are uniform near \eqref{eq:cluster-assume}.
+\end{lemma}
+
+\begin{proof}
+\textit{The passage clock.}
+Stop at $a=a_0$ with $a_0>0$ small and fixed. Use
+\[
+ L=\log(Ta),\qquad u=\log(L/\log M),\qquad
+ \frac{\dd u}{\dd t}=\frac{a(E_{11}-a)}{L},\qquad
+ \omega=\frac{L}{Ta},
+\]
+where $E_{11}$ is the target pairing on the returning singular
+line. A prime below means $\dd/\dd u$. The terminal value is
+$U=\log(\log(Ta_0)/\log M)$. On a small tilt box
+$E_{11}=A+O(|w|^2)$ up to exponentially small old errors, so the
+clock increases. Two useful integrals are
+\[
+        \int_0^U L^{-1}\,\dd u\le1/\log M,\qquad
+        \int_0^U\omega\,\dd u\le1/M .
+\]
+As in Lemma~\ref{lem:inverse-pass} the old errors can be dropped
+at a cost $\epsilon_T=\exp(-c' T/\log T)$ in values and one
+derivative, reducing $c'$ as needed. Indeed the complement of the
+old set has norm $O(a)$ independently of the direction of the
+moving line, so the same integral in $\xi=1/(Ta)$ applies.
+On the compact sets below the reduced equations in $u$ have
+bounded derivatives, giving at most $\exp(KU)$ growth for the
+variations, including those of the orthogonal frame. This factor
+is only a power of $\log T$ and is harmless in the old estimates:
+one can bootstrap a bound $T$ instead of one for the other
+derivatives in that proof. All equations below allow these
+exponentially small errors.
+
+\paragraph{Bounds on values.}
+Write $F'=FJ(v)$. The cross equations \eqref{eq:rec-cross} in
+this clock give
+\begin{align}
+ v&=\frac{b}{2(A-a)}
+       +O\big((|w|+1/L)(|b|+|w|)\big),\label{eq:cluster-v}\\
+ |w|'&\le(-\lambda+\zeta)|w|+K|\phi|/L+\epsilon_T,\qquad
+ \lambda=\frac{A+\lambda_{\min}(C)}{2A},\label{eq:cluster-w}\\
+ |\phi'|&\le K|w|+K\omega|\phi|+\epsilon_T .
+                                                       \label{eq:cluster-phi}
+\end{align}
+Here $\zeta>0$ is arbitrarily small after choosing the tilt box and
+$a_0$ small and $M$ large. Indeed the cross target entries are
+$b\mp(C+A I)w+O(|w|^2)$, the cross velocities before division
+by the clock speed are $a/(2L)$ times these entries up to the
+relative remainder of \eqref{eq:rec-vel}, and the diagonal frame
+velocities in $u$ are $O(|w|(|b|+|w|))$. At $w=0$ the difference
+of the cross velocities vanishes for $\phi=0$ and depends on
+$\phi$ only in the $O(1/L)$ remainder. The $Y$ equation has
+intrinsic term $\omega\K_Y(E_{cc}-Y/T)/(E_{11}-a)$ and the two
+diagonal frame terms. This gives \eqref{eq:cluster-phi} by
+transposition, and $|H'|\le K(\omega+|w|)+\epsilon_T$.
+The expansions have the same smooth coefficient bounds through
+two derivatives as in \eqref{eq:pass-h}--\eqref{eq:pass-y}.
+
+Integrating \eqref{eq:cluster-w} forward gives
+$\int_0^U |w|\le K(|w(0)|+\sup|\phi|/\log M+U\epsilon_T)$.
+Integrating the angle forward and absorbing shows that both odd
+variables stay $o(1)$ and $\int |w|=o(1)$. The bound for $H$
+then keeps it strictly inside a slightly enlarged compact interval,
+choosing $M$ large enough first. This proves continuation to $U$.
+The equation $A'=2b^\top v$ gives $\int_0^U |b|^2\,\dd u\le K$
+by \eqref{eq:cluster-v} and boundedness of $A$.
+
+\paragraph{A boundary condition from future failure.}
+At $U$ combine the returning line with the old block. Wait a
+fixed physical time long enough to make the large-block error
+small. In the limit $T\to\infty$ the scalar on this fixed interval
+obeys $\dot a=a^2(A-a)$, with $A$ frozen, up to $o(1)$; the
+cross velocities are $O(1/\log T)$. All first two derivatives
+of the fixed-interval map in normalized coordinates are bounded
+by \eqref{eq:rec-cross}. Assign the same artificial time $T$ to
+the resulting states as in the restart in Section~\ref{sec:delayed}.
+We may apply \eqref{eq:switch-decay} and \eqref{eq:switch-weighted}.
+Indeed the pair compression is bounded entrywise in ordered
+spectrum by $(\beta_3,\beta_2)$ up to $o(1)$, by interlacing in
+the bottom three directions. That is all the proof of
+\eqref{eq:switch-gap} requires; the scalar-to-pair target cross
+block need not be small. The rate test for $\{2,3\}$ holds
+uniformly, by \eqref{eq:cluster-assume} and Section~\ref{sec:delayed}.
+
+Write $s=|w|+|\phi|$, $N=|\delta(A,C,b,H)|$,
+$W=|\delta w|$, $Z=|\delta\phi|$. We obtain
+\begin{align}
+ |\phi(U)|&\le K|w(U)|+\epsilon_T,\label{eq:cluster-boundary}\\
+ Z(U)&\le K W(U)+K s(U)N(U)+\epsilon_T .
+                                             \label{eq:cluster-tangent}
+\end{align}
+To check the pullback, at the joining instant the new odd
+coordinates of the leading block and the tilt vanish for $w=0$
+and zero old errors, independently of $\phi$. The angle is exactly
+$\phi$. During the fixed wait its change and the leading odd
+variables, at $w=0$, are $o(1)|\phi|$ with $\phi$ derivatives
+$o(1)$: the $Y$ field and the cross velocities tend to zero in
+$C^1$ and the leading field preserves symmetry. Terms from
+differentiating even parameters cost $K s$ by transposition and
+bounded second derivatives. The even derivatives after the wait
+are bounded by $K(N+W+Z)$ up to old errors. Substitution and
+absorption of the $o(1)$ terms prove both bounds. These computations
+can be made in the moving basis at joining: simultaneous rotations
+change the target only through $(A,C,b)$, so an absolute frame
+derivative is not needed.
+
+\paragraph{Controlling growth of the common motion.}
+Integrate \eqref{eq:cluster-phi} backwards from
+\eqref{eq:cluster-boundary} and \eqref{eq:cluster-w} forwards
+on any tail $[u,U]$. The same two small integrals give
+$\sup_{[u,U]}|\phi|\le K(|w(u)|+(1+U)\epsilon_T)$.
+Substitute into \eqref{eq:cluster-w}, enlarging $\zeta$ slightly:
+\[
+ s(u)\le K|w(0)|\exp\left(-\int_0^u(\lambda-2\zeta)\right)
+                +O(\epsilon_T),
+\]
+where polynomial factors in $U$ are absorbed by reducing $c'$.
+Set $\mu=(\lambda_{\max}(C)-A)_+/(2A)$. Uniformly for small
+$\zeta$,
+\begin{equation}\label{eq:cluster-margin}
+          \lambda-\mu\ge 7\zeta-K|b|^2 .
+\end{equation}
+At $b=0$ this is the scalar comparison of the two remaining
+eigenvalues with $A$, strictly favorable for all three choices
+of $A$ by \eqref{eq:cluster-assume}. Compactness gives the bound.
+
+Differentiation gives
+\begin{align*}
+ N'&\le(\mu+\zeta+K_\zeta|b|^2)N+K(W+Z)+\epsilon_T,\\
+ W'&\le-cW+(K/L)Z+K s N+\epsilon_T,\\
+ |\partial_u\delta\phi|&\le K W+K(\omega+|w|)Z+K s N+\epsilon_T .
+\end{align*}
+Indeed in $b'=Cv-vA$ the principal derivative in $b$ is
+$(C-AI)/(2(A-a))$, of upper rate $\mu+O(a_0)$.
+All other even coefficients cost $K(|b|+|w|+L^{-1}+\omega)$
+by \eqref{eq:openingG}, \eqref{eq:cluster-v} and the radius
+equation. Absorb $K|b|$ into a small constant plus $K_\zeta|b|^2$.
+The odd derivatives in even variables carry a factor $s$;
+the coefficients of $Z$ follow from the same vanishing terms
+as in the value estimates.
+
+Put $M_1(u)=\int_0^u(\mu+2\zeta)$,
+$\mathcal E=\sup \exp(-M_1)N$, $\mathcal O=\sup \exp(\zeta u)(W+Z)$,
+reducing $\zeta<c/2$. Integrating the first inequality and using
+$\int|b|^2\le K$ gives $\mathcal E\le K(N(0)+\mathcal O)+o(1)$.
+By \eqref{eq:cluster-margin},
+$sN\le K|w(0)|\mathcal E\exp(-3\zeta u)+O(\epsilon_T)$.
+The weighted forward bound on $W$ is thus at most
+$K(W(0)+\mathcal O/\log M+|w(0)|\mathcal E)+o(1)$.
+Integrate the last inequality backwards from
+\eqref{eq:cluster-tangent}, using bounded $\int(\omega+|w|)$.
+The weighted bound on $Z$ costs at most a fixed multiple of
+that on $W$, plus $K|w(0)|\mathcal E+o(1)$. Choose $M$ large
+and then absorb since $|w(0)|=o(1)$. This gives
+$\mathcal O\le K(W(0)+|w(0)| N(0))+o(1)$, proving the lemma.
+\end{proof}
+
+\subsection{Which exits can belong to an open basin?}
+
+Use the reference coordinates and the difference equations
+\eqref{eq:delayed-fast}--\eqref{eq:delayed-local}. They are uniform
+on a patch about $(D^\circ,R^\circ)$: the retained spectrum is
+strictly above the lost one, and the graph construction uses a
+fixed frame even at ties within either block. The symmetric and
+skew rates remain separated from zero. The same contraction gives
+smooth dependence on $D$, and the implicit function theorem gives
+coordinates $(s,z)$ with $z=0$ the collapsing starts. The
+reference superscript $0$ means the orbit at $(D,s,0)$.
+Let $\pi$ project on the skew lines in $\mathcal I$ and let
+$\pi_s=\skw-\pi$ denote the complementary skew projection.
+This time use the first exit
+\[
+           |\skw y(T)|=r,\qquad y=Y-Y^0 ,
+\]
+where $r>0$ is small and fixed and entry is at a large fixed
+$t_0$. Here and below $y$ denotes a difference of normalized
+predictor blocks, not an angle.
+
+For use at ties we record the entry and cone details. At the
+central reference choose a six-dimensional complement to the
+kernel of the trapping equations. At sufficiently late $t_0$
+its variations project isomorphically to $\skw\delta Y$, with
+\[
+       |(\delta p,\delta x,\sym\delta Y)|<2|\skw\delta Y|.
+\]
+Indeed the proof of Theorem~\ref{thm:response} uses the signed
+cone also at a tie within the lost set (the growth rate of
+the unscaled skew part may be zero). Alternatively in the scaled
+variables the skew rates are at least one, the other rates
+at most minus one on a sufficiently late tail up to small errors.
+A direction never entering the forward cone then decays; exactly
+the tangent directions to the trapping graph do so by the graph
+argument. Compactness gives a common time. Choose $z$ along the
+complement and shrink the patch. The cone, with slope three,
+holds for differences from $(s,0)$ at the same $s$ by integration
+near the central derivative. It persists up to exit, as does the
+variation cone, by \eqref{eq:delayed-fast}--\eqref{eq:delayed-local}.
+The skew norm grows at least as $(t/t_0)^{1/2}$ in this box.
+Thus $T<\infty$ for $z\ne0$, $T\to\infty$ as $z\to0$, and
+\begin{equation}\label{eq:cluster-integrable}
+ |(e,y)(t)|\le K r(t/T)^{1/2},
+ \qquad \int_{t_0}^T |(e,y)(t)|\,\frac{\dd t}{t}\le K r ,
+\end{equation}
+where $e=(p-p^0,x-x^0)$. These estimates keep all coordinates
+inside the chart until exit by the stable bounds for $p,x$.
+
+\begin{proposition}[A uniform open set of exit directions]
+\label{prop:cluster-exit}
+For some $\epsilon>0$, after shrinking the patch, no interior
+failure at its given spectrum with $z\ne0$ can have
+\begin{equation}\label{eq:cluster-sector}
+                     |\pi_s y(T)|<\epsilon r .
+\end{equation}
+In particular the failures in this open exit region have
+Haar measure zero at each nearby spectrum. No bound on the
+exit time is imposed.
+\end{proposition}
+\begin{proof}
+Suppose instead that there are interior failures approaching
+$(D^\circ,R^\circ)$ with $\pi_s y(T)\to0$. We first identify
+their normalized exit states and one variation. Pass to a
+subsequence with $\skw y(T)$ converging. Its limit is a vector
+of length $r$ in the $k$ indicated skew lines. Rotate the first
+$k$ coordinates to put this vector on the positive $F_{14}$
+line, reflecting if necessary. This preserves $D^\circ$.
+For spectra along the sequence the rotated target converges
+to $D^\circ$; it need not be diagonal in these coordinates.
+
+\paragraph{Limit at exit.}
+Use $t=Tv$. On compact subintervals of $0<v\le1$ the old errors
+are exponentially small and \eqref{eq:cluster-integrable} gives
+a small solution of the homogeneous limiting equation
+$v\partial_v\mathcal Y=f(\mathcal Y)$ in the limit, tending
+to $Y_*^\circ$ as $v\downarrow0$. Compactness follows from
+bounded log-time derivatives, followed by diagonal extraction.
+There is just one such small solution with the prescribed
+terminal skew part. Indeed integrate the symmetric part from
+$-\infty$ and the skew part backwards from zero in $\log v$;
+the two kernels have bounded integrals and the remainder is
+Lipschitz with small constant. By uniqueness this is the planar
+profile of Lemma~\ref{lem:delayed-exit}, with the small amplitude
+chosen by the \emph{skew} norm at $v=1$. The planar construction
+there only requires $\alpha_{14}$ to be a largest rate, allowing
+equality with other rates. The small amplitude is unique by its
+nonzero derivative at zero.
+
+Prescribe $\skw\delta Y(T)=F_{23}$ in the rotated basis using
+the six initial variations. The cone gives a bounded variation
+backwards, of order $O(v^{1/2})$ on the exit interval, and
+its fast coordinates are exponentially small on compact positive
+$v$ intervals by the stable equations. The same two integrals for
+the limiting variational equation give uniqueness, hence
+$\delta Y(Tv)\to v^{\alpha^\circ_{23}}F_{23}$. The comparison
+of states and variations continues on compact intervals before
+the first pole by smooth dependence. These observations use
+only convergence, with no power of $T$ in the error estimate.
+
+\paragraph{The first passage is uniformly stable.}
+Use the section $a=M_0/T$ for the ascending fourth singular
+direction as in Section~\ref{sec:delayed}. This crossing is
+transverse and the limiting variation of its rescaled time is
+zero. We justify that $o(1)$ errors suffice up to $a=a_0$.
+In the notation of \eqref{eq:pass-h}--\eqref{eq:pass-y},
+$N_4$ is uniformly positive definite, including at the limiting
+tie. In the clock $u=\log(\log(Ta)/\log M_0)$ the tilt $h$ thus
+satisfies $|h|'\le-c|h|+\epsilon_T$ on a small box. There is
+no constant forcing from changing the target: the fourth axis
+remains invariant, since we rotated only the bottom cluster.
+For the remaining variables $j=(Y,v)$, the field and its first
+two derivatives in $j$ cost $K(\omega+|h|^2)$, its derivative
+in $h$ costs $K(\omega+|h|)$, and its second derivatives are
+bounded. The $j$ derivative of the tilt equation costs $K|h|$.
+These are the bounds of \eqref{eq:pass-h}--\eqref{eq:pass-y}
+after division by the clock speed. Derivatives in the target
+parameters satisfy the same bounds as those in $j$.
+
+For precision, compare in the norm
+$\sup \exp(c u/2)|\Delta h|+\sup|\Delta j|$.
+The stable tilt kernel bounds the first term by a constant times
+the entry error plus $K|h(0)|$ times the second term and the
+target error, up to negligible old errors. In the $j$ equation
+$\int(\omega+|h|^2)$ is bounded, so the second term is bounded
+by the entry and target errors plus a constant times the first.
+Choose $M_0$ large to make the entry tilt small and absorb.
+Differentiating a second time gives uniform bounds in the same
+way, reducing the exponential weight: tilt products have a decaying
+factor and the remaining products are integrable. This gives
+uniform continuous dependence also of the first variations, by
+continuation about the block reference. Compactness of that
+reference and smallness of the old errors are as in the first
+passage of Theorem~\ref{thm:delayed}. In particular the fourth
+direction recovers near $v_*$, with the other positive inverse
+radius tending to $(\beta_4^\circ-\beta_1^\circ)v_*$ in the
+normalization there.
+
+\paragraph{The second passage may be unstable.}
+Between the passages the enlarged active set strictly dominates
+the bottom three directions. The relaxation estimate of
+Section~\ref{sec:delayed} applies uniformly, also with a change
+of the bottom target: this adds a bounded integral in the slow
+equation and a forcing proportional to $x$ in the tilt equation.
+The limiting small block is \eqref{eq:delayed-three} for $D^\circ$.
+Stop when its returning scalar reaches $M/T$ with $M$ sufficiently
+large and fixed. As in that section the intervening time is at
+least a positive multiple of $T$, giving exponentially small
+old errors and variations. The rescaled crossing is transverse.
+The limiting variation on the negative plane is nonzero and
+skew, since it solves a scalar homogeneous equation over bounded
+rescaled time on that plane. It does not change the limiting
+positive scalar or either of its frames.
+
+Consequently at entry in Lemma~\ref{lem:cluster-last} the angles
+$w,\phi$ and the variation $\delta w$ tend to zero, the other
+entry variations are bounded, but $|\delta\phi|$ stays bounded
+below. The family needed there is obtained by varying the
+selected initial direction inside the alleged open basin, with
+$T$ frozen and the two section times determined by their
+transverse crossings. This contradicts the lemma. The strict
+exit condition defines an open set by the skew growth estimate.
+The local analytic description for the finitely many splits,
+as in Corollary~\ref{cor:density}, gives nullity on this set.
+\end{proof}
+
+\subsection{From the exit test to Haar volume}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cluster}]
+We work at fixed $D$ throughout, with constants uniform on a
+smaller patch. It suffices to bound the interior of the failure
+set, together with $z=0$. Indeed the other failures are null by
+the local analytic description in Corollary~\ref{cor:density}:
+each nontrivial local equation has null zero set, and identically
+zero charts lie in the interior.
+
+\paragraph{A lower bound on the delay.}
+We claim that every interior failure with $z\ne0$ satisfies
+\begin{equation}\label{eq:cluster-delay}
+                         |z|T^\gamma\ge c>0 .
+\end{equation}
+It is important here to use the exact slow rate $\gamma$.
+We compare to an auxiliary trajectory at the \emph{actual}
+spectrum, for which the complementary skew components vanish
+identically. Choose $\theta$ strictly between $\gamma$ and
+$\alpha_-$ with uniform gaps. On $0<t\le T$ solve
+\[
+ \partial_\tau\bar y=\mathcal A\bar y+Q(\bar y),
+ \qquad \pi\bar y(T)=\pi y(T),\qquad
+ \sup_{0<t\le T}(T/t)^\theta|\bar y(t)|\le K r ,
+ \qquad \tau=\log t .
+\]
+Integrate the $\pi$ components backwards from $T$, the others
+forwards from $\tau=-\infty$. The two weighted kernel integrals
+are bounded by $(\alpha_--\theta)^{-1}$ and
+$(\theta-\gamma)^{-1}$, respectively. The quadratic remainder
+gives a contraction for small $r$. The flow preserves the block
+on $\{1,\ldots,k,4\}$ with the other directions separate scalars.
+It also commutes with $Y\mapsto J'Y^\top J'$, where $J'$ changes
+the signs of the first $k$ axes. Both symmetries preserve $Y_*$
+and the prescribed skew data, and commute with the linear splitting.
+By uniqueness the block stays separate and fixed by this
+involution. In particular $\pi_s\bar y=0$, even if the first
+$k$ values of $D$ have split.
+
+Suppose along a sequence $|z|T^\gamma\to0$, hence $T\to\infty$.
+Subtract the auxiliary equation in
+\eqref{eq:delayed-fast}--\eqref{eq:delayed-local}, and put
+\[
+ B_*=\sup_{t_0\le t\le T}(T/t)^\gamma |(e,y-\bar y)(t)|.
+\]
+Integrate the $\pi$ components backwards with zero terminal
+difference and every other component forwards from $t_0$.
+In this norm the kernels have norm at most one, including the
+fast dissipative evolution of $e$. The coefficient multiplying
+the difference is bounded by $K(t^{-1/2}+|y|+|\bar y|)$.
+Its integral in log time is at most $K(t_0^{-1/2}+r)$ by
+\eqref{eq:cluster-integrable}. Taking $t_0$ large and $r$ small
+absorbs this term. The initial difference and the forcing
+evaluated on $\bar y$ give
+\[
+ B_*\le K\left[
+ |z|(T/t_0)^\gamma +r(t_0/T)^{\theta-\gamma}
+ +r\int_{t_0}^T t^{-1/2}(t/T)^{\theta-\gamma}\,\frac{\dd t}{t}
+ \right]=o(1).
+\]
+The integral tends to zero by domination. This contradicts
+Proposition~\ref{prop:cluster-exit} since $\pi_s y(T)=o(1)$.
+This proves \eqref{eq:cluster-delay}.
+
+\paragraph{Width in the fast coordinates.}
+At the central rotation choose the $z_f$ axes to project at $t_0$
+onto the $k$ fast skew lines and the $z_s$ axes onto the other
+skew lines. In dimension four the logarithm coordinates already
+have this property by diagonal sign symmetries. Put $w=(s,z_s)$.
+For two starts at the same $D$ with
+$|\Delta z_f|>K_0|\Delta w|$, the entry differences satisfy
+\[
+ U=|\pi\Delta Y|\ge c|\Delta z_f|,\qquad
+ S=|(\Delta p,\Delta x,(1-\pi)\Delta Y)|\le 3U
+\]
+for $K_0$ large and the patch small. These are differences of
+the actual states, also when the reference orbits differ.
+Up to the earlier exit the difference bounds in
+Section~\ref{sec:delayed} give
+\[
+ \partial_\tau U\ge\alpha_- U-\epsilon(t)(U+S),\qquad
+ \partial_\tau S\le\gamma S+\epsilon(t)(U+S),
+ \qquad \epsilon(t)=K(t^{-1/2}+|y_1|+|y_2|).
+\]
+Here the sharper coefficient follows from $Q'(0)=0$ and the
+uniform reference bounds. Smallness in supremum preserves
+$S\le3U$, and boundedness in log-time integral gives
+$U(t)\ge c(t/t_0)^{\alpha_-} U(t_0)$ without a loss in the
+exponent. At the earlier exit $U$ is bounded. By
+\eqref{eq:cluster-delay}, any two interior failures or $z=0$
+starts therefore satisfy, with $p_*=\alpha_-/\gamma>1$,
+\[
+ |\Delta z_f|\le K_0|\Delta w|+
+             K(|z|^{p_*}+|\tilde z|^{p_*}).
+\]
+Take for each component $j$ the infimum of
+$\tilde z_{f,j}+K|\tilde z|^{p_*}+K_0|w-\tilde w|$
+over these starts. This gives \eqref{eq:cluster-tube} with
+$\psi(s,0)=0$. For $d=4$, $k=3$, conjugating by reflection of
+the fourth axis changes $z_f$ to $-z_f$ at fixed $z_s$ and
+preserves the failure interior. Compare these two starts and
+absorb $K|z_f|^{p_*}$ to get $|z_f|\le K'|z_s|^{p_*}$.
+
+\paragraph{Volume in the fast coordinates.}
+In a radius-$h$ ball centered at $z=0$ we have $|z|\le K h$.
+By \eqref{eq:cluster-delay} all the interior failures there are
+still in the chart at the common time $L=c_0 h^{-1/\gamma}$,
+with $c_0$ sufficiently small. Fix $w$ and map $z_f$ to
+$\pi Y(L)$. The preceding difference cone gives injectivity
+on this set. Its infinitesimal version makes
+$U_f(t)=\pi\partial_{z_f}Y(t)$ invertible in the skew basis and
+bounds every other component of the derivative by three times
+the projected one, direction by direction. Consequently
+\[
+ \partial_\tau U_f=
+ \big(\diag(\alpha_{14},\ldots,\alpha_{k4})+E_f(t)\big)U_f,
+ \qquad \|E_f(t)\|\le K(t^{-1/2}+|y(t)|).
+\]
+Indeed the other components composed with $U_f^{-1}$ are bounded.
+The determinant at entry is bounded away from zero. Integrating
+the trace and using \eqref{eq:cluster-integrable} gives
+\[
+             |\det U_f(L)|\ge c L^{\sum_{i=1}^k\alpha_{i4}} .
+\]
+The image is bounded, so change of variables bounds the
+$k$-dimensional volume at fixed $w$ by
+$K L^{-\sum_{i=1}^k\alpha_{i4}}$. Integrating over the remaining
+$m-k$ coordinates, $m=d(d-1)/2$, costs $O(h^{m-k})$.
+The smooth Haar density is bounded above and below in the patch.
+Dividing by the ball volume proves \eqref{eq:cluster-power}.
+\end{proof}
+
+The remaining difficulty is to exclude an open basin whose exits
+already have a substantial component outside $\mathcal I$.
+In particular the bound on relative volume at $z=0$ does not
+exclude such a basin accumulating there. The proof uses a single
+returning plane in the limiting four-dimensional equation;
+simultaneous motion of two independent planes is not covered.
